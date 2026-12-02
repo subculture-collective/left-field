@@ -10,6 +10,6 @@
     }
   },
   "dependencies": {
-    "minimatch-patched": "npm:minimatch@11.0.3"
+    "minimatch-patched": "npm:minimatch@11.0.10"
   }
 }
