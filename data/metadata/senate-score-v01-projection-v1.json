@@ -19,18 +19,18 @@
       "packageSha256": "0da8bd2a52533aa29995b477b4df70f485b810f6021c2ef796a7e4f6745d7658"
     },
     {
-      "id": "fec-candidate-summary-2026-20261103",
+      "id": "fec-candidate-summary-2026-20261202",
       "packageSha256": null
     }
   ],
   "sourceIds": [
-    "congress-legislators-current-20261103",
+    "congress-legislators-current-20261202",
     "congressional-democrat-left-tracker-119th-house-20260804",
     "congressional-democrat-palestine-tracker-119th-house-20260730",
     "refresh-inputs-v1",
     "statewide-presidential-2024-v1",
     "rapid-state-legislative-primary-context-v1",
-    "fec-candidate-summary-2026-20261103"
+    "fec-candidate-summary-2026-20261202"
   ],
   "rows": [
     {
@@ -1148,10 +1148,10 @@
       "birthYear": 1975,
       "incumbentParty": "Republican",
       "caucus": "Republican",
-      "termStart": "2025-01-21",
-      "termEnd": "2026-11-03",
-      "nextElectionYear": 2026,
-      "appointed": true,
+      "termStart": "2026-11-04",
+      "termEnd": "2029-01-03",
+      "nextElectionYear": 2028,
+      "appointed": false,
       "firstSenateServiceDate": "2025-01-21",
       "cumulativeSenateServiceYears": 1.5,
       "presidentialDemocraticMargin2024": -13.1,
@@ -1201,7 +1201,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "e0461e2c2e494cc1855f25e72d3aaecc3997910b03c27a8d13150718281273c2"
+      "rowSha256": "56fb3223c37660db39691bd78ffdca8b2f611b3f3935571eec2cfe24e9cc89af"
     },
     {
       "seatId": "seat_senate_ga_2_current",
@@ -3239,7 +3239,7 @@
       "cashOnHand": 1395723.78,
       "receipts": 4646802.99,
       "disbursements": 3720843.06,
-      "financeCoverageThrough": "2026-10-14",
+      "financeCoverageThrough": "2026-11-20",
       "leftScore": null,
       "palestineScore": null,
       "alignmentGap": null,
@@ -3281,7 +3281,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "d2b7f2390a89c42e3810a1d1dff4a41ce37db10d789c125fa00e9dcaaf63002c"
+      "rowSha256": "7c4fb111b6ce2a3e5bc9ffb10157fa082e3ba883defc2273db2df14caa02d3c5"
     },
     {
       "seatId": "seat_senate_mt_1_current",
@@ -4529,17 +4529,17 @@
       "incumbentParty": "Republican",
       "caucus": "Republican",
       "termStart": "2025-01-21",
-      "termEnd": "2026-11-03",
+      "termEnd": "2026-12-15",
       "nextElectionYear": 2026,
       "appointed": true,
       "firstSenateServiceDate": "2025-01-21",
       "cumulativeSenateServiceYears": 1.5,
       "presidentialDemocraticMargin2024": -11.21,
       "fecCandidateId": "S6OH00304",
-      "cashOnHand": 4239096.57,
-      "receipts": 19894785.94,
-      "disbursements": 15655689.37,
-      "financeCoverageThrough": "2026-10-22",
+      "cashOnHand": 1373487.99,
+      "receipts": 21314581.85,
+      "disbursements": 19941093.86,
+      "financeCoverageThrough": "2026-11-23",
       "leftScore": null,
       "palestineScore": null,
       "alignmentGap": null,
@@ -4547,11 +4547,11 @@
       "stateContestation": 51,
       "stateContestationCycleYear": 2026,
       "route": "republican_fringe_general",
-      "score": 39.6,
+      "score": 44.9,
       "blueBaseline": null,
       "competitiveness": 55.2,
       "structuralBaseline": null,
-      "cashVulnerability": 3.6,
+      "cashVulnerability": 28.1,
       "availableWeight": 0.85,
       "coverageMultiplier": 0.94,
       "drivers": [
@@ -4564,7 +4564,7 @@
         {
           "key": "cash_vulnerability",
           "label": "Cash vulnerability",
-          "score": 3.6,
+          "score": 28.1,
           "weight": 0.2
         },
         {
@@ -4581,30 +4581,30 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.85)",
-      "rowSha256": "3315a237ec596e5d91d7e0f97c069d93c52ba214c0dc3b1bc9e78ab2689d0b34"
+      "rowSha256": "c04bd65511d2e4515c7d94dc75f9c4fc25082552f2a8a7a61a0444f4dd5a1ce5"
     },
     {
       "seatId": "seat_senate_ok_2_current",
       "seatLabel": "OK-S2",
       "stateCode": "OK",
       "senateClass": 2,
-      "bioguideId": "A000383",
-      "officialName": "Alan Armstrong",
-      "birthYear": 1962,
+      "bioguideId": "H001082",
+      "officialName": "Kevin Hern",
+      "birthYear": 1961,
       "incumbentParty": "Republican",
       "caucus": "Republican",
-      "termStart": "2026-03-24",
+      "termStart": "2026-11-30",
       "termEnd": "2027-01-03",
       "nextElectionYear": 2026,
-      "appointed": true,
-      "firstSenateServiceDate": "2026-03-24",
-      "cumulativeSenateServiceYears": 0.4,
+      "appointed": false,
+      "firstSenateServiceDate": "2026-11-30",
+      "cumulativeSenateServiceYears": 0,
       "presidentialDemocraticMargin2024": -34.26,
-      "fecCandidateId": null,
-      "cashOnHand": null,
-      "receipts": null,
-      "disbursements": null,
-      "financeCoverageThrough": null,
+      "fecCandidateId": "S6OK04247",
+      "cashOnHand": 2811986.68,
+      "receipts": 10862233.27,
+      "disbursements": 8050246.59,
+      "financeCoverageThrough": "2026-10-14",
       "leftScore": null,
       "palestineScore": null,
       "alignmentGap": null,
@@ -4612,13 +4612,13 @@
       "stateContestation": null,
       "stateContestationCycleYear": null,
       "route": "republican_fringe_general",
-      "score": 0,
+      "score": 3.3,
       "blueBaseline": null,
       "competitiveness": 0,
       "structuralBaseline": null,
-      "cashVulnerability": null,
-      "availableWeight": 0.45,
-      "coverageMultiplier": 0.78,
+      "cashVulnerability": 12.5,
+      "availableWeight": 0.65,
+      "coverageMultiplier": 0.86,
       "drivers": [
         {
           "key": "general_election_competitiveness",
@@ -4629,7 +4629,7 @@
         {
           "key": "cash_vulnerability",
           "label": "Cash vulnerability",
-          "score": null,
+          "score": 12.5,
           "weight": 0.2
         },
         {
@@ -4645,8 +4645,8 @@
           "weight": 0.2
         }
       ],
-      "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "f92d5afc34e98cb4842e94ebd6ebb31fe879ba048e03fb2875d74d1e5617da1a"
+      "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
+      "rowSha256": "acf629637a141189a3db601d94af721caf0d1987c23193057d83e00ebb207914"
     },
     {
       "seatId": "seat_senate_ok_3_current",
@@ -6538,13 +6538,13 @@
     "seats": 100,
     "democraticCaucus": 47,
     "republicanCaucus": 53,
-    "upIn2026": 35,
-    "cashValues": 98,
+    "upIn2026": 34,
+    "cashValues": 99,
     "alignmentValues": 47,
     "stateContestationValues": 8,
     "democraticMaxScore": 76.3,
     "republicanMaxScore": 66.4
   },
-  "rowSetSha256": "64ec86443573f591965e9bc4e0d224d760d21e7091ae1a2c64df92e21cbaa4cd",
-  "packageSha256": "ffe81fa7f79b3b208cc1d662652c3f3d90953c36c9733d070292f9493127e375"
+  "rowSetSha256": "9f2885d6b9f17a693570f5fd896d4b355f87d63a3a84c9285ecd79cd3cc335ec",
+  "packageSha256": "1b7c5758ac766a8c37970f545f73d395d96b504745a7efce0f436857c27c3465"
 }

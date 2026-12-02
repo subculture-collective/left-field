@@ -3,17 +3,24 @@ import { unzipSync } from "fflate";
 import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from "../state-legislative-general-results";
 
 /**
- * North Carolina State Board of Elections, 2024 general election precinct
- * results (zipped tab-delimited text). Rows are one per candidate per
+ * North Carolina State Board of Elections, 2024 and 2026 general election
+ * precinct results (zipped tab-delimited text, the same layout both years). Rows are one per candidate per
  * precinct, including non-geographic "precincts" (absentee, provisional,
  * transfer, early-voting sites, Real Precinct = N), all of which belong in
  * the district total. Contest names read "NC HOUSE OF REPRESENTATIVES
  * DISTRICT 001" and "NC STATE SENATE DISTRICT 49". Both chambers serve
  * two-year terms. Named write-ins ("Name (Write-In)") and the
  * "Write-In (Miscellaneous)" line have no party.
+ *
+ * 2026: the State Board canvassed the election on 2026-11-24, except House
+ * District 62, which was under recount; the file's totals for it are the
+ * county canvass, and the supplemental state canvass is set for 2026-12-04.
+ * That contest is left out until the state canvasses it. The file has no
+ * write-in lines in legislative contests.
  */
 const SOURCES: readonly StateGeneralSource[] = [
-  { id: "nc-2024-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2024_11_05/results_pct_20241105.zip", path: "data/source/rapid/state-general/nc/2024-general-results-pct.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "120 House and 50 Senate contests, precinct level." },
+  { id: "nc-2026-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip", path: "data/source/rapid/state-general/nc/2026-general-results-pct.zip", cycleYear: 2026, electionDate: "2026-11-03", note: "119 House and 50 Senate contests, precinct level; House District 62 is left out. State canvass 2026-11-24; House District 62 was under recount and awaits the supplemental canvass of 2026-12-04." },
+  { id: "nc-2024-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2024_11_05/results_pct_20241105.zip", path: "data/source/rapid/state-general/nc/2024-general-results-pct.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "119 House and 50 Senate contests, precinct level; House District 62 is left out." },
 ];
 
 const fail = (code: string): never => { throw new Error(`NORTH_CAROLINA_GENERAL_${code}`); };
@@ -45,8 +52,8 @@ function parse(bytes: Buffer): RawGeneralContest[] {
 
 export const NORTH_CAROLINA_GENERAL: StateGeneralAdapter = {
   stateCode: "NC",
-  authority: "North Carolina State Board of Elections, 2024 general precinct results",
+  authority: "North Carolina State Board of Elections, general precinct results",
   sources: SOURCES,
-  expectedContests: { "nc-2024-general-results-pct-zip": 170 },
-  parse: (bytes) => parse(bytes),
+  expectedContests: { "nc-2026-general-results-pct-zip": 169, "nc-2024-general-results-pct-zip": 170 },
+  parse: (bytes, source) => parse(bytes).filter((contest) => !(source.id === "nc-2026-general-results-pct-zip" && contest.chamber === "lower" && contest.district === "62")),
 };

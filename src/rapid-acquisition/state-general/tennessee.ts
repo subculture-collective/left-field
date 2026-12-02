@@ -13,9 +13,14 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * candidate. Write-in candidates appear as "Write-In - Name".
  *
  * All 99 House districts are elected every two years. Senate terms are four
- * years: even districts in 2024, odd districts in 2022.
+ * years: even districts in 2024, odd districts in 2022 and 2026. The 2026
+ * workbook is named "Results by Precinct" and keeps the same columns; the
+ * file host refuses the default client, so that source sends a browser
+ * User-Agent.
  */
+const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const SOURCES: readonly StateGeneralSource[] = [
+  { id: "tn-2026-general-results-by-precinct-workbook", url: "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/20261103ResultsbyPrecinct.xlsx", path: "data/source/rapid/state-general/tn/2026-general-results-by-precinct.xlsx", cycleYear: 2026, electionDate: "2026-11-03", note: "98 House and 17 odd-numbered Senate contests. House District 93 had write-in candidates only and is left out.", userAgent: BROWSER },
   { id: "tn-2024-general-all-by-precinct-workbook", url: "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/20241105AllbyPrecinct.xlsx", path: "data/source/rapid/state-general/tn/2024-general-all-by-precinct.xlsx", cycleYear: 2024, electionDate: "2024-11-05", note: "99 House and 16 even-numbered Senate contests." },
   { id: "tn-2022-general-all-by-precinct-workbook", url: "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/20221108AllbyPrecinct.xlsx", path: "data/source/rapid/state-general/tn/2022-general-all-by-precinct.xlsx", cycleYear: 2022, electionDate: "2022-11-08", note: "99 House (superseded by 2024) and 17 odd-numbered Senate contests." },
 ];
@@ -55,13 +60,15 @@ function parse(bytes: Buffer): RawGeneralContest[] {
     }
     contests.set(office, entry);
   }
-  return [...contests.values()].map((entry) => ({ chamber: entry.chamber, district: entry.district, candidates: [...entry.candidates.values()] }));
+  // A contest with only write-in candidates (House 93 in 2026) has no ballot-named candidate and no party label to
+  // read a margin from, so it is left out; that seat resolves through the roster.
+  return [...contests.values()].map((entry) => ({ chamber: entry.chamber, district: entry.district, candidates: [...entry.candidates.values()] })).filter((contest) => contest.candidates.some((candidate) => !candidate.writeIn));
 }
 
 export const TENNESSEE_GENERAL: StateGeneralAdapter = {
   stateCode: "TN",
   authority: "Tennessee Secretary of State, general election results by precinct",
   sources: SOURCES,
-  expectedContests: { "tn-2024-general-all-by-precinct-workbook": 115, "tn-2022-general-all-by-precinct-workbook": 116 },
+  expectedContests: { "tn-2026-general-results-by-precinct-workbook": 115, "tn-2024-general-all-by-precinct-workbook": 115, "tn-2022-general-all-by-precinct-workbook": 116 },
   parse: (bytes) => parse(bytes),
 };

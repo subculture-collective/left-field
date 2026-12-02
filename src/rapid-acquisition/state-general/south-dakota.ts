@@ -18,6 +18,18 @@ import { type Cell, cells, count } from "./layout-columns";
  * voting. Minnehaha County's recount of House District 15 moved each
  * candidate's total by one or two votes (scanned county certificate); the
  * statewide canvass totals are kept, a margin change under 0.05 points.
+ *
+ * 2026: the canvass the State Board of Canvassers certified on November 10,
+ * 2026 is published as a scan with no text layer, in the 2024 layout (PDF
+ * pages 11 to 17 Senate, 18 to 21 House). The build reads a reviewed
+ * transcription: one row per candidate with the PDF page, chamber, district,
+ * party code and name as printed, and the printed Total. All 35 Senate
+ * districts and every House seat were again on the ballot. Every total was
+ * read off the scan and compared with the Secretary of State's results site
+ * export (Legislative Results.xlsx, downloaded December 2, 2026, still
+ * labelled unofficial, no party column): all 160 figures and names agree.
+ * The House District 28B title is clipped on the scan; its place between 28A
+ * and 29 and its counties (Butte, Harding, Perkins) identify it.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   {
@@ -29,6 +41,7 @@ const SOURCES: readonly StateGeneralSource[] = [
     note: "35 Senate contests and 37 House contests (33 two-seat districts and subdistricts 26A, 26B, 28A, 28B).",
     pdfLayoutExtract: true,
   },
+  { id: "sd-2026-general-canvass-with-certificate-pdf", url: "https://sdsos.gov/elections-voting/upcoming-elections/general-information/2026%20Election%20Assets/General/2026GeneralElectionStateCanvassandCertificate.pdf", path: "data/source/rapid/state-general/sd/2026-general-canvass-with-certificate.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "35 Senate contests and 37 House contests (33 two-seat districts and subdistricts 26A, 26B, 28A, 28B); State Board of Canvassers certificate sworn and filed November 10, 2026, read from a reviewed transcription of the scanned canvass.", transcription: true },
 ];
 
 const fail = (code: string): never => { throw new Error(`SOUTH_DAKOTA_GENERAL_${code}`); };
@@ -112,10 +125,24 @@ function parse(bytes: Buffer): RawGeneralContest[] {
   return contests;
 }
 
+const TRANSCRIPTION_HEADER = "page\tchamber\tdistrict\tparty\tcandidate\tvotes";
+function parseTranscription(bytes: Buffer): RawGeneralContest[] {
+  const lines = bytes.toString("utf8").split("\n").filter((line) => line !== "");
+  if (lines[0] !== TRANSCRIPTION_HEADER) return fail("TRANSCRIPTION_HEADER");
+  const races = new Map<string, RawGeneralContest & { candidates: { name: string; rawParty: string; votes: number }[] }>();
+  for (const line of lines.slice(1)) {
+    const [page, chamber, district, party, name, votes, extra] = line.split("\t");
+    if (extra !== undefined || !/^\d+$/.test(page ?? "") || (chamber !== "upper" && chamber !== "lower") || !/^[1-9]\d*[AB]?$/.test(district ?? "") || !PARTY.test(party ?? "") || !name || !/^\d+$/.test(votes ?? "")) return fail(`TRANSCRIPTION_ROW:${line}`);
+    const key = `${chamber}:${district}`, race = races.get(key) ?? { chamber, district: district!, ...(chamber === "lower" && /^\d+$/.test(district!) ? { seats: 2 } : {}), candidates: [] };
+    race.candidates.push({ name, rawParty: party!, votes: Number(votes) }); races.set(key, race);
+  }
+  return [...races.values()];
+}
+
 export const SOUTH_DAKOTA_GENERAL: StateGeneralAdapter = {
   stateCode: "SD",
-  authority: "South Dakota Secretary of State, 2024 general election official canvass",
+  authority: "South Dakota Secretary of State, 2024 and 2026 general election official canvasses",
   sources: SOURCES,
-  expectedContests: { "sd-2024-general-canvass-with-certificate-pdf": 72 },
-  parse: (bytes) => parse(bytes),
+  expectedContests: { "sd-2024-general-canvass-with-certificate-pdf": 72, "sd-2026-general-canvass-with-certificate-pdf": 72 },
+  parse: (bytes, source) => source.transcription ? parseTranscription(bytes) : parse(bytes),
 };

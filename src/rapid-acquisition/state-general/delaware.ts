@@ -8,10 +8,12 @@ import { parseCsv } from "../state-legislative-roster";
  * Senator District 2" and "State Representative District 14". All 41 House
  * districts are elected every two years. After redistricting all 21 Senate
  * districts were elected in 2022, some for two-year terms; the ten elected
- * again in 2024 take their 2024 contest. Uncontested candidates are listed
+ * again in 2024 take their 2024 contest and the other eleven were elected
+ * again in 2026. Uncontested candidates are listed
  * with their votes; there are no write-in rows.
  */
 const SOURCES: readonly StateGeneralSource[] = [
+  { id: "de-2026-general-results-csv", url: "https://data.delaware.gov/resource/4hbv-7brf.csv?$limit=50000&electionname=2026%20General%20Election", path: "data/source/rapid/state-general/de/2026-general-results.csv", cycleYear: 2026, electionDate: "2026-11-03", note: "41 House and 11 Senate contests." },
   { id: "de-2024-general-results-csv", url: "https://data.delaware.gov/resource/4hbv-7brf.csv?$limit=50000&electionname=2024%20General%20Election", path: "data/source/rapid/state-general/de/2024-general-results.csv", cycleYear: 2024, electionDate: "2024-11-05", note: "41 House and 10 Senate contests." },
   { id: "de-2022-general-results-csv", url: "https://data.delaware.gov/resource/4hbv-7brf.csv?$limit=50000&electionname=2022%20General%20Election", path: "data/source/rapid/state-general/de/2022-general-results.csv", cycleYear: 2022, electionDate: "2022-11-08", note: "41 House and 21 Senate contests; superseded by 2024 where re-elected." },
 ];
@@ -40,6 +42,6 @@ export const DELAWARE_GENERAL: StateGeneralAdapter = {
   stateCode: "DE",
   authority: "Delaware Department of Elections, results on the state open data portal",
   sources: SOURCES,
-  expectedContests: { "de-2024-general-results-csv": 51, "de-2022-general-results-csv": 62 },
+  expectedContests: { "de-2026-general-results-csv": 52, "de-2024-general-results-csv": 51, "de-2022-general-results-csv": 62 },
   parse: (bytes) => parse(bytes),
 };

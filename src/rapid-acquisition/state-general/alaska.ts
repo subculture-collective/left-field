@@ -9,6 +9,12 @@ import { parseCsv } from "../state-legislative-roster";
  * first-round margin, not the final-round result; in the handful of
  * contests that went to later rounds the two can differ.
  *
+ * - 2026: "GA_ENR_Precinct_State_of_Alaska.csv", the 2024 layout under a new
+ *   name and directory (enr/26GENR/results). All 40 House districts and the
+ *   ten odd-lettered Senate districts (A, C, ... S). It is the canvass
+ *   certified on 2026-11-23; the recounts of House Districts 29 and 30
+ *   finished on 2026-12-01 are published only as PDFs and moved no candidate
+ *   by more than two votes, so they are not read.
  * - 2024: "ENRbyPrecinct.csv", one row per candidate per precinct or counting
  *   group ("District 16 - Absentee"), summed per candidate. All 40 House
  *   districts and the ten even-lettered Senate districts (B, D, ... T).
@@ -18,9 +24,11 @@ import { parseCsv } from "../state-legislative-roster";
  *   Senate districts (A, C, ... S), which were not on the 2024 ballot.
  *
  * Senate districts are letters, as in the roster. Party codes include NON
- * (nonpartisan) and UND (undeclared); write-ins appear only in 2022.
+ * (nonpartisan) and UND (undeclared); write-ins appear only in 2022, since
+ * the precinct files leave them out.
  */
 const SOURCES: readonly StateGeneralSource[] = [
+  { id: "ak-2026-general-enr-by-precinct-csv", url: "https://www.elections.alaska.gov/enr/26GENR/results/GA_ENR_Precinct_State_of_Alaska.csv", path: "data/source/rapid/state-general/ak/2026-general-enr-by-precinct.csv", cycleYear: 2026, electionDate: "2026-11-03", note: "40 House and 10 odd-lettered Senate contests, first-choice totals." },
   { id: "ak-2024-general-enr-by-precinct-csv", url: "https://www.elections.alaska.gov/results/24GENR/ENRbyPrecinct.csv", path: "data/source/rapid/state-general/ak/2024-general-enr-by-precinct.csv", cycleYear: 2024, electionDate: "2024-11-05", note: "40 House and 10 even-lettered Senate contests, first-choice totals." },
   { id: "ak-2022-general-summary-xml", url: "https://elections.alaska.gov/results/22GENR/ElectionSummaryReportRPT.xml", path: "data/source/rapid/state-general/ak/2022-general-summary.xml", cycleYear: 2022, electionDate: "2022-11-08", note: "Read only for the 10 odd-lettered Senate contests, first-choice totals." },
 ];
@@ -72,7 +80,7 @@ export const ALASKA_GENERAL: StateGeneralAdapter = {
   stateCode: "AK",
   authority: "Alaska Division of Elections, official general election results (first-choice totals)",
   sources: SOURCES,
-  expectedContests: { "ak-2024-general-enr-by-precinct-csv": 50, "ak-2022-general-summary-xml": 10 },
+  expectedContests: { "ak-2026-general-enr-by-precinct-csv": 50, "ak-2024-general-enr-by-precinct-csv": 50, "ak-2022-general-summary-xml": 10 },
   // Dispatch on the file format, so a later ENRbyPrecinct.csv parses like 2024 without a code change.
   parse: (bytes, source) => source.path.endsWith(".csv") ? parse2024(bytes) : source.path.endsWith(".xml") ? parse2022(bytes) : fail(`FORMAT_UNKNOWN:${source.id}`),
 };

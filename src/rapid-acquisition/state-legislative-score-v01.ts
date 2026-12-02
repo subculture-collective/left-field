@@ -23,11 +23,17 @@ import { readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber
  * unscored with the reason, never imputed.
  *
  * Returns can be retained before Open States seats the winners. When a
- * seat's contest was held after the roster snapshot and the roster's holder
- * did not finish in the winning places, the roster is stale for that seat:
+ * seat's contest was held after the roster snapshot, or within the seating
+ * window before it (most legislatures seat their members in December or
+ * January), and the roster's holder did not finish in the winning places,
+ * the roster is stale for that seat:
  * it is carried as `roster_predates_contest` rather than scoring the outgoing
  * holder on their successor's race.
  */
+/** Days after a contest in which a roster snapshot may still list the outgoing holder. */
+const ROSTER_SEATING_WINDOW_DAYS = 120;
+/** The first date on which a roster snapshot is read as seating the winners of a contest held on `electionDate`. */
+const rosterCurrentFrom = (electionDate: string): string => new Date(Date.parse(`${electionDate}T00:00:00Z`) + ROSTER_SEATING_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
 export type StateLegislativeScoreStatus = "scored" | "state_not_covered" | "no_contest_for_district" | "no_major_party_in_contest" | "holder_party_not_scored" | "roster_predates_contest";
 
 export interface StateLegislativeScoreV01Row {
@@ -180,7 +186,7 @@ export function buildStateLegislativeScoreV01Projection(root = process.cwd(), lo
       const named = contest.candidates.filter((candidate) => { const tokens = familyToken(candidate.name).split(" "); return !candidate.writeIn && family.length > 0 && family.every((part) => tokens.includes(part)) && (given === "" || tokens.includes(given) || tokens[0]?.[0] === given[0]); });
       return named.length === 1 ? named[0]! : null;
     };
-    // The holder is among the contest's `seats` highest named candidates. Used only for contests held after the roster snapshot.
+    // The holder is among the contest's `seats` highest named candidates. Used only for contests the roster may predate.
     const holderWon = (contest: StateGeneralContest): boolean => {
       const line = holderLine(contest);
       return line !== null && contest.candidates.filter((candidate) => !candidate.writeIn).slice(0, contest.seats).includes(line);
@@ -204,7 +210,7 @@ export function buildStateLegislativeScoreV01Projection(root = process.cwd(), lo
     if (!covered.has(seat.stateCode)) return unscored("state_not_covered", null, caucus);
     const contest = contestFor(seat);
     if (!contest) return unscored("no_contest_for_district", null, caucus);
-    if (byteCompare(contest.electionDate, roster.snapshotDate) > 0 && !holderWon(contest)) return unscored("roster_predates_contest", contest, caucus);
+    if (byteCompare(rosterCurrentFrom(contest.electionDate), roster.snapshotDate) > 0 && !holderWon(contest)) return unscored("roster_predates_contest", contest, caucus);
     if (contest.democraticMarginPercentagePoints === null) return unscored("no_major_party_in_contest", contest, caucus);
     if (caucus === null) return unscored("holder_party_not_scored", contest, null);
     const stateContestation = caucus === "Republican" ? contestation.get(seat.stateCode) ?? null : null;

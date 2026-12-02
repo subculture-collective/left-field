@@ -10,11 +10,16 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * row built from SUM formulas. The adapter re-sums the municipality rows and
  * fails if the cached total disagrees. "Blank" and "TBC"/"TBD" columns are
  * ballot accounting; an "Others" column holds write-ins. Both chambers serve
- * two-year terms.
+ * two-year terms. The 2026 workbooks (same publisher, "FINAL" tabulations,
+ * same block layout, sheets "State Senate" and "Sheet1") need a browser
+ * User-Agent; the site answers 403 without one.
  */
+const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const SOURCES: readonly (StateGeneralSource & { sheet: string; chamber: "upper" | "lower" })[] = [
   { id: "me-2024-general-state-senator-workbook", url: "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/State-20Senator-20FINAL.xlsx", path: "data/source/rapid/state-general/me/2024-general-state-senator.xlsx", cycleYear: 2024, electionDate: "2024-11-05", note: "35 Senate contests.", sheet: "State Senator", chamber: "upper" },
   { id: "me-2024-general-representative-workbook", url: "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/Rep-20to-20the-20Legislature-20FINAL-20--20Corrected.xlsx", path: "data/source/rapid/state-general/me/2024-general-representative.xlsx", cycleYear: 2024, electionDate: "2024-11-05", note: "151 House contests (corrected file).", sheet: "Rep to the Legislature", chamber: "lower" },
+  { id: "me-2026-general-state-senator-workbook", url: "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/State%20Senate%20-%20FINAL.xlsx", path: "data/source/rapid/state-general/me/2026-general-state-senator.xlsx", cycleYear: 2026, electionDate: "2026-11-03", note: "35 Senate contests (FINAL tabulation).", userAgent: BROWSER, sheet: "State Senate", chamber: "upper" },
+  { id: "me-2026-general-representative-workbook", url: "https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/Representative%20to%20the%20Legislature%20-%20FINAL.xlsx", path: "data/source/rapid/state-general/me/2026-general-representative.xlsx", cycleYear: 2026, electionDate: "2026-11-03", note: "151 House contests (FINAL tabulation).", userAgent: BROWSER, sheet: "Sheet1", chamber: "lower" },
 ];
 
 const ACCOUNTING = new Set(["blank", "blanks", "tbc", "tbd", ""]);
@@ -70,7 +75,7 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
 export const MAINE_GENERAL: StateGeneralAdapter = {
   stateCode: "ME",
   authority: "Maine Secretary of State, 2024 general election tabulations",
-  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note }) => ({ id, url, path, cycleYear, electionDate, note })),
-  expectedContests: { "me-2024-general-state-senator-workbook": 35, "me-2024-general-representative-workbook": 151 },
+  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note, userAgent }) => ({ id, url, path, cycleYear, electionDate, note, ...(userAgent ? { userAgent } : {}) })),
+  expectedContests: { "me-2024-general-state-senator-workbook": 35, "me-2024-general-representative-workbook": 151, "me-2026-general-state-senator-workbook": 35, "me-2026-general-representative-workbook": 151 },
   parse,
 };

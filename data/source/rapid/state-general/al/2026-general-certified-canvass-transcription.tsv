@@ -1,0 +1,334 @@
+page	chamber	district	party	candidate	write_in	votes
+39	upper	1	R	Tim Melson	no	36690
+39	upper	1		Write-In	yes	1294
+39	upper	2	D	Rudolph Valentino Drake	no	34733
+39	upper	2	R	John Roberts	no	27177
+39	upper	2		Write-In	yes	173
+41	upper	3	D	John Dickey	no	19479
+41	upper	3	R	Arthur Orr	no	30711
+41	upper	3		Write-In	yes	28
+41	upper	4	R	Garlan Gudger	no	36715
+41	upper	4		Write-In	yes	595
+41	upper	5	R	Matt Woods	no	36015
+41	upper	5		Write-In	yes	471
+43	upper	6	D	Bobby Martin	no	16104
+43	upper	6	R	Larry Stutts	no	27365
+43	upper	6		Write-In	yes	75
+43	upper	7	D	Jared Sluss	no	30394
+43	upper	7	R	Sam Givhan	no	29748
+43	upper	7		Write-In	yes	37
+45	upper	8	D	Katie Kramer	no	16574
+45	upper	8	R	Steve Livingston	no	32208
+45	upper	8		Write-In	yes	46
+45	upper	9	R	Wes Kitchens	no	33480
+45	upper	9		Write-In	yes	1083
+47	upper	10	R	Andrew Jones	no	20320
+47	upper	10	I	Jesse Battles	no	20392
+47	upper	10		Write-In	yes	176
+47	upper	11	D	Donald J. Mottern	no	16973
+47	upper	11	R	Lance Bell	no	31282
+47	upper	11		Write-In	yes	32
+47	upper	12	R	Keith Kelley	no	28032
+47	upper	12		Write-In	yes	1093
+49	upper	13	D	Jamie Forsyth	no	16263
+49	upper	13	R	Randy Price	no	30629
+49	upper	13		Write-In	yes	54
+49	upper	14	D	Mandie Ledkins	no	18590
+49	upper	14	R	April Weaver	no	28405
+49	upper	14		Write-In	yes	35
+51	upper	15	R	Scott Ortis	no	38430
+51	upper	15		Write-In	yes	1430
+51	upper	16	D	Spencer Stone	no	25172
+51	upper	16	R	J. T. "Jabo" Waggoner	no	29218
+51	upper	16		Write-In	yes	63
+51	upper	17	R	Shay Shelnutt	no	37548
+51	upper	17		Write-In	yes	892
+53	upper	18	D	Rodger M. Smitherman	no	39708
+53	upper	18		Write-In	yes	279
+53	upper	19	D	Merika Coleman	no	39018
+53	upper	19		Write-In	yes	484
+53	upper	20	D	Linda Coleman-Madison	no	41443
+53	upper	20		Write-In	yes	277
+55	upper	21	R	Gerald Allen	no	19201
+55	upper	21	I	Jodie Woodrow Minor, Jr.	no	13060
+55	upper	21		Write-In	yes	196
+55	upper	22	D	Ashley Sharpe	no	11438
+55	upper	22	R	Terry L. Waters	no	30344
+55	upper	22		Write-In	yes	28
+57	upper	23	D	Robert Stewart	no	34706
+57	upper	23	R	Thayer "Bear" Havard Spencer	no	20920
+57	upper	23		Write-In	yes	69
+57	upper	24	D	Bobby Singleton	no	36401
+57	upper	24		Write-In	yes	651
+59	upper	25	D	Phadra Carson Foster	no	25195
+59	upper	25	R	Will Barfoot	no	32457
+59	upper	25		Write-In	yes	44
+59	upper	26	D	Kirk Hatcher	no	40641
+59	upper	26		Write-In	yes	361
+59	upper	27	R	Jay Hovey	no	30375
+59	upper	27		Write-In	yes	1235
+61	upper	28	D	Billy Beasley	no	26678
+61	upper	28	R	Brent Comer	no	15703
+61	upper	28		Write-In	yes	26
+61	upper	29	R	Donnie Chesteen	no	34629
+61	upper	29		Write-In	yes	864
+61	upper	30	R	Clyde Chambliss, Jr.	no	29510
+61	upper	30		Write-In	yes	841
+63	upper	31	R	Josh Carnley	no	30854
+63	upper	31		Write-In	yes	565
+63	upper	32	D	Janet Appleby	no	17209
+63	upper	32	R	Chris Elliott	no	42098
+63	upper	32		Write-In	yes	52
+63	upper	33	D	Vivian Davis Figures	no	33635
+63	upper	33		Write-In	yes	714
+65	upper	34	R	Rusty Glover	no	26969
+65	upper	34		Write-In	yes	1158
+65	upper	35	R	David Sessions	no	28065
+65	upper	35		Write-In	yes	1130
+67	lower	1	R	Maurice McCaney	no	10500
+67	lower	1		Write-In	yes	366
+67	lower	2	D	Rick Pressnell	no	4724
+67	lower	2	R	Ben Harrison	no	12784
+67	lower	2		Write-In	yes	30
+67	lower	3	R	Kerry Bubba Underwood	no	8546
+67	lower	3		Write-In	yes	401
+69	lower	4	D	Hanu Karlapalem	no	7594
+69	lower	4	R	Parker Duncan Moore	no	11064
+69	lower	4		Write-In	yes	20
+69	lower	5	D	Jessie Barcala	no	7434
+69	lower	5	R	Danny F. Crawford	no	12668
+69	lower	5		Write-In	yes	18
+71	lower	6	R	Andy Whitt	no	12484
+71	lower	6		Write-In	yes	846
+71	lower	7	R	Ernie Yarbrough	no	8283
+71	lower	7	I	Trent Ford	no	1648
+71	lower	7	I	Angelo "Doc" Mancuso	no	2161
+71	lower	7		Write-In	yes	26
+73	lower	8	D	Janine Maria Jordan	no	6028
+73	lower	8	R	Patrick Johnson	no	6630
+73	lower	8		Write-In	yes	2
+73	lower	9	R	Scott Stadthagen	no	11218
+73	lower	9		Write-In	yes	181
+75	lower	10	D	Marilyn Lands	no	12372
+75	lower	10	R	Aaron Thomas	no	8165
+75	lower	10		Write-In	yes	18
+75	lower	11	R	Heath Allbright	no	12429
+75	lower	11		Write-In	yes	140
+75	lower	12	R	Cindy Myrex	no	12288
+75	lower	12		Write-In	yes	229
+77	lower	13	R	Mike Elliott	no	11572
+77	lower	13		Write-In	yes	167
+77	lower	14	R	Tim R. Wadsworth	no	12751
+77	lower	14		Write-In	yes	112
+77	lower	15	D	Nell Brown	no	11071
+77	lower	15	R	Leigh Hulsey	no	10527
+77	lower	15		Write-In	yes	11
+79	lower	16	D	Christian Martin	no	2598
+79	lower	16	R	Bryan Brinyark	no	12587
+79	lower	16		Write-In	yes	11
+79	lower	17	R	Phil Segraves	no	12152
+79	lower	17		Write-In	yes	124
+79	lower	18	R	Jamie Kiel	no	10217
+79	lower	18		Write-In	yes	179
+81	lower	19	D	Laura Hall	no	14530
+81	lower	19	R	Donald Barnes	no	4126
+81	lower	19		Write-In	yes	9
+81	lower	20	D	James Linderholm	no	10201
+81	lower	20	R	James Lomax	no	13433
+81	lower	20		Write-In	yes	37
+83	lower	21	D	Forrest Satterfield	no	11854
+83	lower	21	R	Rex Reynolds	no	12508
+83	lower	21		Write-In	yes	14
+83	lower	22	R	Ritchie Whorton	no	14891
+83	lower	22		Write-In	yes	604
+85	lower	23	R	Mike Kirkland	no	10855
+85	lower	23		Write-In	yes	180
+85	lower	24	R	Nathaniel Ledbetter	no	11042
+85	lower	24		Write-In	yes	364
+87	lower	25	D	Allison T Montgomery	no	12505
+87	lower	25	R	Phillip K. Rigsby	no	10949
+87	lower	25		Write-In	yes	15
+87	lower	26	R	Brock Colvin	no	8366
+87	lower	26		Write-In	yes	200
+89	lower	27	R	Jeana Ross	no	13499
+89	lower	27		Write-In	yes	222
+89	lower	28	D	Robert Louis Hunter	no	6301
+89	lower	28	R	Mack N Butler	no	6588
+89	lower	28		Write-In	yes	23
+91	lower	29	R	Mark A. Gidley	no	12386
+91	lower	29		Write-In	yes	209
+91	lower	30	R	Craig Lipscomb	no	12553
+91	lower	30		Write-In	yes	205
+91	lower	31	R	Troy B. Stubbs	no	11789
+91	lower	31		Write-In	yes	281
+93	lower	32	D	Debra D Foster	no	8150
+93	lower	32	R	Joey Callahan	no	3882
+93	lower	32		Write-In	yes	24
+93	lower	33	R	Ben Robbins	no	9162
+93	lower	33		Write-In	yes	253
+93	lower	34	R	David Standridge	no	12143
+93	lower	34		Write-In	yes	171
+95	lower	35	R	Steve Hurst	no	9584
+95	lower	35	I	Joseph Cleveland	no	2010
+95	lower	35		Write-In	yes	79
+95	lower	36	R	Randy Wood	no	11908
+95	lower	36		Write-In	yes	296
+97	lower	37	D	Michelle French	no	6046
+97	lower	37	R	Jeff Monroe	no	12026
+97	lower	37		Write-In	yes	14
+97	lower	38	D	Hazel Floyd	no	5342
+97	lower	38	R	Kristin Nelson	no	9423
+97	lower	38		Write-In	yes	16
+99	lower	39	R	Ginny Shaver	no	11301
+99	lower	39		Write-In	yes	216
+99	lower	40	D	Pam Howard	no	3811
+99	lower	40	R	Chad Robertson	no	9669
+99	lower	40		Write-In	yes	13
+101	lower	41	D	David J. A. Morgan	no	7099
+101	lower	41	R	Corley Ellis	no	11665
+101	lower	41		Write-In	yes	14
+101	lower	42	R	Van Smith	no	12394
+101	lower	42		Write-In	yes	182
+103	lower	43	D	Taylor Cook	no	7474
+103	lower	43	R	Arnold Mooney	no	12551
+103	lower	43		Write-In	yes	17
+103	lower	44	R	Danny Garrett	no	11213
+103	lower	44		Write-In	yes	593
+105	lower	45	D	Toni Kornegay Vaughn	no	6823
+105	lower	45	R	Susan DuBose	no	11833
+105	lower	45		Write-In	yes	11
+105	lower	46	R	David L. Faulkner	no	12434
+105	lower	46		Write-In	yes	491
+107	lower	47	D	Jim Toomey	no	7901
+107	lower	47	R	Mike Shaw	no	8274
+107	lower	47		Write-In	yes	5
+107	lower	48	R	Lloyd Peeples	no	13443
+107	lower	48		Write-In	yes	436
+107	lower	49	R	Russell Bedsole	no	10760
+107	lower	49		Write-In	yes	442
+109	lower	50	D	Alan Thomas	no	5240
+109	lower	50	R	Bill Morris	no	11814
+109	lower	50		Write-In	yes	18
+109	lower	51	R	Allen Treadaway	no	12705
+109	lower	51		Write-In	yes	310
+109	lower	52	D	GiGi Hayes	no	13395
+109	lower	52		Write-In	yes	141
+111	lower	53	D	Anthony Daniels	no	9899
+111	lower	53		Write-In	yes	133
+111	lower	54	D	Neil Rafferty	no	13771
+111	lower	54		Write-In	yes	85
+111	lower	55	D	Travis Hendrix	no	14209
+111	lower	55		Write-In	yes	121
+113	lower	56	D	Ontario J Tillman	no	13278
+113	lower	56		Write-In	yes	115
+113	lower	57	D	Patrick Sellers	no	13649
+113	lower	57		Write-In	yes	136
+113	lower	58	D	Rolanda Hollis	no	13304
+113	lower	58		Write-In	yes	75
+115	lower	59	D	Mary Moore	no	12724
+115	lower	59		Write-In	yes	57
+115	lower	60	D	Alicia Escott Lumpkin	no	13983
+115	lower	60		Write-In	yes	183
+115	lower	61	R	Ron Bolton	no	10648
+115	lower	61		Write-In	yes	380
+117	lower	62	R	Bill Lamb	no	8998
+117	lower	62		Write-In	yes	424
+117	lower	63	D	Judith Taylor	no	4452
+117	lower	63	R	Norman Crow	no	5264
+117	lower	63		Write-In	yes	12
+117	lower	64	R	Donna Givens	no	12477
+117	lower	64		Write-In	yes	276
+119	lower	65	R	John Knapp	no	9189
+119	lower	65	I	Elaine Beech	no	6385
+119	lower	65		Write-In	yes	63
+119	lower	66	R	Alan Baker	no	11220
+119	lower	66		Write-In	yes	175
+119	lower	67	D	Prince Chestnut	no	13485
+119	lower	67		Write-In	yes	165
+121	lower	68	D	Thomas E "Action" Jackson	no	11962
+121	lower	68	R	Fred Kelley	no	8352
+121	lower	68		Write-In	yes	28
+121	lower	69	D	Kelvin J Lawrence	no	12170
+121	lower	69	R	Josh Pendergrass	no	6974
+121	lower	69		Write-In	yes	62
+123	lower	70	D	Christopher John England	no	9985
+123	lower	70	R	Ian M. Chwatuk	no	2272
+123	lower	70		Write-In	yes	6
+123	lower	71	D	Artis "A. J." McCampbell	no	11322
+123	lower	71		Write-In	yes	181
+125	lower	72	D	Curtis L Travis	no	13047
+125	lower	72		Write-In	yes	266
+125	lower	73	R	Kenneth Paschal	no	10556
+125	lower	73		Write-In	yes	727
+125	lower	74	D	Jasmyne Crimiel	no	12271
+125	lower	74	R	Alva Lambert	no	4319
+125	lower	74		Write-In	yes	14
+127	lower	75	D	Tisha Dickson Nickson	no	9044
+127	lower	75	R	Reed Ingram	no	11888
+127	lower	75		Write-In	yes	9
+127	lower	76	D	Patrice "Penni" McClammy	no	13676
+127	lower	76		Write-In	yes	89
+129	lower	77	D	Tashina Morris	no	11109
+129	lower	77		Write-In	yes	103
+129	lower	78	D	Kenyatte Hassell	no	12036
+129	lower	78		Write-In	yes	125
+129	lower	79	R	Joe Lovvorn	no	9247
+129	lower	79		Write-In	yes	433
+131	lower	80	D	Manfred Malone	no	5093
+131	lower	80	R	Chris Blackshear	no	7740
+131	lower	80		Write-In	yes	7
+131	lower	81	R	Ed Oliver	no	12139
+131	lower	81		Write-In	yes	260
+133	lower	82	D	Pebblin W. Warren	no	8991
+133	lower	82	R	Kinsley Hammons	no	2730
+133	lower	82		Write-In	yes	22
+133	lower	83	D	Jeremy A. Gray	no	9910
+133	lower	83		Write-In	yes	278
+135	lower	84	D	Berry Forte	no	10423
+135	lower	84		Write-In	yes	286
+135	lower	85	D	Aristotle Onassis Kirkland	no	6143
+135	lower	85	R	Rick Rehm	no	7523
+135	lower	85		Write-In	yes	8
+137	lower	86	R	Paul Lee	no	10912
+137	lower	86		Write-In	yes	282
+137	lower	87	R	Jeff Sorrells	no	14000
+137	lower	87		Write-In	yes	191
+137	lower	88	R	Jerry Starnes	no	10423
+137	lower	88		Write-In	yes	383
+139	lower	89	R	Marcus B. Paramore	no	8349
+139	lower	89		Write-In	yes	206
+139	lower	90	R	Chris Sells	no	11172
+139	lower	90		Write-In	yes	139
+139	lower	91	R	Jody Linton	no	10427
+139	lower	91		Write-In	yes	221
+141	lower	92	R	Matthew Hammett	no	11206
+141	lower	92		Write-In	yes	110
+141	lower	93	R	Steve Clouse	no	10274
+141	lower	93		Write-In	yes	316
+141	lower	94	R	Jennifer Fidler	no	15675
+141	lower	94		Write-In	yes	284
+143	lower	95	R	Frances Holk-Jones	no	15884
+143	lower	95		Write-In	yes	405
+143	lower	96	D	Terri Osborne	no	6436
+143	lower	96	R	Danielle Duggar	no	11510
+143	lower	96		Write-In	yes	34
+143	lower	97	D	Adline C. Clarke	no	10319
+143	lower	97		Write-In	yes	226
+145	lower	98	D	Napoleon Bracy, Jr.	no	10178
+145	lower	98		Write-In	yes	266
+145	lower	99	D	Sam Jones	no	11814
+145	lower	99	R	Charlie Watts	no	3949
+145	lower	99		Write-In	yes	17
+145	lower	100	R	Mark Shirey	no	10428
+145	lower	100		Write-In	yes	406
+147	lower	101	D	Joan Friedlander	no	5726
+147	lower	101	R	Chris Pringle	no	8171
+147	lower	101		Write-In	yes	11
+147	lower	102	R	Shane Stringer	no	10318
+147	lower	102		Write-In	yes	202
+149	lower	103	D	Barbara Drummond	no	9065
+149	lower	103		Write-In	yes	181
+149	lower	104	R	Margie Wilcox	no	8999
+149	lower	104		Write-In	yes	547
+149	lower	105	R	Chip Brown	no	10762
+149	lower	105		Write-In	yes	214

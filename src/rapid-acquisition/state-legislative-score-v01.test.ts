@@ -16,12 +16,13 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 438, noMajorPartyInContest: 58, partyMismatches: 8, holderPartyNotScored: 17 });
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 362, noMajorPartyInContest: 40, partyMismatches: 6, holderPartyNotScored: 10, rosterPredatesContest: 787 });
     expect(value.summary.scored).toBeGreaterThan(6000);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
     expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0)).toBe(value.summary.seats);
     const ga = value.rows.filter((row) => row.stateCode === "GA");
-    expect(ga.every((row) => row.status === "scored" && row.nextElectionYear === 2026 && row.baselineCycleYear === 2024)).toBe(true);
+    // Georgia's 2026 canvass is retained; holders who did not win it wait for the roster to seat their successors.
+    expect(ga.every((row) => (row.status === "scored" || row.status === "roster_predates_contest") && row.nextElectionYear === 2028 && row.baselineCycleYear === 2026)).toBe(true);
     const vaHouse = value.rows.filter((row) => row.stateCode === "VA" && row.chamber === "lower");
     expect(vaHouse.every((row) => row.baselineCycleYear === 2025 && row.nextElectionYear === 2027)).toBe(true);
     const vaSenate = value.rows.filter((row) => row.stateCode === "VA" && row.chamber === "upper");
@@ -38,7 +39,7 @@ describe("state-legislative score v0.1", () => {
     const positions = new Map<string, string[]>();
     for (const row of waHouse) positions.set(row.district, [...(positions.get(row.district) ?? []), row.baselineContestId!]);
     expect([...positions.values()].every((ids) => ids.length === 2 && new Set(ids).size === 2)).toBe(true);
-    expect(value.rows.filter((row) => row.status === "holder_party_not_scored" && row.stateCode === "NC").map((row) => row.incumbentParty)).toEqual(["Independent", "Independent"]);
+    expect(value.rows.filter((row) => row.status === "holder_party_not_scored").every((row) => row.incumbentParty !== "Democratic" && row.incumbentParty !== "Republican")).toBe(true);
     // Florida leaves unopposed races off the ballot: those seats have no contest and stay unscored rather than inferred.
     const florida = value.rows.filter((row) => row.stateCode === "FL" && row.status === "no_contest_for_district");
     expect(florida).toHaveLength(24);
@@ -52,15 +53,15 @@ describe("state-legislative score v0.1", () => {
     expect([...wvByDistrict.values()].every((ids) => new Set(ids).size === ids.length)).toBe(true);
     // Utah's 2022 Senate canvass is a scanned PDF, so senators elected that year have no contest.
     expect(value.rows.filter((row) => row.stateCode === "UT" && row.status === "no_contest_for_district").every((row) => row.chamber === "upper")).toBe(true);
-    expect(value.rows.filter((row) => row.stateCode === "ID" && row.chamber === "lower").every((row) => row.status === "scored" && /^\d+[AB]$/.test(row.district))).toBe(true);
+    expect(value.rows.filter((row) => row.stateCode === "ID" && row.chamber === "lower").every((row) => (row.status === "scored" || row.status === "roster_predates_contest") && /^\d+[AB]$/.test(row.district))).toBe(true);
     // Holders whose roster caucus differs from the line they won on are flagged, not re-scored.
-    expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CA", "4", "Republican", "Democratic"], ["FL", "64", "Republican", "DEM"], ["HI", "14", "Republican", "D"], ["OR", "32", "Democratic", "R"], ["SC", "57", "Republican", "DEM"], ["SD", "27", "Republican", "DEM"]]);
+    expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CA", "4", "Republican", "Democratic"], ["CT", "31", "Democratic", "Republican"], ["FL", "64", "Republican", "DEM"], ["OR", "32", "Democratic", "R"]]);
     // A contest with no Democratic or Republican candidate has no margin.
     expect(value.rows.filter((row) => row.status === "no_major_party_in_contest").every((row) => row.ownRaceDemocraticMargin === null)).toBe(true);
     // New Jersey Assembly districts elect two members from one contest; both holders share it.
     const njAssembly = value.rows.filter((row) => row.stateCode === "NJ" && row.chamber === "lower");
     expect(njAssembly.every((row) => row.status === "scored" && row.baselineSeats === 2 && row.nextElectionYear === 2027)).toBe(true);
-    const other = value.rows.find((row) => row.stateCode === "NE");
+    const other = value.rows.find((row) => row.stateCode === "NE" && row.status !== "roster_predates_contest");
     expect(other).toMatchObject({ status: "no_major_party_in_contest", score: null, route: null, drivers: [] });
   });
 

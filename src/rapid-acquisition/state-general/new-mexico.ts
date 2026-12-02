@@ -16,12 +16,20 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * general file skips that district. Districts read "DISTRICT 40"; party is
  * the published party name (Democrat, Republican, Libertarian, Independent).
  * The service publishes no write-in lines for these contests.
+ *
+ * The 2026 general (election 2917, certified by the State Canvassing Board on
+ * November 24, 2026, with no automatic recounts) elected all 70 House
+ * districts. No Senate seat was regularly up; Senate District 33 filled the
+ * unexpired term of a senator who resigned in 2025, so that file's one
+ * contest is a special general.
  */
 const SERVICE = "https://nmresultswebservice.azurewebsites.us/NMResultsAjax.svc/GetMapDataArchive";
-const SOURCES: readonly (StateGeneralSource & { chamber: "upper" | "lower"; race: string; skip: readonly string[]; only?: readonly string[] })[] = [
+const SOURCES: readonly (StateGeneralSource & { chamber: "upper" | "lower"; race: string; skip: readonly string[]; only?: readonly string[]; special?: true })[] = [
   { id: "nm-2024-general-senate-results-json", url: `${SERVICE}?type=LGX&category=SW&raceID=0&osn=233&county=0&party=0&electionID=2882`, path: "data/source/rapid/state-general/nm/2024-general-senate-results.json", cycleYear: 2024, electionDate: "2024-11-05", note: "42 Senate contests.", chamber: "upper", race: "State Senator", skip: [] },
   { id: "nm-2024-general-house-results-json", url: `${SERVICE}?type=LGX&category=SW&raceID=0&osn=234&county=0&party=0&electionID=2882`, path: "data/source/rapid/state-general/nm/2024-general-house-results.json", cycleYear: 2024, electionDate: "2024-11-05", note: "69 House contests; District 57 is read from the recount.", chamber: "lower", race: "State Representative", skip: ["57"] },
   { id: "nm-2024-general-recount-house-results-json", url: `${SERVICE}?type=LGX&category=SW&raceID=0&osn=234&county=0&party=0&electionID=2886`, path: "data/source/rapid/state-general/nm/2024-general-recount-house-results.json", cycleYear: 2024, electionDate: "2024-11-05", note: "Automatic recount of House District 57, certified 2024-12-03.", chamber: "lower", race: "State Representative", skip: [], only: ["57"] },
+  { id: "nm-2026-general-senate-results-json", url: `${SERVICE}?type=LGX&category=SW&raceID=0&osn=233&county=0&party=0&electionID=2917`, path: "data/source/rapid/state-general/nm/2026-general-senate-results.json", cycleYear: 2026, electionDate: "2026-11-03", note: "1 Senate contest: the District 33 special general for an unexpired term. No Senate seat was regularly up.", chamber: "upper", race: "State Senator", skip: [], special: true },
+  { id: "nm-2026-general-house-results-json", url: `${SERVICE}?type=LGX&category=SW&raceID=0&osn=234&county=0&party=0&electionID=2917`, path: "data/source/rapid/state-general/nm/2026-general-house-results.json", cycleYear: 2026, electionDate: "2026-11-03", note: "70 House contests.", chamber: "lower", race: "State Representative", skip: [] },
 ];
 
 type Row = Readonly<{ AreaNum: string; RaceName: string; VoteFor: number; calcCandidate: string; PartyName: string; calcCandidateVotes: string; PrecinctsReporting: number; TotalPrecincts: number }>;
@@ -46,13 +54,13 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
     entry.candidates.push({ name: row.calcCandidate.replace(/\s+/g, " ").trim(), rawParty: row.PartyName.trim(), votes: integer(row.calcCandidateVotes) });
     contests.set(key, entry);
   }
-  return [...contests.entries()].map(([district, entry]) => ({ chamber: spec.chamber, district, seats: entry.seats, candidates: entry.candidates }));
+  return [...contests.entries()].map(([district, entry]) => ({ chamber: spec.chamber, district, seats: entry.seats, ...(spec.special ? { electionKind: "special_general" as const } : {}), candidates: entry.candidates }));
 }
 
 export const NEW_MEXICO_GENERAL: StateGeneralAdapter = {
   stateCode: "NM",
   authority: "New Mexico Secretary of State, official election results",
   sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note }) => ({ id, url, path, cycleYear, electionDate, note })),
-  expectedContests: { "nm-2024-general-senate-results-json": 42, "nm-2024-general-house-results-json": 69, "nm-2024-general-recount-house-results-json": 1 },
+  expectedContests: { "nm-2024-general-senate-results-json": 42, "nm-2024-general-house-results-json": 69, "nm-2024-general-recount-house-results-json": 1, "nm-2026-general-senate-results-json": 1, "nm-2026-general-house-results-json": 70 },
   parse,
 };

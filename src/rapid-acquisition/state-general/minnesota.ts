@@ -14,9 +14,12 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * four-year terms and was last elected in full in 2022; District 45 also
  * held a special general election on November 5, 2024, which is the only
  * contest in that year's Senate file. Later specials (2025 and 2026) are
- * published as separate election files and are not read here.
+ * published as separate election files and are not read here. All 134 House
+ * districts and all 67 Senate districts were on the November 3, 2026 ballot.
  */
 const SOURCES: readonly (StateGeneralSource & { chamber: "upper" | "lower"; electionKind: "general" | "special_general" })[] = [
+  { id: "mn-2026-general-state-house-txt", url: "https://electionresultsfiles.sos.mn.gov/20261103/LegislativeByDistrict.txt", path: "data/source/rapid/state-general/mn/2026-general-legislative-by-district.txt", cycleYear: 2026, electionDate: "2026-11-03", note: "134 State Representative contests.", chamber: "lower", electionKind: "general" },
+  { id: "mn-2026-general-state-senate-txt", url: "https://electionresultsfiles.sos.mn.gov/20261103/stsenate.txt", path: "data/source/rapid/state-general/mn/2026-general-state-senate.txt", cycleYear: 2026, electionDate: "2026-11-03", note: "67 State Senator contests.", chamber: "upper", electionKind: "general" },
   { id: "mn-2024-general-state-house-txt", url: "https://electionresultsfiles.sos.mn.gov/20241105/LegislativeByDistrict.txt", path: "data/source/rapid/state-general/mn/2024-general-legislative-by-district.txt", cycleYear: 2024, electionDate: "2024-11-05", note: "134 State Representative contests.", chamber: "lower", electionKind: "general" },
   { id: "mn-2024-special-general-state-senate-txt", url: "https://electionresultsfiles.sos.mn.gov/20241105/stsenate.txt", path: "data/source/rapid/state-general/mn/2024-general-state-senate.txt", cycleYear: 2024, electionDate: "2024-11-05", note: "One State Senator special general contest (District 45).", chamber: "upper", electionKind: "special_general" },
   { id: "mn-2022-general-state-senate-txt", url: "https://electionresultsfiles.sos.mn.gov/20221108/stsenate.txt", path: "data/source/rapid/state-general/mn/2022-general-state-senate.txt", cycleYear: 2022, electionDate: "2022-11-08", note: "67 State Senator contests.", chamber: "upper", electionKind: "general" },
@@ -55,6 +58,6 @@ export const MINNESOTA_GENERAL: StateGeneralAdapter = {
   stateCode: "MN",
   authority: "Minnesota Secretary of State, election results files",
   sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note }) => ({ id, url, path, cycleYear, electionDate, note })),
-  expectedContests: { "mn-2024-general-state-house-txt": 134, "mn-2024-special-general-state-senate-txt": 1, "mn-2022-general-state-senate-txt": 67 },
+  expectedContests: { "mn-2026-general-state-house-txt": 134, "mn-2026-general-state-senate-txt": 67, "mn-2024-general-state-house-txt": 134, "mn-2024-special-general-state-senate-txt": 1, "mn-2022-general-state-senate-txt": 67 },
   parse,
 };
