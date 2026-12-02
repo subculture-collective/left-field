@@ -23,8 +23,23 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * contest filled one of its two seats for an unexpired term; it is a
  * separate "unexpired" position so it does not replace the 2022 contest that
  * elected the other Representative.
+ *
+ * 2026: the Secretary of State moved to a new results site (resultsnd.sos.nd.gov, linked from its election
+ * results page as "General Election Official Results - November 3, 2026"); the old site still shows 2024. The
+ * November 3, 2026 general is read from three JSON responses of the new site's own API, each flagged
+ * `isOfficial`: legislative contest results (district and county votes per choice id), the contest list (contest
+ * names, "vote for" counts and candidate names) and the election info (party table). Titles read
+ * "State Senator District 09"; write-ins are still one aggregate "write-in" choice per contest. On the ballot:
+ * the odd-numbered districts (including 9 and 15, back on the regular cycle), plus single-seat "Unexpired
+ * 2-Year Term" House contests in Districts 20, 26 and 42, each a separate "unexpired" position like District
+ * 23's in 2024. House District 41 carries the publisher's recount code 5, "Demand Recount Not Requested".
  */
+const API = "https://api.resultsnd.sos.nd.gov", GENERAL_2026 = "348";
+const RESULTS_2026 = "nd-2026-general-contest-results-json", LIST_2026 = "nd-2026-general-contest-list-json", INFO_2026 = "nd-2026-general-election-info-json";
 const SOURCES: readonly StateGeneralSource[] = [
+  { id: RESULTS_2026, url: `${API}/Contest/GetContestResults?cId=north-dakota&electionID=${GENERAL_2026}&contestType=LEG`, path: "data/source/rapid/state-general/nd/2026-general-contest-results.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Vote totals, flagged official by the publisher: 27 House and 24 Senate contests: odd-numbered districts plus unexpired two-year House terms in Districts 20, 26 and 42." },
+  { id: LIST_2026, url: `${API}/Contest/GetContestSearchList?cid=north-dakota&electionID=${GENERAL_2026}`, path: "data/source/rapid/state-general/nd/2026-general-contest-list.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Same election: contest names, vote-for counts and candidate names for the results' ids." },
+  { id: INFO_2026, url: `${API}/Election/GetElectionInfo?cId=north-dakota&electionID=${GENERAL_2026}`, path: "data/source/rapid/state-general/nd/2026-general-election-info.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Same election: election info with the party table for the candidates' party ids." },
   {
     id: "nd-2024-general-legislative-results-html",
     url: "https://results.sos.nd.gov/ResultsSW.aspx?text=Race&type=LG&map=DIST",
@@ -77,10 +92,46 @@ function parse(bytes: Buffer): RawGeneralContest[] {
   return contests;
 }
 
+type Envelope<T> = { electionID: string; isOfficial: boolean; response: T };
+type Choice = { choiceID: string; totalVotes: number; partyID: string };
+type ResultContest = { totalVotes: number; choices: Choice[]; writeInChoices?: Choice[]; locations?: Record<string, { choices: Choice[]; writeinChoices?: Choice[] }> };
+type ListContest = { contestName: string; contestTypeCode: string; voteFor: number; choices: Record<string, { name: string; partyID: string }> };
+
+function parse2026(bytes: Buffer, readSource: (sourceId: string) => Buffer): RawGeneralContest[] {
+  const results = JSON.parse(bytes.toString("utf8")) as Envelope<{ contests: Record<string, ResultContest> }>;
+  const list = JSON.parse(readSource(LIST_2026).toString("utf8")) as Envelope<{ contests: Record<string, ListContest> }>;
+  const info = JSON.parse(readSource(INFO_2026).toString("utf8")) as Envelope<{ id: string; date: string; parties: Record<string, { partyName: string }> }>;
+  if (results.electionID !== GENERAL_2026 || list.electionID !== GENERAL_2026 || info.response.id !== GENERAL_2026 || !info.response.date.startsWith("2026-11-03")) fail("ELECTION:2026");
+  if (!results.isOfficial || !list.isOfficial || !info.isOfficial) fail("NOT_OFFICIAL:2026");
+  const contests = Object.entries(list.response.contests).flatMap(([contestId, contest]): RawGeneralContest[] => {
+    if (contest.contestTypeCode !== "LEG") return [];
+    const title = contest.contestName.replace(/\s+/g, " ").trim(), match = title.match(/^State (Senator|Representative)( Unexpired 2-Year Term)? District (\w+)$/) ?? fail(`CONTEST_UNRECOGNIZED:${title}`);
+    const chamber = match[1] === "Senator" ? "upper" as const : "lower" as const, unexpired = match[2] !== undefined, district = districtOf(match[3]!), seats = contest.voteFor;
+    if (!Number.isSafeInteger(seats) || seats < 1) fail(`VOTE_FOR:${title}`);
+    const result = results.response.contests[contestId] ?? fail(`RESULTS_MISSING:${title}`);
+    const counties = new Map<string, number>();
+    for (const location of Object.values(result.locations ?? {})) for (const choice of [...location.choices, ...(location.writeinChoices ?? [])]) counties.set(choice.choiceID, (counties.get(choice.choiceID) ?? 0) + choice.totalVotes);
+    const candidates = [...result.choices, ...(result.writeInChoices ?? [])].map((choice) => {
+      const named = contest.choices[choice.choiceID] ?? fail(`CHOICE:${title}:${choice.choiceID}`);
+      if (!Number.isSafeInteger(choice.totalVotes) || choice.totalVotes < 0) fail(`VOTES:${title}:${named.name}`);
+      if (counties.size > 0 && counties.get(choice.choiceID) !== choice.totalVotes) fail(`COUNTY_RECONCILIATION:${title}:${named.name}`);
+      const name = named.name.replace(/\s+/g, " ").trim(), writeIn = /^write-in$/i.test(name);
+      if (writeIn !== (choice.choiceID === "9901")) fail(`WRITE_IN:${title}:${name}`);
+      return { name: writeIn ? "Write-in" : name, rawParty: writeIn ? "" : info.response.parties[named.partyID]?.partyName ?? fail(`PARTY:${title}:${name}`), votes: choice.totalVotes, writeIn };
+    });
+    if (candidates.length === 0 || candidates.length !== Object.keys(contest.choices).length) fail(`CHOICE_COUNT:${title}`);
+    if (candidates.reduce((sum, candidate) => sum + candidate.votes, 0) !== result.totalVotes) fail(`TOTAL_MISMATCH:${title}`);
+    const partial = chamber === "lower" && unexpired && seats === 1 && /^\d+$/.test(district);
+    return [{ chamber, district, seats, ...(partial ? { position: "unexpired" } : {}), candidates }];
+  });
+  if (contests.length !== Object.keys(results.response.contests).length) fail("CONTEST_COUNT:2026");
+  return contests;
+}
+
 export const NORTH_DAKOTA_GENERAL: StateGeneralAdapter = {
   stateCode: "ND",
-  authority: "North Dakota Secretary of State, official election results",
+  authority: "North Dakota Secretary of State, official election results (results.sos.nd.gov through 2024, resultsnd.sos.nd.gov from 2026)",
   sources: SOURCES,
-  expectedContests: { "nd-2024-general-legislative-results-html": 52, "nd-2022-general-legislative-results-html": 67 },
-  parse: (bytes) => parse(bytes),
+  expectedContests: { [RESULTS_2026]: 51, [LIST_2026]: 0, [INFO_2026]: 0, "nd-2024-general-legislative-results-html": 52, "nd-2022-general-legislative-results-html": 67 },
+  parse: (bytes, source, readSource) => source.id === RESULTS_2026 ? parse2026(bytes, readSource) : source.id === LIST_2026 || source.id === INFO_2026 ? [] : parse(bytes),
 };

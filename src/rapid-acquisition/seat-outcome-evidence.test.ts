@@ -29,7 +29,8 @@ describe("roster successors", () => {
     expect(value.size).toBe(snapshot.rows.length);
     const changed = [...value.entries()].filter(([, successor]) => successor !== null);
     expect(changed.length).toBeLessThan(40);
-    expect(changed.every(([seatId]) => seatId.startsWith("seat_house_") || seatId.startsWith("seat_senate_"))).toBe(true);
+    // Nevada seats its legislators the day after the election, so its roster changes first.
+    expect(changed.every(([seatId]) => seatId.startsWith("seat_house_") || seatId.startsWith("seat_senate_") || seatId.startsWith("seat_state_nv_"))).toBe(true);
   });
 
   it("pairs a departed holder in a multi-member district with the arriving one", () => {

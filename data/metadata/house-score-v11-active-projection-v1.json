@@ -13,11 +13,11 @@
   "parents": [
     {
       "id": "house-score-v10-active-projection-v1",
-      "packageSha256": "cb90bfce215172f652d773f5888503575c092e99e6a98b3735f6c872328a1e0e"
+      "packageSha256": "ed757ca891b0e60081c259efb34d0da4557f14a76a2f9b889626c0d86718f0f4"
     },
     {
       "id": "house-incumbent-candidacy-v1",
-      "packageSha256": "b1e64749f79e5d82677dac7d6085d2ddf09bcf824d9bd1deb69f2c937d9b5639"
+      "packageSha256": "3b70ba0783286393a38de44adade94fae20e4b4ef35826bd38852705b9ff8816"
     }
   ],
   "rows": [
@@ -382,8 +382,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "a60ca76f7dc8ef2631da431a2c64fb324d03526a08c795c058ed7076f7e0f7b1",
-      "rowSha256": "353dd1c4a924dd41bc1698c7989cbb02466f9afcd54b133f020ce7f224b27e50"
+      "parentV10RowSha256": "44c21551fcbd035c2c58180201aaf24ac56651e1b22e041e63520f5f387bf22b",
+      "rowSha256": "a5e543287bd7007b55e2db92b2804fa516667dcb395a0f6f9cf2cfd2e6954d80"
     },
     {
       "seatCycleId": "seat_house_ca_05_current",
@@ -532,8 +532,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "b386f338596e1d3c78748a034ccb5992ece8a9da6bca0e1ac6226414159fce69",
-      "rowSha256": "b1feecf1763883eb75c9f8f4577a25662672e524b11bee0a30599b89ef33efb0"
+      "parentV10RowSha256": "33e4931f531d993d8a871e7b62f76c264ddd618b3ab272ded9ab2c8cc3269e40",
+      "rowSha256": "4cfbb7a8831ab08623afd2d06c1caa6b88a3d32e50f34f0e5a41ab91b689f88c"
     },
     {
       "seatCycleId": "seat_house_ca_16_current",
@@ -592,8 +592,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "811ff23e7b68da5264dcc7552d3dbeacbcc4d10cd1b938c8a2873856ca9a5a40",
-      "rowSha256": "849f55af86a1690b0d348232f21320c43760bacc8e0ee9fca4bf08dae1416b9c"
+      "parentV10RowSha256": "90239b96869770a4f5966766534ba7a6223bdf3d86c397271d5e6809a22f5689",
+      "rowSha256": "3f2fec60a2c8635e4cd59110da2901da84798b732f29137f3b32187e7589221f"
     },
     {
       "seatCycleId": "seat_house_ca_20_current",
@@ -667,8 +667,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "21f0fe2b679f459fc40af0464f6501ae7ceec98a2565de7e876957ab186605b4",
-      "rowSha256": "f107a461c57705f5d6e2c7c6b01fae4d9d056d807672dad6d876b6f8d5bdd1be"
+      "parentV10RowSha256": "b3e1a28c4115a6ff68dd3840635d46f081a38858abd3b43d965447b67d7aed70",
+      "rowSha256": "47619cccabd539e17cb5702f9be3ccaee6a5c166ce7d3413d06163430f6cefd2"
     },
     {
       "seatCycleId": "seat_house_ca_25_current",
@@ -727,8 +727,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "12d7e1cc354199550f65d64289af6a3800f065980c44fc344276504ca561eb3f",
-      "rowSha256": "cb852d822d25612aab38d9fefa7cacd6f29aae02bd115c7380399027f9f96998"
+      "parentV10RowSha256": "290c37efdce4102df060f8eab11d43b0cfece470d7444d8b14f10437720c84c1",
+      "rowSha256": "f17ac45993a1a51a4bbe9f2ff19fbc7598b7010268e560b388dd0f8785cdc960"
     },
     {
       "seatCycleId": "seat_house_ca_29_current",
@@ -832,8 +832,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "369b0deff06cfb7221fc55806ebc4ca5621eead470c7840b2b87c4ce928c83e3",
-      "rowSha256": "f364d5d5863640c7b09403bbf09f5748d6594c92762eb17aa9543854528e0a65"
+      "parentV10RowSha256": "1bf4725c88374f620d0e08f7991fb39bae6455f74fe8453996a388a698969348",
+      "rowSha256": "effe7122b2f5d80c68a69858ffb0753ab4ddf9fc80ce59546f75d8189b97517e"
     },
     {
       "seatCycleId": "seat_house_ca_36_current",
@@ -960,15 +960,15 @@
       "districtLabel": "CA-44",
       "incumbentParty": "Democratic",
       "previousScoreVersion": "v0.10",
-      "previousScore": 64.2,
+      "previousScore": 64.3,
       "activeScoreVersion": "v0.11",
-      "activeScore": 64.2,
+      "activeScore": 64.3,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "be7cb9917d80b754953571baa5d0f0ffef8d0821185d1fdcace6284560da69d1",
-      "rowSha256": "223d3592daff0c4267ef70a6028e34b70124c25af039363e590d3d7ee9319b13"
+      "parentV10RowSha256": "bbd14acaf4dc615e1c4fb1822196b25d57af974a5bd54546161fb46d238f2a58",
+      "rowSha256": "1e087602c9007aa4b905fa1e70fc67d74cdc262a6cf82beca04698d96678cab4"
     },
     {
       "seatCycleId": "seat_house_ca_45_current",
@@ -1042,8 +1042,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "5ed5331c7392765f0a0a3571d8cb4e33b14d55616a42b081d847eb3c3f5e7e49",
-      "rowSha256": "65db485e36e531267b65002c0c61e00306c082f4aed36f41e5f3b703c093db9f"
+      "parentV10RowSha256": "6cf70e577072b7b3d7d997392100c26f4ef73ed5d88ca6f6981028b0088c4c19",
+      "rowSha256": "57de82c2c2a8ad931bccc24d3aa3e987a828938e6135a1af261b00833068b453"
     },
     {
       "seatCycleId": "seat_house_ca_50_current",
@@ -1125,15 +1125,15 @@
       "districtLabel": "CO-03",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 53.8,
+      "previousScore": 53.4,
       "activeScoreVersion": "v0.11",
-      "activeScore": 53.8,
+      "activeScore": 53.4,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "db3fef7b45ea31222cd3fd64b6caebede50e8c203b102b55a7fbb80d85c6da80",
-      "rowSha256": "3deffd9d65f0f6758489b40051d2f2cc668d0f363bd98e27dbf57ee379f9230f"
+      "parentV10RowSha256": "96a7b4020f57880bd776d2ac71047fd1070f75ec44b526de1ab1d192c38dc391",
+      "rowSha256": "dac06b6cd7178e24fb67d84d03020bd553eda5877b074d554908b6f62d5c919f"
     },
     {
       "seatCycleId": "seat_house_co_04_current",
@@ -1849,15 +1849,15 @@
       "districtLabel": "GA-10",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 33.3,
+      "previousScore": 33.2,
       "activeScoreVersion": "v0.11",
-      "activeScore": 33.3,
+      "activeScore": 33.2,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "8a1933e63403899afb2754aeb9a3c3c5b3d324ecc173442b33b15b1d4f36c135",
-      "rowSha256": "38f64ae1ec851f1838a104c10b30829e6336df93dbfa610bb08681f668674a22"
+      "parentV10RowSha256": "fb0c0a7e31fc643f892416f67c3ef95fb1b5a108323c8fece21e2c4a18b444e2",
+      "rowSha256": "e88c566a3c8c8c011a9fd2578f02d229ac8f6b358a82255d9716ba024e66d9f4"
     },
     {
       "seatCycleId": "seat_house_ga_11_current",
@@ -1909,15 +1909,15 @@
       "districtLabel": "HI-01",
       "incumbentParty": "Democratic",
       "previousScoreVersion": "v0.10",
-      "previousScore": 58.6,
+      "previousScore": 59,
       "activeScoreVersion": "v0.11",
-      "activeScore": 58.6,
+      "activeScore": 59,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "ab7c6ea81d8e8a158761f0aa0dcfccc4ea45298d91bfe3e3c03f9d28502199dc",
-      "rowSha256": "745ad8e76428b78b64f0467013a6b6d1cee5998d62e7f4c4d659680b28c3af00"
+      "parentV10RowSha256": "e411282e89aa0178b99cefdebc8fd753309883f8d53d0231614a83883e38f488",
+      "rowSha256": "7e41c5c45398f9b5e48bb5ea2ecef7af49a5f20086d7ea84ab26932bf73f0a25"
     },
     {
       "seatCycleId": "seat_house_hi_02_current",
@@ -2014,15 +2014,15 @@
       "districtLabel": "ID-02",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 16.2,
+      "previousScore": 15.8,
       "activeScoreVersion": "v0.11",
-      "activeScore": 16.2,
+      "activeScore": 15.8,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "a9f13075eafd9a305350305cf8f50e13696c0ba471e86b5fa305c5b7321a58d1",
-      "rowSha256": "8c1c64a90a053782eedb545e5cdfcf3b72da191e6eeb50ecc373a0a85f3c5517"
+      "parentV10RowSha256": "c354447e73d7b44f7d801127173524cfd7f2e3b6aca0a2039398e6d57fac5283",
+      "rowSha256": "78b2738b6e86e23e767c475f4eca91981136dfdafb2fed92eafaacb0b9a8acb6"
     },
     {
       "seatCycleId": "seat_house_il_01_current",
@@ -2324,15 +2324,15 @@
       "districtLabel": "IN-03",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 24.2,
+      "previousScore": 25.7,
       "activeScoreVersion": "v0.11",
-      "activeScore": 24.2,
+      "activeScore": 25.7,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "df0d43831acd16f0a9d575b215e7861bf74ad6438d7def4fc191c80a50167b30",
-      "rowSha256": "6657887b0d98fd1ff44cc7bfea9612254011080b10aced7080a3bb1f4681f14e"
+      "parentV10RowSha256": "b0f71d6bc5ae3e198b542af39ea391ac9d1da99f5c33ada7bb6821b125b970cb",
+      "rowSha256": "81fdaacdcea247c7f5fad96aa8eaa7d414d0e12a96c89b821e30f0f862984ed9"
     },
     {
       "seatCycleId": "seat_house_in_04_current",
@@ -2429,15 +2429,15 @@
       "districtLabel": "KS-01",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 3.1,
+      "previousScore": 3.3,
       "activeScoreVersion": "v0.11",
-      "activeScore": 3.1,
+      "activeScore": 3.3,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "e2c6d9caaf223661a32e3107ebd927628dbe86fb793721b24545081f14cb2720",
-      "rowSha256": "668b750b3d49688ee31f75692b5f1d9ebeae065b4a909a89faa73945ff2ff603"
+      "parentV10RowSha256": "d6767f3a3a21575e4606b0d6d4fb1e57df59ebd3899d8cfc861f47b1a4c14b56",
+      "rowSha256": "83c9c0546a09a5ab21ffeba31664453d4dad74197f1f4212ddc8c578b7876bac"
     },
     {
       "seatCycleId": "seat_house_ks_02_current",
@@ -2794,8 +2794,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "b781cb181b0b74d98daf30f09f8d1719db7e005ded85856f0d79e78570d10670",
-      "rowSha256": "bb83323df8c40689cea9dda630dcce79e036b0d9b8602cc0dce4e8e21ee6cab7"
+      "parentV10RowSha256": "c8362669f88b544a8912df6fe925272808d7f267a829864ef65512c732c8bdfe",
+      "rowSha256": "4be78be1735670b7ed4e8e0c2b551427b88ef8029aa25abbbf9aa9d3b6157873"
     },
     {
       "seatCycleId": "seat_house_ma_09_current",
@@ -3344,8 +3344,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "8b121673b2adb7708bf34be598d0b92b221c246cd81f786f8e32bc0d71be131d",
-      "rowSha256": "fd51a3d6b164bec6911a7f0408d816e9c83857c7b2f9d677777da2d592b0a228"
+      "parentV10RowSha256": "8621902b2961617bab1981f26b9e32c8e49a45a70dc849aececcdcbb5ed121ca",
+      "rowSha256": "ecb7158a6b630604fab677f6f2735550a3e3334bf13ac54012c727ebaf6ce7ea"
     },
     {
       "seatCycleId": "seat_house_mo_05_current",
@@ -3382,15 +3382,15 @@
       "districtLabel": "MO-07",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 15,
+      "previousScore": 14.9,
       "activeScoreVersion": "v0.11",
-      "activeScore": 15,
+      "activeScore": 14.9,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "fb5f3e6b8d10a1376de35a2a791e6455a69b20310529ef64d5774951dc1f2119",
-      "rowSha256": "2619e83409bb1f1d533971899be982402f5593eeb9a5997639c641ef67331c52"
+      "parentV10RowSha256": "1e502b4534c2d53335086235137bca104bef8c3b8c03fbac74b8aeb6152635ef",
+      "rowSha256": "b2e2cca3d0fa3e45da3fc4bdd812d801bcc70f7b126a68c08740a88687f62db6"
     },
     {
       "seatCycleId": "seat_house_mo_08_current",
@@ -3569,8 +3569,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "cf3f09e7671d0f00d9ad9d088fad015bbfa55b58482676d56325d3e0d3d325e5",
-      "rowSha256": "51cde12e9015a47584fa97df3a921a89ece6061fc91f9fa1eba4700c6b05e2b8"
+      "parentV10RowSha256": "96091a87e378025a2cc2255046b5c0709574df67c24f16500cf36651b497e40f",
+      "rowSha256": "edd7034286b44be0884d8b9d2863d514472b43b64ab604febdc8ec29416f3654"
     },
     {
       "seatCycleId": "seat_house_nc_06_current",
@@ -3607,15 +3607,15 @@
       "districtLabel": "NC-08",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 27.8,
+      "previousScore": 30.6,
       "activeScoreVersion": "v0.11",
-      "activeScore": 27.8,
+      "activeScore": 30.6,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "31fa222f67a00f542fe9bba4be0af9ed031455e93ddc3c505cede712f38bcedb",
-      "rowSha256": "d9c7fe2dc01f2e2d303bead5c3e42bfe3057da6da2a7a25bc7f50f08a195bbaf"
+      "parentV10RowSha256": "822184f96585cf1541e3cdddd03b0a24f45f85791fbefc8b295e8099f0353dff",
+      "rowSha256": "96434aea2d2c81e55b59f1194f44b9641c0cca4995337413fde903512e7c1f37"
     },
     {
       "seatCycleId": "seat_house_nc_09_current",
@@ -3667,15 +3667,15 @@
       "districtLabel": "NC-12",
       "incumbentParty": "Democratic",
       "previousScoreVersion": "v0.10",
-      "previousScore": 69.9,
+      "previousScore": 70.3,
       "activeScoreVersion": "v0.11",
-      "activeScore": 69.9,
+      "activeScore": 70.3,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "3c092bc2657be8276f4e218e58963891cb26c0fcec1b7a82e52ebb35653eddeb",
-      "rowSha256": "643528c772c81b526248696fc0f637e0024f45450a3abb8d7e3fe5d3dbcd56b4"
+      "parentV10RowSha256": "6d1c60161f45723ec4c6a1f86c25266a6444716efe6b0dad070eecb1630e0e58",
+      "rowSha256": "1b29d5b03cd4e27a74b23bf6443db040770a942da9cb49b50153a7b133371506"
     },
     {
       "seatCycleId": "seat_house_nc_13_current",
@@ -3904,8 +3904,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "9f4051f4ad90e655bd269f5539fe772516bfa81c69cb7fb4352278383aefbf76",
-      "rowSha256": "a1c3f3c5cc4649cb77fcf2e502744462a286312e77f9a47f5db8d95b8ca251d7"
+      "parentV10RowSha256": "a1b64297f954a5f9703756da26046eb8a0b06f860f426bd12c4a1e639ea21499",
+      "rowSha256": "8cc475782f6eb850012cc8a501a9b4b34c07017b180f5abf2a489c63ce82923e"
     },
     {
       "seatCycleId": "seat_house_nj_08_current",
@@ -4332,15 +4332,15 @@
       "districtLabel": "NY-17",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 64.9,
+      "previousScore": 73,
       "activeScoreVersion": "v0.11",
-      "activeScore": 64.9,
+      "activeScore": 73,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "81928d9a30cda9edcaa2cd96577d7157771c38a0e5918abdff1a9d19800be101",
-      "rowSha256": "18afd98fad1382be5b66fd9d02f2b827e1794c696e655950959f2e9c05b6f9e5"
+      "parentV10RowSha256": "b1fd0e1f9c5d679994e0130a752aa7220dbb3ea93b579896a5ceccdd376a1052",
+      "rowSha256": "e1139a91039d73900dfaa43eae5c9f71b35100265cc0b769d17dcbd3803e34f4"
     },
     {
       "seatCycleId": "seat_house_ny_18_current",
@@ -4512,15 +4512,15 @@
       "districtLabel": "OH-03",
       "incumbentParty": "Democratic",
       "previousScoreVersion": "v0.10",
-      "previousScore": 63,
+      "previousScore": 63.2,
       "activeScoreVersion": "v0.11",
-      "activeScore": 63,
+      "activeScore": 63.2,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "5902c11cabd3b13b50c4cc4b3295e41ebf0b8edba270570af31d4f68f814a6ad",
-      "rowSha256": "ba23f0ef870c0f62e28c805a38e9c8afc6c715492442e19e28c4fd9844e5fd4a"
+      "parentV10RowSha256": "616fdb3e1c4dabb553e798936423e57dc90cf4ec0c9ba7e6cd7a91341fc9ffaf",
+      "rowSha256": "6127b56c36cc59f04bfc538a47152ed32663853c5b9477fe0fe5d65665f04144"
     },
     {
       "seatCycleId": "seat_house_oh_04_current",
@@ -5319,15 +5319,15 @@
       "districtLabel": "TN-03",
       "incumbentParty": "Republican",
       "previousScoreVersion": "v0.10",
-      "previousScore": 9,
+      "previousScore": 9.2,
       "activeScoreVersion": "v0.11",
-      "activeScore": 9,
+      "activeScore": 9.2,
       "openSeatSignal": null,
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "8eef450587cfb36a3274d5179bf3b42478bb073c499643e050b87fdffb86d6be",
-      "rowSha256": "f404ab17ddd3e803e336a20e0c1f9113d92118685e79bf246cf595b00aceacee"
+      "parentV10RowSha256": "7f7b8c21024c4d2240111b949ab77d5b0bd909b6f01435f453f877045c177266",
+      "rowSha256": "dcb767b4b1610fb4b45bdac8e21b4be722b12391fca89c8264393de3b354c3b3"
     },
     {
       "seatCycleId": "seat_house_tn_04_current",
@@ -5491,8 +5491,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "99b5f05ac1134d7dda10a1ea179ef7232eeb9eff3fdcedcbbf8fb4cd797eaed8",
-      "rowSha256": "77daf7db7a24ba4cd347710fc035d3e62e64cc35263968aac1bf7f98050ba2fc"
+      "parentV10RowSha256": "a47a0a080bccd6153d930886940c99d151c089d8d5fa83168db0886b9c204c51",
+      "rowSha256": "bcbe6b9069ffe254459e03588fa09d5a5116c78ae04efbc0020cf8ecd6fc3ca2"
     },
     {
       "seatCycleId": "seat_house_tx_06_current",
@@ -6085,8 +6085,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "75484926cc42631a6f9fc4ac201a9ee8da7c9204b1629da798ee0274077dc907",
-      "rowSha256": "1b7f835ebe61d9e7f0ddc1c10e521de4a5607c0d28e51be103c9046d38098472"
+      "parentV10RowSha256": "01705fb8d3963925d0f7f2edd49cc09f5ab36b2c468dd1803fed4e76230b741e",
+      "rowSha256": "c5b7f1ec3fb1d15685a4305b7e2d0a65cea35b063ae3604dfebc8f93b63c3dda"
     },
     {
       "seatCycleId": "seat_house_va_04_current",
@@ -6145,8 +6145,8 @@
       "senateCandidateIds": [],
       "omittedComponents": [],
       "movementFromV10": 0,
-      "parentV10RowSha256": "d0163c0963ba6962ada8fa269b0e9c389e6c308ef7afa2495268ad45ff091bff",
-      "rowSha256": "95cde4237fb1b6cb3a2e64c41560543ae857a3bb36a9a8ac15cdc62099563fae"
+      "parentV10RowSha256": "cd026d0bc205f7bcc07f923395386cde54c565355fc199e0b50ea2605799c80a",
+      "rowSha256": "184d8b1b51e299db42cf4e078b333e5bb3aaf339c6532787ecdcc7f8eecca7bd"
     },
     {
       "seatCycleId": "seat_house_va_08_current",
@@ -6552,6 +6552,6 @@
     "unchangedSeats": 414,
     "maxAbsoluteMovement": 26.5
   },
-  "rowSetSha256": "0274e4c40b9187bed5173195742e0b19c7a35c203e60c4714ca9e4bf7b18c709",
-  "packageSha256": "bea394f97d435502f45b7c1ad642c7e9cb2f827054eb4adab92f372ad6d28a9e"
+  "rowSetSha256": "d31faba87221eeb9b3b5e8441f7cd33d00adc82da378be75e6e1379765256a6c",
+  "packageSha256": "9169c6a28f8599ba5874e2a3da2da6454c29c76da2021f4df8b7348bca556f0e"
 }

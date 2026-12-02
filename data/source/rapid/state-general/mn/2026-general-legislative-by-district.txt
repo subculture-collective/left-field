@@ -1,0 +1,387 @@
+MN;;;0188;State Representative District 1A;1A;0301;John Burkel;;;R;174;174;13258;71.91;18437
+MN;;;0188;State Representative District 1A;1A;0402;Leanna Sandahl;;;DFL;174;174;5170;28.04;18437
+MN;;;0188;State Representative District 1A;1A;9901;WRITE-IN;;;WI;174;174;9;0.05;18437
+MN;;;0189;State Representative District 1B;1B;0301;Steve Gander;;;R;141;141;11092;65.96;16817
+MN;;;0189;State Representative District 1B;1B;0402;Jennifer Compeau;;;DFL;141;141;5716;33.99;16817
+MN;;;0189;State Representative District 1B;1B;9901;WRITE-IN;;;WI;141;141;9;0.05;16817
+MN;;;0190;State Representative District 2A;2A;0401;Reed J. Olson;;;DFL;64;64;8882;49.21;18051
+MN;;;0190;State Representative District 2A;2A;0302;Bidal Duran Jr;;;R;64;64;9120;50.52;18051
+MN;;;0190;State Representative District 2A;2A;9901;WRITE-IN;;;WI;64;64;49;0.27;18051
+MN;;;0191;State Representative District 2B;2B;0401;Emily Thabes;;;DFL;125;125;7621;38.80;19641
+MN;;;0191;State Representative District 2B;2B;0302;Matt Bliss;;;R;125;125;12008;61.14;19641
+MN;;;0191;State Representative District 2B;2B;9901;WRITE-IN;;;WI;125;125;12;0.06;19641
+MN;;;0192;State Representative District 3A;3A;0301;Roger J. Skraba;;;R;102;102;11715;51.79;22622
+MN;;;0192;State Representative District 3A;3A;0402;Aaron Kania;;;DFL;102;102;10888;48.13;22622
+MN;;;0192;State Representative District 3A;3A;9901;WRITE-IN;;;WI;102;102;19;0.08;22622
+MN;;;0193;State Representative District 3B;3B;0301;Natalie Zeleznikar;;;R;30;30;10851;46.91;23132
+MN;;;0193;State Representative District 3B;3B;0402;Aaron Schweiger;;;DFL;30;30;12262;53.01;23132
+MN;;;0193;State Representative District 3B;3B;9901;WRITE-IN;;;WI;30;30;19;0.08;23132
+MN;;;0194;State Representative District 4A;4A;0301;Andrew Rockhold;;;R;13;13;5414;33.40;16208
+MN;;;0194;State Representative District 4A;4A;0402;Erika Yoney;;;DFL;13;13;10761;66.39;16208
+MN;;;0194;State Representative District 4A;4A;9901;WRITE-IN;;;WI;13;13;33;0.20;16208
+MN;;;0195;State Representative District 4B;4B;0401;Thaddeus Laugisch;;;DFL;55;55;7365;37.34;19725
+MN;;;0195;State Representative District 4B;4B;0302;Jim Joy;;;R;55;55;12350;62.61;19725
+MN;;;0195;State Representative District 4B;4B;9901;WRITE-IN;;;WI;55;55;10;0.05;19725
+MN;;;0196;State Representative District 5A;5A;0401;Dan S. Mitchell;;;DFL;78;78;7082;30.78;23006
+MN;;;0196;State Representative District 5A;5A;0302;Krista Knudsen;;;R;78;78;15910;69.16;23006
+MN;;;0196;State Representative District 5A;5A;9901;WRITE-IN;;;WI;78;78;14;0.06;23006
+MN;;;0197;State Representative District 5B;5B;0401;Maggie Evers;;;DFL;65;65;5041;25.85;19499
+MN;;;0197;State Representative District 5B;5B;0302;Jonathan Claussen;;;R;65;65;14453;74.12;19499
+MN;;;0197;State Representative District 5B;5B;9901;WRITE-IN;;;WI;65;65;5;0.03;19499
+MN;;;0198;State Representative District 6A;6A;0301;Ben Davis;;;R;55;55;14401;62.09;23194
+MN;;;0198;State Representative District 6A;6A;0402;Samuel Grigsby;;;DFL;55;55;8780;37.85;23194
+MN;;;0198;State Representative District 6A;6A;9901;WRITE-IN;;;WI;55;55;13;0.06;23194
+MN;;;0199;State Representative District 6B;6B;0401;Nicky Hardy;;;DFL;25;25;8220;39.11;21019
+MN;;;0199;State Representative District 6B;6B;0302;Josh Heintzeman;;;R;25;25;12785;60.83;21019
+MN;;;0199;State Representative District 6B;6B;9901;WRITE-IN;;;WI;25;25;14;0.07;21019
+MN;;;0200;State Representative District 7A;7A;0301;Spencer Igo;;;R;70;70;11280;57.29;19690
+MN;;;0200;State Representative District 7A;7A;0402;Erin McCabe Ningen;;;DFL;70;70;8401;42.67;19690
+MN;;;0200;State Representative District 7A;7A;9901;WRITE-IN;;;WI;70;70;9;0.05;19690
+MN;;;0201;State Representative District 7B;7B;0301;Cal Warwas;;;R;57;57;10866;53.66;20250
+MN;;;0201;State Representative District 7B;7B;0402;Dan Horoshak;;;DFL;57;57;9373;46.29;20250
+MN;;;0201;State Representative District 7B;7B;9901;WRITE-IN;;;WI;57;57;11;0.05;20250
+MN;;;0202;State Representative District 8A;8A;0401;Peter Johnson;;;DFL;17;17;14302;75.76;18877
+MN;;;0202;State Representative District 8A;8A;0302;Allan Kehr II;;;R;17;17;4551;24.11;18877
+MN;;;0202;State Representative District 8A;8A;9901;WRITE-IN;;;WI;17;17;24;0.13;18877
+MN;;;0203;State Representative District 8B;8B;0301;Shawn Savela;;;R;16;16;5449;24.14;22570
+MN;;;0203;State Representative District 8B;8B;0402;Liish Kozlowski;;;DFL;16;16;17100;75.76;22570
+MN;;;0203;State Representative District 8B;8B;9901;WRITE-IN;;;WI;16;16;21;0.09;22570
+MN;;;0204;State Representative District 9A;9A;0401;Nicholas Hanson;;;DFL;106;106;6884;35.66;19304
+MN;;;0204;State Representative District 9A;9A;0302;Jeff Backer;;;R;106;106;12404;64.26;19304
+MN;;;0204;State Representative District 9A;9A;9901;WRITE-IN;;;WI;106;106;16;0.08;19304
+MN;;;0205;State Representative District 9B;9B;0401;Owen Werner;;;DFL;77;77;7380;31.04;23772
+MN;;;0205;State Representative District 9B;9B;0302;Tom Murphy;;;R;77;77;16375;68.88;23772
+MN;;;0205;State Representative District 9B;9B;9901;WRITE-IN;;;WI;77;77;17;0.07;23772
+MN;;;0206;State Representative District 10A;10A;0401;Melissa Maertens;;;DFL;73;73;6731;31.72;21222
+MN;;;0206;State Representative District 10A;10A;0302;Mark Striemer;;;R;73;73;14459;68.13;21222
+MN;;;0206;State Representative District 10A;10A;9901;WRITE-IN;;;WI;73;73;32;0.15;21222
+MN;;;0207;State Representative District 10B;10B;0401;Jeff Larson;;;DFL;50;50;4755;22.59;21050
+MN;;;0207;State Representative District 10B;10B;0302;Isaac Schultz;;;R;50;50;16286;77.37;21050
+MN;;;0207;State Representative District 10B;10B;9901;WRITE-IN;;;WI;50;50;9;0.04;21050
+MN;;;0208;State Representative District 11A;11A;0401;Chris Swanson;;;DFL;57;57;11403;55.57;20520
+MN;;;0208;State Representative District 11A;11A;0302;Jeff Dotseth;;;R;57;57;9093;44.31;20520
+MN;;;0208;State Representative District 11A;11A;9901;WRITE-IN;;;WI;57;57;24;0.12;20520
+MN;;;0209;State Representative District 11B;11B;0301;Nathan Nelson;;;R;49;49;13193;67.34;19592
+MN;;;0209;State Representative District 11B;11B;0402;Jack L'Heureux;;;DFL;49;49;6385;32.59;19592
+MN;;;0209;State Representative District 11B;11B;9901;WRITE-IN;;;WI;49;49;14;0.07;19592
+MN;;;0210;State Representative District 12A;12A;0301;Paul H. Anderson;;;R;125;125;14398;71.67;20089
+MN;;;0210;State Representative District 12A;12A;0402;Talitha Anderson;;;DFL;125;125;5679;28.27;20089
+MN;;;0210;State Representative District 12A;12A;9901;WRITE-IN;;;WI;125;125;12;0.06;20089
+MN;;;0211;State Representative District 12B;12B;0301;Mary Franson;;;R;32;32;14647;67.86;21584
+MN;;;0211;State Representative District 12B;12B;0402;Michael Gardner;;;DFL;32;32;6919;32.06;21584
+MN;;;0211;State Representative District 12B;12B;9901;WRITE-IN;;;WI;32;32;18;0.08;21584
+MN;;;0212;State Representative District 13A;13A;0401;Arlis Sayler;;;DFL;27;27;6423;28.35;22656
+MN;;;0212;State Representative District 13A;13A;0302;Tanja Goering;;;R;27;27;16222;71.60;22656
+MN;;;0212;State Representative District 13A;13A;9901;WRITE-IN;;;WI;27;27;11;0.05;22656
+MN;;;0213;State Representative District 13B;13B;0301;Dawn Loberg;;;R;22;22;12365;60.85;20320
+MN;;;0213;State Representative District 13B;13B;0402;Justin Doyle;;;DFL;22;22;7946;39.10;20320
+MN;;;0213;State Representative District 13B;13B;9901;WRITE-IN;;;WI;22;22;9;0.04;20320
+MN;;;0214;State Representative District 14A;14A;0401;Abdi Daisane;;;DFL;18;18;9163;51.59;17760
+MN;;;0214;State Representative District 14A;14A;0302;Mike Conway;;;R;18;18;8570;48.25;17760
+MN;;;0214;State Representative District 14A;14A;9901;WRITE-IN;;;WI;18;18;27;0.15;17760
+MN;;;0215;State Representative District 14B;14B;0401;Zachary "Zach" Dorholt;;;DFL;20;20;9896;56.88;17398
+MN;;;0215;State Representative District 14B;14B;0302;Sue Ek;;;R;20;20;7480;42.99;17398
+MN;;;0215;State Representative District 14B;14B;9901;WRITE-IN;;;WI;20;20;22;0.13;17398
+MN;;;0216;State Representative District 15A;15A;0401;Nathan Schmig;;;DFL;94;94;6350;33.89;18737
+MN;;;0216;State Representative District 15A;15A;0302;Bradley L Hennen;;;R;94;94;12374;66.04;18737
+MN;;;0216;State Representative District 15A;15A;9901;WRITE-IN;;;WI;94;94;13;0.07;18737
+MN;;;0217;State Representative District 15B;15B;0301;Geri Theis;;;R;77;77;12401;65.85;18832
+MN;;;0217;State Representative District 15B;15B;0402;Keith R. Klawitter;;;DFL;77;77;6421;34.10;18832
+MN;;;0217;State Representative District 15B;15B;9901;WRITE-IN;;;WI;77;77;10;0.05;18832
+MN;;;0218;State Representative District 16A;16A;0301;Scott Van Binsbergen;;;R;86;86;12625;68.84;18340
+MN;;;0218;State Representative District 16A;16A;0402;David J Torgelson;;;DFL;86;86;5699;31.07;18340
+MN;;;0218;State Representative District 16A;16A;9901;WRITE-IN;;;WI;86;86;16;0.09;18340
+MN;;;0219;State Representative District 16B;16B;0301;Dave Baker;;;R;43;43;12694;67.12;18911
+MN;;;0219;State Representative District 16B;16B;0402;Julie Henslin;;;DFL;43;43;6207;32.82;18911
+MN;;;0219;State Representative District 16B;16B;9901;WRITE-IN;;;WI;43;43;10;0.05;18911
+MN;;;0220;State Representative District 17A;17A;0301;Dawn Gillman;;;R;36;36;13917;69.38;20058
+MN;;;0220;State Representative District 17A;17A;0402;Mali Anderson;;;DFL;36;36;6123;30.53;20058
+MN;;;0220;State Representative District 17A;17A;9901;WRITE-IN;;;WI;36;36;18;0.09;20058
+MN;;;0221;State Representative District 17B;17B;0301;Bobbie Harder;;;R;40;40;14782;66.90;22096
+MN;;;0221;State Representative District 17B;17B;0402;Ben Wieman;;;DFL;40;40;7299;33.03;22096
+MN;;;0221;State Representative District 17B;17B;9901;WRITE-IN;;;WI;40;40;15;0.07;22096
+MN;;;0222;State Representative District 18A;18A;0401;Leah Hanson;;;DFL;35;35;10827;52.54;20606
+MN;;;0222;State Representative District 18A;18A;0302;Erica Schwartz;;;R;35;35;9759;47.36;20606
+MN;;;0222;State Representative District 18A;18A;9901;WRITE-IN;;;WI;35;35;20;0.10;20606
+MN;;;0223;State Representative District 18B;18B;0401;Luke Frederick;;;DFL;18;18;12114;96.06;12611
+MN;;;0223;State Representative District 18B;18B;9901;WRITE-IN;;;WI;18;18;497;3.94;12611
+MN;;;0224;State Representative District 19A;19A;0301;Keith Allen;;;R;26;26;10812;59.59;18144
+MN;;;0224;State Representative District 19A;19A;0402;Martha Brown;;;DFL;26;26;7313;40.31;18144
+MN;;;0224;State Representative District 19A;19A;9901;WRITE-IN;;;WI;26;26;19;0.10;18144
+MN;;;0225;State Representative District 19B;19B;0401;Zack Meyman;;;DFL;27;27;7856;40.78;19263
+MN;;;0225;State Representative District 19B;19B;0302;Thomas J. Sexton;;;R;27;27;11394;59.15;19263
+MN;;;0225;State Representative District 19B;19B;9901;WRITE-IN;;;WI;27;27;13;0.07;19263
+MN;;;0226;State Representative District 20A;20A;0401;Heather Arndt;;;DFL;40;40;9962;46.12;21598
+MN;;;0226;State Representative District 20A;20A;0302;Pam Altendorf;;;R;40;40;11622;53.81;21598
+MN;;;0226;State Representative District 20A;20A;9901;WRITE-IN;;;WI;40;40;14;0.06;21598
+MN;;;0227;State Representative District 20B;20B;0401;Steve Holm;;;DFL;51;51;8084;37.37;21631
+MN;;;0227;State Representative District 20B;20B;0302;Sara Bertschinger;;;R;51;51;13529;62.54;21631
+MN;;;0227;State Representative District 20B;20B;9901;WRITE-IN;;;WI;51;51;18;0.08;21631
+MN;;;0228;State Representative District 21A;21A;0401;LS Rusty Nelson;;;DFL;126;126;5661;29.71;19053
+MN;;;0228;State Representative District 21A;21A;0302;Krist Wollum;;;R;126;126;13384;70.25;19053
+MN;;;0228;State Representative District 21A;21A;9901;WRITE-IN;;;WI;126;126;8;0.04;19053
+MN;;;0229;State Representative District 21B;21B;0401;Jon Wilson;;;DFL;83;83;5887;38.61;15247
+MN;;;0229;State Representative District 21B;21B;0302;Marj J Fogelman;;;R;83;83;9353;61.34;15247
+MN;;;0229;State Representative District 21B;21B;9901;WRITE-IN;;;WI;83;83;7;0.05;15247
+MN;;;0230;State Representative District 22A;22A;0401;Sonja L. Denn;;;DFL;75;75;6099;32.86;18563
+MN;;;0230;State Representative District 22A;22A;0302;Bjorn Olson;;;R;75;75;12450;67.07;18563
+MN;;;0230;State Representative District 22A;22A;9901;WRITE-IN;;;WI;75;75;14;0.08;18563
+MN;;;0231;State Representative District 22B;22B;0301;Terry Matthew Stier;;;R;35;35;14102;66.41;21235
+MN;;;0231;State Representative District 22B;22B;0402;Mary Nesgoda;;;DFL;35;35;7119;33.52;21235
+MN;;;0231;State Representative District 22B;22B;9901;WRITE-IN;;;WI;35;35;14;0.07;21235
+MN;;;0232;State Representative District 23A;23A;0301;Nick Ronnenberg;;;R;70;70;11034;58.16;18971
+MN;;;0232;State Representative District 23A;23A;0402;Joe Staloch;;;DFL;70;70;7914;41.72;18971
+MN;;;0232;State Representative District 23A;23A;9901;WRITE-IN;;;WI;70;70;23;0.12;18971
+MN;;;0233;State Representative District 23B;23B;0301;Patricia Mueller;;;R;43;43;8742;52.30;16714
+MN;;;0233;State Representative District 23B;23B;0402;Christoph Dundas;;;DFL;43;43;7960;47.62;16714
+MN;;;0233;State Representative District 23B;23B;9901;WRITE-IN;;;WI;43;43;12;0.07;16714
+MN;;;0234;State Representative District 24A;24A;0301;Duane Quam;;;R;34;34;12280;58.35;21045
+MN;;;0234;State Representative District 24A;24A;0402;Heather Holmes;;;DFL;34;34;8754;41.60;21045
+MN;;;0234;State Representative District 24A;24A;9901;WRITE-IN;;;WI;34;34;11;0.05;21045
+MN;;;0235;State Representative District 24B;24B;0301;John Michael Ajouri;;;R;29;29;7501;36.82;20373
+MN;;;0235;State Representative District 24B;24B;0402;Tina Liebling;;;DFL;29;29;12849;63.07;20373
+MN;;;0235;State Representative District 24B;24B;9901;WRITE-IN;;;WI;29;29;23;0.11;20373
+MN;;;0236;State Representative District 25A;25A;0301;Brad Trahan;;;R;28;28;8243;38.59;21358
+MN;;;0236;State Representative District 25A;25A;0402;Kim Hicks;;;DFL;28;28;13103;61.35;21358
+MN;;;0236;State Representative District 25A;25A;9901;WRITE-IN;;;WI;28;28;12;0.06;21358
+MN;;;0237;State Representative District 25B;25B;0301;Wes Lund;;;R;28;28;5338;29.58;18049
+MN;;;0237;State Representative District 25B;25B;0402;Andy Smith;;;DFL;28;28;12676;70.23;18049
+MN;;;0237;State Representative District 25B;25B;9901;WRITE-IN;;;WI;28;28;35;0.19;18049
+MN;;;0238;State Representative District 26A;26A;0401;Dan Wilson;;;DFL;38;38;10701;55.02;19449
+MN;;;0238;State Representative District 26A;26A;0302;Aaron Repinski;;;R;38;38;8741;44.94;19449
+MN;;;0238;State Representative District 26A;26A;9901;WRITE-IN;;;WI;38;38;7;0.04;19449
+MN;;;0239;State Representative District 26B;26B;0301;Gregory M. Davids;;;R;70;70;12253;59.10;20731
+MN;;;0239;State Representative District 26B;26B;0402;Allie Wolf;;;DFL;70;70;8438;40.70;20731
+MN;;;0239;State Representative District 26B;26B;9901;WRITE-IN;;;WI;70;70;40;0.19;20731
+MN;;;0240;State Representative District 27A;27A;0401;Vanessa Davenport;;;DFL;14;14;6658;32.08;20756
+MN;;;0240;State Representative District 27A;27A;0302;Shane Mekeland;;;R;14;14;14084;67.86;20756
+MN;;;0240;State Representative District 27A;27A;9901;WRITE-IN;;;WI;14;14;14;0.07;20756
+MN;;;0241;State Representative District 27B;27B;0301;Bryan Lawrence;;;R;18;18;14400;70.55;20411
+MN;;;0241;State Representative District 27B;27B;0402;Charles A. McConaughay;;;DFL;18;18;5999;29.39;20411
+MN;;;0241;State Representative District 27B;27B;9901;WRITE-IN;;;WI;18;18;12;0.06;20411
+MN;;;0242;State Representative District 28A;28A;0401;Tim Dummer;;;DFL;17;17;7699;36.15;21300
+MN;;;0242;State Representative District 28A;28A;0302;James "Jimmy" Gordon;;;R;17;17;13570;63.71;21300
+MN;;;0242;State Representative District 28A;28A;9901;WRITE-IN;;;WI;17;17;31;0.15;21300
+MN;;;0243;State Representative District 28B;28B;0401;Daniel Colten Schmidt;;;DFL;19;19;8223;37.18;22117
+MN;;;0243;State Representative District 28B;28B;0302;Max Rymer;;;R;19;19;13882;62.77;22117
+MN;;;0243;State Representative District 28B;28B;9901;WRITE-IN;;;WI;19;19;12;0.05;22117
+MN;;;0244;State Representative District 29A;29A;0301;Joe McDonald;;;R;23;23;15580;67.47;23091
+MN;;;0244;State Representative District 29A;29A;0402;Emily Dahlgren;;;DFL;23;23;7493;32.45;23091
+MN;;;0244;State Representative District 29A;29A;9901;WRITE-IN;;;WI;23;23;18;0.08;23091
+MN;;;0245;State Representative District 29B;29B;0301;Marion (O'Neill) Rarick;;;R;14;14;12377;61.58;20099
+MN;;;0245;State Representative District 29B;29B;0402;Colton Kratky;;;DFL;14;14;7708;38.35;20099
+MN;;;0245;State Representative District 29B;29B;9901;WRITE-IN;;;WI;14;14;14;0.07;20099
+MN;;;0246;State Representative District 30A;30A;0301;Walter Hudson;;;R;11;11;14292;59.13;24169
+MN;;;0246;State Representative District 30A;30A;0402;Joey Smyth;;;DFL;11;11;9864;40.81;24169
+MN;;;0246;State Representative District 30A;30A;9901;WRITE-IN;;;WI;11;11;13;0.05;24169
+MN;;;0247;State Representative District 30B;30B;0301;Chad Westberg;;;R;14;14;13959;61.50;22699
+MN;;;0247;State Representative District 30B;30B;0402;Keenan Gentry;;;DFL;14;14;8732;38.47;22699
+MN;;;0247;State Representative District 30B;30B;9901;WRITE-IN;;;WI;14;14;8;0.04;22699
+MN;;;0248;State Representative District 31A;31A;0401;Brian Walker;;;DFL;14;14;10014;44.84;22335
+MN;;;0248;State Representative District 31A;31A;0302;Harry Niska;;;R;14;14;12303;55.08;22335
+MN;;;0248;State Representative District 31A;31A;9901;WRITE-IN;;;WI;14;14;18;0.08;22335
+MN;;;0249;State Representative District 31B;31B;0401;Jen Bloomquist;;;DFL;14;14;7907;34.13;23164
+MN;;;0249;State Representative District 31B;31B;0302;Peggy Scott;;;R;14;14;15238;65.78;23164
+MN;;;0249;State Representative District 31B;31B;9901;WRITE-IN;;;WI;14;14;19;0.08;23164
+MN;;;0250;State Representative District 32A;32A;0301;Nolan West;;;R;15;15;11840;49.98;23689
+MN;;;0250;State Representative District 32A;32A;0402;Amanda Matchett;;;DFL;15;15;11827;49.93;23689
+MN;;;0250;State Representative District 32A;32A;9901;WRITE-IN;;;WI;15;15;22;0.09;23689
+MN;;;0251;State Representative District 32B;32B;0401;Matt Norris;;;DFL;17;17;12026;57.24;21011
+MN;;;0251;State Representative District 32B;32B;0302;Leslie Larson;;;R;17;17;8966;42.67;21011
+MN;;;0251;State Representative District 32B;32B;9901;WRITE-IN;;;WI;17;17;19;0.09;21011
+MN;;;0252;State Representative District 33A;33A;0301;Stacey Stout;;;R;14;14;12558;52.87;23751
+MN;;;0252;State Representative District 33A;33A;0402;Angela Thompson;;;DFL;14;14;11180;47.07;23751
+MN;;;0252;State Representative District 33A;33A;9901;WRITE-IN;;;WI;14;14;13;0.05;23751
+MN;;;0253;State Representative District 33B;33B;0301;Jessica L. Johnson;;;R;13;13;10634;44.39;23954
+MN;;;0253;State Representative District 33B;33B;0402;Josiah Hill;;;DFL;13;13;13289;55.48;23954
+MN;;;0253;State Representative District 33B;33B;9901;WRITE-IN;;;WI;13;13;31;0.13;23954
+MN;;;0254;State Representative District 34A;34A;0301;Danny Nadeau;;;R;11;11;12836;47.98;26752
+MN;;;0254;State Representative District 34A;34A;0402;Jason Heaser;;;DFL;11;11;13897;51.95;26752
+MN;;;0254;State Representative District 34A;34A;9901;WRITE-IN;;;WI;11;11;19;0.07;26752
+MN;;;0255;State Representative District 34B;34B;0401;Xp Lee;;;DFL;14;14;13531;67.63;20006
+MN;;;0255;State Representative District 34B;34B;0302;Ruth Bittner;;;R;14;14;6450;32.24;20006
+MN;;;0255;State Representative District 34B;34B;9901;WRITE-IN;;;WI;14;14;25;0.12;20006
+MN;;;0256;State Representative District 35A;35A;0401;Zack Stephenson;;;DFL;16;16;11042;56.00;19719
+MN;;;0256;State Representative District 35A;35A;0302;Josh Jungling;;;R;16;16;8654;43.89;19719
+MN;;;0256;State Representative District 35A;35A;9901;WRITE-IN;;;WI;16;16;23;0.12;19719
+MN;;;0257;State Representative District 35B;35B;0301;Steve Pape;;;R;14;14;8702;44.08;19743
+MN;;;0257;State Representative District 35B;35B;0402;Kari Rehrauer;;;DFL;14;14;11021;55.82;19743
+MN;;;0257;State Representative District 35B;35B;9901;WRITE-IN;;;WI;14;14;20;0.10;19743
+MN;;;0258;State Representative District 36A;36A;0301;Sebastian Stoss;;;R;14;14;12002;47.60;25212
+MN;;;0258;State Representative District 36A;36A;0402;Jim DeMay;;;DFL;14;14;13189;52.31;25212
+MN;;;0258;State Representative District 36A;36A;9901;WRITE-IN;;;WI;14;14;21;0.08;25212
+MN;;;0259;State Representative District 36B;36B;0301;Patty Bradway;;;R;15;15;9521;41.73;22813
+MN;;;0259;State Representative District 36B;36B;0402;Brion Curran;;;DFL;15;15;13267;58.16;22813
+MN;;;0259;State Representative District 36B;36B;9901;WRITE-IN;;;WI;15;15;25;0.11;22813
+MN;;;0260;State Representative District 37A;37A;0401;Darci Smith;;;DFL;13;13;12728;47.93;26558
+MN;;;0260;State Representative District 37A;37A;0302;Tom McKee;;;R;13;13;13808;51.99;26558
+MN;;;0260;State Representative District 37A;37A;9901;WRITE-IN;;;WI;13;13;22;0.08;26558
+MN;;;0261;State Representative District 37B;37B;0301;Luke Doerer;;;R;10;10;9620;38.95;24700
+MN;;;0261;State Representative District 37B;37B;0402;Kristin Bahner;;;DFL;10;10;15055;60.95;24700
+MN;;;0261;State Representative District 37B;37B;9901;WRITE-IN;;;WI;10;10;25;0.10;24700
+MN;;;0262;State Representative District 38A;38A;0401;Huldah Momanyi-Hiltsley;;;DFL;12;12;9852;71.80;13721
+MN;;;0262;State Representative District 38A;38A;0302;Charlie Kistler;;;R;12;12;3840;27.99;13721
+MN;;;0262;State Representative District 38A;38A;9901;WRITE-IN;;;WI;12;12;29;0.21;13721
+MN;;;0263;State Representative District 38B;38B;0401;Samantha Vang;;;DFL;9;9;10794;79.12;13643
+MN;;;0263;State Representative District 38B;38B;0302;Robert Marvin;;;R;9;9;2820;20.67;13643
+MN;;;0263;State Representative District 38B;38B;9901;WRITE-IN;;;WI;9;9;29;0.21;13643
+MN;;;0264;State Representative District 39A;39A;0301;Andy Macko;;;R;16;16;5182;29.98;17285
+MN;;;0264;State Representative District 39A;39A;0402;Aaron Klemz;;;DFL;16;16;12074;69.85;17285
+MN;;;0264;State Representative District 39A;39A;9901;WRITE-IN;;;WI;16;16;29;0.17;17285
+MN;;;0265;State Representative District 39B;39B;0401;Amáda Márquez Simula;;;DFL;14;14;14638;75.95;19273
+MN;;;0265;State Representative District 39B;39B;0302;KT Jacobs;;;R;14;14;4595;23.84;19273
+MN;;;0265;State Representative District 39B;39B;9901;WRITE-IN;;;WI;14;14;40;0.21;19273
+MN;;;0266;State Representative District 40A;40A;0301;Luis Withrow;;;R;14;14;7597;34.62;21942
+MN;;;0266;State Representative District 40A;40A;0402;Aisha Elmquist;;;DFL;14;14;14328;65.30;21942
+MN;;;0266;State Representative District 40A;40A;9901;WRITE-IN;;;WI;14;14;17;0.08;21942
+MN;;;0267;State Representative District 40B;40B;0301;Allen Shen;;;R;12;12;6379;27.69;23041
+MN;;;0267;State Representative District 40B;40B;0402;David Gottfried;;;DFL;12;12;16640;72.22;23041
+MN;;;0267;State Representative District 40B;40B;9901;WRITE-IN;;;WI;12;12;22;0.10;23041
+MN;;;0268;State Representative District 41A;41A;0301;Wayne A Johnson;;;R;17;17;12609;45.87;27490
+MN;;;0268;State Representative District 41A;41A;0402;Cole Birkeland;;;DFL;17;17;14869;54.09;27490
+MN;;;0268;State Representative District 41A;41A;9901;WRITE-IN;;;WI;17;17;12;0.04;27490
+MN;;;0269;State Representative District 41B;41B;0401;Jen Fox;;;DFL;15;15;11363;53.98;21052
+MN;;;0269;State Representative District 41B;41B;0302;William Beck;;;R;15;15;9656;45.87;21052
+MN;;;0269;State Representative District 41B;41B;9901;WRITE-IN;;;WI;15;15;33;0.16;21052
+MN;;;0270;State Representative District 42A;42A;0401;Ned Carroll;;;DFL;10;10;14054;62.21;22593
+MN;;;0270;State Representative District 42A;42A;0302;Kathy Burkett;;;R;10;10;8529;37.75;22593
+MN;;;0270;State Representative District 42A;42A;9901;WRITE-IN;;;WI;10;10;10;0.04;22593
+MN;;;0271;State Representative District 42B;42B;0401;Ginny Klevorn;;;DFL;12;12;16239;95.00;17093
+MN;;;0271;State Representative District 42B;42B;9901;WRITE-IN;;;WI;12;12;854;5.00;17093
+MN;;;0272;State Representative District 43A;43A;0401;Kyrstin Schuette;;;DFL;12;12;13666;71.35;19153
+MN;;;0272;State Representative District 43A;43A;0302;Todd Hesemann;;;R;12;12;5456;28.49;19153
+MN;;;0272;State Representative District 43A;43A;9901;WRITE-IN;;;WI;12;12;31;0.16;19153
+MN;;;0273;State Representative District 43B;43B;0401;Jess Lewis;;;DFL;14;14;18834;97.67;19283
+MN;;;0273;State Representative District 43B;43B;9901;WRITE-IN;;;WI;14;14;449;2.33;19283
+MN;;;0274;State Representative District 44A;44A;0401;Peter M Fischer;;;DFL;12;12;12235;69.98;17483
+MN;;;0274;State Representative District 44A;44A;0302;Justin Middaugh;;;R;12;12;5229;29.91;17483
+MN;;;0274;State Representative District 44A;44A;9901;WRITE-IN;;;WI;12;12;19;0.11;17483
+MN;;;0275;State Representative District 44B;44B;1001;TJ Hawthorne;;;IND;15;15;6251;33.03;18923
+MN;;;0275;State Representative District 44B;44B;0402;Leon M. Lillie;;;DFL;15;15;12603;66.60;18923
+MN;;;0275;State Representative District 44B;44B;9901;WRITE-IN;;;WI;15;15;69;0.36;18923
+MN;;;0276;State Representative District 45A;45A;0401;Tracey Breazeale;;;DFL;20;20;12304;47.57;25864
+MN;;;0276;State Representative District 45A;45A;0302;Andrew Myers;;;R;20;20;13546;52.37;25864
+MN;;;0276;State Representative District 45A;45A;9901;WRITE-IN;;;WI;20;20;14;0.05;25864
+MN;;;0277;State Representative District 45B;45B;0301;Thomas Bergerson;;;R;18;18;8950;34.99;25581
+MN;;;0277;State Representative District 45B;45B;0402;Patty Acomb;;;DFL;18;18;16611;64.93;25581
+MN;;;0277;State Representative District 45B;45B;9901;WRITE-IN;;;WI;18;18;20;0.08;25581
+MN;;;0278;State Representative District 46A;46A;0401;Larry Kraft;;;DFL;10;10;18893;81.64;23142
+MN;;;0278;State Representative District 46A;46A;0302;Karl Olson;;;R;10;10;4224;18.25;23142
+MN;;;0278;State Representative District 46A;46A;9901;WRITE-IN;;;WI;10;10;25;0.11;23142
+MN;;;0279;State Representative District 46B;46B;0401;Cheryl Youakim;;;DFL;12;12;16896;72.88;23184
+MN;;;0279;State Representative District 46B;46B;0302;Kim Rich;;;R;12;12;6264;27.02;23184
+MN;;;0279;State Representative District 46B;46B;9901;WRITE-IN;;;WI;12;12;24;0.10;23184
+MN;;;0280;State Representative District 47A;47A;0401;Shelley Buck;;;DFL;11;11;15179;95.68;15865
+MN;;;0280;State Representative District 47A;47A;9901;WRITE-IN;;;WI;11;11;686;4.32;15865
+MN;;;0281;State Representative District 47B;47B;0401;Ethan Cha;;;DFL;8;8;14362;61.56;23330
+MN;;;0281;State Representative District 47B;47B;1002;Kim Wilson;;;IND;8;8;8903;38.16;23330
+MN;;;0281;State Representative District 47B;47B;9901;WRITE-IN;;;WI;8;8;65;0.28;23330
+MN;;;0282;State Representative District 48A;48A;0301;Jim Nash;;;R;16;16;14343;55.22;25974
+MN;;;0282;State Representative District 48A;48A;0402;Joe Brothers;;;DFL;16;16;11610;44.70;25974
+MN;;;0282;State Representative District 48A;48A;9901;WRITE-IN;;;WI;16;16;21;0.08;25974
+MN;;;0283;State Representative District 48B;48B;0301;Caleb Steffenhagen;;;R;11;11;10385;45.05;23053
+MN;;;0283;State Representative District 48B;48B;0402;Lucille "Lucy" Rehm;;;DFL;11;11;12655;54.90;23053
+MN;;;0283;State Representative District 48B;48B;9901;WRITE-IN;;;WI;11;11;13;0.06;23053
+MN;;;0284;State Representative District 49A;49A;0301;Jeff Houdek;;;R;16;16;8297;33.77;24568
+MN;;;0284;State Representative District 49A;49A;0402;Alex Falconer;;;DFL;16;16;16254;66.16;24568
+MN;;;0284;State Representative District 49A;49A;9901;WRITE-IN;;;WI;16;16;17;0.07;24568
+MN;;;0285;State Representative District 49B;49B;0401;Carlie Kotyza-Witthuhn;;;DFL;13;13;13844;62.49;22155
+MN;;;0285;State Representative District 49B;49B;0302;Wendy Cregg;;;R;13;13;8297;37.45;22155
+MN;;;0285;State Representative District 49B;49B;9901;WRITE-IN;;;WI;13;13;14;0.06;22155
+MN;;;0286;State Representative District 50A;50A;0401;Julie Greene;;;DFL;13;13;17025;69.79;24395
+MN;;;0286;State Representative District 50A;50A;0302;Chris Wedum;;;R;13;13;7354;30.15;24395
+MN;;;0286;State Representative District 50A;50A;9901;WRITE-IN;;;WI;13;13;16;0.07;24395
+MN;;;0287;State Representative District 50B;50B;0401;Steve Elkins;;;DFL;15;15;17829;95.81;18609
+MN;;;0287;State Representative District 50B;50B;9901;WRITE-IN;;;WI;15;15;780;4.19;18609
+MN;;;0288;State Representative District 51A;51A;0301;Frank Pafko;;;R;12;12;4117;20.59;19992
+MN;;;0288;State Representative District 51A;51A;0402;Michael Howard;;;DFL;12;12;15841;79.24;19992
+MN;;;0288;State Representative District 51A;51A;9901;WRITE-IN;;;WI;12;12;34;0.17;19992
+MN;;;0289;State Representative District 51B;51B;0301;Jim Lund;;;R;13;13;5899;29.78;19808
+MN;;;0289;State Representative District 51B;51B;0402;Nathan Coulter;;;DFL;13;13;13883;70.09;19808
+MN;;;0289;State Representative District 51B;51B;9901;WRITE-IN;;;WI;13;13;26;0.13;19808
+MN;;;0290;State Representative District 52A;52A;0401;Christos Roy Jensen;;;DFL;11;11;14208;68.55;20726
+MN;;;0290;State Representative District 52A;52A;0302;George Gilmour;;;R;11;11;6503;31.38;20726
+MN;;;0290;State Representative District 52A;52A;9901;WRITE-IN;;;WI;11;11;15;0.07;20726
+MN;;;0291;State Representative District 52B;52B;0401;Bianca Virnig;;;DFL;14;14;15899;65.52;24267
+MN;;;0291;State Representative District 52B;52B;0302;Tom Lopac;;;R;14;14;8354;34.43;24267
+MN;;;0291;State Representative District 52B;52B;9901;WRITE-IN;;;WI;14;14;14;0.06;24267
+MN;;;0292;State Representative District 53A;53A;0301;AJ Gubash;;;R;16;16;8338;36.91;22588
+MN;;;0292;State Representative District 53A;53A;0402;Mary Frances Clardy;;;DFL;16;16;14233;63.01;22588
+MN;;;0292;State Representative District 53A;53A;9901;WRITE-IN;;;WI;16;16;17;0.08;22588
+MN;;;0293;State Representative District 53B;53B;0401;Rick Hansen;;;DFL;14;14;12683;64.15;19771
+MN;;;0293;State Representative District 53B;53B;0302;Patti Mikulski;;;R;14;14;7068;35.75;19771
+MN;;;0293;State Representative District 53B;53B;9901;WRITE-IN;;;WI;14;14;20;0.10;19771
+MN;;;0294;State Representative District 54A;54A;0301;Aaron Paul;;;R;15;15;8937;42.74;20910
+MN;;;0294;State Representative District 54A;54A;0402;Brad Tabke;;;DFL;15;15;11938;57.09;20910
+MN;;;0294;State Representative District 54A;54A;9901;WRITE-IN;;;WI;15;15;35;0.17;20910
+MN;;;0295;State Representative District 54B;54B;0301;Natalie Barnes;;;R;18;18;12972;55.69;23292
+MN;;;0295;State Representative District 54B;54B;0402;Christopher Kartschoke;;;DFL;18;18;10307;44.25;23292
+MN;;;0295;State Representative District 54B;54B;9901;WRITE-IN;;;WI;18;18;13;0.06;23292
+MN;;;0296;State Representative District 55A;55A;0301;Pam Myhra;;;R;12;12;8833;41.98;21042
+MN;;;0296;State Representative District 55A;55A;0402;Jessica Hanson;;;DFL;12;12;12189;57.93;21042
+MN;;;0296;State Representative District 55A;55A;9901;WRITE-IN;;;WI;12;12;20;0.10;21042
+MN;;;0297;State Representative District 55B;55B;0401;Hunter Cantrell;;;DFL;11;11;12388;66.36;18668
+MN;;;0297;State Representative District 55B;55B;0302;Todd Buchwald;;;R;11;11;6271;33.59;18668
+MN;;;0297;State Representative District 55B;55B;9901;WRITE-IN;;;WI;11;11;9;0.05;18668
+MN;;;0298;State Representative District 56A;56A;0301;A.J. Prospect;;;R;12;12;6784;32.78;20697
+MN;;;0298;State Representative District 56A;56A;0402;Robert Bierman;;;DFL;12;12;13895;67.14;20697
+MN;;;0298;State Representative District 56A;56A;9901;WRITE-IN;;;WI;12;12;18;0.09;20697
+MN;;;0299;State Representative District 56B;56B;0401;John Huot;;;DFL;12;12;14839;60.74;24431
+MN;;;0299;State Representative District 56B;56B;0302;Andrew Hattaway;;;R;12;12;9578;39.20;24431
+MN;;;0299;State Representative District 56B;56B;9901;WRITE-IN;;;WI;12;12;14;0.06;24431
+MN;;;0300;State Representative District 57A;57A;0401;JD Delgado;;;DFL;12;12;9952;41.73;23848
+MN;;;0300;State Representative District 57A;57A;0302;Jon Koznick;;;R;12;12;13885;58.22;23848
+MN;;;0300;State Representative District 57A;57A;9901;WRITE-IN;;;WI;12;12;11;0.05;23848
+MN;;;0301;State Representative District 57B;57B;0401;Brian Cohn;;;DFL;11;11;13284;53.89;24648
+MN;;;0301;State Representative District 57B;57B;0302;Jeff Witte;;;R;11;11;11343;46.02;24648
+MN;;;0301;State Representative District 57B;57B;9901;WRITE-IN;;;WI;11;11;21;0.09;24648
+MN;;;0302;State Representative District 58A;58A;0301;Steven E. Cherney;;;R;17;17;9802;43.90;22330
+MN;;;0302;State Representative District 58A;58A;0402;Kristi Pursell;;;DFL;17;17;12518;56.06;22330
+MN;;;0302;State Representative District 58A;58A;9901;WRITE-IN;;;WI;17;17;10;0.04;22330
+MN;;;0303;State Representative District 58B;58B;0301;Drew Roach;;;R;29;29;12454;55.32;22514
+MN;;;0303;State Representative District 58B;58B;0402;Ed Fellows;;;DFL;29;29;10043;44.61;22514
+MN;;;0303;State Representative District 58B;58B;9901;WRITE-IN;;;WI;29;29;17;0.08;22514
+MN;;;0304;State Representative District 59A;59A;0401;Fue Lee;;;DFL;10;10;11487;97.96;11726
+MN;;;0304;State Representative District 59A;59A;9901;WRITE-IN;;;WI;10;10;239;2.04;11726
+MN;;;0305;State Representative District 59B;59B;0301;Kenneth Smoron;;;R;14;14;2545;12.54;20287
+MN;;;0305;State Representative District 59B;59B;0402;Esther Agbaje;;;DFL;14;14;17701;87.25;20287
+MN;;;0305;State Representative District 59B;59B;9901;WRITE-IN;;;WI;14;14;41;0.20;20287
+MN;;;0306;State Representative District 60A;60A;0401;Sydney Jordan;;;DFL;15;15;20646;89.21;23143
+MN;;;0306;State Representative District 60A;60A;0302;John Holmberg;;;R;15;15;2465;10.65;23143
+MN;;;0306;State Representative District 60A;60A;9901;WRITE-IN;;;WI;15;15;32;0.14;23143
+MN;;;0307;State Representative District 60B;60B;0401;Mohamud Noor;;;DFL;10;10;12319;98.66;12486
+MN;;;0307;State Representative District 60B;60B;9901;WRITE-IN;;;WI;10;10;167;1.34;12486
+MN;;;0308;State Representative District 61A;61A;0401;Katie Jones;;;DFL;13;13;19479;98.75;19725
+MN;;;0308;State Representative District 61A;61A;9901;WRITE-IN;;;WI;13;13;246;1.25;19725
+MN;;;0309;State Representative District 61B;61B;0401;Jamie Long;;;DFL;16;16;23609;99.04;23839
+MN;;;0309;State Representative District 61B;61B;9901;WRITE-IN;;;WI;16;16;230;0.96;23839
+MN;;;0310;State Representative District 62A;62A;0401;Aisha Gomez;;;DFL;13;13;14047;98.56;14252
+MN;;;0310;State Representative District 62A;62A;9901;WRITE-IN;;;WI;13;13;205;1.44;14252
+MN;;;0311;State Representative District 62B;62B;0401;Anquam Mahamoud;;;DFL;13;13;15408;91.19;16896
+MN;;;0311;State Representative District 62B;62B;0302;Bob Sullentrop;;;R;13;13;1422;8.42;16896
+MN;;;0311;State Representative District 62B;62B;9901;WRITE-IN;;;WI;13;13;66;0.39;16896
+MN;;;0312;State Representative District 63A;63A;0301;Kyle Bragg;;;R;15;15;1925;7.84;24538
+MN;;;0312;State Representative District 63A;63A;0402;Samantha Sencer-Mura;;;DFL;15;15;22580;92.02;24538
+MN;;;0312;State Representative District 63A;63A;9901;WRITE-IN;;;WI;15;15;33;0.13;24538
+MN;;;0313;State Representative District 63B;63B;0301;Nicholas Peters;;;R;16;16;2928;11.17;26202
+MN;;;0313;State Representative District 63B;63B;0402;Emma Greenman;;;DFL;16;16;23248;88.73;26202
+MN;;;0313;State Representative District 63B;63B;9901;WRITE-IN;;;WI;16;16;26;0.10;26202
+MN;;;0314;State Representative District 64A;64A;0401;Meg Luger-Nikolai;;;DFL;12;12;19567;98.59;19847
+MN;;;0314;State Representative District 64A;64A;9901;WRITE-IN;;;WI;12;12;280;1.41;19847
+MN;;;0315;State Representative District 64B;64B;0401;Dave Pinto;;;DFL;12;12;20940;98.02;21363
+MN;;;0315;State Representative District 64B;64B;9901;WRITE-IN;;;WI;12;12;423;1.98;21363
+MN;;;0316;State Representative District 65A;65A;0401;Samakab Hussein;;;DFL;12;12;10363;96.99;10685
+MN;;;0316;State Representative District 65A;65A;9901;WRITE-IN;;;WI;12;12;322;3.01;10685
+MN;;;0317;State Representative District 65B;65B;0401;Sebastian Ellefson;;;DFL;12;12;15064;97.75;15410
+MN;;;0317;State Representative District 65B;65B;9901;WRITE-IN;;;WI;12;12;346;2.25;15410
+MN;;;0318;State Representative District 66A;66A;0301;Mark Born;;;R;15;15;3172;14.46;21929
+MN;;;0318;State Representative District 66A;66A;0402;Leigh Finke;;;DFL;15;15;18711;85.33;21929
+MN;;;0318;State Representative District 66A;66A;9901;WRITE-IN;;;WI;15;15;46;0.21;21929
+MN;;;0319;State Representative District 66B;66B;0301;Mary O'Neal;;;R;9;9;2173;16.51;13159
+MN;;;0319;State Representative District 66B;66B;0402;Athena Hollins;;;DFL;9;9;10962;83.30;13159
+MN;;;0319;State Representative District 66B;66B;9901;WRITE-IN;;;WI;9;9;24;0.18;13159
+MN;;;0320;State Representative District 67A;67A;0401;Liz Lee;;;DFL;11;11;8825;80.83;10918
+MN;;;0320;State Representative District 67A;67A;0302;Jennifer McPherson;;;R;11;11;2070;18.96;10918
+MN;;;0320;State Representative District 67A;67A;9901;WRITE-IN;;;WI;11;11;23;0.21;10918
+MN;;;0321;State Representative District 67B;67B;0401;Jay Xiong;;;DFL;12;12;10439;97.32;10726
+MN;;;0321;State Representative District 67B;67B;9901;WRITE-IN;;;WI;12;12;287;2.68;10726

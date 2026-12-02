@@ -1,7 +1,7 @@
 {
   "schema": "state-legislative-roster-v1",
   "version": 1,
-  "snapshotDate": "2026-11-03",
+  "snapshotDate": "2026-12-02",
   "methodology": {
     "source": "openstates_people_current_csv_cc0",
     "identityGate": "exact_normalized_given_and_family_name_in_latest_retained_democratic_primary",
@@ -23,57 +23,57 @@
     "rapid-kentucky-state-legislative-primary-results-v1",
     "rapid-ohio-state-legislative-democratic-primary-results-v1",
     "rapid-tennessee-state-legislative-primary-results-v1",
-    "openstates-people-ak-20261103",
-    "openstates-people-al-20261103",
-    "openstates-people-ar-20261103",
-    "openstates-people-az-20261103",
-    "openstates-people-ca-20261103",
-    "openstates-people-co-20261103",
-    "openstates-people-ct-20261103",
-    "openstates-people-dc-20261103",
-    "openstates-people-de-20261103",
-    "openstates-people-fl-20261103",
-    "openstates-people-ga-20261103",
-    "openstates-people-hi-20261103",
-    "openstates-people-ia-20261103",
-    "openstates-people-id-20261103",
-    "openstates-people-il-20261103",
-    "openstates-people-in-20261103",
-    "openstates-people-ks-20261103",
-    "openstates-people-ky-20261103",
-    "openstates-people-la-20261103",
-    "openstates-people-ma-20261103",
-    "openstates-people-md-20261103",
-    "openstates-people-me-20261103",
-    "openstates-people-mi-20261103",
-    "openstates-people-mn-20261103",
-    "openstates-people-mo-20261103",
-    "openstates-people-ms-20261103",
-    "openstates-people-mt-20261103",
-    "openstates-people-nc-20261103",
-    "openstates-people-nd-20261103",
-    "openstates-people-ne-20261103",
-    "openstates-people-nh-20261103",
-    "openstates-people-nj-20261103",
-    "openstates-people-nm-20261103",
-    "openstates-people-nv-20261103",
-    "openstates-people-ny-20261103",
-    "openstates-people-oh-20261103",
-    "openstates-people-ok-20261103",
-    "openstates-people-or-20261103",
-    "openstates-people-pa-20261103",
-    "openstates-people-ri-20261103",
-    "openstates-people-sc-20261103",
-    "openstates-people-sd-20261103",
-    "openstates-people-tn-20261103",
-    "openstates-people-tx-20261103",
-    "openstates-people-ut-20261103",
-    "openstates-people-va-20261103",
-    "openstates-people-vt-20261103",
-    "openstates-people-wa-20261103",
-    "openstates-people-wi-20261103",
-    "openstates-people-wv-20261103",
-    "openstates-people-wy-20261103"
+    "openstates-people-ak-20261202",
+    "openstates-people-al-20261202",
+    "openstates-people-ar-20261202",
+    "openstates-people-az-20261202",
+    "openstates-people-ca-20261202",
+    "openstates-people-co-20261202",
+    "openstates-people-ct-20261202",
+    "openstates-people-dc-20261202",
+    "openstates-people-de-20261202",
+    "openstates-people-fl-20261202",
+    "openstates-people-ga-20261202",
+    "openstates-people-hi-20261202",
+    "openstates-people-ia-20261202",
+    "openstates-people-id-20261202",
+    "openstates-people-il-20261202",
+    "openstates-people-in-20261202",
+    "openstates-people-ks-20261202",
+    "openstates-people-ky-20261202",
+    "openstates-people-la-20261202",
+    "openstates-people-ma-20261202",
+    "openstates-people-md-20261202",
+    "openstates-people-me-20261202",
+    "openstates-people-mi-20261202",
+    "openstates-people-mn-20261202",
+    "openstates-people-mo-20261202",
+    "openstates-people-ms-20261202",
+    "openstates-people-mt-20261202",
+    "openstates-people-nc-20261202",
+    "openstates-people-nd-20261202",
+    "openstates-people-ne-20261202",
+    "openstates-people-nh-20261202",
+    "openstates-people-nj-20261202",
+    "openstates-people-nm-20261202",
+    "openstates-people-nv-20261202",
+    "openstates-people-ny-20261202",
+    "openstates-people-oh-20261202",
+    "openstates-people-ok-20261202",
+    "openstates-people-or-20261202",
+    "openstates-people-pa-20261202",
+    "openstates-people-ri-20261202",
+    "openstates-people-sc-20261202",
+    "openstates-people-sd-20261202",
+    "openstates-people-tn-20261202",
+    "openstates-people-tx-20261202",
+    "openstates-people-ut-20261202",
+    "openstates-people-va-20261202",
+    "openstates-people-vt-20261202",
+    "openstates-people-wa-20261202",
+    "openstates-people-wi-20261202",
+    "openstates-people-wv-20261202",
+    "openstates-people-wy-20261202"
   ],
   "rows": [
     {
@@ -125351,10 +125351,10 @@
       "district": "1",
       "districtKey": "1",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/b266a1bc-d8f5-472c-ba8d-e98e0d904ee3",
-      "name": "Daniele Monroe-Moreno",
-      "givenName": "Daniele",
-      "familyName": "Monroe-Moreno",
+      "openStatesId": "ocd-person/c515922f-d8c6-4887-aede-4189ba57ffd9",
+      "name": "Alexis Esparza",
+      "givenName": "Alexis",
+      "familyName": "Esparza",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -125368,7 +125368,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "f9238fdb1d0d16281d8c0cc348810632b29c5bd1d3247287ac87503617d71069"
+      "rowSha256": "24a5d632fc74e690fe63db6d33e0dd1a17b6631019c3f3da2d0e65c791674086"
     },
     {
       "seatId": "seat_state_nv_lower_10_1",
@@ -125455,12 +125455,12 @@
       "district": "13",
       "districtKey": "13",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/20c9828b-8026-440a-9328-0c2cbcbad016",
-      "name": "Brian Hibbetts",
-      "givenName": "Brian",
-      "familyName": "Hibbetts",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/3ad670b4-51af-481a-8488-54bbd67d321f",
+      "name": "Dan Andrews",
+      "givenName": "Dan",
+      "familyName": "Andrews",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -125472,7 +125472,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "65f4c9100d5ce2ea111798fa26540a4bb173aeb28a81a434081cf5e82f7eb02b"
+      "rowSha256": "8ad9c638c6e63f11e1c38d61e54844598066b1dedbc7eee4b56a1dc96742849e"
     },
     {
       "seatId": "seat_state_nv_lower_14_1",
@@ -125507,10 +125507,10 @@
       "district": "15",
       "districtKey": "15",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/b88fd854-c97b-4908-a554-583b93bca5c4",
-      "name": "Howard Watts",
-      "givenName": "Howard",
-      "familyName": "Watts",
+      "openStatesId": "ocd-person/ab711af6-6ff7-4965-a7b0-da11fcb883c5",
+      "name": "Miguel Dávila",
+      "givenName": "Miguel",
+      "familyName": "Dávila",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -125524,7 +125524,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "40414469b1e455e6751cce64820c6e6bf044e029e86c08eca9404cd5bfa70aeb"
+      "rowSha256": "9c7a5bc7f61ea32a34a25214cfc23b21586b60a24cf854c97bf3aa2111c22d2f"
     },
     {
       "seatId": "seat_state_nv_lower_16_1",
@@ -125637,12 +125637,12 @@
       "district": "2",
       "districtKey": "2",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/61389b89-1169-49b3-a17b-c904f2111b4e",
-      "name": "Heidi Kasama",
-      "givenName": "Heidi",
-      "familyName": "Kasama",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/bc5b086e-4a0c-4854-9c52-058a5d357f03",
+      "name": "Kamilah Bywaters",
+      "givenName": "Kamilah",
+      "familyName": "Bywaters",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -125654,7 +125654,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "6d825a6b2deeb0ab7c8c480a7b91c799210b87a1a23c1741582b5888cf3749e0"
+      "rowSha256": "1beca7a5e1f55ef836f0d66ac25eb3b7683c835fa2e220a986b129640b0b59b0"
     },
     {
       "seatId": "seat_state_nv_lower_20_1",
@@ -125715,12 +125715,12 @@
       "district": "22",
       "districtKey": "22",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/5cafbfaf-3066-4080-9754-b53f337ba4ba",
-      "name": "Melissa Hardy",
-      "givenName": "Melissa",
-      "familyName": "Hardy",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/b24e2485-ba38-4a30-8085-f86ccb5e1706",
+      "name": "Shenea Booth",
+      "givenName": "Shenea",
+      "familyName": "Booth",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -125732,7 +125732,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "10554ec511b57b5ede048d52052a7e65483324999df0cfb65121a41de312d047"
+      "rowSha256": "27d0c33e5fd36dee51a0187c6c3fa95ba5c78e92db608c122ae609c06d7336eb"
     },
     {
       "seatId": "seat_state_nv_lower_23_1",
@@ -125741,10 +125741,10 @@
       "district": "23",
       "districtKey": "23",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/bf8b61a8-585a-4357-82f8-bd8de898262b",
-      "name": "Danielle Gallant",
-      "givenName": "Danielle",
-      "familyName": "Gallant",
+      "openStatesId": "ocd-person/3595bac9-9ea1-48f6-8436-6c6c2d3a1497",
+      "name": "Denise Fanning",
+      "givenName": "Denise",
+      "familyName": "Fanning",
       "party": "Republican",
       "rawParty": "Republican",
       "primaryEvidence": {
@@ -125758,7 +125758,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "50c66b0ccaff085273fd3f236f32f455f9e891168b9d59499489780530992076"
+      "rowSha256": "e0956930a7ffd6fd6d278ef4ea363692d37b23ade7831d8f894b6514198aa4c2"
     },
     {
       "seatId": "seat_state_nv_lower_24_1",
@@ -125897,10 +125897,10 @@
       "district": "29",
       "districtKey": "29",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/282757f9-1693-4ac5-bd98-4315543cd61a",
-      "name": "Joe Dalia",
-      "givenName": "Joe",
-      "familyName": "Dalia",
+      "openStatesId": "ocd-person/0ab7b106-2c71-4329-95cd-0caf963d7d3d",
+      "name": "Alex Pereszlenyi",
+      "givenName": "Alex",
+      "familyName": "Pereszlenyi",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -125914,7 +125914,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "3109b5bf2a63091ec4b9b0e041b907825317a8729db867c64d2d0ef6fa3b5311"
+      "rowSha256": "7a725959478577a1ba611da70c58e951a2e15b6f26fdb1dd0e7f868a84c75601"
     },
     {
       "seatId": "seat_state_nv_lower_3_1",
@@ -126079,12 +126079,12 @@
       "district": "35",
       "districtKey": "35",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/0460d67c-f5e3-4ff8-82c3-27caabeff9a2",
-      "name": "Rebecca Edgeworth",
-      "givenName": "Rebecca",
-      "familyName": "Edgeworth",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/6c4f715a-9634-476a-88d7-1b6dde8eb53a",
+      "name": "Joe Spica",
+      "givenName": "Joe",
+      "familyName": "Spica",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -126096,7 +126096,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "ac20e767529194c4c10dc7b965e4af66bcac15a63c1d2327b25f8a738ccd32ae"
+      "rowSha256": "a8f2929df0f50722b902abab75b889723a8c67d96995c62e74df662a298b3577"
     },
     {
       "seatId": "seat_state_nv_lower_36_1",
@@ -126209,62 +126209,10 @@
       "district": "4",
       "districtKey": "4",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/1707682b-c409-4d5e-9a2d-9505180de66c",
-      "name": "Lisa Cole",
-      "givenName": "Lisa",
-      "familyName": "Cole",
-      "party": "Republican",
-      "rawParty": "Republican",
-      "primaryEvidence": {
-        "status": "no_catalog_for_state",
-        "catalogId": null,
-        "cycleYear": null,
-        "contestId": null,
-        "incumbentVotes": null,
-        "contestVotes": null,
-        "incumbentVoteShare": null,
-        "primaryFeasibility": null,
-        "namedCandidates": null
-      },
-      "rowSha256": "7083a927d1d982f5f5a6b36ef6d10cccd7e526d09119dced7d6c9d02ced2b26a"
-    },
-    {
-      "seatId": "seat_state_nv_lower_40_1",
-      "stateCode": "NV",
-      "chamber": "lower",
-      "district": "40",
-      "districtKey": "40",
-      "seatSlot": 1,
-      "openStatesId": "ocd-person/a964be66-bd32-48ab-b6c4-9ede22177328",
-      "name": "P.K. O'Neill",
-      "givenName": "P.K.",
-      "familyName": "O'Neill",
-      "party": "Republican",
-      "rawParty": "Republican",
-      "primaryEvidence": {
-        "status": "no_catalog_for_state",
-        "catalogId": null,
-        "cycleYear": null,
-        "contestId": null,
-        "incumbentVotes": null,
-        "contestVotes": null,
-        "incumbentVoteShare": null,
-        "primaryFeasibility": null,
-        "namedCandidates": null
-      },
-      "rowSha256": "c9372ff0f08e82dafb4c077a96a51ad1f6fd289a115ccde9655c93082b09f375"
-    },
-    {
-      "seatId": "seat_state_nv_lower_41_1",
-      "stateCode": "NV",
-      "chamber": "lower",
-      "district": "41",
-      "districtKey": "41",
-      "seatSlot": 1,
-      "openStatesId": "ocd-person/25e09131-39e3-4c58-96b0-6c1ac9e74b19",
-      "name": "Sandra Jauregui",
-      "givenName": "Sandra",
-      "familyName": "Jauregui",
+      "openStatesId": "ocd-person/b0e201c7-f973-4bae-80ce-04aa57966fe6",
+      "name": "Eileen Eady",
+      "givenName": "Eileen",
+      "familyName": "Eady",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -126278,7 +126226,59 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "4ce7e66b1fabba60d133a727a284d645b664022ea4beb4fe9405a3e9af8e4c47"
+      "rowSha256": "c0f6af5e8dd596caf5258ab408512db6fc299f815b65b9e1f8c82858b7e5cab2"
+    },
+    {
+      "seatId": "seat_state_nv_lower_40_1",
+      "stateCode": "NV",
+      "chamber": "lower",
+      "district": "40",
+      "districtKey": "40",
+      "seatSlot": 1,
+      "openStatesId": "ocd-person/9dcc125c-9565-4af5-a263-fd512c89ceb6",
+      "name": "Julie Butler",
+      "givenName": "Julie",
+      "familyName": "Butler",
+      "party": "Republican",
+      "rawParty": "Republican",
+      "primaryEvidence": {
+        "status": "no_catalog_for_state",
+        "catalogId": null,
+        "cycleYear": null,
+        "contestId": null,
+        "incumbentVotes": null,
+        "contestVotes": null,
+        "incumbentVoteShare": null,
+        "primaryFeasibility": null,
+        "namedCandidates": null
+      },
+      "rowSha256": "7849c5fe7a68610af02390818d1d94a8816b3fa93a3d1c6bde62006ca242066d"
+    },
+    {
+      "seatId": "seat_state_nv_lower_41_1",
+      "stateCode": "NV",
+      "chamber": "lower",
+      "district": "41",
+      "districtKey": "41",
+      "seatSlot": 1,
+      "openStatesId": "ocd-person/a563ceff-de39-454e-b4d0-f6f17d5bb0ec",
+      "name": "Vinny Spotleson",
+      "givenName": "Vinny",
+      "familyName": "Spotleson",
+      "party": "Democratic",
+      "rawParty": "Democratic",
+      "primaryEvidence": {
+        "status": "no_catalog_for_state",
+        "catalogId": null,
+        "cycleYear": null,
+        "contestId": null,
+        "incumbentVotes": null,
+        "contestVotes": null,
+        "incumbentVoteShare": null,
+        "primaryFeasibility": null,
+        "namedCandidates": null
+      },
+      "rowSha256": "4dfde2e4a69bdf0fea7916a8381f7a0f8f55de5537410ccfe1c89476cad1e6e4"
     },
     {
       "seatId": "seat_state_nv_lower_42_1",
@@ -126365,10 +126365,10 @@
       "district": "7",
       "districtKey": "7",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/1af6f404-0dfc-424a-b6df-227f45782504",
-      "name": "Tanya Flanagan",
-      "givenName": "Tanya",
-      "familyName": "Flanagan",
+      "openStatesId": "ocd-person/53cb6c67-5f07-4a64-9571-4fb1de35a601",
+      "name": "C.H. Miller",
+      "givenName": "C.H.",
+      "familyName": "Miller",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -126382,7 +126382,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "07cabf49a24811407a5d0993318bedf8a426d358ebcc3b0e35a67c4fb8e08ca3"
+      "rowSha256": "5963381466ef69b411ab87f1fe1fb28ca0c69fad196f0a69885198b7ee1dfd7b"
     },
     {
       "seatId": "seat_state_nv_lower_8_1",
@@ -126417,10 +126417,10 @@
       "district": "9",
       "districtKey": "9",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/4caae060-1c91-4d9d-a8f9-83d74c7d0f58",
-      "name": "Steve Yeager",
-      "givenName": "Steve",
-      "familyName": "Yeager",
+      "openStatesId": "ocd-person/cac81d20-5c7e-4368-8f03-f1c601bde0c7",
+      "name": "Ryan Hampton",
+      "givenName": "Ryan",
+      "familyName": "Hampton",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -126434,7 +126434,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "0145f9babbdc80ee2d255bf74a5fc722102d2cc06874403bb4344e3778331af5"
+      "rowSha256": "efb44ad3f21f6788f438bbbe93ae87fbb5ea49f74100742e91456d835dc12543"
     },
     {
       "seatId": "seat_state_nv_upper_1_1",
@@ -126755,10 +126755,10 @@
       "district": "20",
       "districtKey": "20",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/00ad1837-b472-4ce8-872d-e1eac1c1c6db",
-      "name": "Jeff Stone",
-      "givenName": "Jeff",
-      "familyName": "Stone",
+      "openStatesId": "ocd-person/bf8b61a8-585a-4357-82f8-bd8de898262b",
+      "name": "Danielle Gallant",
+      "givenName": "Danielle",
+      "familyName": "Gallant",
       "party": "Republican",
       "rawParty": "Republican",
       "primaryEvidence": {
@@ -126772,7 +126772,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "c7463126471272a09d0b77d9284dd5cd24c736def7476da6f806295f540cfc04"
+      "rowSha256": "bfb80ab366ee7afd380f5e5943f512dc947a8bd2b9e16363eb75d748f938c9ad"
     },
     {
       "seatId": "seat_state_nv_upper_21_1",
@@ -190817,8 +190817,8 @@
     "jurisdictions": 51,
     "legislators": 7336,
     "chambers": 100,
-    "democraticHolders": 3236,
-    "republicanHolders": 4024,
+    "democraticHolders": 3241,
+    "republicanHolders": 4019,
     "independentHolders": 75,
     "otherHolders": 1,
     "multiMemberDistricts": 405,
@@ -190827,6 +190827,6 @@
     "holdersNotInLatestPrimary": 75,
     "matchedContestVotes": 2713283
   },
-  "rowSetSha256": "9260babc2867b6d00f18a748c01b3bbfc8a9d69752add713c6200ae9303ccf0f",
-  "packageSha256": "0ec93fa6639223a8956943caea296d94e7be6fef556b7de1362f9c07f90dccf9"
+  "rowSetSha256": "c3f04664ac71f8f4d9d364a9ed6268a66e65387762ac7dc1c431e6feea124b57",
+  "packageSha256": "b5f0c3a57518e257d7cad449bcf7f314d9a3aa6516b717151625b10927c4fb03"
 }

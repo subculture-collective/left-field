@@ -1,0 +1,161 @@
+page	chamber	district	party	candidate	votes
+11	upper	1	REP	Michael H. Rohl	6026
+11	upper	2	REP	John Sjaarda	7111
+11	upper	3	REP	Katherine "Katie" Washnok	5223
+11	upper	4	REP	Stephanie Sauder	7565
+11	upper	5	REP	Glen A. Vilhauer	6113
+11	upper	6	REP	Ernie Otten	5582
+11	upper	7	REP	Tim Reed	5313
+12	upper	8	REP	Casey Crabtree	6100
+12	upper	8	IND	Clint Hoyer	4099
+12	upper	9	REP	Joy Hohn	5306
+12	upper	10	REP	Michael Dupic	2677
+12	upper	10	DEM	Liz Larson	4487
+12	upper	11	REP	Chris Karr	4210
+12	upper	11	DEM	Aaron Matson	4175
+12	upper	12	REP	Kari Shanard-Koenders	4011
+12	upper	12	DEM	Joe Zweifel	3877
+13	upper	13	REP	Sue Peterson	6449
+13	upper	14	REP	Larry P. Zikmund	5530
+13	upper	15	REP	Brenda Lawrence	1909
+13	upper	15	DEM	Erik Muckey	3292
+13	upper	16	REP	Kevin D. Jensen	6478
+13	upper	17	REP	Sydney Davis	4926
+13	upper	18	REP	Lauren Nelson	4485
+13	upper	18	DEM	Kay Swihart	3294
+14	upper	19	REP	Kyle Schoenfish	6177
+14	upper	19	DEM	Russell E. Graeff	1750
+14	upper	20	REP	Paul Miskimins	5335
+14	upper	21	REP	Mykala Voita	6192
+14	upper	21	DEM	Dan Andersson	1975
+14	upper	22	REP	Brandon R. Wipf	5124
+15	upper	23	REP	Mark Lapka	6267
+15	upper	24	REP	Jim Mehlhaff	6993
+15	upper	25	REP	Bart Sample	5719
+15	upper	25	IND	Bryan J. Breitling	4147
+15	upper	26	REP	Rebecca Reimer	3187
+15	upper	26	DEM	Shawn Bordeaux	2707
+15	upper	27	REP	Anthony Kathol	2271
+15	upper	27	DEM	Celestine Stadnick	2037
+15	upper	27	IND	Peri Pourier	1016
+16	upper	28	REP	Sam Marty	5576
+16	upper	29	REP	William J. Meirose	6105
+16	upper	30	REP	Amber Hulse	8709
+16	upper	31	REP	Randy Deibert	6941
+17	upper	32	REP	Helene Duhamel	3317
+17	upper	32	DEM	Jeff Shelton	3015
+17	upper	33	REP	David Johnson	6427
+17	upper	33	DEM	Christopher Baumgartner	3449
+17	upper	34	REP	Taffy Howard	4943
+17	upper	34	DEM	Michael Calabrese	4508
+17	upper	35	REP	Greg Blanc	4213
+18	lower	1	REP	Daniel Kjos	5446
+18	lower	1	REP	Nick Fosness	5144
+18	lower	1	DEM	Courtney Gale Enfield	3354
+18	lower	2	REP	Adam Long	6594
+18	lower	2	REP	Manuel Luschas	5309
+18	lower	2	DEM	Blake Rife	4188
+18	lower	3	REP	Spencer Sommers	4354
+18	lower	3	REP	Timothy Hanigan	3772
+18	lower	3	DEM	Erin Ronayne Rudner	3629
+18	lower	4	REP	Ryan Kohl	6856
+18	lower	4	REP	Fred Deutsch	6131
+18	lower	4	DEM	Emelia Enquist	2725
+18	lower	4	IND	Samuel Froehlke	1646
+18	lower	5	REP	Byron I. Callies	4137
+18	lower	5	REP	Matt Roby	5825
+18	lower	5	IND	Neal Tapio	2691
+18	lower	6	REP	Jerry Jongeling	4925
+18	lower	6	REP	Elliott Neff	4365
+18	lower	6	DEM	Austin Wolf	3066
+18	lower	6	DEM	Garret M Campbell	2694
+18	lower	7	REP	Mellissa Heermann	4699
+18	lower	7	REP	Roger DeGroot	4457
+18	lower	7	DEM	Blake Stevens	3509
+18	lower	8	REP	Jon Nelson	6188
+18	lower	8	REP	Todd Wilkinson	5699
+18	lower	9	REP	Tesa Schwans	4576
+18	lower	9	REP	Megan Tschetter	4255
+18	lower	9	DEM	Amanda Potter	4098
+19	lower	10	REP	John Pohlman	2852
+19	lower	10	REP	Kimberly Petterson	2540
+19	lower	10	DEM	Adam Bair	3764
+19	lower	10	DEM	Kathleen Brudvig	4183
+19	lower	11	REP	Brian Mulder	4191
+19	lower	11	REP	Keri K. Weems	4062
+19	lower	11	LIB	Tracey Quint	1554
+19	lower	11	DEM	Sonja Mentzer	4234
+19	lower	12	REP	Kerry Loudenslager	3351
+19	lower	12	REP	Amber Arlint	4126
+19	lower	12	DEM	Stephanie Arne	4270
+19	lower	13	REP	Jack R Kolbeck	5874
+19	lower	13	REP	John Hughes	5276
+19	lower	13	DEM	Ali Rae Horsted	5588
+19	lower	14	REP	Tyler Tordsen	4651
+19	lower	14	REP	Taylor Rae Rehfeldt	5503
+19	lower	14	DEM	Erinn Williams	5258
+19	lower	15	REP	Andre Zachariahs	1781
+19	lower	15	REP	Joni Tschetter	1886
+19	lower	15	DEM	Kadyn Wittman	3204
+19	lower	15	DEM	June CopperStad	2906
+19	lower	16	REP	Lisa Bogue	5355
+19	lower	16	REP	John Shubeck	4837
+19	lower	16	DEM	Tim Rhead	3394
+19	lower	17	REP	Chris Kassin	4588
+19	lower	17	REP	Troy Redler	3797
+19	lower	17	DEM	Austin Brunick	2697
+19	lower	17	DEM	Leslie Gerrish	3442
+19	lower	18	REP	John R. Marquardt	3853
+19	lower	18	REP	Mike Stevens	5106
+19	lower	18	DEM	Karen Springer	3021
+19	lower	18	DEM	Jarod Holcomb	2357
+19	lower	19	REP	Drew Peterson	5506
+19	lower	19	REP	Jessica Bahmuller	5580
+19	lower	19	DEM	Heidi Hora	2112
+20	lower	20	REP	Jeff Bathke	4559
+20	lower	20	REP	Terry Sabers	4167
+20	lower	21	REP	Jim Halverson	5529
+20	lower	21	REP	Marty Overweg	4954
+20	lower	22	REP	Lana Greenfield	4376
+20	lower	22	REP	Kevin Van Diepen	4318
+20	lower	22	DEM	Cully Williams	2478
+20	lower	23	REP	Dick Werner	5190
+20	lower	23	REP	Spencer Gosch	5579
+20	lower	23	IND	Garett Heinz	2290
+20	lower	24	REP	Laurie Gill	6124
+20	lower	24	REP	Mike Weisgram	6309
+20	lower	25	REP	Carrie Sanderson	6325
+20	lower	25	REP	Nick Buchholz	4603
+20	lower	26A	REP	Ron Frederick	839
+20	lower	26A	DEM	Eric E. Emery	1523
+21	lower	26B	REP	Angi Hanzlik	2420
+21	lower	26B	DEM	Lewis J. GrassRope	1123
+21	lower	27	REP	Liz May	2455
+21	lower	27	IND	Evangeline Poor Bear	1602
+21	lower	27	IND	Elizabeth Lone Eagle	1009
+21	lower	27	IND	Joe Flood	1474
+21	lower	27	IND	Jay Yohner	756
+21	lower	28A	REP	Jana Hunt	1832
+21	lower	28A	DEM	Chastity "Chas" Jewett	1297
+21	lower	28B	REP	Travis Ismay	3384
+21	lower	29	REP	Gary L Cammack	5160
+21	lower	29	REP	Gary Deering	4630
+21	lower	30	REP	Trish Ladner	7726
+21	lower	30	REP	Tim R Goodwin	7389
+21	lower	30	DEM	Bret Swanson	3530
+21	lower	31	REP	Scott Odenbach	6253
+21	lower	31	REP	Mary J. Fitzgerald	5991
+21	lower	31	DEM	Morgan Plucker	3867
+21	lower	32	REP	Zachary Martin	2317
+21	lower	32	REP	Steve Duffy	2666
+21	lower	32	DEM	Nicole Uhre-Balk	3283
+21	lower	32	IND	Samuel Hare Sr	1756
+21	lower	33	REP	Phil Jensen	5403
+21	lower	33	REP	Curt Massie	5825
+21	lower	33	DEM	Kari Hall	3804
+21	lower	34	REP	Becky J Drury	4941
+21	lower	34	REP	Mike Derby	5453
+21	lower	34	DEM	Victor Diego Dominquez	3858
+21	lower	35	REP	Jason Fleming	3751
+21	lower	35	REP	Dale Bartscher	3262
+21	lower	35	DEM	Ken Jeakins	2483
