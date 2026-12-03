@@ -126,6 +126,15 @@ describe("factual production FEC runtime wiring", () => {
     expect(wrapper).toContain("FEC_V2_S3_SECRET_ACCESS_KEY=$(tr -d");
   });
 
+  it("removes a backup set that never reached Restic when the run fails", () => {
+    const backup = read("backup-factual.sh");
+
+    expect(backup).toContain('unsent="$final"');
+    expect(backup).toContain('[[ -n "$unsent" && -d "$unsent" ]] && rm -rf -- "$unsent"');
+    expect(backup.indexOf('unsent="$final"')).toBeLessThan(backup.indexOf('run_restic backup "$final"'));
+    expect(backup.indexOf('run_restic backup "$final"')).toBeLessThan(backup.lastIndexOf('unsent=""'));
+  });
+
   it("includes the dedicated FEC object volume in backup and isolated restore", () => {
     const backup = read("backup-factual.sh");
     const restore = read("restore-factual-drill.sh");

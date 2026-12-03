@@ -27,6 +27,7 @@ readonly FEC_V2_RETENTION_EVIDENCE_FILE="${FEC_V2_RETENTION_EVIDENCE_FILE:-/srv/
 readonly SFTP_ARGS="-i ${ROUTER_BACKUP_SSH_KEY} -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/root/.ssh/known_hosts"
 
 stage=""
+unsent=""
 rawstore_stopped=0
 fecstore_stopped=0
 source_check_only=0
@@ -79,6 +80,9 @@ cleanup() {
   fi
   if [[ $rc -ne 0 ]]; then
     [[ -n "$stage" && -d "$stage" ]] && rm -rf -- "$stage"
+    # A set that never reached Restic is removed too; otherwise every retry
+    # after an upload failure leaves another full set on /srv.
+    [[ -n "$unsent" && -d "$unsent" ]] && rm -rf -- "$unsent"
     write_metrics 0 0 0 || true
     notify_failure
   fi
@@ -280,9 +284,11 @@ main() {
   chmod 0600 "$stage"/*
   mv -- "$stage" "$final"
   stage=""
+  unsent="$final"
 
   log "sending the exact backup set to encrypted off-host Restic storage"
   run_restic backup "$final" --tag dsa-seats-r1 --tag factual --tag "$timestamp"
+  unsent=""
   # Both the timestamp tag and timestamped backup path are evidence, not
   # retention groups. The DSA tag scopes this command; group only by host so
   # successive factual snapshots are actually subject to one policy.
