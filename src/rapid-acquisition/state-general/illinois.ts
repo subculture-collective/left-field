@@ -1,4 +1,5 @@
 import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from "../state-legislative-general-results";
+import { ordinalNumber } from "../state-primary/illinois";
 
 /**
  * Illinois State Board of Elections, general-election vote totals export
@@ -7,8 +8,24 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * elected every two years; the Senate is staggered, so the 2022 file (all 59
  * Senate districts after redistricting) supplies the districts not on the
  * 2024 ballot. Rows with no party are write-in candidates.
+ *
+ * For 2026 the board publishes only the official canvass book (PDF), read
+ * through its pinned `pdftotext -layout` extract in the layout the 2026
+ * primary adapter reads: the office ("STATE SENATOR"), the district spelled
+ * out ("FIFTY-NINTH LEGISLATIVE DISTRICT"), then one summary line per
+ * candidate with party, total and percent. Write-in lines carry no party and
+ * end "W-I". County tables follow and are not read.
  */
 const SOURCES: readonly StateGeneralSource[] = [
+  {
+    id: "il-2026-general-vote-totals-pdf",
+    url: "https://elections.il.gov/NewDocDisplay.aspx?khDtbt6dhc8zLboSZnz8zqVh5SQVox7uAOAe2nieWDAlNyd4%2btjArHsz9xVXIJ4p6Y57u3FvWw0%2bgnNWdT3uKyV44EJPSNKJqSNPoTMrt%2fmA2Vga9kq1ZX6%2f0lBROK1DmIXy%2fEucNyaXZqwll6ndvejVr6lkKL1sYsp9%2bSoVxwYUC5MB9a8%2fdRmQCJg81KsXkrD1hsTpmew2BYj2n3bVZ01cpHMFtu0C",
+    path: "data/source/rapid/state-general/il/2026-general-totals.pdf",
+    cycleYear: 2026,
+    electionDate: "2026-11-03",
+    note: "Official canvass book, 2026GEOfficialVote.pdf, certified 2026-12-04: 118 House and 39 Senate contests (every district except 1, 4, 7, ... 58, elected in 2024 for four years).",
+    pdfLayoutExtract: true,
+  },
   {
     id: "il-2024-general-vote-totals-txt",
     url: "https://elections.il.gov/NewDocDisplay.aspx?khDtbt6dhc8zLboSZnz8zqVh5SQVox7uAOAe2nieWDAlNyd4%2btjArHsz9xVXIJ4p6Y57u3FvWw0%2bgnNWdT3uKyV44EJPSNKJqSNPoTMrt%2fmA2Vga9kq1Ze1iXEwZay4hPK3eAEa%2f2we615l6oeLwg6WnqfsqBpfSiMD2IVAStFjXpRXB%2fbuc8Fffiv7E9yHUq3z9uD%2bG6NY%3d",
@@ -51,10 +68,41 @@ function parse(bytes: Buffer): RawGeneralContest[] {
   return [...contests.values()];
 }
 
+const CHAMBERS: Readonly<Record<string, readonly ["upper" | "lower", string]>> = { "STATE SENATOR": ["upper", "LEGISLATIVE"], "REPRESENTATIVE IN THE GENERAL ASSEMBLY": ["lower", "REPRESENTATIVE"] };
+const CANDIDATE = /^\s*(?:\(Won\)\s+)?(\S.*?)\s{2,}(?:([A-Z]{2,4})\s+)?([\d,]+)\s+(?:<\s*\.01|[\d.]+)%(\s+W-I)?\s*$/;
+
+/** The 2026 canvass book's layout extract: a candidate summary per contest, read until its county table starts. */
+function parseCanvass(bytes: Buffer): RawGeneralContest[] {
+  const contests: { chamber: "upper" | "lower"; district: string; candidates: { name: string; rawParty: string; votes: number; writeIn: boolean }[] }[] = [];
+  let office: readonly ["upper" | "lower", string] | null = null, current: (typeof contests)[number] | null = null;
+  for (const line of bytes.toString("utf8").split(/\r?\n/)) {
+    const text = line.trim();
+    if (current) {
+      if (/^COUNTY\s+PLURALITY\b/.test(text)) { current = null; continue; }
+      if (text === "" || /^PLURALITY [\d,]+\([A-Z]+\)$/.test(text) || /^\d+$/.test(text) || /^[A-Z]{2,4}(?:\s+[A-Z]{2,4})*$/.test(text)) continue;
+      const candidate = line.match(CANDIDATE) ?? fail(`CANVASS_LINE:${current.chamber}:${current.district}:${text}`);
+      if (!candidate[2] !== !!candidate[4]) fail(`CANVASS_WRITE_IN:${current.chamber}:${current.district}:${text}`);
+      current.candidates.push({ name: candidate[1]!.replace(/\s+/g, " "), rawParty: candidate[2] ?? "", votes: integer(candidate[3]!.replace(/,/g, "")), writeIn: !!candidate[4] });
+      continue;
+    }
+    if (/^[A-Z][A-Z ()./,-]+$/.test(text) && !/\s{2}/.test(text) && text !== "COUNTY") {
+      // The district line follows its office title; it sometimes loses its last word ("FIFTY-NINTH LEGISLATIVE").
+      const district = office && text.match(/^([A-Z-]+(?: HUNDRED(?:TH| AND [A-Z-]+))?) (LEGISLATIVE|REPRESENTATIVE|CONGRESSIONAL)(?: DISTRICT)?$/);
+      if (office && district) {
+        if (district[2] !== office[1]) fail(`CANVASS_DISTRICT_KIND:${text}`);
+        current = { chamber: office[0], district: String(ordinalNumber(district[1]!)), candidates: [] };
+        contests.push(current);
+      }
+      office = CHAMBERS[text] ?? null;
+    }
+  }
+  return contests;
+}
+
 export const ILLINOIS_GENERAL: StateGeneralAdapter = {
   stateCode: "IL",
   authority: "Illinois State Board of Elections, general election vote totals",
   sources: SOURCES,
-  expectedContests: { "il-2024-general-vote-totals-txt": 142, "il-2022-general-vote-totals-txt": 177 },
-  parse: (bytes) => parse(bytes),
+  expectedContests: { "il-2026-general-vote-totals-pdf": 157, "il-2024-general-vote-totals-txt": 142, "il-2022-general-vote-totals-txt": 177 },
+  parse: (bytes, source) => source.pdfLayoutExtract ? parseCanvass(bytes) : parse(bytes),
 };

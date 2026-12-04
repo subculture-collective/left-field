@@ -1,5 +1,6 @@
 import { scoreSeat, type SeatRoute, type SeatScoreDriver } from "@/lib/seat-score";
 
+import { uniqueHolderMatch } from "./holder-name-match";
 import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { REFRESH_INPUTS } from "./refresh-inputs";
 import { byteCompare, hash } from "./shared";
@@ -186,10 +187,12 @@ export function buildStateLegislativeScoreV01Projection(root = process.cwd(), lo
       const named = contest.candidates.filter((candidate) => { const tokens = familyToken(candidate.name).split(" "); return !candidate.writeIn && family.length > 0 && family.every((part) => tokens.includes(part)) && (given === "" || tokens.includes(given) || tokens[0]?.[0] === given[0]); });
       return named.length === 1 ? named[0]! : null;
     };
-    // The holder is among the contest's `seats` highest named candidates. Used only for contests the roster may predate.
+    // The holder is among the contest's `seats` highest named candidates, matched the way the outcome ledger matches
+    // holders (nicknames such as Bill for William, "LAST, First" ballots). Used only for contests the roster may predate.
     const holderWon = (contest: StateGeneralContest): boolean => {
-      const line = holderLine(contest);
-      return line !== null && contest.candidates.filter((candidate) => !candidate.writeIn).slice(0, contest.seats).includes(line);
+      const named = contest.candidates.filter((candidate) => !candidate.writeIn);
+      const line = uniqueHolderMatch({ familyName: seat.familyName, givenName: seat.givenName }, named);
+      return line !== null && named.slice(0, contest.seats).includes(line);
     };
     const identity = (contest: StateGeneralContest | null, caucus: "Democratic" | "Republican" | null) => {
       const line = holderLine(contest);

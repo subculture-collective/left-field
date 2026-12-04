@@ -13,9 +13,19 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  *
  * All 99 Assembly districts and the even-numbered Senate districts were on
  * the 2024 ballot; odd-numbered Senate districts were last elected in 2022,
- * read from that year's county-by-county State Senator report.
+ * read from that year's county-by-county State Senator report. The 2026
+ * ward-by-ward workbook (certified 2026-11-30) has the same layout and holds
+ * all 99 Assembly districts and the 17 odd-numbered Senate districts.
  */
 const SOURCES: readonly StateGeneralSource[] = [
+  {
+    id: "wi-2026-general-ward-by-ward-federal-state-workbook",
+    url: "https://elections.wi.gov/sites/default/files/documents/November%203%202026%20General%20Election%20Ward%20by%20Ward%20Report.xlsx",
+    path: "data/source/rapid/state-general/wi/2026-general-ward-by-ward-federal-state.xlsx",
+    cycleYear: 2026,
+    electionDate: "2026-11-03",
+    note: "Certified 2026-11-30. 99 Assembly and 17 odd-numbered Senate contests among the federal and state sheets.",
+  },
   {
     id: "wi-2024-general-ward-by-ward-federal-state-workbook",
     url: "https://elections.wi.gov/sites/default/files/documents/Ward%20by%20Ward%20Report_November%205%202024%20General%20Election_Federal%20and%20State%20Contests.xlsx",
@@ -81,6 +91,6 @@ export const WISCONSIN_GENERAL: StateGeneralAdapter = {
   stateCode: "WI",
   authority: "Wisconsin Elections Commission, canvass reporting system",
   sources: SOURCES,
-  expectedContests: { "wi-2024-general-ward-by-ward-federal-state-workbook": 115, "wi-2022-general-county-by-county-state-senator-workbook": 17 },
+  expectedContests: { "wi-2026-general-ward-by-ward-federal-state-workbook": 116, "wi-2024-general-ward-by-ward-federal-state-workbook": 115, "wi-2022-general-county-by-county-state-senator-workbook": 17 },
   parse: (bytes) => parse(bytes),
 };

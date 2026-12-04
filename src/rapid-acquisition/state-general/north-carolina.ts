@@ -20,7 +20,7 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "nc-2026-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip", path: "data/source/rapid/state-general/nc/2026-general-results-pct.zip", cycleYear: 2026, electionDate: "2026-11-03", note: "119 House and 50 Senate contests, precinct level; House District 62 is left out. State canvass 2026-11-24; House District 62 was under recount and awaits the supplemental canvass of 2026-12-04." },
-  { id: "nc-2024-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2024_11_05/results_pct_20241105.zip", path: "data/source/rapid/state-general/nc/2024-general-results-pct.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "119 House and 50 Senate contests, precinct level; House District 62 is left out." },
+  { id: "nc-2024-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2024_11_05/results_pct_20241105.zip", path: "data/source/rapid/state-general/nc/2024-general-results-pct.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "120 House and 50 Senate contests, precinct level." },
 ];
 
 const fail = (code: string): never => { throw new Error(`NORTH_CAROLINA_GENERAL_${code}`); };
