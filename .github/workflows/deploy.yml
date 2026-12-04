@@ -52,17 +52,6 @@ jobs:
           version: 1.104.7
           # The tailnet DNS server (10.0.0.200) is unreachable from hosted runners.
           args: --accept-dns=false
-      # Since 2026-12-04 `npm ci` in the image build hangs about 270 s and fails, while the same install
-      # works on hosted runners without the tailnet and on Kvant. Record what a build container sees.
-      - name: Report the build network
-        continue-on-error: true
-        run: |
-          ip -4 rule
-          ip -4 route show table all | grep -vE '^(local|broadcast) '
-          docker network inspect bridge --format 'bridge {{range .IPAM.Config}}{{.Subnet}} {{end}}'
-          curl -sS -m 20 -o /dev/null -w 'host registry: %{http_code} in %{time_total}s\n' https://registry.npmjs.org/ || true
-          base=$(awk '/^FROM /{print $2; exit}' deploy/nuc/Dockerfile)
-          timeout 90 docker run --rm "$base" node -e 'fetch("https://registry.npmjs.org/", {signal: AbortSignal.timeout(30000)}).then((r) => console.log("container registry:", r.status), (e) => console.log("container registry failed:", e.cause?.code ?? e.name))' || true
       - name: Prepare the deploy key
         env:
           DEPLOY_KEY: ${{ secrets.HOMELAB_DEPLOY_KEY }}
@@ -114,8 +103,10 @@ jobs:
           source_sha=$(python3 scripts/ci-source-archive.py)
           [[ "$source_sha" =~ ^[0-9a-f]{64}$ ]]
           # The fleet-deploy receiver identifies the application by this Gitea source label.
-          # Build steps use the runner's own network: after the tailnet join, the bridge network
-          # stopped reaching the npm registry (see "Report the build network").
+          # Build steps use the runner's own network. The tailnet action always accepts routes, and
+          # Almaz's 10.0.0.0/24 (table 52) is looked up before the main table. Some hosted runners
+          # get their DNS server at 10.0.0.2, so lookups from the bridge network went into the
+          # tailnet and npm ci hung (2026-12-04). The host's resolver sends on its own link.
           docker build --network=host -f deploy/nuc/Dockerfile \
             --build-arg "VCS_REF=$DEPLOY_REVISION" \
             --build-arg "SOURCE_TREE_SHA256=$source_sha" \
