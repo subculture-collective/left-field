@@ -1,0 +1,163 @@
+page	chamber	district	party	candidate	write_in	votes
+4	upper	1	REP	Mark Finchem	no	73920
+4	upper	1	DEM	Christine Ellen Dargon	no	45114
+4	upper	2	REP	Shawnna Bolick	no	34385
+4	upper	2	DEM	Amelia Gallitano	no	43890
+4	upper	3	REP	John Kavanagh	no	79509
+4	upper	3	DEM	Jeffrey Fortney	no	51022
+4	upper	3	REP	Frank Bertone	yes	6
+4	upper	4	REP	Carine Werner	no	56137
+4	upper	4	DEM	Aaron Lieberman	no	61825
+5	upper	5	DEM	Christine Marsh	no	61086
+5	upper	5	NOL	Jason LaForest	no	10925
+5	upper	6	REP	Lloyd Johnson	no	21502
+5	upper	6	DEM	Jamescita Peshlakai	no	57641
+5	upper	7	REP	Wendy Rogers	no	59967
+5	upper	7	DEM	Michiel "Mike" Montiel	no	39416
+5	upper	8	REP	Bill Loughrige	no	19652
+5	upper	8	DEM	Lauren Kuby	no	46138
+5	upper	9	REP	Bridget Fitzgibbons	no	24047
+5	upper	9	DEM	Kiana Maria Sears	no	37000
+5	upper	10	REP	David Christian Farnsworth	no	46735
+5	upper	10	DEM	Blair Moses	no	38134
+5	upper	10	IND	Nick Fierro	no	3354
+5	upper	11	REP	Joshua Ayala	no	10794
+5	upper	11	DEM	Catherine Miranda	no	45902
+6	upper	12	DEM	Patricia "Patty" Contreras	no	61554
+6	upper	12	NOL	Anthony Jason Ramirez	no	25413
+6	upper	12	REP	Gary Hatch	yes	251
+6	upper	13	REP	Julie Willoughby	no	41421
+6	upper	13	DEM	Kristie O'Brien	no	50676
+6	upper	14	REP	Mylie Biggs	no	46305
+6	upper	14	DEM	Stephanie Walsh	no	48319
+6	upper	15	REP	Jake Hoffman	no	59668
+6	upper	15	DEM	Jayme Accalia	no	43584
+6	upper	16	REP	Thomas "T.J." Shope	no	39354
+6	upper	16	DEM	Elaine Aldrete	no	41534
+6	upper	17	REP	Christopher King	no	59774
+6	upper	17	DEM	Edgar Soto	no	70299
+6	upper	18	REP	Douglas Everett	no	35774
+6	upper	18	DEM	Priya Sundareshan	no	70184
+7	upper	19	REP	Gail Griffin	no	53230
+7	upper	19	DEM	Bob Karp	no	38994
+7	upper	20	DEM	Alma Hernandez	no	48371
+7	upper	21	REP	Esteban Flores	no	20699
+7	upper	21	DEM	Rosanna Gabaldón	no	46187
+7	upper	22	DEM	Eva Diaz	no	41864
+7	upper	23	REP	Michelle Altherr	no	21562
+7	upper	23	DEM	Brian Fernandez	no	38168
+7	upper	24	REP	Frank Steele	no	9802
+7	upper	24	DEM	Analise Ortiz	no	29547
+7	upper	25	REP	Timothy "Tim" Dunn	no	50679
+7	upper	25	DEM	Laura Huber	no	39765
+7	upper	26	REP	Jim Bishop	no	8046
+7	upper	26	DEM	Flavio Bravo	no	28241
+8	upper	27	REP	Kevin Payne	no	35373
+8	upper	27	DEM	Kyle Clayton	no	39981
+8	upper	28	REP	Frank Carroll	no	65621
+8	upper	28	DEM	Michael Braun	no	47482
+8	upper	29	REP	Janae Shamp	no	46975
+8	upper	29	DEM	Eric Stafford	no	44680
+8	upper	30	REP	Leo Biasiucci	no	69982
+8	lower	1	REP	Selina Bliss	no	69444
+8	lower	1	REP	Quang Huu Nguyen	no	66134
+8	lower	1	DEM	Sandy Zalecki	no	42795
+8	lower	1	LIB	Charles "Charlie" Eakins	yes	126
+8	lower	2	REP	Paul Carver	no	29930
+8	lower	2	REP	Justin Wilmeth	no	32442
+8	lower	2	DEM	Stephanie Simacek	no	44418
+9	lower	3	REP	George Khalaf	no	70918
+9	lower	3	REP	Cody Reim	no	72895
+9	lower	3	DEM	Julie Gable	no	51744
+9	lower	3	DEM	Richard "Rick" Robert Spargo	no	46788
+9	lower	3	NOL	John Skirbst	no	1729
+9	lower	4	REP	Pamela Carter	no	50631
+9	lower	4	REP	Matt Gress	no	54995
+9	lower	4	DEM	Tammy Caputi	no	58505
+9	lower	4	DEM	Karen Gresham	no	58246
+9	lower	5	DEM	Sarah Liguori	no	54479
+9	lower	5	DEM	Aaron Márquez	no	51702
+9	lower	6	DEM	Mae Peshlakai	no	48289
+9	lower	6	DEM	Ian Teller	no	44673
+9	lower	6	GRN	Brendan Trachsel	no	10161
+9	lower	6	REP	Royce "Rj" Mark Jenkins	yes	714
+9	lower	7	REP	Walter "Walt" Blackman	no	56666
+9	lower	7	REP	David Cook Sr.	no	54213
+9	lower	7	DEM	Samuel "Sam" Martin	no	37995
+9	lower	7	GRN	Richard Grayson	no	13447
+10	lower	8	REP	Donald Hawker	no	19605
+10	lower	8	DEM	Janeen Connolly	no	41836
+10	lower	8	DEM	Brian Garcia	no	41418
+10	lower	9	REP	Bradley D. Bettencourt	no	24006
+10	lower	9	DEM	Lorena Austin	no	34330
+10	lower	9	DEM	Jacob D. Martinez	no	34244
+10	lower	10	REP	Justin Olson	no	45009
+10	lower	10	REP	James Rogers	no	43988
+10	lower	10	DEM	Brian Calaway	no	35402
+10	lower	10	DEM	Helen Hunter	no	37390
+10	lower	10	NOL	David Scott	no	2976
+10	lower	11	REP	Cesar Aleman	no	9640
+10	lower	11	REP	Joseph Charles Dailey	no	9790
+10	lower	11	DEM	Junelle Cavero	no	40735
+10	lower	11	DEM	Oscar De Los Santos	no	42293
+10	lower	12	REP	David Richardson	no	34596
+10	lower	12	DEM	Armando Montero	no	55727
+10	lower	12	DEM	Stacey Travers	no	56756
+11	lower	13	REP	Kevin Hartke	no	40950
+11	lower	13	REP	Janet Weninger	no	37905
+11	lower	13	DEM	Racquel "Rockee" Armstrong	no	47265
+11	lower	13	DEM	Jacob Weinberg	no	46700
+11	lower	14	REP	Tyler Andrew Farnsworth	no	45436
+11	lower	14	REP	Laurin Hendrix	no	43822
+11	lower	14	DEM	Mary Rose	no	46659
+11	lower	15	REP	Neal Carter	no	58586
+11	lower	15	REP	Michael Way	no	55594
+11	lower	16	REP	Chris Lopez	no	35276
+11	lower	16	REP	Teresa Martinez	no	37259
+11	lower	16	DEM	Julia Romero Gusse	no	42928
+11	lower	17	REP	Rachel "Jones" Keshel	no	54851
+11	lower	17	REP	John Winchester	no	57320
+11	lower	17	DEM	Hollace "Holly" Lyon	no	65219
+11	lower	17	DEM	Kevin Volk	no	65533
+12	lower	18	REP	Bob Dohse	no	35485
+12	lower	18	DEM	Nancy Gutierrez	no	66530
+12	lower	18	DEM	Chris Mathis	no	62073
+12	lower	19	REP	Lupe Diaz	no	45615
+12	lower	19	REP	David Gowan	no	49502
+12	lower	19	DEM	Jackie O'Donnell Anderson	no	36375
+12	lower	19	DEM	Aiden Nicholette Swallow	no	34468
+12	lower	20	DEM	Sally Ann Gonzales	no	43170
+12	lower	20	DEM	Betty Villegas	no	42510
+12	lower	21	REP	Christopher Kibbey	no	20863
+12	lower	21	DEM	Consuelo Hernandez	no	38708
+12	lower	21	DEM	Miranda Lopez	no	40391
+12	lower	22	DEM	Elda Luna-Nájera	no	33683
+12	lower	22	DEM	Betsy Munoz	no	34432
+12	lower	23	REP	Gary Garcia Snyder	no	18165
+12	lower	23	REP	Michele Peña	no	20012
+12	lower	23	DEM	Emilia Cortez	no	34186
+12	lower	23	DEM	Mariana Sandoval	no	34172
+13	lower	24	REP	Delores McLaughlin	no	10050
+13	lower	24	DEM	Lisbeth Arescurenaga	no	25413
+13	lower	24	DEM	Alberto Flores	no	26343
+13	lower	25	REP	Michael Carbone	no	45548
+13	lower	25	REP	Nickolas "Nick" Kupper	no	42827
+13	lower	25	DEM	Tiffany Byrne	no	40281
+13	lower	26	REP	Jonathan McKenna	no	7012
+13	lower	26	REP	Frank Roberts	no	7417
+13	lower	26	DEM	Cesar Aguilar	no	26608
+13	lower	26	DEM	Quantá Crews	no	24324
+13	lower	26	GRN	Hector Gomez	no	1299
+13	lower	27	REP	Lisa Fink	no	33731
+13	lower	27	REP	Tony Rivero	no	33418
+13	lower	27	DEM	Deborah Howard	no	40167
+13	lower	28	REP	David Livingston	no	61802
+13	lower	28	REP	Beverly Pingerelli	no	61340
+13	lower	28	DEM	Barbara Fike	no	45659
+13	lower	28	DEM	Marc Graham	no	44015
+14	lower	29	REP	Steve Montenegro	no	43532
+14	lower	29	REP	James Taylor	no	42126
+14	lower	29	DEM	Christine Marie Scianna	no	44612
+14	lower	30	REP	Mike Gannuscio	no	55763
+14	lower	30	REP	David Rose	no	53355
+14	lower	30	DEM	Brian McMahan	no	23292

@@ -73,6 +73,11 @@ describe("primary evidence for a seat", () => {
     expect(found.map((evidence) => evidence.contestId)).toEqual(["tx:primary:2026:us_house:18:democratic:primary"]);
   });
 
+  it("ignores a namesake in another district when the holder's own district names them", () => {
+    const found = primaryEvidenceForSeat(index([contest("9", "Democratic", ["Al Green"]), contest("18", "Democratic", ["Al B. Green", "Christian Menefee"])]), row(), green);
+    expect(found.map((evidence) => evidence.contestId)).toEqual(["tx:primary:2026:us_house:09:democratic:primary"]);
+  });
+
   it("keeps the district's own-party contest as evidence of absence when the holder is nowhere", () => {
     const found = primaryEvidenceForSeat(index([contest("9", "Democratic", ["Someone New"]), contest("9", "Republican", ["Al Greene"])]), row(), green);
     expect(found.map((evidence) => evidence.contestId)).toEqual(["tx:primary:2026:us_house:09:democratic:primary"]);

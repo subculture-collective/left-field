@@ -24,6 +24,28 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * sums. OCR misread one total (Senate 28 write-in, 1,152 for 1,112), fixed
  * from the scan.
  *
+ * The 2026 general election canvass was signed on November 23, 2026 (report
+ * dated November 20). It is retained the same way, from the Internet
+ * Archive's capture of the official URL
+ * (apps.azsos.gov/election/2026/canvass/2026-GE-Canvass-Signed.pdf, captured
+ * November 25, 2026). It is also a scan; the legislative contests are on
+ * pages 4 to 14. The transcription was made with tesseract 5.5 at 300 dpi.
+ * Every row's county figures sum to its statewide total, and every name,
+ * party code, write-in flag and total was read again off the scan. OCR
+ * misread four county figures and no total (Senate 19 Bob Karp, Santa Cruz
+ * 838; House 19 David Gowan, Cochise 23,217; House 19 Jackie O'Donnell
+ * Anderson, Greenlee 777; House 23 Gary Garcia Snyder, Pinal 5). Every
+ * candidate, party and total also matches the Secretary of State's results
+ * feed (app.enhancedvoting.com, 110326GeneralElection, marked official as of
+ * November 23, 2026), which adds unofficial and unassigned write-in lines the
+ * canvass does not print. The 2026 canvass prints the Libertarian code as
+ * LIB (LBT in 2024) and adds NOL (No Labels). The Secretary of State's
+ * election page also lists a court order
+ * for a recount in LD27 (not archived, so not read); the second House 27 seat
+ * was decided by 313 votes (Lisa Fink 33,731, Tony Rivero 33,418). The
+ * canvass totals stand here until a recount result is retained under a new
+ * source id that supersedes this one.
+ *
  * All 30 Senate and 30 House districts are elected every two years; each
  * House district elects two members together (vote for two). The canvass
  * lists certified write-in candidates by name and no aggregate write-in line.
@@ -38,19 +60,31 @@ const SOURCES: readonly StateGeneralSource[] = [
     note: "30 Senate and 30 House contests (two seats each), read from a reviewed transcription of the scanned canvass.",
     transcription: true,
   },
+  {
+    id: "az-2026-general-canvass-signed-pdf",
+    url: "https://web.archive.org/web/20261125200659id_/https://apps.azsos.gov/election/2026/canvass/2026-GE-Canvass-Signed.pdf",
+    path: "data/source/rapid/state-general/az/2026-general-canvass-signed.pdf",
+    cycleYear: 2026,
+    electionDate: "2026-11-03",
+    note: "30 Senate and 30 House contests (two seats each), read from a reviewed transcription of the scanned canvass signed November 23, 2026; LD27 has a court-ordered recount.",
+    transcription: true,
+  },
 ];
 
 const fail = (code: string): never => { throw new Error(`ARIZONA_GENERAL_${code}`); };
 const HEADER = "page\tchamber\tdistrict\tparty\tcandidate\twrite_in\tvotes";
-const PARTY = /^(?:DEM|REP|GRN|LBT|IND)$/;
+const PARTY = /^(?:DEM|REP|GRN|LBT|LIB|NOL|IND)$/;
+/** Canvass pages that carry the legislative contests, by cycle. */
+const PAGES: Readonly<Record<number, readonly [number, number]>> = { 2024: [7, 14], 2026: [4, 14] };
 
-function parse(bytes: Buffer): RawGeneralContest[] {
+function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
   const lines = bytes.toString("utf8").split("\n").filter((line) => line !== "");
   if (lines[0] !== HEADER) fail("HEADER");
+  const [first, last] = PAGES[source.cycleYear] ?? fail(`CYCLE:${source.cycleYear}`);
   const contests = new Map<string, { chamber: "upper" | "lower"; district: string; candidates: RawGeneralContest["candidates"][number][] }>();
   for (const line of lines.slice(1)) {
     const [page, chamber, district, party, name, writeIn, votes, extra] = line.split("\t");
-    if (extra !== undefined || !/^(?:[7-9]|1[0-4])$/.test(page ?? "")) fail(`ROW:${line}`);
+    if (extra !== undefined || !/^\d+$/.test(page ?? "") || Number(page) < first || Number(page) > last) fail(`ROW:${line}`);
     if (chamber !== "upper" && chamber !== "lower") fail(`CHAMBER:${line}`);
     if (!/^(?:[1-9]|[12]\d|30)$/.test(district ?? "") || !PARTY.test(party ?? "") || !name || !/^(?:yes|no)$/.test(writeIn ?? "") || !/^\d+$/.test(votes ?? "")) fail(`ROW:${line}`);
     const key = `${chamber}|${district}`;
@@ -65,6 +99,6 @@ export const ARIZONA_GENERAL: StateGeneralAdapter = {
   stateCode: "AZ",
   authority: "Arizona Secretary of State, official canvass of the general election",
   sources: SOURCES,
-  expectedContests: { "az-2024-general-canvass-signed-pdf": 60 },
+  expectedContests: { "az-2024-general-canvass-signed-pdf": 60, "az-2026-general-canvass-signed-pdf": 60 },
   parse,
 };

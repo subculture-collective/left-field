@@ -283,8 +283,10 @@ export function primaryEvidenceForSeat(index: PrimaryEvidenceIndex, row: Pick<Pr
   const own = (contest: PrimaryEvidence): boolean => contest.party === null || contest.party === row.holderParty || (!major && contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
   const local = (index.byDistrict.get(`${row.stateCode}|${office}|${district ?? ""}`) ?? []).filter(own);
   if (district === null) return local;
-  const elsewhere = (index.byOffice.get(`${row.stateCode}|${office}`) ?? []).filter((contest) => own(contest) && !local.includes(contest) && contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
   const named = local.filter((contest) => contest.candidates.some((candidate) => familyMatches(holder, candidate.name)));
+  // A holder named in their own district ran there, so a match in another district is a namesake.
+  const home = named.some((contest) => contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
+  const elsewhere = home ? [] : (index.byOffice.get(`${row.stateCode}|${office}`) ?? []).filter((contest) => own(contest) && !local.includes(contest) && contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
   return named.length + elsewhere.length > 0 ? [...named, ...elsewhere] : local;
 }
 

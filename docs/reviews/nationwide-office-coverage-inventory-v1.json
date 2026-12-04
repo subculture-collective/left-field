@@ -157,11 +157,13 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
-            "az-2024-general-canvass-signed-pdf"
+            "az-2024-general-canvass-signed-pdf",
+            "az-2026-general-canvass-signed-pdf"
           ],
-          "historicalContestCount": 60,
+          "historicalContestCount": 120,
           "cycles": [
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -560,13 +562,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "florida-general-2026-results-txt",
             "florida-general-2024-results-extract-txt",
             "florida-general-2022-results-extract-txt"
           ],
-          "historicalContestCount": 136,
+          "historicalContestCount": 246,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -824,13 +828,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "il-2026-general-vote-totals-pdf",
             "il-2024-general-vote-totals-txt",
             "il-2022-general-vote-totals-txt"
           ],
-          "historicalContestCount": 319,
+          "historicalContestCount": 476,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1052,11 +1058,13 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "ks-2026-general-official-vote-totals-pdf",
             "ks-2024-general-official-vote-totals-pdf"
           ],
-          "historicalContestCount": 165,
+          "historicalContestCount": 292,
           "cycles": [
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1313,11 +1321,14 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
-            "md-2022-general-legislative-breakdown-csv"
+            "md-2022-general-legislative-breakdown-csv",
+            "md-2026-general-state-senator-results-html",
+            "md-2026-general-house-of-delegates-results-html"
           ],
-          "historicalContestCount": 118,
+          "historicalContestCount": 236,
           "cycles": [
-            2022
+            2022,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1445,11 +1456,13 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "mi-2026-general-mvic-html",
             "mi-2022-general-cenr-html"
           ],
-          "historicalContestCount": 38,
+          "historicalContestCount": 186,
           "cycles": [
-            2022
+            2022,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1709,13 +1722,16 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "mt-2026-general-legislative-canvass-pdf",
+            "mt-2026-general-candidate-list-json",
             "mt-2024-general-precinct-by-precinct-workbook",
             "mt-2022-general-precinct-by-precinct-workbook"
           ],
-          "historicalContestCount": 252,
+          "historicalContestCount": 377,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -3223,13 +3239,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "wa-2026-general-all-results-xlsx",
             "wa-2024-general-legislative-csv",
             "wa-2022-general-legislative-csv"
           ],
-          "historicalContestCount": 246,
+          "historicalContestCount": 368,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -3355,13 +3373,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "wi-2026-general-ward-by-ward-federal-state-workbook",
             "wi-2024-general-ward-by-ward-federal-state-workbook",
             "wi-2022-general-county-by-county-state-senator-workbook"
           ],
-          "historicalContestCount": 132,
+          "historicalContestCount": 248,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },

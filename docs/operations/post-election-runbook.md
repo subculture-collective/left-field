@@ -41,7 +41,7 @@ For each covered state:
 4. Run `npm run rapid:check-state-general -- --state XX --download --list` to fetch the file without touching the lock, read the counts for `expectedContests`, and compare the contests with the publisher's summary. It also reports duplicate contests.
 5. Run `npm run rapid:state-returns -- --state XX`, then `npm run rapid:publish -- --bump`.
 
-Status on 2026-12-02: 26 jurisdictions are in (release v1.18). The states still to add, with their expected certification dates and what blocks each, are listed in `docs/reviews/priority-index-release-v1.18-2026-12-02.md`.
+Status on 2026-12-04: 35 jurisdictions are in (release v1.19). The states still to add, with their expected certification dates and what blocks each, are listed in `docs/reviews/priority-index-release-v1.19-2026-12-04.md`.
 
 Adapter notes:
 
@@ -51,7 +51,7 @@ Adapter notes:
 - **Clarity states (CO, IA, SC, WV)**: each election has a new Clarity election id in the URL.
 - **PDF states (KS, KY, MO, OR)**: set `pdfLayoutExtract`. The layout of a new year's PDF may differ, so check the parse against the publisher's totals.
 - **Arizona**: the Secretary of State publishes the canvass as a signed scan, and its sites block the VPN egress. Retain the scan (from the Internet Archive if the site still refuses), set `transcription`, and write `<pdf>-transcription.tsv` beside it in the 2024 layout. Check every total against the scan's county figures and against an independent county or precinct compilation; settle each disagreement from the scan and record it in `state-general/arizona.ts`.
-- **Michigan, Nevada, Ohio**: the official hosts block the VPN egress, and the 2022 and 2024 files came from Internet Archive captures. For 2026, retain the certified file the same way once a capture taken after certification exists (or through the residential route), with the archive URL as the source URL. Michigan's House and Senate are both on the 2026 ballot; its results now come from `mvic.sos.state.mi.us`, which needs a new parser. Nevada's results pages give no party, so add that cycle's Legislative Counsel Bureau candidate list as a companion source; its 2022 list sits at a generic address that the Research Division reuses.
+- **Michigan, Nevada, Ohio**: the official hosts block the VPN egress, and the 2022 and 2024 files came from Internet Archive captures. For 2026, retain the certified file the same way once a capture taken after certification exists (or through the residential route), with the archive URL as the source URL. Michigan's 2026 file is a Save Page Now capture of its certified `mvic.sos.state.mi.us` page, read by a parser for that format. Nevada's results pages give no party, so add that cycle's Legislative Counsel Bureau candidate list as a companion source; its 2022 list sits at a generic address that the Research Division reuses.
 - **Florida**: the POST body carries `ElectionDate`.
 - **Texas, Pennsylvania**: the adapters carry year-specific rules (a 2022 skip in Texas, a candidate override in Pennsylvania). Check that they still hold for 2026.
 - Publishers that block the VPN egress need the residential route described in `docs/data/rapid-intake.md`. On 2026-11-04 that network namespace no longer existed on Kvant, and Kvant's own egress was refused too; NH, AZ, MI and Ohio's Republican primary files wait on it (see `docs/data/state-primaries-2026.md`).
