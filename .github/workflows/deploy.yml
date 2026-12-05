@@ -51,16 +51,25 @@ jobs:
           tags: tag:github-ci
           version: 1.104.7
           # The tailnet DNS server (10.0.0.200) is unreachable from hosted runners.
-          # The action always passes --accept-routes; the later flag turns it off. The deploy
-          # reaches NUC by its tailnet address, and accepting Almaz's 10.0.0.0/24 captured the
-          # hosted runner's DNS server (10.0.0.2), so container builds hung (2026-12-04).
-          args: --accept-dns=false --accept-routes=false
-      - name: Check that no subnet route was accepted
+          args: --accept-dns=false
+      - name: Stop accepting subnet routes
+        # The action always passes --accept-routes, and tailscale up refuses a second
+        # --accept-routes flag, so it is turned off after the join. Accepting Almaz's 10.0.0.0/24
+        # captured the hosted runner's DNS server (10.0.0.2), so container builds hung (2026-12-04).
+        # The deploy reaches NUC by its tailnet address. The action's retry loop exits 0 even when
+        # every join fails, so this step also fails unless the node is running.
         run: |
-          if ip route show table 52 | grep -E '^(10|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.'; then
-            echo "The tailnet join accepted a private subnet route; see the args above." >&2
-            exit 1
-          fi
+          set -euo pipefail
+          sudo tailscale set --accept-routes=false
+          sudo tailscale status --json | jq -e '.BackendState == "Running"' > /dev/null
+          private='^(10|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.'
+          for _ in $(seq 1 10); do
+            if ! ip route show table 52 | grep -E "$private" > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          ip route show table 52 | grep -E "$private" >&2
+          echo "A private subnet route is still accepted." >&2
+          exit 1
       - name: Prepare the deploy key
         env:
           DEPLOY_KEY: ${{ secrets.HOMELAB_DEPLOY_KEY }}
