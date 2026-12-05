@@ -36,7 +36,7 @@ export default async function PriorityBrief({ params }: Props) {
         <header className="brief-hero">
           <div>
             <p className="eyebrow">
-              {row.districtLabel}{row.openSeatSignal ? " · OPEN SEAT" : ""} · MODEL {model.version} · {inputs} {inputs === 1 ? "INPUT" : "INPUTS"} MEASURED
+              {row.districtLabel}{row.openSeatSignal ? " · OPEN SEAT" : ""}{row.noDemocratFiled ? " · NO DEMOCRAT FILED" : ""} · MODEL {model.version} · {inputs} {inputs === 1 ? "INPUT" : "INPUTS"} MEASURED
             </p>
             <h1>{row.officialHouseName}</h1>
             <p className="lede">{row.scoreSummary}</p>

@@ -1,6 +1,6 @@
 import { findSourceLockEntry, readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { byteCompare, hash } from "./shared";
-import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./seat-outcome-evidence";
+import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidence-party";
 import { STATE_PRIMARY_ADAPTERS } from "./state-primary";
 import { districtKey } from "./state-legislative-roster";
 import { parsedSourceId, pdfLayoutExtractId, transcriptionId, type StateGeneralSource } from "./state-legislative-general-results";

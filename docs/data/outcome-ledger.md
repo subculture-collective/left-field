@@ -18,7 +18,7 @@ The ledger joins each frozen row to the evidence retained at the refresh snapsho
 
 | Outcome | Set when |
 |---|---|
-| `not_up_in_2026` | the seat's `nextElectionYear` is not 2026 |
+| `not_up_in_2026` | the seat's frozen `nextElectionYear` is not 2026 and no retained 2026 evidence puts a state seat on the ballot. Retained evidence counts when a 2026 primary or November 3 general in the seat's district names the holder, or when the district's November 3 generals and specials, or its regular primary, cover every frozen seat in it, so a two-member district that elects one member at a time is not read as fully up (`upIn2026` in `seat-outcome-ledger.ts`; 338 seats in v1.20) |
 | `incumbent_ran_for_other_office` | the FEC candidate master shows the House holder filed for the Senate |
 | `incumbent_lost_primary` | the holder's own-party primary names the holder and the state marks another winner, or a certified count puts the holder outside the winning places |
 | `incumbent_lost_general`, `incumbent_won` | the same rule on a retained general, or the roster after the election names a new holder (`roster_change`) |

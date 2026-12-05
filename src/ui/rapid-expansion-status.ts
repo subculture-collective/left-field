@@ -106,6 +106,12 @@ export type RapidExpansionStatus = Readonly<{
       uncontestedBaselines: number;
       primaryFeasibilityValues: number;
       stateNotCovered: number;
+      /** Republican-held seats held back because their baseline had no Democratic candidate. */
+      noDemocratInBaseline: number;
+      /** Ranked Republican-held seats up in 2026 whose retained primaries name no Democratic filer. */
+      noDemocratFiled: number;
+      republicanBaselineCycles: Readonly<Record<string, number>>;
+      swingScenarios: readonly Readonly<{ shift: number; atLeast50: number; atLeast70: number }>[];
     }> | null;
   }>;
 }>;
@@ -203,6 +209,10 @@ export async function loadRapidExpansionStatus(root = process.cwd()): Promise<Ra
           uncontestedBaselines: stateScore.summary.uncontestedBaselines,
           primaryFeasibilityValues: stateScore.summary.primaryFeasibilityValues,
           stateNotCovered: stateScore.summary.stateNotCovered,
+          noDemocratInBaseline: stateScore.summary.noDemocratInBaseline,
+          noDemocratFiled: stateScore.summary.noDemocratFiled,
+          republicanBaselineCycles: stateScore.summary.republicanBaselineCycles,
+          swingScenarios: stateScore.summary.swingScenarios,
         } : null,
       },
       score: {

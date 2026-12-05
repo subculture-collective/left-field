@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildSeatOutcomeLedger, PRIMARY_STAGES, primaryStageOf, readSeatOutcomeLedger, scoreBandOf } from "./seat-outcome-ledger";
 import { OUTCOMES } from "./seat-outcome-resolver";
+import { readStatePrimaryResults2026 } from "./state-primary-results-2026";
 
 const total = (counts: Readonly<Record<string, number>>): number => Object.values(counts).reduce((sum, value) => sum + value, 0);
 
@@ -20,7 +21,36 @@ describe("seat outcome ledger", () => {
     expect(Object.keys(value.summary.byOutcome).sort()).toEqual([...OUTCOMES].sort());
     expect(total(value.summary.byOutcome)).toBe(7916);
     expect(value.summary.byOutcome.not_up_in_2026).toBe(7916 - value.summary.upIn2026);
-    expect(value.summary.upIn2026).toBe(430 + 35 + 36 + value.rows.filter((row) => row.chamber.startsWith("state_") && row.nextElectionYear === 2026).length);
+    expect(value.summary.upIn2026).toBe(value.rows.filter((row) => row.stage === "up_in_2026").length);
+    // Retained 2026 evidence puts a state seat on the ballot when the frozen year is wrong: a November general for a
+    // missing year (the Michigan House), a regular primary where no general is retained (an unopposed seat left off
+    // the November ballot), a November special, and a full-district general for a seat whose year a special pushed out.
+    const recovered = value.rows.filter((row) => row.stage === "up_in_2026" && row.nextElectionYear !== 2026);
+    expect(value.summary.upIn2026).toBe(430 + 35 + 36 + value.rows.filter((row) => row.chamber.startsWith("state_") && row.nextElectionYear === 2026).length + recovered.length);
+    expect(recovered.length).toBeGreaterThan(300);
+    expect(recovered.every((row) => row.chamber.startsWith("state_"))).toBe(true);
+    expect(value.rows.find((row) => row.seatLabel === "MI House 100")).toMatchObject({ holderName: "Tom Kunse", nextElectionYear: null, stage: "up_in_2026", outcome: "incumbent_won", evidence: "general_vote_order_certified" });
+    expect(value.rows.find((row) => row.seatLabel === "HI Senate 10")).toMatchObject({ holderName: "Les Ihara", nextElectionYear: null, outcome: "incumbent_lost_primary", evidence: "primary_vote_order_certified" });
+    expect(value.rows.find((row) => row.seatLabel === "HI Senate 19")).toMatchObject({ nextElectionYear: null, outcome: "incumbent_won", evidence: "general_vote_order_certified" });
+    expect(value.rows.find((row) => row.seatLabel === "CO Senate 17")).toMatchObject({ nextElectionYear: 2028, outcome: "incumbent_won" });
+    expect(value.rows.find((row) => row.seatLabel === "IL Senate 20")).toMatchObject({ nextElectionYear: 2028, stage: "up_in_2026" });
+    // A regular primary puts a seat whose frozen year is wrong on the ballot (OH Senate 33, OK Senate 46).
+    expect(value.rows.find((row) => row.seatLabel === "OH Senate 33")).toMatchObject({ nextElectionYear: 2028, stage: "up_in_2026" });
+    expect(value.rows.find((row) => row.seatLabel === "OK Senate 46")).toMatchObject({ nextElectionYear: 2028, stage: "up_in_2026" });
+    // A district that elects one member at a time is not fully covered by one member's contest. Every West Virginia
+    // Senate district held a regular 2026 primary for its other seat; only holders a 2026 contest names are up.
+    const westVirginia = new Set(readStatePrimaryResults2026().contests.filter((contest) => contest.stateCode === "WV" && contest.office === "state_upper" && !contest.special).map((contest) => contest.district));
+    const laterWestVirginia = value.rows.filter((row) => row.seatLabel.startsWith("WV Senate") && row.nextElectionYear !== 2026);
+    expect(laterWestVirginia).toHaveLength(17);
+    expect(laterWestVirginia.every((row) => westVirginia.has(row.seatLabel.split(" ").at(-1)!))).toBe(true);
+    expect(laterWestVirginia.filter((row) => row.stage === "up_in_2026").map((row) => row.seatLabel).sort()).toEqual(["WV Senate 17", "WV Senate 3"]);
+    expect(value.rows.filter((row) => row.seatLabel.startsWith("DC ") && row.nextElectionYear !== 2026).every((row) => row.stage === "not_up_in_2026")).toBe(true);
+    // North Dakota's one-seat race in a two-member district settles the holder it names and leaves the other alone.
+    expect(value.rows.find((row) => row.holderName === "Dustin McNally")).toMatchObject({ seatLabel: "ND House 42", outcome: "incumbent_lost_primary" });
+    expect(value.rows.find((row) => row.holderName === "Doug Osowski")).toMatchObject({ seatLabel: "ND House 42", stage: "not_up_in_2026" });
+    // Nebraska's nonpartisan ballot keeps a nonpartisan seat as held.
+    expect(value.rows.filter((row) => row.stateCode === "NE" && row.outcome === "open_seat_flipped")).toHaveLength(0);
+    expect(value.rows.find((row) => row.seatLabel === "NE Legislature 41")).toMatchObject({ outcome: "open_seat_held" });
     // Indiana's statewide primary file marks its nominees; a won primary alone settles no outcome.
     expect(value.rows.find((row) => row.seatLabel === "IN-01")).toMatchObject({ holderName: "Frank Mrvan", candidacy: "filed_for_seat", primary: { status: "won", evidence: "primary_source_marked_winner" }, outcome: "unknown", evidence: "none" });
     expect(value.rows.find((row) => row.seatLabel === "SC-06")).toMatchObject({ primary: { status: "won" } });
@@ -44,7 +74,7 @@ describe("seat outcome ledger", () => {
     const georgia = value.rows.filter((row) => row.stateCode === "GA" && row.chamber === "state_house" && row.primary.contestId !== null);
     expect(georgia.length).toBeGreaterThan(100);
     expect(georgia.every((row) => row.evidenceSourceIds.includes("state-primary-results-2026-v1") && row.evidenceSourceIds.some((id) => id.startsWith("ga-2026-primary-")))).toBe(true);
-    expect(value.rows.every((row) => row.stage === "up_in_2026" ? row.nextElectionYear === 2026 : row.outcome === "not_up_in_2026")).toBe(true);
+    expect(value.rows.every((row) => row.stage === "up_in_2026" ? row.nextElectionYear === 2026 || row.chamber.startsWith("state_") : row.outcome === "not_up_in_2026")).toBe(true);
     expect(value.rows.every((row) => row.outcome !== "unknown" || row.evidence === "none")).toBe(true);
     expect(value.rows.map((row) => `${row.chamber}|${row.seatId}`)).toEqual([...value.rows.map((row) => `${row.chamber}|${row.seatId}`)].sort());
   });

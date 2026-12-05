@@ -41,6 +41,8 @@ export interface ResolveInput {
   readonly primaries: readonly ContestEvidence[];
   readonly generals: readonly ContestEvidence[];
   readonly successor: Successor | null;
+  /** Overrides the frozen `nextElectionYear === 2026` test when other retained evidence shows the seat was up. */
+  readonly upIn2026?: boolean;
 }
 
 export const OUTCOMES: readonly Outcome[] = ["not_up_in_2026", "incumbent_ran_for_other_office", "incumbent_lost_primary", "incumbent_lost_general", "incumbent_won", "open_seat_held", "open_seat_flipped", "seat_changed_hands", "unknown"];
@@ -124,7 +126,7 @@ function assess(kind: "primary" | "general", contests: readonly ContestEvidence[
 
 export function resolveOutcome(input: ResolveInput): Resolution {
   const { row, holder } = input;
-  if (row.nextElectionYear !== 2026) return { stage: "not_up_in_2026", candidacy: "not_applicable", primary: notApplicable, general: notApplicable, successorParty: null, outcome: "not_up_in_2026", evidence: "none", evidenceSourceIds: [] };
+  if (!(input.upIn2026 ?? row.nextElectionYear === 2026)) return { stage: "not_up_in_2026", candidacy: "not_applicable", primary: notApplicable, general: notApplicable, successorParty: null, outcome: "not_up_in_2026", evidence: "none", evidenceSourceIds: [] };
   const sources: string[] = [];
   const cite = (ids: readonly string[]) => { for (const id of ids) if (!sources.includes(id)) sources.push(id); };
   let candidacy: CandidacyStatus = input.candidacy?.status ?? "not_observed";

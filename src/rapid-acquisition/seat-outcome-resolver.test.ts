@@ -22,6 +22,11 @@ describe("resolveOutcome", () => {
     expect(value).toMatchObject({ stage: "not_up_in_2026", outcome: "not_up_in_2026", evidence: "none", candidacy: "not_applicable", primary: { status: "not_applicable" }, general: { status: "not_applicable" }, evidenceSourceIds: [] });
   });
 
+  it("lets the caller decide the seat is up when the frozen year is missing or stale", () => {
+    expect(resolve({ row: row({ nextElectionYear: null }), upIn2026: true, primaries: [primary({ sourceMarkedWinners: ["Steve Cohen"] })] })).toMatchObject({ stage: "up_in_2026", primary: { status: "won" } });
+    expect(resolve({ row: row({ nextElectionYear: 2026 }), upIn2026: false })).toMatchObject({ stage: "not_up_in_2026", outcome: "not_up_in_2026" });
+  });
+
   it("records a holder who filed for another office", () => {
     const value = resolve({ candidacy: { status: "filed_for_other_office", sourceIds: ["house-incumbent-candidacy-v1"] }, primaries: [primary()] });
     expect(value).toMatchObject({ stage: "up_in_2026", candidacy: "filed_for_other_office", outcome: "incumbent_ran_for_other_office", evidence: "fec_filing", evidenceSourceIds: ["house-incumbent-candidacy-v1"] });

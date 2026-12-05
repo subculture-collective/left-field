@@ -39,7 +39,7 @@ describe("priority index release and cross-chamber ranking", () => {
     const stateLegislative = readStateLegislativeScoreV01Projection();
     const stateBriefs = briefs.filter((row) => row.chamber === "state_house" || row.chamber === "state_senate");
     expect(stateBriefs).toHaveLength(stateLegislative.summary.scored);
-    expect(stateBriefs.length).toBeGreaterThan(5000);
+    expect(stateBriefs.length).toBeGreaterThan(4500);
     expect(briefs).toHaveLength(430 + 100 + 50 + stateBriefs.length);
     expect(briefs.map((row) => row.rank)).toEqual(briefs.map((_, index) => index + 1));
     expect(briefs.filter((row) => row.chamber === "senate")).toHaveLength(100);

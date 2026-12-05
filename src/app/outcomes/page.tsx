@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/presentational";
 import { OutcomesView } from "@/components/outcomes-view";
 import { loadOutcomeLedger } from "@/lib/outcome-ledger-view";
+import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { readPreElectionSnapshot2026 } from "@/rapid-acquisition/pre-election-snapshot-2026";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +25,7 @@ export default async function Outcomes({ searchParams }: Props) {
   const { modelVersion, publishedAt } = frozen();
   return (
     <Shell>
-      <OutcomesView ledger={loadOutcomeLedger()} params={params} modelVersion={modelVersion} publishedAt={publishedAt} />
+      <OutcomesView ledger={loadOutcomeLedger()} params={params} modelVersion={modelVersion} publishedAt={publishedAt} briefIds={new Set(getDefaultPriorityRepository().getBriefs().map((brief) => brief.seatCycleId))} />
     </Shell>
   );
 }

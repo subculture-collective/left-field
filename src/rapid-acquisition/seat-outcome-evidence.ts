@@ -5,6 +5,9 @@ import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-i
 import { familyMatches, holderMatches, type HolderName } from "./holder-name-match";
 import { byteCompare } from "./shared";
 import { STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryResults2026 } from "./state-primary-results-2026";
+import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidence-party";
+
+export { evidencePartyOf, type CountStatus, type EvidenceParty };
 import { STATE_LEGISLATIVE_GENERAL_RESULTS, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
 import { districtKey, readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber, type StateLegislativeRosterRow } from "./state-legislative-roster";
 
@@ -16,8 +19,6 @@ import { districtKey, readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type
  * certified count, or an unofficial count. Nothing here decides an outcome.
  */
 
-export type CountStatus = "certified" | "unofficial";
-export type EvidenceParty = "Democratic" | "Republican";
 
 export interface ContestEvidence {
   readonly contestId: string;
@@ -66,12 +67,6 @@ const fail = (code: string): never => { throw new Error(`OUTCOME_EVIDENCE_${code
 const readJson = <T,>(lock: SourceLock, id: string, root: string): T => JSON.parse(readRetainedSource(lock, id, root).bytes.toString("utf8")) as T;
 
 /** A major party from a source label; null for anything else. */
-export const evidencePartyOf = (raw: string | undefined): EvidenceParty | null => {
-  const key = (raw ?? "").trim().toLowerCase();
-  if (/^(d|dem|democrat|democratic|dfl)\b/.test(key) || key.startsWith("democratic")) return "Democratic";
-  if (/^(r|rep|gop|republican)\b/.test(key)) return "Republican";
-  return null;
-};
 
 export const HOUSE_PRIMARY_2026_ARTIFACT_IDS: readonly string[] = [
   "rapid-house-primary-hawaii-results-2026-v1",
@@ -226,12 +221,12 @@ export const GENERAL_ELECTION_DATE_2026 = "2026-11-03";
 
 /**
  * The November 2026 state-legislative generals the general-results layer retains, as index entries for the
- * general. Specials held earlier in 2026 are left out: the holder seated by one is the holder the frozen snapshot
- * already names. A contest whose write-in line reaches the winning places is left out too, since the line may
+ * general, including specials on the same ballot. Specials held earlier in 2026 are left out: the holder seated by
+ * one is the holder the frozen snapshot already names. A contest whose write-in line reaches the winning places is left out too, since the line may
  * stand for several people and the order cannot say who won.
  */
 export function stateLegislativeGeneralEntries(results: Pick<StateLegislativeGeneralResults, "contests">): PrimaryEvidenceEntry[] {
-  return results.contests.filter((contest) => contest.cycleYear === 2026 && contest.electionKind === "general" && contest.electionDate === GENERAL_ELECTION_DATE_2026).flatMap((contest) => {
+  return results.contests.filter((contest) => contest.cycleYear === 2026 && contest.electionDate === GENERAL_ELECTION_DATE_2026).flatMap((contest) => {
     const named = contest.candidates.filter((candidate) => !candidate.writeIn);
     const lastWinningVotes = [...named].sort((left, right) => right.votes - left.votes)[contest.seats - 1]?.votes ?? 0;
     if (contest.candidates.some((candidate) => candidate.writeIn && candidate.votes > 0 && candidate.votes >= lastWinningVotes)) return [];
@@ -240,7 +235,9 @@ export function stateLegislativeGeneralEntries(results: Pick<StateLegislativeGen
       stateCode: contest.stateCode, office, district: contest.districtKey,
       evidence: {
         contestId: contest.contestId, sourceIds: [STATE_LEGISLATIVE_GENERAL_RESULTS.id, contest.sourceId], party: null, electionDate: contest.electionDate, seats: contest.seats, advance: contest.seats,
-        candidates: named.map((candidate) => ({ name: candidate.name, votes: candidate.votes, party: candidate.party })),
+        // A nonpartisan ballot (Nebraska) names its winner by the roster's label for the same holder, so a seat that stays
+        // nonpartisan reads as held, not flipped.
+        candidates: named.map((candidate) => ({ name: candidate.name, votes: candidate.votes, party: /^nonpartisan$/i.test(candidate.rawParty.trim()) ? holderPartyOf(candidate.rawParty) : candidate.party })),
         // The layer's contract: a contest without `resultStatus` comes from the certified canvass.
         sourceMarkedWinners: null, countStatus: contest.resultStatus === "unofficial" ? "unofficial" : "certified",
       },

@@ -28,6 +28,8 @@ export type PublicPriorityBrief = Readonly<{
   nextElectionYear: number;
   /** Set when retained filings show the incumbent is leaving the seat; null when nothing is observed. */
   openSeatSignal: string | null;
+  /** True when the retained primaries for the seat's next election name no Democratic filer (state legislatures only). */
+  noDemocratFiled?: boolean;
   districtLabel: string;
   stateCode: string;
   districtCode: string;
