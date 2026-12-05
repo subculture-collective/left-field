@@ -18,7 +18,10 @@ concurrency:
 
 jobs:
   acceptance:
-    runs-on: ubuntu-latest
+    # Kvant's runners (Kvant and its Kuznya VM) carry the label kvant; Buran's does not. Buran is
+    # too slow for this suite: tests timed out there on 2026-12-03 and the job hit its 30-minute
+    # limit on 2026-12-04. The image is still ubuntu-latest's, the first label listed.
+    runs-on: [ubuntu-latest, kvant]
     # Cold Turbopack + TypeScript builds exceed the runner default of 4 GiB.
     container:
       image: docker.gitea.com/runner-images@sha256:58ea92624c7c09582e05594d95488331045053d3a3f34cf09649f2a32313a614
@@ -155,7 +158,8 @@ jobs:
   web_image:
     name: Web image
     needs: acceptance
-    runs-on: ubuntu-latest
+    # Kvant's runners only, as for acceptance: the image build is as heavy as the suite.
+    runs-on: [ubuntu-latest, kvant]
     container:
       image: docker.gitea.com/runner-images@sha256:58ea92624c7c09582e05594d95488331045053d3a3f34cf09649f2a32313a614
       options: --memory=6g --memory-swap=6g --cpus=2

@@ -51,7 +51,16 @@ jobs:
           tags: tag:github-ci
           version: 1.104.7
           # The tailnet DNS server (10.0.0.200) is unreachable from hosted runners.
-          args: --accept-dns=false
+          # The action always passes --accept-routes; the later flag turns it off. The deploy
+          # reaches NUC by its tailnet address, and accepting Almaz's 10.0.0.0/24 captured the
+          # hosted runner's DNS server (10.0.0.2), so container builds hung (2026-12-04).
+          args: --accept-dns=false --accept-routes=false
+      - name: Check that no subnet route was accepted
+        run: |
+          if ip route show table 52 | grep -E '^(10|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.'; then
+            echo "The tailnet join accepted a private subnet route; see the args above." >&2
+            exit 1
+          fi
       - name: Prepare the deploy key
         env:
           DEPLOY_KEY: ${{ secrets.HOMELAB_DEPLOY_KEY }}
@@ -103,10 +112,8 @@ jobs:
           source_sha=$(python3 scripts/ci-source-archive.py)
           [[ "$source_sha" =~ ^[0-9a-f]{64}$ ]]
           # The fleet-deploy receiver identifies the application by this Gitea source label.
-          # Build steps use the runner's own network. The tailnet action always accepts routes, and
-          # Almaz's 10.0.0.0/24 (table 52) is looked up before the main table. Some hosted runners
-          # get their DNS server at 10.0.0.2, so lookups from the bridge network went into the
-          # tailnet and npm ci hung (2026-12-04). The host's resolver sends on its own link.
+          # Build steps also use the runner's own network, so a subnet route accepted by mistake
+          # cannot capture their DNS again (see the tailnet join above; npm ci hung on 2026-12-04).
           docker build --network=host -f deploy/nuc/Dockerfile \
             --build-arg "VCS_REF=$DEPLOY_REVISION" \
             --build-arg "SOURCE_TREE_SHA256=$source_sha" \
