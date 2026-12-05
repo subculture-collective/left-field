@@ -221,12 +221,12 @@ export const GENERAL_ELECTION_DATE_2026 = "2026-11-03";
 
 /**
  * The November 2026 state-legislative generals the general-results layer retains, as index entries for the
- * general. Specials held earlier in 2026 are left out: the holder seated by one is the holder the frozen snapshot
- * already names. A contest whose write-in line reaches the winning places is left out too, since the line may
+ * general, including specials on the same ballot. Specials held earlier in 2026 are left out: the holder seated by
+ * one is the holder the frozen snapshot already names. A contest whose write-in line reaches the winning places is left out too, since the line may
  * stand for several people and the order cannot say who won.
  */
 export function stateLegislativeGeneralEntries(results: Pick<StateLegislativeGeneralResults, "contests">): PrimaryEvidenceEntry[] {
-  return results.contests.filter((contest) => contest.cycleYear === 2026 && contest.electionKind === "general" && contest.electionDate === GENERAL_ELECTION_DATE_2026).flatMap((contest) => {
+  return results.contests.filter((contest) => contest.cycleYear === 2026 && contest.electionDate === GENERAL_ELECTION_DATE_2026).flatMap((contest) => {
     const named = contest.candidates.filter((candidate) => !candidate.writeIn);
     const lastWinningVotes = [...named].sort((left, right) => right.votes - left.votes)[contest.seats - 1]?.votes ?? 0;
     if (contest.candidates.some((candidate) => candidate.writeIn && candidate.votes > 0 && candidate.votes >= lastWinningVotes)) return [];

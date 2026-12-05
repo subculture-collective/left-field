@@ -19,7 +19,7 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 287, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 11, rosterPredatesContest: 1112, noDemocratInBaseline: 966 });
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 288, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 11, rosterPredatesContest: 1112, noDemocratInBaseline: 966 });
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
     expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline).toBe(value.summary.seats);
@@ -50,6 +50,9 @@ describe("state-legislative score v0.1", () => {
     const florida = value.rows.filter((row) => row.stateCode === "FL" && row.status === "no_contest_for_district");
     expect(florida).toHaveLength(33);
     expect(value.rows.filter((row) => row.stateCode === "FL" && row.chamber === "lower" && row.baselineCycleYear === 2024)).toEqual([]);
+    // A 2024 special filled a term that ended in 2026, so it does not stand in for Oklahoma Senate 46, left off the 2026 ballot.
+    expect(value.rows.find((row) => row.stateCode === "OK" && row.chamber === "upper" && row.district === "46")).toMatchObject({ status: "no_contest_for_district", baselineContestId: null });
+    expect(value.rows.find((row) => row.stateCode === "CO" && row.chamber === "upper" && row.district === "17")).toMatchObject({ baselineCycleYear: 2026, nextElectionYear: 2028 });
     expect(value.rows.filter((row) => row.stateCode === "FL" && row.chamber === "upper" && row.status === "scored").every((row) => (Number(row.district) % 2 === 1) === (row.baselineCycleYear === 2024))).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "ME" && row.status === "no_contest_for_district").map((row) => row.district).sort()).toEqual(["Houlton Band of Maliseet Indians", "Passamaquoddy Tribe"]);
     // West Virginia Senate districts elect two members in different years; each holder gets their own year's contest.

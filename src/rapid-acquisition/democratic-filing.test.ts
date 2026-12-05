@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { democraticFiling, democraticFilingIndex } from "./democratic-filing";
 import type { PrimarySystem, StatePrimaryContest, StatePrimaryResults2026 } from "./state-primary-results-2026";
 
-type Line = Readonly<{ name: string; writeIn?: boolean }>;
+type Line = Readonly<{ name: string; writeIn?: boolean; votes?: number }>;
 const contest = (stateCode: string, district: string, party: "Democratic" | "Republican" | null, candidates: readonly Line[], extra: Partial<StatePrimaryContest> = {}): StatePrimaryContest =>
   ({ stateCode, office: "state_lower", district, party, system: "partisan", special: false, candidates: candidates.map((line) => ({ votes: 1, writeIn: false, ...line })), ...extra }) as unknown as StatePrimaryContest;
 const results = (states: Readonly<Record<string, PrimarySystem>>, contests: readonly StatePrimaryContest[]): Pick<StatePrimaryResults2026, "states" | "contests"> =>
@@ -27,15 +27,24 @@ describe("democraticFiling", () => {
     expect(democraticFiling(index, seat("AA", "4"))).toBe("unknown");
   });
 
-  it("drops a Democratic line held by the Republican candidate, as with cross-party write-ins", () => {
+  it("drops a Democratic line held by the Republican candidate, but keeps a Democrat written in on the Republican ballot", () => {
     const index = democraticFilingIndex(results({ VT: "partisan" }, [
-      contest("VT", "1", "Democratic", [{ name: "Robert J. Smith Jr." }]),
-      contest("VT", "1", "Republican", [{ name: "Robert Smith" }]),
-      contest("VT", "2", "Democratic", [{ name: "Robert Smith" }, { name: "Eve Hart" }]),
-      contest("VT", "2", "Republican", [{ name: "Robert Smith" }]),
+      // Vermont: the Republican nominee written in on the Democratic ballot.
+      contest("VT", "1", "Democratic", [{ name: "Robert J. Smith Jr.", votes: 40 }]),
+      contest("VT", "1", "Republican", [{ name: "Robert Smith", votes: 900 }]),
+      contest("VT", "2", "Democratic", [{ name: "Robert Smith", votes: 40 }, { name: "Eve Hart", votes: 700 }]),
+      contest("VT", "2", "Republican", [{ name: "Robert Smith", votes: 900 }]),
+      // Oregon: the Democratic nominee written in on the Republican ballot.
+      contest("VT", "3", "Democratic", [{ name: "Ann Lee", votes: 800 }]),
+      contest("VT", "3", "Republican", [{ name: "Bo Cruz", votes: 900 }, { name: "Ann Lee", votes: 30 }]),
+      // A Republican unopposed and named without a count outweighs any Democratic write-in count.
+      contest("VT", "4", "Democratic", [{ name: "Cy Moss", votes: 25 }]),
+      contest("VT", "4", "Republican", [{ name: "Cy Moss", votes: 0 }], { unopposedWithoutCount: true }),
     ]));
     expect(democraticFiling(index, seat("VT", "1"))).toBe("no_democrat_filed");
     expect(democraticFiling(index, seat("VT", "2"))).toBe("democrat_filed");
+    expect(democraticFiling(index, seat("VT", "3"))).toBe("democrat_filed");
+    expect(democraticFiling(index, seat("VT", "4"))).toBe("no_democrat_filed");
   });
 
   it("reads an absent district as no filer when only Democratic primaries are retained for the office", () => {
@@ -45,8 +54,10 @@ describe("democraticFiling", () => {
 
   it("never guesses for missing, partial or all-party primaries, offices without Democratic primaries, or specials", () => {
     const index = democraticFilingIndex(results({ NH: "partisan", WA: "top_two", RR: "partisan", SS: "partisan", NE: "partisan" }, [
+      // Both states retain a Democratic primary elsewhere, so only the state-level guards keep district 1 unknown.
       contest("NH", "1", "Republican", [{ name: "Bo Cruz" }]),
-      contest("WA", "1", null, [{ name: "Bo Cruz" }], { system: "top_two" }),
+      contest("NH", "2", "Democratic", [{ name: "Ann Lee" }]),
+      contest("WA", "2", "Democratic", [{ name: "Ann Lee" }]),
       contest("RR", "1", "Republican", [{ name: "Bo Cruz" }]),
       contest("SS", "1", "Democratic", [{ name: "Ann Lee" }], { special: true }),
       contest("SS", "1", "Republican", [{ name: "Bo Cruz" }]),

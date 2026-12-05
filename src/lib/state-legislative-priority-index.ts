@@ -49,7 +49,7 @@ export function stateLegislativePriorityBrief(row: StateLegislativeScoreV01Row):
   const democratic = row.route === "democratic_incumbent_primary";
   const pct = Math.round((row.availableWeight ?? 0) * 100);
   const uncontested = row.baselineContested === false ? Math.abs(row.ownRaceDemocraticMargin ?? 0) >= 100 ? " That race was uncontested, so the margin is the maximum." : " No more candidates ran than there were seats." : "";
-  const noDemocrat = row.noDemocratFiled ? ` The retained ${row.nextElectionYear} primaries list no Democratic candidate for this seat, so a Democrat could reach the ${row.nextElectionYear} general ballot only if a party nominated one after the primary.` : "";
+  const noDemocrat = row.noDemocratFiled ? ` The retained ${row.nextElectionYear} primaries list no Democratic candidate for this seat. A Democrat could still reach the ${row.nextElectionYear} general ballot by winning the primary as a write-in or through a nomination made after it.` : "";
   const mismatch = row.partyMismatch ? ` The Open States roster lists ${row.holderName} as ${row.incumbentParty}, but the ${row.baselineCycleYear} returns show this holder on the ${row.holderBaselineParty} line: either a party switch since that election or a roster error.` : "";
   return {
     rank: 0,

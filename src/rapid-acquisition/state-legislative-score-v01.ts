@@ -173,9 +173,12 @@ export function buildStateLegislativeScoreV01Projection(
     const key = `${contest.stateCode}|${contest.chamber}`;
     if (contest.electionKind === "general") latestCycle.set(key, Math.max(latestCycle.get(key) ?? 0, contest.cycleYear));
   }
+  // A special general fills the rest of a term, which ends at the district's next regular cycle. Every retained special
+  // is a November race for a four-year Senate seat, so that term ends two years after it.
+  const termEnd = (contest: StateGeneralContest): number => contest.cycleYear + termYearsFor(contest.stateCode, contest.chamber) - (contest.electionKind === "special_general" ? 2 : 0);
   const supersededTerm = (contest: StateGeneralContest): boolean => {
     const cycle = latestCycle.get(`${contest.stateCode}|${contest.chamber}`) ?? contest.cycleYear;
-    return contest.cycleYear < cycle && contest.cycleYear + termYearsFor(contest.stateCode, contest.chamber) <= cycle;
+    return contest.cycleYear < cycle && termEnd(contest) <= cycle;
   };
 
   // Latest retained contest per state, chamber, district and position; a later special general supersedes the regular one.
@@ -254,7 +257,7 @@ export function buildStateLegislativeScoreV01Projection(
         ...base, caucus, status, ...identity(contest, caucus),
         baselineContestId: contest?.contestId ?? null, baselineCycleYear: contest?.cycleYear ?? null, baselineElectionDate: contest?.electionDate ?? null, baselineContested: contest?.contested ?? null, baselineSeats: contest?.seats ?? null,
         ...(contest?.resultStatus ? { baselineResultStatus: contest.resultStatus } : {}),
-        ownRaceDemocraticMargin: contest?.democraticMarginPercentagePoints ?? null, stateContestation: null, nextElectionYear: contest ? contest.cycleYear + termYears : null,
+        ownRaceDemocraticMargin: contest?.democraticMarginPercentagePoints ?? null, stateContestation: null, nextElectionYear: contest ? termEnd(contest) : null,
         route: null, score: null, blueBaseline: null, competitiveness: null, structuralBaseline: null, availableWeight: null, coverageMultiplier: null, drivers: [] as SeatScoreDriver[], formula: null,
       };
       return { ...unsigned, rowSha256: hash("dsa-seats:state-legislative-score-v01-row:v1", unsigned) };
@@ -267,7 +270,7 @@ export function buildStateLegislativeScoreV01Projection(
     if (contest.democraticMarginPercentagePoints === null) return unscored("no_major_party_in_contest", contest, caucus);
     if (caucus === null) return unscored("holder_party_not_scored", contest, null);
     if (caucus === "Republican" && !contest.candidates.some((candidate) => candidate.party === "Democratic" && !candidate.writeIn)) return unscored("no_democrat_in_baseline", contest, caucus);
-    const nextElectionYear = contest.cycleYear + termYears;
+    const nextElectionYear = termEnd(contest);
     const noDemocratFiled = caucus === "Republican" && nextElectionYear === PRIMARY_CYCLE
       && democraticFiling(filings, { stateCode: seat.stateCode, office: seat.chamber === "lower" ? "state_lower" : seat.chamber === "upper" ? "state_upper" : "state_unicameral", district: seat.districtKey }) === "no_democrat_filed";
     const stateContestation = caucus === "Republican" ? contestation.get(seat.stateCode) ?? null : null;

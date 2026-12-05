@@ -48831,26 +48831,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:104:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5d9ff2747f4c5759eec9169dfb9ce084038c8275255b2fa2393d45462235efbf"
+      "rowSha256": "04ba4018edbdf57afb52b947b6d13e40bdc7c25351076306d095a286bc7fbc2e"
     },
     {
       "chamber": "state_house",
@@ -48947,26 +48950,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:107:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "cec5635e39551e3ca43c81ad86a6daf78f73f48a4843cbba628c342732bf86c5"
+      "rowSha256": "13ade7066c6ace3b914013f735bccbff7d2992e54556c3da6924bbf135eb708f"
     },
     {
       "chamber": "state_house",
@@ -49024,26 +49030,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "fl:primary:2026:state_lower:109:democratic:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-primary-results-extract-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "9f4cb01489a210d233b70ced16048ffe3eec8ae5667e16fd2b850c404f0dfdf9"
+      "rowSha256": "f5eeacc1dc24b824b4fcec25f08a753aadd5a5e5b8222f1db982a8300a3629f4"
     },
     {
       "chamber": "state_house",
@@ -49903,26 +49912,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "fl:primary:2026:state_lower:21:democratic:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-primary-results-extract-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5ff6952689d478353f4b0f76bbd25c20162447b325ea367a7c258699c285a5a6"
+      "rowSha256": "5da18805d1620f2a329b8d5959595c9a01e4c6b9c234fcae97761ee836de7c83"
     },
     {
       "chamber": "state_house",
@@ -50798,26 +50810,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:41:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "89c653ae51f4711dd0af4490cc3afc9866db6afc667d41566b8eb793721a1c23"
+      "rowSha256": "36527d387aa3e7c69194618d15577f2b04d5e08ef6ef951b33ab9d88a0157b8d"
     },
     {
       "chamber": "state_house",
@@ -50916,26 +50931,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:44:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "f6889f84768de9700e01ecf9797559b16d14182f8b4703537a1d10d443e0137a"
+      "rowSha256": "178acdff890680476c9c3203794547ad28eecb7ad5b54f8edc0dee388e36c256"
     },
     {
       "chamber": "state_house",
@@ -53108,26 +53126,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:95:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "845c88e3ec2de2445c785160c890fcba0eb2f4be1fabf85803653afa88d4fd64"
+      "rowSha256": "80a69529af08a4124d6fbb1f1dd0f8d6a3b66c494c0814418bb17994b032c291"
     },
     {
       "chamber": "state_house",
@@ -53144,26 +53165,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:96:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "6bb52a716f8988b02e84f9542a2a52024fe7ba2838d62b0fca224782129c75f9"
+      "rowSha256": "6d27b27b17c7fbaf3a9686efa19dd9513f8969c726d6c2c16fc0a7dd1fbd9736"
     },
     {
       "chamber": "state_house",
@@ -53180,26 +53204,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:97:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "9b116f8eca41898eaf298a08aaf09349587734375ea077d9e3eade7c5fc4e397"
+      "rowSha256": "c297170f788b2d070357b8cb4bebd9518f1617bb63aa8ba06e25709a61b896b0"
     },
     {
       "chamber": "state_house",
@@ -53216,26 +53243,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:98:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-primary-results-extract-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "95a10914eb7d0a9f8401afefc7d5bbd97d87ffe06272362380f3f5a6c68e6d65"
+      "rowSha256": "337835915b7152770799d73c82c9ad6a2f34da5a8fa7b769c4d6c6d263cd5cee"
     },
     {
       "chamber": "state_house",
@@ -53252,26 +53282,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:primary:2026:state_lower:99:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "fl-2026-general-candidate-list-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "ad30a6741e128ec10c9c11cbb57feedeb90c30577263271d4c30691701b9144b"
+      "rowSha256": "ceb3269391f270771f964b7c9ca23208fd3a32f79524deca5ce215c9c130b950"
     },
     {
       "chamber": "state_house",
@@ -61070,26 +61103,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:19:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "31b7013a77f7f3bb0621d53b3eb2aa6f0dc03a84a1ae884e856ec30e9435061d"
+      "rowSha256": "41b811ed8fcb72a0dbd1b951a67c4f0a23833aee595b0caadb779479b0c1d818"
     },
     {
       "chamber": "state_house",
@@ -61106,26 +61142,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:1:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0fdbb060e31a39f2ce88cc952a93ade0c2e8ec698a38fe756fde2d2fa410699a"
+      "rowSha256": "2f8e18c1082a5c5bb6449dd638c0c9e46d86c9edf5383e4c0bb580eaec138830"
     },
     {
       "chamber": "state_house",
@@ -61341,26 +61380,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:25:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0db5bfbc7ce01646c441e778b0a0f98d7704b540c8e5f2d794cbbd30287dc460"
+      "rowSha256": "e9db0f10ad69e8446849aff6b1737af71ab374578745fa51e3d5b6be7f4737ed"
     },
     {
       "chamber": "state_house",
@@ -61457,26 +61499,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:28:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "8f764a83e60f60d2d297babbe2a3826fdd21cb936c7c5791d7d337bead13a852"
+      "rowSha256": "a94a5b09f66b507753f352151f26682313ea5a9b32062b748e62db4a6a161608"
     },
     {
       "chamber": "state_house",
@@ -61698,26 +61743,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:33:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "34b08858d7a0018b94cad0b20a4d41e0c7170b85e975cbf81ebbc0f5be5f54e7"
+      "rowSha256": "4da7254e1b65284cc5df7b847cd76c0a24626437457b4e9a4d9ab61c158a5d65"
     },
     {
       "chamber": "state_house",
@@ -61775,26 +61823,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:35:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "3eaa42f2c97a81fb9a562811956ebfb4ff3b00bd578f62080f89f4106f735b64"
+      "rowSha256": "8133cde66f46f5af3cf25ba048725c89c116c6c06cc67f6eae441a9e4895917c"
     },
     {
       "chamber": "state_house",
@@ -61811,26 +61862,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:36:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5e6fcc77f5e9bc6247a790ef45e814d9ab2ea24219656eda0fb0339cb60d366c"
+      "rowSha256": "72d92f2b380c83e68fb4835dc52758ccec87deaf488798fa07f74ee1504a8fe4"
     },
     {
       "chamber": "state_house",
@@ -62128,26 +62182,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:43:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "440b7c422fdcf49511437b755eeb67bea817051404b35737a9ec47f07cbfc061"
+      "rowSha256": "e10a47214a800821ffd91f29a820e78df5caf6a369bc79bc4c08ce1c6a0b520a"
     },
     {
       "chamber": "state_house",
@@ -62490,26 +62547,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:51:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0d9326399ee5985f1f26bc13ce165887315a6f532b3fc1a4d7a64a19587ee3b0"
+      "rowSha256": "db81a4387c9811917811d4a8e72a92116f5f6d758d6aa7abe2b14847d030b315"
     },
     {
       "chamber": "state_house",
@@ -62686,26 +62746,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_lower:9:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "d50cd57cac51f7a3b40c66f841582295d54fdec6ee6014df2e3334af911ca875"
+      "rowSha256": "1c6f49a8ae3b0cadad91197c0be383a4797fd64168f0443b6aaa7600c72e5381"
     },
     {
       "chamber": "state_house",
@@ -139030,26 +139093,31 @@
       "chamberRank": 4187,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_lower:15:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:state-leg-general:2026:lower:15",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json",
+        "state-legislative-general-results-v1",
+        "nd-2026-general-contest-results-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0e751b07381b0f3aa168e600211134f3be50b681b3866bb8c6ccfc5c01ce90d6"
+      "rowSha256": "f128c8a2a22037d50209e529b696c2793e965770facdb854e951df3ded619238"
     },
     {
       "chamber": "state_house",
@@ -139066,13 +139134,13 @@
       "chamberRank": 4188,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_lower:15:republican:primary",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
         "status": "not_applicable",
@@ -139081,11 +139149,14 @@
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_lost_primary",
+      "evidence": "primary_source_marked_winner",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "34516f5af6d1a5a02c9e70aa349e9c65820426c513f2b76136faa19fd73c985f"
+      "rowSha256": "a122e4847b976f9aea5e713dc5c9678734ef5bea961e793acab5dac9871976fc"
     },
     {
       "chamber": "state_house",
@@ -139718,26 +139789,31 @@
       "chamberRank": 4199,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_lower:23:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:state-leg-general:2026:lower:23",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json",
+        "state-legislative-general-results-v1",
+        "nd-2026-general-contest-results-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "bf6bebe04ba0e87d57043a0eb6602cfcd9300985fc00ef2ab42701233177c177"
+      "rowSha256": "52502d5e48d263e8464459802fd2809998a1384b3593c67a449c90374d511b1c"
     },
     {
       "chamber": "state_house",
@@ -142171,26 +142247,31 @@
       "chamberRank": 2347,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_lower:9:democratic-npl:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:state-leg-general:2026:lower:9",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json",
+        "state-legislative-general-results-v1",
+        "nd-2026-general-contest-results-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "6b034b291d460c658d026771e058678a41489d920243272ce5a4a3ddc695d975"
+      "rowSha256": "15416f32dfcd51f5eeb5688a7b194c0fbcb767de48bad1fc252dcdc57a19b487"
     },
     {
       "chamber": "state_house",
@@ -142207,26 +142288,31 @@
       "chamberRank": 2348,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "nd:primary:2026:state_lower:9:democratic-npl:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
+        "contestId": "nd:state-leg-general:2026:lower:9",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json",
+        "state-legislative-general-results-v1",
+        "nd-2026-general-contest-results-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "37dd797d928d8b95668d322d73e2299097a451a9d79afc866cd371ebc7da0719"
+      "rowSha256": "3e05334dea297502d889dbee9a28a3f5469edc06cf72cdbc00dfdbf8cc43d5d2"
     },
     {
       "chamber": "state_house",
@@ -172791,26 +172877,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:101:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "daa2417535af0ab3fa9f6b6a1add90b2a2b0b77efa4c91393a42f85ee5188143"
+      "rowSha256": "69129468badef30ae059707803e23435772d982d6bade84bbe029dca3e5371eb"
     },
     {
       "chamber": "state_house",
@@ -172868,26 +172957,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:11:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "1c16a3d1b3b62de5319b6deffe60c7b5b53c27ad6ce17ca534096059488e7b48"
+      "rowSha256": "86a4994e26fbdc20d2b03d64d6301c13dafd5c8623e1159b109f61cdda75f965"
     },
     {
       "chamber": "state_house",
@@ -172945,26 +173037,29 @@
       "chamberRank": 4431,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:13:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "90a3f3a285b03ae15043f303908797e5864d0bfa6f82ca88f07ecf8b8b1e25e1"
+      "rowSha256": "681d95e6f3e373c84591ad0e784a26483e8c1405529693e0f5231294b8e7be5a"
     },
     {
       "chamber": "state_house",
@@ -173022,26 +173117,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:15:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "ef260fa55d72ddaca9f073054215587078154482b6734f05fafd85b0bc90a548"
+      "rowSha256": "00cd7ac1085d34e2742b300ffc4c8f70d0ca0cd7cccfb718cb086068d227910e"
     },
     {
       "chamber": "state_house",
@@ -173099,26 +173197,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:17:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "64cefe5d43e7af787b5cf9188ae52c0347de28397b565e79e3e13c3d4228cba6"
+      "rowSha256": "58c5663eaae53b099c85956e48d97b2f69e3a791c427b1148a5c818f817475b3"
     },
     {
       "chamber": "state_house",
@@ -173135,26 +173236,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:18:republican:runoff",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-runoff-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "8091213519b67baffe764b6a2e0a8b9a3395f85352fc0802b5939294b3771f0f"
+      "rowSha256": "bdcf0b4f1b1770a3d0ee5dae376cfbcc13a55295d07aace014b3f93e90f3cff1"
     },
     {
       "chamber": "state_house",
@@ -173171,26 +173275,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_lower:19:republican:runoff",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-runoff-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "152efcb0dddf7274494867dc2bd7a3d1fd34d036b07282f0a65f437faacb2eba"
+      "rowSha256": "a6e322df993ce18f5ab789b0f3f3ab8c2a713bcdb8437672fe4601367d0f9292"
     },
     {
       "chamber": "state_house",
@@ -173287,26 +173394,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:21:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "13b6e6900f5975336e8273a978e99d51c56f23d121e0eab6cf60f6d5abc5fd0f"
+      "rowSha256": "5f6bfefdf3d8db83b636a89df032550496bb6bd224737d2c07eb2ed099af5d60"
     },
     {
       "chamber": "state_house",
@@ -173323,26 +173433,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:22:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "402afb10c5f3f71d150ccfe652fccb4c81ebaa163b89e88c79489ffcfd86b087"
+      "rowSha256": "cf91837b6e904cc32d713b77048f0ca9a8003ae58bc489e05c7919ae1f3e3a3c"
     },
     {
       "chamber": "state_house",
@@ -173441,26 +173554,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:25:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "a7239aaae4f81bf55eca7ec366a07f54449a4bbb2b67a098733827d09053fa58"
+      "rowSha256": "12a34aed1c282cd4d703246edb579ab4daff4a886d986fcc00907ca7e8a2a4e7"
     },
     {
       "chamber": "state_house",
@@ -173600,26 +173716,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:29:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "27f78cb5ba344c47c1daab3b013d746d60d6c719163e40a3b88e832db3dbc1ad"
+      "rowSha256": "609733f2d33cc1981664e5f92b378467442821c7de51e1a9b9659ba96b66102a"
     },
     {
       "chamber": "state_house",
@@ -173636,26 +173755,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:2:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "7272f7b5f223a82c527814e6a1fde8b011ec0279b29910c983a778a1f40d7fb4"
+      "rowSha256": "49e2f8c8632827e48da40b4175d41af757ef75116fde87155098e137105604d8"
     },
     {
       "chamber": "state_house",
@@ -173713,26 +173835,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:31:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "a3fd2145b51bf2ff3c7d9fd6b2d2e24aaae6fb68731279b0aa0250a6d88881b6"
+      "rowSha256": "fa538849be2b33ae89e80d3e72aafb66fa3f8e6d1d9a207b3a019a011b4b4ef4"
     },
     {
       "chamber": "state_house",
@@ -173872,26 +173997,29 @@
       "chamberRank": 4435,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:35:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "48b0c75f6d10b129ce464acd3f761a6af8096edb936cea761bf3528c78578aa0"
+      "rowSha256": "416aabb395f96b7e7d80824477493ee53689a1ad6221b4ff755ad85923c4c899"
     },
     {
       "chamber": "state_house",
@@ -174109,26 +174237,29 @@
       "chamberRank": 4440,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_lower:40:republican:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e35b9443ff73295c64f620264b9bbafaa065c173ee5b48dcefe943025f41d9a1"
+      "rowSha256": "65b8b9d4ece826164ac72a27668848f4122c7ee1b81fda4b4a42dc6197d8098b"
     },
     {
       "chamber": "state_house",
@@ -174186,26 +174317,29 @@
       "chamberRank": 4442,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:42:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "bb620c4bd18a7ed920f9f98ed67d5470bde3dcc187da919dca1df8d509d50c7c"
+      "rowSha256": "67f592045514b060670830d850c48788256960db6becd8566b933a080362e1da"
     },
     {
       "chamber": "state_house",
@@ -174261,26 +174395,29 @@
       "chamberRank": 852,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:44:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "692febab91bd9423f0696b1aa9227467123a1ddca378d61e536bb16b861c4bd9"
+      "rowSha256": "727b506dafa371ce6e478460c3f53625b0f43c94481fd6332fbb885e7cc41663"
     },
     {
       "chamber": "state_house",
@@ -174418,26 +174555,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:48:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "d1f85b05d30373ab054821ac8b9aff316b6e59acfb730065a063787c89d64809"
+      "rowSha256": "baf84f87854f2a79b28e6d040996ece7b2d3d69681f16b4e2afb964897f719d5"
     },
     {
       "chamber": "state_house",
@@ -174536,26 +174676,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:50:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "a041e8acd14d2d4c3c1406331c30cebf5c73035f7992d78a6de2e6fc8bec00b7"
+      "rowSha256": "0be9a890f37ae6f26a67d2f2faa52d0833471d5e8eb36ccdb1d944e2ca43d283"
     },
     {
       "chamber": "state_house",
@@ -174572,26 +174715,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_lower:51:republican:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5b9c9a343ae8313afaa10ed1303a60f294814216c0b1d0844ef9378823081e75"
+      "rowSha256": "d06b36ff4b0d45ea85434ed72db7e9ae82afafb3b153b6eec01383de49b02be5"
     },
     {
       "chamber": "state_house",
@@ -174608,26 +174754,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:52:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "fd9a2e785c21ef63dec6bb4c4e0ffe0a083ecc74fc1400b279ad86c395e39ebc"
+      "rowSha256": "052fa37a018ecbb7f40404322f8eb60fdd3ae730e297ea613d8858e281c392ed"
     },
     {
       "chamber": "state_house",
@@ -174726,26 +174875,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:55:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "c292e12b24c7874ed7cd5874aecb1c513cc7a7d83fdff569f0c273152c1c79af"
+      "rowSha256": "3061a3837f324bd128f225139736f132fdf9ceeb753ec87fdf7167b6df02238a"
     },
     {
       "chamber": "state_house",
@@ -174803,26 +174955,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:57:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "22dee4cb979949eb9e8959814a6f8ac06599febb7956df2fc4d55c4863bcc059"
+      "rowSha256": "fa9ab33341a7d7883b0e0262247f87bba320b00f6c8c47ed3dbaa11355d2da7d"
     },
     {
       "chamber": "state_house",
@@ -174880,26 +175035,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:59:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "30e03b55c5decc5af766996f614c6f51a9b1d935d6a9acb44f6ecc22a17d1f64"
+      "rowSha256": "886a8f61996435b9eeef3a8f9180331d38c07cb0e7716d8b5b1abce2bce441e1"
     },
     {
       "chamber": "state_house",
@@ -174916,26 +175074,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:5:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "41e18b0e4833fc93b7e86480059fb73d49d5f114b934aec0e7ef4d430c301d06"
+      "rowSha256": "9dd9f7a326b00df34b9aa4d93d081634e5a956f08a722000e697e19503300186"
     },
     {
       "chamber": "state_house",
@@ -174993,26 +175154,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:61:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "358aa4b9ad01ba7ae6f96503742a302e7a328f373e92dc74031552de445f68b5"
+      "rowSha256": "b52cd1248017272a89cc75b7c84759eae8bb8a2fb5887d6f954a6ca15e6e1024"
     },
     {
       "chamber": "state_house",
@@ -175152,26 +175316,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_lower:65:republican:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e039a6df3cbaf9600a37cfbcddd54086f4e8a49502aad1ff4949b64e4985e58a"
+      "rowSha256": "f08864bf1e12eb2140056630373e299e8893bee1b3652b0531ce1ea257811c9e"
     },
     {
       "chamber": "state_house",
@@ -175229,26 +175396,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:67:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "961d22167b418303eac76724e933281c219063d466da6467d08e72729531bebb"
+      "rowSha256": "26a5e88e82f2e8945dd2d0cace4c57eac187ee9cde1a715f7777dd786fcc6463"
     },
     {
       "chamber": "state_house",
@@ -175347,26 +175517,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:6:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5c0c8f8d71da87b33d10ed294cd41235128b63c0e232744e0a95e0eba0514af1"
+      "rowSha256": "29bc1283a3e907907c19c42237078a5c51c4dbdb653adc201d6d20ffcd6f772c"
     },
     {
       "chamber": "state_house",
@@ -175422,26 +175595,29 @@
       "chamberRank": 1802,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:71:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "694f9b0c8c8fb054ae246e0633be77c70a2047e69a2e3e586a597fc361d8f888"
+      "rowSha256": "1235af8d98672f3766ee162ea5aac84094538c15fd4079ab6aef1e1fd11bd9d6"
     },
     {
       "chamber": "state_house",
@@ -175499,26 +175675,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:73:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e3819c8a2c60801d1f998d6e5a346e2b59951727b6b82830d3dd5d96859c1f2a"
+      "rowSha256": "49b1461d850aa52044d383c71ca905377b8ccdbc46de8708f01a120ed9cb62c0"
     },
     {
       "chamber": "state_house",
@@ -175740,26 +175919,29 @@
       "chamberRank": 4446,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:7:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "d3bfb86b43762f809a98535175bf31122c1524ac57fe7c41f0a56aca17dd272d"
+      "rowSha256": "87565b4117dde45d5cf362c320627982c84fb047ce6b4f21942c40301d3e25d1"
     },
     {
       "chamber": "state_house",
@@ -176143,26 +176325,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:89:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5610feed0cb59e9958d4e242a4891a100b0858824324e2cf43db96ad9f02beb3"
+      "rowSha256": "e45c335436bf07acd2f881839c21ccf6e81ba385834365de7cc13248c0bdbe15"
     },
     {
       "chamber": "state_house",
@@ -176179,26 +176364,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:8:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "53ae41f105200d4e9be9027c085f9d604009355855177df9b812a474ebff97a6"
+      "rowSha256": "627448298abc98dd85d6f53961a73b8cb747ab56ed5b282edba309475de19f66"
     },
     {
       "chamber": "state_house",
@@ -176297,26 +176485,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:92:democratic:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "be8421cb6014951fe0cf7da6fe9ef1580ee8a06c6115a8dafa0c4c319907b474"
+      "rowSha256": "64cc70f97d68e64c3e769a94b926571d550f9aad9c4e6f7b408dc25ff73e0969"
     },
     {
       "chamber": "state_house",
@@ -176333,26 +176524,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:93:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "6bd9785fdcb7eaef27bec658c0a917e3a831b2dd293d851c4c67349d293ef1f4"
+      "rowSha256": "31bae1e4b9e87e1117daf12040a4afb2b010e55c0faa4e97f09ae2cfe503c9bf"
     },
     {
       "chamber": "state_house",
@@ -176490,26 +176684,29 @@
       "chamberRank": 854,
       "nextElectionYear": 2024,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_lower:97:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e99b0c1ee9f4f84c70996abd5c2420f6db4039531beb90175655a2b1ee2183c5"
+      "rowSha256": "b7a47cb0807592b74b5089cc0ae10413a94029deb84fbc69fbd9b2b90ec40c86"
     },
     {
       "chamber": "state_house",
@@ -241193,26 +241390,31 @@
       "chamberRank": 36,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:primary:2026:state_upper:17:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:state-leg-general:2026:upper:17",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "co-2026-primary-state-results-xlsx",
+        "state-legislative-general-results-v1",
+        "co-2026-general-clarity-detailxml-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "294152367925aad89438a199e285c30155d70387eedb3f73ddc0997f82448aff"
+      "rowSha256": "c235acc37ad3eeb967c2e543a88021950a126ec054dceb7910d1ca9118c37edf"
     },
     {
       "chamber": "state_senate",
@@ -241383,26 +241585,31 @@
       "chamberRank": 1221,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:primary:2026:state_upper:21:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:state-leg-general:2026:upper:21",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "co-2026-primary-state-results-xlsx",
+        "state-legislative-general-results-v1",
+        "co-2026-general-clarity-detailxml-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "cea1116f74e9118c589eddb80e6d68d933b24b929b37e40a26e9d61c1f38fe7b"
+      "rowSha256": "84e67694cc03f50d3e9304038578b4e4f9a4682239c8be84c4df40e57fca09de"
     },
     {
       "chamber": "state_senate",
@@ -241691,26 +241898,31 @@
       "chamberRank": 39,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:primary:2026:state_upper:29:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:state-leg-general:2026:upper:29",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "co-2026-primary-state-results-xlsx",
+        "state-legislative-general-results-v1",
+        "co-2026-general-clarity-detailxml-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "b94c5e5e840f5f8a4211198bafac894aeb6ee8e7caadbde316519ac7e2d4de51"
+      "rowSha256": "af35a0ff52c9ce07e247b8193735dfc0c9addf05eea6f135254ad47a821bcddf"
     },
     {
       "chamber": "state_senate",
@@ -241804,26 +242016,31 @@
       "chamberRank": 40,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:primary:2026:state_upper:31:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "co:state-leg-general:2026:upper:31",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "co-2026-primary-state-results-xlsx",
+        "state-legislative-general-results-v1",
+        "co-2026-general-clarity-detailxml-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "740044622fde2be0a2a3c970283f7705af04ad4cbc244d267b61d8b445ec67ac"
+      "rowSha256": "05c29221a83a75df16d283bf8ad855bda522be24791a0d4d0db67bef36cb1bfa"
     },
     {
       "chamber": "state_senate",
@@ -245518,26 +245735,29 @@
       "chamberRank": 1120,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "general": {
+        "contestId": "fl:state-leg-general:2026:upper:21",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-legislative-general-results-v1",
+        "florida-general-2026-results-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "529548bc8770089dd8fb29315531957866be3a505fa0d876a12f70acbca45bc9"
+      "rowSha256": "11e0b5da21c04c3e85af4b38feabf7e348ee5d231e2e66aa885d5d8439425370"
     },
     {
       "chamber": "state_senate",
@@ -248852,13 +249072,13 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:10:democratic:primary",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
         "status": "not_applicable",
@@ -248867,11 +249087,14 @@
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_lost_primary",
+      "evidence": "primary_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "aa3beac7293f06d31170b20f2c40d7493eeb7efaf45ef33e760cc8a8e2a94661"
+      "rowSha256": "a707b599abc403b925ed4ce22404e8b12789e233382e36b3d978d3a7b85b72a9"
     },
     {
       "chamber": "state_senate",
@@ -248888,26 +249111,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:11:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "759ee62cbdc200f72f3a47100c5414a9e670d9c9d6611f828d5a7e7b985a4f6f"
+      "rowSha256": "f8878d3099e5615c44a8968c837e436cd84c65cbda0c03a0d12d074b14716ff3"
     },
     {
       "chamber": "state_senate",
@@ -249001,26 +249227,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:14:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "95bea2471af4911a67cc0f0e390daafbb754e7d8e6e7a60e549e4c1bc57d09bf"
+      "rowSha256": "2be11cf711768a09f69898f3a390f8cdeea8738fd376bebe5d29d7ea41ba77ca"
     },
     {
       "chamber": "state_senate",
@@ -249037,26 +249266,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:15:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e969498459d25896f18c5a5ccc7ee8b256dbbd8887b0655219cdb8ea6938ce57"
+      "rowSha256": "e2d7bf14021afa55552680bf5672a01141f70f49b75454b9516c4cd73e0f9e46"
     },
     {
       "chamber": "state_senate",
@@ -249109,26 +249341,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:17:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "a7835f20645cd787637bb5d5a2e7c071c1c335b8f0011a3345cd732db109f425"
+      "rowSha256": "5cc58ce52e5907e20137d4919ad6e663688cecea70ca7be4b08b91e234cb64a3"
     },
     {
       "chamber": "state_senate",
@@ -249145,26 +249380,29 @@
       "chamberRank": 78,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:18",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-legislative-general-results-v1",
+        "hi-2026-general-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "35c2811c035c002627c8b046264a66e0b11f9839d865fe608c964e57eab446cb"
+      "rowSha256": "75b77b5e3e3211c95afe8224456a8e3298c50371a5d6caf6e4c95eaf101c3930"
     },
     {
       "chamber": "state_senate",
@@ -249181,26 +249419,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:19",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-legislative-general-results-v1",
+        "hi-2026-general-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "4e60036e07ef96a115895310d5ad533df744c1c4b9e106c0e9d5be096fe7075c"
+      "rowSha256": "db2eb232640ef325fd8c40a13aa9f5db832a0c6bd8e4ffe36007c3377d8c1f82"
     },
     {
       "chamber": "state_senate",
@@ -249292,26 +249533,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:21:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "b45c7c957d1174d0c4ae1e6aca1f9f4ebeb77e550377653eb80f1b3c0535b241"
+      "rowSha256": "94267a046115e3c3f1f7065c4089db5390c227d8f39716cdd4210bd68e442809"
     },
     {
       "chamber": "state_senate",
@@ -249436,26 +249680,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:25:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "077656f40ed9431b7949845316fc40eed178e581a76553a10acdd142f7cf1a83"
+      "rowSha256": "53b860390f7af0b4eb934f61d3ba623c80dc9468568c72075b49fd49758c3d7a"
     },
     {
       "chamber": "state_senate",
@@ -249585,26 +249832,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:5:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0cadb6cc078a5f0b1f1a4f12ed76f2f9600c074101645e397e15ca25d9fa62a5"
+      "rowSha256": "484803b0533eef742c135016f4c311bbcf2b2dc842351fc3c7735b869c10cbd9"
     },
     {
       "chamber": "state_senate",
@@ -249693,26 +249943,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:8:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "3ba5491a6b92ba2dc4273c01904d930bdf5507931702df9be80f11eb1a8a4fff"
+      "rowSha256": "924aa4fdf3003a7496a3675ec40711425fd25cd446d9fc6ac9481ee6e6bf8c3c"
     },
     {
       "chamber": "state_senate",
@@ -253509,26 +253762,31 @@
       "chamberRank": 99,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "il:primary:2026:state_upper:20:dem:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "il:state-leg-general:2026:upper:20",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "il-2026-primary-official-canvass-pdf",
+        "state-legislative-general-results-v1",
+        "il-2026-general-vote-totals-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "3a29c39e5b0d5094e464ecf0195c508b337459e76356d072ce5d92aeb200f3a9"
+      "rowSha256": "b7fa72459517fac9d462961ca161d1e7607fd7d6465eac64798c36a11913f4dc"
     },
     {
       "chamber": "state_senate",
@@ -253781,26 +254039,31 @@
       "chamberRank": 768,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "il:primary:2026:state_upper:27:dem:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
+        "contestId": "il:state-leg-general:2026:upper:27",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "il-2026-primary-official-canvass-pdf",
+        "state-legislative-general-results-v1",
+        "il-2026-general-vote-totals-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "04dfda744aaf5dd06c98183558c9389eca10c9cc81c88f2866bd45dbbada6ca9"
+      "rowSha256": "555b166949f94c24a402a6306f00355485413049cd68b56d30154a96a016f011"
     },
     {
       "chamber": "state_senate",
@@ -254915,26 +255178,31 @@
       "chamberRank": 1315,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "il:primary:2026:state_upper:53:rep:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "il:state-leg-general:2026:upper:53",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "il-2026-primary-official-canvass-pdf",
+        "state-legislative-general-results-v1",
+        "il-2026-general-vote-totals-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "4a36cc4b578af9a23080b83019c0fe695a3b35360649bb19ca02e675870b1b73"
+      "rowSha256": "5a3b8962ee4086824033a7df3691da36812cbb33000043bf71ac1ee82139f0ba"
     },
     {
       "chamber": "state_senate",
@@ -255187,26 +255455,31 @@
       "chamberRank": 107,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "il:primary:2026:state_upper:5:dem:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "il:state-leg-general:2026:upper:5",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "il-2026-primary-official-canvass-pdf",
+        "state-legislative-general-results-v1",
+        "il-2026-general-vote-totals-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "b4a11862d12a354778bf356882953b4bf0bc1358c62c429c5c1cf6239fe12d70"
+      "rowSha256": "c276be535c49eee1d823d5141cdeefae7565f84c6769c60830d4c93ede18688e"
     },
     {
       "chamber": "state_senate",
@@ -257797,26 +258070,31 @@
       "chamberRank": 1328,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ks:primary:2026:state_upper:24:republican:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ks:state-leg-general:2026:upper:24",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ks-2026-primary-official-vote-totals-pdf",
+        "state-legislative-general-results-v1",
+        "ks-2026-general-official-vote-totals-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "774bf30989a546088cd8e71633ef6f795b729e0c1840aeb80edf8ee3ca9f934c"
+      "rowSha256": "d09cc5ffb6491ccbd8db4e7787927c3fe08c33b58cb459cef8b7ed6705d003e9"
     },
     {
       "chamber": "state_senate",
@@ -257833,26 +258111,31 @@
       "chamberRank": 792,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ks:primary:2026:state_upper:25:democratic:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ks:state-leg-general:2026:upper:25",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ks-2026-primary-official-vote-totals-pdf",
+        "state-legislative-general-results-v1",
+        "ks-2026-general-official-vote-totals-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "9219ffd319724d0d5ff32c1b24d23a537993f8cf8ba6445e0eea006df1626f4c"
+      "rowSha256": "84d7a265ec780c7eedb4386077920f440c736e2fb6fac46fb427ba612035f89d"
     },
     {
       "chamber": "state_senate",
@@ -258697,26 +258980,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:10:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-certification-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0a395d608359af5e2b5cc2bb0d9d0128e3e2aa9bc1bd10edc3582437d70211c2"
+      "rowSha256": "f8b768bb411fd4ab368e97be003fc226133173cb1d3b0a096ca3c4956f8d01d5"
     },
     {
       "chamber": "state_senate",
@@ -258769,26 +259055,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:12:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "777600b831f762ed37db07e196b24371aabe602eaabc41bfc8d40b79c5989740"
+      "rowSha256": "5ae508b9276cb6302d246663166eefbe707a80b0ca92cd9da48633a06336babb"
     },
     {
       "chamber": "state_senate",
@@ -258841,26 +259130,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ky:primary:2026:state_upper:14:republican:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-certification-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "4f96df23bfeade86cd3deb86005415505f1d2e964c32bd67c22557cced348303"
+      "rowSha256": "c43411c2707a61f7a4400101c62e1e6488d3957fdefeca9db8a2283132fab8f5"
     },
     {
       "chamber": "state_senate",
@@ -258913,26 +259205,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:16:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "13eff2f9af4023b7d09b362b1eec6ea65e9f2c63c5c4698f19e63644c3233f03"
+      "rowSha256": "792487d219110e897145264a7d344e549cceaae638c941264c1b46eab445abdf"
     },
     {
       "chamber": "state_senate",
@@ -258985,26 +259280,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:18:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "768ca6555729e384eb670df722c4dc22b66d217be738c1476822915220685e71"
+      "rowSha256": "5cc62b23ba398eebec0fd89edd6dfe410ea65a86a00c93650f23fa572ea0b42d"
     },
     {
       "chamber": "state_senate",
@@ -259093,26 +259391,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:20:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "013bc0b528683c43bf34ff97995194eadc17877e263952c5277af81ec24d853a"
+      "rowSha256": "4cc6c94c9cb697d81fe6f3799e8a42fa94b4c94941e66abc41179d5ecb68cb8f"
     },
     {
       "chamber": "state_senate",
@@ -259165,26 +259466,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:22:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "78c31b0e8efb0d10d77be69acf0100dc46a7be863435bc390fe83878b42b4de3"
+      "rowSha256": "02c66b8add5c1ee3b66cef4bd4ba1817b411d478df27bd6c5b62ddf830c4284e"
     },
     {
       "chamber": "state_senate",
@@ -259237,26 +259541,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:24:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "37708ffc6ba0cbb9a171c273bfb1ef33b062c31f5eca9f8928494d92e4f21c20"
+      "rowSha256": "3d47649c1e03605c879b8c2a001474aaba5f0fa5c3389f4e5842891ef65bfe65"
     },
     {
       "chamber": "state_senate",
@@ -259309,26 +259616,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:26:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "beec3172d2127b8c467ab65aa46bf153c60fe54ded1a64110a4c8ef3dd4041cd"
+      "rowSha256": "335e9928db10834a5e762baa136d641ba5dc408824dd8fbbd03588c5cd8870a3"
     },
     {
       "chamber": "state_senate",
@@ -259381,26 +259691,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:28:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "5e6bd4da36ef3a35b60c8fd059ba924e8b4ee9a53fe558c66823ced78f00effb"
+      "rowSha256": "3fa7320a9a1101daaef108a7c38b3d7a41d0d7678f5d0aea2d19afbb7e988325"
     },
     {
       "chamber": "state_senate",
@@ -259453,26 +259766,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:2:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "42022fff9f997d70101080d33604ab3b4f6ccb460df3eea0699f3e0fd3aabb1b"
+      "rowSha256": "9e87b13d809fd717f9fc0dfccf361198419884c9b2e3934c251f5f4ef9d9936c"
     },
     {
       "chamber": "state_senate",
@@ -259489,26 +259805,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:30:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-certification-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "f144d69ba9b666bee92501b5a6d456df5e03d9de34287c34c08eb271bb24a564"
+      "rowSha256": "9f1d1b5a6ae5c3a7059f70725180ccd881574e82bd5eacef9bb7765ca3003865"
     },
     {
       "chamber": "state_senate",
@@ -259561,26 +259880,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:32:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "ae2fc036a440d338bd0396111e5d08ea38548680e55140084be1eca90a2c64e1"
+      "rowSha256": "e15cf73144d65383a97385f501156bdc4bbdbef17780a25e7c3b11bff628070f"
     },
     {
       "chamber": "state_senate",
@@ -259633,26 +259955,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:34:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "578e1c69ab31dd5ec6a95182661f7bf5a1c5f00e341f177b4b2e7e34585feb4f"
+      "rowSha256": "09a8cc6ea9331f77fa7dabf9afa4560e215a8616868512be228986935acee83e"
     },
     {
       "chamber": "state_senate",
@@ -259705,26 +260030,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:36:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-certification-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "06d9052c7f7480bd4a2fd3787c5c5bbcd800341f573009c153442b614f43144e"
+      "rowSha256": "d1549fe71180daea9d744bee434971f9be655691454026e20586b196c11d7116"
     },
     {
       "chamber": "state_senate",
@@ -259777,26 +260105,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:38:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "2c89ee58a531653c348f78203862bec73127be84b8a7378e438f32182146d2b4"
+      "rowSha256": "f8f8a4852c291f0b49cbc6d6d86946ac95351a18091ce5dde04aaaec0fbe3f73"
     },
     {
       "chamber": "state_senate",
@@ -259849,26 +260180,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:4:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "05c4b8ac51253d9ad2b38eaaa56fcc0b9e5d12cbd20c62aaa157b4101a8376ea"
+      "rowSha256": "6c582f0047f1692ace2b51e220a558d602d54a058456937be9044a50f53d8526"
     },
     {
       "chamber": "state_senate",
@@ -259921,26 +260255,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:6:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e3b2f947ec937e5d626fa751f8eb5ad372d329802b592ddaad694be72d2f3fab"
+      "rowSha256": "755b58e96cc787df79500c698595c32b3073a639a5d6f513f9c257583f5b2a17"
     },
     {
       "chamber": "state_senate",
@@ -259993,26 +260330,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ky:primary:2026:state_upper:8:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ky-2026-primary-state-senate-candidate-filings-html"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "4aac2785036ae87e93ae147405125ee5cf15a0d6b2250f1b95c1996ab576adaa"
+      "rowSha256": "a2958276e56a7bf441d1b8bbdef7ca943ba170ede0b862174e7e40c797167775"
     },
     {
       "chamber": "state_senate",
@@ -269467,26 +269807,31 @@
       "chamberRank": 1405,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "mn:primary:2026:state_upper:45:democratic-farmer-labor:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "mn:state-leg-general:2026:upper:45",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "mn-2026-general-candidates-txt",
+        "state-legislative-general-results-v1",
+        "mn-2026-general-state-senate-txt"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "f6509452bf4574fdf77c1a46a6d41f2d070e191c8fde58d5218eeecbd342da06"
+      "rowSha256": "68196ce04a18cadc2cefe3c417921fab2f259cfae5f8bca66049ed8b10e19664"
     },
     {
       "chamber": "state_senate",
@@ -277878,13 +278223,13 @@
       "chamberRank": 1491,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_upper:15:republican:primary",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
         "status": "not_applicable",
@@ -277893,11 +278238,14 @@
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_lost_primary",
+      "evidence": "primary_source_marked_winner",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "938cd56816af19a8ebaa1acc77ef85f3f8b210ca2a1fd3209b3d9a3f07df8bc5"
+      "rowSha256": "2b00e6eed80af8d896626bf9782b25645e97f6496dc1e6a337c778323c58aa3d"
     },
     {
       "chamber": "state_senate",
@@ -279454,13 +279802,13 @@
       "chamberRank": 539,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_upper:9:democratic-npl:primary",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
         "status": "not_applicable",
@@ -279469,11 +279817,14 @@
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_lost_primary",
+      "evidence": "primary_source_marked_winner",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "ee91e4f57d16124f2befb1fbd7e1560e0fe0ba528557569f3792c00545ade3e3"
+      "rowSha256": "daefe1b07cc07e637f2a3301f3a90794dc5dfca2900f85ed3340fecc9279628e"
     },
     {
       "chamber": "state_senate",
@@ -280799,26 +281150,31 @@
       "chamberRank": null,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ne:primary:2026:state_unicameral:41:all:primary:special",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
+        "contestId": "ne:state-leg-general:2026:unicameral:41",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "successorParty": "Independent",
+      "outcome": "open_seat_flipped",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ne-2026-primary-canvass-book-pdf",
+        "state-legislative-general-results-v1",
+        "ne-2026-general-canvass-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "91b10b5e9e90fa5fa2721a8d30e92f32decd6f84de0acc0d0206f74190d2f358"
+      "rowSha256": "247b9181a6cdca01fb7a23eecebc4b46a491c1b5affff7df049503fdbf7aa41b"
     },
     {
       "chamber": "state_senate",
@@ -284578,26 +284934,31 @@
       "chamberRank": 1533,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nm:primary:2026:state_upper:33:republican:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nm:state-leg-general:2026:upper:33",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nm-2026-primary-senate-results-json",
+        "state-legislative-general-results-v1",
+        "nm-2026-general-senate-results-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "04509f1fa1a2a7ff511bdac9c64433ceb08994b61e8670ab875306345bad3510"
+      "rowSha256": "a0927f52a7b87ed8856751701e5508a75ab5de3f570874e7425463e0ec6efa25"
     },
     {
       "chamber": "state_senate",
@@ -289722,26 +290083,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_upper:14:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "1fb297118aa6a746e23ba092162f4f32a7de0d93695077b6863e016d0b985435"
+      "rowSha256": "383698afc434566674f14d7962ba4cd714c00cebca4b6a3d910e4213b381e41f"
     },
     {
       "chamber": "state_senate",
@@ -289794,26 +290158,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_upper:16:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "a7fd32d5aea13a7145d75d8fe8dffa7bc6b51c22fe885c83b17b3737601c4455"
+      "rowSha256": "2fc2a54998201839aeb00c268a7b22cb1442e06c1be1cc6d839d9f9a277b276f"
     },
     {
       "chamber": "state_senate",
@@ -289830,26 +290197,31 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_upper:17:republican:runoff:special",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
+        "contestId": "ok:state-leg-general:2026:upper:17",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-runoff-state-results-csv",
+        "state-legislative-general-results-v1",
+        "ok-2026-general-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "614ded938bd82da3ae83d15946b081cc9b15e852a26d3d69c033723ffabec94e"
+      "rowSha256": "c6f81eced1fdacdc37a318db2bbda9c2fc665b47a9a62e237c48b08b0f4547e7"
     },
     {
       "chamber": "state_senate",
@@ -289977,26 +290349,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_upper:20:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "ede45028a12d16f6c01c925c3d162b6ee23a0cd1d97cee358a84783158d8e112"
+      "rowSha256": "8da00d1c385f8f96b836ac0ed16b99b20d574d00d3f7aa9e8a70b0f5af456612"
     },
     {
       "chamber": "state_senate",
@@ -290162,26 +290537,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_upper:26:republican:runoff",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-runoff-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0db5b387fdefacb74badee5413cb8b722c559e7c1657f7557c051f75e59ab166"
+      "rowSha256": "9edb224147989a3d856e1831415ab333f595409693a113e33f2f3af5474770c1"
     },
     {
       "chamber": "state_senate",
@@ -290654,26 +291032,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "ok:primary:2026:state_upper:38:republican:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-primary-state-results-csv"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "88e945fbf8bbba348be89e123d80f92d7e0914270d1b0333405a4eacb7f54aa0"
+      "rowSha256": "e3c0f103d0bb26de2523e10c216840e0120b88d980be55c19a19606427db99e8"
     },
     {
       "chamber": "state_senate",
@@ -290914,26 +291295,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_upper:44:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "263a77d82ae2acb7ef32ba8c9b1f203fb15455d8d66993d3be6d3bb1a5a580bd"
+      "rowSha256": "d87d51f45bc8f25b06ec38828152d76e56a8591f50866650bb64c5cd8addcaf7"
     },
     {
       "chamber": "state_senate",
@@ -291058,26 +291442,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_upper:48:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "4d20dc294fba5fef99f821189cf155a78571e9d47d94a20b965686c05c01b4ab"
+      "rowSha256": "5f0af6ec9c276adeedc575e41c4b2a325baf4d55721066a1fa094f5399c34390"
     },
     {
       "chamber": "state_senate",
@@ -296063,26 +296450,29 @@
       "chamberRank": 1607,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "general": {
+        "contestId": "sc:state-leg-general:2026:upper:15",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-legislative-general-results-v1",
+        "sc-2026-general-clarity-summary-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "2a05ef54c4efc2a34d4a505e4496766d8db9a5f4ec86e41c5c25b5eab6dc92f8"
+      "rowSha256": "1754b58f2cb8d7bc260cadee0cb4592dca81de1097fac532ae304e299cdb9a0a"
     },
     {
       "chamber": "state_senate",
@@ -300275,26 +300665,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_on_primary_ballot",
       "primary": {
+        "contestId": "tx:primary:2026:state_upper:11:rep:primary",
+        "countStatus": "certified",
         "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "tx-2026-primary-republican-official-canvass-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "e3aa5c7be9df224115998e593cbed997f2f77b3b6a625fb7dd9269b3296dc271"
+      "rowSha256": "6504fe7d8b822176775b250f64c358900535e58feda303f0d636d109e27180b4"
     },
     {
       "chamber": "state_senate",
@@ -300347,26 +300740,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "tx:primary:2026:state_upper:13:dem:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "tx-2026-primary-democratic-official-canvass-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "7e329d1e275fb1782071cca781c7e8e2d96b06ae7ee024f69ab9e4e8015633d1"
+      "rowSha256": "4e9626dbf7217646cca46364dccfd2afc47a73dbe96ddb3341aa367f38d09ffc"
     },
     {
       "chamber": "state_senate",
@@ -300605,26 +301001,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "tx:primary:2026:state_upper:1:rep:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "tx-2026-primary-republican-official-canvass-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "49115621b212c12c1c8e5de367577e9c052be15cc930989faa383d591280a4d1"
+      "rowSha256": "b381279b72f9cca0fc2d8b47b972bbc942c696173847866b3426524d7ce73775"
     },
     {
       "chamber": "state_senate",
@@ -300902,26 +301301,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "tx:primary:2026:state_upper:28:rep:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "tx-2026-primary-republican-official-canvass-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "24173b1ae5762c0fbb4e48492e1a80cb1ec23ca45ae902dcd614f3e197927e5a"
+      "rowSha256": "35190b3c1e7758af8b08238f2d3a4c70084b32e1d58f9cccf98ec5810e77be4a"
     },
     {
       "chamber": "state_senate",
@@ -301049,26 +301451,29 @@
       "chamberRank": null,
       "nextElectionYear": null,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "tx:primary:2026:state_upper:31:rep:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "tx-2026-primary-republican-official-canvass-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "934763467f694643ed704cab7a308c9949889539e1b015ab2d629fbdf3243a09"
+      "rowSha256": "52823fa504a081aad3ce3bc2783cc1e6688c08b3b983839d8229690b37106d22"
     },
     {
       "chamber": "state_senate",
@@ -301424,26 +301829,31 @@
       "chamberRank": 818,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ut:primary:2026:state_upper:12:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ut:state-leg-general:2026:upper:12",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ut-2026-general-candidate-certification-pdf",
+        "state-legislative-general-results-v1",
+        "ut-2026-general-ballot-items-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "47d9d1f668f8e0052fb96782a90fda14954183f0647780759920ccba3311f1a7"
+      "rowSha256": "03b1e044c3b9dec740c494d0a425126cbd41c488f72e2f27b6ac99e9d4e88e3e"
     },
     {
       "chamber": "state_senate",
@@ -310599,26 +311009,31 @@
       "chamberRank": 1768,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "wy:primary:2026:state_upper:6:republican:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "wy:state-leg-general:2026:upper:6",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "wy-2026-primary-results-zip",
+        "state-legislative-general-results-v1",
+        "wy-2026-general-results-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "415262d10dd8936b00f8443f782a61d8344d305446baa9357cd8dfab031a8c4d"
+      "rowSha256": "1dc315d26c9311adbc96253496087879191d275f720e4002d8693364a306952f"
     },
     {
       "chamber": "state_senate",
@@ -310741,17 +311156,17 @@
   ],
   "summary": {
     "seats": 7916,
-    "upIn2026": 6478,
+    "upIn2026": 6603,
     "byOutcome": {
-      "not_up_in_2026": 1438,
+      "not_up_in_2026": 1313,
       "incumbent_ran_for_other_office": 16,
-      "incumbent_lost_primary": 174,
+      "incumbent_lost_primary": 178,
       "incumbent_lost_general": 278,
-      "incumbent_won": 2977,
-      "open_seat_held": 591,
-      "open_seat_flipped": 94,
+      "incumbent_won": 2995,
+      "open_seat_held": 596,
+      "open_seat_flipped": 95,
       "seat_changed_hands": 0,
-      "unknown": 2348
+      "unknown": 2445
     },
     "byChamber": {
       "house": {
@@ -310788,26 +311203,26 @@
         "unknown": 35
       },
       "state_house": {
-        "not_up_in_2026": 514,
+        "not_up_in_2026": 451,
         "incumbent_ran_for_other_office": 0,
-        "incumbent_lost_primary": 119,
+        "incumbent_lost_primary": 120,
         "incumbent_lost_general": 230,
-        "incumbent_won": 2354,
-        "open_seat_held": 444,
+        "incumbent_won": 2357,
+        "open_seat_held": 445,
         "open_seat_flipped": 57,
         "seat_changed_hands": 0,
-        "unknown": 1644
+        "unknown": 1702
       },
       "state_senate": {
-        "not_up_in_2026": 845,
+        "not_up_in_2026": 783,
         "incumbent_ran_for_other_office": 0,
-        "incumbent_lost_primary": 42,
+        "incumbent_lost_primary": 45,
         "incumbent_lost_general": 48,
-        "incumbent_won": 623,
-        "open_seat_held": 146,
-        "open_seat_flipped": 37,
+        "incumbent_won": 638,
+        "open_seat_held": 150,
+        "open_seat_flipped": 38,
         "seat_changed_hands": 0,
-        "unknown": 233
+        "unknown": 272
       }
     }
   },
@@ -311191,15 +311606,15 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "not_up_in_2026": 180,
+          "not_up_in_2026": 172,
           "incumbent_ran_for_other_office": 0,
-          "incumbent_lost_primary": 73,
+          "incumbent_lost_primary": 74,
           "incumbent_lost_general": 106,
-          "incumbent_won": 1070,
+          "incumbent_won": 1072,
           "open_seat_held": 213,
           "open_seat_flipped": 25,
           "seat_changed_hands": 0,
-          "unknown": 818
+          "unknown": 823
         }
       },
       {
@@ -311207,7 +311622,7 @@
         "route": "democratic_incumbent_primary",
         "band": "70+",
         "counts": {
-          "not_up_in_2026": 128,
+          "not_up_in_2026": 126,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 27,
           "incumbent_lost_general": 4,
@@ -311215,7 +311630,7 @@
           "open_seat_held": 122,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 363
+          "unknown": 365
         }
       },
       {
@@ -311223,7 +311638,7 @@
         "route": "democratic_incumbent_primary",
         "band": "50-69.9",
         "counts": {
-          "not_up_in_2026": 9,
+          "not_up_in_2026": 8,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 5,
           "incumbent_lost_general": 0,
@@ -311231,7 +311646,7 @@
           "open_seat_held": 10,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 109
+          "unknown": 110
         }
       },
       {
@@ -311239,12 +311654,12 @@
         "route": "democratic_incumbent_primary",
         "band": "<50",
         "counts": {
-          "not_up_in_2026": 37,
+          "not_up_in_2026": 35,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 7,
           "incumbent_lost_general": 3,
-          "incumbent_won": 297,
-          "open_seat_held": 63,
+          "incumbent_won": 298,
+          "open_seat_held": 64,
           "open_seat_flipped": 4,
           "seat_changed_hands": 0,
           "unknown": 247
@@ -311287,12 +311702,12 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "not_up_in_2026": 387,
+          "not_up_in_2026": 380,
           "incumbent_ran_for_other_office": 0,
-          "incumbent_lost_primary": 25,
+          "incumbent_lost_primary": 26,
           "incumbent_lost_general": 16,
-          "incumbent_won": 259,
-          "open_seat_held": 65,
+          "incumbent_won": 263,
+          "open_seat_held": 67,
           "open_seat_flipped": 10,
           "seat_changed_hands": 0,
           "unknown": 107
@@ -311303,11 +311718,11 @@
         "route": "democratic_incumbent_primary",
         "band": "70+",
         "counts": {
-          "not_up_in_2026": 160,
+          "not_up_in_2026": 154,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 7,
           "incumbent_lost_general": 1,
-          "incumbent_won": 185,
+          "incumbent_won": 191,
           "open_seat_held": 38,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
@@ -311319,9 +311734,9 @@
         "route": "democratic_incumbent_primary",
         "band": "50-69.9",
         "counts": {
-          "not_up_in_2026": 34,
+          "not_up_in_2026": 33,
           "incumbent_ran_for_other_office": 0,
-          "incumbent_lost_primary": 1,
+          "incumbent_lost_primary": 2,
           "incumbent_lost_general": 0,
           "incumbent_won": 38,
           "open_seat_held": 8,
@@ -311335,12 +311750,12 @@
         "route": "democratic_incumbent_primary",
         "band": "<50",
         "counts": {
-          "not_up_in_2026": 95,
+          "not_up_in_2026": 90,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 1,
           "incumbent_lost_general": 2,
-          "incumbent_won": 87,
-          "open_seat_held": 22,
+          "incumbent_won": 91,
+          "open_seat_held": 23,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
           "unknown": 46
@@ -311351,40 +311766,40 @@
       {
         "quartile": 1,
         "counts": {
-          "not_up_in_2026": 294,
+          "not_up_in_2026": 286,
           "incumbent_ran_for_other_office": 3,
           "incumbent_lost_primary": 40,
           "incumbent_lost_general": 38,
-          "incumbent_won": 862,
+          "incumbent_won": 868,
           "open_seat_held": 158,
           "open_seat_flipped": 11,
           "seat_changed_hands": 0,
-          "unknown": 444
+          "unknown": 446
         }
       },
       {
         "quartile": 2,
         "counts": {
-          "not_up_in_2026": 238,
+          "not_up_in_2026": 231,
           "incumbent_ran_for_other_office": 5,
-          "incumbent_lost_primary": 34,
+          "incumbent_lost_primary": 35,
           "incumbent_lost_general": 163,
-          "incumbent_won": 489,
-          "open_seat_held": 78,
+          "incumbent_won": 492,
+          "open_seat_held": 80,
           "open_seat_flipped": 47,
           "seat_changed_hands": 0,
-          "unknown": 797
+          "unknown": 798
         }
       },
       {
         "quartile": 3,
         "counts": {
-          "not_up_in_2026": 247,
+          "not_up_in_2026": 245,
           "incumbent_ran_for_other_office": 8,
           "incumbent_lost_primary": 38,
           "incumbent_lost_general": 38,
-          "incumbent_won": 779,
-          "open_seat_held": 134,
+          "incumbent_won": 780,
+          "open_seat_held": 135,
           "open_seat_flipped": 8,
           "seat_changed_hands": 0,
           "unknown": 599
@@ -311393,15 +311808,15 @@
       {
         "quartile": 4,
         "counts": {
-          "not_up_in_2026": 396,
+          "not_up_in_2026": 381,
           "incumbent_ran_for_other_office": 0,
-          "incumbent_lost_primary": 55,
+          "incumbent_lost_primary": 57,
           "incumbent_lost_general": 20,
-          "incumbent_won": 689,
-          "open_seat_held": 178,
+          "incumbent_won": 696,
+          "open_seat_held": 179,
           "open_seat_flipped": 9,
           "seat_changed_hands": 0,
-          "unknown": 504
+          "unknown": 509
         }
       }
     ]
@@ -311721,10 +312136,10 @@
         "band": "<50",
         "counts": {
           "unknown": 254,
-          "won": 1651,
-          "lost": 73,
+          "won": 1657,
+          "lost": 74,
           "pending": 1,
-          "not_on_ballot": 326,
+          "not_on_ballot": 327,
           "other_office": 0
         }
       },
@@ -311734,7 +312149,7 @@
         "band": "70+",
         "counts": {
           "unknown": 117,
-          "won": 927,
+          "won": 929,
           "lost": 27,
           "pending": 0,
           "not_on_ballot": 145,
@@ -311747,7 +312162,7 @@
         "band": "50-69.9",
         "counts": {
           "unknown": 11,
-          "won": 233,
+          "won": 234,
           "lost": 5,
           "pending": 0,
           "not_on_ballot": 24,
@@ -311760,10 +312175,10 @@
         "band": "<50",
         "counts": {
           "unknown": 87,
-          "won": 437,
+          "won": 438,
           "lost": 7,
           "pending": 0,
-          "not_on_ballot": 90,
+          "not_on_ballot": 91,
           "other_office": 0
         }
       },
@@ -311798,9 +312213,9 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "unknown": 52,
-          "won": 325,
-          "lost": 25,
+          "unknown": 54,
+          "won": 329,
+          "lost": 26,
           "pending": 0,
           "not_on_ballot": 80,
           "other_office": 0
@@ -311811,8 +312226,8 @@
         "route": "democratic_incumbent_primary",
         "band": "70+",
         "counts": {
-          "unknown": 23,
-          "won": 215,
+          "unknown": 24,
+          "won": 220,
           "lost": 7,
           "pending": 0,
           "not_on_ballot": 37,
@@ -311826,7 +312241,7 @@
         "counts": {
           "unknown": 6,
           "won": 48,
-          "lost": 1,
+          "lost": 2,
           "pending": 0,
           "not_on_ballot": 8,
           "other_office": 0
@@ -311838,15 +312253,15 @@
         "band": "<50",
         "counts": {
           "unknown": 14,
-          "won": 119,
+          "won": 123,
           "lost": 1,
           "pending": 0,
-          "not_on_ballot": 25,
+          "not_on_ballot": 26,
           "other_office": 0
         }
       }
     ]
   },
-  "rowSetSha256": "1260f2886e7b372b94b1c18a50ba5d2ed984c3e1c35d83868c262c1757e2f715",
-  "packageSha256": "d2180a3785dbda16e172a31f0d0daba3d9200dc7d841ec2aa17c5eef006276e1"
+  "rowSetSha256": "766a3dbb83c86de237e0248d484293076704125cadf02fef423d1047e51a5f51",
+  "packageSha256": "f4a634b826353bd97099c3653e9f4b36696d8d3075bdfa8fe51f4fff6c245a10"
 }

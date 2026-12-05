@@ -5,7 +5,8 @@ import type { PrimaryOffice, StatePrimaryContest, StatePrimaryResults2026 } from
  *
  * In partisan states every adapter keeps the filers the state printed or its unopposed-nominee list, so a district
  * with no named Democratic line had no Democratic filer. Write-in lines do not count, nor does a Democratic line
- * whose person also ran in the same district's Republican primary (cross-party write-ins, as in Vermont).
+ * whose person drew more votes in the same district's Republican primary: a Republican written in on the Democratic
+ * ballot, as in Vermont. A Democrat written in on the Republican ballot still counts.
  * A party can still nominate after the primary in some states (Iowa, Pennsylvania, Vermont, Wisconsin, Wyoming),
  * so "no Democrat filed" means none was on the primary ballot, not that none can reach the general.
  *
@@ -53,8 +54,13 @@ export function democraticFiling(index: DemocraticFilingIndex, seat: Readonly<{ 
   if (!index.states.has(seat.stateCode) || PARTIAL_STATES.has(seat.stateCode) || !index.partisanStates.has(seat.stateCode)) return "unknown";
   const contests = index.byDistrict.get(`${office}|${seat.district}`) ?? [];
   if (contests.some((contest) => contest.system !== "partisan")) return "unknown";
-  const republicans = new Set(contests.filter((contest) => contest.party === "Republican").flatMap((contest) => contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => person(candidate.name))));
-  const filed = contests.some((contest) => contest.party === "Democratic" && contest.candidates.some((candidate) => !candidate.writeIn && !republicans.has(person(candidate.name))));
+  // A nominee the state named without a count was unopposed on that ballot, which outweighs any count on the other.
+  const weight = (contest: StatePrimaryContest, votes: number): number => contest.unopposedWithoutCount ? Number.POSITIVE_INFINITY : votes;
+  const republicanVotes = new Map<string, number>();
+  for (const contest of contests.filter((each) => each.party === "Republican")) {
+    for (const candidate of contest.candidates.filter((each) => !each.writeIn)) republicanVotes.set(person(candidate.name), Math.max(republicanVotes.get(person(candidate.name)) ?? -1, weight(contest, candidate.votes)));
+  }
+  const filed = contests.some((contest) => contest.party === "Democratic" && contest.candidates.some((candidate) => !candidate.writeIn && weight(contest, candidate.votes) > (republicanVotes.get(person(candidate.name)) ?? -1)));
   if (filed) return "democrat_filed";
   if (!index.democraticOffices.has(office)) return "unknown";
   // Where both parties' primaries are retained, a district with no contest at all is a gap, not evidence.

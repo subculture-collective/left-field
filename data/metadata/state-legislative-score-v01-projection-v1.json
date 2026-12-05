@@ -30599,7 +30599,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 49.7,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 86,
       "blueBaseline": 100,
@@ -30634,7 +30634,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "18673c915aed54bffb322381340104b155649bbd704cf6fa0dfe6496ed2595fc"
+      "rowSha256": "d829fbcd13bb9ea30535ff05b9d5ff31ecdace49cf2207734888a48f85fe244a"
     },
     {
       "seatId": "seat_state_co_upper_18_1",
@@ -30879,7 +30879,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 27.6,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 77.7,
       "blueBaseline": 90.4,
@@ -30914,7 +30914,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4915113f8a82f876aed33c376bb7e4a0e0fed7d8b064caf469535bf93f315e76"
+      "rowSha256": "0f2ca85b09dec0cecd7366dd1ba1af2d58aba060a1b63858a4e531e60bfe1fbc"
     },
     {
       "seatId": "seat_state_co_upper_22_1",
@@ -31317,7 +31317,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 42.9,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 86,
       "blueBaseline": 100,
@@ -31352,7 +31352,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "96aa7bd40f755f097e17de4638eeda6e5b1fb15df5459df9b4404d70d99f5af8"
+      "rowSha256": "2a1864b0d90f9cb12bfa4a68d975092b850afa2cf77764f44ee0f7665589b9b9"
     },
     {
       "seatId": "seat_state_co_upper_2_1",
@@ -31475,7 +31475,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 100,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 86,
       "blueBaseline": 100,
@@ -31510,7 +31510,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "5438d88036baf9878b0fc32391b49bb7b3abb55c75d13a0a13caf4b985503609"
+      "rowSha256": "03bb1d359302734a8397ab41e2915d2efe1fa7d3d6fbf4d4fc4e0eb112b47c40"
     },
     {
       "seatId": "seat_state_co_upper_32_1",
@@ -52322,7 +52322,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -15.4,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": null,
       "score": null,
       "blueBaseline": null,
@@ -52332,7 +52332,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "83f5eadfac98143b122bcca429dc93f9c9d4829bba99de27790f62618ad2bfa4"
+      "rowSha256": "ad7865b4f18763ba16a966f30090353f651e778bdc6e907dd7789258c0fb4e7b"
     },
     {
       "seatId": "seat_state_fl_upper_22_1",
@@ -68914,7 +68914,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 11.4,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 22,
       "blueBaseline": 25.6,
@@ -68949,7 +68949,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "178977f5b647e93ff80ed8c8b9b24f534f7aa65cd98e8c56d5ba5320123ce918"
+      "rowSha256": "034680e11da5e9ea373cdb062ba7175bee1d3b2393965f75192beb2b75cc104f"
     },
     {
       "seatId": "seat_state_hi_upper_19_1",
@@ -68975,7 +68975,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 34.2,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 86,
       "blueBaseline": 100,
@@ -69010,7 +69010,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "8da744f8a6a2462909302f581b4e269759ddb72ab32cbf7037233e4f8aaee8fe"
+      "rowSha256": "59ab2e8c53e6532f915143ea0a4a6ed053e6d1955026b5eea5822d16df7880cb"
     },
     {
       "seatId": "seat_state_hi_upper_1_1",
@@ -107300,7 +107300,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -100,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": null,
       "score": null,
       "blueBaseline": null,
@@ -107310,7 +107310,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "4703c690c5e2eb9a3bdb1416bfac1b70cdf2ab7fe60cab3f4012396ceb52891e"
+      "rowSha256": "ff7d3fcb818e7a0c56204ec09dcbb11c8c2b380e9927d9c5edd6900442a3dd0c"
     },
     {
       "seatId": "seat_state_ks_upper_25_1",
@@ -107336,7 +107336,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 35.3,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
       "score": 86,
       "blueBaseline": 100,
@@ -107371,7 +107371,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "8821b7cc8ea3e80cd996e4467d9327c395589e3e1023172f2afb29456ff973bb"
+      "rowSha256": "34e9c38db6bc760c833dbf045d9c65d390dd68c493d430594659ee1b1335e5b9"
     },
     {
       "seatId": "seat_state_ks_upper_26_1",
@@ -251197,7 +251197,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -24.4,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": "republican_fringe_general",
       "score": 1.9,
       "blueBaseline": null,
@@ -251232,7 +251232,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "9f6ce4309b70364ef2065b52bd75604b9200ad55111974ec08c3855c08d3281a"
+      "rowSha256": "b5817a2c3812dce3d5aaed1f58a2f215b812990eeb60aadf53f81ece00ce2597"
     },
     {
       "seatId": "seat_state_nm_upper_34_1",
@@ -275305,7 +275305,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -21.8,
       "stateContestation": 51,
-      "nextElectionYear": 2028,
+      "nextElectionYear": 2026,
       "route": "republican_fringe_general",
       "score": 21.2,
       "blueBaseline": null,
@@ -275340,7 +275340,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "1160b7baad55c81ed86dc1705fb7f589fad6d84a8c0bee2ceb9e5020c8045432"
+      "rowSha256": "92d7090bc8b183bfaae43c1a5e3b49000906d18d5c584d5e74cde60f84dc89aa"
     },
     {
       "seatId": "seat_state_oh_upper_3_1",
@@ -280509,7 +280509,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -33.8,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": null,
       "score": null,
       "blueBaseline": null,
@@ -280519,7 +280519,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "d00627c85ec56f4b16bec3a057b9ade8aaad4855e23caa1ac2fe48a1a3308f7f"
+      "rowSha256": "2ad112c638f106b98df480420b8808b6e223f5729ef89eef8fc1299e377897c7"
     },
     {
       "seatId": "seat_state_ok_upper_18_1",
@@ -281890,52 +281890,27 @@
       "primaryEvidenceStatus": "no_catalog_for_state",
       "termYears": 4,
       "caucus": "Democratic",
-      "status": "scored",
-      "holderBaselineParty": "DEM",
+      "status": "no_contest_for_district",
+      "holderBaselineParty": null,
       "partyMismatch": false,
-      "baselineContestId": "ok:state-leg-general:2024:upper:46",
-      "baselineCycleYear": 2024,
-      "baselineElectionDate": "2024-11-05",
-      "baselineContested": true,
-      "baselineSeats": 1,
-      "ownRaceDemocraticMargin": 26.1,
+      "baselineContestId": null,
+      "baselineCycleYear": null,
+      "baselineElectionDate": null,
+      "baselineContested": null,
+      "baselineSeats": null,
+      "ownRaceDemocraticMargin": null,
       "stateContestation": null,
-      "nextElectionYear": 2028,
-      "route": "democratic_incumbent_primary",
-      "score": 72.6,
-      "blueBaseline": 84.4,
+      "nextElectionYear": null,
+      "route": null,
+      "score": null,
+      "blueBaseline": null,
       "competitiveness": null,
-      "structuralBaseline": 84.4,
-      "availableWeight": 0.65,
-      "coverageMultiplier": 0.86,
-      "drivers": [
-        {
-          "key": "blue_baseline",
-          "label": "Blue baseline",
-          "score": 84.4,
-          "weight": 0.45499999999999996
-        },
-        {
-          "key": "primary_feasibility",
-          "label": "Primary feasibility",
-          "score": null,
-          "weight": 0.195
-        },
-        {
-          "key": "incumbent_alignment_gap",
-          "label": "Incumbent alignment gap",
-          "score": null,
-          "weight": 0.2
-        },
-        {
-          "key": "cash_vulnerability",
-          "label": "Cash vulnerability",
-          "score": null,
-          "weight": 0.15
-        }
-      ],
-      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "0d02d7c5aa8168ca3cbd8331c950bcfe4557f66b743953b0223b33b7aca3347f"
+      "structuralBaseline": null,
+      "availableWeight": null,
+      "coverageMultiplier": null,
+      "drivers": [],
+      "formula": null,
+      "rowSha256": "87b8f6b82edc66f7211f86bb5e3a57d8bb67a690cb242c45e5c7ba037198b064"
     },
     {
       "seatId": "seat_state_ok_upper_47_1",
@@ -315458,7 +315433,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -7.5,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": null,
       "score": null,
       "blueBaseline": null,
@@ -315468,7 +315443,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "ad50a6d7d389f1ce1e67a8c07cbb0850345dfe4dd1dc72e850ce9a949c9f4f4d"
+      "rowSha256": "f54aacdf59b1e58561208406fda811c6354bfb0a31619911c4687bf9b0ff9f74"
     },
     {
       "seatId": "seat_state_sc_upper_16_1",
@@ -387054,7 +387029,7 @@
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -95.7,
       "stateContestation": null,
-      "nextElectionYear": 2030,
+      "nextElectionYear": 2028,
       "route": null,
       "score": null,
       "blueBaseline": null,
@@ -387064,7 +387039,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "878d92a9f392ea79378bdd8ed1f7d755618625d9b065db1cd7a1378573ca71b5"
+      "rowSha256": "c097a1b312d757efd12986e9f2f1f38c1f816a1baee081f1818dc90d987dc8f6"
     },
     {
       "seatId": "seat_state_wy_upper_7_1",
@@ -387228,14 +387203,14 @@
   "summary": {
     "seats": 7336,
     "coveredStates": 51,
-    "scored": 4920,
+    "scored": 4919,
     "stateNotCovered": 0,
-    "noContestForDistrict": 287,
+    "noContestForDistrict": 288,
     "noMajorPartyInContest": 40,
     "partyMismatches": 5,
     "holderPartyNotScored": 11,
     "rosterPredatesContest": 1112,
-    "democraticScored": 2781,
+    "democraticScored": 2780,
     "republicanScored": 2139,
     "primaryFeasibilityValues": 302,
     "uncontestedBaselines": 1016,
@@ -387288,6 +387263,6 @@
       }
     ]
   },
-  "rowSetSha256": "439a305ccc82a7c44de57912b27f48d59783a6c501eba3e318dece34549e3e51",
-  "packageSha256": "5d1b2505c887b965a161955e55f346d141ca6650c8ae03f343b911ebb46efd1a"
+  "rowSetSha256": "dfc20355fd15e1e166405dbcae0891454c1bb566594932ab0e74de42b691fc11",
+  "packageSha256": "4665746055e11a2e6bb1d624d11e6edf20860ddaebf14b6218496041a3661451"
 }

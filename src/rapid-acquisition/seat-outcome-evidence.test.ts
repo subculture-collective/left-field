@@ -132,12 +132,12 @@ describe("2026 state-legislative general evidence", () => {
     totalVotes: 2212, democraticVotes: 1700, republicanVotes: 500, democraticMarginPercentagePoints: 54.3, contested: true, sourceId: "vt-2026-general", contestSha256: "", ...overrides,
   });
 
-  it("keeps November 2026 generals only, grades their count and leaves write-in lines out", () => {
+  it("keeps the November 2026 ballot only, specials included, grades its count and leaves write-in lines out", () => {
     const entries = stateLegislativeGeneralEntries({ contests: [
       contest({}), contest({ contestId: "old", cycleYear: 2024, electionDate: "2024-11-05" }), contest({ contestId: "special", electionKind: "special_general", electionDate: "2026-04-07" }),
-      contest({ contestId: "night", resultStatus: "unofficial" }),
+      contest({ contestId: "night", resultStatus: "unofficial" }), contest({ contestId: "november-special", electionKind: "special_general" }),
     ] });
-    expect(entries.map((entry) => entry.evidence.contestId)).toEqual(["vt:state-leg-general:2026:lower:chittenden-18", "night"]);
+    expect(entries.map((entry) => entry.evidence.contestId)).toEqual(["vt:state-leg-general:2026:lower:chittenden-18", "night", "november-special"]);
     expect(entries[0]).toMatchObject({ stateCode: "VT", office: "state_lower", district: "chittenden 18", evidence: { party: null, seats: 2, advance: 2, countStatus: "certified", sourceMarkedWinners: null, sourceIds: ["state-legislative-general-results-v1", "vt-2026-general"] } });
     expect(entries[0]!.evidence.candidates.map((candidate) => candidate.name)).toEqual(["Ann Smith", "Bea Jones", "Cal Lee"]);
     expect(entries[0]!.evidence.candidates[2]).toEqual({ name: "Cal Lee", votes: 500, party: "Republican" });
