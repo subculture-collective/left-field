@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildSeatOutcomeLedger, PRIMARY_STAGES, primaryStageOf, readSeatOutcomeLedger, scoreBandOf } from "./seat-outcome-ledger";
 import { OUTCOMES } from "./seat-outcome-resolver";
+import { readStatePrimaryResults2026 } from "./state-primary-results-2026";
 
 const total = (counts: Readonly<Record<string, number>>): number => Object.values(counts).reduce((sum, value) => sum + value, 0);
 
@@ -33,8 +34,23 @@ describe("seat outcome ledger", () => {
     expect(value.rows.find((row) => row.seatLabel === "HI Senate 19")).toMatchObject({ nextElectionYear: null, outcome: "incumbent_won", evidence: "general_vote_order_certified" });
     expect(value.rows.find((row) => row.seatLabel === "CO Senate 17")).toMatchObject({ nextElectionYear: 2028, outcome: "incumbent_won" });
     expect(value.rows.find((row) => row.seatLabel === "IL Senate 20")).toMatchObject({ nextElectionYear: 2028, stage: "up_in_2026" });
-    // A district that elects one member at a time is not fully covered by one member's contest.
-    expect(value.rows.filter((row) => (row.seatLabel.startsWith("WV Senate") || row.seatLabel.startsWith("DC ")) && row.nextElectionYear !== 2026).every((row) => row.stage === "not_up_in_2026")).toBe(true);
+    // A regular primary puts a seat whose frozen year is wrong on the ballot (OH Senate 33, OK Senate 46).
+    expect(value.rows.find((row) => row.seatLabel === "OH Senate 33")).toMatchObject({ nextElectionYear: 2028, stage: "up_in_2026" });
+    expect(value.rows.find((row) => row.seatLabel === "OK Senate 46")).toMatchObject({ nextElectionYear: 2028, stage: "up_in_2026" });
+    // A district that elects one member at a time is not fully covered by one member's contest. Every West Virginia
+    // Senate district held a regular 2026 primary for its other seat; only holders a 2026 contest names are up.
+    const westVirginia = new Set(readStatePrimaryResults2026().contests.filter((contest) => contest.stateCode === "WV" && contest.office === "state_upper" && !contest.special).map((contest) => contest.district));
+    const laterWestVirginia = value.rows.filter((row) => row.seatLabel.startsWith("WV Senate") && row.nextElectionYear !== 2026);
+    expect(laterWestVirginia).toHaveLength(17);
+    expect(laterWestVirginia.every((row) => westVirginia.has(row.seatLabel.split(" ").at(-1)!))).toBe(true);
+    expect(laterWestVirginia.filter((row) => row.stage === "up_in_2026").map((row) => row.seatLabel).sort()).toEqual(["WV Senate 17", "WV Senate 3"]);
+    expect(value.rows.filter((row) => row.seatLabel.startsWith("DC ") && row.nextElectionYear !== 2026).every((row) => row.stage === "not_up_in_2026")).toBe(true);
+    // North Dakota's one-seat race in a two-member district settles the holder it names and leaves the other alone.
+    expect(value.rows.find((row) => row.holderName === "Dustin McNally")).toMatchObject({ seatLabel: "ND House 42", outcome: "incumbent_lost_primary" });
+    expect(value.rows.find((row) => row.holderName === "Doug Osowski")).toMatchObject({ seatLabel: "ND House 42", stage: "not_up_in_2026" });
+    // Nebraska's nonpartisan ballot keeps a nonpartisan seat as held.
+    expect(value.rows.filter((row) => row.stateCode === "NE" && row.outcome === "open_seat_flipped")).toHaveLength(0);
+    expect(value.rows.find((row) => row.seatLabel === "NE Legislature 41")).toMatchObject({ outcome: "open_seat_held" });
     // Indiana's statewide primary file marks its nominees; a won primary alone settles no outcome.
     expect(value.rows.find((row) => row.seatLabel === "IN-01")).toMatchObject({ holderName: "Frank Mrvan", candidacy: "filed_for_seat", primary: { status: "won", evidence: "primary_source_marked_winner" }, outcome: "unknown", evidence: "none" });
     expect(value.rows.find((row) => row.seatLabel === "SC-06")).toMatchObject({ primary: { status: "won" } });

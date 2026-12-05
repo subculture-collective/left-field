@@ -235,7 +235,9 @@ export function stateLegislativeGeneralEntries(results: Pick<StateLegislativeGen
       stateCode: contest.stateCode, office, district: contest.districtKey,
       evidence: {
         contestId: contest.contestId, sourceIds: [STATE_LEGISLATIVE_GENERAL_RESULTS.id, contest.sourceId], party: null, electionDate: contest.electionDate, seats: contest.seats, advance: contest.seats,
-        candidates: named.map((candidate) => ({ name: candidate.name, votes: candidate.votes, party: candidate.party })),
+        // A nonpartisan ballot (Nebraska) names its winner by the roster's label for the same holder, so a seat that stays
+        // nonpartisan reads as held, not flipped.
+        candidates: named.map((candidate) => ({ name: candidate.name, votes: candidate.votes, party: /^nonpartisan$/i.test(candidate.rawParty.trim()) ? holderPartyOf(candidate.rawParty) : candidate.party })),
         // The layer's contract: a contest without `resultStatus` comes from the certified canvass.
         sourceMarkedWinners: null, countStatus: contest.resultStatus === "unofficial" ? "unofficial" : "certified",
       },

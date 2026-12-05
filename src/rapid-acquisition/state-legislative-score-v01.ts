@@ -113,7 +113,7 @@ export interface StateLegislativeScoreV01Projection {
     roster: "openstates_people_current_csv_cc0";
     baseline: "own_race_general_election_democratic_margin_from_official_state_returns";
     baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term";
-    nextElection: "baseline_cycle_year_plus_chamber_term_length";
+    nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general";
     omitted: "finance_alignment_local_context";
     winnerInference: false;
   }>;
@@ -311,7 +311,7 @@ export function buildStateLegislativeScoreV01Projection(
   };
   const unsigned = {
     schema: "state-legislative-score-v01-projection-v1" as const, version: 1 as const,
-    methodology: { status: "active" as const, roster: "openstates_people_current_csv_cc0" as const, baseline: "own_race_general_election_democratic_margin_from_official_state_returns" as const, baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term" as const, nextElection: "baseline_cycle_year_plus_chamber_term_length" as const, omitted: "finance_alignment_local_context" as const, winnerInference: false as const },
+    methodology: { status: "active" as const, roster: "openstates_people_current_csv_cc0" as const, baseline: "own_race_general_election_democratic_margin_from_official_state_returns" as const, baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term" as const, nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general" as const, omitted: "finance_alignment_local_context" as const, winnerInference: false as const },
     parents: [{ id: STATE_LEGISLATIVE_ROSTER.id, packageSha256: roster.packageSha256 }, { id: STATE_LEGISLATIVE_GENERAL_RESULTS.id, packageSha256: general.packageSha256 }, { id: STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, packageSha256: context.packageSha256 }, { id: STATE_PRIMARY_RESULTS_2026.id, packageSha256: primaries.packageSha256 }, { id: REFRESH_INPUTS.id, packageSha256: null }],
     sourceIds: STATE_LEGISLATIVE_SCORE_V01.parentIds(), coveredStates: [...covered].sort(), rows, summary,
     rowSetSha256: hash("dsa-seats:state-legislative-score-v01-row-set:v1", rows),

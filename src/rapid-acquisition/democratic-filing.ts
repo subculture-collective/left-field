@@ -60,7 +60,7 @@ export function democraticFiling(index: DemocraticFilingIndex, seat: Readonly<{ 
   for (const contest of contests.filter((each) => each.party === "Republican")) {
     for (const candidate of contest.candidates.filter((each) => !each.writeIn)) republicanVotes.set(person(candidate.name), Math.max(republicanVotes.get(person(candidate.name)) ?? -1, weight(contest, candidate.votes)));
   }
-  const filed = contests.some((contest) => contest.party === "Democratic" && contest.candidates.some((candidate) => !candidate.writeIn && weight(contest, candidate.votes) > (republicanVotes.get(person(candidate.name)) ?? -1)));
+  const filed = contests.some((contest) => contest.party === "Democratic" && contest.candidates.some((candidate) => !candidate.writeIn && weight(contest, candidate.votes) >= (republicanVotes.get(person(candidate.name)) ?? -1)));
   if (filed) return "democrat_filed";
   if (!index.democraticOffices.has(office)) return "unknown";
   // Where both parties' primaries are retained, a district with no contest at all is a gap, not evidence.

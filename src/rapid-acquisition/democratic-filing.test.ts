@@ -40,11 +40,15 @@ describe("democraticFiling", () => {
       // A Republican unopposed and named without a count outweighs any Democratic write-in count.
       contest("VT", "4", "Democratic", [{ name: "Cy Moss", votes: 25 }]),
       contest("VT", "4", "Republican", [{ name: "Cy Moss", votes: 0 }], { unopposedWithoutCount: true }),
+      // A fusion nominee unopposed on both ballots is the Democratic nominee too.
+      contest("VT", "5", "Democratic", [{ name: "Di Park", votes: 0 }], { unopposedWithoutCount: true }),
+      contest("VT", "5", "Republican", [{ name: "Di Park", votes: 0 }], { unopposedWithoutCount: true }),
     ]));
     expect(democraticFiling(index, seat("VT", "1"))).toBe("no_democrat_filed");
     expect(democraticFiling(index, seat("VT", "2"))).toBe("democrat_filed");
     expect(democraticFiling(index, seat("VT", "3"))).toBe("democrat_filed");
     expect(democraticFiling(index, seat("VT", "4"))).toBe("no_democrat_filed");
+    expect(democraticFiling(index, seat("VT", "5"))).toBe("democrat_filed");
   });
 
   it("reads an absent district as no filer when only Democratic primaries are retained for the office", () => {

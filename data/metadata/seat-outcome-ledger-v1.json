@@ -139599,26 +139599,29 @@
       "chamberRank": 4196,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:state-leg-general:2026:lower:20:pos-unexpired",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
+      "evidenceSourceIds": [
+        "state-legislative-general-results-v1",
+        "nd-2026-general-contest-results-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "d981f27db844a850855c8504ca6ffe9c303bb204ed9e35f598612c8dbeaea027"
+      "rowSha256": "e22e559f5b67bba4b204208245be3a7308db8a5f526ad571771877ad2d0ecdf3"
     },
     {
       "chamber": "state_house",
@@ -141407,13 +141410,13 @@
       "chamberRank": 2723,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "nd:primary:2026:state_lower:42:pos-unexpired:republican:primary",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
         "status": "not_applicable",
@@ -141422,11 +141425,14 @@
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
-      "evidence": "none",
-      "evidenceSourceIds": [],
+      "outcome": "incumbent_lost_primary",
+      "evidence": "primary_source_marked_winner",
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "nd-2026-primary-full-data-file-json"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "60db8c8353e25122538833c563724df0fb47517c6272bd5331828fdf4b75626f"
+      "rowSha256": "ef5aa0c76804f5381298782efdf04baf15a85c4374a44c7f41e4bd376dcbbc4f"
     },
     {
       "chamber": "state_house",
@@ -279855,8 +279861,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -279865,7 +279871,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "c3ccc35a1ce84f40e62b7b323db953691042d09e443bc5ad2a863cac1abcd8ab"
+      "rowSha256": "6f37bd552b58b4c41e33ded0b34a1b0de909e244d78ed65671d6bfe4016ee78f"
     },
     {
       "chamber": "state_senate",
@@ -280009,8 +280015,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280019,7 +280025,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "8b847336c2cf54a6cd0bd0204e17376fe2687410f2b233511c7135fcc8bdd0a5"
+      "rowSha256": "de223530fe39c907aba82635b16efd50f3fb5cd1b7b291e17e805131c25a670f"
     },
     {
       "chamber": "state_senate",
@@ -280086,8 +280092,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280096,7 +280102,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0cbc789880eebc96e144140f79f4e257fc93eca97144eb91238d34c896bf9279"
+      "rowSha256": "8c6200497b7c54a25fc8702eb4f9992843537a7add76503fc449a80c53e3bf29"
     },
     {
       "chamber": "state_senate",
@@ -280163,8 +280169,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280173,7 +280179,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "af14e5db9b163160c62d9235051b6472635eab757279e2f20ca4ea57c60d0776"
+      "rowSha256": "640b403d014eaddfb13385086ad09cac942ae447ffd762b05120c6b9ec950ab9"
     },
     {
       "chamber": "state_senate",
@@ -280353,8 +280359,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280363,7 +280369,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "b129eb394790fa71d47a609d472c23481f22599e0ebd7d284aabb79e203ecca5"
+      "rowSha256": "e414d304c940a0b9264935530b1da419f80eb4408cfeff6fccfdaeba6e1d8554"
     },
     {
       "chamber": "state_senate",
@@ -280584,8 +280590,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280594,7 +280600,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "54fada10bb0e27e5830450f06333f828d661a661e9dbaac9ba1f19798c05869d"
+      "rowSha256": "2672b13723991e6abe37cbd8eac75726a177720fec488c2fb398404563f2f357"
     },
     {
       "chamber": "state_senate",
@@ -280661,8 +280667,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280671,7 +280677,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "0087afcc75692dbd252283d835ff6b82e8b1f76f21b5c7baee930e8b7c232544"
+      "rowSha256": "2a05259d90cc0082bd48d282af728027bf7a9b104f9c1877b555355d2d25add6"
     },
     {
       "chamber": "state_senate",
@@ -280702,8 +280708,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280712,7 +280718,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "7b96cff0ba0485c45ebb2fe6f81395f534b02cec204e70746aa4887bc618ca1e"
+      "rowSha256": "9ac9149e3040ce42c713d20fa77c03f43d7fcf8b392e45e0936caf1738723a67"
     },
     {
       "chamber": "state_senate",
@@ -280779,8 +280785,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -280789,7 +280795,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "74fadbd33f26bf0d66fd43053f1569212b65c312abd99c431d7008915afcdedf"
+      "rowSha256": "812ccace5c2bf6e33ead7d2f80e8765daaab40b45ae88a487969ef61aa8f940a"
     },
     {
       "chamber": "state_senate",
@@ -281010,8 +281016,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -281020,7 +281026,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "4b46cd078a9001b8bf1da0c1b1fe7cd2f058d05e9f1766df6fab353cd85007de"
+      "rowSha256": "366d0d36a15ca18f5bbf989945a2aa419deaf4ab47b14bc2ab69d7612abea640"
     },
     {
       "chamber": "state_senate",
@@ -281164,8 +281170,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -281174,7 +281180,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "247b9181a6cdca01fb7a23eecebc4b46a491c1b5affff7df049503fdbf7aa41b"
+      "rowSha256": "7dd5752e8dc529005119439a0cacf33e50c8081efd6632686633eeb035296224"
     },
     {
       "chamber": "state_senate",
@@ -281590,8 +281596,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -281600,7 +281606,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "210d08db7912b4c83ba2b5485b1bc8f6dc52fc2732e3f9dea09b756cd5603be7"
+      "rowSha256": "d99319f98b87d354325ce2417acf1d00c033bb7ec29ec52cb85127995068833c"
     },
     {
       "chamber": "state_senate",
@@ -281667,8 +281673,8 @@
         "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": "Independent",
-      "outcome": "open_seat_flipped",
+      "successorParty": "Other",
+      "outcome": "open_seat_held",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -281677,7 +281683,7 @@
         "ne-2026-general-canvass-pdf"
       ],
       "observedAt": "2026-12-02",
-      "rowSha256": "dc210d1becb3d8bc30afec93627e9935bc4c3f9807dbab669be676d7ae813a00"
+      "rowSha256": "afd49a2a84e8cbcb7105849817f0adda64b6f4b486ffe7722691e6b758eb3d14"
     },
     {
       "chamber": "state_senate",
@@ -289638,26 +289644,26 @@
       "chamberRank": 873,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
       "evidenceSourceIds": [],
       "observedAt": "2026-12-02",
-      "rowSha256": "f4ac3f28e0d701f6c6c59b4bb013e2baf8db6ee17980fd69788b8237375466a2"
+      "rowSha256": "401cc08e814a02989f818847da87a6094b6d76c83de98d8d5d92c191945b7d7a"
     },
     {
       "chamber": "state_senate",
@@ -291370,26 +291376,29 @@
       "chamberRank": 448,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:primary:2026:state_upper:46:democratic:primary",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "ok-2026-candidate-list-book-pdf"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "f946398f065e0504c359dcdac41704668e1797e0fc6b87f65a920ca539fbb239"
+      "rowSha256": "835ac38d12c567952f9062d87f86e477a612cec24668087660bea25d17c24350"
     },
     {
       "chamber": "state_senate",
@@ -309219,26 +309228,29 @@
       "chamberRank": 1729,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "wv:primary:2026:state_upper:17:republican:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "wv-2026-primary-clarity-summary-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "b076662860ad2b1e08aa5eea9e6875e4b1b60f35a1caadf225c7b6ca43eb3044"
+      "rowSha256": "0e116c4f74381ecb33ad23b27f0995f6aa73f27f827c6ef1eebd6d5d0a78316e"
     },
     {
       "chamber": "state_senate",
@@ -309483,26 +309495,29 @@
       "chamberRank": 1733,
       "nextElectionYear": 2028,
       "openSeatSignal": null,
-      "stage": "not_up_in_2026",
-      "candidacy": "not_applicable",
+      "stage": "up_in_2026",
+      "candidacy": "not_observed",
       "primary": {
-        "status": "not_applicable",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "wv:primary:2026:state_upper:3:republican:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "not_applicable",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
         "evidence": "none"
       },
       "successorParty": null,
-      "outcome": "not_up_in_2026",
+      "outcome": "unknown",
       "evidence": "none",
-      "evidenceSourceIds": [],
+      "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "wv-2026-primary-clarity-summary-zip"
+      ],
       "observedAt": "2026-12-02",
-      "rowSha256": "867076e478db75f8fa2a64c5d268ce5bee55aa8b37ce7c69278e66f4811e343f"
+      "rowSha256": "e80d7076b4069c90799a69888e693826363614045c5fda599e3bdb4d71d9ee3e"
     },
     {
       "chamber": "state_senate",
@@ -311156,17 +311171,17 @@
   ],
   "summary": {
     "seats": 7916,
-    "upIn2026": 6603,
+    "upIn2026": 6609,
     "byOutcome": {
-      "not_up_in_2026": 1313,
+      "not_up_in_2026": 1307,
       "incumbent_ran_for_other_office": 16,
-      "incumbent_lost_primary": 178,
+      "incumbent_lost_primary": 179,
       "incumbent_lost_general": 278,
-      "incumbent_won": 2995,
-      "open_seat_held": 596,
-      "open_seat_flipped": 95,
+      "incumbent_won": 2996,
+      "open_seat_held": 609,
+      "open_seat_flipped": 82,
       "seat_changed_hands": 0,
-      "unknown": 2445
+      "unknown": 2449
     },
     "byChamber": {
       "house": {
@@ -311203,26 +311218,26 @@
         "unknown": 35
       },
       "state_house": {
-        "not_up_in_2026": 451,
+        "not_up_in_2026": 449,
         "incumbent_ran_for_other_office": 0,
-        "incumbent_lost_primary": 120,
+        "incumbent_lost_primary": 121,
         "incumbent_lost_general": 230,
-        "incumbent_won": 2357,
+        "incumbent_won": 2358,
         "open_seat_held": 445,
         "open_seat_flipped": 57,
         "seat_changed_hands": 0,
         "unknown": 1702
       },
       "state_senate": {
-        "not_up_in_2026": 783,
+        "not_up_in_2026": 779,
         "incumbent_ran_for_other_office": 0,
         "incumbent_lost_primary": 45,
         "incumbent_lost_general": 48,
         "incumbent_won": 638,
-        "open_seat_held": 150,
-        "open_seat_flipped": 38,
+        "open_seat_held": 163,
+        "open_seat_flipped": 25,
         "seat_changed_hands": 0,
-        "unknown": 272
+        "unknown": 276
       }
     }
   },
@@ -311606,11 +311621,11 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "not_up_in_2026": 172,
+          "not_up_in_2026": 170,
           "incumbent_ran_for_other_office": 0,
-          "incumbent_lost_primary": 74,
+          "incumbent_lost_primary": 75,
           "incumbent_lost_general": 106,
-          "incumbent_won": 1072,
+          "incumbent_won": 1073,
           "open_seat_held": 213,
           "open_seat_flipped": 25,
           "seat_changed_hands": 0,
@@ -311702,7 +311717,7 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "not_up_in_2026": 380,
+          "not_up_in_2026": 377,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 26,
           "incumbent_lost_general": 16,
@@ -311710,7 +311725,7 @@
           "open_seat_held": 67,
           "open_seat_flipped": 10,
           "seat_changed_hands": 0,
-          "unknown": 107
+          "unknown": 110
         }
       },
       {
@@ -311718,7 +311733,7 @@
         "route": "democratic_incumbent_primary",
         "band": "70+",
         "counts": {
-          "not_up_in_2026": 154,
+          "not_up_in_2026": 153,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 7,
           "incumbent_lost_general": 1,
@@ -311726,7 +311741,7 @@
           "open_seat_held": 38,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
-          "unknown": 50
+          "unknown": 51
         }
       },
       {
@@ -311780,7 +311795,7 @@
       {
         "quartile": 2,
         "counts": {
-          "not_up_in_2026": 231,
+          "not_up_in_2026": 230,
           "incumbent_ran_for_other_office": 5,
           "incumbent_lost_primary": 35,
           "incumbent_lost_general": 163,
@@ -311788,35 +311803,35 @@
           "open_seat_held": 80,
           "open_seat_flipped": 47,
           "seat_changed_hands": 0,
-          "unknown": 798
+          "unknown": 799
         }
       },
       {
         "quartile": 3,
         "counts": {
-          "not_up_in_2026": 245,
+          "not_up_in_2026": 243,
           "incumbent_ran_for_other_office": 8,
-          "incumbent_lost_primary": 38,
+          "incumbent_lost_primary": 39,
           "incumbent_lost_general": 38,
           "incumbent_won": 780,
           "open_seat_held": 135,
           "open_seat_flipped": 8,
           "seat_changed_hands": 0,
-          "unknown": 599
+          "unknown": 600
         }
       },
       {
         "quartile": 4,
         "counts": {
-          "not_up_in_2026": 381,
+          "not_up_in_2026": 378,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 57,
           "incumbent_lost_general": 20,
-          "incumbent_won": 696,
+          "incumbent_won": 697,
           "open_seat_held": 179,
           "open_seat_flipped": 9,
           "seat_changed_hands": 0,
-          "unknown": 509
+          "unknown": 511
         }
       }
     ]
@@ -312135,9 +312150,9 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "unknown": 254,
+          "unknown": 255,
           "won": 1657,
-          "lost": 74,
+          "lost": 75,
           "pending": 1,
           "not_on_ballot": 327,
           "other_office": 0
@@ -312213,8 +312228,8 @@
         "route": "republican_fringe_general",
         "band": "<50",
         "counts": {
-          "unknown": 54,
-          "won": 329,
+          "unknown": 55,
+          "won": 331,
           "lost": 26,
           "pending": 0,
           "not_on_ballot": 80,
@@ -312227,7 +312242,7 @@
         "band": "70+",
         "counts": {
           "unknown": 24,
-          "won": 220,
+          "won": 221,
           "lost": 7,
           "pending": 0,
           "not_on_ballot": 37,
@@ -312262,6 +312277,6 @@
       }
     ]
   },
-  "rowSetSha256": "766a3dbb83c86de237e0248d484293076704125cadf02fef423d1047e51a5f51",
-  "packageSha256": "f4a634b826353bd97099c3653e9f4b36696d8d3075bdfa8fe51f4fff6c245a10"
+  "rowSetSha256": "6c3801506f4e33a6f77c2f928af9c9a6dbd7a23bdc57622c58ba484d4d9fc808",
+  "packageSha256": "1b8c90baed5e3cc75ce87470c155369da128c27279f2fa1e2f734a16d6e93ca2"
 }

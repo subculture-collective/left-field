@@ -1,14 +1,14 @@
 import type { PriorityChamber, PriorityRoute } from "@/lib/house-priority-index";
 
 import { GOVERNOR_SCORE_V01 } from "./governor-score-v01";
-import type { HolderName } from "./holder-name-match";
+import { holderMatches, type HolderName } from "./holder-name-match";
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { PRE_ELECTION_SNAPSHOT_2026, readPreElectionSnapshot2026, type PreElectionSeatRow, type PreElectionSnapshot2026 } from "./pre-election-snapshot-2026";
 import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-inputs";
 import {
   buildPrimaryEvidenceIndex, CERTIFIED_COUNT_STATUSES, HOUSE_INCUMBENT_CANDIDACY_ID, HOUSE_PRIMARY_2026_ARTIFACT_IDS, houseLabelEntries, primaryEvidenceForSeat, readHouseCandidacyEvidence, readHousePrimaryEvidence2026,
   readReviewedHousePrimaryEvidence2026, readStateLegislativePrimaryEvidence2026, readSuccessors, REVIEWED_HOUSE_PRIMARY_2026_IDS, STATE_LEGISLATIVE_PRIMARY_CONTEXT_ID, stateDistrictEntries, stateLegislativePrimaryCatalogIds2026,
-  GENERAL_ELECTION_DATE_2026, seatPrimaryKey, stateLegislativeGeneralEntries, statePrimaryEntries, type Legislator,
+  GENERAL_ELECTION_DATE_2026, seatPrimaryKey, stateLegislativeGeneralEntries, statePrimaryEntries, type Legislator, type PrimaryEvidenceIndex,
 } from "./seat-outcome-evidence";
 import { OUTCOMES, RESOLUTION_ORDER, resolveOutcome, type Outcome, type Resolution } from "./seat-outcome-resolver";
 import { byteCompare, hash } from "./shared";
@@ -128,11 +128,11 @@ export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = 
   const generals = buildPrimaryEvidenceIndex(stateLegislativeGeneralEntries(generalResults));
   const successors = readSuccessors(root, lock, snapshot);
   const names = holderNames(root, lock, snapshot);
-  // The frozen next-election year is null where v1.17 retained no returns for the chamber (the Michigan House), stale
-  // where its baseline predates an election since, and past 2026 where a special or unexpired-term race set it. Retained
-  // 2026 evidence settles a state seat when it covers every frozen seat in the district, so a two-member district that
-  // elects one member at a time is never read as fully up: a November 3 general or special for a seat of any year, and
-  // a regular primary for a seat whose year is missing or past.
+  // The frozen next-election year is null where v1.17 retained no returns for the chamber (the Michigan House), and
+  // wrong where its baseline predates an election since or a special set it. Retained 2026 evidence puts a state seat
+  // on the ballot when it names the holder in the seat's own district, or when it covers every frozen seat in the
+  // district, so a two-member district that elects one member at a time is never read as fully up: the November 3
+  // generals and specials, or a regular primary.
   const officeOf = (chamber: string): PrimaryOffice => chamber === "lower" ? "state_lower" : chamber === "upper" ? "state_upper" : "state_unicameral";
   const districtKey = (frozen: PreElectionSeatRow): string => {
     const { office, district } = seatPrimaryKey(frozen);
@@ -155,8 +155,10 @@ export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = 
     if (frozen.nextElectionYear === 2026) return true;
     if (!frozen.chamber.startsWith("state_")) return false;
     const key = districtKey(frozen), seats = frozenSeats.get(key) ?? 1;
-    if ((generalSeats.get(key) ?? 0) >= seats) return true;
-    return (frozen.nextElectionYear === null || frozen.nextElectionYear < 2026) && (primarySeats.get(key) ?? 0) >= seats;
+    const holder = names.get(frozen.seatId);
+    const namesHolder = (index: PrimaryEvidenceIndex): boolean => holder !== undefined && (index.byDistrict.get(key) ?? []).some((contest) => contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
+    if (namesHolder(primaries) || namesHolder(generals)) return true;
+    return (generalSeats.get(key) ?? 0) >= seats || (primarySeats.get(key) ?? 0) >= seats;
   };
   const rows = snapshot.rows.map((frozen): SeatOutcomeRow => {
     const holder = names.get(frozen.seatId) ?? fail(`HOLDER_NAME_MISSING:${frozen.seatId}`);
