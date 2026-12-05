@@ -1,0 +1,51 @@
+name: Tailscale route test (temporary)
+
+# Removed before merge. Runs the deploy workflow's tailnet join and route step on a
+# hosted runner from a pull request, then checks DNS and the TCP path to the deploy host.
+'on':
+  pull_request:
+    paths: ['.github/workflows/tailscale-route-test.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Join the tailnet
+        uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3.3.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:github-ci
+          version: 1.104.7
+          args: --accept-dns=false
+      - name: Stop accepting subnet routes
+        run: |
+          set -euo pipefail
+          sudo tailscale set --accept-routes=false
+          sudo tailscale status --json | jq -e '.BackendState == "Running"' > /dev/null
+          private='^(10|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.'
+          for _ in $(seq 1 10); do
+            if ! ip route show table 52 | grep -E "$private" > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          ip route show table 52 | grep -E "$private" >&2
+          echo "A private subnet route is still accepted." >&2
+          exit 1
+      - name: Check prefs, DNS and the path to the deploy host
+        env:
+          TARGET: ${{ secrets.DEPLOY_TARGET }}
+        run: |
+          set -euo pipefail
+          sudo tailscale debug prefs | jq -e '.RouteAll == false and .CorpDNS == false' > /dev/null
+          echo "Resolver: $(grep -m1 '^nameserver' /etc/resolv.conf || true)"
+          getent hosts registry.npmjs.org > /dev/null
+          docker run --rm alpine:3.20 nslookup registry.npmjs.org > /dev/null
+          timeout 20 bash -c "exec 3<>/dev/tcp/${TARGET##*@}/22"
+          echo "Joined without subnet routes; host and container DNS work; the deploy host answers on port 22."
