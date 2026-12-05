@@ -5,6 +5,9 @@ import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-i
 import { familyMatches, holderMatches, type HolderName } from "./holder-name-match";
 import { byteCompare } from "./shared";
 import { STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryResults2026 } from "./state-primary-results-2026";
+import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidence-party";
+
+export { evidencePartyOf, type CountStatus, type EvidenceParty };
 import { STATE_LEGISLATIVE_GENERAL_RESULTS, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
 import { districtKey, readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber, type StateLegislativeRosterRow } from "./state-legislative-roster";
 
@@ -16,8 +19,6 @@ import { districtKey, readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type
  * certified count, or an unofficial count. Nothing here decides an outcome.
  */
 
-export type CountStatus = "certified" | "unofficial";
-export type EvidenceParty = "Democratic" | "Republican";
 
 export interface ContestEvidence {
   readonly contestId: string;
@@ -66,12 +67,6 @@ const fail = (code: string): never => { throw new Error(`OUTCOME_EVIDENCE_${code
 const readJson = <T,>(lock: SourceLock, id: string, root: string): T => JSON.parse(readRetainedSource(lock, id, root).bytes.toString("utf8")) as T;
 
 /** A major party from a source label; null for anything else. */
-export const evidencePartyOf = (raw: string | undefined): EvidenceParty | null => {
-  const key = (raw ?? "").trim().toLowerCase();
-  if (/^(d|dem|democrat|democratic|dfl)\b/.test(key) || key.startsWith("democratic")) return "Democratic";
-  if (/^(r|rep|gop|republican)\b/.test(key)) return "Republican";
-  return null;
-};
 
 export const HOUSE_PRIMARY_2026_ARTIFACT_IDS: readonly string[] = [
   "rapid-house-primary-hawaii-results-2026-v1",

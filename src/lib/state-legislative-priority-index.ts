@@ -48,7 +48,8 @@ export function stateLegislativePriorityBrief(row: StateLegislativeScoreV01Row):
   const margin = formatPartisanMargin(row.ownRaceDemocraticMargin ?? 0);
   const democratic = row.route === "democratic_incumbent_primary";
   const pct = Math.round((row.availableWeight ?? 0) * 100);
-  const uncontested = row.baselineContested === false ? " That race was uncontested, so the margin is the maximum." : "";
+  const uncontested = row.baselineContested === false ? Math.abs(row.ownRaceDemocraticMargin ?? 0) >= 100 ? " That race was uncontested, so the margin is the maximum." : " No more candidates ran than there were seats." : "";
+  const noDemocrat = row.noDemocratFiled ? ` The retained ${row.nextElectionYear} primaries list no Democratic candidate for this seat, so a Democrat could reach the ${row.nextElectionYear} general ballot only if a party nominated one after the primary.` : "";
   const mismatch = row.partyMismatch ? ` The Open States roster lists ${row.holderName} as ${row.incumbentParty}, but the ${row.baselineCycleYear} returns show this holder on the ${row.holderBaselineParty} line: either a party switch since that election or a roster error.` : "";
   return {
     rank: 0,
@@ -56,6 +57,7 @@ export function stateLegislativePriorityBrief(row: StateLegislativeScoreV01Row):
     chamber: chamberOf(row),
     nextElectionYear: row.nextElectionYear,
     openSeatSignal: null,
+    ...(row.noDemocratFiled ? { noDemocratFiled: true } : {}),
     districtLabel: row.seatLabel,
     stateCode: row.stateCode,
     districtCode: `${row.chamber === "lower" ? "H" : "S"}${row.district}`,
@@ -80,10 +82,10 @@ export function stateLegislativePriorityBrief(row: StateLegislativeScoreV01Row):
     serviceHistory: [{ stateCode: row.stateCode, district: row.district, start: row.baselineElectionDate ?? "", end: String(row.nextElectionYear), currentAtCutoff: true }],
     scoreSummary: democratic
       ? `${row.seatLabel} scores ${row.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: the own-race ${margin} baseline${row.primaryFeasibility === null ? " alone" : " and retained primary evidence"}. No state finance or alignment evidence is retained.`
-      : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: own-race competitiveness${row.stateContestation === null ? "" : " and state-level Democratic primary contestation"}.`,
+      : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: own-race competitiveness${row.stateContestation === null ? "" : " and state-level Democratic primary contestation"}.${noDemocrat}`,
     personSummary: `${row.holderName} holds ${row.stateCode} ${chamberLabel(row)} district ${row.district} as a ${row.incumbentParty}. The Open States roster is the identity source; the seat is next regularly contested in ${row.nextElectionYear} on a ${row.termYears}-year term.${mismatch}`,
     districtSummary: `${baselineSentence(row)}${uncontested} The margin here is the seat's own race, not a presidential overlay; state campaign-finance filings are not retained.`,
-    limitations: `Own-race margin and, where retained, primary evidence and state contestation only.${unofficialBaseline(row) ? " The baseline rests on unofficial returns and will be rebuilt from the certified canvass." : ""} Term lengths are chamber defaults and special elections are not modelled. This is a comparative research index, not a forecast or endorsement.`,
+    limitations: `Own-race margin and, where retained, primary evidence and state contestation only.${democratic ? "" : " With no state finance or alignment evidence retained, the score ranks Republican-held seats by that margin."}${unofficialBaseline(row) ? " The baseline rests on unofficial returns and will be rebuilt from the certified canvass." : ""} Term lengths are chamber defaults and special elections are not modelled. This is a comparative research index, not a forecast or endorsement.`,
   };
 }
 

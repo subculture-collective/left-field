@@ -19,7 +19,7 @@ Picked up without code changes:
 | Layer | Why | Action |
 |---|---|---|
 | State-legislative returns | Each source is a hand-written entry with its contest count | Add 2026 sources state by state (below) |
-| House | v0.11 is frozen to the 119th Congress: it requires 218 Republicans and 430 seats, and sets `nextElectionYear` 2026 as a literal (`src/lib/house-priority-index.ts`) | Build a House model for the 120th Congress after January 3, 2027 |
+| House | v0.11 is frozen to the 119th Congress: it requires 218 Republicans and 430 seats, and sets `nextElectionYear` 2026 as a literal (`src/lib/house-priority-index.ts`) | Build a House model for the 120th Congress after January 3, 2027, scored on the 2026 district lines. Ten states redrew for 2026 (AL, CA, FL, LA, MO, NC, OH, TN, TX, UT); v0.11 scores them on the 119th Congress lines, and the five lowest-scored House flips in 2026 were all in those states (`docs/reviews/pre-election-index-general-assessment-2026-12-04.md`). The model needs a 2024 presidential margin for each new district |
 | FEC cycle | Stays on 2026 until moved | `--cycle 2028` (or the workflow `cycle` input) together with the model changes for 2028. The open-seat signal in `house-incumbent-candidacy.ts` filters on `electionYear === 2026`. |
 | Senate and governor summaries | `upIn2026` counts seats by `nextElectionYear` | Re-label for 2028 when the cycle moves |
 

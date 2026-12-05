@@ -92,6 +92,13 @@ describe("OutcomesView", () => {
     render(<OutcomesView ledger={fixtureLedger()} params={{ state: "ZZ" }} modelVersion="v1.17" publishedAt="2026-11-03" />);
     expect(screen.getByText(/No seats on the 2026 ballot match/)).toBeTruthy();
   });
+
+  it("links only the seats that have a brief in the current release", () => {
+    render(<OutcomesView ledger={fixtureLedger()} params={{}} modelVersion="v1.17" publishedAt="2026-11-03" briefIds={new Set(["seat_house_a"])} />);
+    const items = within(screen.getByRole("list", { name: /seats on the 2026 ballot/i })).getAllByRole("listitem");
+    expect(within(items[0]!).getByRole("link", { name: /AA-01/ }).getAttribute("href")).toBe("/priorities/seat_house_a");
+    expect(within(items[1]!).queryByRole("link")).toBeNull();
+  });
 });
 
 describe("OutcomeLine", () => {

@@ -8,7 +8,7 @@ import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-i
 import {
   buildPrimaryEvidenceIndex, CERTIFIED_COUNT_STATUSES, HOUSE_INCUMBENT_CANDIDACY_ID, HOUSE_PRIMARY_2026_ARTIFACT_IDS, houseLabelEntries, primaryEvidenceForSeat, readHouseCandidacyEvidence, readHousePrimaryEvidence2026,
   readReviewedHousePrimaryEvidence2026, readStateLegislativePrimaryEvidence2026, readSuccessors, REVIEWED_HOUSE_PRIMARY_2026_IDS, STATE_LEGISLATIVE_PRIMARY_CONTEXT_ID, stateDistrictEntries, stateLegislativePrimaryCatalogIds2026,
-  stateLegislativeGeneralEntries, statePrimaryEntries, type Legislator,
+  seatPrimaryKey, stateLegislativeGeneralEntries, statePrimaryEntries, type Legislator,
 } from "./seat-outcome-evidence";
 import { OUTCOMES, RESOLUTION_ORDER, resolveOutcome, type Outcome, type Resolution } from "./seat-outcome-resolver";
 import { byteCompare, hash } from "./shared";
@@ -126,12 +126,21 @@ export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = 
   const generals = buildPrimaryEvidenceIndex(stateLegislativeGeneralEntries(readStateLegislativeGeneralResults(root, lock)));
   const successors = readSuccessors(root, lock, snapshot);
   const names = holderNames(root, lock, snapshot);
+  // The frozen next-election year is null where v1.17 retained no returns for the chamber (the Michigan House) and
+  // stale where its baseline predates an election since. A retained November 2026 general for the district settles it.
+  const upIn2026 = (frozen: PreElectionSeatRow): boolean => {
+    if (frozen.nextElectionYear === 2026) return true;
+    if (!frozen.chamber.startsWith("state_") || (frozen.nextElectionYear !== null && frozen.nextElectionYear > 2026)) return false;
+    const { office, district } = seatPrimaryKey(frozen);
+    return generals.byDistrict.has(`${frozen.stateCode}|${office}|${district ?? ""}`);
+  };
   const rows = snapshot.rows.map((frozen): SeatOutcomeRow => {
     const holder = names.get(frozen.seatId) ?? fail(`HOLDER_NAME_MISSING:${frozen.seatId}`);
+    const up = upIn2026(frozen);
     const resolution = resolveOutcome({
-      row: frozen, holder, candidacy: frozen.chamber === "house" ? candidacy.get(frozen.seatId) ?? null : null,
-      primaries: frozen.nextElectionYear === 2026 ? primaryEvidenceForSeat(primaries, frozen, holder) : [],
-      generals: frozen.nextElectionYear === 2026 && frozen.chamber.startsWith("state_") ? primaryEvidenceForSeat(generals, frozen, holder) : [], successor: successors.get(frozen.seatId) ?? null,
+      row: frozen, holder, candidacy: frozen.chamber === "house" ? candidacy.get(frozen.seatId) ?? null : null, upIn2026: up,
+      primaries: up ? primaryEvidenceForSeat(primaries, frozen, holder) : [],
+      generals: up && frozen.chamber.startsWith("state_") ? primaryEvidenceForSeat(generals, frozen, holder) : [], successor: successors.get(frozen.seatId) ?? null,
     });
     // The frozen row's own hash is not carried; the ledger row signs the joined record.
     const { rowSha256, ...seat } = frozen;

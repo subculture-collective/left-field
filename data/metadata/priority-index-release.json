@@ -1,8 +1,8 @@
 {
   "schema": "priority-index-release-v1",
   "version": 1,
-  "modelVersion": "v1.19",
-  "publishedAt": "2026-12-04",
+  "modelVersion": "v1.20",
+  "publishedAt": "2026-12-05",
   "sourceCutoff": "2026-08-04",
   "chambers": {
     "house": {

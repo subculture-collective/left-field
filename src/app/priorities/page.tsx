@@ -197,7 +197,7 @@ export default async function Priorities({ searchParams }: Props) {
                     {standing.tiedWith > 1 && <small>Tie of {fmtCount(standing.tiedWith)}</small>}
                   </div>
                   <div>
-                    <span className="priority-seat">{row.districtLabel}{row.openSeatSignal ? " · open seat" : ""}</span>
+                    <span className="priority-seat">{row.districtLabel}{row.openSeatSignal ? " · open seat" : ""}{row.noDemocratFiled ? " · no Democrat filed" : ""}</span>
                     <h2>
                       <Link href={`/priorities/${row.seatCycleId}`}>{row.officialHouseName}</Link>
                     </h2>

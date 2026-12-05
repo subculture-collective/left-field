@@ -161,7 +161,7 @@ function StatePanel({ layer, stateName, detail, selected, onSelect, onClose, leg
   return <div>
     {header}
     {selected && <div className="map-selection">
-      {chosen.length ? chosen.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} />) : <p><strong>{layer === "house" ? districtName(selected) : `District ${legislativeName(selected) ?? selected}`}</strong>: no scored seat. The seat may be vacant or outside the index.</p>}
+      {chosen.length ? chosen.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} />) : <p><strong>{layer === "house" ? districtName(selected) : `District ${legislativeName(selected) ?? selected}`}</strong>: no scored seat. The seat may be vacant, its winner may not be on the roster yet, or its last race gave no usable baseline, such as one with no Democrat; the Method page lists each reason.</p>}
       {layer === "house" ? <Candidates candidates={value.candidates[selected]} race={`${districtName(selected)} race`} cycle={cycle} /> : <p className="map-note">State-legislative candidates do not file with the FEC; this panel lists the current holder.</p>}
     </div>}
     <details className="map-district-list" open={!selected}>

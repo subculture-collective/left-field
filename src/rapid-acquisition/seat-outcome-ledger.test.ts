@@ -20,7 +20,13 @@ describe("seat outcome ledger", () => {
     expect(Object.keys(value.summary.byOutcome).sort()).toEqual([...OUTCOMES].sort());
     expect(total(value.summary.byOutcome)).toBe(7916);
     expect(value.summary.byOutcome.not_up_in_2026).toBe(7916 - value.summary.upIn2026);
-    expect(value.summary.upIn2026).toBe(430 + 35 + 36 + value.rows.filter((row) => row.chamber.startsWith("state_") && row.nextElectionYear === 2026).length);
+    expect(value.summary.upIn2026).toBe(value.rows.filter((row) => row.stage === "up_in_2026").length);
+    // A state seat whose frozen next-election year is missing or past is up when a 2026 general for its district is retained.
+    const recovered = value.rows.filter((row) => row.stage === "up_in_2026" && row.nextElectionYear !== 2026);
+    expect(value.summary.upIn2026).toBe(430 + 35 + 36 + value.rows.filter((row) => row.chamber.startsWith("state_") && row.nextElectionYear === 2026).length + recovered.length);
+    expect(recovered.length).toBeGreaterThan(150);
+    expect(recovered.every((row) => row.chamber.startsWith("state_") && (row.nextElectionYear === null || row.nextElectionYear < 2026))).toBe(true);
+    expect(value.rows.find((row) => row.seatLabel === "MI House 100")).toMatchObject({ holderName: "Tom Kunse", stage: "up_in_2026", outcome: "incumbent_won", evidence: "general_vote_order_certified" });
     // Indiana's statewide primary file marks its nominees; a won primary alone settles no outcome.
     expect(value.rows.find((row) => row.seatLabel === "IN-01")).toMatchObject({ holderName: "Frank Mrvan", candidacy: "filed_for_seat", primary: { status: "won", evidence: "primary_source_marked_winner" }, outcome: "unknown", evidence: "none" });
     expect(value.rows.find((row) => row.seatLabel === "SC-06")).toMatchObject({ primary: { status: "won" } });
@@ -44,7 +50,7 @@ describe("seat outcome ledger", () => {
     const georgia = value.rows.filter((row) => row.stateCode === "GA" && row.chamber === "state_house" && row.primary.contestId !== null);
     expect(georgia.length).toBeGreaterThan(100);
     expect(georgia.every((row) => row.evidenceSourceIds.includes("state-primary-results-2026-v1") && row.evidenceSourceIds.some((id) => id.startsWith("ga-2026-primary-")))).toBe(true);
-    expect(value.rows.every((row) => row.stage === "up_in_2026" ? row.nextElectionYear === 2026 : row.outcome === "not_up_in_2026")).toBe(true);
+    expect(value.rows.every((row) => row.stage === "up_in_2026" ? row.nextElectionYear === 2026 || recovered.includes(row) : row.outcome === "not_up_in_2026")).toBe(true);
     expect(value.rows.every((row) => row.outcome !== "unknown" || row.evidence === "none")).toBe(true);
     expect(value.rows.map((row) => `${row.chamber}|${row.seatId}`)).toEqual([...value.rows.map((row) => `${row.chamber}|${row.seatId}`)].sort());
   });

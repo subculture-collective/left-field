@@ -131,21 +131,22 @@ export const DERIVED_ARTIFACTS: readonly DerivedArtifact[] = [
     describe: summaryLine,
   },
   {
-    id: STATE_LEGISLATIVE_SCORE_V01.id,
-    path: STATE_LEGISLATIVE_SCORE_V01.path,
-    url: STATE_LEGISLATIVE_SCORE_V01.url,
-    kind: "derived_artifact",
-    parentIds: STATE_LEGISLATIVE_SCORE_V01.parentIds,
-    build: (root, lock) => buildStateLegislativeScoreV01Projection(root, lock),
-    describe: summaryLine,
-  },
-  {
+    // Before the state-legislative score, which reads it for the no-Democrat-filed flag.
     id: STATE_PRIMARY_RESULTS_2026.id,
     path: STATE_PRIMARY_RESULTS_2026.path,
     url: STATE_PRIMARY_RESULTS_2026.url,
     kind: "derived_artifact",
     parentIds: STATE_PRIMARY_RESULTS_2026.parentIds,
     build: (root, lock) => buildStatePrimaryResults2026(root, lock),
+    describe: summaryLine,
+  },
+  {
+    id: STATE_LEGISLATIVE_SCORE_V01.id,
+    path: STATE_LEGISLATIVE_SCORE_V01.path,
+    url: STATE_LEGISLATIVE_SCORE_V01.url,
+    kind: "derived_artifact",
+    parentIds: STATE_LEGISLATIVE_SCORE_V01.parentIds,
+    build: (root, lock) => buildStateLegislativeScoreV01Projection(root, lock),
     describe: summaryLine,
   },
   {

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStateLegislativeScoreV01Projection, readStateLegislativeScoreV01Projection, stateSeatLabel, termYearsFor } from "./state-legislative-score-v01";
+import { buildStateLegislativeScoreV01Projection, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
+
+/** Seats matched to a baseline contest: ranked, or held back because that contest had no Democrat. */
+const matched = (row: { status: string }): boolean => row.status === "scored" || row.status === "no_democrat_in_baseline";
 
 describe("state-legislative score v0.1", () => {
   it("uses chamber term defaults", () => {
@@ -16,13 +19,13 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 236, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 10, rosterPredatesContest: 1112 });
-    expect(value.summary.scored).toBeGreaterThan(5500);
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 287, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 11, rosterPredatesContest: 1112, noDemocratInBaseline: 966 });
+    expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
-    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0)).toBe(value.summary.seats);
+    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline).toBe(value.summary.seats);
     const ga = value.rows.filter((row) => row.stateCode === "GA");
     // Georgia's 2026 canvass is retained; holders who did not win it wait for the roster to seat their successors.
-    expect(ga.every((row) => (row.status === "scored" || row.status === "roster_predates_contest") && row.nextElectionYear === 2028 && row.baselineCycleYear === 2026)).toBe(true);
+    expect(ga.every((row) => (matched(row) || row.status === "roster_predates_contest") && row.nextElectionYear === 2028 && row.baselineCycleYear === 2026)).toBe(true);
     const vaHouse = value.rows.filter((row) => row.stateCode === "VA" && row.chamber === "lower");
     expect(vaHouse.every((row) => row.baselineCycleYear === 2025 && row.nextElectionYear === 2027)).toBe(true);
     const vaSenate = value.rows.filter((row) => row.stateCode === "VA" && row.chamber === "upper");
@@ -30,32 +33,34 @@ describe("state-legislative score v0.1", () => {
     const caSenate = value.rows.filter((row) => row.stateCode === "CA" && row.chamber === "upper");
     expect(new Set(caSenate.map((row) => `${row.baselineCycleYear}->${row.nextElectionYear}`))).toEqual(new Set(["2024->2028", "2022->2026"]));
     expect(caSenate.every((row) => (Number(row.district) % 2 === 1) === (row.baselineCycleYear === 2024))).toBe(true);
-    expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => row.status === "scored" && row.nextElectionYear === 2026)).toBe(true);
+    expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => matched(row) && row.nextElectionYear === 2026)).toBe(true);
     const wiSenate = value.rows.filter((row) => row.stateCode === "WI" && row.chamber === "upper");
     expect(wiSenate.every((row) => (Number(row.district) % 2 === 0) === (row.baselineCycleYear === 2024))).toBe(true);
-    expect(value.rows.filter((row) => row.stateCode === "IL").every((row) => row.status === "scored" || row.status === "roster_predates_contest")).toBe(true);
+    expect(value.rows.filter((row) => row.stateCode === "IL").every((row) => matched(row) || row.status === "roster_predates_contest")).toBe(true);
     const waHouse = value.rows.filter((row) => row.stateCode === "WA" && row.chamber === "lower");
     // Holders who did not win their 2026 position wait for the roster. In district 6 neither member ran in 2026, so
     // neither position contest names them and both stay without a contest until the roster seats the winners.
-    expect(waHouse.every((row) => row.status === "scored" || row.status === "roster_predates_contest" || (row.district === "6" && row.status === "no_contest_for_district"))).toBe(true);
+    expect(waHouse.every((row) => matched(row) || row.status === "roster_predates_contest" || (row.district === "6" && row.status === "no_contest_for_district"))).toBe(true);
     const positions = new Map<string, string[]>();
     for (const row of waHouse.filter((row) => row.baselineContestId !== null)) positions.set(row.district, [...(positions.get(row.district) ?? []), row.baselineContestId!]);
     expect([...positions.values()].every((ids) => ids.length === 2 && new Set(ids).size === 2)).toBe(true);
     expect(value.rows.filter((row) => row.status === "holder_party_not_scored").every((row) => row.incumbentParty !== "Democratic" && row.incumbentParty !== "Republican")).toBe(true);
     // Florida leaves unopposed races off the ballot: those seats have no contest and stay unscored rather than inferred.
+    // An older race never stands in: a House member elected in 2024 sat for a term that the 2026 file covers.
     const florida = value.rows.filter((row) => row.stateCode === "FL" && row.status === "no_contest_for_district");
-    expect(florida).toHaveLength(13);
+    expect(florida).toHaveLength(33);
+    expect(value.rows.filter((row) => row.stateCode === "FL" && row.chamber === "lower" && row.baselineCycleYear === 2024)).toEqual([]);
     expect(value.rows.filter((row) => row.stateCode === "FL" && row.chamber === "upper" && row.status === "scored").every((row) => (Number(row.district) % 2 === 1) === (row.baselineCycleYear === 2024))).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "ME" && row.status === "no_contest_for_district").map((row) => row.district).sort()).toEqual(["Houlton Band of Maliseet Indians", "Passamaquoddy Tribe"]);
     // West Virginia Senate districts elect two members in different years; each holder gets their own year's contest.
     const wvSenate = value.rows.filter((row) => row.stateCode === "WV" && row.chamber === "upper");
-    expect(wvSenate.every((row) => row.status === "scored")).toBe(true);
+    expect(wvSenate.every(matched)).toBe(true);
     const wvByDistrict = new Map<string, string[]>();
     for (const row of wvSenate) wvByDistrict.set(row.district, [...(wvByDistrict.get(row.district) ?? []), row.baselineContestId!]);
     expect([...wvByDistrict.values()].every((ids) => new Set(ids).size === ids.length)).toBe(true);
     // Utah's 2022 Senate canvass is a scanned PDF, so senators elected that year have no contest.
     expect(value.rows.filter((row) => row.stateCode === "UT" && row.status === "no_contest_for_district").every((row) => row.chamber === "upper")).toBe(true);
-    expect(value.rows.filter((row) => row.stateCode === "ID" && row.chamber === "lower").every((row) => (row.status === "scored" || row.status === "roster_predates_contest") && /^\d+[AB]$/.test(row.district))).toBe(true);
+    expect(value.rows.filter((row) => row.stateCode === "ID" && row.chamber === "lower").every((row) => (matched(row) || row.status === "roster_predates_contest") && /^\d+[AB]$/.test(row.district))).toBe(true);
     // Holders whose roster caucus differs from the line they won on are flagged, not re-scored.
     expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CA", "4", "Republican", "Democratic"], ["CT", "31", "Democratic", "Republican"], ["OR", "32", "Democratic", "R"]]);
     // A contest with no Democratic or Republican candidate has no margin.
@@ -76,6 +81,25 @@ describe("state-legislative score v0.1", () => {
     expect(republican?.route).toBe("republican_fringe_general");
     expect(republican?.competitiveness).toBeGreaterThanOrEqual(0);
     expect(republican?.drivers.map((driver) => driver.key)).toEqual(["general_election_competitiveness", "cash_vulnerability", "local_context", "state_primary_contestation"]);
+  });
+
+  it("holds back Republican seats whose baseline had no Democrat, flags seats with no 2026 Democratic filer, and rescores under a swing", () => {
+    const value = buildStateLegislativeScoreV01Projection();
+    const noDemocrat = value.rows.filter((row) => row.status === "no_democrat_in_baseline");
+    expect(noDemocrat.length).toBe(value.summary.noDemocratInBaseline);
+    expect(noDemocrat.every((row) => row.caucus === "Republican" && row.baselineContestId !== null && row.score === null && row.route === null)).toBe(true);
+    const flagged = value.rows.filter((row) => row.noDemocratFiled);
+    expect(flagged.length).toBe(value.summary.noDemocratFiled);
+    expect(flagged.length).toBeGreaterThan(0);
+    expect(flagged.every((row) => row.status === "scored" && row.caucus === "Republican" && row.nextElectionYear === 2026)).toBe(true);
+    // Kentucky printed only a Republican for House 88 in its 2026 primary.
+    expect(value.rows.find((row) => row.stateCode === "KY" && row.chamber === "lower" && row.district === "88")?.noDemocratFiled).toBe(true);
+    const republicans = value.rows.filter((row) => row.status === "scored" && row.caucus === "Republican");
+    expect(value.summary.swingScenarios.map((row) => row.shift)).toEqual([...SWING_SCENARIOS]);
+    expect(value.summary.swingScenarios.find((row) => row.shift === 0)).toEqual({ shift: 0, atLeast50: republicans.filter((row) => row.score! >= 50).length, atLeast70: republicans.filter((row) => row.score! >= 70).length });
+    const counts = value.summary.swingScenarios.map((row) => row.atLeast50);
+    expect(counts.every((count, index) => index === 0 || count >= counts[index - 1]!)).toBe(true);
+    expect(Object.values(value.summary.republicanBaselineCycles).reduce((sum, count) => sum + count, 0)).toBe(republicans.length);
   });
 
   it("matches the pinned artifact", () => {

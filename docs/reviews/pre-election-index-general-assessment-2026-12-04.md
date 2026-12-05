@@ -91,18 +91,18 @@ Democrats won 260 House seats and Republicans 173; LA-5 and LA-6 go to runoffs. 
 
 ### House, Republican-held seats
 
-The House route scores 0.7 × (0.75 × competitiveness + 0.25 × cash vulnerability), with competitiveness from the 2024 presidential margin on the 119th Congress lines. Nine states redrew for 2026 (AL, CA, FL, LA, NC, OH, TN, TX, UT), so their scored district is not the one that voted. The table shows all seats and, separately, the seats on unchanged lines. The 430 rows in the snapshot omit CA-03, CA-14, FL-20, GA-13 and TX-23.
+The House route uses the same weights as the legislatures: the components present among competitiveness (0.45), cash vulnerability (0.20), local context (0.15) and state contestation (0.20) are renormalized and scaled by 0.6 + 0.4 × their weight. Most seats have only the first two, which gives 0.86 × (0.69 × competitiveness + 0.31 × cash vulnerability). Competitiveness comes from the 2024 presidential margin on the 119th Congress lines. Ten states redrew for 2026 (AL, CA, FL, LA, MO, NC, OH, TN, TX, UT), so their scored district is not the one that voted. The table shows all seats and, separately, the seats on unchanged lines. The 430 rows in the snapshot omit CA-03, CA-14, FL-20, GA-13 and TX-23.
 
 | Score | All seats | Flipped | Unchanged lines | Flipped |
 |---|---|---|---|---|
 | 70+ | 4 | 4 | 4 | 4 |
 | 50–69.9 | 25 | 22 | 17 | 16 |
-| under 50 | 188 | 21 | 104 | 10 |
-| Total | 217 | 47 | 125 | 30 |
+| under 50 | 188 | 21 | 98 | 9 |
+| Total | 217 | 47 | 119 | 29 |
 
-- AUC: 0.903 for the score and 0.920 for the 2024 presidential margin across all seats; 0.966 and 0.976 on unchanged lines. As in the legislatures, the score orders seats well and the cash term adds nothing measurable.
+- AUC: 0.903 for the score and 0.920 for the 2024 presidential margin across all seats; 0.963 and 0.974 on unchanged lines. As in the legislatures, the score orders seats well and the cash term adds nothing measurable.
 - The top 10, 25, 50 and 100 seats held 9, 22, 34 and 42 flips.
-- The median swing against the 2024 presidential margin was 14.2 points (13.4 on unchanged lines). On unchanged lines, seats from R+0 to R+10 flipped 19 of 20 times, R+10 to R+15 5 of 15, R+15 to R+20 3 of 13, and nothing beyond R+20 (0 of 74).
+- The median swing against the 2024 presidential margin was 14.2 points (13.3 on unchanged lines). On unchanged lines, seats from R+0 to R+10 flipped 18 of 19 times, R+10 to R+15 5 of 15, R+15 to R+20 3 of 13, and nothing beyond R+20 (0 of 69).
 - The five lowest-scored flips were all in redrawn states: NC-03 (12.0), CA-01 (15.8), UT-01 (18.3), NC-05 (19.3) and TN-04 (19.7). On unchanged lines the lowest were KY-06 (31.1, R+15.0), IN-05 (32.7, R+16.8) and CO-04 (32.8, R+18.3).
 - The highest-scored holds were CA-40 (63.8) and FL-07 (55.0), both redrawn, and CO-03 (53.8, unchanged).
 
@@ -118,13 +118,23 @@ Democratic-held House seats lost in the general: ME-02 (AIPAC-supported blue, 73
 
 ## Recommendations
 
-Not implemented; each needs a decision.
+Recommendations 1 to 4 are implemented in v1.20 (`priority-index-release-v1.20-2026-12-05.md`). The fifth waits for the 120th Congress roster.
 
 1. **Show a wave-adjusted view beside the score.** The order is sound, but the bands assume a neutral year. Report how many seats are in play at an assumed national swing (for example, the generic-ballot lead) by shifting the baseline margins before computing competitiveness. At this year's 12.8 points, an R+12 seat would score as a toss-up, as an R+0 seat does now, and seats out to about R+38 would score above 0.
 2. **Stop reading an uncontested baseline as safe.** A seat whose baseline had no Democrat scores near 0, which reads as "safe" whether the district is R+5 or R+60. Carry such seats with their own status, or use another retained contest for the district, so a reader does not take 0 for "safe". 25 flips came from these seats.
 3. **Flag high-scored seats with no Democratic candidate** once filing closes, using the primary results already retained. Eight seats scored 50 or more had none in 2026.
 4. **Say plainly that the state-legislative Republican route is a margin ranking** until state finance or alignment evidence is retained; the House cash term also added nothing this cycle.
 5. **Score the new House lines.** The planned 120th Congress model (post-election runbook) should use the 2026 district lines; the five lowest-scored House flips were all in redrawn states.
+
+What v1.20 did:
+
+1. The state-legislative summary and the Method page give the number of ranked Republican-held seats at 50 and at 70 when every baseline margin moves by 4, 8 or 12.8 points either way. At +12.8, 991 seats reach 50, against 416 at no swing. 1,028 of the 2,139 baselines are 2026 races, which already carry this year's swing.
+2. A Republican-held seat whose baseline race had no Democratic candidate gets the status `no_democrat_in_baseline` and is not ranked (966 seats). An older contest does not replace it: only 40 of the 691 such seats in this assessment had an older contest with a Democrat, and only 1 of the 25 flips did. The score also no longer lets an older race stand in for a seat whose term the newest cycle covers, which removed Florida's stand-ins (and those in OK, HI, DC, NC and TN).
+3. A ranked Republican-held seat up in 2026 with no Democratic filer in the retained 2026 primaries carries `noDemocratFiled`, and its brief says so (35 seats; one, KY House 88 at 76.4, scores 50 or more). Seats whose 2026 general is retained carry that race as their baseline instead. The eight seats counted above hold ten holders' rows: eight are now `no_democrat_in_baseline`, and the other two, in the two-member districts SD House 27 and VT House Washington-1, wait as `roster_predates_contest` because a seat there changed hands.
+4. The Method page says the Republican state-legislative score is a margin ranking until state finance or alignment evidence is retained, and that the House cash term has not yet shown it adds information.
+5. Not done: the House model is frozen to the 119th Congress until January 3, 2027. Tracked in issue #48 and the post-election runbook.
+
+Corrected 2026-12-05: the first version gave the House formula as 0.7 × (0.75 × competitiveness + 0.25 × cash vulnerability), which predates v0.9, and counted Missouri's six Republican-held seats as unchanged lines. Missouri's 2026 primary file uses the map redrawn for 2026 (`src/rapid-acquisition/state-primary/missouri.ts`). Moving them changed the unchanged-lines figures above; no conclusion changed.
 
 ## What this does not show
 

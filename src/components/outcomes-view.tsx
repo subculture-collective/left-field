@@ -21,7 +21,8 @@ const DISPLAY_OUTCOMES: readonly Outcome[] = ["unknown", ...OUTCOMES.filter((out
 export type OutcomesParams = Readonly<Record<string, string | string[] | undefined>>;
 const value = (input: string | string[] | undefined): string => typeof input === "string" ? input : "";
 
-export function OutcomesView({ ledger, params, modelVersion, publishedAt }: { ledger: SeatOutcomeLedger; params: OutcomesParams; modelVersion: string; publishedAt: string }) {
+/** `briefIds`: seats with a brief in the current release; others are named without a link. Omitted, every row links. */
+export function OutcomesView({ ledger, params, modelVersion, publishedAt, briefIds }: { ledger: SeatOutcomeLedger; params: OutcomesParams; modelVersion: string; publishedAt: string; briefIds?: ReadonlySet<string> }) {
   const filters = { chamber: value(params.chamber), route: value(params.route), outcome: value(params.outcome), state: value(params.state), query: value(params.q).trim() };
   const upRows = ledger.rows.filter((row) => row.stage === "up_in_2026");
   const filtered = filterOutcomeRows(ledger.rows, filters);
@@ -170,7 +171,7 @@ export function OutcomesView({ ledger, params, modelVersion, publishedAt }: { le
         ) : (
           <>
             <ol className="outcome-list" aria-label="Seats on the 2026 ballot">
-              {view.rows.map((row) => <OutcomeRow key={row.seatId} row={row} />)}
+              {view.rows.map((row) => <OutcomeRow key={row.seatId} row={row} linked={briefIds?.has(row.seatId) ?? true} />)}
             </ol>
             <nav className="pagination" aria-label="Outcome list pages">
               {view.page > 1 ? <Link className="button" href={pageHref(view.page - 1)} rel="prev">← Previous 50</Link> : <span />}
@@ -184,7 +185,7 @@ export function OutcomesView({ ledger, params, modelVersion, publishedAt }: { le
   );
 }
 
-function OutcomeRow({ row }: { row: SeatOutcomeRow }) {
+function OutcomeRow({ row, linked }: { row: SeatOutcomeRow; linked: boolean }) {
   const notes = outcomeNotes(row);
   return (
     <li className={`outcome-entry outcome-${row.outcome}`}>
@@ -193,7 +194,7 @@ function OutcomeRow({ row }: { row: SeatOutcomeRow }) {
         <strong>{row.score === null ? "—" : row.score.toFixed(1)}</strong>
       </div>
       <div>
-        <h3><Link href={`/priorities/${encodeURIComponent(row.seatId)}`}>{row.seatLabel} · {row.holderName}</Link></h3>
+        <h3>{linked ? <Link href={`/priorities/${encodeURIComponent(row.seatId)}`}>{row.seatLabel} · {row.holderName}</Link> : `${row.seatLabel} · ${row.holderName}`}</h3>
         <p>{row.holderParty} · {CHAMBER_LABELS[row.chamber]}{row.route ? ` · ${ROUTE_LABELS[row.route] ?? row.route}` : " · unscored"}</p>
       </div>
       <div className="outcome-cell">
