@@ -13,7 +13,7 @@
   "parents": [
     {
       "id": "state-legislative-roster-v1",
-      "packageSha256": "b5f0c3a57518e257d7cad449bcf7f314d9a3aa6516b717151625b10927c4fb03"
+      "packageSha256": "b946cb5a7ba27ec5d63274fb5625e1c215c7460975e4186f81ddba559eb9372e"
     },
     {
       "id": "state-legislative-general-results-v1",
@@ -78792,42 +78792,6 @@
       "rowSha256": "7a5b8db3bcc60b88d9715e61d3cc969b261f7ab33c8fc26365e15c9c6cc5804a"
     },
     {
-      "seatId": "seat_state_id_lower_22a_1",
-      "seatLabel": "ID House 22A",
-      "stateCode": "ID",
-      "chamber": "lower",
-      "district": "22A",
-      "seatSlot": 1,
-      "holderName": "John Vander Woude",
-      "openStatesId": "ocd-person/ed9290a6-47b1-4b24-8b61-0c0de9b45c73",
-      "incumbentParty": "Republican",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "termYears": 2,
-      "caucus": "Republican",
-      "status": "roster_predates_contest",
-      "holderBaselineParty": null,
-      "partyMismatch": false,
-      "baselineContestId": "id:state-leg-general:2026:lower:22a",
-      "baselineCycleYear": 2026,
-      "baselineElectionDate": "2026-11-03",
-      "baselineContested": true,
-      "baselineSeats": 1,
-      "ownRaceDemocraticMargin": -16.9,
-      "stateContestation": null,
-      "nextElectionYear": 2028,
-      "route": null,
-      "score": null,
-      "blueBaseline": null,
-      "competitiveness": null,
-      "structuralBaseline": null,
-      "availableWeight": null,
-      "coverageMultiplier": null,
-      "drivers": [],
-      "formula": null,
-      "rowSha256": "9371c90dc4c6703d6b260e03054728843d6a57ef28e298f34b7e52dda2d6af51"
-    },
-    {
       "seatId": "seat_state_id_lower_22b_1",
       "seatLabel": "ID House 22B",
       "stateCode": "ID",
@@ -80888,6 +80852,42 @@
       "drivers": [],
       "formula": null,
       "rowSha256": "48129c8d445d8fac3b355c4441c21f5987107ab801a61c71aad54eb437cd0890"
+    },
+    {
+      "seatId": "seat_state_id_lower_9a_2",
+      "seatLabel": "ID House 9A",
+      "stateCode": "ID",
+      "chamber": "lower",
+      "district": "9A",
+      "seatSlot": 2,
+      "holderName": "John Vander Woude",
+      "openStatesId": "ocd-person/ed9290a6-47b1-4b24-8b61-0c0de9b45c73",
+      "incumbentParty": "Republican",
+      "primaryFeasibility": null,
+      "primaryEvidenceStatus": "no_catalog_for_state",
+      "termYears": 2,
+      "caucus": "Republican",
+      "status": "roster_predates_contest",
+      "holderBaselineParty": null,
+      "partyMismatch": false,
+      "baselineContestId": "id:state-leg-general:2026:lower:9a",
+      "baselineCycleYear": 2026,
+      "baselineElectionDate": "2026-11-03",
+      "baselineContested": false,
+      "baselineSeats": 1,
+      "ownRaceDemocraticMargin": -100,
+      "stateContestation": null,
+      "nextElectionYear": 2028,
+      "route": null,
+      "score": null,
+      "blueBaseline": null,
+      "competitiveness": null,
+      "structuralBaseline": null,
+      "availableWeight": null,
+      "coverageMultiplier": null,
+      "drivers": [],
+      "formula": null,
+      "rowSha256": "7ec1e1ce54165382a7b182bb8380be884e3aa11a913d2c81717cf1ac06c39bec"
     },
     {
       "seatId": "seat_state_id_lower_9b_1",
@@ -387263,6 +387263,6 @@
       }
     ]
   },
-  "rowSetSha256": "dfc20355fd15e1e166405dbcae0891454c1bb566594932ab0e74de42b691fc11",
-  "packageSha256": "cc4662d3777c2aeacfb67da921c77d0b71808a91efbeddd0d082369c21140dae"
+  "rowSetSha256": "5c9694af9bb4d24811a043a4b6ab75e23f97faccbc2f02809c87e384f2a7de60",
+  "packageSha256": "161007da1a2c5904449dc9e929437ad97c0778e35a0eb7145f635336f387adaa"
 }
