@@ -18,8 +18,8 @@
   },
   "roster": {
     "schema": "state-legislative-roster-v1",
-    "packageSha256": "b5f0c3a57518e257d7cad449bcf7f314d9a3aa6516b717151625b10927c4fb03",
-    "snapshotDate": "2026-12-02"
+    "packageSha256": "b946cb5a7ba27ec5d63274fb5625e1c215c7460975e4186f81ddba559eb9372e",
+    "snapshotDate": "2026-12-06"
   },
   "chambers": [
     {
@@ -331,7 +331,7 @@
       "normalized": 70,
       "unmapped": 0,
       "ambiguous": 0,
-      "additionalMultiMemberSlots": 0,
+      "additionalMultiMemberSlots": 1,
       "planCompatibility": "unreviewed"
     },
     {
@@ -2767,7 +2767,6 @@
     {"status":"mapped","openStatesDistrict":"id-lower-20B","divisionId":"ocd-division/country:us/state:id/sldl:20","stateCode":"ID","chamber":"lower","district":"20B","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_20b_1","openStatesId":"ocd-person/28827442-9341-4768-86ea-a9186d718be0","planCompatibility":"unreviewed","districtSeatPosition":"B"},
     {"status":"mapped","openStatesDistrict":"id-lower-21A","divisionId":"ocd-division/country:us/state:id/sldl:21","stateCode":"ID","chamber":"lower","district":"21A","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_21a_1","openStatesId":"ocd-person/07e5711c-2e3d-4d26-a82a-6c710ed9bf3b","planCompatibility":"unreviewed","districtSeatPosition":"A"},
     {"status":"mapped","openStatesDistrict":"id-lower-21B","divisionId":"ocd-division/country:us/state:id/sldl:21","stateCode":"ID","chamber":"lower","district":"21B","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_21b_1","openStatesId":"ocd-person/a0b66388-5039-4a2c-b022-ac2ece0ce865","planCompatibility":"unreviewed","districtSeatPosition":"B"},
-    {"status":"mapped","openStatesDistrict":"id-lower-22A","divisionId":"ocd-division/country:us/state:id/sldl:22","stateCode":"ID","chamber":"lower","district":"22A","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_22a_1","openStatesId":"ocd-person/ed9290a6-47b1-4b24-8b61-0c0de9b45c73","planCompatibility":"unreviewed","districtSeatPosition":"A"},
     {"status":"mapped","openStatesDistrict":"id-lower-22B","divisionId":"ocd-division/country:us/state:id/sldl:22","stateCode":"ID","chamber":"lower","district":"22B","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_22b_1","openStatesId":"ocd-person/9808edb1-15b0-4b9b-91d9-91a97ff7bb4b","planCompatibility":"unreviewed","districtSeatPosition":"B"},
     {"status":"mapped","openStatesDistrict":"id-lower-23A","divisionId":"ocd-division/country:us/state:id/sldl:23","stateCode":"ID","chamber":"lower","district":"23A","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_23a_1","openStatesId":"ocd-person/dbc641db-1cb7-4110-9121-96ddf5d877d7","planCompatibility":"unreviewed","districtSeatPosition":"A"},
     {"status":"mapped","openStatesDistrict":"id-lower-23B","divisionId":"ocd-division/country:us/state:id/sldl:23","stateCode":"ID","chamber":"lower","district":"23B","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_23b_1","openStatesId":"ocd-person/0ad2781c-7d8f-4e19-9fb2-74c8f9033ef9","planCompatibility":"unreviewed","districtSeatPosition":"B"},
@@ -2810,6 +2809,7 @@
     {"status":"mapped","openStatesDistrict":"id-lower-8A","divisionId":"ocd-division/country:us/state:id/sldl:8","stateCode":"ID","chamber":"lower","district":"8A","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_8a_1","openStatesId":"ocd-person/6d7d44ab-22ce-4a46-b6d0-643cc3af3d0b","planCompatibility":"unreviewed","districtSeatPosition":"A"},
     {"status":"mapped","openStatesDistrict":"id-lower-8B","divisionId":"ocd-division/country:us/state:id/sldl:8","stateCode":"ID","chamber":"lower","district":"8B","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_8b_1","openStatesId":"ocd-person/d54c2ad2-bd9d-499f-9046-b6d1eaebbef1","planCompatibility":"unreviewed","districtSeatPosition":"B"},
     {"status":"mapped","openStatesDistrict":"id-lower-9A","divisionId":"ocd-division/country:us/state:id/sldl:9","stateCode":"ID","chamber":"lower","district":"9A","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_9a_1","openStatesId":"ocd-person/7fb821ae-d24a-4e5c-b7bf-70c04b00b269","planCompatibility":"unreviewed","districtSeatPosition":"A"},
+    {"status":"mapped","openStatesDistrict":"id-lower-9A","divisionId":"ocd-division/country:us/state:id/sldl:9","stateCode":"ID","chamber":"lower","district":"9A","seatSlot":2,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_9a_2","openStatesId":"ocd-person/ed9290a6-47b1-4b24-8b61-0c0de9b45c73","planCompatibility":"unreviewed","districtSeatPosition":"A"},
     {"status":"mapped","openStatesDistrict":"id-lower-9B","divisionId":"ocd-division/country:us/state:id/sldl:9","stateCode":"ID","chamber":"lower","district":"9B","seatSlot":1,"labelMatchMethod":"normalized","seatId":"seat_state_id_lower_9b_1","openStatesId":"ocd-person/bcaace10-c9c4-4018-a87c-6112eeb33346","planCompatibility":"unreviewed","districtSeatPosition":"B"},
     {"status":"mapped","openStatesDistrict":"id-upper-1","divisionId":"ocd-division/country:us/state:id/sldu:1","stateCode":"ID","chamber":"upper","district":"1","seatSlot":1,"labelMatchMethod":"exact","seatId":"seat_state_id_upper_1_1","openStatesId":"ocd-person/76cd07b1-e4de-4e1b-bd7c-a3153493ac5f","planCompatibility":"unreviewed"},
     {"status":"mapped","openStatesDistrict":"id-upper-10","divisionId":"ocd-division/country:us/state:id/sldu:10","stateCode":"ID","chamber":"upper","district":"10","seatSlot":1,"labelMatchMethod":"exact","seatId":"seat_state_id_upper_10_1","openStatesId":"ocd-person/846c0e7d-ec02-4f49-afb9-3604dd27da98","planCompatibility":"unreviewed"},
