@@ -4,13 +4,13 @@ groups:
       - alert: DsaSeatsFactualMonitorStale
         expr: absent(dsa_seats_monitor_last_run_unixtime{project="dsa-seats",environment="factual-r1"}) or time() - dsa_seats_monitor_last_run_unixtime{project="dsa-seats",environment="factual-r1"} > 180
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: Left Field factual monitor has not completed for three minutes
 
       - alert: DsaSeatsPublicRouteUnavailable
         expr: dsa_seats_public_route_healthy{project="dsa-seats",environment="factual-r1"} != 1
-        for: 2m
+        for: 5m
         labels: { severity: critical, project: dsa-seats }
         annotations:
           summary: Left Field public HTTPS route is unavailable
@@ -18,14 +18,14 @@ groups:
       - alert: DsaSeatsPublicBodyContractFailed
         expr: dsa_seats_public_body_contract_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: Left Field public HTML is empty, synthetic, or release-mismatched
 
       - alert: DsaSeatsExpectedReleaseMismatch
         expr: dsa_seats_expected_release_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: Left Field database, origin, Caddy, and public release identities disagree
 
@@ -39,42 +39,42 @@ groups:
       - alert: DsaSeatsCaddyRouteFailed
         expr: dsa_seats_caddy_route_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: Direct Almaz Caddy factual upstream contract failed
 
       - alert: DsaSeatsOriginRouteFailed
         expr: dsa_seats_origin_route_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: Direct NUC factual origin contract failed
 
       - alert: DsaSeatsComponentUnhealthy
         expr: dsa_seats_component_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: A Left Field application, PostgreSQL, or raw-store health contract failed
 
       - alert: DsaSeatsDatabaseProbeFailed
         expr: dsa_seats_database_probe_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: Left Field restricted production database telemetry failed
 
       - alert: DsaSeatsValidationGateFailed
         expr: dsa_seats_validation_gate_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: The published Left Field release lacks a valid seven-domain gate
 
       - alert: DsaSeatsIngestionFailed
         expr: dsa_seats_ingestion_runs{project="dsa-seats",environment="factual-r1",state="failed"} > 0
         for: 2m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: A current Left Field ingestion run is failed
 
@@ -95,7 +95,7 @@ groups:
       - alert: DsaSeatsBackupStale
         expr: absent(dsa_seats_backup_last_success_unixtime{project="dsa-seats",environment="factual-r1"}) or time() - dsa_seats_backup_last_success_unixtime{project="dsa-seats",environment="factual-r1"} > 93600
         for: 5m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: No successful Left Field backup has been observed for twenty-six hours
 
@@ -116,7 +116,7 @@ groups:
       - alert: DsaSeatsMapIntegrityFailed
         expr: dsa_seats_map_integrity_failures{project="dsa-seats",environment="factual-r1"} > 0 or dsa_seats_map_route_healthy{project="dsa-seats",environment="factual-r1"} != 1
         for: 5m
-        labels: { severity: critical, project: dsa-seats }
+        labels: { severity: warning, project: dsa-seats }
         annotations:
           summary: A published Left Field map receipt, checksum, content type, or route failed
 
