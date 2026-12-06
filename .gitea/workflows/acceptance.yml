@@ -29,7 +29,8 @@ jobs:
     defaults:
       run:
         shell: bash
-    timeout-minutes: 30
+    # Runs took 27 to 36 minutes on Kvant and Kuznya between 2026-12-04 and 2026-12-06.
+    timeout-minutes: 45
     env:
       ACCEPTANCE_TESTS: "1"
       # Date columns come back from pg as local-midnight Dates; pin the lane's timezone so subject hashes are reproducible.
@@ -48,14 +49,14 @@ jobs:
             apt-get update
             apt-get install --yes --no-install-recommends git-lfs
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
       - name: Fetch pinned LFS sources without conflicting headers
         env:
           CI_LFS_TOKEN: ${{ github.token }}
         run: bash scripts/ci-lfs-checkout.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -176,7 +177,7 @@ jobs:
             apt-get update
             apt-get install --yes --no-install-recommends git-lfs
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.sha }}
           lfs: false

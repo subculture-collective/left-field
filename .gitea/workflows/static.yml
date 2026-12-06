@@ -19,7 +19,9 @@ concurrency:
 
 jobs:
   static:
-    runs-on: ubuntu-latest
+    # Kvant's runners only (Kvant and its Kuznya VM carry the label kvant; Buran's does not), as for
+    # acceptance: the production build was OOM-killed on Buran (exit 137) on 2026-12-06.
+    runs-on: [ubuntu-latest, kvant]
     # Cold Turbopack + TypeScript builds exceed the runner default of 4 GiB.
     container:
       image: docker.gitea.com/runner-images@sha256:58ea92624c7c09582e05594d95488331045053d3a3f34cf09649f2a32313a614
@@ -35,7 +37,7 @@ jobs:
             apt-get update
             apt-get install --yes --no-install-recommends git-lfs
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
       - name: Verify LFS authentication boundaries
@@ -46,7 +48,7 @@ jobs:
         env:
           CI_LFS_TOKEN: ${{ github.token }}
         run: bash scripts/ci-lfs-checkout.sh
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
