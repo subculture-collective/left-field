@@ -18,10 +18,10 @@ concurrency:
 
 jobs:
   acceptance:
-    # Kvant's runners (Kvant and its Kuznya VM) carry the label kvant; Buran's does not. Buran is
-    # too slow for this suite: tests timed out there on 2026-12-03 and the job hit its 30-minute
-    # limit on 2026-12-04. The image is still ubuntu-latest's, the first label listed.
-    runs-on: [ubuntu-latest, kvant]
+    # Only Kvant's own runner carries kvant-host. Buran is too slow for this suite (tests timed out
+    # on 2026-12-03, and the job hit its 30-minute limit on 2026-12-04), and on the Kuznya VM, which
+    # also carries kvant, tests hit their 20 s timeouts. The image is ubuntu-latest's, the first label.
+    runs-on: [ubuntu-latest, kvant-host]
     # Cold Turbopack + TypeScript builds exceed the runner default of 4 GiB.
     container:
       image: docker.gitea.com/runner-images@sha256:58ea92624c7c09582e05594d95488331045053d3a3f34cf09649f2a32313a614
@@ -139,7 +139,8 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=2048
       - name: Retain browser failure evidence
         if: failure()
-        uses: https://gitea.com/actions/upload-artifact@c24449f33cd45d4826c6702db7e49f7cdb9b551d
+        # v3.2.2 on Node 24. v4 and later refuse to run on any server but GitHub's (GHESNotSupportedError).
+        uses: https://gitea.com/actions/upload-artifact@c6a366c94c3e0affe28c06c8df20a878f24da3cf
         with:
           name: acceptance-browser-failure
           path: |

@@ -19,9 +19,9 @@ concurrency:
 
 jobs:
   static:
-    # Kvant's runners only (Kvant and its Kuznya VM carry the label kvant; Buran's does not), as for
-    # acceptance: the production build was OOM-killed on Buran (exit 137) on 2026-12-06.
-    runs-on: [ubuntu-latest, kvant]
+    # Kvant's own runner only (kvant-host), as for acceptance: the production build was OOM-killed on
+    # Buran (exit 137) on 2026-12-06, and the Kuznya VM also carries kvant.
+    runs-on: [ubuntu-latest, kvant-host]
     # Cold Turbopack + TypeScript builds exceed the runner default of 4 GiB.
     container:
       image: docker.gitea.com/runner-images@sha256:58ea92624c7c09582e05594d95488331045053d3a3f34cf09649f2a32313a614
