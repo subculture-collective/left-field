@@ -51,6 +51,8 @@ describe("factual production monitoring artifacts", () => {
       "DsaSeatsRestoreDrillFailed",
       "DsaSeatsRestoreDrillStale",
       "DsaSeatsMapIntegrityFailed",
+      "DsaSeatsSnapshotRestoreFailed",
+      "DsaSeatsSnapshotRestoreStale",
     ]) expect(rules).toContain(`alert: ${alert}`);
     expect(rules).not.toMatch(/receiver|webhook|token|address|correction|donor/i);
   });
@@ -71,6 +73,19 @@ describe("factual production monitoring artifacts", () => {
     for (const control of ["EnvironmentFile=/etc/dsa-seats-factual-monitor.env", "NoNewPrivileges=true", "ProtectSystem=strict", "PrivateTmp=true"]) expect(service).toContain(control);
     expect(timer).toContain("OnUnitActiveSec=1min");
     expect(timer).toContain("Persistent=true");
+  });
+
+  it("schedules the snapshot restore drill without touching the lifecycle drill", async () => {
+    const [service, timer, rules] = await Promise.all([
+      readFile(artifact("dsa-seats-snapshot-restore-drill.service"), "utf8"),
+      readFile(artifact("dsa-seats-snapshot-restore-drill.timer"), "utf8"),
+      readFile(artifact("dsa-seats-alerts.yml"), "utf8"),
+    ]);
+    expect(service).toContain("ExecStart=/usr/local/sbin/dsa-seats-factual-restore-drill.sh --snapshot-only\n");
+    expect(timer).toContain("OnCalendar=Wed *-*-* 11:05:00");
+    expect(timer).toContain("Persistent=false");
+    // Fifteen days: one missed weekly run does not page.
+    expect(rules).toMatch(/dsa_seats_snapshot_restore_last_success_unixtime\{[^}]*\} > 1296000/);
   });
 
   it("includes factual monitoring configuration in the encrypted recovery set", async () => {

@@ -119,3 +119,17 @@ groups:
         labels: { severity: critical, project: dsa-seats }
         annotations:
           summary: A published Left Field map receipt, checksum, content type, or route failed
+
+      - alert: DsaSeatsSnapshotRestoreFailed
+        expr: absent(dsa_seats_snapshot_restore_success{project="dsa-seats",environment="factual-r1"}) or dsa_seats_snapshot_restore_success{project="dsa-seats",environment="factual-r1"} != 1
+        for: 5m
+        labels: { severity: warning, project: dsa-seats }
+        annotations:
+          summary: The latest isolated restore of the newest Left Field backup did not pass
+
+      - alert: DsaSeatsSnapshotRestoreStale
+        expr: absent(dsa_seats_snapshot_restore_last_success_unixtime{project="dsa-seats",environment="factual-r1"}) or time() - dsa_seats_snapshot_restore_last_success_unixtime{project="dsa-seats",environment="factual-r1"} > 1296000
+        for: 15m
+        labels: { severity: warning, project: dsa-seats }
+        annotations:
+          summary: No isolated restore of a Left Field backup has passed for fifteen days
