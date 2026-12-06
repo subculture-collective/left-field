@@ -121,6 +121,23 @@ class CheckoutTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.git("config", "--get-all", self.header_key).stdout, before)
 
+    def test_included_checkout_credentials_need_persist_credentials_off(self):
+        # actions/checkout v6 and later write the header to an included file.
+        included = self.root / "checkout-credentials.config"
+        self.git("config", "--unset-all", self.header_key)
+        self.git("config", "--file", str(included), self.header_key, "Authorization: " + BASIC)
+        include_key = f"includeIf.gitdir:{self.root.resolve()}/.git.path"
+        self.git("config", include_key, str(included))
+        self.assertNotEqual(self.checkout().returncode, 0)
+        self.assertTrue(any(headers != [BEARER] for headers in self.requests))
+        # With persist-credentials: false there is no header, and the helper alone works.
+        self.git("config", "--unset", include_key)
+        self.requests.clear()
+        result = self.checkout()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / "source.dat").read_bytes(), CONTENT)
+        self.assertEqual(self.requests, [[BEARER]])
+
     def test_missing_token_refuses_before_transport(self):
         self.env["CI_LFS_TOKEN"] = ""
         result = self.checkout()
