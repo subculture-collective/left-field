@@ -14,7 +14,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package.json package-lock.json ./
 COPY tools/minimatch-compat/ ./tools/minimatch-compat/
-RUN npm ci
+# The same image runs migrate, release and restore tools, so dev dependencies stay.
+# npm's download cache (~160 MB of tarballs) is not used after install.
+RUN npm ci && npm cache clean --force
 
 COPY . .
 # Only tracked, LFS-materialized sources enter the retained native backup archive.
@@ -22,7 +24,8 @@ COPY . .
 RUN if [ -f deploy/ci/source.tar.gz ]; then \
       test "$(gzip -cd /app/deploy/ci/source.tar.gz | sha256sum | cut -d ' ' -f 1)" = "$SOURCE_TREE_SHA256" || exit 1; \
     fi && printf '{"schema_version":1,"source_commit":"%s"}\n' "$VCS_REF" > public/build-info.json
-RUN CI=true NODE_OPTIONS=--max-old-space-size=2048 npm run build
+# next start does not read the Turbopack build cache (~290 MB, incompressible).
+RUN CI=true NODE_OPTIONS=--max-old-space-size=2048 npm run build && rm -rf .next/cache
 RUN chmod 0555 /app/deploy/nuc/run-with-secrets.sh
 
 EXPOSE 3000

@@ -6,8 +6,16 @@ and production builds. A dependent `acceptance / Web image` job qualifies the
 actual native image after acceptance succeeds. Promotion additionally checks
 successful static and acceptance statuses for the exact current main commit,
 read through the host’s existing explicit `subcult-agent` CLI login.
-Only canonical Gitea main pushes or workflow dispatches can activate an image.
-Pull requests run image qualification without deployment credentials.
+Since November 2026 the GitHub Actions `Deploy` workflow
+(`.github/workflows/deploy.yml`) builds, uploads and activates the image for
+each push to main; the Gitea `Web image` job builds and qualifies it without
+delivering it. Pull requests run image qualification without deployment
+credentials.
+
+The upload goes through a Tailscale relay and takes most of the Deploy run, so
+a Deploy run stops, without failing, once GitHub's main has moved past its
+commit: NUC would refuse to deploy it, and the newer run is queued behind it.
+A rerun of a Deploy run reuses the image NUC already received for that commit.
 
 ## Web and data boundaries
 
@@ -71,10 +79,11 @@ remains recoverable. After independent first-deployment verification, add the
 image-backed marker check and retain the legacy profile for old-image recovery.
 Future deployments verify marker bytes directly against their accepted image.
 
-The application key permits only Kvant's LAN source and the pinned receiver's
-`left-field` profile, refusing a shell and data-service selection. Gitea holds
-only `HOMELAB_DEPLOY_KEY` and `HOMELAB_KNOWN_HOSTS` for deployment; native mounted
-credentials retain their existing stores. The homelab operator owns key review
+The application key permits only tailnet sources (`100.64.0.0/10`) and the
+pinned receiver's `left-field` profile, refusing a shell and data-service
+selection. The GitHub `production` environment holds `HOMELAB_DEPLOY_KEY`,
+`HOMELAB_KNOWN_HOSTS` and `DEPLOY_TARGET`; Gitea holds no deployment secret.
+Native mounted credentials retain their existing stores. The homelab operator owns key review
 on February 3, 2027. Private baseline/profile files are
 `~/.config/fleet-deploy/left-field-compose.json` and `left-field.json`;
 registration and receipts are under `~/.local/state/fleet-deploy/left-field/`.

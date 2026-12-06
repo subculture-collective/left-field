@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment: production
     # The image upload goes through a Tailscale relay (NUC sits behind a hard
-    # NAT) at about 1.5 MB/s, so the compressed upload alone takes ~25 min.
+    # NAT) at 0.5 to 1.5 MB/s; it took 31 to 70 minutes on 2026-12-05 and 06.
     timeout-minutes: 90
     defaults:
       run:
@@ -97,8 +97,15 @@ jobs:
           for attempt in $(seq 1 20); do
             # shellcheck disable=SC2029
             if ssh "${ssh_args[@]}" "artifact $DEPLOY_REVISION app" > "$d/artifact.json" 2> "$d/err"; then break; fi
-            if grep -q "no longer the current main" "$d/err" && [ "$attempt" -lt 20 ]; then
-              echo "Gitea has not received $DEPLOY_REVISION yet; waiting 30 s ($attempt/20)"; sleep 30; continue
+            if grep -q "no longer the current main" "$d/err"; then
+              main=$(git ls-remote --exit-code origin refs/heads/main | cut -f1) || main=""
+              if [[ "$main" =~ ^[0-9a-f]{40}$ && "$main" != "$DEPLOY_REVISION" ]]; then
+                echo "::notice::main has moved past $DEPLOY_REVISION; the newer Deploy run deploys."
+                echo "superseded=true" >> "$GITHUB_OUTPUT"; exit 0
+              fi
+              if [ "$attempt" -lt 20 ]; then
+                echo "Gitea has not received $DEPLOY_REVISION yet; waiting 30 s ($attempt/20)"; sleep 30; continue
+              fi
             fi
             cat "$d/err" >&2; exit 1
           done
@@ -114,7 +121,7 @@ jobs:
               output.write("available=" + str(available).lower() + "\n")
           PYCODE
       - name: Build and qualify the accepted web image
-        if: steps.artifact.outputs.available != 'true'
+        if: steps.artifact.outputs.superseded != 'true' && steps.artifact.outputs.available != 'true'
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$DEPLOY_REVISION"
@@ -133,6 +140,7 @@ jobs:
             -t "$image" .
           python3 scripts/check-ci-image.py "$image" "$DEPLOY_REVISION"
       - name: Deploy the read-only factual web and verify the public build
+        if: steps.artifact.outputs.superseded != 'true'
         env:
           REUSE_ARTIFACT: ${{ steps.artifact.outputs.available }}
         run: |
@@ -143,11 +151,34 @@ jobs:
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$d/known_hosts" -o ConnectTimeout=15 "$TARGET")
           ssh "${ssh_args[@]}" status
           image="fleet-deploy/left-field/app:$DEPLOY_REVISION"
+          # True only when GitHub's main is readable and is another commit.
+          superseded() {
+            local main
+            main=$(git ls-remote --exit-code origin refs/heads/main | cut -f1) || return 1
+            [[ "$main" =~ ^[0-9a-f]{40}$ && "$main" != "$DEPLOY_REVISION" ]]
+          }
           if [[ "$REUSE_ARTIFACT" != true ]]; then
-            # The runner saves uncompressed layers (~6 GB); compressing on the
-            # wire cuts the relayed upload to about a third.
+            # The runner saves uncompressed layers (~3.4 GB); compressing on the
+            # wire cuts the relayed upload by about half.
             # shellcheck disable=SC2029
-            docker save "$image" | ssh -o Compression=yes "${ssh_args[@]}" "receive $DEPLOY_REVISION app"
+            docker save "$image" | ssh -o Compression=yes "${ssh_args[@]}" "receive $DEPLOY_REVISION app" &
+            upload=$!
+            # NUC deploys only the current main, and this run holds the deploy
+            # queue, so stop uploading once a newer merge lands. The receiver
+            # discards a partial upload.
+            until timeout 60 tail --pid="$upload" -f /dev/null; do
+              if superseded; then
+                kill "$upload" 2>/dev/null || true
+                wait "$upload" 2>/dev/null || true
+                echo "::notice::main has moved past $DEPLOY_REVISION during the upload; the newer Deploy run deploys."
+                exit 0
+              fi
+            done
+            wait "$upload"
+          fi
+          if superseded; then
+            echo "::notice::main has moved past $DEPLOY_REVISION; the newer Deploy run deploys."
+            exit 0
           fi
           # shellcheck disable=SC2029
           ssh "${ssh_args[@]}" "deploy $DEPLOY_REVISION"
