@@ -1,0 +1,15 @@
+[Unit]
+Description=Restore the newest Left Field backup in isolation (snapshot drill)
+Wants=network-online.target docker.service
+After=network-online.target docker.service dsa-seats-factual-backup.service
+
+[Service]
+Type=oneshot
+# Snapshot mode writes only dsa_seats_snapshot_restore_* metrics; the
+# rollback/roll-forward lifecycle drill stays a separate, manual run.
+ExecStart=/usr/local/sbin/dsa-seats-factual-restore-drill.sh --snapshot-only
+# restic keeps its repository cache under HOME.
+Environment=HOME=/root
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=60min

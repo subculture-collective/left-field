@@ -1,0 +1,14 @@
+[Unit]
+Description=Weekly isolated restore of the newest Left Field backup (alert after 15 days without a pass)
+
+[Timer]
+# Outside NUC's 01:30-04:45 restic window and after the nightly backup. Not
+# persistent, so a boot inside that window cannot start it; a missed run is
+# covered by the next one.
+OnCalendar=Wed *-*-* 11:05:00
+RandomizedDelaySec=10min
+Persistent=false
+Unit=dsa-seats-snapshot-restore-drill.service
+
+[Install]
+WantedBy=timers.target
