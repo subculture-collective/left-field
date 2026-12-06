@@ -40,6 +40,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
+          # Checkout v6 and later keep the job token in an included config file that
+          # ci-lfs-checkout.sh cannot clear, and git-lfs then sends two
+          # Authorization headers. The script supplies the token itself.
+          persist-credentials: false
       - name: Verify LFS authentication boundaries
         run: python3 scripts/test-ci-lfs-checkout.py
       - name: Verify backup source identity guards
