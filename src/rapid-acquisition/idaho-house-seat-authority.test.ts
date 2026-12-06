@@ -1,8 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { extractIdahoHousePositionLabels, verifyIdahoHouseSeatAuthority } from "./idaho-house-seat-authority";
 import { readSourceLock } from "./intake/source-lock";
+import { readRefreshInputs } from "./refresh-inputs";
 import { sha } from "./shared";
 import { buildStateLegislativeOcdCrosswalk, matchStateSeatOcdDivision } from "./state-legislative-ocd-division";
+
+/**
+ * Districts where a pinned Open States Idaho roster does not hold exactly one
+ * position A and one position B, each checked against the Idaho Legislature's
+ * own roster. A conflict not listed here fails the test below.
+ */
+const KNOWN_ROSTER_CONFLICTS: Readonly<Record<string, readonly number[]>> = {
+  // Open States lists John Vander Woude at 9A beside John Shirts and nobody at
+  // 22A (on 2026-12-02 he was at 22A). The Idaho Legislature House roster,
+  // checked 2026-12-06, lists Kimberly Royer at 9A, Kelly Walton at 22A and no
+  // Vander Woude.
+  "openstates-people-id-20261206": [9, 22],
+};
 
 describe("Idaho district and separate House positions", () => {
   it("retains all 70 distinct seat identities while sharing 35 district divisions", () => {
@@ -12,7 +26,18 @@ describe("Idaho district and separate House positions", () => {
     expect(rows.every((row) => row.status === "mapped" && row.planCompatibility === "unreviewed")).toBe(true);
     const mapped = rows.filter((row) => row.status === "mapped");
     expect(new Set(mapped.map((row) => row.divisionId)).size).toBe(35);
-    for (const id of new Set(mapped.map((row) => row.divisionId))) expect(mapped.filter((row) => row.divisionId === id).map((row) => row.districtSeatPosition).sort()).toEqual(["A", "B"]);
+    // Each label maps to its own district's division and keeps its position.
+    for (const row of mapped) {
+      expect(row.divisionId).toBe(`ocd-division/country:us/state:id/sldl:${Number.parseInt(row.district, 10)}`);
+      expect(row.districtSeatPosition).toBe(row.district.slice(-1));
+    }
+    const rosterId = readRefreshInputs().stateLegislativeRosterIds.find((id) => id.startsWith("openstates-people-id-"));
+    const known = KNOWN_ROSTER_CONFLICTS[rosterId ?? ""] ?? [];
+    for (let district = 1; district <= 35; district++) {
+      const positions = mapped.filter((row) => row.divisionId.endsWith(`/sldl:${district}`)).map((row) => row.districtSeatPosition).sort();
+      if (known.includes(district)) expect(positions, `district ${district} conflict is listed for ${rosterId}`).not.toEqual(["A", "B"]);
+      else expect(positions, `district ${district} in ${rosterId}`).toEqual(["A", "B"]);
+    }
   });
 
   it("does not remove suffixes in other states, accept extra Idaho positions, or hide conflicts", () => {
