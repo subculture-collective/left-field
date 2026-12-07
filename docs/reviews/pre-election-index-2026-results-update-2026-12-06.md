@@ -2,14 +2,16 @@
 
 Written 2026-12-06. It reports where the 2026 results stand and how the frozen pre-election index, `priority-index-pre-election-2026-v1` (v1.17, package sha256 `a69ce67ac3bd6ab91d3d3b9b4abdd1638032a3ab721caf485a0c84c4f88f93ef`), did against them. It builds on `pre-election-index-primary-assessment-2026-11-06.md` and `pre-election-index-general-assessment-2026-12-04.md` and adds a fuller test of the Democratic-held routes, which score primary vulnerability.
 
-Inputs: `seat-outcome-ledger-v1` as of release v1.21 (package `90df3ccc26e2fc9a02973281ca866cde6ade72f3aa9c6d7059e7319ea4e61f44`, observed 2026-12-06), `state-primary-results-2026-v1` (package `927c83c9869836a6b2aa4754589b02a4daa10fefa9c6eef69748a99eb11d5392`) and `state-legislative-general-results-v1` (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`). `python3 -I scripts/assess-democratic-primaries-2026.py` reproduces every primary-route number below, and `python3 -I scripts/assess-state-legislative-general-2026.py` the state-legislative general numbers.
+Inputs: `seat-outcome-ledger-v1` as corrected on 2026-12-07 (package `5a686a50dd858c675a866936e7047ef9ac5992558f93e3900762ebf332496f1b`, observed 2026-12-06), `state-primary-results-2026-v1` (package `927c83c9869836a6b2aa4754589b02a4daa10fefa9c6eef69748a99eb11d5392`) and `state-legislative-general-results-v1` (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`). `python3 -I scripts/assess-democratic-primaries-2026.py` reproduces every primary-route number below, and `python3 -I scripts/assess-state-legislative-general-2026.py` the state-legislative general numbers.
+
+**Correction, 2026-12-07.** The first version counted GA Senate 15 as a primary loss for Ed Harbison. He did not run in 2026; the "Edward D Harbison" on Georgia's ballot is his son ([NowGeorgia, May 2026](https://nowgeorgia.com/?p=395170)). The ledger now records the seat as an open seat Democrats held, and every primary-route figure below was rerun. Figures that changed: settled seats 2,239 to 2,238 and losses 56 to 55; after the leak, 2,118 seats and 51 losses, 1,921 of them state-legislative with 44 losses; at the 86 ceiling, 1,062 settled and 29 lost; the state-legislative score's AUC for losses 0.579 to 0.575, and the own-race margin's 0.618 to 0.611. No conclusion changed.
 
 ## Short answer
 
 - **No new results since December 4.** 35 jurisdictions' certified state-legislative canvasses are in. None of the 12 states still out is both certified and reachable from this host today; Texas, Missouri, New York, Oregon and California are due between December 7 and 11.
 - **Republican-held seats (the general route): the order held, the level did not.** 54 of the 63 Republican-held legislative seats scored 70 or more flipped, but the score is set for a neutral year and 134 of the 287 flips came from seats scored under 50. The score is in effect the baseline margin. Rerun today, every state-legislative figure in the December 4 assessment comes out the same.
-- **Democratic-held seats (the primary route): it worked for Congress and barely for legislatures.** For House, Senate and governor seats, 4 of the 7 holders who lost a primary were among the 31 scored 70 or more (p ≈ 0.013), and the score ranked losers above winners 77% of the time. For state legislators it did so 58% of the time, where 50% is chance, and the plain general-election margin did slightly better (62%).
-- **The main cause is a ceiling.** Any Democratic-held legislative seat with an own-race margin of D+30 or more and no retained primary history scores exactly 86. That is 1,606 of the 3,077 scored in v1.17, and 30 of the 45 legislative holders who lost. Primary history, the input meant to separate those seats, is retained for too few of them to judge.
+- **Democratic-held seats (the primary route): it worked for Congress and barely for legislatures.** For House, Senate and governor seats, 4 of the 7 holders who lost a primary were among the 31 scored 70 or more (p ≈ 0.013), and the score ranked losers above winners 77% of the time. For state legislators it did so 57.5% of the time, where 50% is chance, and the plain general-election margin did slightly better (61%).
+- **The main cause is a ceiling.** Any Democratic-held legislative seat with an own-race margin of D+30 or more and no retained primary history scores exactly 86. That is 1,606 of the 3,077 scored in v1.17, and 29 of the 44 legislative holders who lost. Primary history, the input meant to separate those seats, is retained for too few of them to judge.
 - **The test has a leak, now removed.** The snapshot was frozen on November 3, after every primary. In Georgia, Kentucky, North Carolina and Ohio the v1.17 legislative score already read the 2026 primary itself, so those 120 seats are left out of the tests.
 
 ## Where the 2026 results stand
@@ -60,7 +62,7 @@ The score ordered the flips well (AUC 0.910), but no better than the baseline ma
 
 ### What counts
 
-A seat counts when v1.17 scored it on a Democratic-held route (`deep_blue`, `aipac_supported_blue` or `democratic_incumbent_primary`) and the ledger settles its holder's 2026 primary as won or lost: 2,239 seats, 56 of them lost. 120 seats are then left out (see "The leak" below), which leaves 2,119 seats and 52 losses: 197 House, Senate and governor seats (7 lost) and 1,922 state-legislative seats (45 lost).
+A seat counts when v1.17 scored it on a Democratic-held route (`deep_blue`, `aipac_supported_blue` or `democratic_incumbent_primary`) and the ledger settles its holder's 2026 primary as won or lost: 2,238 seats, 55 of them lost. 120 seats are then left out (see "The leak" below), which leaves 2,118 seats and 51 losses: 197 House, Senate and governor seats (7 lost) and 1,921 state-legislative seats (44 lost).
 
 Three outcomes are tested. "Lost" is the ledger's result. "Contested" means two or more ballot-named candidates in the holder's Democratic primary. "Holder share" is the holder's share of the vote in a contested primary. The last two use single-seat partisan primaries only; top-two, top-four and all-party primaries (California, Washington, Alaska, Maryland's multi-member districts and Vermont) are left out because their fields mix parties or seats. Holders are found in the count by family name; in all 380 contested primaries with a match, the holder who won had the top share and the holder who lost did not.
 
@@ -71,11 +73,11 @@ Three outcomes are tested. "Lost" is the ledger's result. "Contested" means two 
 | House, Senate, governor | 70+ | 31 | 4 | 12.9% | 19 of 25 | 69.3% |
 | | 50–69.9 | 104 | 2 | 1.9% | 42 of 72 | 75.3% |
 | | under 50 | 62 | 1 | 1.6% | 18 of 53 | 77.4% |
-| State legislative | 70+ | 1,173 | 32 | 2.7% | 184 of 979 | 64.7% |
+| State legislative | 70+ | 1,172 | 31 | 2.6% | 183 of 978 | 65.1% |
 | | 50–69.9 | 209 | 6 | 2.9% | 27 of 191 | 67.8% |
 | | under 50 | 540 | 7 | 1.3% | 50 of 479 | 64.6% |
 
-For Congress and governors, higher scores went with more losses, more contested primaries and lower holder shares. For legislators, the top two bands lost at about the same rate, and the holder's share did not fall as the score rose. A two-sided Fisher exact test of the 70+ band against the rest gives p ≈ 0.013 for the federal seats and p ≈ 0.22 for the legislative seats.
+For Congress and governors, higher scores went with more losses, more contested primaries and lower holder shares. For legislators, the top two bands lost at about the same rate, and the holder's share did not fall as the score rose. A two-sided Fisher exact test of the 70+ band against the rest gives p ≈ 0.013 for the federal seats and p ≈ 0.21 for the legislative seats.
 
 ### How well each measure orders the seats
 
@@ -84,8 +86,8 @@ AUC is the chance that a randomly chosen positive case (a loss, or a contested p
 | Group | Measure | AUC, lost | AUC, contested | Spearman with holder share |
 |---|---|---|---|---|
 | House, Senate, governor | Score | 0.774 | 0.664 | −0.18 |
-| State legislative | Score | 0.579 | 0.573 | 0.03 |
-| State legislative | Own-race general margin | 0.618 | 0.579 | −0.08 |
+| State legislative | Score | 0.575 | 0.573 | 0.035 |
+| State legislative | Own-race general margin | 0.611 | 0.577 | −0.067 |
 
 The federal score uses the 2024 presidential margin, AIPAC support where retained, partial primary feasibility from 2024 primaries and cash on hand. The legislative score has only the own-race margin for most seats.
 
@@ -95,12 +97,12 @@ The legislative Democratic route turns the own-race margin into a blue baseline,
 
 | Score | Settled | Lost | Lost, % | Contested, of partisan | Median holder share |
 |---|---|---|---|---|---|
-| 86 (the ceiling) | 1,063 | 30 | 2.8% | 163 of 884 | 66.2% |
+| 86 (the ceiling) | 1,062 | 29 | 2.7% | 162 of 883 | 66.2% |
 | 70–85.9 | 110 | 2 | 1.8% | 21 of 95 | 56.9% |
 | 50–69.9 | 209 | 6 | 2.9% | 27 of 191 | 67.8% |
 | under 50 | 540 | 7 | 1.3% | 50 of 479 | 64.6% |
 
-Safe seats did lose primaries somewhat more often than competitive ones (2.8% against 1.3%), which is the premise of the route. But the ceiling puts more than half the seats in one tie, and inside it the index cannot say which of 1,063 holders is more exposed. Holders who lost from the ceiling include AL House 52 (Kelvin Datcher, 24.7% of the vote), DE House 3 (Josue Ortega, 16.3%), PA House 195 (Keith Harris, 26.8%), CT Senate 2 (Doug McCrory, 28.3%), GA Senate 15 (Ed Harbison, 27.3%), NY Senate 13 (Jessica Ramos, 37.1%) and five NY Assembly members. The raw margin keeps ordering above D+30, which is why it beat the score: holders with an uncontested general baseline lost 3.5% of their primaries (11 of 318), against 2.6% from D+30 to D+99.9 and 1.6% below D+30.
+Safe seats did lose primaries somewhat more often than competitive ones (2.7% against 1.3%), which is the premise of the route. But the ceiling puts more than half the seats in one tie, and inside it the index cannot say which of 1,062 holders is more exposed. Holders who lost from the ceiling include AL House 52 (Kelvin Datcher, 24.7% of the vote), DE House 3 (Josue Ortega, 16.3%), PA House 195 (Keith Harris, 26.8%), CT Senate 2 (Doug McCrory, 28.3%), NY Senate 13 (Jessica Ramos, 37.1%) and five NY Assembly members. The raw margin keeps ordering above D+30, which is why it beat the score: holders with an uncontested general baseline lost 3.2% of their primaries (10 of 317), against 2.6% from D+30 to D+99.9 and 1.6% below D+30.
 
 ### Primary history
 
@@ -118,14 +120,14 @@ The 7 federal and governor losses are listed in the November 6 assessment: NY-13
 
 1. **Freeze a pre-primary snapshot for 2028.** Keep the pre-general freeze, and add one before the first 2028 primaries (Texas and North Carolina vote in March). Without it, the primary route cannot be tested cleanly in states whose catalogs hold the new primary.
 2. **Break the 86 ceiling.** Either let the blue baseline keep rising past D+30 or rank seats at the ceiling by another input. This decision has been open since v1.4; the 2026 primaries say the tie hides most of the losses.
-3. **Retain more primary history.** Without seat-level evidence beyond the margin, the score cannot separate safe seats. Primary history is the input built for that, and only 153 of 1,922 settled legislative seats had a 2022 or 2024 primary to read. The 2026 primaries retained in `state-primary-results-2026-v1` become that history for 2028.
+3. **Retain more primary history.** Without seat-level evidence beyond the margin, the score cannot separate safe seats. Primary history is the input built for that, and only 153 of 1,921 settled legislative seats had a 2022 or 2024 primary to read. The 2026 primaries retained in `state-primary-results-2026-v1` become that history for 2028.
 4. **Hold House cash at the pre-election snapshot until the 120th Congress model.** The December 6 refresh read post-general FEC filings, and seats whose Republican holder spent heavily in the general rose: 6 of the 8 largest increases (IA-02, IA-03, MI-07, NJ-07, PA-01, VA-02) are seats that flipped to Democrats on November 3, such as VA-02 from 66.7 to 83.6. The House model is frozen to the 119th Congress until January 3 (issue #48).
 5. **Score the new House lines** (unchanged from December 4).
 
 ## What this does not show
 
 - **Who won.** A loss counts the same whether the holder lost to a left challenger or to a more conservative Democrat. Telling them apart needs challenger data the project does not retain.
-- **One cycle.** 52 losses in all, 7 of them federal. One federal seat moves the top band by about three points.
+- **One cycle.** 51 losses in all, 7 of them federal. One federal seat moves the top band by about three points.
 - **Missing primaries.** 143 seats in the 70+ band have no retained primary; most are in New Hampshire, Arizona and Michigan, whose official hosts refuse this project's network.
 - **Contested primaries.** Some states leave unopposed primaries off the ballot, so which seats count as settled varies by state.
 
