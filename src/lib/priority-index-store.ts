@@ -8,9 +8,18 @@ import { stateLegislativePriorityBriefs } from "./state-legislative-priority-ind
 
 let _instance: FilesystemPriorityIndexRepository | undefined;
 
-/** One list across chambers: sorted by score, then by stable seat id, then ranked. */
+/**
+ * Index order: score, then the seat's Democratic margin (own-race for state
+ * legislative seats, presidential elsewhere), both descending, then stable seat
+ * id. Seats with the same score still share a displayed rank; the margin only
+ * orders them within it.
+ */
+export const byPriority = (a: PublicPriorityBrief, b: PublicPriorityBrief): number =>
+  b.provisionalTargetScore - a.provisionalTargetScore || b.presidentialDemocraticMargin2024 - a.presidentialDemocraticMargin2024 || a.seatCycleId.localeCompare(b.seatCycleId);
+
+/** One list across chambers, in index order, then ranked. */
 export const rankAcrossChambers = (briefs: readonly PublicPriorityBrief[]): PublicPriorityBrief[] =>
-  [...briefs].sort((a, b) => b.provisionalTargetScore - a.provisionalTargetScore || a.seatCycleId.localeCompare(b.seatCycleId)).map((row, index) => ({ ...row, rank: index + 1 }));
+  [...briefs].sort(byPriority).map((row, index) => ({ ...row, rank: index + 1 }));
 
 export class FilesystemPriorityIndexRepository implements PriorityIndexRepository {
   private _briefs: PublicPriorityBrief[] | undefined;
@@ -44,7 +53,7 @@ export class InMemoryPriorityIndexRepository implements PriorityIndexRepository 
   private readonly _model: ModelRelease;
 
   constructor(briefs: readonly PublicPriorityBrief[], model?: Partial<ModelRelease>) {
-    this._briefs = [...briefs].sort((a, b) => b.provisionalTargetScore - a.provisionalTargetScore || a.seatCycleId.localeCompare(b.seatCycleId)).map((row, index) => ({ ...row, rank: index + 1 }));
+    this._briefs = rankAcrossChambers(briefs);
     this._model = { version: model?.version ?? "test", publishedAt: model?.publishedAt ?? "test", cutoffDate: model?.cutoffDate ?? "test" };
   }
 

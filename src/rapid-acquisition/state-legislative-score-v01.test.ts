@@ -19,10 +19,10 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 288, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 11, rosterPredatesContest: 1112, noDemocratInBaseline: 966 });
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 288, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 11, rosterPredatesContest: 1112, noDemocratInBaseline: 966, holderLostPrimary: 15 });
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
-    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline).toBe(value.summary.seats);
+    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary).toBe(value.summary.seats);
     const ga = value.rows.filter((row) => row.stateCode === "GA");
     // Georgia's 2026 canvass is retained; holders who did not win it wait for the roster to seat their successors.
     expect(ga.every((row) => (matched(row) || row.status === "roster_predates_contest") && row.nextElectionYear === 2028 && row.baselineCycleYear === 2026)).toBe(true);
@@ -33,7 +33,7 @@ describe("state-legislative score v0.1", () => {
     const caSenate = value.rows.filter((row) => row.stateCode === "CA" && row.chamber === "upper");
     expect(new Set(caSenate.map((row) => `${row.baselineCycleYear}->${row.nextElectionYear}`))).toEqual(new Set(["2024->2028", "2022->2026"]));
     expect(caSenate.every((row) => (Number(row.district) % 2 === 1) === (row.baselineCycleYear === 2024))).toBe(true);
-    expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => matched(row) && row.nextElectionYear === 2026)).toBe(true);
+    expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => (matched(row) || row.status === "holder_lost_primary") && row.nextElectionYear === 2026)).toBe(true);
     const wiSenate = value.rows.filter((row) => row.stateCode === "WI" && row.chamber === "upper");
     expect(wiSenate.every((row) => (Number(row.district) % 2 === 0) === (row.baselineCycleYear === 2024))).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "IL").every((row) => matched(row) || row.status === "roster_predates_contest")).toBe(true);
@@ -73,6 +73,28 @@ describe("state-legislative score v0.1", () => {
     expect(njAssembly.every((row) => row.status === "scored" && row.baselineSeats === 2 && row.nextElectionYear === 2027)).toBe(true);
     const other = value.rows.find((row) => row.stateCode === "NE" && row.status !== "roster_predates_contest");
     expect(other).toMatchObject({ status: "no_major_party_in_contest", score: null, route: null, drivers: [] });
+  });
+
+  it("reads primary feasibility from the holder's 2026 Democratic primary in every state", () => {
+    const value = buildStateLegislativeScoreV01Projection();
+    const democrats = value.rows.filter((row) => row.status === "scored" && row.caucus === "Democratic");
+    const seat = (label: string) => value.rows.find((row) => row.seatLabel === label);
+    expect(democrats.filter((row) => row.primaryEvidenceCycleYear === 2026 && row.primaryFeasibility !== null).length).toBeGreaterThan(1500);
+    // Holders are found the way the outcome ledger finds them: "Chris England" is "Christopher John England" on Alabama's ballot.
+    expect(seat("AL House 70")).toMatchObject({ primaryEvidenceStatus: "matched", primaryEvidenceContestId: "al:primary:2026:state_lower:70:democratic:primary", primaryEvidenceCycleYear: 2026 });
+    // Top-two and top-four primaries have no Democratic share; holders not up in 2026 have no primary at all.
+    const allParty = democrats.filter((row) => ["CA", "WA", "AK"].includes(row.stateCode));
+    expect(allParty.filter((row) => row.primaryEvidenceStatus === "all_party_primary").length).toBeGreaterThan(100);
+    expect(allParty.every((row) => ["all_party_primary", "no_catalog_for_state"].includes(row.primaryEvidenceStatus) && row.primaryFeasibility === null)).toBe(true);
+    // A missing value is a named status, never a zero.
+    const withoutValue = democrats.filter((row) => ["all_party_primary", "multi_seat_primary", "holder_not_in_latest_primary"].includes(row.primaryEvidenceStatus));
+    expect(withoutValue.length).toBeGreaterThan(300);
+    expect(withoutValue.every((row) => row.primaryFeasibility === null)).toBe(true);
+    // A holder their 2026 primary settles as lost leaves office and is not ranked on their own defeat; runoffs count.
+    const lost = value.rows.filter((row) => row.status === "holder_lost_primary");
+    expect(lost).toHaveLength(value.summary.holderLostPrimary);
+    expect(lost.every((row) => row.caucus === "Democratic" && row.score === null && row.route === null)).toBe(true);
+    expect(lost.map((row) => row.seatLabel)).toEqual(expect.arrayContaining(["PA House 195", "NY Senate 13", "TX House 149"]));
   });
 
   it("applies the shared routes: uncontested Democratic seats top out at the blue-only ceiling", () => {
