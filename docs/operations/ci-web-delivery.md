@@ -16,6 +16,11 @@ The upload goes through a Tailscale relay and takes most of the Deploy run, so
 a Deploy run stops, without failing, once GitHub's main has moved past its
 commit: NUC would refuse to deploy it, and the newer run is queued behind it.
 A rerun of a Deploy run reuses the image NUC already received for that commit.
+NUC's gate refuses a commit until Gitea's static and acceptance jobs have passed
+on it, so before it asks NUC to deploy, the run waits up to 60 minutes for those
+statuses (read from Gitea's public API) and fails at once if either failed. If
+that API stays unreadable for about two minutes, the run leaves the check to NUC's
+gate, as before.
 
 ## Web and data boundaries
 
