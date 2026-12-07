@@ -29,8 +29,9 @@ jobs:
     defaults:
       run:
         shell: bash
-    # Runs took 27 to 36 minutes on Kvant and Kuznya between 2026-12-04 and 2026-12-06.
-    timeout-minutes: 45
+    # Runs took 27 to 36 minutes on Kvant and Kuznya between 2026-12-04 and 2026-12-06,
+    # and 42 minutes on Kvant under load (run 24146, 2026-12-06).
+    timeout-minutes: 60
     env:
       ACCEPTANCE_TESTS: "1"
       # Date columns come back from pg as local-midnight Dates; pin the lane's timezone so subject hashes are reproducible.

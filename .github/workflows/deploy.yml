@@ -30,7 +30,8 @@ jobs:
     environment: production
     # The image upload goes through a Tailscale relay (NUC sits behind a hard
     # NAT) at 0.5 to 1.5 MB/s; it took 31 to 70 minutes on 2026-12-05 and 06.
-    timeout-minutes: 90
+    # Then up to 60 minutes more for Gitea's checks (see the deploy step).
+    timeout-minutes: 150
     defaults:
       run:
         shell: bash
@@ -176,10 +177,53 @@ jobs:
             done
             wait "$upload"
           fi
-          if superseded; then
-            echo "::notice::main has moved past $DEPLOY_REVISION; the newer Deploy run deploys."
-            exit 0
-          fi
+          # NUC's gate (scripts/predeploy-ci.py) refuses this commit until the
+          # latest Gitea static and acceptance statuses for it are success.
+          # Acceptance can still be queued or running here (42 minutes under
+          # load on 2026-12-06), so wait for it: up to 60 minutes, reading the
+          # public commit status the same way the gate does.
+          gitea_checks() {
+            curl --fail --silent --show-error --max-time 30 -o "$d/gitea-status.json" \
+              "https://git.subcult.tv/api/v1/repos/subculture-collective/left-field/commits/$DEPLOY_REVISION/status" &&
+              python3 - "$d/gitea-status.json" <<'PYCODE'
+          import json, sys
+          from pathlib import Path
+          statuses = json.loads(Path(sys.argv[1]).read_text())["statuses"] or []
+          states = []
+          for name in ("static / static", "acceptance / acceptance"):
+              matching = [s for s in statuses if s["context"] in (name + " (push)", name + " (workflow_dispatch)")]
+              states.append(max(matching, key=lambda s: s["id"])["status"] if matching else "pending")
+          print("success" if set(states) == {"success"} else "pending" if set(states) <= {"success", "pending"} else "failure")
+          PYCODE
+          }
+          unreadable=0
+          for attempt in $(seq 1 120); do
+            if superseded; then
+              echo "::notice::main has moved past $DEPLOY_REVISION; the newer Deploy run deploys."
+              exit 0
+            fi
+            checks=$(gitea_checks) || checks=unreadable
+            case "$checks" in
+              success) break ;;
+              failure)
+                echo "::error::Gitea static or acceptance failed for $DEPLOY_REVISION; rerun it on Gitea, then rerun this Deploy."
+                exit 1 ;;
+              unreadable)
+                # Never wait an hour on an outage: let NUC's gate decide, as before this wait.
+                unreadable=$((unreadable + 1))
+                if [ "$unreadable" -ge 4 ]; then
+                  echo "::warning::Gitea's commit status is unreadable; NUC's gate checks it instead."
+                  break
+                fi ;;
+              *) unreadable=0 ;;
+            esac
+            if [ "$attempt" -eq 120 ]; then
+              echo "::error::Gitea static and acceptance did not pass for $DEPLOY_REVISION within 60 minutes ($checks)."
+              exit 1
+            fi
+            echo "Gitea static and acceptance are $checks for $DEPLOY_REVISION; waiting 30 s ($attempt/120)"
+            sleep 30
+          done
           # shellcheck disable=SC2029
           ssh "${ssh_args[@]}" "deploy $DEPLOY_REVISION"
           curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 30 \
