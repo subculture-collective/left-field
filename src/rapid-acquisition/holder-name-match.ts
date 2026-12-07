@@ -16,12 +16,18 @@
  *
  * A "LAST, First" ballot name is reordered first; a comma before a suffix
  * ("Jeffrie Long, Jr.") is not a reordering. Nothing here says who won.
+ *
+ * A ballot name a reviewed source shows to be someone else (a namesake
+ * relative running for the holder's seat) never matches that holder, not even
+ * on the family name; see `KNOWN_NAMESAKES`.
  */
 export interface HolderName {
   readonly familyName: string;
   readonly givenName: string;
   /** A name the roster says the holder goes by ("Chuck" for Charles), counted as another given name. */
   readonly nickname?: string;
+  /** Ballot names that share the holder's name but belong to someone else; see `KNOWN_NAMESAKES`. */
+  readonly namesakes?: readonly string[];
 }
 
 export const normalizeName = (value: string): string => value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/['’]/g, "").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
@@ -47,6 +53,26 @@ const NICKNAMES: readonly (readonly string[])[] = [
   ["suzanne", "sue", "suzy"], ["nicole", "nikki"], ["victoria", "vicky", "tori"], ["cynthia", "cindy"], ["virginia", "ginny"], ["dorothy", "dottie", "dot"],
   ["abigail", "abby"], ["judith", "judy"], ["martin", "marty"], ["anissa", "nissa"], ["nelida", "nellie", "nelly"], ["gwendolyn", "gwen"], ["roberta", "bobbie"],
 ];
+/**
+ * Ballot names that match a holder by the rules below but are a different person, keyed by roster person id.
+ * Each entry cites the source that settles it; the name rules never infer one.
+ */
+export const KNOWN_NAMESAKES: Readonly<Record<string, readonly Readonly<{ name: string; source: string; note: string }>[]>> = {
+  "ocd-person/4cf7c975-678b-4e21-9877-6d22d7b37916": [{
+    name: "Edward D Harbison",
+    source: "https://nowgeorgia.com/?p=395170",
+    note: "Ed Harbison (Georgia Senate 15) did not seek re-election in 2026; his son Edward ran in the May 19 Democratic primary and lost to Teddy Reese.",
+  }],
+};
+
+/** The holder's known namesakes, ready to add to a `HolderName`. */
+export const namesakesOf = (personId: string): Pick<HolderName, "namesakes"> => {
+  const known = KNOWN_NAMESAKES[personId];
+  return known ? { namesakes: known.map((entry) => entry.name) } : {};
+};
+const isNamesake = (holder: HolderName, candidateName: string): boolean =>
+  holder.namesakes?.some((name) => normalizeName(name) === normalizeName(candidateName.replace(/\((?:I|i)\)|\*/g, " "))) ?? false;
+
 const NICKNAME_GROUPS: ReadonlyMap<string, ReadonlySet<string>> = (() => {
   const groups = new Map<string, Set<string>>();
   for (const entry of NICKNAMES) for (const name of entry) groups.set(name, new Set([...(groups.get(name) ?? []), ...entry]));
@@ -80,7 +106,7 @@ const givenNames = (holder: HolderName): readonly string[] => [...new Set([...no
  */
 export function familyMatches(holder: HolderName, candidateName: string): boolean {
   const family = familyTokens(holder);
-  if (family.length === 0) return false;
+  if (family.length === 0 || isNamesake(holder, candidateName)) return false;
   const tokens = candidateTokens(candidateName);
   return family.every((token) => tokens.includes(token)) || (family.length > 1 && family.some((token) => tokens.includes(token)));
 }
@@ -95,7 +121,7 @@ const givenMatches = (given: string, tokens: readonly string[]): boolean => {
 
 export function holderMatches(holder: HolderName, candidateName: string): boolean {
   const family = familyTokens(holder);
-  if (family.length === 0) return false;
+  if (family.length === 0 || isNamesake(holder, candidateName)) return false;
   const tokens = candidateTokens(candidateName), givens = givenNames(holder);
   if (family.every((token) => tokens.includes(token))) return givens.length === 0 || givens.some((given) => givenMatches(given, tokens)) || carriesIncumbentMark(candidateName);
   // Part of a compound family name: the first name must match outright or as a nickname.
