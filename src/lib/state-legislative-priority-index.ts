@@ -25,9 +25,14 @@ function baselineSentence(row: StateLegislativeScoreV01Row): string {
 function drivers(row: StateLegislativeScoreV01Row): PriorityDriver[] {
   const baseline = baselineSentence(row);
   if (row.route === "democratic_incumbent_primary") {
+    const alone = "so the structural baseline is the own-race margin alone.";
     const feasibility = row.primaryFeasibility === null
-      ? row.primaryEvidenceStatus === "no_catalog_for_state" ? "No Democratic primary catalog is retained for this state, so the structural baseline is the own-race margin alone." : row.primaryEvidenceStatus === "no_contest_retained" ? "The retained primary catalog has no contest for this seat; the structural baseline is the own-race margin alone." : "The holder could not be matched to a named candidate in the latest retained Democratic primary, so the structural baseline is the own-race margin alone."
-      : `In the latest retained Democratic primary the holder took ${(100 - row.primaryFeasibility).toFixed(1)}% of named-candidate votes; feasibility is 100 minus that share.`;
+      ? row.primaryEvidenceStatus === "no_catalog_for_state" ? `No retained Democratic primary covers this seat, ${alone}`
+        : row.primaryEvidenceStatus === "no_contest_retained" ? `The retained primary catalog has no contest for this seat, ${alone}`
+        : row.primaryEvidenceStatus === "all_party_primary" ? `The holder's ${row.primaryEvidenceCycleYear} primary put every party on one ballot, so it gives no Democratic primary share, ${alone}`
+        : row.primaryEvidenceStatus === "multi_seat_primary" ? `The holder's ${row.primaryEvidenceCycleYear} Democratic primary elected more than one member, so no single holder share applies, ${alone}`
+        : `The holder could not be matched to a named candidate in the latest retained Democratic primary, ${alone}`
+      : `In the ${row.primaryEvidenceCycleYear ?? "latest retained"} Democratic primary the holder took ${(100 - row.primaryFeasibility).toFixed(1)}% of named-candidate votes; feasibility is 100 minus that share.`;
     return [
       { key: "blue_baseline", label: "Blue baseline", score: row.blueBaseline, coverage: 1, inferred: false, explanation: `${baseline} The baseline is 0 at a 5-point Democratic margin and 100 at 30 points.` },
       { key: "primary_feasibility", label: "Primary feasibility", score: row.primaryFeasibility, coverage: row.primaryFeasibility === null ? 0 : 1, inferred: false, explanation: feasibility },

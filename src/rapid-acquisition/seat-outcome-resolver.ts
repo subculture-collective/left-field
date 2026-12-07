@@ -124,6 +124,10 @@ function assess(kind: "primary" | "general", contests: readonly ContestEvidence[
   return latest;
 }
 
+/** A holder's own-party primary over every retained round (first round and runoff), read as the outcome ledger reads it. */
+export const resolveHolderPrimary = (contests: readonly ContestEvidence[], holder: HolderName, stateCode: string): ContestResolution =>
+  assess("primary", contests, holder, PRIMARY_RUNOFF_THRESHOLDS[stateCode] ?? null).resolution;
+
 export function resolveOutcome(input: ResolveInput): Resolution {
   const { row, holder } = input;
   if (!(input.upIn2026 ?? row.nextElectionYear === 2026)) return { stage: "not_up_in_2026", candidacy: "not_applicable", primary: notApplicable, general: notApplicable, successorParty: null, outcome: "not_up_in_2026", evidence: "none", evidenceSourceIds: [] };

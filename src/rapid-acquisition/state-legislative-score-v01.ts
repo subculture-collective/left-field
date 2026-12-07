@@ -2,13 +2,14 @@ import { scoreSeat, type SeatRoute, type SeatScoreDriver } from "@/lib/seat-scor
 
 import { democraticFiling, democraticFilingIndex } from "./democratic-filing";
 import { uniqueHolderMatch } from "./holder-name-match";
+import { resolveHolderPrimary } from "./seat-outcome-resolver";
 import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { REFRESH_INPUTS } from "./refresh-inputs";
 import { byteCompare, hash } from "./shared";
 import { readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, type StateGeneralContest, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
 import { STATE_LEGISLATIVE_PRIMARY_CONTEXT, type StateLegislativePrimaryContext } from "./state-legislative-primary-context";
 import { readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber, type StateLegislativeRosterRow } from "./state-legislative-roster";
-import { readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type StatePrimaryResults2026 } from "./state-primary-results-2026";
+import { readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryContest, type StatePrimaryResults2026 } from "./state-primary-results-2026";
 
 /**
  * State-legislative score v0.1: every sitting legislator in a covered state on
@@ -38,6 +39,17 @@ import { readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type StatePrim
  * A Republican-held seat up in the retained primary cycle (2026) with no
  * Democratic filer carries `noDemocratFiled` (see democratic-filing.ts).
  *
+ * A Democratic holder's primary feasibility comes from their 2026 Democratic
+ * primary (first round) wherever `state-primary-results-2026-v1` retains one
+ * for the seat, with the holder found the way the outcome ledger finds them
+ * (holder-name-match.ts: nicknames, hyphenated and "LAST, First" names);
+ * elsewhere it comes from the roster's catalog primary. A holder on an
+ * all-party ballot (top-two or top-four), in a primary that elects more than
+ * one seat, or not found in their primary gets a named status and no
+ * feasibility, never a zero. A holder that primary settles as lost leaves
+ * office at the end of the term and is carried as `holder_lost_primary`, so
+ * an outgoing holder is not ranked on their own defeat.
+ *
  * Returns can be retained before Open States seats the winners. When a
  * seat's contest was held after the roster snapshot, or within the seating
  * window before it (most legislatures seat their members in December or
@@ -50,7 +62,9 @@ import { readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type StatePrim
 const ROSTER_SEATING_WINDOW_DAYS = 120;
 /** The first date on which a roster snapshot is read as seating the winners of a contest held on `electionDate`. */
 const rosterCurrentFrom = (electionDate: string): string => new Date(Date.parse(`${electionDate}T00:00:00Z`) + ROSTER_SEATING_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
-export type StateLegislativeScoreStatus = "scored" | "state_not_covered" | "no_contest_for_district" | "no_major_party_in_contest" | "holder_party_not_scored" | "roster_predates_contest" | "no_democrat_in_baseline";
+export type StateLegislativeScoreStatus = "scored" | "state_not_covered" | "no_contest_for_district" | "no_major_party_in_contest" | "holder_party_not_scored" | "roster_predates_contest" | "no_democrat_in_baseline" | "holder_lost_primary";
+/** The roster's catalog statuses, plus a 2026 primary that cannot give a share: an all-party ballot, or more than one seat. */
+export type PrimaryEvidenceStatus = StateLegislativeRosterRow["primaryEvidence"]["status"] | "all_party_primary" | "multi_seat_primary";
 
 /** The cycle of the retained primary layer (`state-primary-results-2026-v1`). */
 const PRIMARY_CYCLE = 2026;
@@ -89,7 +103,10 @@ export interface StateLegislativeScoreV01Row {
   /** The roster's caucus differs from the major party the holder ran under: a party switch since the election, or a roster error. */
   readonly partyMismatch: boolean;
   readonly primaryFeasibility: number | null;
-  readonly primaryEvidenceStatus: StateLegislativeRosterRow["primaryEvidence"]["status"];
+  readonly primaryEvidenceStatus: PrimaryEvidenceStatus;
+  /** The primary the feasibility status was read from; null when none was retained for the seat. */
+  readonly primaryEvidenceContestId: string | null;
+  readonly primaryEvidenceCycleYear: number | null;
   readonly stateContestation: number | null;
   readonly nextElectionYear: number | null;
   readonly termYears: number;
@@ -115,6 +132,7 @@ export interface StateLegislativeScoreV01Projection {
     baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term";
     nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general";
     omitted: "finance_alignment_local_context";
+    primaryEvidence: "holder_2026_democratic_primary_first_round_else_roster_catalog_primary";
     winnerInference: false;
   }>;
   readonly parents: readonly Readonly<{ id: string; packageSha256: string | null }>[];
@@ -127,6 +145,8 @@ export interface StateLegislativeScoreV01Projection {
     /** Seats whose contest postdates the roster and whose holder did not win it; absent when there are none. */
     rosterPredatesContest?: number;
     noDemocratInBaseline: number;
+    /** Democratic holders their retained 2026 primary settles as lost: outgoing, so not scored. */
+    holderLostPrimary: number;
     /** Scored Republican-held seats flagged `noDemocratFiled`. */
     noDemocratFiled: number;
     /** Scored Republican-held seats by the year of their baseline contest. */
@@ -156,6 +176,40 @@ export const termYearsFor = (stateCode: string, chamber: StateChamber): number =
 export const stateSeatLabel = (stateCode: string, chamber: StateChamber, district: string): string =>
   `${stateCode} ${stateCode === "DC" ? "Council" : chamber === "lower" ? "House" : chamber === "unicameral" ? "Legislature" : "Senate"} ${district}`;
 
+const primaryOfficeOf = (chamber: StateChamber): PrimaryOffice => chamber === "lower" ? "state_lower" : chamber === "upper" ? "state_upper" : "state_unicameral";
+const one = (value: number): number => Math.round(value * 10) / 10;
+
+type PrimaryEvidence = Readonly<{ status: PrimaryEvidenceStatus; contestId: string | null; cycleYear: number | null; primaryFeasibility: number | null }>;
+
+/**
+ * A Democratic holder's primary evidence. The 2026 first-round Democratic primary for the seat, where retained,
+ * stands in for the roster's catalog primary: it is the latest. Feasibility is 100 minus the holder's share of the
+ * named candidates' votes; a nominee the state names without a count was unopposed, a share of 100.
+ */
+export const statePrimaryKey = (seat: Pick<StateLegislativeRosterRow, "stateCode" | "chamber" | "districtKey">): string => `${seat.stateCode}|${primaryOfficeOf(seat.chamber)}|${seat.districtKey}`;
+
+export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: ReadonlyMap<string, readonly StatePrimaryContest[]>): PrimaryEvidence {
+  const catalog: PrimaryEvidence = { status: seat.primaryEvidence.status, contestId: seat.primaryEvidence.contestId, cycleYear: seat.primaryEvidence.cycleYear, primaryFeasibility: seat.primaryEvidence.primaryFeasibility };
+  if (seat.party !== "Democratic") return catalog;
+  const contests = (rounds.get(statePrimaryKey(seat)) ?? []).filter((contest) => contest.stage === "primary");
+  const democratic = contests.filter((contest) => contest.system === "partisan" && contest.party === "Democratic");
+  const allParty = contests.find((contest) => contest.system !== "partisan");
+  if (democratic.length === 0) return allParty ? { status: "all_party_primary", contestId: allParty.contestId, cycleYear: PRIMARY_CYCLE, primaryFeasibility: null } : catalog;
+  const named = (contest: StatePrimaryContest) => contest.candidates.filter((candidate) => !candidate.writeIn);
+  const holderLine = (contest: StatePrimaryContest) => uniqueHolderMatch(seat, named(contest));
+  // Several Democratic primaries for one district elect separate positions; the holder's is the one naming them.
+  const naming = democratic.filter((candidate) => holderLine(candidate) !== null);
+  const contest = democratic.length === 1 ? democratic[0]! : naming.length === 1 ? naming[0]! : null;
+  if (!contest) return { status: "holder_not_in_latest_primary", contestId: null, cycleYear: PRIMARY_CYCLE, primaryFeasibility: null };
+  const found = { contestId: contest.contestId, cycleYear: PRIMARY_CYCLE };
+  if (contest.seats > 1) return { ...found, status: "multi_seat_primary", primaryFeasibility: null };
+  const line = holderLine(contest), total = named(contest).reduce((sum, candidate) => sum + candidate.votes, 0);
+  if (!line) return { ...found, status: "holder_not_in_latest_primary", primaryFeasibility: null };
+  if (contest.unopposedWithoutCount) return { ...found, status: "matched", primaryFeasibility: 0 };
+  if (total === 0) return { ...found, status: "holder_not_in_latest_primary", primaryFeasibility: null };
+  return { ...found, status: "matched", primaryFeasibility: one(100 - one((line.votes / total) * 100)) };
+}
+
 export function buildStateLegislativeScoreV01Projection(
   root = process.cwd(), lock: SourceLock = readSourceLock(root), general: StateLegislativeGeneralResults = readStateLegislativeGeneralResults(root, lock),
   primaries: StatePrimaryResults2026 = readStatePrimaryResults2026(root, lock),
@@ -165,6 +219,22 @@ export function buildStateLegislativeScoreV01Projection(
   const contestation = new Map(context.stateContext.map((row) => [row.state, row.contestationScore]));
   const covered = new Set(general.states.map((state) => state.stateCode));
   const filings = democraticFilingIndex(primaries);
+  // Regular 2026 legislative primaries by district, first rounds and runoffs.
+  const rounds = new Map<string, StatePrimaryContest[]>();
+  for (const contest of primaries.contests) {
+    if (contest.special || contest.district === null || !contest.office.startsWith("state_")) continue;
+    const key = `${contest.stateCode}|${contest.office}|${contest.district}`;
+    rounds.set(key, [...(rounds.get(key) ?? []), contest]);
+  }
+  // The holder's Democratic primary over every round, as the outcome ledger reads it.
+  const lostPrimary = (seat: StateLegislativeRosterRow): boolean => {
+    const own = (rounds.get(statePrimaryKey(seat)) ?? []).filter((contest) => contest.system === "partisan" && contest.party === "Democratic").map((contest) => ({
+      contestId: contest.contestId, sourceIds: [contest.sourceId], party: contest.party, electionDate: contest.electionDate, seats: contest.seats, advance: contest.advance,
+      candidates: contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => ({ name: candidate.name, votes: candidate.votes })),
+      sourceMarkedWinners: contest.sourceMarkedWinners, countStatus: contest.countStatus,
+    }));
+    return own.length > 0 && resolveHolderPrimary(own, seat, seat.stateCode).status === "lost";
+  };
 
   // The latest regular cycle each state's returns cover, per chamber. A contest from an earlier term never stands in
   // for a seat that was up in that cycle: the district was uncontested and left off the ballot, or left out on purpose.
@@ -229,10 +299,11 @@ export function buildStateLegislativeScoreV01Projection(
 
   const rows = roster.rows.map((seat): StateLegislativeScoreV01Row => {
     const termYears = termYearsFor(seat.stateCode, seat.chamber);
+    const evidence = holderPrimaryEvidence(seat, rounds);
     const base = {
       seatId: seat.seatId, seatLabel: stateSeatLabel(seat.stateCode, seat.chamber, seat.district), stateCode: seat.stateCode, chamber: seat.chamber, district: seat.district, seatSlot: seat.seatSlot,
       holderName: seat.name, openStatesId: seat.openStatesId, incumbentParty: seat.rawParty,
-      primaryFeasibility: seat.primaryEvidence.primaryFeasibility, primaryEvidenceStatus: seat.primaryEvidence.status, termYears,
+      primaryFeasibility: evidence.primaryFeasibility, primaryEvidenceStatus: evidence.status, primaryEvidenceContestId: evidence.contestId, primaryEvidenceCycleYear: evidence.cycleYear, termYears,
     };
     const holderLine = (contest: StateGeneralContest | null): StateGeneralContest["candidates"][number] | null => {
       if (!contest) return null;
@@ -270,11 +341,12 @@ export function buildStateLegislativeScoreV01Projection(
     if (contest.democraticMarginPercentagePoints === null) return unscored("no_major_party_in_contest", contest, caucus);
     if (caucus === null) return unscored("holder_party_not_scored", contest, null);
     if (caucus === "Republican" && !contest.candidates.some((candidate) => candidate.party === "Democratic" && !candidate.writeIn)) return unscored("no_democrat_in_baseline", contest, caucus);
+    if (caucus === "Democratic" && lostPrimary(seat)) return unscored("holder_lost_primary", contest, caucus);
     const nextElectionYear = termEnd(contest);
     const noDemocratFiled = caucus === "Republican" && nextElectionYear === PRIMARY_CYCLE
       && democraticFiling(filings, { stateCode: seat.stateCode, office: seat.chamber === "lower" ? "state_lower" : seat.chamber === "upper" ? "state_upper" : "state_unicameral", district: seat.districtKey }) === "no_democrat_filed";
     const stateContestation = caucus === "Republican" ? contestation.get(seat.stateCode) ?? null : null;
-    const scored = scoreSeat({ caucus, presidentialDemocraticMargin2024: contest.democraticMarginPercentagePoints, primaryFeasibility: caucus === "Democratic" ? seat.primaryEvidence.primaryFeasibility : null, alignmentGap: null, cashOnHand: null, localContext: null, stateContestation });
+    const scored = scoreSeat({ caucus, presidentialDemocraticMargin2024: contest.democraticMarginPercentagePoints, primaryFeasibility: caucus === "Democratic" ? evidence.primaryFeasibility : null, alignmentGap: null, cashOnHand: null, localContext: null, stateContestation });
     const unsigned = {
       ...base, caucus, status: "scored" as const, ...identity(contest, caucus),
       baselineContestId: contest.contestId, baselineCycleYear: contest.cycleYear, baselineElectionDate: contest.electionDate, baselineContested: contest.contested, baselineSeats: contest.seats,
@@ -299,6 +371,7 @@ export function buildStateLegislativeScoreV01Projection(
     democraticScored: democrats.length, republicanScored: republicans.length, primaryFeasibilityValues: democrats.filter((row) => row.primaryFeasibility !== null).length,
     uncontestedBaselines: scored.filter((row) => row.baselineContested === false).length, democraticMaxScore: max(democrats), republicanMaxScore: max(republicans),
     noDemocratInBaseline: rows.filter((row) => row.status === "no_democrat_in_baseline").length,
+    holderLostPrimary: rows.filter((row) => row.status === "holder_lost_primary").length,
     noDemocratFiled: republicans.filter((row) => row.noDemocratFiled).length,
     republicanBaselineCycles: Object.fromEntries([...new Set(republicans.map((row) => row.baselineCycleYear!))].sort().map((year) => [String(year), republicans.filter((row) => row.baselineCycleYear === year).length])),
     swingScenarios: SWING_SCENARIOS.map((shift) => {
@@ -311,7 +384,7 @@ export function buildStateLegislativeScoreV01Projection(
   };
   const unsigned = {
     schema: "state-legislative-score-v01-projection-v1" as const, version: 1 as const,
-    methodology: { status: "active" as const, roster: "openstates_people_current_csv_cc0" as const, baseline: "own_race_general_election_democratic_margin_from_official_state_returns" as const, baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term" as const, nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general" as const, omitted: "finance_alignment_local_context" as const, winnerInference: false as const },
+    methodology: { status: "active" as const, roster: "openstates_people_current_csv_cc0" as const, baseline: "own_race_general_election_democratic_margin_from_official_state_returns" as const, baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term" as const, nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general" as const, omitted: "finance_alignment_local_context" as const, primaryEvidence: "holder_2026_democratic_primary_first_round_else_roster_catalog_primary" as const, winnerInference: false as const },
     parents: [{ id: STATE_LEGISLATIVE_ROSTER.id, packageSha256: roster.packageSha256 }, { id: STATE_LEGISLATIVE_GENERAL_RESULTS.id, packageSha256: general.packageSha256 }, { id: STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, packageSha256: context.packageSha256 }, { id: STATE_PRIMARY_RESULTS_2026.id, packageSha256: primaries.packageSha256 }, { id: REFRESH_INPUTS.id, packageSha256: null }],
     sourceIds: STATE_LEGISLATIVE_SCORE_V01.parentIds(), coveredStates: [...covered].sort(), rows, summary,
     rowSetSha256: hash("dsa-seats:state-legislative-score-v01-row-set:v1", rows),

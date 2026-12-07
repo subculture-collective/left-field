@@ -4,7 +4,7 @@ import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { readStateLegislativeScoreV01Projection } from "@/rapid-acquisition/state-legislative-score-v01";
 
 import { readPriorityIndexRelease, validatePriorityIndexRelease } from "./priority-index-release";
-import { FilesystemPriorityIndexRepository, rankAcrossChambers } from "./priority-index-store";
+import { byPriority, FilesystemPriorityIndexRepository, rankAcrossChambers } from "./priority-index-store";
 
 // The weekly refresh bumps the release and re-pins the dated inputs, so these
 // tests check the descriptor against the refresh pointer and the projections
@@ -50,5 +50,15 @@ describe("priority index release and cross-chamber ranking", () => {
     const senate = briefs.filter((row) => row.chamber === "senate");
     expect(senate.find((row) => row.districtLabel === "VT-S1")).toMatchObject({ incumbentParty: "Democratic", qualifyingRoute: "democratic_incumbent_primary", nextElectionYear: 2030 });
     expect(rankAcrossChambers(briefs.slice(0, 3).reverse()).map((row) => row.rank)).toEqual([1, 2, 3]);
+    // Seats tied on score are ordered by margin, then by seat id.
+    expect(briefs.every((row, index) => index === 0 || byPriority(briefs[index - 1]!, row) < 0)).toBe(true);
+    const base = briefs[0];
+    const tied = [
+      { ...base!, seatCycleId: "c", provisionalTargetScore: 86, presidentialDemocraticMargin2024: 40 },
+      { ...base!, seatCycleId: "b", provisionalTargetScore: 86, presidentialDemocraticMargin2024: 72.5 },
+      { ...base!, seatCycleId: "a", provisionalTargetScore: 86, presidentialDemocraticMargin2024: 40 },
+      { ...base!, seatCycleId: "d", provisionalTargetScore: 90, presidentialDemocraticMargin2024: 10 },
+    ];
+    expect(rankAcrossChambers(tied).map((row) => row.seatCycleId)).toEqual(["d", "b", "a", "c"]);
   });
 });
