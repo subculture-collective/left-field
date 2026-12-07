@@ -139,8 +139,8 @@ export default async function Sources() {
             <SourceInput
               title="Cash vulnerability"
               coverage={`${driverCoverage("cash_vulnerability")} / ${indexRows.length}`}
-              source="FEC candidate summary snapshot named by the refresh pointer; the release aggregate is retained where the snapshot has no row"
-              use="Affects both routes and is refreshed by rapid:refresh. Seats without a snapshot row keep the release aggregate."
+              source="FEC candidate summary snapshot of November 3, 2026, the last before the general; the release aggregate is retained where the snapshot has no row"
+              use="Affects both routes. Held at the pre-election snapshot until the House model moves to the 120th Congress; rapid:refresh still retains each new snapshot. Seats without a snapshot row keep the release aggregate."
             />
             <SourceInput
               title="Local context"
