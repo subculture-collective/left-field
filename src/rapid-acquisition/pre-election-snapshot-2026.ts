@@ -1,10 +1,13 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import type { PriorityChamber, PriorityRoute } from "@/lib/house-priority-index";
 import { PRIORITY_INDEX_RELEASE, readPriorityIndexRelease } from "@/lib/priority-index-release";
 import { FilesystemPriorityIndexRepository } from "@/lib/priority-index-store";
 
 import { GOVERNOR_SCORE_V01, readGovernorScoreV01Projection } from "./governor-score-v01";
 import { HOUSE_SCORE_V11 } from "./house-score-v11-active";
-import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
+import { findSourceLockEntry, readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { readSenateScoreV01Projection, SENATE_SCORE_V01 } from "./senate-score-v01";
 import { byteCompare, hash } from "./shared";
 import { readStateLegislativeScoreV01Projection, STATE_LEGISLATIVE_SCORE_V01, type StateLegislativeScoreStatus } from "./state-legislative-score-v01";
@@ -31,6 +34,42 @@ export const PRE_ELECTION_SNAPSHOT_2026 = {
 export const PRE_ELECTION_MODEL_VERSION = "v1.17";
 const PACKAGE_DOMAIN = "dsa-seats:pre-election-snapshot-2026-package:v1";
 
+/**
+ * The pre-primary snapshot for 2028, planned and not yet frozen. It is the same
+ * seat table as the 2026 one, taken before the first 2028 primary so the
+ * primary route is tested against an index that has not read the primary.
+ * `rapid:freeze-pre-election` writes it once, with a freeze date, from the
+ * release live that day (docs/operations/post-election-runbook.md).
+ */
+export const PRE_PRIMARY_SNAPSHOT_2028 = {
+  id: "priority-index-pre-primary-2028-v1",
+  path: "data/metadata/priority-index-pre-primary-2028-v1.json",
+  url: "urn:dsa-seats:priority-index-pre-primary-2028:v1",
+  parentIds: [HOUSE_SCORE_V11.id, SENATE_SCORE_V01.id, GOVERNOR_SCORE_V01.id, STATE_LEGISLATIVE_SCORE_V01.id, PRIORITY_INDEX_RELEASE.id],
+} as const;
+
+export interface PreElectionSnapshotSpec {
+  readonly id: string;
+  readonly path: string;
+  readonly url: string;
+  readonly parentIds: readonly string[];
+  readonly schema: PreElectionSnapshot["schema"];
+  readonly packageDomain: string;
+  /** Release model the builder accepts; null takes the live release. */
+  readonly modelVersion: string | null;
+  /** The freeze date of a snapshot whose date is fixed; null takes `--date`. */
+  readonly fixedDate: string | null;
+  /** The last day a freeze may be dated, or null for none. */
+  readonly latestDate: string | null;
+}
+
+/** The snapshots the freeze command knows. The 2026 entry keeps its original behaviour: v1.17 only, dated by its release, no `frozenOn` field. */
+export const PRE_ELECTION_SNAPSHOT_SPECS: readonly PreElectionSnapshotSpec[] = [
+  { ...PRE_ELECTION_SNAPSHOT_2026, schema: "priority-index-pre-election-2026-v1", packageDomain: PACKAGE_DOMAIN, modelVersion: PRE_ELECTION_MODEL_VERSION, fixedDate: "2026-11-03", latestDate: null },
+  // Texas and North Carolina vote on 2028-03-07; no earlier state primary for a covered seat is known.
+  { ...PRE_PRIMARY_SNAPSHOT_2028, schema: "priority-index-pre-primary-2028-v1", packageDomain: "dsa-seats:pre-primary-snapshot-2028-package:v1", modelVersion: null, fixedDate: null, latestDate: "2028-03-06" },
+];
+
 export type HolderParty = "Democratic" | "Republican" | "Independent" | "Other";
 
 export interface PreElectionSeatRow {
@@ -53,16 +92,20 @@ export interface PreElectionSeatRow {
   readonly rowSha256: string;
 }
 
-export interface PreElectionSnapshot2026 {
-  readonly schema: "priority-index-pre-election-2026-v1";
+export interface PreElectionSnapshot {
+  readonly schema: "priority-index-pre-election-2026-v1" | "priority-index-pre-primary-2028-v1";
   readonly version: 1;
   readonly modelVersion: string;
   readonly publishedAt: string;
+  /** The date the snapshot was frozen for; absent from the 2026 snapshot, whose date is its release's. */
+  readonly frozenOn?: string;
   readonly rows: readonly PreElectionSeatRow[];
   readonly summary: Readonly<{ seats: number; scored: number; byChamber: Readonly<Record<PriorityChamber, Readonly<{ seats: number; scored: number }>>> }>;
   readonly rowSetSha256: string;
   readonly packageSha256: string;
 }
+
+export type PreElectionSnapshot2026 = PreElectionSnapshot & { readonly schema: "priority-index-pre-election-2026-v1" };
 
 const fail = (code: string): never => { throw new Error(`PRE_ELECTION_${code}`); };
 
@@ -77,9 +120,44 @@ export const holderPartyOf = (raw: string): HolderParty => {
 
 const CHAMBERS: readonly PriorityChamber[] = ["house", "senate", "governor", "state_house", "state_senate"];
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const isCalendarDate = (value: string): boolean => DATE.test(value) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
+export const preElectionSnapshotSpec = (id: string): PreElectionSnapshotSpec => PRE_ELECTION_SNAPSHOT_SPECS.find((spec) => spec.id === id) ?? fail(`UNKNOWN_SNAPSHOT:${id}`);
+
+/**
+ * Checks a freeze before anything is built or written: the id is one the command
+ * knows, it is neither pinned nor on disk, and the date is a real day that is not
+ * in the future (`today`) and not past the spec's last allowed day. Returns the
+ * spec and the date to freeze for.
+ */
+export function planPreElectionFreeze(input: { id: string; date?: string | undefined; today: string; root?: string; lock?: SourceLock }): { spec: PreElectionSnapshotSpec; frozenOn: string } {
+  const root = input.root ?? process.cwd();
+  const spec = preElectionSnapshotSpec(input.id);
+  if (findSourceLockEntry(input.lock ?? readSourceLock(root), spec.id)) fail(`ALREADY_FROZEN:${spec.id}`);
+  if (existsSync(join(root, spec.path))) fail(`FILE_EXISTS:${spec.path}`);
+  if (spec.fixedDate !== null) {
+    if (input.date !== undefined && input.date !== spec.fixedDate) fail(`DATE_MISMATCH:${spec.id}:${input.date}`);
+    return { spec, frozenOn: spec.fixedDate };
+  }
+  const date = input.date ?? fail(`DATE_REQUIRED:${spec.id}`);
+  if (!isCalendarDate(date)) fail(`DATE_INVALID:${date}`);
+  if (date > input.today) fail(`DATE_IN_FUTURE:${date}`);
+  if (spec.latestDate !== null && date > spec.latestDate) fail(`DATE_TOO_LATE:${date}:${spec.latestDate}`);
+  return { spec, frozenOn: date };
+}
+
 export function buildPreElectionSnapshot2026(root = process.cwd(), lock: SourceLock = readSourceLock(root)): PreElectionSnapshot2026 {
+  return buildPreElectionSnapshot(PRE_ELECTION_SNAPSHOT_2026.id, undefined, root, lock) as PreElectionSnapshot2026;
+}
+
+/** Builds the seat table for `id` from the live release. A snapshot with a fixed date takes none; any other takes the date it is frozen for, which the live release may not postdate. */
+export function buildPreElectionSnapshot(id: string, frozenOn: string | undefined, root = process.cwd(), lock: SourceLock = readSourceLock(root)): PreElectionSnapshot {
+  const spec = preElectionSnapshotSpec(id);
+  if (spec.fixedDate === null && frozenOn === undefined) fail(`DATE_REQUIRED:${id}`);
   const release = readPriorityIndexRelease(root, lock);
-  if (release.modelVersion !== PRE_ELECTION_MODEL_VERSION) fail(`MODEL_VERSION:${release.modelVersion}`);
+  if (spec.modelVersion !== null && release.modelVersion !== spec.modelVersion) fail(`MODEL_VERSION:${release.modelVersion}`);
+  if (spec.fixedDate === null && release.publishedAt > frozenOn!) fail(`RELEASE_AFTER_DATE:${release.publishedAt}:${frozenOn}`);
   // The brief layer reads the checkout it runs in; the snapshot is frozen once from this one.
   const briefs = new FilesystemPriorityIndexRepository().getBriefs();
   const byId = new Map(briefs.map((brief) => [brief.seatCycleId, brief]));
@@ -116,16 +194,24 @@ export function buildPreElectionSnapshot2026(root = process.cwd(), lock: SourceL
     return [chamber, { seats: own.length, scored: own.filter((row) => row.scoreStatus === "scored").length }];
   })) as Record<PriorityChamber, { seats: number; scored: number }>;
   const unsigned = {
-    schema: "priority-index-pre-election-2026-v1" as const, version: 1 as const,
-    modelVersion: release.modelVersion, publishedAt: release.publishedAt, rows,
+    schema: spec.schema, version: 1 as const,
+    modelVersion: release.modelVersion, publishedAt: release.publishedAt, ...(spec.fixedDate === null ? { frozenOn: frozenOn! } : {}), rows,
     summary: { seats: rows.length, scored: briefs.length, byChamber },
     rowSetSha256: hash("dsa-seats:pre-election-seat-row-set:v1", rows.map((row) => row.rowSha256)),
   };
-  return { ...unsigned, packageSha256: hash(PACKAGE_DOMAIN, unsigned) };
+  return { ...unsigned, packageSha256: hash(spec.packageDomain, unsigned) };
 }
 
 export function readPreElectionSnapshot2026(root = process.cwd(), lock: SourceLock = readSourceLock(root)): PreElectionSnapshot2026 {
   const { value } = readPinnedPackage<PreElectionSnapshot2026>(lock, PRE_ELECTION_SNAPSHOT_2026.id, PACKAGE_DOMAIN, root);
   if (value.schema !== "priority-index-pre-election-2026-v1" || value.version !== 1 || value.modelVersion !== PRE_ELECTION_MODEL_VERSION || value.rows.length !== value.summary.seats) fail("PINNED_INVALID");
+  return value;
+}
+
+/** Reads a frozen snapshot of any id the freeze command knows, once it is pinned. */
+export function readPreElectionSnapshot(id: string, root = process.cwd(), lock: SourceLock = readSourceLock(root)): PreElectionSnapshot {
+  const spec = preElectionSnapshotSpec(id);
+  const { value } = readPinnedPackage<PreElectionSnapshot>(lock, spec.id, spec.packageDomain, root);
+  if (value.schema !== spec.schema || value.version !== 1 || value.rows.length !== value.summary.seats || (spec.fixedDate === null && !value.frozenOn)) fail("PINNED_INVALID");
   return value;
 }

@@ -31,6 +31,31 @@ Picked up without code changes:
 4. **January 3, 2027: 120th Congress.** The Senate layer follows the next refresh. The House needs the new model before it reflects the new members.
 5. **January 2027: governors take office** (most states). The governor layer follows the next refresh.
 
+## Freezing the Priority Index for outcome tests
+
+A frozen snapshot is the fixed point the outcome ledger compares against. The command is `npm run rapid:freeze-pre-election`. It writes one snapshot once, refuses an id that is already pinned or already on disk, and never moves a pinned file. `--id` picks the snapshot and `--date` is the day it is frozen for (YYYY-MM-DD). The date is required for every id except the 2026 one. It may not be in the future, may not precede the live release, and for the 2028 pre-primary snapshot may not be later than 2028-03-06.
+
+| Snapshot | Tests | Frozen |
+|---|---|---|
+| `priority-index-pre-election-2026-v1` | the 2026 pre-general index, including `republican_fringe_general` | 2026-11-03, done |
+| `priority-index-pre-primary-2028-v1` | the Democratic-held routes (`deep_blue`, `aipac_supported_blue`, `democratic_incumbent_primary`) against the 2028 primaries | by **Friday, 2028-02-18** |
+
+The 2026 snapshot was frozen after every primary, so in Georgia, Kentucky, North Carolina and Ohio the score already held the 2026 primary and 120 seats left the primary test (`docs/reviews/pre-election-index-2026-results-update-2026-12-06.md`). The 2028 snapshot is taken before the first primary instead.
+
+**Step, dated 2028-02-18 at the latest: freeze `priority-index-pre-primary-2028-v1`.**
+
+1. Wait for the Monday 2028-02-14 refresh pull request to merge, so the live release is the newest one. Do not freeze on a branch with unmerged refresh work.
+2. Check that the House, Senate, governor and state-legislative projections the builder reads are still the models in `PRE_PRIMARY_SNAPSHOT_2028.parentIds` (`src/rapid-acquisition/pre-election-snapshot-2026.ts`). A new House model for the 120th Congress, or a changed projection, means updating the builder and that list first, in a pull request of its own.
+3. Run `npm run rapid:freeze-pre-election -- --id priority-index-pre-primary-2028-v1 --date 2028-02-18` (use the day you run it). It prints the seat count, model version, release date and digests.
+4. Run `npm run data:verify`, then commit the new file and the `data/source-lock.json` entry. Do not run `rapid:publish` over them: the snapshot is pinned and never re-derived.
+5. Record the model version, the freeze date and the digest in the review note for that week.
+
+Why that date. Texas and North Carolina hold their primaries on **Tuesday, 2028-03-07**. Texas lists it on the Secretary of State's Important Election Dates page, which also gives early voting from 2028-02-24 and a candidate filing deadline of 2027-12-13, and says the dates are subject to the 2027 legislative session (https://www.sos.texas.gov/elections/important-election-dates, read 2026-12-07). North Carolina sets its primary in G.S. 163-1(b) as the Tuesday after the first Monday in March before each November general election, which is 2028-03-07 (https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-1.html, read 2026-12-07). The freeze falls on the last Friday before Texas early voting opens and leaves two weeks before election day.
+
+Earlier contests. Reported calendars put the Democratic early window (South Carolina 2028-01-22 through Virginia 2028-02-29) and the Republican caucuses and primaries before March, but those are presidential preference contests and name none of the seats in the index. That comes from news and tracker pages, not from the states, and no state calendar was found that puts a primary for a House, Senate, governor or legislative seat before 2028-03-07. Only Texas and North Carolina were read from their own sources. Re-read the Texas page and check the other March states (California, Arkansas, Alabama and the rest of the March 7 group) in January 2028; if one moves a covered primary earlier, move the freeze date and `latestDate` in `PRE_ELECTION_SNAPSHOT_SPECS` before February 18.
+
+The 2028 outcome ledger is not built yet. The snapshot has no reader in the ledger until it is.
+
 ## Adding a 2026 state-legislative source
 
 For each covered state:
