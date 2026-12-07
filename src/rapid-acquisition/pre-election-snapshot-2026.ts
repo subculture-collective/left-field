@@ -207,11 +207,3 @@ export function readPreElectionSnapshot2026(root = process.cwd(), lock: SourceLo
   if (value.schema !== "priority-index-pre-election-2026-v1" || value.version !== 1 || value.modelVersion !== PRE_ELECTION_MODEL_VERSION || value.rows.length !== value.summary.seats) fail("PINNED_INVALID");
   return value;
 }
-
-/** Reads a frozen snapshot of any id the freeze command knows, once it is pinned. */
-export function readPreElectionSnapshot(id: string, root = process.cwd(), lock: SourceLock = readSourceLock(root)): PreElectionSnapshot {
-  const spec = preElectionSnapshotSpec(id);
-  const { value } = readPinnedPackage<PreElectionSnapshot>(lock, spec.id, spec.packageDomain, root);
-  if (value.schema !== spec.schema || value.version !== 1 || value.rows.length !== value.summary.seats || (spec.fixedDate === null && !value.frozenOn)) fail("PINNED_INVALID");
-  return value;
-}
