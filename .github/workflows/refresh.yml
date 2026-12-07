@@ -92,7 +92,7 @@ jobs:
           git commit -m "Refresh priority index inputs ${date}"
           git push origin "$branch"
           pr_body="$RUNNER_TEMP/pr-body.md"
-          { echo "Automated refresh. Review the generated note under docs/reviews/ and the artifact diffs, then mark this pull request ready; it merges once Mirror CI passes. A changed state-returns file below means the publisher re-issued it since it was pinned: retain it under a new source id with \`supersedes\` (see docs/operations/post-election-runbook.md)."; echo; cat "$RUNNER_TEMP/state-returns-probe.md"; } > "$pr_body"
+          { echo "Automated refresh. Review the generated note under docs/reviews/ and the artifact diffs, then mark this pull request ready; it merges once Mirror CI passes. A changed state-returns file below means the publisher re-issued it since it was pinned: retain it under a new source id with \`supersedes\` (see docs/operations/post-election-runbook.md)."; echo; echo "House and Senate cash stay on the last FEC snapshot before the 2026 general (\`FEDERAL_CASH_HOLD\` in src/rapid-acquisition/refresh-inputs.ts) until the 120th Congress is scored (#48). This refresh retains the new FEC snapshot but does not apply it to House or Senate cash."; echo; cat "$RUNNER_TEMP/state-returns-probe.md"; } > "$pr_body"
           gh pr create --draft --title "Refresh priority index inputs ${date}" --body-file "$pr_body" --base main --head "$branch"
           # Branch protection requires "Mirror CI gate" on the head commit.
           gh workflow run mirror-ci.yml --ref "$branch"

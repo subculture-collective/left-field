@@ -4,12 +4,12 @@ import { cashVulnerabilityScore } from "@/lib/seat-score";
 import { readFecCandidateSummary, type FecCandidateSummaryRow } from "./fec-candidate-summary";
 import { readHouseScoreV09ActiveProjection, republicanRouteScore } from "./house-score-v09-active";
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
-import { readRefreshInputs, REFRESH_INPUTS } from "./refresh-inputs";
+import { FEDERAL_CASH_HOLD, REFRESH_INPUTS } from "./refresh-inputs";
 import { byteCompare, hash } from "./shared";
 
 /**
- * House score v0.10: incumbent finance refreshed from the FEC candidate
- * summary snapshot named by the refresh pointer.
+ * House score v0.10: incumbent finance refreshed from an FEC candidate
+ * summary snapshot, held at FEDERAL_CASH_HOLD until the 120th Congress is scored.
  *
  * Every other component is carried from v0.9 unchanged. For each seat the
  * incumbent's FEC candidate ids (Congress Legislators) are looked up in the
@@ -63,7 +63,7 @@ export const HOUSE_SCORE_V10 = {
   url: "urn:dsa-seats:house-score-v10-active-projection:v1",
   // Literal parent id: naming HOUSE_SCORE_V09 here would evaluate during the v0.9 module's own import cycle.
   staticParentIds: ["house-score-v09-active-projection-v1", "congress-legislators-current-20260804", REFRESH_INPUTS.id],
-  parentIds: (root: string, lock: SourceLock): string[] => [...HOUSE_SCORE_V10.staticParentIds, readRefreshInputs(root, lock).fecCandidateSummaryId],
+  parentIds: (): string[] => [...HOUSE_SCORE_V10.staticParentIds, FEDERAL_CASH_HOLD.fecCandidateSummaryId],
 } as const;
 
 type Legislator = { id?: { bioguide?: string; fec?: string[] } };
@@ -73,9 +73,8 @@ const driver = (brief: PublicPriorityBrief, key: string): number | null => { con
 const democraticScore = (structural: number, alignment: number, cash: number | null): number => cash === null ? one((0.65 * structural + 0.2 * alignment) / 0.85) : one(0.65 * structural + 0.2 * alignment + 0.15 * cash);
 
 export function buildHouseScoreV10ActiveProjection(root = process.cwd(), lock: SourceLock = readSourceLock(root)): HouseScoreV10ActiveProjection {
-  const inputs = readRefreshInputs(root, lock);
   const v09 = readHouseScoreV09ActiveProjection(root, lock);
-  const finance = readFecCandidateSummary(lock, inputs.fecCandidateSummaryId, root);
+  const finance = readFecCandidateSummary(lock, FEDERAL_CASH_HOLD.fecCandidateSummaryId, root);
   const congress = JSON.parse(readRetainedSource(lock, "congress-legislators-current-20260804", root).bytes.toString("utf8")) as Legislator[];
   const fecIds = new Map(congress.flatMap((person) => person.id?.bioguide ? [[person.id.bioguide, (person.id.fec ?? []).filter((id) => id.startsWith("H"))] as const] : []));
   const parentById = new Map(v09.rows.map((row) => [row.seatCycleId, row]));
@@ -125,8 +124,8 @@ export function buildHouseScoreV10ActiveProjection(root = process.cwd(), lock: S
   };
   const unsigned = {
     schema: "house-score-v10-active-projection-v1" as const, version: 1 as const,
-    methodology: { status: "active" as const, financeSource: inputs.fecCandidateSummaryId, financeSnapshotDate: inputs.snapshotDate, structuralInputs: "v0.9_carried_unchanged" as const, democraticFormula: "0.65_structural+0.20_alignment+0.15_cash_renormalized_when_cash_missing" as const, republicanFormula: "v0.9_coverage_scaled_route_with_refreshed_cash" as const, priorScoreReproductionCheck: true as const, sourceWinnerInference: false as const },
-    parents: [{ id: "house-score-v09-active-projection-v1", packageSha256: v09.packageSha256 }, { id: inputs.fecCandidateSummaryId, packageSha256: null }, { id: REFRESH_INPUTS.id, packageSha256: null }],
+    methodology: { status: "active" as const, financeSource: FEDERAL_CASH_HOLD.fecCandidateSummaryId, financeSnapshotDate: FEDERAL_CASH_HOLD.asOf, structuralInputs: "v0.9_carried_unchanged" as const, democraticFormula: "0.65_structural+0.20_alignment+0.15_cash_renormalized_when_cash_missing" as const, republicanFormula: "v0.9_coverage_scaled_route_with_refreshed_cash" as const, priorScoreReproductionCheck: true as const, sourceWinnerInference: false as const },
+    parents: [{ id: "house-score-v09-active-projection-v1", packageSha256: v09.packageSha256 }, { id: FEDERAL_CASH_HOLD.fecCandidateSummaryId, packageSha256: null }, { id: REFRESH_INPUTS.id, packageSha256: null }],
     rows, summary, rowSetSha256: hash("dsa-seats:house-score-v10-active-row-set:v1", rows),
   };
   return { ...unsigned, packageSha256: hash("dsa-seats:house-score-v10-active-package:v1", unsigned) };
