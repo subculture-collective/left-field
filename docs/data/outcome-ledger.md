@@ -7,12 +7,26 @@ Status: active, 2026-11-04. Two artifacts answer what the Priority Index covered
 | Artifact | Built by | Rebuilt | Parents |
 |---|---|---|---|
 | `priority-index-pre-election-2026-v1` | `npm run rapid:freeze-pre-election`, once | never; the script refuses to run again | the four v1.17 projections and the release descriptor |
+| `priority-index-pre-primary-2028-v1` (planned, not frozen) | `npm run rapid:freeze-pre-election -- --id priority-index-pre-primary-2028-v1 --date YYYY-MM-DD`, once, by 2028-02-18 | never | the same four projections and the release descriptor, as live on the freeze date |
 | `state-primary-results-2026-v1` | `npm run rapid:state-primaries`, then `rapid:intake derive state-primary-results-2026-v1`; every `rapid:publish` | when an adapter changes | the official 2026 primary files each state adapter declares (`src/rapid-acquisition/state-primary/`) |
 | `seat-outcome-ledger-v1` | `rapid:intake derive seat-outcome-ledger-v1`; every `rapid:publish` | weekly | the snapshot, `state-primary-results-2026-v1`, `house-incumbent-candidacy-v1`, the earlier 2026 House primary artifacts and reviewed House files, the 2026 state-legislative primary catalogs, the state-legislative roster, the governor projection, and the Congress rosters |
 
 The snapshot holds every seat of the v1.17 release (7,916: 430 House, 100 Senate, 50 governors, 7,336 state legislative) with holder, party, score status, route, score, cross-chamber and chamber rank, and the unscored reason where there is one. Its test reproduces it from its parents; its digest never changes, so `/outcomes` always compares the same pre-election scores with the latest evidence.
 
 The ledger joins each frozen row to the evidence retained at the refresh snapshot (`observedAt`) and writes a `comparison` block: outcome counts by chamber, route and score band (70+, 50–69.9, under 50) and by cross-chamber rank quartile. A second block, `primaryComparison`, counts the holder's 2026 primary for the same scored seats on the ballot (`won`, `lost`, `pending`, `not_on_ballot`, `other_office`, `unknown`). A won primary settles no outcome, so `comparison` counts it as unknown; the primary record keeps it, so a band's losses can be read against its settled primaries. The site reads both through `src/lib/outcome-ledger-view.ts`. The first reading is `docs/reviews/pre-election-index-primary-assessment-2026-11-06.md`; `docs/reviews/pre-election-index-2026-results-update-2026-12-06.md` tests the primary record seat by seat (`scripts/assess-democratic-primaries-2026.py`).
+
+## Which snapshot tests which route
+
+The 2026 snapshot was frozen on 2026-11-03, after every primary, so a score read from a state's retained primaries already held its 2026 result (Georgia, Kentucky, North Carolina and Ohio: 120 seats). A route is tested against the snapshot that was frozen before the contest it is judged on.
+
+| Route | Held by | Tested against | Contest |
+|---|---|---|---|
+| `deep_blue` | Democrat | the pre-primary snapshot | the holder's primary |
+| `aipac_supported_blue` | Democrat | the pre-primary snapshot | the holder's primary |
+| `democratic_incumbent_primary` | Democrat | the pre-primary snapshot | the holder's primary |
+| `republican_fringe_general` | Republican | the pre-general snapshot | the general election |
+
+For 2026 there is only the pre-general snapshot, so the Democratic-held routes were tested against it with the 120 seats left out. For 2028 the Democratic-held routes use `priority-index-pre-primary-2028-v1`, frozen before the first primary on 2028-03-07, and `republican_fringe_general` is tested against a pre-general snapshot frozen before the 2028 general (no id for it exists in the freeze command yet). Freeze dates and steps: `docs/operations/post-election-runbook.md`. The 2028 ledger is not built yet.
 
 ## Outcomes and evidence
 
