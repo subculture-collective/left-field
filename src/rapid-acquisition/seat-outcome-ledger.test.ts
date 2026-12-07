@@ -62,13 +62,14 @@ describe("seat outcome ledger", () => {
     // The statewide primary layer: losses across chambers and parties, including holders who ran in a redrawn
     // district (TX-09 in TX-18), runoff losses (GA House 117 and 177), and losses a nickname used to hide (TN-05).
     const lost = new Set(value.rows.filter((row) => row.outcome === "incumbent_lost_primary").map((row) => row.seatLabel));
-    for (const seat of ["CO-01", "TX-09", "TX-32", "TN-05", "KY-04", "GA House 117", "GA House 157", "GA House 177", "GA Senate 15", "KY House 30", "KY House 44", "KY House 63", "DE House 28", "CT-01", "NY-10", "RI-Gov"]) expect(lost.has(seat), seat).toBe(true);
+    for (const seat of ["CO-01", "TX-09", "TX-32", "TN-05", "KY-04", "GA House 117", "GA House 157", "GA House 177", "KY House 30", "KY House 44", "KY House 63", "DE House 28", "CT-01", "NY-10", "RI-Gov"]) expect(lost.has(seat), seat).toBe(true);
     expect(lost.size).toBeGreaterThan(150);
     expect(value.rows.every((row) => row.outcome !== "incumbent_lost_primary" || row.primary.status === "lost")).toBe(true);
     // Ballot names that differ from the roster (nickname, apostrophe, incumbent marker) still match; absence is claimed only when no candidate shares the family name.
     expect(value.rows.find((row) => row.seatLabel === "GA House 95")).toMatchObject({ holderName: "Dar'shun Kendrick", primary: { status: "won" } });
     expect(value.rows.find((row) => row.seatLabel === "GA House 143")).toMatchObject({ holderName: "Nissa Jones", primary: { status: "won" } });
-    expect(value.rows.find((row) => row.seatLabel === "GA Senate 15")).toMatchObject({ holderName: "Ed Harbison", evidence: "primary_vote_order_certified" });
+    // Ed Harbison retired; the "Edward D Harbison" on Georgia's ballot is his son, a known namesake, not the holder.
+    expect(value.rows.find((row) => row.seatLabel === "GA Senate 15")).toMatchObject({ holderName: "Ed Harbison", candidacy: "not_on_primary_ballot", primary: { status: "not_applicable" }, outcome: "open_seat_held" });
     // The June runoff file settles what the May first round left open.
     expect(value.rows.find((row) => row.seatLabel === "GA House 177")).toMatchObject({ outcome: "incumbent_lost_primary", primary: { status: "lost", countStatus: "certified" } });
     const georgia = value.rows.filter((row) => row.stateCode === "GA" && row.chamber === "state_house" && row.primary.contestId !== null);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { familyMatches, holderMatches, normalizeName, uniqueHolderMatch } from "./holder-name-match";
+import { familyMatches, holderMatches, KNOWN_NAMESAKES, namesakesOf, normalizeName, uniqueHolderMatch } from "./holder-name-match";
 
 describe("holder name match", () => {
   it("normalizes to lowercase letters and single spaces", () => {
@@ -69,6 +69,16 @@ describe("holder name match", () => {
     expect(holderMatches(holder, "Lindsey Graham")).toBe(false);
     // Still a possible match, so the holder is never read as absent from that ballot.
     expect(familyMatches(holder, "Lindsey Graham")).toBe(true);
+  });
+
+  it("never matches a known namesake, not even on the family name", () => {
+    const harbison = { familyName: "Harbison", givenName: "Ed", ...namesakesOf("ocd-person/4cf7c975-678b-4e21-9877-6d22d7b37916") };
+    expect(holderMatches(harbison, "Edward D Harbison")).toBe(false);
+    expect(holderMatches(harbison, "Edward D Harbison (I)")).toBe(false);
+    expect(familyMatches(harbison, "Edward D Harbison")).toBe(false);
+    expect(holderMatches(harbison, "Ed Harbison")).toBe(true);
+    expect(namesakesOf("ocd-person/unknown")).toEqual({});
+    expect(Object.values(KNOWN_NAMESAKES).flat().every((entry) => entry.source.startsWith("https://") && entry.note !== "")).toBe(true);
   });
 
   it("tells a family-name match apart from no match at all", () => {
