@@ -15,7 +15,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 import { derivedArtifactEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock } from "@/rapid-acquisition/intake/source-lock";
-import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
+import { FEDERAL_CASH_HOLD, readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { sha } from "@/rapid-acquisition/shared";
 import { GOVERNOR_SCORE_V01 } from "@/rapid-acquisition/governor-score-v01";
 import { HOUSE_SCORE_V11 } from "@/rapid-acquisition/house-score-v11-active";
@@ -62,8 +62,8 @@ function main(): void {
     modelVersion: version,
     publishedAt: date,
     chambers: {
-      house: { ...previous.chambers.house, artifactId: HOUSE_SCORE_V11.id, modelVersion: "v0.11", financeAsOf: inputs.snapshotDate },
-      senate: { artifactId: SENATE_SCORE_V01.id, modelVersion: previous.chambers.senate.modelVersion, sourceCutoff: inputs.snapshotDate, financeAsOf: inputs.snapshotDate },
+      house: { ...previous.chambers.house, artifactId: HOUSE_SCORE_V11.id, modelVersion: "v0.11", financeAsOf: FEDERAL_CASH_HOLD.asOf },
+      senate: { artifactId: SENATE_SCORE_V01.id, modelVersion: previous.chambers.senate.modelVersion, sourceCutoff: inputs.snapshotDate, financeAsOf: FEDERAL_CASH_HOLD.asOf },
       governor: { artifactId: GOVERNOR_SCORE_V01.id, modelVersion: previous.chambers.governor?.modelVersion ?? "v0.1", sourceCutoff: inputs.snapshotDate },
       stateLegislative: { artifactId: STATE_LEGISLATIVE_SCORE_V01.id, modelVersion: previous.chambers.stateLegislative?.modelVersion ?? "v0.1", sourceCutoff: inputs.snapshotDate, coveredStates: buildStateLegislativeScoreV01Projection(root).coveredStates, ...(returns.unofficialStates.length > 0 ? { unofficialStates: returns.unofficialStates } : {}) },
     },
@@ -77,7 +77,7 @@ function main(): void {
     "",
     "## Outcome",
     "",
-    `Automated release. House layer ${release.chambers.house.modelVersion} (source cutoff ${release.chambers.house.sourceCutoff}); Senate layer ${release.chambers.senate.modelVersion} (FEC and roster snapshot ${inputs.snapshotDate}, \`${inputs.fecCandidateSummaryId}\`). Fill in what changed and why before merging.`,
+    `Automated release. House layer ${release.chambers.house.modelVersion} (source cutoff ${release.chambers.house.sourceCutoff}); Senate layer ${release.chambers.senate.modelVersion} (roster snapshot ${inputs.snapshotDate}). House and Senate cash stay on \`${FEDERAL_CASH_HOLD.fecCandidateSummaryId}\`, the last FEC snapshot before the 2026 general, until the 120th Congress is scored (#48); this release retains \`${inputs.fecCandidateSummaryId}\` but does not apply it to House or Senate cash. Fill in what changed and why before merging.`,
     "",
     "## Immutable outputs",
     "",

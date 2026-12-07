@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
+import { FEDERAL_CASH_HOLD, readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 
 import { loadRapidExpansionStatus } from "./rapid-expansion-status";
 
@@ -48,7 +48,7 @@ describe("rapid expansion status", () => {
     const value = await loadRapidExpansionStatus();
     const inputs = readRefreshInputs();
     // Caucus sizes, cash coverage and the top seats move with each roster and FEC refresh.
-    expect(value?.senate).toMatchObject({ version: "v0.1", seats: 100, upIn2026: 34, stateContestationValues: 8, financeSnapshotId: inputs.fecCandidateSummaryId });
+    expect(value?.senate).toMatchObject({ version: "v0.1", seats: 100, upIn2026: 34, stateContestationValues: 8, financeSnapshotId: FEDERAL_CASH_HOLD.fecCandidateSummaryId });
     expect((value?.senate.democraticCaucus ?? 0) + (value?.senate.republicanCaucus ?? 0)).toBe(100);
     expect(value?.senate.alignmentValues).toBe(value?.senate.democraticCaucus);
     expect(value?.senate.cashValues).toBeGreaterThan(90);

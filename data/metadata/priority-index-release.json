@@ -1,21 +1,21 @@
 {
   "schema": "priority-index-release-v1",
   "version": 1,
-  "modelVersion": "v1.21",
-  "publishedAt": "2026-12-06",
+  "modelVersion": "v1.22",
+  "publishedAt": "2026-12-07",
   "sourceCutoff": "2026-08-04",
   "chambers": {
     "house": {
       "artifactId": "house-score-v11-active-projection-v1",
       "modelVersion": "v0.11",
       "sourceCutoff": "2026-08-04",
-      "financeAsOf": "2026-12-06"
+      "financeAsOf": "2026-11-03"
     },
     "senate": {
       "artifactId": "senate-score-v01-projection-v1",
       "modelVersion": "v0.1",
       "sourceCutoff": "2026-12-06",
-      "financeAsOf": "2026-12-06"
+      "financeAsOf": "2026-11-03"
     },
     "governor": {
       "artifactId": "governor-score-v01-projection-v1",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
+import { FEDERAL_CASH_HOLD, readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { readStateLegislativeScoreV01Projection } from "@/rapid-acquisition/state-legislative-score-v01";
 
 import { readPriorityIndexRelease, validatePriorityIndexRelease } from "./priority-index-release";
@@ -17,7 +17,7 @@ describe("priority index release and cross-chamber ranking", () => {
     const inputs = readRefreshInputs();
     expect(release.modelVersion).toMatch(/^v\d+\.\d+$/);
     expect(release.publishedAt >= inputs.snapshotDate).toBe(true);
-    expect(release).toMatchObject({ sourceCutoff: "2026-08-04", chambers: { house: { modelVersion: "v0.11", financeAsOf: inputs.snapshotDate }, senate: { modelVersion: "v0.1", sourceCutoff: inputs.snapshotDate }, stateLegislative: { modelVersion: "v0.1", sourceCutoff: inputs.snapshotDate }, governor: { modelVersion: "v0.1" } } });
+    expect(release).toMatchObject({ sourceCutoff: "2026-08-04", chambers: { house: { modelVersion: "v0.11", financeAsOf: FEDERAL_CASH_HOLD.asOf }, senate: { modelVersion: "v0.1", sourceCutoff: inputs.snapshotDate, financeAsOf: FEDERAL_CASH_HOLD.asOf }, stateLegislative: { modelVersion: "v0.1", sourceCutoff: inputs.snapshotDate }, governor: { modelVersion: "v0.1" } } });
     // A refresh may add covered states; losing one is a regression.
     expect(release.chambers.stateLegislative?.coveredStates).toEqual(expect.arrayContaining(COVERED_STATES_FLOOR));
     expect(release.chambers.stateLegislative?.coveredStates).toEqual(readStateLegislativeScoreV01Projection().coveredStates);

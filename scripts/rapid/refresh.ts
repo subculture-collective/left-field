@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
-import { readRefreshInputs, REFRESH_INPUTS, serializeRefreshInputs, type RefreshInputs } from "@/rapid-acquisition/refresh-inputs";
+import { FEDERAL_CASH_HOLD, readRefreshInputs, REFRESH_INPUTS, serializeRefreshInputs, type RefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { sha } from "@/rapid-acquisition/shared";
 import { US_STATE_CODES } from "@/rapid-acquisition/us-states";
 
@@ -94,6 +94,7 @@ async function main(): Promise<void> {
   lock = upsertSourceLockEntry(lock, derivedArtifactEntry({ id: REFRESH_INPUTS.id, url: `urn:dsa-seats:refresh-inputs:v1`, retainedPath: REFRESH_INPUTS.path, bytes, kind: "editorial_ledger", parentIds: [] }));
   writeSourceLock(lock);
   out(`refresh pointer now ${date}: ${fecId}, ${masterId}, ${congressId}, ${rosterIds.length} rosters, ${executiveIds.length} executive files. Next: npm run rapid:publish -- --bump`);
+  out(`House and Senate cash stay on ${FEDERAL_CASH_HOLD.fecCandidateSummaryId} until the 120th Congress is scored (#48); ${fecId} is retained but not applied to them.`);
 }
 
 main().catch((error: unknown) => { process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`); process.exit(1); });

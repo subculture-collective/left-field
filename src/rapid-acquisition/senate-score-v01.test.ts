@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { FEDERAL_CASH_HOLD } from "./refresh-inputs";
 import { buildSenateScoreV01Projection, readSenateScoreV01Projection } from "./senate-score-v01";
 
 describe("Senate score v0.1", () => {
@@ -11,6 +12,11 @@ describe("Senate score v0.1", () => {
     expect(value.rows.filter((row) => row.caucus === "Democratic").every((row) => row.alignmentGap !== null && row.route === "democratic_incumbent_primary")).toBe(true);
     expect(value.rows.filter((row) => row.caucus === "Republican").every((row) => row.alignmentGap === null && row.route === "republican_fringe_general")).toBe(true);
     expect(value.rows.filter((row) => row.cashOnHand === null).map((row) => row.stateCode).sort()).toEqual(["SC"]);
+  });
+
+  it("holds cash at the last FEC snapshot before the 2026 general", () => {
+    expect(value.parents).toContainEqual({ id: FEDERAL_CASH_HOLD.fecCandidateSummaryId, packageSha256: null });
+    expect(value.rows.every((row) => row.financeCoverageThrough === null || row.financeCoverageThrough < FEDERAL_CASH_HOLD.asOf)).toBe(true);
   });
 
   it("derives the next election from the term end and the appointment flag", () => {
