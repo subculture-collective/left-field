@@ -2,8 +2,8 @@
   "schema": "house-incumbent-candidacy-v1",
   "version": 1,
   "methodology": {
-    "source": "fec-candidate-master-2026-20261206",
-    "snapshotDate": "2026-12-06",
+    "source": "fec-candidate-master-2026-20261207",
+    "snapshotDate": "2026-12-07",
     "senateNameGate": "same_state_same_last_name_given_token_or_initial_or_unique_last_name",
     "retirementsAndStateOffice": "not_observed_in_federal_filings",
     "winnerInference": false
@@ -11,7 +11,7 @@
   "sourceIds": [
     "congress-legislators-current-20260804",
     "refresh-inputs-v1",
-    "fec-candidate-master-2026-20261206"
+    "fec-candidate-master-2026-20261207"
   ],
   "rows": [
     {
@@ -5752,5 +5752,5 @@
     "noHouseRow": 0
   },
   "rowSetSha256": "197c6530650edb878c7a43525802ed749aff5306639af5bf96dc989b65c335fc",
-  "packageSha256": "a75e514827711901958dd19b89e06baeb08d1bd8f54b4fb61986b97085b5a500"
+  "packageSha256": "2728b24667ca8f8add1ad11296e6916191d7b8efb39a41c10fc4e9fdc295bed9"
 }

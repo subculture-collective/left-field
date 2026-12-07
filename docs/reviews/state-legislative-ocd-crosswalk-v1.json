@@ -18,8 +18,8 @@
   },
   "roster": {
     "schema": "state-legislative-roster-v1",
-    "packageSha256": "b946cb5a7ba27ec5d63274fb5625e1c215c7460975e4186f81ddba559eb9372e",
-    "snapshotDate": "2026-12-06"
+    "packageSha256": "1ecb8a7f170f21edc42562d8655ac8d4bbdebae87b827ba7c17e28e21dc15791",
+    "snapshotDate": "2026-12-07"
   },
   "chambers": [
     {
