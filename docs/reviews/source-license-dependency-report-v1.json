@@ -2045,7 +2045,7 @@
     {"id":"pre-election-al-02-2026-scope","url":"urn:dsa-seats:pre-election-al-02-2026-scope:2026-07-01","sha256":"760b09a6d554d14b8adc89f2212ac12ca04b22541a7defc935824b08684fa700","byteSize":1009,"kind":"editorial_derived_context","medsl":false},
     {"id":"presidential-current-boundary-review-proposal-20260804-v1","url":"urn:dsa-seats:presidential-current-boundary-review-proposal:v1:2026-08-04","sha256":"b2566b2f858fd0ab3f18e49175c8c8514568d8ffcd937a1f203f5697a3c053e8","byteSize":203940,"kind":"review_proposal","medsl":false},
     {"id":"priority-index-pre-election-2026-v1","url":"urn:dsa-seats:priority-index-pre-election-2026:v1","sha256":"8464895542f0eed2ec3ecab33f89b386f3e3ab0d1140f86464f3d3416af01c59","byteSize":4570592,"kind":"derived_artifact","medsl":false},
-    {"id":"priority-index-release-v1","url":"urn:dsa-seats:priority-index-release:v1","sha256":"b528dfdb2fd7a6419ccb7b3aad53826c06832fbde3350467eb071326e8c45a1f","byteSize":1628,"kind":"editorial_ledger","medsl":false},
+    {"id":"priority-index-release-v1","url":"urn:dsa-seats:priority-index-release:v1","sha256":"2a24f1a5892291dd9198186ebb80a2fbd3e0fd6bad959a577eb51c4c483a5a0d","byteSize":1628,"kind":"editorial_ledger","medsl":false},
     {"id":"rapid-alabama-state-legislative-primary-results-v1","url":"urn:dsa-seats:rapid-alabama-state-legislative-primary-results:v1:2022","sha256":"2429dfd61f49e2b7822c10d8edfbea35735537f25205b5422fa359c0e188c64b","byteSize":65059,"kind":"derived_artifact","medsl":false},
     {"id":"rapid-at-large-cd119-county-universe-v1","url":"urn:dsa-seats:rapid-at-large-cd119-county-universe:v1:2026-08-08","sha256":"9c4505a7aeebbfe59e25ca2b90d7e6e4f23628220f343f1b0ab46cf2bb62e54f","byteSize":6685,"kind":"evidence_receipt","medsl":false},
     {"id":"rapid-county-cvap-projection-v1","url":"urn:dsa-seats:rapid-county-cvap-projection:v1:2020-2024","sha256":"7245c27c31bdd588a613ccf3d897a8c3b4545a6fe57fb81ac1f3191b4f5e3583","byteSize":1601784,"kind":"evidence_receipt","medsl":false},
@@ -2261,7 +2261,7 @@
     {"id":"state-legislative-map-wv-v1","url":"urn:dsa-seats:state-legislative-map-wv:v1","sha256":"3525d843489235c9056e9f1214124ef9cefbad92e3e582a59b3320ebccf6f560","byteSize":170071,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-map-wy-v1","url":"urn:dsa-seats:state-legislative-map-wy:v1","sha256":"e7844686722f3547b60980449aaad5dd28d5268d1d292cf94aa88418bf7029c9","byteSize":110460,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-roster-v1","url":"urn:dsa-seats:state-legislative-roster:v1","sha256":"5a5dd47f8a4b75a6c5f7930c286a6939381135ef7dbafadba4d7cc56d620f8c2","byteSize":6086492,"kind":"derived_artifact","medsl":false},
-    {"id":"state-legislative-score-v01-projection-v1","url":"urn:dsa-seats:state-legislative-score-v01-projection:v1","sha256":"7add3e44de3f23da33d3ecee241058550990b9369de2b5e93fdae46dd23bb869","byteSize":12743730,"kind":"derived_artifact","medsl":false},
+    {"id":"state-legislative-score-v01-projection-v1","url":"urn:dsa-seats:state-legislative-score-v01-projection:v1","sha256":"2acf9d46ba5f6956f860188148209ec3fe13b42214a9a4ba1e78108791fa3336","byteSize":13412242,"kind":"derived_artifact","medsl":false},
     {"id":"state-primary-results-2026-v1","url":"urn:dsa-seats:state-primary-results-2026:v1","sha256":"24523faaf4f5821b2b8cd4c7500a72555e97f590a7fbdafaa515ad73d9c0939b","byteSize":8697142,"kind":"derived_artifact","medsl":false},
     {"id":"statewide-presidential-2024-v1","url":"urn:dsa-seats:statewide-presidential-2024:v1","sha256":"a5d4b06343a7f542d11e6529729945e8554e51e41228295cc7e94fb096674959","byteSize":17342,"kind":"derived_artifact","medsl":false},
     {"id":"suffolk-2024-house-democratic-primary-cd01-final-results","url":"https://apps2.suffolkcountyny.gov/boe/eleres/24pe/DEMs.htm","sha256":"ddfc71580b84aceadae6cd90f8bc2218a58cf0e6056e2234da7abde6f33279f8","byteSize":15863,"kind":"official_final_result","medsl":false},
@@ -2462,10 +2462,10 @@
     {"id":"wy-2026-general-results-zip","url":"https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip","sha256":"c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1","byteSize":647239,"kind":"official_state_returns","medsl":false},
     {"id":"wy-2026-primary-results-zip","url":"https://sos.wyo.gov/Elections/Docs/2026/Results/Primary/2026_Wyoming_Primary_Results.zip","sha256":"f17a674877d0e069198c4c914c1deb104deb8849d7de3624ad105c14c4cb6416","byteSize":1110807,"kind":"official_state_returns","medsl":false}
   ],
-  "sourceLockSha256": "3590b0b94f010c0dc05300af49378db12d0a009771c69d80a9bda6a932a8ff48",
+  "sourceLockSha256": "0c17e9fa8f4aedf46f3d4ecaf41974b0519fa3039c938a3be298a3cdae47b486",
   "activeRelease": {
     "id": "priority-index-release-v1",
-    "modelVersion": "v1.22",
-    "sha256": "b528dfdb2fd7a6419ccb7b3aad53826c06832fbde3350467eb071326e8c45a1f"
+    "modelVersion": "v1.23",
+    "sha256": "2a24f1a5892291dd9198186ebb80a2fbd3e0fd6bad959a577eb51c4c483a5a0d"
   }
 }

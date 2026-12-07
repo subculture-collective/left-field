@@ -1,7 +1,7 @@
 import { scoreSeat, type SeatRoute, type SeatScoreDriver } from "@/lib/seat-score";
 
 import { democraticFiling, democraticFilingIndex } from "./democratic-filing";
-import { uniqueHolderMatch } from "./holder-name-match";
+import { namesakesOf, uniqueHolderMatch, type HolderName } from "./holder-name-match";
 import { resolveHolderPrimary } from "./seat-outcome-resolver";
 import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { REFRESH_INPUTS } from "./refresh-inputs";
@@ -186,6 +186,9 @@ type PrimaryEvidence = Readonly<{ status: PrimaryEvidenceStatus; contestId: stri
  * stands in for the roster's catalog primary: it is the latest. Feasibility is 100 minus the holder's share of the
  * named candidates' votes; a nominee the state names without a count was unopposed, a share of 100.
  */
+/** The roster holder as the name matcher reads them, with any known namesakes. */
+const holderNameOf = (seat: StateLegislativeRosterRow): HolderName => ({ familyName: seat.familyName, givenName: seat.givenName, ...namesakesOf(seat.openStatesId) });
+
 export const statePrimaryKey = (seat: Pick<StateLegislativeRosterRow, "stateCode" | "chamber" | "districtKey">): string => `${seat.stateCode}|${primaryOfficeOf(seat.chamber)}|${seat.districtKey}`;
 
 export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: ReadonlyMap<string, readonly StatePrimaryContest[]>): PrimaryEvidence {
@@ -196,7 +199,7 @@ export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: R
   const allParty = contests.find((contest) => contest.system !== "partisan");
   if (democratic.length === 0) return allParty ? { status: "all_party_primary", contestId: allParty.contestId, cycleYear: PRIMARY_CYCLE, primaryFeasibility: null } : catalog;
   const named = (contest: StatePrimaryContest) => contest.candidates.filter((candidate) => !candidate.writeIn);
-  const holderLine = (contest: StatePrimaryContest) => uniqueHolderMatch(seat, named(contest));
+  const holder = holderNameOf(seat), holderLine = (contest: StatePrimaryContest) => uniqueHolderMatch(holder, named(contest));
   // Several Democratic primaries for one district elect separate positions; the holder's is the one naming them.
   const naming = democratic.filter((candidate) => holderLine(candidate) !== null);
   const contest = democratic.length === 1 ? democratic[0]! : naming.length === 1 ? naming[0]! : null;
@@ -233,7 +236,7 @@ export function buildStateLegislativeScoreV01Projection(
       candidates: contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => ({ name: candidate.name, votes: candidate.votes })),
       sourceMarkedWinners: contest.sourceMarkedWinners, countStatus: contest.countStatus,
     }));
-    return own.length > 0 && resolveHolderPrimary(own, seat, seat.stateCode).status === "lost";
+    return own.length > 0 && resolveHolderPrimary(own, holderNameOf(seat), seat.stateCode).status === "lost";
   };
 
   // The latest regular cycle each state's returns cover, per chamber. A contest from an earlier term never stands in
@@ -315,7 +318,7 @@ export function buildStateLegislativeScoreV01Projection(
     // holders (nicknames such as Bill for William, "LAST, First" ballots). Used only for contests the roster may predate.
     const holderWon = (contest: StateGeneralContest): boolean => {
       const named = contest.candidates.filter((candidate) => !candidate.writeIn);
-      const line = uniqueHolderMatch({ familyName: seat.familyName, givenName: seat.givenName }, named);
+      const line = uniqueHolderMatch(holderNameOf(seat), named);
       return line !== null && named.slice(0, contest.seats).includes(line);
     };
     const identity = (contest: StateGeneralContest | null, caucus: "Democratic" | "Republican" | null) => {
