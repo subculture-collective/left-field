@@ -2,7 +2,14 @@
 
 ## Outcome
 
-Automated release. House layer v0.11 (source cutoff 2026-08-04); Senate layer v0.1 (FEC and roster snapshot 2026-12-06, `fec-candidate-summary-2026-20261206`). Fill in what changed and why before merging.
+Weekly automated refresh. House layer v0.11 (source cutoff 2026-08-04); Senate layer v0.1 (FEC and roster snapshot 2026-12-06, `fec-candidate-summary-2026-20261206`). It adds no returns and changes no outcome. (This section was filled in on 2026-12-06, after the release merged with its placeholder.)
+
+What changed:
+
+- **Cash**: the FEC snapshot now carries the post-general reports (coverage through 2026-11-23; through 2026-12-03 for the Florida Senate special) instead of the pre-general reports (through 2026-10-14). 309 House scores moved (240 up, 69 down; median 0.7 points; largest IA-02, +18.4), and 20 Senate scores (largest NE-S2, +13.0). Holders who spent heavily in the general now read as short of cash: 6 of the 8 largest House increases are seats that flipped to Democrats on November 3, such as VA-02 (66.7 to 83.6), whose holders leave on January 3. The highest Republican Senate score rose from 66.4 to 69 (ME-S2, which also flipped). See recommendation 4 in `pre-election-index-2026-results-update-2026-12-06.md`.
+- **Governors**: the Open States executive files were retained again; no score changed.
+- **Idaho roster**: Open States' 2026-12-06 roster lists John Vander Woude at 9A beside John Shirts and nobody at 22A. The Idaho Legislature's House roster lists Kimberly Royer at 9A and Kelly Walton at 22A, so the move is an upstream error. His seat id moves from `seat_state_id_lower_22a_1` to `seat_state_id_lower_9a_2`; it reads `roster_predates_contest` before and after, so no score changed. The Idaho crosswalk test allows this conflict for this roster snapshot only.
+- **Outcome ledger**: no outcome changed; one row's evidence source list changed.
 
 ## Immutable outputs
 
