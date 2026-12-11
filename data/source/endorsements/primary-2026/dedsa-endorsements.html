@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="generator" content="Square Online">
+    <link rel="shortcut icon" type="image/x-icon" href="/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon.png">
+    <link rel="preload" href="https://cdn3.editmysite.com/app/website/css/site.6785b162d93811f8a69f.css" as="style">
+
+    <style>
+        .loading-view {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .loading-container {
+            width: 62px;
+            height: 54px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 12px;
+        }
+
+        @media (min-width: 840px) {
+            .loading-container {
+                width: 72px;
+                height: 54px;
+                grid-gap: 12px;
+            }
+        }
+
+        .dot-container {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(#f04c5320, #f04c53);
+            /* Base64 encoded simple circle SVG /resources/assets/js/prime/src/site/components/ui/circle.svg */
+            mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDIgMiI+Cgk8Y2lyY2xlIHI9IjEiLz4KPC9zdmc+Cg==');
+            -webkit-mask-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDIgMiI+Cgk8Y2lyY2xlIHI9IjEiLz4KPC9zdmc+Cg==');
+            mask-repeat: no-repeat;
+            -webkit-mask-repeat: no-repeat;
+            mask-size: 100% auto;
+            -webkit-mask-size: 100% auto;
+            mask-position: bottom;
+            -webkit-mask-position: bottom;
+            animation: loading-view-movement;
+            animation-delay: 0s;
+            animation-duration: 3750ms;
+            animation-iteration-count: infinite;
+            animation-timing-function: cubic-bezier(0.8, 0, 0.8, 1);
+        }
+
+        .dot-container:nth-of-type(2) {
+            animation-delay: 130ms;
+        }
+
+        .dot-container:nth-of-type(3) {
+            animation-delay: 260ms;
+        }
+
+        @keyframes loading-view-movement {
+            /* up and down for 3s, stop for 750ms */
+            0%, 27%, 54% {
+                mask-position: bottom;
+                -webkit-mask-position: bottom;
+            }
+
+            14%, 41%, 68% {
+                mask-position: top;
+                -webkit-mask-position: top;
+            }
+
+            27%, 54%, 81%, 100% {
+                mask-position: bottom;
+                -webkit-mask-position: bottom;
+            }
+        }
+    </style>
+
+            <link rel="manifest" href="/manifest.webmanifest">
+            <meta name="apple-mobile-web-app-capable" content="yes">
+            <meta name="apple-mobile-web-app-status-bar-style" content="default">
+            <meta name='apple-mobile-web-app-title' content='DELAWARE DSA '>
+            <meta name='theme-color' content='#000000'>
+            <meta name='msapplication-TileColor' content='#000000'>
+            <link rel='apple-touch-icon' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon_180x180_ios_MTY0NT.png?width=180'>
+            <meta name='msapplication-TileImage' content='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon_180x180_ios_MTY0NT.png?width=144'>
+            <link rel='apple-touch-icon' sizes='120x120' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon_180x180_ios_MTY0NT.png?width=120'>
+            <link rel='apple-touch-icon' sizes='152x152' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon_180x180_ios_MTY0NT.png?width=152'>
+            <link rel='apple-touch-icon' sizes='167x167' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon_180x180_ios_MTY0NT.png?width=167'>
+            <link rel='apple-touch-icon' sizes='180x180' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/icon_180x180_ios_MTY0NT.png?width=180'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=750&height=1334&fit=crop' media='(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1242&height=2208&fit=crop' media='(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1125&height=2436&fit=crop' media='(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=828&height=1792&fit=crop' media='(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1242&height=2688&fit=crop' media='(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1170&height=2532&fit=crop' media='(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1284&height=2778&fit=crop' media='(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1536&height=2048&fit=crop' media='(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1620&height=2160&fit=crop' media='(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1668&height=2224&fit=crop' media='(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=1668&height=2388&fit=crop' media='(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)'>
+            <link rel='apple-touch-startup-image' href='/uploads/b/02c00090-04f8-11f1-a765-a94ee2cadcec/splash_2048x4435_MTU5MD.jpg?width=2048&height=2732&fit=crop' media='(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)'>
+    
+                        
+            
+    
+        <script defer src="https://cdn3.editmysite.com/app/checkout/assets/checkout/system.c3b89b0b94f4ef0671b1.js" data-cookieconsent="ignore"></script>
+    
+    
+        <script type="systemjs-importmap" src="https://cdn3.editmysite.com/app/checkout/assets/checkout/imports.en.3bc5d924f55da829.js" data-cookieconsent="ignore"></script>
+    
+    
+            <script type="systemjs-importmap" src="https://cdn3.editmysite.com/app/checkout/assets/checkout/locale-imports-map.cb5333132ecf8f76.json" data-cookieconsent="ignore"></script>
+    
+    
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/runtime.d2857de154a79b803d1b.js" data-cookieconsent="ignore"></script>
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/vue-modules.4a41b3ba298bf4563d97.js" data-cookieconsent="ignore"></script>
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/languages/en.e51b3a49fda6f61e4bb1.js" data-cookieconsent="ignore"></script>
+    <script defer type="text/javascript" src="https://cdn3.editmysite.com/app/website/js/site.8bfbce6ca2ad6de6ff9d.js" data-cookieconsent="ignore"></script>
+
+    
+    <meta property="og:type" content="website" />
+    
+    <script data-cookieconsent="ignore">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+
+            
+    
+    <!--square-online-feature-flags-->
+<script type="application/javascript" data-cookieconsent="ignore" data-role="square-online-featureflags">
+    window.__DYNAMIC_BOOTSTRAP__ ??= {};
+
+    Object.assign(window.__DYNAMIC_BOOTSTRAP__, {
+        featureFlags: {"ecom.website.deprecated-layouts":false,"marketing-enable-drive-repeat-purchase-campaign":true,"ecom.website.facebook-food":true,"ecom.website.theme-export":false,"ecom.website.chamber-via-fastly":true,"ecom.square-online-published-catalog-cache-version":"2026-03-25","ecom.checkout.open_tabs":true,"ecom.website.photo-reviews":true,"ecom.checkout.cmi-sentry-integration":true,"ecom-checkout-cloudflare-challenge-recovery":true,"ecom.checkout.cmi.bootstrap-tracking-snowplow":true,"ecom.checkout.cmi.bootstrap-tracking-ga":true,"ecom.website.order-confirmation-page.website-redirect":true,"ecom-neighborhoods-order-confirmation-banner":true,"ecom.checkout.cmi.locale-view-splitting":true,"ecom.checkout.open_tabs_gc_coupon":true,"ecom.cmi-cart":true,"ecom.checkout.cmi.theme-fonts":false,"ecom-fulfillment-api-v-2":false,"ecom.omnichannel-discounts-frontend":true,"ecom.omnichannel-discounts-category-api":false,"ecom-improved-tipping-experience":true,"ecom.splash.loyalty":true,"ecom.website.published-site.datadog-rum":true,"ecom.website.editor.datadog-rum":true,"ecom-website-published-site-datadog-rum-bot-filter":true,"ecom-use-tracking-inventory":false,"ecom.image-controls.width-fix":true,"ecom.gradient-backgrounds":true,"ecom.website.form-fraud-blocking":true,"ecom.website.form-fraud-auto-ban":true,"ecom.website.code-editor":false,"ecom.shopping.pdp-layouts-m1":true,"ecom.chamber.subscriptions":true,"ecom.tuba.subscriptions-paid-shipping-rates":true,"ecom-cko-enhanced-logging":true,"ecom-cko-unified-logging":true,"ecom.shopping.so-coupons-sunset-integrations":true,"ecom.order-online-text-layouts":true,"ecom.appointment-improvements":true,"ecom.appointment-improvements-m2":true,"ecom.tuba.committed-inventory-m1":true,"ecom.splash-improvements":true,"ecom-themes-onboarding":true,"ecom.shopping.featured-categories-paid-layouts":true,"ecom.website.ai-text.short-form":true,"ecom.website.ai-text.long-form":true,"ecom.website.metered-request.override":false,"ecom.website.async-create-theme":false,"ecom.can_use_cart_sharing":true,"ecom.website.ai.editor-prototype":false,"ecom.website.ai.page-seo":false,"ecom.appointment-direct-booking":true,"ecom-service-cutover-fe-request-augmentations":true,"ecom.catalog.so-item-library-deprecation-3":true,"ecom.kiosk-photo-card":true,"ecom.website.system-page.cart":false,"ecom-enable-kiosk-large-catalog-layout":false,"ecom-hide-instagram":true,"ecom-hide-instagram-on-published-sites":false,"ecom-enable-kiosk-item-preloading":true,"ecom-brand-api-sync":true,"ecom.service-cutover.enable-tuba-traffic":true,"ecom-show-order-online":true,"websdk-use-new-afterpay-buttons":true,"ecom-checkout-should-check-is-decouple-checkout":true,"ecom-prime-use-store-info-v29":true,"ecom-checkout-force-pci-compliance":false,"ecom-website-hide-food-beverage-themes":false,"ecom-website-fix-dine-in-location-selection":true,"ecom-combo-slot-include-hidden-items":false},
+    });
+</script>
+<!--end-square-online-feature-flags-->
+
+    <script type="application/javascript" data-cookieconsent="ignore">
+        window.__BOOTSTRAP_STATE__ = {"siteData":{"site":{"id":"02c00090-04f8-11f1-a765-a94ee2cadcec","properties":{"classicSiteID":"668166532890076711","catalogSiteId":"668166532890076711","selectedVertical":"other","verticalV4":"salon-barbershop","language":"en","squareMerchantId":"ML6R3GC8D3BQG","siteCatalogVersion":"043e89c5-511a-485b-8f63-991fb487cf1c","appSiteCartNativePayControlGroup":false,"appSiteCartNativePayTestGroup":false,"isKioskSite":false,"squareSyncUserId":"f87f52e6-cd0c-4a85-a934-631020fde137","isServiceCutoverEnabled":true,"skippedItemSync":false,"migratedSquareOnlineSiteToMenus":false,"blockFtux":{"product-detail":["ftux-alert"],"category-products":["ftux-alert"]},"onboarded":{"guidance":{"version":"1","complete":false,"welcomeComplete":false,"instagramMiniSiteTipDismissed":true,"guidanceMobileTrafficDismissedCount":3},"showThemeCopyNotice":true,"isSiteDesignOnboarded":true,"isVideoBannerAnnouncementDismissed":true,"isCustomizationDiscoverabilityDismissed":true},"publishedAt":1787002200,"websiteNotices":{"siteSettingsTrial":true},"siteIconSettings":{"type":"custom","disabled":false,"image_url":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/Untitled (512 x 512 px).jpg","updatedAt":1787002201,"splash_images":{"config":{"size":"2048","radius":0,"fontPath":"\/var\/www\/public\/static\/fonts\/Comfortaa\/comfortaa-v40-latin-700.woff","iconType":"custom","imageUrl":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/Untitled (512 x 512 px).jpg","language":"en","siteTitle":"DELAWARE DSA ","customColor":"#000000","primaryColor":"#f04c53","contrastColor":"#ffffff"},"2048x4435":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/splash_2048x4435_MTU5MD.jpg"},"ios_icon_images":{"config":{"size":"180","radius":0,"fontPath":"\/var\/www\/public\/static\/fonts\/Comfortaa\/comfortaa-v40-latin-700.woff","iconType":"custom","imageUrl":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/Untitled (512 x 512 px).jpg","language":"en","siteTitle":"DELAWARE DSA ","customColor":"#000000","primaryColor":"#f04c53","contrastColor":"#ffffff"},"180x180":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/icon_180x180_ios_MTY0NT.png"},"background_color":"#000000","android_icon_images":{"config":{"size":"512","radius":256,"fontPath":"\/var\/www\/public\/static\/fonts\/Comfortaa\/comfortaa-v40-latin-700.woff","iconType":"custom","imageUrl":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/Untitled (512 x 512 px).jpg","language":"en","siteTitle":"DELAWARE DSA ","customColor":"#000000","primaryColor":"#f04c53","contrastColor":"#ffffff"},"512x512":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/icon_512x512_android_ODUzNT.png"}},"selectedDeviceView":"desktop","order_fulfillment_guides":"neither","domain":{"custom_domain":"www.dedsa.org","subdomain":"delawaredsa.square.site","site_id":668166532890076711}}},"pagesMeta":[{"id":"ccb44170-9a82-11f1-a54a-b1e24d8bfd33","name":"About","route":"about","title":"About","featureType":null,"description":"","hidden":false},{"id":"ccb2d4c0-9a82-11f1-95f0-1b7479a5d6bc","name":"Calendar","route":"calendar","title":"Calendar","featureType":null,"description":"","hidden":false},{"id":"ccb3c550-9a82-11f1-9854-1d8df1f3f21a","name":"Campaigns","route":"campaigns","title":"Campaigns","featureType":null,"description":"","hidden":false},{"id":"ccb2fbd0-9a82-11f1-8cfd-6180631d09b7","name":"Contact Us","route":"contact-us","title":"Contact Us","featureType":null,"description":"","hidden":false},{"id":"ccb348a0-9a82-11f1-93a7-35df87c632a9","name":"Endorsements","route":"endorsements","title":"Endorsements","featureType":null,"description":"","hidden":false},{"id":"ccb48c80-9a82-11f1-a081-fdbd4557438e","name":"Home","route":"home","title":"Home","featureType":null,"description":"","hidden":false},{"id":"ccb40260-9a82-11f1-83ea-8fc53d028f0e","name":"Join","route":"join","title":"Join","featureType":null,"description":"","hidden":false},{"id":"ccb29090-9a82-11f1-a1d7-03c8454b1177","name":"Member Resources","route":"member-resources","title":"Member Resources","featureType":null,"description":"","hidden":false},{"id":"ccb32610-9a82-11f1-b0fe-ffedf6ca5a92","name":"Partners","route":"partners","title":"Partners","featureType":null,"description":"","hidden":false},{"id":"ccb38e00-9a82-11f1-990f-75bae0865107","name":"Working Bodies","route":"working-bodies","title":"Working Bodies","featureType":null,"description":"","hidden":false}],"customPagesMeta":[],"artifactsMeta":[],"snapshot":{"id":"ccb1d9a0-9a82-11f1-8966-b94144412c02","site_id":"02c00090-04f8-11f1-a765-a94ee2cadcec","properties":{"seo":{"page":{"ccb38e00-9a82-11f1-990f-75bae0865107":{"title":"Working Bodies","description":""},"ccb48c80-9a82-11f1-a081-fdbd4557438e":{"title":"DELAWARE DE SOCIALISM IN DELAWARE ","description":"Delaware DSA (Democratic Socialists of America) Building Socialism in Delaware "}}},"logo":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/DEDSA%20Logos%20%281%29_1771726145.png","color":{"primaryColor":"#f04c53","colorProfiles":[{"id":"primary-bold","link":"--primary-color","name":"Bold","label":"--primary-contrast-color","title":"--primary-contrast-color","paragraph":"--primary-contrast-color","background":"--color-secondary-bold-red-zIwvVO","buttonOutline":"--color-white","buttonFilledBg":"--primary-color","buttonFilledText":"--primary-contrast-color"},{"id":"primary-dark-bold","link":"--primary-color","name":"Dark bold","label":"--color-white","title":"--color-white","paragraph":"--color-white","background":"--color-secondary-jObVmQ","buttonOutline":"--primary-color","buttonFilledBg":"--primary-color","buttonFilledText":"--primary-contrast-color"}],"secondaryColors":[{"id":"--color-secondary-bold-red-zIwvVO","value":"#231f20"},{"id":"--color-secondary-bold-red-CtwnPb","value":"#8c8989"},{"id":"--color-secondary-jObVmQ","value":"#ffffff"},{"id":"--color-secondary-ckjtPx","value":"#ffffff"}],"siteColorProfile":"primary-dark-bold"},"fonts":{"fontSize":{"scale":1.2,"baseSize":16}},"icons":{},"title":"DELAWARE DSA ","shapes":{"cardBorderRadius":"8px","badgeBorderRadius":"20px","imageBorderRadius":"16px","buttonBorderRadius":"100px","defaultBorderRadius":"8px"},"social":[{"icon":"email","user":"delaware.socialists@gmail.com","selected":true},{"icon":"facebook","user":"DelawareDSA","selected":true},{"icon":"instagram","user":"delawaredsa","selected":true},{"icon":"linkedin","user":"","selected":false},{"icon":"pinterest","user":"","selected":false},{"icon":"snapchat","user":"","selected":false},{"icon":"tiktok","user":"","selected":false},{"icon":"twitter","user":"","selected":false},{"icon":"vimeo","user":"","selected":false},{"icon":"yelp","user":"","selected":false},{"icon":"youtube","user":"@DEDSAYoutube","selected":true}],"favicon":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/icon.png","fontset":{"name":"sqmarket","version":"0.1.0"},"spacing":{},"fontPair":{"id":"comfortaa--larsseit"},"homePage":"ccb48c80-9a82-11f1-a081-fdbd4557438e","homepage":{"type":"page","typeID":"ccb48c80-9a82-11f1-a081-fdbd4557438e"},"routeMap":{"":"ccb48c80-9a82-11f1-a081-fdbd4557438e","home":"ccb48c80-9a82-11f1-a081-fdbd4557438e","join":"ccb40260-9a82-11f1-83ea-8fc53d028f0e","about":"ccb44170-9a82-11f1-a54a-b1e24d8bfd33","calendar":"ccb2d4c0-9a82-11f1-95f0-1b7479a5d6bc","partners":"ccb32610-9a82-11f1-b0fe-ffedf6ca5a92","campaigns":"ccb3c550-9a82-11f1-9854-1d8df1f3f21a","contact-us":"ccb2fbd0-9a82-11f1-8cfd-6180631d09b7","endorsements":"ccb348a0-9a82-11f1-93a7-35df87c632a9","working-bodies":"ccb38e00-9a82-11f1-990f-75bae0865107","member-resources":"ccb29090-9a82-11f1-a1d7-03c8454b1177"},"styleset":{"name":"square","version":"0.1.0"},"framework":{"name":"birdseye","version":"0.1.0"},"onboarded":false,"openGraph":{"page":{"ccb38e00-9a82-11f1-990f-75bae0865107":{"title":"Working Bodies","description":""},"ccb48c80-9a82-11f1-a081-fdbd4557438e":{"image":"\/uploads\/b\/02c00090-04f8-11f1-a765-a94ee2cadcec\/DEDSA%20Logos%20(1).png","title":"DELAWARE DE SOCIALISM IN DELAWARE ","description":"Delaware DSA (Democratic Socialists of America) Building Socialism in Delaware "}}},"blocksMeta":{"01e37d20-748e-11f1-ad2f-4dc6fac38ec4":"ozeZEy","065651c1-7187-11f1-b602-1561601ab89b":"JWCdcw","06a31621-7490-11f1-94d1-7b3c4d72a1b9":"egIWuo","0892e5f1-7495-11f1-94d1-7b3c4d72a1b9":"ObwVhU","1096c9d0-20ab-11f1-ab66-ed1e5a4cb7cf":"xhcwPH","1106b8c0-20a2-11f1-be3a-03cfbbc3aa4a":"cLtgKu","1249b1b1-7183-11f1-b602-1561601ab89b":"cjAxGM","163ceb90-99a9-11f1-8954-a93fd128930a":"fCviTz","228819d1-7495-11f1-94d1-7b3c4d72a1b9":"bZaBcv","2958bc40-99a9-11f1-8954-a93fd128930a":"EhQbjx","2a5d33f0-99a9-11f1-8954-a93fd128930a":"jNhZsQ","2f2d0e20-0f93-11f1-9455-c9d97238c3fb":"sPokxD","2f308530-0f93-11f1-9db3-75c548e195d7":"ODRaux","2f309190-0f93-11f1-819f-a727801b321b":"rcSpvD","2f309d60-0f93-11f1-842c-294c87349567":"wSTmrx","2f30a660-0f93-11f1-82c3-7faf5ed1f3c6":"PWbLFz","2f30b310-0f93-11f1-a2aa-e35adc8b5a9e":"VgDGem","53867051-7183-11f1-b602-1561601ab89b":"JSrMQp","57cea671-74a6-11f1-a724-09d599c2fda9":"twEvpM","6a60c8e0-20a0-11f1-be3a-03cfbbc3aa4a":"FiyWNs","72f09cc1-7180-11f1-b602-1561601ab89b":"eMHUXl","74f735a0-7406-11f1-b0ed-4bd4d06b3fe0":"AytKhp","773a13a0-20aa-11f1-ab66-ed1e5a4cb7cf":"EGnvUC","7822ca41-748e-11f1-ad2f-4dc6fac38ec4":"cmrFuv","7889c481-7401-11f1-b0ed-4bd4d06b3fe0":"chUqZA","7f35c961-7180-11f1-b602-1561601ab89b":"jOFlLK","87ad7341-7180-11f1-b602-1561601ab89b":"UZgrlO","89deae11-7494-11f1-94d1-7b3c4d72a1b9":"pHIFPE","93cacc91-7180-11f1-b602-1561601ab89b":"hQvFIt","99f63c81-7180-11f1-b602-1561601ab89b":"INcEOv","9a20eb31-748f-11f1-94d1-7b3c4d72a1b9":"xiYaQz","9c8a7491-7183-11f1-b602-1561601ab89b":"MXmpIs","9ed03081-7491-11f1-94d1-7b3c4d72a1b9":"QmCLtV","a0dc4cd1-7494-11f1-94d1-7b3c4d72a1b9":"OmrtpI","a43e6371-20a9-11f1-ab66-ed1e5a4cb7cf":"zAIlHP","a85516d1-717f-11f1-8b40-41f844560d19":"qvZufD","a8929500-717f-11f1-8b40-41f844560d19":"CLsVIQ","a90a4091-7180-11f1-b602-1561601ab89b":"nlgAvO","a9906081-7180-11f1-b602-1561601ab89b":"GPKUns","bb5ea291-7180-11f1-b602-1561601ab89b":"VAHkLJ","cfd129a1-7180-11f1-b602-1561601ab89b":"XWJqHa","e067cb20-20a4-11f1-be3a-03cfbbc3aa4a":"OKwZzR","e20a5ad1-5f5e-11f1-a01c-e982e4b703db":"JYIvlM","f0cb7641-748e-11f1-ad2f-4dc6fac38ec4":"JWspVI","f38ac4f0-73ec-11f1-b0ed-4bd4d06b3fe0":"tMWTLb"},"navigation":[{"link":{"page":{"pageID":"ccb48c80-9a82-11f1-a081-fdbd4557438e"}},"type":"page","title":"Home"},{"link":{"page":{"pageID":"ccb44170-9a82-11f1-a54a-b1e24d8bfd33"}},"type":"page","expanded":false},{"link":{"page":{"pageID":"ccb3c550-9a82-11f1-9854-1d8df1f3f21a"}},"type":"page","children":[],"expanded":false},{"link":{"page":{"pageID":"ccb40260-9a82-11f1-83ea-8fc53d028f0e"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"ccb2fbd0-9a82-11f1-8cfd-6180631d09b7"}},"type":"page"},{"link":{"page":{"pageID":"ccb2d4c0-9a82-11f1-95f0-1b7479a5d6bc"}},"type":"page"},{"link":{"shopAll":true},"type":"shopAll","title":"Merchandise","expanded":false},{"link":{"page":{"pageID":"ccb32610-9a82-11f1-b0fe-ffedf6ca5a92"}},"type":"page"},{"link":{"page":{"pageID":"ccb348a0-9a82-11f1-93a7-35df87c632a9"}},"type":"page"},{"link":{"page":{"pageID":"ccb38e00-9a82-11f1-990f-75bae0865107"}},"type":"page","expanded":false},{"link":{"page":{"pageID":"ccb29090-9a82-11f1-a1d7-03c8454b1177"}},"type":"page"}],"textStyles":{"body":{"url":null,"fontId":"larsseit","weight":"400","fontName":"Larsseit","provider":"custom","fontFormat":null,"lineHeight":1.3,"letterSpacing":0},"label":{"url":null,"fontId":"larsseit","weight":"400","fontName":"Larsseit","provider":"custom","fontFormat":null,"lineHeight":1.1,"letterSpacing":0.01},"title":{"url":null,"fontId":"comfortaa","weight":"700","fontName":"Comfortaa","provider":"custom","fontFormat":null,"lineHeight":1.1,"letterSpacing":-0.01},"headline":{"url":null,"fontId":"comfortaa","weight":"700","fontName":"Comfortaa","provider":"custom","fontFormat":null,"lineHeight":1.1,"letterSpacing":-0.02}},"buttonstyle":"squared","customFonts":[],"featuresets":["retail"],"themePreset":{"id":"bold-red","savedAt":1782492987040},"contentAreas":{"cart":{"id":"2f30a4f0-0f93-11f1-ab93-c7676a06121e","hidden":false,"content":{"id":"2f30a660-0f93-11f1-82c3-7faf5ed1f3c6","type":"block","layout":"cart-1","purpose":"cart@^1.1.0","elements":[{"id":"2f30a8e0-0f93-11f1-beeb-454dd315afcf","purpose":"title","properties":{}},{"id":"2f30ab90-0f93-11f1-b331-492d79db6de8","purpose":"button","properties":{}},{"id":"2f30ad20-0f93-11f1-a47b-49d4c6dcff42","purpose":"text","properties":{}},{"id":"2f30aea0-0f93-11f1-8d59-5befd0d8a7fc","purpose":"image","properties":{}},{"id":"2f30b020-0f93-11f1-a305-6b140f67855c","purpose":"close","properties":{}}],"properties":{"shortID":"PWbLFz"}}},"footer":{"id":"2f308200-0f93-11f1-b9c5-2f38325bac1c","hidden":false,"content":{"id":"2f308530-0f93-11f1-9db3-75c548e195d7","type":"block","layout":"footer-7","purpose":"footer@^1.1.0","elements":[{"id":"2f308840-0f93-11f1-b3f9-f75eaf6f6ee8","purpose":"logo","properties":{"type":"logo","hidden":true}},{"id":"2f3089f0-0f93-11f1-b079-15ded5f4654f","purpose":"text","properties":{"hidden":false,"content":{"quill":{"ops":[{"insert":"Delaware DSA Founded 2021"},{"insert":"\n","attributes":{"block":true}},{"insert":"Delaware DSA \u00a9 2026"},{"insert":"\n","attributes":{"block":true}}]}}}},{"id":"2f308b80-0f93-11f1-a30c-539a2b0e248a","purpose":"social","properties":{"hidden":false}},{"id":"2f308cf0-0f93-11f1-8993-9dd9916dc574","purpose":"newsletter","properties":{"name":"Mailing Li","type":"subscription","button":{"label":"Keep in Touch","presetStyle":"primary"},"fields":[{"id":"3fce2640-0f93-11f1-8350-8dd2905f5850","type":"action-input","label":"","required":true,"properties":{},"placeholder":"","instructions":""}],"hidden":false,"schema":{"id":"3fce4d50-0f93-11f1-8350-8dd2905f5850","hash":"c899ba69adfbfc253490945469eabb59"},"confirmation":"Thank you for allowing us to include you in our Mailing List!"}}],"properties":{"shortID":"ODRaux","background":{"type":"gradient","gradient":{"type":"linear","angle":0,"colors":[{"color":"--color-secondary-Xihoum","position":0},{"color":"--primary-color","position":100}]}},"colorProfile":"","paymentMethods":{"hidden":false},"newsletterTitle":{"content":{"quill":{"ops":[{"insert":"Join Our Mailing List\n"}]}},"fontSize":"step-1","textStyle":"title"}}},"properties":{"styles":{"minHeight":"100px"}}},"header":{"id":"2f309010-0f93-11f1-bf3b-8d07947eedec","hidden":false,"content":{"id":"2f309190-0f93-11f1-819f-a727801b321b","type":"block","layout":"header-6","purpose":"header@^1.1.0","elements":[{"id":"2f309440-0f93-11f1-b6a0-6f36ebce33ed","purpose":"logo","properties":{"type":"logo"}},{"id":"2f3095c0-0f93-11f1-82d3-2f4606c84e04","purpose":"social","properties":{}},{"id":"2f309740-0f93-11f1-87f2-21ff949db33f","purpose":"navigation","properties":{"config":{},"navLayout":"megamenu","uppercase":true}},{"id":"2f3098c0-0f93-11f1-93ec-356ab2bef3a7","purpose":"hamburger","properties":{}},{"id":"2f309a40-0f93-11f1-bbe8-c760f5ee2e49","purpose":"cart","properties":{}}],"properties":{"shortID":"rcSpvD","iconColor":"--color-secondary-bold-red-zIwvVO","textAlign":"","background":{"type":"gradient","color":{"value":"--primary-color","isDark":false},"gradient":{"type":"linear","angle":180,"colors":[{"color":"--color-secondary-NGKSoc","position":0},{"color":"--color-white","position":54}]},"transparentOverBanner":false},"actionButton":{"hidden":true},"colorProfile":""}},"properties":{"styles":{"minHeight":"80px"}}},"navMobile":{"id":"2f309bc0-0f93-11f1-8588-db9f511b6ed9","hidden":false,"content":{"id":"2f309d60-0f93-11f1-842c-294c87349567","type":"block","layout":"navigation-mobile","purpose":"nav-mobile@^1.1.0","elements":[{"id":"2f30a050-0f93-11f1-a702-cf3b3857ec94","purpose":"navigation","properties":{}},{"id":"2f30a1e0-0f93-11f1-befe-0f906cefa7e3","purpose":"close","properties":{}},{"id":"2f30a370-0f93-11f1-af14-299066de0e10","purpose":"social","properties":{}}],"properties":{"shortID":"wSTmrx"}}},"freeFooter":{"id":"2f30b190-0f93-11f1-9679-d9990b1bf617","hidden":false,"content":{"id":"2f30b310-0f93-11f1-a2aa-e35adc8b5a9e","type":"block","layout":"free-footer-1","purpose":"free-footer@^1.0.0","elements":[],"properties":{"shortID":"VgDGem","background":{}}}}},"homePageType":"page","pageTemplates":{"product":"ccb52c10-9a82-11f1-84fe-e5fc91486348","shopAll":"ccb578e0-9a82-11f1-a64a-d12591253b2a","category":"ccb578e0-9a82-11f1-a64a-d12591253b2a","leaveReview":"ccb55260-9a82-11f1-9b66-63035d146162","orderOnline":"ccb59f80-9a82-11f1-9d3f-e5c182690be8","instagramFeed":"ccb5c760-9a82-11f1-8152-2b0cfa9b116d","searchResults":"ccb578e0-9a82-11f1-a64a-d12591253b2a"},"protectedPages":{"page":{}},"fontFamilyHistory":{"body":["ibm-plex-mono","open-sans","buda"],"label":["ibm-plex-mono","open-sans","sen"],"title":["arbutus","bungee","quicksand"],"headline":["arbutus","bungee","quicksand"]}},"version":8},"user":{"id":154953177,"properties":{"isSquareSyncUser":true,"country":"US"}},"billingFeatures":{"billingFeatures":{"embed_restricted_widgets":true,"com_gifting":true,"com_authorizenet_payment":false,"com_digital_products":true,"com_coupons":true,"com_product_reviews":true,"com_product_limit":-1,"popup_announcement":true,"popup_coupons":true,"popup_lead_capture":true,"community_support":true,"free_ssl_security":true,"custom_domain_connection":true,"advanced_site_stats":true,"password_protection":true,"video_backgrounds":true,"hd_video_and_audio":true,"membership_registration":true,"membership_settings":true,"online_store":true,"accept_paypal_payments":true,"product_badges":true,"product_modifiers":true,"in_store_pickup":true,"shipping_calculator":true,"chat_and_email_support":true,"phone_support":true,"priority_support":true,"advanced_ecommerce_stats":true,"seo":true,"unlimited_storage":true,"members":-1,"abandoned_cart_emails":true,"integrated_shipping_labels":true,"tax_calculator":true,"no_weebly_ads":true,"site_search":true,"product_search":true,"square_gift_cards":true,"inventory_management":true,"integrated_facebook_ads":true,"real_time_shipping_calculator":false,"age_confirmation":true,"square_processing_rate_id":"ECOM_SOS_PERFORMANCE","square_processing_rate_display":{"USD":[{"percent":"3.3","flat":30,"type":"all"}],"AUD":[{"percent":"2.2","flat":0,"type":"all"}],"CAD":[{"percent":"2.8","flat":30,"type":"all"}],"EUR":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.9","flat":25,"type":"non-eu"}],"GBP":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.5","flat":25,"type":"non-eu"}],"JPY":[{"percent":"3.6","flat":0,"type":"non-jcb"},{"percent":"3.6","flat":0,"type":"jcb"}]},"favicon_customization":true,"site_code_customization":true,"instagram_feed_tagging":true,"quick_shop":true,"scheduleEnabled":false,"smartGroupsEnabled":false,"socialAdsEnabled":true,"lifetimeEmails":2,"emailsPerMonth":2,"recipientsPerEmail":500,"recipientsPerMonth":1000,"automations":0,"automatedRecipientsPerMonth":0,"enabledLeadFormTypes":["popup"],"allowsPurchasingCredits":false,"insights_overview":true,"insights_sales":true,"insights_products":true,"custom_fonts":true,"com_shipping_settings":true,"com_manage_gift_cards":true,"com_create_shipping_label_discount":true,"customer_accounts":true,"com_stripe_payment":false,"com_product_sync":true,"com_product_variant_limit":-1,"com_shipping_labels_tier":"weebly_cpp_tier","com_transaction_fee":"0.00","form_file_upload":true,"product_scheduled_actions":true,"custom_site_icon":true,"video_uploading":10485760,"buyer_customer_accounts":true,"personalized_order_screen":true,"personalized_recommendations":true,"easy_reordering":true,"self_serve_ordering":true,"ecom_preorders":true,"order_text_alerts":true,"time_based_categories":true,"advanced_order_limits":true,"modifier_images":true,"free_fulfillment_meter":true,"spd_fees_amount":0,"twenty_four_seven_support":false,"advanced_design_controls":true,"order_item_quantity_limit":true,"stock_media":true,"so_buyer_subscriptions":true,"item_badge_customization":true,"shop_all_item_layouts":true,"icon_sets":true,"banner_slides":true,"priority_phone_support":false,"pdp_layouts":true,"full_height_banners":true,"scrolling_text":true,"featured_item_layouts":true,"mega_menu":true,"appts_customization":true,"premium_text_image_layout":true,"featured_category_layouts":true,"ai_generated_content":true,"image_shapes":true,"group_ordering":true,"inventory_bundles":true,"com_square_transaction_best_discount":true},"isTrial":false},"siteFeatures":{"embed_restricted_widgets":true,"com_gifting":true,"com_authorizenet_payment":false,"com_digital_products":true,"com_coupons":true,"com_product_reviews":true,"com_product_limit":-1,"popup_announcement":true,"popup_coupons":true,"popup_lead_capture":true,"community_support":true,"free_ssl_security":true,"custom_domain_connection":true,"advanced_site_stats":true,"password_protection":true,"video_backgrounds":true,"hd_video_and_audio":true,"membership_registration":true,"membership_settings":true,"online_store":true,"accept_paypal_payments":true,"product_badges":true,"product_modifiers":true,"in_store_pickup":true,"shipping_calculator":true,"chat_and_email_support":true,"phone_support":true,"priority_support":true,"advanced_ecommerce_stats":true,"seo":true,"unlimited_storage":true,"members":-1,"abandoned_cart_emails":true,"integrated_shipping_labels":true,"tax_calculator":true,"no_weebly_ads":true,"site_search":true,"product_search":true,"square_gift_cards":true,"inventory_management":true,"integrated_facebook_ads":true,"real_time_shipping_calculator":false,"age_confirmation":true,"square_processing_rate_id":"ECOM_SOS_PERFORMANCE","square_processing_rate_display":{"USD":[{"percent":"3.3","flat":30,"type":"all"}],"AUD":[{"percent":"2.2","flat":0,"type":"all"}],"CAD":[{"percent":"2.8","flat":30,"type":"all"}],"EUR":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.9","flat":25,"type":"non-eu"}],"GBP":[{"percent":"1.4","flat":25,"type":"intra-eu"},{"percent":"2.5","flat":25,"type":"non-eu"}],"JPY":[{"percent":"3.6","flat":0,"type":"non-jcb"},{"percent":"3.6","flat":0,"type":"jcb"}]},"favicon_customization":true,"site_code_customization":true,"instagram_feed_tagging":true,"quick_shop":true,"scheduleEnabled":false,"smartGroupsEnabled":false,"socialAdsEnabled":true,"lifetimeEmails":2,"emailsPerMonth":2,"recipientsPerEmail":500,"recipientsPerMonth":1000,"automations":0,"automatedRecipientsPerMonth":0,"enabledLeadFormTypes":["popup"],"allowsPurchasingCredits":false,"insights_overview":true,"insights_sales":true,"insights_products":true,"custom_fonts":true,"com_shipping_settings":true,"com_manage_gift_cards":true,"com_create_shipping_label_discount":true,"customer_accounts":true,"com_stripe_payment":false,"com_product_sync":true,"com_product_variant_limit":-1,"com_shipping_labels_tier":"weebly_cpp_tier","com_transaction_fee":"0.00","form_file_upload":true,"product_scheduled_actions":true,"custom_site_icon":true,"video_uploading":10485760,"buyer_customer_accounts":true,"personalized_order_screen":true,"personalized_recommendations":true,"easy_reordering":true,"self_serve_ordering":true,"ecom_preorders":true,"order_text_alerts":true,"time_based_categories":true,"advanced_order_limits":true,"modifier_images":true,"free_fulfillment_meter":true,"spd_fees_amount":0,"twenty_four_seven_support":false,"advanced_design_controls":true,"order_item_quantity_limit":true,"stock_media":true,"so_buyer_subscriptions":true,"item_badge_customization":true,"shop_all_item_layouts":true,"icon_sets":true,"banner_slides":true,"priority_phone_support":false,"pdp_layouts":true,"full_height_banners":true,"scrolling_text":true,"featured_item_layouts":true,"mega_menu":true,"appts_customization":true,"premium_text_image_layout":true,"featured_category_layouts":true,"ai_generated_content":true,"image_shapes":true,"group_ordering":true,"inventory_bundles":true,"com_square_transaction_best_discount":true},"featureset":{"pages":["category","shopAll"],"quickShop":true,"search":true,"blocks":["featured-products"]},"page":{"id":"ccb348a0-9a82-11f1-93a7-35df87c632a9","site_snapshot_id":"ccb1d9a0-9a82-11f1-8966-b94144412c02","properties":{"name":"Endorsements","route":"endorsements","title":"Endorsements","description":"","contentAreas":{"banner":{"id":"93cacc90-7180-11f1-b602-1561601ab89b","hidden":false,"content":{"id":"93cacc91-7180-11f1-b602-1561601ab89b","type":"block","layout":"banner-1","purpose":"banner@^1.1.0","elements":[{"id":"93cacc92-7180-11f1-b602-1561601ab89b","purpose":"title-1","properties":{"title":{"quill":{"ops":[{"insert":"DEDSA Political Endorsements"},{"insert":"\n","attributes":{"block":true}}]}}}},{"id":"93cacc93-7180-11f1-b602-1561601ab89b","purpose":"image-1","properties":{}},{"id":"93cacc94-7180-11f1-b602-1561601ab89b","purpose":"button-1","properties":{"hidden":true}}],"properties":{"styles":{"minHeight":"560px"},"shortID":"hQvFIt","textAlign":"center","background":{"type":"default"}}}},"userContent":{"id":"93cacc95-7180-11f1-b602-1561601ab89b","hidden":false,"content":{"id":"93cacc96-7180-11f1-b602-1561601ab89b","type":"container","cells":[{"id":"f0cb7640-748e-11f1-ad2f-4dc6fac38ec4","type":"cell","content":{"id":"f0cb7641-748e-11f1-ad2f-4dc6fac38ec4","type":"block","layout":"text-and-image-2-row","purpose":"text-and-image@^1.0.0","properties":{"shortID":"JWspVI","settings":{"texts":{"fontSize":"step-1","textStyle":"body"},"images":{"size":"large","shape":null,"aspectRatio":"original"},"titles":{}},"textAlign":"","repeatables":[{"id":1,"text":{"content":{"quill":{"ops":[{"insert":"We are so proud to endorse Shan\u00e9 Darby for RD1! She has been an incredible voice for the people in the Wilmington City Council, and will be able to do even more in the Delaware House of Representatives.\n\nWe encourage everyone to go to https:\/\/www.darby4de.com\/ to donate and volunteer. Please join Delaware DSA Socialists in Office Committee to help us with future endorsements, and to be involved with planning events, canvasses, phone banks, and lit drops!\n\nDM us if you or someone you know is interested in a DEDSA Endorsement.\n"}]}}},"image":{"alt":"We are so proud to endorse Shan\u00e9 Darby for RD1!  We encourage everyone to go to https:\/\/www.darby4de.com\/ to donate and volunteer.","link":{"tab":true,"link":{"external":"https:\/\/www.darby4de.com\/"},"type":"external"},"figure":{"name":"shane_darby_endorsement.jpg","width":1080,"height":1350,"source":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/shane_darby_endorsement_1786908135.jpg","altText":"","original":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/shane_darby_endorsement_1786908135.jpg","sourceSet":{},"attribution":{},"cropOptions":null},"hidden":false},"title":{"tag":"h2","content":{"quill":{"ops":[{"insert":"Shan\u00e9 Darby"},{"insert":"\n","attributes":{"block":true}}]}},"fontSize":"medium","textStyle":"title"},"button":{"label":"View products","hidden":true},"callout":{"tag":"h3","hidden":true,"content":"Quality Craftsmanship","fontSize":"medium","textStyle":"title"},"secondaryButton":{"label":"Learn more","hidden":true}}]}}},{"id":"163e4b20-99a9-11f1-8954-a93fd128930a","type":"cell","content":{"id":"163ceb90-99a9-11f1-8954-a93fd128930a","type":"block","layout":"text-and-image-2-row-mirror","purpose":"text-and-image@^1.0.0","properties":{"shortID":"fCviTz","settings":{"texts":{"fontSize":"step-1","textStyle":"body"},"images":{"size":"large","shape":null,"aspectRatio":"original"},"titles":{}},"textAlign":"","repeatables":[{"id":2,"text":{"content":{"quill":{"ops":[{"insert":"District 5. Shay, a government worker and former union organizer with AFSCME Local 81, will bring decades of experience in advocacy to the State Senate. "},{"insert":"\n\n","attributes":{"block":true}},{"insert":"As a working class grandmother of three, Shay knows that Delaware needs to do much more for its most vulnerable. Her campaign refuses donations from corporations, businesses, or their PACs because she knows that \u0022what funds you, runs you.\u0022 "},{"insert":"\n\n","attributes":{"block":true}},{"insert":"Shay is squarely focused on delivering results to Delawareans through material policies that will uplift us all. These include universal childcare, a living minimum wage, and firm opposition to Big Tech, data centers, and Flock cameras."},{"insert":"\n","attributes":{"block":true}},{"insert":"\nSee her platform, volunteer, and donate at https:\/\/www.togetherwithshay.com\/platform\n\n"}]}}},"image":{"alt":"Delaware DSA is thrilled to announce our latest endorsement, Shay Frisby for Senate District 5. See her platform, volunteer, and donate at https:\/\/www.togetherwithshay.com\/platform","link":{"tab":true,"link":{"external":"https:\/\/www.togetherwithshay.com\/"},"type":"external"},"figure":{"name":"shay_frisby_endorsement.jpg","width":1416,"height":1751,"source":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/shay_frisby_endorsement_1786908141.jpg","altText":"","original":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/shay_frisby_endorsement_1786908141.jpg","sourceSet":{},"attribution":{},"cropOptions":null},"hidden":false},"title":{"tag":"h2","content":{"quill":{"ops":[{"insert":"Shay Frisby"},{"insert":"\n","attributes":{"block":true}}]}},"fontSize":"medium","textStyle":"title"},"button":{"label":"View products","hidden":true},"callout":{"tag":"h3","hidden":true,"content":"Quality Craftsmanship","fontSize":"medium","textStyle":"title"},"secondaryButton":{"label":"Learn more","hidden":true}}]}}},{"id":"295a42e0-99a9-11f1-8954-a93fd128930a","type":"cell","content":{"id":"2958bc40-99a9-11f1-8954-a93fd128930a","type":"block","layout":"text-and-image-2-row","purpose":"text-and-image@^1.0.0","properties":{"shortID":"EhQbjx","settings":{"texts":{"fontSize":"step-1","textStyle":"body"},"images":{"size":"large","shape":null,"aspectRatio":"original"},"titles":{}},"textAlign":"","repeatables":[{"id":3,"text":{"content":{"quill":{"ops":[{"insert":"Delaware DSA is excited to announce our endorsement for Branden Fletcher-Dominguez for House Representative in District 3. Branden is a community organizor and housing advocate who has helped build the Eviction Defense Project, helped pass the Renter\u0027s Right Representation Act SB1, and organized to save the Adams Street Basketball Courts. He is running a grassroots campaign on the platform of universal free school meals, increasing the minimum wage and tying it to inflation, universal single payer healthcare, tenant protections, rent stabilization, and many other progressive positions that put people over corporations.\u00a0\n\nTo see his full platform, to help volunteer, or to donate, see his website at https:\/\/brandenforthepeople.com\/\n\nIf you are interested in getting involved with organizing against data centers, flock cameras, fighting for Medicare for All, housing justice, or any other issue important to people in your community, join Delaware DSA at https:\/\/www.dedsa.org\/join\n\n"}]}}},"image":{"alt":"Delaware DSA is excited to announce our endorsement for Branden Fletcher-Dominguez for House Representative in District 3.  To see his full platform, to help volunteer, or to donate, see his website at https:\/\/brandenforthepeople.com\/","link":{"tab":true,"link":{"external":"https:\/\/brandenforthepeople.com\/"},"type":"external"},"figure":{"name":"branden_fletcher_endor...ent.png","width":1080,"height":1350,"source":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/branden_fletcher_endorsement_1786908147.png","altText":"","original":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/branden_fletcher_endorsement_1786908147.png","sourceSet":{},"attribution":{},"cropOptions":null},"hidden":false},"title":{"tag":"h2","content":{"quill":{"ops":[{"insert":"Branden Fletcher-Dominguez"},{"insert":"\n","attributes":{"block":true}}]}},"fontSize":"medium","textStyle":"title"},"button":{"label":"View products","hidden":true},"callout":{"tag":"h3","hidden":true,"content":"Quality Craftsmanship","fontSize":"medium","textStyle":"title"},"secondaryButton":{"label":"Learn more","hidden":true}}]}}},{"id":"2a5f56d0-99a9-11f1-8954-a93fd128930a","type":"cell","content":{"id":"2a5d33f0-99a9-11f1-8954-a93fd128930a","type":"block","layout":"text-and-image-2-row-mirror","purpose":"text-and-image@^1.0.0","properties":{"shortID":"jNhZsQ","settings":{"texts":{"fontSize":"step-1","textStyle":"body"},"images":{"size":"large","shape":null,"aspectRatio":"original"},"titles":{}},"textAlign":"","repeatables":[{"id":4,"text":{"content":{"quill":{"ops":[{"insert":"Delaware DSA is proud to endorse Jason Hoover for New Castle County Council in District 4. Jason is an active neighborhood assocation board member, outdoorsman, and grassroots organizator who started Save the Valley to protect our First State National Historical Park. He is strong advocate for ranked choice voting, building low-cost housing on vacant outdated commercial properties, and is passionate about protecting parks and public lands from data centers. Jason will fight for people over profits.\u00a0\n\nWe encourage everyone to visit his website https:\/\/gohoover.com\/ to see his full platform, volunteer, or donate.\u00a0\n\nIf you are interested in getting involved with organizing against data centers, flock cameras, fighting for Medicare for All, housing justice, or any other issue important to people in your community, join Delaware DSA at https:\/\/www.dedsa.org\/join\n\n"}]}}},"image":{"alt":"Delaware DSA is proud to endorse Jason Hoover for New Castle County Council in District 4. We encourage everyone to visit his website https:\/\/gohoover.com\/ to see his full platform, volunteer, or donate. ","link":{"tab":true,"link":{"external":"https:\/\/gohoover.com\/"},"type":"external"},"figure":{"name":"jason_hoover_endorsement.png","width":1080,"height":1350,"source":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/jason_hoover_endorsement_1786908144.png","altText":"","original":"\/uploads\/b\/c4511c5b9183195d753a1b602f54cc4c1355e15ac5eb5083eb889c5c3069c0be\/jason_hoover_endorsement_1786908144.png","sourceSet":{},"attribution":{},"cropOptions":null},"hidden":false},"title":{"tag":"h2","content":{"quill":{"ops":[{"insert":"Jason Hoover"},{"insert":"\n","attributes":{"block":true}}]}},"fontSize":"medium","textStyle":"title"},"button":{"label":"View products","hidden":true},"callout":{"tag":"h3","hidden":true,"content":"Quality Craftsmanship","fontSize":"medium","textStyle":"title"},"secondaryButton":{"label":"Learn more","hidden":true}}]}}}]}}}}}},"storeInfo":{"merchant_id":"ML6R3GC8D3BQG","buyer_customer_accounts_enabled":true,"currency":"USD","locale":"en_US","language":"en","syncing_disabled":true,"return_policy":null,"shipping_policy":null,"max_donation_amount":5000,"store_mode":"cart","payment_method_support":{"visa":true,"mastercard":true,"amex":true,"discover":true,"jcb":true,"interac":false,"paypal":false,"apple_pay":true,"google_pay":true,"cash_app":true,"square_pay":true},"show_pdp_buy_now_button":true,"allowed_to_sell":true,"accepting_orders":true,"has_payment_processor":true,"can_process_payments":true,"is_group_ordering_enabled":false,"product_reviews_enabled":true,"show_on_sale_section":true,"show_low_stock_section":true,"show_out_of_stock_section":true,"shipping_location_ids":["LV7NJ1EYHTD1T"],"fulfillment_support":{"delivery":true,"pickup":false,"shipping":false,"dine_in":false,"manual":false,"digital":true},"seller_preferred_fulfillment":"shipping","locations_counts":{"pickup":0,"delivery":1,"dine_in":0,"pickup_or_delivery":1,"brick_and_mortar_fulfillment":1,"shipping":1,"total":1},"has_subscribable_items":false,"has_shippable_product":true,"has_time_based_categories":false,"product_setting_low_stock_threshold":5,"category_hierarchy_root_ids":{"site_category_id":null,"id":null}},"commerceLinks":{"products":{},"categories":{"YIRKTS4K27KSIZ2RBE4U2Q4K":{"site_category_id":"YIRKTS4K27KSIZ2RBE4U2Q4K","name":"Accessories \u0026 Home Decor","updated_date":"2026-02-28T12:31:55+00:00","permalink":"","site_link":"\/shop\/accessories-home-decor\/YIRKTS4K27KSIZ2RBE4U2Q4K"},"6IX4ICXIOI4XTO2SMUIPYSCT":{"site_category_id":"6IX4ICXIOI4XTO2SMUIPYSCT","name":"Clothing","updated_date":"2026-02-28T12:32:05+00:00","permalink":"","site_link":"\/shop\/clothing\/6IX4ICXIOI4XTO2SMUIPYSCT"},"QGBHKZVNCEYENAPYKPAIRARC":{"site_category_id":"QGBHKZVNCEYENAPYKPAIRARC","name":"Drinkware","updated_date":"2026-02-28T12:31:30+00:00","permalink":"","site_link":"\/shop\/drinkware\/QGBHKZVNCEYENAPYKPAIRARC"},"N5BRIKQTMZF2ONGTRVQ5RZSV":{"site_category_id":"N5BRIKQTMZF2ONGTRVQ5RZSV","name":"Personal care","updated_date":"2026-02-28T12:32:17+00:00","permalink":"","site_link":"\/shop\/personal-care\/N5BRIKQTMZF2ONGTRVQ5RZSV"},"7J4RPNHTGS5M36IO6ABRWZOT":{"site_category_id":"7J4RPNHTGS5M36IO6ABRWZOT","name":"Stickers \u0026 Patches","updated_date":"2026-02-28T12:31:14+00:00","permalink":"","site_link":"\/shop\/stickers-patches\/7J4RPNHTGS5M36IO6ABRWZOT"},"ZTAFVQCB2OWFGQCMFQ4D4RO5":{"site_category_id":"ZTAFVQCB2OWFGQCMFQ4D4RO5","name":"Chapter Donations","updated_date":"2026-02-28T12:28:00+00:00","permalink":"","site_link":"\/shop\/chapter-donations\/ZTAFVQCB2OWFGQCMFQ4D4RO5"},"W77OUTNYVKZ4GQRBT72RCLFP":{"site_category_id":"W77OUTNYVKZ4GQRBT72RCLFP","name":"Literature","updated_date":"2026-02-28T12:32:29+00:00","permalink":"","site_link":"\/shop\/literature\/W77OUTNYVKZ4GQRBT72RCLFP"}},"meta":{"pagination":{"products":[],"categories":{"per_page":2500,"current_page":1,"total_pages":1}}}},"autoNavLinks":[{"link":{"page":{"pageID":"ccb48c80-9a82-11f1-a081-fdbd4557438e"}},"type":"page","title":"Home"},{"link":{"page":{"pageID":"ccb44170-9a82-11f1-a54a-b1e24d8bfd33"}},"type":"page","expanded":false},{"link":{"page":{"pageID":"ccb3c550-9a82-11f1-9854-1d8df1f3f21a"}},"type":"page","children":[],"expanded":false},{"link":{"page":{"pageID":"ccb40260-9a82-11f1-83ea-8fc53d028f0e"}},"type":"page","children":[],"expanded":true},{"link":{"page":{"pageID":"ccb2fbd0-9a82-11f1-8cfd-6180631d09b7"}},"type":"page"},{"link":{"page":{"pageID":"ccb2d4c0-9a82-11f1-95f0-1b7479a5d6bc"}},"type":"page"},{"link":{"shopAll":true},"type":"shopAll","title":"Merchandise","expanded":false},{"link":{"page":{"pageID":"ccb32610-9a82-11f1-b0fe-ffedf6ca5a92"}},"type":"page"},{"link":{"page":{"pageID":"ccb348a0-9a82-11f1-93a7-35df87c632a9"}},"type":"page"},{"link":{"page":{"pageID":"ccb38e00-9a82-11f1-990f-75bae0865107"}},"type":"page","expanded":false},{"link":{"page":{"pageID":"ccb29090-9a82-11f1-a1d7-03c8454b1177"}},"type":"page"}],"blogPostLinks":{},"featureFlags":{"ecom.website.deprecated-layouts":false,"marketing-enable-drive-repeat-purchase-campaign":true,"ecom.website.facebook-food":true,"ecom.website.theme-export":false,"ecom.website.chamber-via-fastly":true,"ecom.square-online-published-catalog-cache-version":"2026-03-25","ecom.checkout.open_tabs":true,"ecom.website.photo-reviews":true,"ecom.checkout.cmi-sentry-integration":true,"ecom-checkout-cloudflare-challenge-recovery":true,"ecom.checkout.cmi.bootstrap-tracking-snowplow":true,"ecom.checkout.cmi.bootstrap-tracking-ga":true,"ecom.website.order-confirmation-page.website-redirect":true,"ecom-neighborhoods-order-confirmation-banner":true,"ecom.checkout.cmi.locale-view-splitting":true,"ecom.checkout.open_tabs_gc_coupon":true,"ecom.cmi-cart":true,"ecom.checkout.cmi.theme-fonts":false,"ecom-fulfillment-api-v-2":false,"ecom.omnichannel-discounts-frontend":true,"ecom.omnichannel-discounts-category-api":false,"ecom-improved-tipping-experience":true,"ecom.splash.loyalty":true,"ecom.website.published-site.datadog-rum":true,"ecom.website.editor.datadog-rum":true,"ecom-website-published-site-datadog-rum-bot-filter":true,"ecom-use-tracking-inventory":false,"ecom.image-controls.width-fix":true,"ecom.gradient-backgrounds":true,"ecom.website.form-fraud-blocking":true,"ecom.website.form-fraud-auto-ban":true,"ecom.website.code-editor":false,"ecom.shopping.pdp-layouts-m1":true,"ecom.chamber.subscriptions":true,"ecom.tuba.subscriptions-paid-shipping-rates":true,"ecom-cko-enhanced-logging":true,"ecom-cko-unified-logging":true,"ecom.shopping.so-coupons-sunset-integrations":true,"ecom.order-online-text-layouts":true,"ecom.appointment-improvements":true,"ecom.appointment-improvements-m2":true,"ecom.tuba.committed-inventory-m1":true,"ecom.splash-improvements":true,"ecom-themes-onboarding":true,"ecom.shopping.featured-categories-paid-layouts":true,"ecom.website.ai-text.short-form":true,"ecom.website.ai-text.long-form":true,"ecom.website.metered-request.override":false,"ecom.website.async-create-theme":false,"ecom.can_use_cart_sharing":true,"ecom.website.ai.editor-prototype":false,"ecom.website.ai.page-seo":false,"ecom.appointment-direct-booking":true,"ecom-service-cutover-fe-request-augmentations":true,"ecom.catalog.so-item-library-deprecation-3":true,"ecom.kiosk-photo-card":true,"ecom.website.system-page.cart":false,"ecom-enable-kiosk-large-catalog-layout":false,"ecom-hide-instagram":true,"ecom-hide-instagram-on-published-sites":false,"ecom-enable-kiosk-item-preloading":true,"ecom-brand-api-sync":true,"ecom.service-cutover.enable-tuba-traffic":true,"ecom-show-order-online":true,"websdk-use-new-afterpay-buttons":true,"ecom-checkout-should-check-is-decouple-checkout":true,"ecom-prime-use-store-info-v29":true,"ecom-checkout-force-pci-compliance":false,"ecom-website-hide-food-beverage-themes":false,"ecom-website-fix-dine-in-location-selection":true,"ecom-combo-slot-include-hidden-items":false},"lightning":{},"datadog":{"publishedSite":{"service":"spi-ecom-square-online-buyer-journey","applicationId":"0a9b10e6-9671-4e1d-bd0b-2f283f0d29ee","clientToken":"pubc6e7a7143c494f34f1366112ef7c1e2c","env":"production","rum":{"sampleRate":50,"sessionReplaySampleRate":20,"traceSampleRate":10}}}};
+    </script>
+
+        
+    <script type="application/javascript" data-cookieconsent="ignore">
+        window.stopSiteLoadingAnimation = () => {
+            const loadingElement = document.querySelector('.loading-view');
+            loadingElement?.remove();
+        };
+    </script>
+
+    
+    <script type="application/javascript" data-cookieconsent="ignore">
+    /**
+     * PCI Compliance Flag
+     *
+     * This flag indicates if scripts have been filtered for PCI compliance (OpenTabs SSO Checkout route).
+     * This value is set only for buyer dashboard/site view to prevent infinite loading loops.
+     *
+     * Do NOT include this file in editor-frame.blade.php as it affects seller dashboard.
+     */
+    window.IS_PCI_SCRIPTS_FILTERED = false;
+</script>
+    <script type="application/javascript" data-cookieconsent="ignore">
+    // used for editor-frame and pub site bootstrap
+    window.APP_ENV = 'production';
+    window.APP_ORIGIN = 'https://square.online';
+    window.APP_URL = 'https://www.weebly.com';
+    window.ASSET_BASE = '/app/website';
+    window.ASSETS_PUBLIC_PATH = 'https://cdn3.editmysite.com/app/website/';
+    window.CMS_API_PATH ='/app/website/cms';
+    window.DEPRECATED_IMAGE_HOST = 'https://images.editor.website';
+    window.FRAME_ORIGIN = 'https://sandbox.square.online';
+    window.GENERATE_GOOGLE_MAP_BASE = 'https://www.editmysite.com';
+    window.IMAGE_HOST = 'https://c4511c5b9183195d753a.cdn6.editmysite.com';
+    window.IS_DRAFT = false;
+    window.IS_MAGIC_MIRROR = false;
+    window.IS_THEME_PREVIEW = false;
+    window.IS_ENHANCED_PREVIEW = false;
+    window.DRAFT_ORIGIN = 'https://drafts.editmysite.com';
+    window.PUBLISHED_CMS_API_PREFIX = '/app/cms';
+    window.SENTRY_DSN = 'https://13e49d785d8d4f828038b6136f3b48ba@sentry.io/1263158';
+    window.RELEASE = 'prime-10357b4';
+    window.URL_BASE = '';
+    window.XSRF_COOKIE_NAME = 'publishedsite-xsrf';
+    window.FASTLY_URL_BASE = 'https://cdn5.editmysite.com';
+    window.SQUARE_WEB_PAYMENTS_SDK = 'https://web.squarecdn.com/v1/square.js'
+    window.PUBLIC_SQUARE_URL_BASE = 'squareup.com';
+    window.PUBLIC_SQUARE_APPTS_URL_BASE = 'app.squareup.com';
+    window.ENABLE_FRONTEND_LOCAL_DEV_CACHE = '';
+    window.GOOGLE_TAG_DEVELOPER_ID = 'developer_id.dOTM2Yj';
+    window.IS_SQUARE_GO = false;
+
+            window.IS_PUBLISHED_MAGIC_MIRROR = false;
+    
+    // state
+    window.SUBDOMAIN_BASE = 'square.site';
+
+</script>
+
+    <!--square-online-snowplow-->
+
+<script data-cookieconsent="statistics">
+    (function (p, l, o, w, i, n, g) {
+    var id = i + '-script';
+    if (!l.getElementById(i)) {
+        n = l.createElement(o);
+        g = l.getElementsByTagName(o)[0];
+        n.id = id;
+        n.async = 1;
+        n.src = w;
+        g.parentNode.insertBefore(n, g);
+    }
+})(window, document, "script", "https://cdn3.editmysite.com/app/website/static/js/wsnbn/snowday262.js", "snowday");
+</script>
+
+
+<script data-cookieconsent="ignore" data-role="square-online-snowplow">
+
+(function (p, l, o, w, i, n, g) {
+    if (!p[i]) {
+        p.GlobalSnowplowNamespace = p.GlobalSnowplowNamespace || [];
+        p.GlobalSnowplowNamespace.push(i);
+        p[i] = function () {
+            (p[i].q = p[i].q || []).push(arguments);
+        };
+        p[i].q = p[i].q || [];
+    }
+})(window, document, '', '', "snowday");
+
+var r = [99, 104, 101, 99, 107, 111, 117, 116, 46, 40, 119, 101, 101, 98, 108, 121, 124, 101, 100, 105, 116, 109, 121, 115, 105, 116, 101, 41, 46, 99, 111, 109];
+var snPlObR = function(arr) {
+    var s = '';
+    for (var i = 0 ; i < arr.length ; i++){
+        s = s + String.fromCharCode(arr[i]);
+    }
+    return s;
+};
+var s = snPlObR(r);
+
+var regEx = new RegExp(s);
+
+window._W = {
+    Analytics: {
+        trackers: {
+            wSP: snowday,
+        },
+        user_id: '154953177',
+        site_id: '668166532890076711',
+    },
+};
+
+(function(app_id, ec_hostname, discover_root_domain) {
+    var track = window._W.Analytics.trackers.wSP;
+    if (!track) return;
+    track('newTracker', app_id, ec_hostname, {
+        appId: app_id,
+        post: true,
+        platform: 'web',
+        discoverRootDomain: discover_root_domain,
+        cookieDomain: document.location.hostname,
+        cookieName: '_snow_',
+        contexts: {
+            webPage: true,
+            performanceTiming: true,
+            gaCookies: true
+        },
+        crossDomainLinker: function (linkElement) {
+            return regEx.test(linkElement.href);
+        },
+        respectDoNotTrack: document.cookie.indexOf('gdpr-kb') === -1
+    });
+    track('trackPageView', _W.Analytics.user_id+':'+_W.Analytics.site_id);
+    track('crossDomainLinker', function (linkElement) {
+        return regEx.test(linkElement.href);
+    });
+})(
+    '_wn',
+    'ec.editmysite.com',
+    true
+);
+</script>
+<!--end-square-online-snowplow-->
+
+
+            
+        <script  id="sq-online-messages-plugin"  src="https://conversations-production-f.squarecdn.com/sq-online-messages-plugin.js"  data-seller-key="LV7NJ1EYHTD1T"> </script>
+    
+    <link rel="stylesheet" href="https://cdn3.editmysite.com/app/website/css/site.6785b162d93811f8a69f.css">
+</head>
+<body>
+    <div class="loading-view">
+        <div
+            class="loading-container"
+        >
+            <div
+                class="dot-container"
+            ></div>
+            <div
+                class="dot-container"
+            ></div>
+            <div
+                class="dot-container"
+            ></div>
+        </div>
+    </div>
+    <div id="app"></div>
+
+                
+        <link rel="stylesheet" type="text/css" href="https://cdn3.editmysite.com/app/checkout/assets/checkout/css/wcko.9a3fab0d08fcbce9d470.css" />
+    </body>
+</html>

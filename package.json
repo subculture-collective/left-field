@@ -19,6 +19,8 @@
     "data:verify": "node scripts/verify-source-lock.mjs",
     "data:licenses": "tsx scripts/generate-source-license-report.ts",
     "data:licenses:check": "tsx scripts/generate-source-license-report.ts --check",
+    "data:endorsements": "tsx scripts/build-primary-loss-endorsements.ts",
+    "data:endorsements:check": "tsx scripts/build-primary-loss-endorsements.ts --check",
     "data:crosscheck:az": "tsx scripts/generate-arizona-2024-general-openelections-crosscheck.ts",
     "data:crosscheck:az:check": "tsx scripts/generate-arizona-2024-general-openelections-crosscheck.ts --check",
     "data:identity:state-seats": "tsx scripts/rapid/generate-state-legislative-ocd-crosswalk.ts",
