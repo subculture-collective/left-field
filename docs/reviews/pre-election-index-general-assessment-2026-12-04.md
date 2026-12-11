@@ -2,7 +2,9 @@
 
 Written 2026-12-04. It compares the frozen pre-election index, `priority-index-pre-election-2026-v1` (v1.17, package sha256 `a69ce67ac3bd6ab91d3d3b9b4abdd1638032a3ab721caf485a0c84c4f88f93ef`), with the November 3, 2026 general results. It follows `pre-election-index-primary-assessment-2026-11-06.md`, which covered the primaries.
 
-State-legislative results are the certified canvasses in `state-legislative-general-results-v1` as of release v1.19 (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`), 35 jurisdictions. `python3 -I scripts/assess-state-legislative-general-2026.py` reproduces every state-legislative number below. House, Senate and governor results come from a source this repository does not retain; see that section.
+State-legislative results are the certified canvasses in `state-legislative-general-results-v1` as of release v1.19 (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`), 35 jurisdictions. `python3 -I scripts/assess-state-legislative-general-2026.py`, run at the commit that published v1.19 (`94ed72e`), reproduces the state-legislative numbers below. House, Senate and governor results come from a source this repository does not retain; see that section.
+
+**Updated 2026-12-11** with five more states, in "Update, December 11" below. Every other section is as of December 4.
 
 ## Short answer
 
@@ -82,6 +84,61 @@ The Democratic route scores primary vulnerability, not general-election risk, so
 The ten under 50 are swing seats the primary route does not rate: FL House 87, GA House 121 and 128, IA Senate 35, MA House 8th Bristol, ME House 96, MN Senate 4 (by 4 votes; on the recount watch list), NM House 4, SD Senate 27 and VT House Lamoille-3 (to an independent).
 
 By holder rather than seat, the outcome ledger records 10 Democratic holders who lost the general. Four of them lost Washington top-two races to other Democrats: House 29 (Melanie Morgan), House 37 (Sharon Tomiko Santos), House 48 (Amy Walen) and Senate 32 (Jesse Salomon). All four scored 86, the route's top score; 58 Washington Democratic seats scored 70 or more. In a top-two state the general is where an intra-party challenge is decided, so these losses are the kind the route exists to find. CT House 31's Jill Barry, listed as a Democrat on the roster, ran as a Republican and lost to a Democrat.
+
+## Update, December 11: five more states
+
+Release v1.24 added the certified returns of Texas, Missouri, Oregon, Kentucky and Pennsylvania, so 40 of the 47 jurisdictions that elected legislators in 2026 are in (`state-legislative-general-results-v1` package `7cd024f10bb8995ebda9f582b298ad8ac127c1c669b37aa5d0e8ae3b892cc8e1`). The conclusions stand: the score ordered the flips well, no better than the baseline margin, and the swing carried flips far below the 50-point line. The median swing rises from 12.8 to 13.4 points.
+
+`python3 -I scripts/assess-state-legislative-general-2026.py` reproduces the 40-jurisdiction numbers, and adding `--states TX,MO,OR,KY,PA` those for the new states. The script now reads the winners that a runoff or a ranked-choice tabulation names.
+
+### All 40 jurisdictions
+
+4,576 seats count: 4,189 single-seat (2,299 Republican-held, 1,890 Democratic-held) and the same 387 in multi-member districts. 352 of the 2,299 flipped to a Democrat; 10 more went to an independent or other candidate.
+
+| Score | Seats | Flipped | Share | No Democrat on the 2026 ballot |
+|---|---|---|---|---|
+| 70+ | 65 | 55 | 85% | 4 |
+| 50–69.9 | 147 | 117 | 80% | 5 |
+| under 50 | 2,087 | 180 | 9% | 563 |
+
+The top 50, 100, 200 and 400 seats by score held 40, 86, 164 and 275 flips (11%, 24%, 47% and 78% of all flips).
+
+| Measure | AUC, pooled | AUC, within state |
+|---|---|---|
+| Score | 0.918 | 0.930 |
+| Baseline margin | 0.915 | 0.933 |
+| Competitiveness | 0.921 | 0.930 |
+| Cross-chamber rank | 0.916 | 0.925 |
+
+- **Swing.** Across the 2,049 contests with both parties on both ballots, the median swing toward Democrats was 13.4 points (mean 13.3, standard deviation 7.2). Seats at R+12 to R+14 flipped 28 times in 54, so the even-odds line sits near R+13. Shifting every baseline by 13.4 points calls 321 flips, 244 correctly; the top 321 seats by score held 243.
+- **Uncontested baselines.** 844 Republican-held seats had no Democrat on the baseline ballot. A Democrat ran in 450 of them in 2026, and 26 won.
+- **Democratic-held seats.** 14 of 1,890 went to someone else, up from 11. The three new ones all scored under 50: KY House 95 (26.1), PA House 12 (0) and PA Senate 36 (0).
+
+Two seats in the earlier states joined the count: NC House 62 (scored 56.5), which flipped, and GA House 151 (21), which the runoff settled for the Republican. Recounts and Alaska's ranked-choice tabulations changed no flip.
+
+### The five new states on their own
+
+The first 35 jurisdictions were in hand when this assessment was written, so these five check its conclusions on fresh data. 64 of their 429 Republican-held single seats flipped.
+
+| Score | Seats | Flipped | Share | No Democrat on the 2026 ballot |
+|---|---|---|---|---|
+| 70+ | 2 | 1 | 50% | 1 |
+| 50–69.9 | 17 | 17 | 100% | 0 |
+| under 50 | 410 | 46 | 11% | 69 |
+
+| State | Republican-held seats | Flipped | Scored 50 or more | Flipped, scored 50 or more | Median swing to D, all seats |
+|---|---|---|---|---|---|
+| TX | 92 | 20 | 3 | 3 | 17.9 |
+| MO | 118 | 18 | 4 | 4 | 17.8 |
+| PA | 112 | 16 | 6 | 6 | 15.1 |
+| KY | 80 | 7 | 3 | 2 | 16.5 |
+| OR | 27 | 3 | 3 | 3 | 8.1 |
+
+- **The order held.** The score's AUC is 0.971 pooled and 0.969 within state; the baseline margin's is 0.974 and 0.975. 62 of the 64 flips were among the top 100 seats by score.
+- **The level missed by more.** The median swing was 15.8 points. 46 of the 64 flips (72%) scored under 50, against 47% in the first 35. Texas is the plainest case: only 3 of its seats scored 50 or more, and 20 flipped.
+- **The one miss at 70 or more had no Democrat to vote for.** KY House 88 (76.4) had no Democratic candidate in 2026, the second blind spot above. The other, KY House 31 (73.6), flipped.
+
+Texas's count is the certified canvass, taken before the House 61 recount. The Republican leads there by 7 votes, so that seat (scored 18.1) counts as held and may change.
 
 ## House, Senate and governor
 
