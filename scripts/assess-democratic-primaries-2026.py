@@ -8,7 +8,9 @@ Reads, from this checkout:
   and contest id);
 - data/metadata/state-primary-results-2026-v1.json (the retained 2026 primary counts);
 - the v1.17 state-legislative projection and roster, from Git at commit ca42977, for each seat's own-race margin,
-  blue baseline, primary feasibility and the cycle of the primary that feasibility was read from.
+  blue baseline, primary feasibility and the cycle of the primary that feasibility was read from;
+- data/metadata/primary-loss-endorsements-2026-v1.json, the public endorsements of each loss's winner and holder by
+  the six listed organizations (`endorsements` in the output counts them; it never changes a score).
 
 A seat counts when it was scored on a Democratic-held route (deep_blue, aipac_supported_blue,
 democratic_incumbent_primary) and the ledger settles its holder's 2026 primary as won or lost. Three outcomes are
@@ -201,7 +203,29 @@ def summarize(seats):
         ({k: s[k] for k in ("label", "holder", "route", "score", "rank", "holderShare")} for s in seats if s["lost"]),
         key=lambda s: -s["score"],
     )
+    out["endorsements"] = endorsements(seats)
     return out
+
+
+def endorsements(seats):
+    """Counts, for the losses, those whose winner or holder a listed organization endorsed or listed."""
+    package = json.loads((ROOT / "data/metadata/primary-loss-endorsements-2026-v1.json").read_text())
+    kinds = collections.defaultdict(set)
+    for r in package["endorsements"]:
+        kinds[(r["seatId"], r["role"])].add(r["kind"])
+    losses = [s for s in seats if s["lost"]]
+    assert {s["seatId"] for s in losses} == {p["seatId"] for p in package["people"]}, "package and ledger disagree on the losses"
+    count = lambda rows: dict(
+        losses=len(rows),
+        winnerEndorsed=sum("endorsed" in kinds[(s["seatId"], "winner")] for s in rows),
+        winnerListedOnly=sum(kinds[(s["seatId"], "winner")] == {"listed"} for s in rows),
+        holderEndorsedOrListed=sum(bool(kinds[(s["seatId"], "holder")]) for s in rows),
+    )
+    groups = {}
+    for group in ("federal", "state_legislative", "all"):
+        rows = [s for s in losses if group == "all" or s["group"] == group]
+        groups[group] = dict(count(rows), bands={b: count([s for s in rows if band(s["score"]) == b]) for b in ("70+", "50-69.9", "under 50")})
+    return dict(packageSha256=package["packageSha256"], organizations=package["organizations"], groups=groups)
 
 
 def main():
