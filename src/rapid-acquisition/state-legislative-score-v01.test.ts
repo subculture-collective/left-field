@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStateLegislativeScoreV01Projection, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
+import { blueBaselineScore } from "@/lib/seat-score";
+import { buildStateLegislativeScoreV01Projection, ownRaceBlueBaselineScore, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
 
 /** Seats matched to a baseline contest: ranked, or held back because that contest had no Democrat. */
 const matched = (row: { status: string }): boolean => row.status === "scored" || row.status === "no_democrat_in_baseline";
@@ -98,11 +99,18 @@ describe("state-legislative score v0.1", () => {
     expect(lost.map((row) => row.seatLabel)).toEqual(expect.arrayContaining(["NY House 38", "NY Senate 13"]));
   });
 
+  it("keeps the own-race blue baseline rising past D+30 and equal to the shared curve up to D+27.5", () => {
+    for (const margin of [-40, 0, 5, 10, 20, 27.5]) expect(ownRaceBlueBaselineScore(margin)).toBe(blueBaselineScore(margin));
+    expect([30, 50, 75, 99, 100].map(ownRaceBlueBaselineScore)).toEqual([90.3, 93.1, 96.6, 99.9, 100]);
+  });
+
   it("applies the shared routes: uncontested Democratic seats top out at the blue-only ceiling", () => {
     const value = buildStateLegislativeScoreV01Projection();
-    const uncontestedDemocrat = value.rows.find((row) => row.status === "scored" && row.caucus === "Democratic" && row.baselineContested === false && row.primaryFeasibility === null);
-    expect(uncontestedDemocrat).toMatchObject({ blueBaseline: 100, availableWeight: 0.65, score: 86, route: "democratic_incumbent_primary" });
-    expect(uncontestedDemocrat?.ownRaceDemocraticMargin).toBeGreaterThan(95);
+    const uncontestedDemocrat = value.rows.find((row) => row.status === "scored" && row.caucus === "Democratic" && row.ownRaceDemocraticMargin === 100 && row.primaryFeasibility === null);
+    expect(uncontestedDemocrat).toMatchObject({ blueBaseline: 100, availableWeight: 0.65, score: 86, route: "democratic_incumbent_primary", baselineContested: false });
+    const safe = value.rows.filter((row) => row.status === "scored" && row.caucus === "Democratic" && row.primaryFeasibility === null && row.ownRaceDemocraticMargin! >= 30 && row.ownRaceDemocraticMargin! < 99);
+    expect(new Set(safe.map((row) => row.score)).size).toBeGreaterThan(50);
+    expect(safe.every((row) => row.score! < 86 && row.blueBaseline === ownRaceBlueBaselineScore(row.ownRaceDemocraticMargin!))).toBe(true);
     const republican = value.rows.find((row) => row.status === "scored" && row.caucus === "Republican" && row.baselineContested);
     expect(republican?.route).toBe("republican_fringe_general");
     expect(republican?.competitiveness).toBeGreaterThanOrEqual(0);

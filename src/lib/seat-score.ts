@@ -30,6 +30,8 @@ export interface SeatScoreInput {
   readonly cashOnHand: number | null;
   readonly localContext: number | null;
   readonly stateContestation: number | null;
+  /** Replaces the blue baseline read from the margin: state legislatures pass their own-race curve. */
+  readonly blueBaseline?: number;
 }
 
 export interface SeatScoreDriver {
@@ -79,7 +81,7 @@ export function scoreSeat(input: SeatScoreInput): SeatScore {
   const cash = input.cashOnHand === null ? null : cashVulnerabilityScore(input.cashOnHand);
   if (input.caucus === "Democratic") {
     const weights = SEAT_ROUTE_WEIGHTS.democratic;
-    const blue = blueBaselineScore(input.presidentialDemocraticMargin2024);
+    const blue = input.blueBaseline ?? blueBaselineScore(input.presidentialDemocraticMargin2024);
     const structural = input.primaryFeasibility === null ? blue : one(weights.structuralBlue * blue + weights.structuralFeasibility * input.primaryFeasibility);
     const parts = [[weights.structural, structural], [weights.alignmentGap, input.alignmentGap], [weights.cashVulnerability, cash]] as const;
     const scaled = coverageScaled(parts);
