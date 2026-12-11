@@ -1,7 +1,7 @@
 import { scoreSeat, type SeatRoute, type SeatScoreDriver } from "@/lib/seat-score";
 
 import { democraticFiling, democraticFilingIndex } from "./democratic-filing";
-import { namesakesOf, uniqueHolderMatch, type HolderName } from "./holder-name-match";
+import { knownNamesOf, uniqueHolderMatch, type HolderName } from "./holder-name-match";
 import { resolveHolderPrimary } from "./seat-outcome-resolver";
 import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { REFRESH_INPUTS } from "./refresh-inputs";
@@ -186,8 +186,8 @@ type PrimaryEvidence = Readonly<{ status: PrimaryEvidenceStatus; contestId: stri
  * stands in for the roster's catalog primary: it is the latest. Feasibility is 100 minus the holder's share of the
  * named candidates' votes; a nominee the state names without a count was unopposed, a share of 100.
  */
-/** The roster holder as the name matcher reads them, with any known namesakes. */
-const holderNameOf = (seat: StateLegislativeRosterRow): HolderName => ({ familyName: seat.familyName, givenName: seat.givenName, ...namesakesOf(seat.openStatesId) });
+/** The roster holder as the name matcher reads them, with any names known beyond the roster. */
+const holderNameOf = (seat: StateLegislativeRosterRow): HolderName => ({ familyName: seat.familyName, givenName: seat.givenName, ...knownNamesOf(seat.openStatesId) });
 
 export const statePrimaryKey = (seat: Pick<StateLegislativeRosterRow, "stateCode" | "chamber" | "districtKey">): string => `${seat.stateCode}|${primaryOfficeOf(seat.chamber)}|${seat.districtKey}`;
 
@@ -314,12 +314,12 @@ export function buildStateLegislativeScoreV01Projection(
       const named = contest.candidates.filter((candidate) => { const tokens = familyToken(candidate.name).split(" "); return !candidate.writeIn && family.length > 0 && family.every((part) => tokens.includes(part)) && (given === "" || tokens.includes(given) || tokens[0]?.[0] === given[0]); });
       return named.length === 1 ? named[0]! : null;
     };
-    // The holder is among the contest's `seats` highest named candidates, matched the way the outcome ledger matches
+    // The holder is among the contest's named winners, or else its `seats` highest named candidates, matched the way the outcome ledger matches
     // holders (nicknames such as Bill for William, "LAST, First" ballots). Used only for contests the roster may predate.
     const holderWon = (contest: StateGeneralContest): boolean => {
       const named = contest.candidates.filter((candidate) => !candidate.writeIn);
       const line = uniqueHolderMatch(holderNameOf(seat), named);
-      return line !== null && named.slice(0, contest.seats).includes(line);
+      return line !== null && (contest.winners?.includes(line.name) ?? named.slice(0, contest.seats).includes(line));
     };
     const identity = (contest: StateGeneralContest | null, caucus: "Democratic" | "Republican" | null) => {
       const line = holderLine(contest);

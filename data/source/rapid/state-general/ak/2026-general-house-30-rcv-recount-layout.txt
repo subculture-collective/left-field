@@ -1,0 +1,59 @@
+Page: 1 / 2                                                11/30/2026 16:48:37
+
+
+                                                     RCV Detailed Report
+                                                         General Election
+                                                          State of Alaska
+                                                        November 03, 2026
+House District 30
+Official results
+Number of positions to elect is 1.
+
+
+Tabulation status:                                            All Positions Filled
+Tabulation time:                                          11/30/2026 4:48:16 PM
+
+
+
+
+Ties are resolved in accordance with election law.
+Page: 2 / 2                                                        11/30/2026 16:48:37
+
+State of Alaska
+Round 1
+Candidate                            Votes        Percentage
+Loomis, Sandra D.                        2,465          30.14%
+Massie, Doug                             2,694          32.94%
+McCabe, Kevin J.                         3,020          36.92%
+     Continuing Ballots Total            8,179
+Blanks                                     227
+Exhausted                                     0
+Overvotes                                     5
+         Non Transferable Total           232
+
+
+Loomis, Sandra D. is eliminated because the candidate had the least amount of votes.
+
+Elimination transfer for candidate Loomis, Sandra D..
+2465 ballots have been transferred in the following manner:
+Transferred from                  Transferred to                 Ballots     Fraction        Votes
+Loomis, Sandra D.                 Massie, Doug                         502               1       502
+Loomis, Sandra D.                 McCabe, Kevin J.                     173               1       173
+Loomis, Sandra D.                 Exhausted                           1790               1      1,790
+
+Round 2
+Candidate                            Votes        Percentage
+Loomis, Sandra D.                             0          0.00%
+Massie, Doug                             3,196          50.02%
+McCabe, Kevin J.                         3,193          49.98%
+     Continuing Ballots Total            6,389
+Blanks                                     227
+Exhausted                                1,790
+Overvotes                                     5
+         Non Transferable Total          2,022
+
+
+Massie, Doug is elected because all other candidates have been eliminated.
+
+McCabe, Kevin J. is eliminated because the candidate was not elected in the last round.
+

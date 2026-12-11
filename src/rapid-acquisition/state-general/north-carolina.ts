@@ -10,16 +10,16 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * the district total. Contest names read "NC HOUSE OF REPRESENTATIVES
  * DISTRICT 001" and "NC STATE SENATE DISTRICT 49". Both chambers serve
  * two-year terms. Named write-ins ("Name (Write-In)") and the
- * "Write-In (Miscellaneous)" line have no party.
+ * "Write-In (Miscellaneous)" line have no party. Party code UNA is
+ * Unaffiliated.
  *
  * 2026: the State Board canvassed the election on 2026-11-24, except House
- * District 62, which was under recount; the file's totals for it are the
- * county canvass, and the supplemental state canvass is set for 2026-12-04.
- * That contest is left out until the state canvasses it. The file has no
- * write-in lines in legislative contests.
+ * District 62: that contest was under recount, and the board authenticated its
+ * count on 2026-12-04. The supplemental abstract's totals are those already in
+ * the file. The file has no write-in lines in legislative contests.
  */
 const SOURCES: readonly StateGeneralSource[] = [
-  { id: "nc-2026-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip", path: "data/source/rapid/state-general/nc/2026-general-results-pct.zip", cycleYear: 2026, electionDate: "2026-11-03", note: "119 House and 50 Senate contests, precinct level; House District 62 is left out. State canvass 2026-11-24; House District 62 was under recount and awaits the supplemental canvass of 2026-12-04." },
+  { id: "nc-2026-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_11_03/results_pct_20261103.zip", path: "data/source/rapid/state-general/nc/2026-general-results-pct.zip", cycleYear: 2026, electionDate: "2026-11-03", note: "120 House and 50 Senate contests, precinct level. State canvass 2026-11-24; House District 62, after its recount, in the supplemental canvass of 2026-12-04." },
   { id: "nc-2024-general-results-pct-zip", url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2024_11_05/results_pct_20241105.zip", path: "data/source/rapid/state-general/nc/2024-general-results-pct.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "120 House and 50 Senate contests, precinct level." },
 ];
 
@@ -34,7 +34,7 @@ function parse(bytes: Buffer): RawGeneralContest[] {
   const header = lines[0]!.split("\t").map((cell) => cell.trim());
   const column = (label: string): number => { const index = header.indexOf(label); return index >= 0 ? index : fail(`COLUMN_MISSING:${label}`); };
   const contestCol = column("Contest Name"), choiceCol = column("Choice"), partyCol = column("Choice Party"), votesCol = column("Total Votes"), seatsCol = column("Vote For");
-  const contests = new Map<string, { chamber: "upper" | "lower"; district: string; seats: number; candidates: Map<string, { name: string; rawParty: string; votes: number; writeIn: boolean }> }>();
+  const contests = new Map<string, { chamber: "upper" | "lower"; district: string; seats: number; candidates: Map<string, { name: string; rawParty: string; party?: "Independent"; votes: number; writeIn: boolean }> }>();
   for (const line of lines.slice(1)) {
     const cells = line.split("\t");
     const contest = cells[contestCol]!.trim();
@@ -42,7 +42,8 @@ function parse(bytes: Buffer): RawGeneralContest[] {
     if (!match) continue;
     const entry = contests.get(contest) ?? { chamber: match[1] === "STATE SENATE" ? "upper" as const : "lower" as const, district: String(Number(match[2])), seats: integer(cells[seatsCol]!.trim()), candidates: new Map() };
     const choice = cells[choiceCol]!.trim(), writeIn = /\(Write-In\)$|^Write-In \(Miscellaneous\)$/.test(choice);
-    const candidate = entry.candidates.get(choice) ?? { name: choice.replace(/\s*\(Write-In\)$/, ""), rawParty: cells[partyCol]!.trim(), votes: 0, writeIn };
+    const rawParty = cells[partyCol]!.trim();
+    const candidate = entry.candidates.get(choice) ?? { name: choice.replace(/\s*\(Write-In\)$/, ""), rawParty, ...(rawParty === "UNA" ? { party: "Independent" as const } : {}), votes: 0, writeIn };
     candidate.votes += integer(cells[votesCol]!.trim());
     entry.candidates.set(choice, candidate);
     contests.set(contest, entry);
@@ -54,6 +55,6 @@ export const NORTH_CAROLINA_GENERAL: StateGeneralAdapter = {
   stateCode: "NC",
   authority: "North Carolina State Board of Elections, general precinct results",
   sources: SOURCES,
-  expectedContests: { "nc-2026-general-results-pct-zip": 169, "nc-2024-general-results-pct-zip": 170 },
-  parse: (bytes, source) => parse(bytes).filter((contest) => !(source.id === "nc-2026-general-results-pct-zip" && contest.chamber === "lower" && contest.district === "62")),
+  expectedContests: { "nc-2026-general-results-pct-zip": 170, "nc-2024-general-results-pct-zip": 170 },
+  parse: (bytes) => parse(bytes),
 };

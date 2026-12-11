@@ -19,7 +19,7 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 288, noMajorPartyInContest: 40, partyMismatches: 5, holderPartyNotScored: 11, rosterPredatesContest: 1112, noDemocratInBaseline: 966, holderLostPrimary: 15 });
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 263, noMajorPartyInContest: 40, partyMismatches: 4, holderPartyNotScored: 11, rosterPredatesContest: 1244, noDemocratInBaseline: 891, holderLostPrimary: 7 });
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
     expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary).toBe(value.summary.seats);
@@ -65,7 +65,7 @@ describe("state-legislative score v0.1", () => {
     expect(value.rows.filter((row) => row.stateCode === "UT" && row.status === "no_contest_for_district").every((row) => row.chamber === "upper")).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "ID" && row.chamber === "lower").every((row) => (matched(row) || row.status === "roster_predates_contest") && /^\d+[AB]$/.test(row.district))).toBe(true);
     // Holders whose roster caucus differs from the line they won on are flagged, not re-scored.
-    expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CA", "4", "Republican", "Democratic"], ["CT", "31", "Democratic", "Republican"], ["OR", "32", "Democratic", "R"]]);
+    expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CA", "4", "Republican", "Democratic"], ["CT", "31", "Democratic", "Republican"]]);
     // A contest with no Democratic or Republican candidate has no margin.
     expect(value.rows.filter((row) => row.status === "no_major_party_in_contest").every((row) => row.ownRaceDemocraticMargin === null)).toBe(true);
     // New Jersey Assembly districts elect two members from one contest; both holders share it.
@@ -91,10 +91,11 @@ describe("state-legislative score v0.1", () => {
     expect(withoutValue.length).toBeGreaterThan(300);
     expect(withoutValue.every((row) => row.primaryFeasibility === null)).toBe(true);
     // A holder their 2026 primary settles as lost leaves office and is not ranked on their own defeat; runoffs count.
+    // Once a state's certified general is retained, its seats move to roster_predates_contest, so New York's are left.
     const lost = value.rows.filter((row) => row.status === "holder_lost_primary");
     expect(lost).toHaveLength(value.summary.holderLostPrimary);
     expect(lost.every((row) => row.caucus === "Democratic" && row.score === null && row.route === null)).toBe(true);
-    expect(lost.map((row) => row.seatLabel)).toEqual(expect.arrayContaining(["PA House 195", "NY Senate 13", "TX House 149"]));
+    expect(lost.map((row) => row.seatLabel)).toEqual(expect.arrayContaining(["NY House 38", "NY Senate 13"]));
   });
 
   it("applies the shared routes: uncontested Democratic seats top out at the blue-only ceiling", () => {
@@ -117,8 +118,11 @@ describe("state-legislative score v0.1", () => {
     expect(flagged.length).toBe(value.summary.noDemocratFiled);
     expect(flagged.length).toBeGreaterThan(0);
     expect(flagged.every((row) => row.status === "scored" && row.caucus === "Republican" && row.nextElectionYear === 2026)).toBe(true);
-    // Kentucky printed only a Republican for House 88 in its 2026 primary.
-    expect(value.rows.find((row) => row.stateCode === "KY" && row.chamber === "lower" && row.district === "88")?.noDemocratFiled).toBe(true);
+    // Kentucky printed only a Republican for House 88 in its 2026 primary. Its certified 2026 general is now the
+    // baseline, so the seat is held back instead of flagged.
+    const ky88 = value.rows.find((row) => row.stateCode === "KY" && row.chamber === "lower" && row.district === "88");
+    expect(ky88).toMatchObject({ status: "no_democrat_in_baseline", baselineCycleYear: 2026 });
+    expect(ky88?.noDemocratFiled).toBeUndefined();
     const republicans = value.rows.filter((row) => row.status === "scored" && row.caucus === "Republican");
     expect(value.summary.swingScenarios.map((row) => row.shift)).toEqual([...SWING_SCENARIOS]);
     expect(value.summary.swingScenarios.find((row) => row.shift === 0)).toEqual({ shift: 0, atLeast50: republicans.filter((row) => row.score! >= 50).length, atLeast70: republicans.filter((row) => row.score! >= 70).length });

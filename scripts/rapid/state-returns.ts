@@ -125,7 +125,9 @@ export async function probeStateReturns(adapters: readonly ReturnsAdapter[], run
       if (!response.ok) result = { ...base, status: "unreachable", sha256: null, byteSize: null, detail: `HTTP ${response.status}` };
       else {
         const bytes = Buffer.from(await response.arrayBuffer()), digest = sha(bytes);
-        result = !pinned ? { ...base, status: "unpinned", sha256: digest, byteSize: bytes.length, detail: null }
+        // An empty body is a bot filter or a dropped response, never a re-issued file.
+        result = bytes.length === 0 ? { ...base, status: "unreachable", sha256: null, byteSize: null, detail: "empty body" }
+          : !pinned ? { ...base, status: "unpinned", sha256: digest, byteSize: bytes.length, detail: null }
           : pinned.sha256 === digest && pinned.byteSize === bytes.length ? { ...base, status: "unchanged", sha256: digest, byteSize: bytes.length, detail: null }
           : { ...base, status: "changed", sha256: digest, byteSize: bytes.length, detail: `pinned ${pinned.sha256}` };
       }

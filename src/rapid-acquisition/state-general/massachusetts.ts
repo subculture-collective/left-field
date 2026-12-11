@@ -12,11 +12,13 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * the regular general supersedes them. Senate district names write "&" and
  * "1st" where the roster writes "and" and "First". A write-in candidate the
  * Secretary names is listed with the party "(Write-In)" and carries writeIn.
+ * The 2026 House page is the one served after the 2nd Plymouth recount
+ * finished on December 3, 2026; only that contest changed.
  */
 const SOURCES: readonly (StateGeneralSource & { chamber: "upper" | "lower"; office: string })[] = [
   { id: "ma-2024-general-house-search-html", url: "https://electionstats.state.ma.us/elections/search/year_from:2024/year_to:2024/office_id:8/stage:General", path: "data/source/rapid/state-general/ma/2024-general-house-search.html", cycleYear: 2024, electionDate: "2024-11-05", note: "160 House general contests and one special.", chamber: "lower", office: "State Representative" },
   { id: "ma-2024-general-senate-search-html", url: "https://electionstats.state.ma.us/elections/search/year_from:2024/year_to:2024/office_id:9/stage:General", path: "data/source/rapid/state-general/ma/2024-general-senate-search.html", cycleYear: 2024, electionDate: "2024-11-05", note: "40 Senate contests.", chamber: "upper", office: "State Senate" },
-  { id: "ma-2026-general-house-search-html", url: "https://electionstats.state.ma.us/elections/search/year_from:2026/year_to:2026/office_id:8/stage:General", path: "data/source/rapid/state-general/ma/2026-general-house-search.html", cycleYear: 2026, electionDate: "2026-11-03", note: "160 House general contests and one special.", chamber: "lower", office: "State Representative" },
+  { id: "ma-2026-general-house-search-recount-html", supersedes: "ma-2026-general-house-search-html", url: "https://electionstats.state.ma.us/elections/search/year_from:2026/year_to:2026/office_id:8/stage:General", path: "data/source/rapid/state-general/ma/2026-general-house-search-recount.html", cycleYear: 2026, electionDate: "2026-11-03", note: "160 House general contests and one special, with the 2nd Plymouth recount of December 3, 2026 (Hewins 9,359, Gaskey 9,302; 9,359 and 9,299 before).", chamber: "lower", office: "State Representative" },
   { id: "ma-2026-general-senate-search-html", url: "https://electionstats.state.ma.us/elections/search/year_from:2026/year_to:2026/office_id:9/stage:General", path: "data/source/rapid/state-general/ma/2026-general-senate-search.html", cycleYear: 2026, electionDate: "2026-11-03", note: "40 Senate general contests and one special.", chamber: "upper", office: "State Senate" },
 ];
 
@@ -55,7 +57,7 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
 export const MASSACHUSETTS_GENERAL: StateGeneralAdapter = {
   stateCode: "MA",
   authority: "Massachusetts Secretary of the Commonwealth, certified election statistics",
-  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note }) => ({ id, url, path, cycleYear, electionDate, note })),
-  expectedContests: { "ma-2024-general-house-search-html": 160, "ma-2024-general-senate-search-html": 40, "ma-2026-general-house-search-html": 160, "ma-2026-general-senate-search-html": 40 },
+  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note, supersedes }) => ({ id, url, path, cycleYear, electionDate, note, ...(supersedes ? { supersedes } : {}) })),
+  expectedContests: { "ma-2024-general-house-search-html": 160, "ma-2024-general-senate-search-html": 40, "ma-2026-general-house-search-recount-html": 160, "ma-2026-general-senate-search-html": 40 },
   parse,
 };

@@ -238,8 +238,9 @@ export function stateLegislativeGeneralEntries(results: Pick<StateLegislativeGen
         // A nonpartisan ballot (Nebraska) names its winner by the roster's label for the same holder, so a seat that stays
         // nonpartisan reads as held, not flipped.
         candidates: named.map((candidate) => ({ name: candidate.name, votes: candidate.votes, party: /^nonpartisan$/i.test(candidate.rawParty.trim()) ? holderPartyOf(candidate.rawParty) : candidate.party })),
-        // The layer's contract: a contest without `resultStatus` comes from the certified canvass.
-        sourceMarkedWinners: null, countStatus: contest.resultStatus === "unofficial" ? "unofficial" : "certified",
+        // The layer's contract: a contest without `resultStatus` comes from the certified canvass, and `winners` is
+        // set only where a later official count names them.
+        sourceMarkedWinners: contest.winners ?? null, countStatus: contest.resultStatus === "unofficial" ? "unofficial" : "certified",
       },
     }];
   });
@@ -271,7 +272,8 @@ export function seatPrimaryKey(row: Pick<PreElectionSeatRow, "seatId" | "chamber
  * plus any contest for the same office elsewhere in the state that names the holder, since a redrawn map can move
  * a holder to another district number. When any of those carries the holder's family name only those are kept,
  * so a district the holder left is not read as a retirement; otherwise the district's contests stand as evidence
- * that the holder was not on that ballot.
+ * that the holder was not on that ballot. A candidate elsewhere who ran under another party than a major-party
+ * holder's is a namesake.
  */
 export function primaryEvidenceForSeat(index: PrimaryEvidenceIndex, row: Pick<PreElectionSeatRow, "seatId" | "chamber" | "stateCode" | "seatLabel" | "holderParty">, holder: HolderName): readonly PrimaryEvidence[] {
   const { office, district } = seatPrimaryKey(row);
@@ -283,7 +285,7 @@ export function primaryEvidenceForSeat(index: PrimaryEvidenceIndex, row: Pick<Pr
   const named = local.filter((contest) => contest.candidates.some((candidate) => familyMatches(holder, candidate.name)));
   // A holder named in their own district ran there, so a match in another district is a namesake.
   const home = named.some((contest) => contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
-  const elsewhere = home ? [] : (index.byOffice.get(`${row.stateCode}|${office}`) ?? []).filter((contest) => own(contest) && !local.includes(contest) && contest.candidates.some((candidate) => holderMatches(holder, candidate.name)));
+  const elsewhere = home ? [] : (index.byOffice.get(`${row.stateCode}|${office}`) ?? []).filter((contest) => own(contest) && !local.includes(contest) && contest.candidates.some((candidate) => holderMatches(holder, candidate.name) && (!major || (candidate.party ?? row.holderParty) === row.holderParty)));
   return named.length + elsewhere.length > 0 ? [...named, ...elsewhere] : local;
 }
 
@@ -314,7 +316,7 @@ export interface Successor {
 export type Legislator = Readonly<{ id?: { bioguide?: string }; name?: { first?: string; last?: string; official_full?: string }; terms: readonly Readonly<{ type: string; state: string; district?: number; class?: number; party?: string }>[] }>;
 export type SuccessorRosters = Readonly<{
   congress?: readonly Legislator[];
-  governors?: readonly Pick<GovernorScoreV01Row, "stateCode" | "openStatesId" | "governorName" | "incumbentParty">[];
+  governors?: readonly Pick<GovernorScoreV01Row, "stateCode" | "openStatesId" | "governorName" | "incumbentParty" | "holderBasis">[];
   stateLegislative?: readonly Pick<StateLegislativeRosterRow, "stateCode" | "chamber" | "districtKey" | "openStatesId" | "name" | "party">[];
 }>;
 
@@ -322,7 +324,8 @@ const legislatorName = (person: Legislator): string => person.name?.official_ful
 
 /**
  * For every frozen seat, the holder the current rosters name in its place, or
- * null while the frozen holder is still there (or the seat is vacant). In a
+ * null while the frozen holder is still there (or the seat is vacant). A governor
+ * a certified 2026 general returned to office is their own successor. In a
  * multi-member district the departed holders and the arrivals are paired in
  * holder-id order; a district with more departures than arrivals leaves the
  * rest null. The pairing carries a party, which is what the resolver reads.
@@ -359,7 +362,7 @@ export function readSuccessors(root = process.cwd(), lock: SourceLock = readSour
     else if (senate) result.set(row.seatId, fromCongress(senators.get(`${senate[1]!.toUpperCase()}|${senate[2]}`), row));
     else if (governor) {
       const current = governorsByState.get(governor[1]!.toUpperCase());
-      result.set(row.seatId, !current || current.openStatesId === row.holderId ? null : { holderId: current.openStatesId, holderName: current.governorName, party: holderPartyOf(current.incumbentParty), sourceId: GOVERNOR_SCORE_V01.id });
+      result.set(row.seatId, !current || (current.openStatesId === row.holderId && current.holderBasis !== "certified_general_successor") ? null : { holderId: current.openStatesId, holderName: current.governorName, party: holderPartyOf(current.incumbentParty), sourceId: GOVERNOR_SCORE_V01.id });
     } else if (state) {
       const key = `${state[1]!.toUpperCase()}|${state[2]}|${state[3]!.replace(/-/g, " ")}`;
       frozenDistricts.set(key, [...(frozenDistricts.get(key) ?? []), row]);

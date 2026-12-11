@@ -24,7 +24,7 @@
     }
   ],
   "sourceIds": [
-    "congress-legislators-current-20261206",
+    "congress-legislators-current-20261211",
     "congressional-democrat-left-tracker-119th-house-20260804",
     "congressional-democrat-palestine-tracker-119th-house-20260730",
     "refresh-inputs-v1",
@@ -6546,5 +6546,5 @@
     "republicanMaxScore": 66.4
   },
   "rowSetSha256": "00857afe882efc591c95ce18d4a9ad8cf1e46ffb5e1fde3ac04d6e0e318b4620",
-  "packageSha256": "220eaa2e1eaf7aaa007452ac749cc0a807a83bd2aaaf3552465fbfcaaf9e9503"
+  "packageSha256": "a57884bdd1ac798684ddf9ce288ee463398051601f6afdf44ea3eab24ea079fb"
 }

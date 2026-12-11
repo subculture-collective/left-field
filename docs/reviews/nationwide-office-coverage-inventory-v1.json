@@ -24,7 +24,8 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "al-2022-general-certified-canvass-pdf",
-            "al-2026-general-certified-canvass-pdf"
+            "al-2026-general-certified-canvass-pdf",
+            "al-2026-senate-10-recount-certification-pdf"
           ],
           "historicalContestCount": 280,
           "cycles": [
@@ -41,7 +42,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -90,6 +91,8 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "ak-2026-general-enr-by-precinct-csv",
+            "ak-2026-general-house-30-rcv-recount-pdf",
+            "ak-2026-general-senate-m-rcv-pdf",
             "ak-2024-general-enr-by-precinct-csv",
             "ak-2022-general-summary-xml"
           ],
@@ -109,7 +112,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -175,7 +178,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -243,7 +246,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -309,7 +312,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -2,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -377,7 +380,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -446,7 +449,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -514,7 +517,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -582,7 +585,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -5,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -631,7 +634,8 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "ga-2024-general-total-votes-workbook",
-            "ga-2026-general-total-votes-workbook"
+            "ga-2026-general-total-votes-workbook",
+            "ga-2026-general-runoff-total-votes-workbook"
           ],
           "historicalContestCount": 472,
           "cycles": [
@@ -648,7 +652,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -714,7 +718,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -780,7 +784,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -848,7 +852,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -914,7 +918,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1010,7 +1014,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -2,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1076,7 +1080,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1124,11 +1128,13 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "ky-2026-general-certification-pdf",
             "ky-2024-general-certification-pdf"
           ],
-          "historicalContestCount": 119,
+          "historicalContestCount": 238,
           "cycles": [
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1140,7 +1146,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1205,7 +1211,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1273,7 +1279,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 2,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1322,8 +1328,7 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "md-2022-general-legislative-breakdown-csv",
-            "md-2026-general-state-senator-results-html",
-            "md-2026-general-house-of-delegates-results-html"
+            "md-2026-general-legislative-breakdown-csv"
           ],
           "historicalContestCount": 236,
           "cycles": [
@@ -1340,7 +1345,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1390,7 +1395,7 @@
             "state-legislative-general-results-v1",
             "ma-2024-general-house-search-html",
             "ma-2024-general-senate-search-html",
-            "ma-2026-general-house-search-html",
+            "ma-2026-general-house-search-recount-html",
             "ma-2026-general-senate-search-html"
           ],
           "historicalContestCount": 400,
@@ -1408,7 +1413,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1474,7 +1479,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1523,7 +1528,7 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "mn-2026-general-state-house-txt",
-            "mn-2026-general-state-senate-txt",
+            "mn-2026-general-state-senate-recount-txt",
             "mn-2024-general-state-house-txt",
             "mn-2024-special-general-state-senate-txt",
             "mn-2022-general-state-senate-txt"
@@ -1544,7 +1549,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -1,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1608,7 +1613,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1656,13 +1661,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "mo-2026-general-results-by-county-pdf",
             "mo-2024-general-results-pdf",
             "mo-2022-general-results-pdf"
           ],
-          "historicalContestCount": 360,
+          "historicalContestCount": 540,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1674,7 +1681,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -9,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1743,7 +1750,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1811,7 +1818,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1879,7 +1886,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -1954,7 +1961,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -18,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2020,7 +2027,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2089,7 +2096,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2175,7 +2182,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -1,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2226,7 +2233,7 @@
             "nc-2026-general-results-pct-zip",
             "nc-2024-general-results-pct-zip"
           ],
-          "historicalContestCount": 339,
+          "historicalContestCount": 340,
           "cycles": [
             2024,
             2026
@@ -2241,7 +2248,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2383,7 +2390,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2449,7 +2456,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -2,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2517,7 +2524,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2565,13 +2572,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "or-2026-general-abstract-pdf",
             "or-2024-general-abstract-pdf",
             "or-2022-general-abstract-pdf"
           ],
-          "historicalContestCount": 150,
+          "historicalContestCount": 225,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -2583,7 +2592,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2631,13 +2640,16 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "pa-2026-general-senate-official-returns-json",
+            "pa-2026-general-house-official-returns-json",
             "pa-2024-general-precinct-returns-txt",
             "pa-2022-general-precinct-returns-txt"
           ],
-          "historicalContestCount": 456,
+          "historicalContestCount": 684,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -2649,7 +2661,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2716,7 +2728,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -1,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2783,7 +2795,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2849,7 +2861,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2917,7 +2929,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -1,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -2965,13 +2977,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "tx-2026-general-official-canvass-pdf",
             "tx-2024-general-districted-json",
             "tx-2022-general-districted-json"
           ],
-          "historicalContestCount": 186,
+          "historicalContestCount": 352,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -2983,7 +2997,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -3,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3049,7 +3063,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -1,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3125,7 +3139,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3191,7 +3205,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": -1,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3259,7 +3273,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3325,7 +3339,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3393,7 +3407,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3461,7 +3475,7 @@
             "ncsl-state-legislative-partisan-composition-2025-layout"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }
@@ -3530,7 +3544,7 @@
             "dc-home-rule-act-council-membership"
           ],
           "referenceDate": "2025-04-30",
-          "rosterSnapshotDate": "2026-12-06",
+          "rosterSnapshotDate": "2026-12-11",
           "rosterPeopleDelta": 0,
           "note": "Dated NCSL legislative membership count, with DC independently checked against its charter. The roster has a different date and may include nonvoting roles; this delta does not identify vacancies or prove completeness."
         }

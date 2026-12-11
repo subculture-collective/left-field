@@ -2,20 +2,22 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
 import { assignWords, cells, count } from "./layout-columns";
 
 /**
- * Kentucky State Board of Elections, 2024 general election certification as
- * amended on December 9, 2024 (PDF). The build reads its pinned `pdftotext
- * -layout` extract. Each race block reads "State Representative" (or "State
- * Senator"), "12th Representative District" (or "Senatorial District"), a row
- * of party headings ("Republican Party   Democratic Party"), each candidate's
- * name over two rows (given names, then surname), county rows, and a
- * "Total Votes" row with one total per candidate, in column order.
+ * Kentucky State Board of Elections general election certifications (PDF):
+ * 2026, and 2024 as amended on December 9, 2024. The build reads each one's
+ * pinned `pdftotext -layout` extract. Each race block reads "State
+ * Representative" (or "State Senator"), "12th Representative District" (or
+ * "Senatorial District"), a row of party headings ("Republican Party
+ * Democratic Party"), each candidate's name over two rows (given names, then
+ * surname), county rows, and a "Total Votes" row with one total per
+ * candidate, in column order.
  *
- * All 100 House districts and the 19 odd-numbered Senate districts were on
- * the 2024 ballot, uncontested races included. The 2022 certification (even
- * Senate districts) is a scanned image without a text layer, so senators
- * elected in 2022 stay unscored.
+ * All 100 House districts are elected every two years, with the 19
+ * odd-numbered Senate districts in 2024 and the 19 even-numbered ones in
+ * 2026, uncontested races included. The 2022 certification is a scanned image
+ * without a text layer, so it is not read.
  */
 const SOURCES: readonly StateGeneralSource[] = [
+  { id: "ky-2026-general-certification-pdf", url: "https://elect.ky.gov/results/2020-2029/Documents/2026%20General%20Certification%20of%20Vote%20Totals%20Final.pdf", path: "data/source/rapid/state-general/ky/2026-general-certification.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "100 House and 19 even-numbered Senate contests.", userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36", pdfLayoutExtract: true },
   { id: "ky-2024-general-certification-pdf", url: "https://elect.ky.gov/results/2020-2029/Documents/2024%20General%20Election%20Certification%20as%20Amended%20on%20December%209th%202024.pdf", path: "data/source/rapid/state-general/ky/2024-general-certification.pdf", cycleYear: 2024, electionDate: "2024-11-05", note: "100 House and 19 odd-numbered Senate contests.", userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36", pdfLayoutExtract: true },
 ];
 
@@ -67,8 +69,8 @@ function parse(bytes: Buffer): RawGeneralContest[] {
 
 export const KENTUCKY_GENERAL: StateGeneralAdapter = {
   stateCode: "KY",
-  authority: "Kentucky State Board of Elections, 2024 general election certification",
+  authority: "Kentucky State Board of Elections, general election certifications",
   sources: SOURCES,
-  expectedContests: { "ky-2024-general-certification-pdf": 119 },
+  expectedContests: { "ky-2026-general-certification-pdf": 119, "ky-2024-general-certification-pdf": 119 },
   parse: (bytes) => parse(bytes),
 };

@@ -11,7 +11,7 @@ import { parseCsv } from "../state-legislative-roster";
  * contest outside the legislature. Rows whose choice is a write-in line are
  * flagged as write-ins. Files are Latin-1.
  */
-export type ClarityContestMatch = Readonly<{ chamber: "upper" | "lower"; district: string; seats?: number; position?: string }>;
+export type ClarityContestMatch = Readonly<{ chamber: "upper" | "lower"; district: string; seats?: number; position?: string; electionKind?: "special_general" }>;
 
 const fail = (code: string): never => { throw new Error(`CLARITY_SUMMARY_${code}`); };
 const integer = (value: string): number => /^\d+$/.test(value) ? Number(value) : fail(`INTEGER_INVALID:${value}`);
@@ -24,7 +24,7 @@ export function parseClaritySummary(bytes: Buffer, match: (contest: string) => C
   const header = table[0]!.map((cell) => cell.trim().toLowerCase());
   const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
   const contestCol = column("contest name"), nameCol = column("choice name"), partyCol = column("party name"), votesCol = column("total votes");
-  const contests = new Map<string, { chamber: "upper" | "lower"; district: string; seats?: number; position?: string; candidates: { name: string; rawParty: string; votes: number; writeIn: boolean }[] }>();
+  const contests = new Map<string, ClarityContestMatch & { candidates: { name: string; rawParty: string; votes: number; writeIn: boolean }[] }>();
   for (const row of table.slice(1)) {
     const contest = row[contestCol]!.replace(/\s+/g, " ").trim();
     const found = match(contest);

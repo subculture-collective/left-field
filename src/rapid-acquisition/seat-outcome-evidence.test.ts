@@ -23,14 +23,17 @@ describe("House candidacy evidence", () => {
 });
 
 describe("roster successors", () => {
-  it("finds few successors while the rosters predate seating", () => {
+  it("finds few successors while most rosters predate seating", () => {
     const snapshot = readPreElectionSnapshot2026();
     const value = readSuccessors(process.cwd(), readSourceLock(), snapshot);
     expect(value.size).toBe(snapshot.rows.length);
     const changed = [...value.entries()].filter(([, successor]) => successor !== null);
-    expect(changed.length).toBeLessThan(40);
-    // Nevada seats its legislators the day after the election, so its roster changes first.
-    expect(changed.every(([seatId]) => seatId.startsWith("seat_house_") || seatId.startsWith("seat_senate_") || seatId.startsWith("seat_state_nv_"))).toBe(true);
+    expect(changed.length).toBeLessThan(60);
+    // Nevada seats its legislators the day after the election and Pennsylvania on December 1, so their rosters change
+    // first; a governor counts once certified.
+    expect(changed.every(([seatId]) => ["seat_house_", "seat_senate_", "seat_governor_", "seat_state_nv_", "seat_state_pa_"].some((prefix) => seatId.startsWith(prefix)))).toBe(true);
+    // Hawaii's governor won re-election: the certified holder is their own successor.
+    expect(value.get("seat_governor_hi_current")?.holderId).toBe(snapshot.rows.find((row) => row.seatId === "seat_governor_hi_current")?.holderId);
   });
 
   it("pairs a departed holder in a multi-member district with the arriving one", () => {
@@ -147,6 +150,19 @@ describe("2026 state-legislative general evidence", () => {
   it("leaves out a contest whose write-in line reaches the winning places", () => {
     const candidates = [{ name: "Ann Smith", rawParty: "D", party: "Democratic" as const, votes: 40, writeIn: false }, { name: "Write-ins", rawParty: "", party: "Independent" as const, votes: 60, writeIn: true }];
     expect(stateLegislativeGeneralEntries({ contests: [contest({ seats: 1, candidates })] })).toHaveLength(0);
+  });
+
+  it("carries the winner a later official count names", () => {
+    expect(stateLegislativeGeneralEntries({ contests: [contest({ seats: 1, winners: ["Bea Jones"] })] })[0]!.evidence.sourceMarkedWinners).toEqual(["Bea Jones"]);
+  });
+
+  it("reads a same-named candidate of another party elsewhere as a namesake", () => {
+    const elsewhere = (party: "Republican" | "Other") => buildPrimaryEvidenceIndex(stateLegislativeGeneralEntries({ contests: [
+      contest({ seats: 1 }), contest({ contestId: "away", districtKey: "orleans", seats: 1, candidates: [{ name: "Jeff Coleman", rawParty: party, party, votes: 300, writeIn: false }] }),
+    ] }));
+    const find = (party: "Republican" | "Other") => primaryEvidenceForSeat(elsewhere(party), seat({ seatId: "seat_state_vt_lower_chittenden-18_1", holderParty: "Republican" }), { familyName: "Coleman", givenName: "Jeff" }).map((evidence) => evidence.contestId);
+    expect(find("Republican")).toEqual(["away"]);
+    expect(find("Other")).toEqual(["vt:state-leg-general:2026:lower:chittenden-18"]);
   });
 
   it("finds the holder's district contest through the seat id", () => {

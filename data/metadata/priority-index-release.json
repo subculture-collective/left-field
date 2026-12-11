@@ -1,8 +1,8 @@
 {
   "schema": "priority-index-release-v1",
   "version": 1,
-  "modelVersion": "v1.23",
-  "publishedAt": "2026-12-07",
+  "modelVersion": "v1.24",
+  "publishedAt": "2026-12-11",
   "sourceCutoff": "2026-08-04",
   "chambers": {
     "house": {
@@ -14,18 +14,18 @@
     "senate": {
       "artifactId": "senate-score-v01-projection-v1",
       "modelVersion": "v0.1",
-      "sourceCutoff": "2026-12-06",
+      "sourceCutoff": "2026-12-11",
       "financeAsOf": "2026-11-03"
     },
     "governor": {
       "artifactId": "governor-score-v01-projection-v1",
       "modelVersion": "v0.1",
-      "sourceCutoff": "2026-12-06"
+      "sourceCutoff": "2026-12-11"
     },
     "stateLegislative": {
       "artifactId": "state-legislative-score-v01-projection-v1",
       "modelVersion": "v0.1",
-      "sourceCutoff": "2026-12-06",
+      "sourceCutoff": "2026-12-11",
       "coveredStates": [
         "AK",
         "AL",

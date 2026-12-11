@@ -10,7 +10,9 @@ import { ordinal, parseClaritySummary } from "./clarity";
  * different years; each holder is matched to the contest naming them, and a
  * holder named in neither takes the one no colleague matched. Contest names
  * read "HOUSE OF DELEGATES, 1st District (Vote For 1)" and "STATE SENATOR,
- * 1st Senatorial District (Vote For 1)"; candidate names are upper case.
+ * 1st Senatorial District (Vote For 1)"; candidate names are upper case. A
+ * Senate seat vacated mid-term is filled in the next general under a second
+ * heading, "... Senatorial District - UNEXPIRED TERM (Vote For 1)".
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "wv-2024-general-clarity-summary-zip", url: "https://results.enr.clarityelections.com/WV/122766/356048/reports/summary.zip", path: "data/source/rapid/state-general/wv/2024-general-clarity-summary.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "100 House of Delegates and 17 Senate contests." },
@@ -28,9 +30,12 @@ export const WEST_VIRGINIA_GENERAL: StateGeneralAdapter = {
   parse: (bytes, source) => parseClaritySummary(bytes, (contest) => {
     const house = contest.match(/^HOUSE OF DELEGATES, (\d+(?:st|nd|rd|th)) District \(Vote For (\d+)\)$/);
     if (house) return { chamber: "lower", district: ordinal(house[1]!), seats: Number(house[2]) };
-    const senate = contest.match(/^STATE SENATOR, (\d+(?:st|nd|rd|th)) Senatorial District \(Vote For (\d+)\)$/);
+    const senate = contest.match(/^STATE SENATOR, (\d+(?:st|nd|rd|th)) Senatorial District( - UNEXPIRED TERM)? \(Vote For (\d+)\)$/);
     // Each Senate cycle elects one of the district's two seats. The position names the seat by its first retained
     // cycle (2022 or 2024), so the 2026 contest supersedes 2022's for the same seat instead of becoming a third.
-    return senate ? { chamber: "upper", district: ordinal(senate[1]!), seats: Number(senate[2]), position: String(senateSeatCycle(source.cycleYear)) } : null;
+    // An unexpired term is the district's other seat, elected two years earlier.
+    if (!senate) return null;
+    const seat = { chamber: "upper" as const, district: ordinal(senate[1]!), seats: Number(senate[3]) };
+    return senate[2] ? { ...seat, position: String(senateSeatCycle(source.cycleYear - 2)), electionKind: "special_general" } : { ...seat, position: String(senateSeatCycle(source.cycleYear)) };
   }),
 };

@@ -44,7 +44,9 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * for a recount in LD27 (not archived, so not read); the second House 27 seat
  * was decided by 313 votes (Lisa Fink 33,731, Tony Rivero 33,418). The
  * canvass totals stand here until a recount result is retained under a new
- * source id that supersedes this one.
+ * source id that supersedes this one. The recount a court unsealed on December
+ * 2, 2026 reportedly kept the order (Howard 40,169, Fink 33,732, Rivero
+ * 33,420); no official file of it was reachable on December 11.
  *
  * All 30 Senate and 30 House districts are elected every two years; each
  * House district elects two members together (vote for two). The canvass

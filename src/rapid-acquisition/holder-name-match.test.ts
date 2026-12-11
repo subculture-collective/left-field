@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { familyMatches, holderMatches, KNOWN_NAMESAKES, namesakesOf, normalizeName, uniqueHolderMatch } from "./holder-name-match";
+import { familyMatches, holderMatches, KNOWN_GIVEN_NAMES, KNOWN_NAMESAKES, knownNamesOf, normalizeName, uniqueHolderMatch } from "./holder-name-match";
 
 describe("holder name match", () => {
   it("normalizes to lowercase letters and single spaces", () => {
@@ -72,13 +72,20 @@ describe("holder name match", () => {
   });
 
   it("never matches a known namesake, not even on the family name", () => {
-    const harbison = { familyName: "Harbison", givenName: "Ed", ...namesakesOf("ocd-person/4cf7c975-678b-4e21-9877-6d22d7b37916") };
+    const harbison = { familyName: "Harbison", givenName: "Ed", ...knownNamesOf("ocd-person/4cf7c975-678b-4e21-9877-6d22d7b37916") };
     expect(holderMatches(harbison, "Edward D Harbison")).toBe(false);
     expect(holderMatches(harbison, "Edward D Harbison (I)")).toBe(false);
     expect(familyMatches(harbison, "Edward D Harbison")).toBe(false);
     expect(holderMatches(harbison, "Ed Harbison")).toBe(true);
-    expect(namesakesOf("ocd-person/unknown")).toEqual({});
+    expect(knownNamesOf("ocd-person/unknown")).toEqual({});
     expect(Object.values(KNOWN_NAMESAKES).flat().every((entry) => entry.source.startsWith("https://") && entry.note !== "")).toBe(true);
+  });
+
+  it("matches a sourced given name the roster does not carry", () => {
+    const corvese = { familyName: "Corvese", givenName: "Doc" };
+    expect(holderMatches(corvese, "Arthur J. Corvese")).toBe(false);
+    expect(holderMatches({ ...corvese, ...knownNamesOf("ocd-person/6cb1ca03-2ea8-4ee8-9ecb-faa37f4c5966") }, "Arthur J. Corvese")).toBe(true);
+    expect(Object.values(KNOWN_GIVEN_NAMES).every((entry) => entry.source.startsWith("https://") && entry.note !== "")).toBe(true);
   });
 
   it("tells a family-name match apart from no match at all", () => {

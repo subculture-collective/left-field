@@ -66,7 +66,9 @@ For each covered state:
 4. Run `npm run rapid:check-state-general -- --state XX --download --list` to fetch the file without touching the lock, read the counts for `expectedContests`, and compare the contests with the publisher's summary. It also reports duplicate contests.
 5. Run `npm run rapid:state-returns -- --state XX`, then `npm run rapid:publish -- --bump`.
 
-Status on 2026-12-04: 35 jurisdictions are in (release v1.19). The states still to add, with their expected certification dates and what blocks each, are listed in `docs/reviews/priority-index-release-v1.19-2026-12-04.md`.
+Status on 2026-12-11: 40 of 47 jurisdictions are in (release v1.24). The states still to add, with the next date to check and what blocks each, are listed in `docs/reviews/priority-index-release-v1.24-2026-12-11.md`.
+
+When the vote order does not settle who won (a runoff, or Alaska's ranked-choice tabulation), retain the report that does as a companion source with an expected count of 0, and set `winners` on the contest. The margin stays the November one; the outcome ledger follows `winners`. `state-general/alaska.ts` and `state-general/georgia.ts` are the examples.
 
 Adapter notes:
 

@@ -27,256 +27,259 @@
     "refresh-inputs-v1",
     "statewide-presidential-2024-v1",
     "rapid-state-legislative-primary-context-v1",
-    "openstates-executive-ak-671acdf5-e1ec-4259-ba3d-19d1df9a146e-20261206",
-    "openstates-executive-ak-6b940121-937e-47ba-916a-626b67fe54f4-20261206",
-    "openstates-executive-ak-80f0f5f8-976d-427b-b980-ce3a23a23e84-20261206",
-    "openstates-executive-al-1fcc4f8d-90c5-4e7c-aa4c-3b58a3a87ba5-20261206",
-    "openstates-executive-al-3636b6ed-56b0-44bb-97b8-dee266b6d9c8-20261206",
-    "openstates-executive-al-6e7f8f74-90fd-416b-b08e-188d6315b3ce-20261206",
-    "openstates-executive-al-7a749447-b86f-4788-ab1f-235b8f7a0097-20261206",
-    "openstates-executive-al-cb01dcb8-b382-48af-a781-d4019eb3dfa6-20261206",
-    "openstates-executive-al-f8daba65-dcf6-43b4-8c38-8b02b5b59db7-20261206",
-    "openstates-executive-ar-1c9262ce-53a4-4d0c-ab9e-45edb5377fa0-20261206",
-    "openstates-executive-ar-20b42b64-6dd3-4b52-97f2-def9b8207a7d-20261206",
-    "openstates-executive-ar-29e6b6e2-82fc-48f8-9177-96b1ec30a2a6-20261206",
-    "openstates-executive-ar-77a57e2c-188c-42fd-adad-24066f27ec3c-20261206",
-    "openstates-executive-ar-7cf8a839-6c34-4375-bfd5-7cfe92233b72-20261206",
-    "openstates-executive-ar-99f67d4f-c181-46a8-b7a9-4b45ada32c50-20261206",
-    "openstates-executive-az-45ff1caf-0d6b-4915-9e34-5f4694907a07-20261206",
-    "openstates-executive-az-6e522a2a-e7b7-4713-a40f-c897e4341a87-20261206",
-    "openstates-executive-az-a94ae259-7b2d-4756-9c9b-d9fc778e6c1f-20261206",
-    "openstates-executive-ca-113aeeca-7bac-4407-8ec3-bceab97680e5-20261206",
-    "openstates-executive-ca-1529b892-b3da-4958-bb3a-5bf04d7b5e0c-20261206",
-    "openstates-executive-ca-19e0dbe3-0e2d-4dec-b5dd-c34618cdc2c3-20261206",
-    "openstates-executive-ca-c8e67d27-47c2-4565-8e29-79bc78ae9495-20261206",
-    "openstates-executive-co-21632200-6ff5-4b76-9c2e-190d8804ac16-20261206",
-    "openstates-executive-co-570385fc-0dd8-4754-9e94-3faeae5f2287-20261206",
-    "openstates-executive-co-be56ceea-ca7e-46b1-acdd-d4266e9d2893-20261206",
-    "openstates-executive-co-fb02dd97-db94-4350-841f-e5adb9065c0c-20261206",
-    "openstates-executive-ct-4cd3e60f-3830-4121-965f-f29d9b5ec6e7-20261206",
-    "openstates-executive-ct-4e747abf-37ad-41ba-aba5-064e420d2cc8-20261206",
-    "openstates-executive-ct-e54205b6-c824-4f64-9a68-301d01318457-20261206",
-    "openstates-executive-ct-e5e49f6f-a9d8-4f9c-b235-53f7f571c3e3-20261206",
-    "openstates-executive-dc-dce9c4a8-218a-411d-bb93-09f7e8347d8c-20261206",
-    "openstates-executive-de-1fbb3c2f-b3ec-421d-af2a-2f0af26b2939-20261206",
-    "openstates-executive-de-8c05321d-6737-437f-928b-adaf129103f5-20261206",
-    "openstates-executive-de-96f29b7f-bd5a-4a83-8ed0-7a5c6d3c6036-20261206",
-    "openstates-executive-de-d1ed8b9a-53e1-4cd6-b1b2-ef6632fbde5d-20261206",
-    "openstates-executive-fl-284392c5-5708-4014-9ea1-9552536c5a3e-20261206",
-    "openstates-executive-fl-34dac893-eae3-495e-9237-9689a1114895-20261206",
-    "openstates-executive-fl-669df589-03af-4b3a-9588-d95ab977e171-20261206",
-    "openstates-executive-fl-bf19e4db-85d0-4b4e-a980-e30d84905d8a-20261206",
-    "openstates-executive-ga-02e75ac0-4350-4305-980e-8dc0462c5cc1-20261206",
-    "openstates-executive-ga-57002bfc-2ba0-48cd-85d4-94673c5bf75a-20261206",
-    "openstates-executive-ga-600e5c48-f5c0-4535-a219-60a5fd94c38f-20261206",
-    "openstates-executive-ga-ddfab174-3a42-42c0-946e-0ce3169c4d1b-20261206",
-    "openstates-executive-hi-8145b3ac-aaee-43d1-a534-d51d5e80f178-20261206",
-    "openstates-executive-hi-c7e5e0d4-7a5d-42dc-a3cc-d7b54b1dc51b-20261206",
-    "openstates-executive-hi-c9a8622e-5a8a-4387-bcdc-b0905ae7f9ad-20261206",
-    "openstates-executive-hi-f3a50da6-6c22-4c5a-ba48-d10ee2188333-20261206",
-    "openstates-executive-ia-3895278c-5226-4b70-bce0-d2ac15b3bce1-20261206",
-    "openstates-executive-ia-a32d2cef-0ce9-4a2d-bbf6-8c8a53eaad4f-20261206",
-    "openstates-executive-ia-f0883baf-9a96-4631-8dd8-2a768fe9357b-20261206",
-    "openstates-executive-ia-fcb94ca1-9a57-4378-9568-ecbe6c3ae0d6-20261206",
-    "openstates-executive-id-7b647b3d-a3e6-47b3-91b2-a26f0f7f711c-20261206",
-    "openstates-executive-id-8f948dc8-8e7a-4a63-8fa8-b65efa9236f8-20261206",
-    "openstates-executive-id-a6d731ea-af56-43f8-ba93-124774ae97c4-20261206",
-    "openstates-executive-id-e64e04bc-21eb-475a-87f3-89aeacfc9f0c-20261206",
-    "openstates-executive-il-65ee6848-68bd-430d-890c-a121fb6e8577-20261206",
-    "openstates-executive-il-c8b35f07-1a0b-4019-b476-9fa032494c5e-20261206",
-    "openstates-executive-il-db3adc7a-d2f8-4e61-a017-bf5d3804ba33-20261206",
-    "openstates-executive-il-ddd1688a-cbb6-4d94-a7e3-d865896507df-20261206",
-    "openstates-executive-in-3ed7846b-4aaa-44fc-b502-a64d70bfd36f-20261206",
-    "openstates-executive-in-b2cb0fa8-b426-4c50-94d8-dedd948175cd-20261206",
-    "openstates-executive-in-bdc262d7-ce67-4fd1-a96d-f92059ac0dfd-20261206",
-    "openstates-executive-in-f3361ebb-630c-4160-9f66-68c7c9eb7419-20261206",
-    "openstates-executive-ks-10fdb8a1-6fed-43c9-a7ee-289b859b60ab-20261206",
-    "openstates-executive-ks-2654d836-700f-464d-a0dd-81cb0bd77b9e-20261206",
-    "openstates-executive-ks-33e1e312-76c0-4d83-81d3-fa07768eab34-20261206",
-    "openstates-executive-ks-5ef16835-fd08-407d-abaf-0407a665ada1-20261206",
-    "openstates-executive-ky-542cf596-f393-4fcf-b2d6-7439e7726328-20261206",
-    "openstates-executive-ky-88966c8e-873b-4bb4-8b06-6ddef3f16171-20261206",
-    "openstates-executive-ky-9b07a848-b96c-4424-826a-5194b65e43d9-20261206",
-    "openstates-executive-ky-c7dbc1b4-67fb-4bb2-b1c5-cc5ef9356a5a-20261206",
-    "openstates-executive-la-003d1e83-14f4-4bda-8484-c552e036f421-20261206",
-    "openstates-executive-la-6beaac02-1e0d-4aee-96d3-9033f9f918e8-20261206",
-    "openstates-executive-la-90d9e851-bec3-4bde-b883-bfa43d63194f-20261206",
-    "openstates-executive-la-e5d7ed7a-e3d9-4290-86d4-edc0b4113ac1-20261206",
-    "openstates-executive-ma-0587c400-b81a-4ced-b560-a4009519076a-20261206",
-    "openstates-executive-ma-34e31265-0ac9-4817-b54a-3dc5a02b313c-20261206",
-    "openstates-executive-ma-4e8f36fb-9017-4a35-a692-7f09958dcf61-20261206",
-    "openstates-executive-ma-d90a06b9-0edf-4fda-a823-4247987244dc-20261206",
-    "openstates-executive-ma-ead7f955-7ff0-4ac0-bc29-35688074b79f-20261206",
-    "openstates-executive-ma-ec37a070-639f-4c27-9228-33c9d38f9639-20261206",
-    "openstates-executive-md-1ad81709-e1d6-42bd-86bc-afdec934288c-20261206",
-    "openstates-executive-md-27dd7c4f-0e25-4cd0-b849-6830e5ec7fa1-20261206",
-    "openstates-executive-md-a6a4f3ad-59c0-471c-8fd3-ea06a8e21a87-20261206",
-    "openstates-executive-md-d0d1f668-64ae-40ba-b796-97234ddc96d1-20261206",
-    "openstates-executive-me-3a068db0-d252-4bf9-929d-feb15cb84087-20261206",
-    "openstates-executive-me-530fa17b-8a45-4d39-adb1-e9492081a761-20261206",
-    "openstates-executive-me-a641743d-e1c1-4bb6-bba0-ad1f143dbf20-20261206",
-    "openstates-executive-mi-9b425a88-36ae-439c-b2f9-8da167b9ff27-20261206",
-    "openstates-executive-mi-bcdc22e9-cca9-47d9-96a4-757fef25f866-20261206",
-    "openstates-executive-mi-d45a5608-2735-4ef3-883b-0ebdabed89e0-20261206",
-    "openstates-executive-mi-e077b72e-8c9e-4506-a4b5-1fd83d6f6226-20261206",
-    "openstates-executive-mn-029aa632-cefd-431d-bba0-e2ed611b2151-20261206",
-    "openstates-executive-mn-46deef0f-6af0-4cb8-b4ac-385aa505df50-20261206",
-    "openstates-executive-mn-aba9f63e-b8ee-4515-acac-af7a63a4d1ec-20261206",
-    "openstates-executive-mn-d563a09c-876b-4384-a7cc-a15f3d5d064c-20261206",
-    "openstates-executive-mo-43d8764b-a3b7-432a-8750-ae0e9165ecf9-20261206",
-    "openstates-executive-mo-b1263b48-7df4-443c-8a71-41abc892bd7e-20261206",
-    "openstates-executive-mo-c2f94a50-d59c-4c56-abe6-2eebbce40a68-20261206",
-    "openstates-executive-mo-fb5f8d73-1782-4478-b33b-1c6494933249-20261206",
-    "openstates-executive-ms-3a1d28c1-dd21-40b8-9a79-159441a5c88a-20261206",
-    "openstates-executive-ms-3c19275b-6e87-43fa-83fa-ced52c9119bf-20261206",
-    "openstates-executive-ms-a9b2b93d-b993-4a20-af9e-3e9e2c9cd770-20261206",
-    "openstates-executive-ms-c735ee81-f40f-4c16-aa57-e7068d7df10e-20261206",
-    "openstates-executive-mt-6932f017-6867-409a-8321-6cf9dce312ef-20261206",
-    "openstates-executive-mt-9539fe67-8a54-46b1-ac08-c5c6c9ca7fef-20261206",
-    "openstates-executive-mt-c40b88ef-ba7b-415f-a6d4-581bfecf0ea7-20261206",
-    "openstates-executive-mt-f4a7fa52-2f69-40f9-b806-7cec241ab27d-20261206",
-    "openstates-executive-nc-0a494878-c7fd-4a6a-8b82-3eb681e3fe6e-20261206",
-    "openstates-executive-nc-4c3a1120-2dd5-4fbe-a084-e64894e57163-20261206",
-    "openstates-executive-nc-59ece42c-d325-427b-bd54-96b3625bc43d-20261206",
-    "openstates-executive-nc-dfa5c5d2-cc09-4b52-98fd-26f169882e48-20261206",
-    "openstates-executive-nd-31c83885-ce7e-4b8f-ac6d-bf310c12acb8-20261206",
-    "openstates-executive-nd-482e4b71-bc8b-4c9e-80a5-bc2c51e90aa0-20261206",
-    "openstates-executive-nd-a6e733ce-ccdc-425a-bb9b-9010a09c3933-20261206",
-    "openstates-executive-nd-b86dfdcd-93e3-40d8-929f-47f1c86813e3-20261206",
-    "openstates-executive-ne-3eafc2ab-5448-40ac-9d5f-b317abdbc747-20261206",
-    "openstates-executive-ne-74c5deca-9550-45e2-a5dc-c3386623edef-20261206",
-    "openstates-executive-ne-c67c3ac8-3260-44d7-b419-3d8210c4f0bd-20261206",
-    "openstates-executive-ne-ecaf1ef5-c273-497b-8c05-74d0edc97e27-20261206",
-    "openstates-executive-nh-3eabef50-7d86-44cf-87db-8c549d2d21bd-20261206",
-    "openstates-executive-nh-e5a00ff2-baa7-41c5-b329-274a478f9108-20261206",
-    "openstates-executive-nh-f317bfaf-ded5-4ef7-88e3-02e675b20c17-20261206",
-    "openstates-executive-nj-45caac41-0f71-4243-99cc-bb18b7b82386-20261206",
-    "openstates-executive-nj-a239e47a-d97a-4c6e-a723-f03c207d003b-20261206",
-    "openstates-executive-nj-cf9793dd-4ef2-4db2-807c-4cf8fce4eecb-20261206",
-    "openstates-executive-nj-d0bf3dce-c5b7-4f9f-a4e2-9637582299ac-20261206",
-    "openstates-executive-nm-56e025c5-7367-4e17-98eb-d7a5cf0b5688-20261206",
-    "openstates-executive-nm-cb607080-ff7b-48c8-acf4-0180e6e2f999-20261206",
-    "openstates-executive-nm-d52c0e56-76f1-4b81-a62c-2a3dd7abcc4e-20261206",
-    "openstates-executive-nm-f28f6559-556c-4c2e-a023-08b9df9f1d71-20261206",
-    "openstates-executive-nv-05db3ab9-9801-410f-9d35-2f184df77f8e-20261206",
-    "openstates-executive-nv-7697f67a-9050-4e1d-9640-3710b6a53603-20261206",
-    "openstates-executive-nv-b71b3b3a-2122-43ec-a5e8-1ac394f13cf0-20261206",
-    "openstates-executive-nv-d2c166cc-f53f-491d-9c4a-6c3fc68274fe-20261206",
-    "openstates-executive-nv-e730bc7c-c97e-4428-8bc7-f1e9708cb878-20261206",
-    "openstates-executive-ny-6a95f6b7-1eb0-439b-af25-c9b26d19de9e-20261206",
-    "openstates-executive-ny-8af60485-fd92-4880-9cc4-07f72487de4c-20261206",
-    "openstates-executive-ny-a620faf8-81e3-490e-8d26-dbf84c707786-20261206",
-    "openstates-executive-ny-ccdd914d-9853-4fd2-9a80-ce6c962cdd18-20261206",
-    "openstates-executive-oh-37478cd9-ed21-43f7-b2cc-578df43ad32d-20261206",
-    "openstates-executive-oh-6aef5093-5720-48fd-9997-e4f5451014b4-20261206",
-    "openstates-executive-oh-b8ac5c3b-66e6-47f4-b8c2-1fd148a1f041-20261206",
-    "openstates-executive-oh-eaeed96a-2f5c-43f2-aef4-fa3432d33451-20261206",
-    "openstates-executive-ok-2de0b4a5-69b8-424a-bc60-af11e453c622-20261206",
-    "openstates-executive-ok-b4b14ac3-5ee6-4404-a4fc-ec6ea805ac90-20261206",
-    "openstates-executive-ok-c363ab87-72b9-4c52-af58-c5cb2da323d2-20261206",
-    "openstates-executive-ok-e55fbb4f-73e3-4ee7-a4c6-6e5ae860d360-20261206",
-    "openstates-executive-or-201cf42b-d036-4582-a6ff-f23b3ab3f442-20261206",
-    "openstates-executive-or-73710d6f-5ce6-4015-8b6f-92fa17458afc-20261206",
-    "openstates-executive-or-c136922d-c34a-4b53-a56b-2201b139d469-20261206",
-    "openstates-executive-pa-6726e869-3e54-4b33-8765-d4704529465d-20261206",
-    "openstates-executive-pa-ac7497c7-0a0d-495f-98ce-75dedbfeb0c7-20261206",
-    "openstates-executive-pa-d880fd50-7249-4f5d-b7d4-193a4ae8319e-20261206",
-    "openstates-executive-pa-e5de67f9-3e82-4e65-89ce-47aa0772d1f8-20261206",
-    "openstates-executive-ri-18b9f6aa-ba50-4c0a-953c-fba2720ef2a6-20261206",
-    "openstates-executive-ri-2c4e5251-d011-436c-8d4e-5142d174813e-20261206",
-    "openstates-executive-ri-7ca005d1-05b8-4ce2-80b4-04ff7acaa59e-20261206",
-    "openstates-executive-ri-811001df-7f40-4641-9461-fb2dc02bacce-20261206",
-    "openstates-executive-sc-333130a9-ecba-4992-b223-d2af0c9f2a06-20261206",
-    "openstates-executive-sc-b9f92b67-9de4-489e-861b-995274f4d20e-20261206",
-    "openstates-executive-sc-f96c83a2-ed1e-4ff6-b5a7-7bb83afdf2df-20261206",
-    "openstates-executive-sc-fd462977-6631-4203-820c-a91b0b4ebcd2-20261206",
-    "openstates-executive-sd-b305d3f4-6e90-44ab-a228-3ed2933e2989-20261206",
-    "openstates-executive-sd-b41fff76-c4dd-4e5c-b7f5-c6480a6b1710-20261206",
-    "openstates-executive-sd-c8d6a31f-a4e9-454a-a75a-28b668c1b729-20261206",
-    "openstates-executive-sd-e4192363-de65-4632-8224-6d59098f1e61-20261206",
-    "openstates-executive-tn-8a5fa491-f871-4b57-962e-8db9adf2c8c3-20261206",
-    "openstates-executive-tn-d94cf7a2-1ba6-46f2-bdbf-54ace20b8dfc-20261206",
-    "openstates-executive-tn-fd642e2d-42da-4d24-a0e8-0e99ab43644e-20261206",
-    "openstates-executive-tx-1c1b6320-5ed6-4739-9f53-389b724b0305-20261206",
-    "openstates-executive-tx-22c1bff3-e936-4398-8d7c-95233e85b5c5-20261206",
-    "openstates-executive-tx-d73f10ee-69f2-4ca8-ac00-405c453a62d7-20261206",
-    "openstates-executive-tx-ff63d52e-ec3f-4749-9b96-8e8323cd655f-20261206",
-    "openstates-executive-ut-34430fff-d52e-4218-a99b-3d2764578bc9-20261206",
-    "openstates-executive-ut-52dd3ff2-e7a2-458e-b8f1-797fdab69e4a-20261206",
-    "openstates-executive-ut-8bae8ef6-d21e-4eba-94e4-2aad97023cbc-20261206",
-    "openstates-executive-va-2ae6c10e-e6d0-4033-927f-0b067b2ba0fc-20261206",
-    "openstates-executive-va-30e93a95-5457-4263-96f9-2ea38017a253-20261206",
-    "openstates-executive-va-5dcee999-b5aa-4ba8-acbf-59dd13d56180-20261206",
-    "openstates-executive-va-7ef2fdd9-b55d-4ab4-83ea-17c47c2e5227-20261206",
-    "openstates-executive-vt-19d6cf01-f77c-4db7-8765-af838a00bc75-20261206",
-    "openstates-executive-vt-2cb218ea-52a4-4d1f-9732-217940ba260e-20261206",
-    "openstates-executive-vt-5ff8e24a-93df-4bc3-a669-7ea42d42c59b-20261206",
-    "openstates-executive-vt-f3e613ff-3cd6-4b2c-b268-f6460d029f05-20261206",
-    "openstates-executive-wa-117499b6-79e9-4eaf-827d-59c0ed14b7c0-20261206",
-    "openstates-executive-wa-4816d75e-eac4-4ff8-8270-fb79324b93c8-20261206",
-    "openstates-executive-wa-4a203502-87b1-49f6-8cf2-8cbf4dedb954-20261206",
-    "openstates-executive-wa-b1789e29-3532-4554-9ee1-853497224a85-20261206",
-    "openstates-executive-wi-21c76f44-b31e-4300-b8d1-bb8d4b93bc51-20261206",
-    "openstates-executive-wi-44ad52d1-4ba8-4ca2-b1e1-cda1621a0bc7-20261206",
-    "openstates-executive-wi-48f0bd58-e9cb-4e70-b61e-6c45e03764f8-20261206",
-    "openstates-executive-wi-827a69f2-8b85-4a72-ac01-14be2c08aa6c-20261206",
-    "openstates-executive-wv-0788d53c-8461-4f0f-ba32-07f626cb45e1-20261206",
-    "openstates-executive-wv-cf5ab5dc-33c4-4d93-a810-f42cd6f98f5d-20261206",
-    "openstates-executive-wv-f37cb5a5-e2b8-4c2b-83b8-9ea5c9651af3-20261206",
-    "openstates-executive-wy-d2a01d75-b8ff-4c5b-8e8e-38803e9502b4-20261206",
-    "openstates-executive-wy-d832b435-0a83-49ba-abd8-6ce265eb52ef-20261206",
-    "openstates-executive-wy-fc4a66ba-5fc1-47e2-8e8a-4fec762c7af6-20261206"
+    "openstates-executive-ak-671acdf5-e1ec-4259-ba3d-19d1df9a146e-20261211",
+    "openstates-executive-ak-6b940121-937e-47ba-916a-626b67fe54f4-20261211",
+    "openstates-executive-ak-80f0f5f8-976d-427b-b980-ce3a23a23e84-20261211",
+    "openstates-executive-al-1fcc4f8d-90c5-4e7c-aa4c-3b58a3a87ba5-20261211",
+    "openstates-executive-al-3636b6ed-56b0-44bb-97b8-dee266b6d9c8-20261211",
+    "openstates-executive-al-6e7f8f74-90fd-416b-b08e-188d6315b3ce-20261211",
+    "openstates-executive-al-7a749447-b86f-4788-ab1f-235b8f7a0097-20261211",
+    "openstates-executive-al-cb01dcb8-b382-48af-a781-d4019eb3dfa6-20261211",
+    "openstates-executive-al-f8daba65-dcf6-43b4-8c38-8b02b5b59db7-20261211",
+    "openstates-executive-ar-1c9262ce-53a4-4d0c-ab9e-45edb5377fa0-20261211",
+    "openstates-executive-ar-20b42b64-6dd3-4b52-97f2-def9b8207a7d-20261211",
+    "openstates-executive-ar-29e6b6e2-82fc-48f8-9177-96b1ec30a2a6-20261211",
+    "openstates-executive-ar-77a57e2c-188c-42fd-adad-24066f27ec3c-20261211",
+    "openstates-executive-ar-7cf8a839-6c34-4375-bfd5-7cfe92233b72-20261211",
+    "openstates-executive-ar-99f67d4f-c181-46a8-b7a9-4b45ada32c50-20261211",
+    "openstates-executive-az-45ff1caf-0d6b-4915-9e34-5f4694907a07-20261211",
+    "openstates-executive-az-6e522a2a-e7b7-4713-a40f-c897e4341a87-20261211",
+    "openstates-executive-az-a94ae259-7b2d-4756-9c9b-d9fc778e6c1f-20261211",
+    "openstates-executive-ca-113aeeca-7bac-4407-8ec3-bceab97680e5-20261211",
+    "openstates-executive-ca-1529b892-b3da-4958-bb3a-5bf04d7b5e0c-20261211",
+    "openstates-executive-ca-19e0dbe3-0e2d-4dec-b5dd-c34618cdc2c3-20261211",
+    "openstates-executive-ca-c8e67d27-47c2-4565-8e29-79bc78ae9495-20261211",
+    "openstates-executive-co-21632200-6ff5-4b76-9c2e-190d8804ac16-20261211",
+    "openstates-executive-co-570385fc-0dd8-4754-9e94-3faeae5f2287-20261211",
+    "openstates-executive-co-be56ceea-ca7e-46b1-acdd-d4266e9d2893-20261211",
+    "openstates-executive-co-fb02dd97-db94-4350-841f-e5adb9065c0c-20261211",
+    "openstates-executive-ct-4cd3e60f-3830-4121-965f-f29d9b5ec6e7-20261211",
+    "openstates-executive-ct-4e747abf-37ad-41ba-aba5-064e420d2cc8-20261211",
+    "openstates-executive-ct-e54205b6-c824-4f64-9a68-301d01318457-20261211",
+    "openstates-executive-ct-e5e49f6f-a9d8-4f9c-b235-53f7f571c3e3-20261211",
+    "openstates-executive-dc-dce9c4a8-218a-411d-bb93-09f7e8347d8c-20261211",
+    "openstates-executive-de-1fbb3c2f-b3ec-421d-af2a-2f0af26b2939-20261211",
+    "openstates-executive-de-8c05321d-6737-437f-928b-adaf129103f5-20261211",
+    "openstates-executive-de-96f29b7f-bd5a-4a83-8ed0-7a5c6d3c6036-20261211",
+    "openstates-executive-de-d1ed8b9a-53e1-4cd6-b1b2-ef6632fbde5d-20261211",
+    "openstates-executive-fl-284392c5-5708-4014-9ea1-9552536c5a3e-20261211",
+    "openstates-executive-fl-34dac893-eae3-495e-9237-9689a1114895-20261211",
+    "openstates-executive-fl-669df589-03af-4b3a-9588-d95ab977e171-20261211",
+    "openstates-executive-fl-bf19e4db-85d0-4b4e-a980-e30d84905d8a-20261211",
+    "openstates-executive-ga-02e75ac0-4350-4305-980e-8dc0462c5cc1-20261211",
+    "openstates-executive-ga-57002bfc-2ba0-48cd-85d4-94673c5bf75a-20261211",
+    "openstates-executive-ga-600e5c48-f5c0-4535-a219-60a5fd94c38f-20261211",
+    "openstates-executive-ga-ddfab174-3a42-42c0-946e-0ce3169c4d1b-20261211",
+    "openstates-executive-hi-8145b3ac-aaee-43d1-a534-d51d5e80f178-20261211",
+    "openstates-executive-hi-c7e5e0d4-7a5d-42dc-a3cc-d7b54b1dc51b-20261211",
+    "openstates-executive-hi-c9a8622e-5a8a-4387-bcdc-b0905ae7f9ad-20261211",
+    "openstates-executive-hi-f3a50da6-6c22-4c5a-ba48-d10ee2188333-20261211",
+    "openstates-executive-ia-3895278c-5226-4b70-bce0-d2ac15b3bce1-20261211",
+    "openstates-executive-ia-a32d2cef-0ce9-4a2d-bbf6-8c8a53eaad4f-20261211",
+    "openstates-executive-ia-f0883baf-9a96-4631-8dd8-2a768fe9357b-20261211",
+    "openstates-executive-ia-fcb94ca1-9a57-4378-9568-ecbe6c3ae0d6-20261211",
+    "openstates-executive-id-7b647b3d-a3e6-47b3-91b2-a26f0f7f711c-20261211",
+    "openstates-executive-id-8f948dc8-8e7a-4a63-8fa8-b65efa9236f8-20261211",
+    "openstates-executive-id-a6d731ea-af56-43f8-ba93-124774ae97c4-20261211",
+    "openstates-executive-id-e64e04bc-21eb-475a-87f3-89aeacfc9f0c-20261211",
+    "openstates-executive-il-65ee6848-68bd-430d-890c-a121fb6e8577-20261211",
+    "openstates-executive-il-c8b35f07-1a0b-4019-b476-9fa032494c5e-20261211",
+    "openstates-executive-il-db3adc7a-d2f8-4e61-a017-bf5d3804ba33-20261211",
+    "openstates-executive-il-ddd1688a-cbb6-4d94-a7e3-d865896507df-20261211",
+    "openstates-executive-in-3ed7846b-4aaa-44fc-b502-a64d70bfd36f-20261211",
+    "openstates-executive-in-b2cb0fa8-b426-4c50-94d8-dedd948175cd-20261211",
+    "openstates-executive-in-bdc262d7-ce67-4fd1-a96d-f92059ac0dfd-20261211",
+    "openstates-executive-in-f3361ebb-630c-4160-9f66-68c7c9eb7419-20261211",
+    "openstates-executive-ks-10fdb8a1-6fed-43c9-a7ee-289b859b60ab-20261211",
+    "openstates-executive-ks-2654d836-700f-464d-a0dd-81cb0bd77b9e-20261211",
+    "openstates-executive-ks-33e1e312-76c0-4d83-81d3-fa07768eab34-20261211",
+    "openstates-executive-ks-5ef16835-fd08-407d-abaf-0407a665ada1-20261211",
+    "openstates-executive-ky-542cf596-f393-4fcf-b2d6-7439e7726328-20261211",
+    "openstates-executive-ky-88966c8e-873b-4bb4-8b06-6ddef3f16171-20261211",
+    "openstates-executive-ky-9b07a848-b96c-4424-826a-5194b65e43d9-20261211",
+    "openstates-executive-ky-c7dbc1b4-67fb-4bb2-b1c5-cc5ef9356a5a-20261211",
+    "openstates-executive-la-003d1e83-14f4-4bda-8484-c552e036f421-20261211",
+    "openstates-executive-la-6beaac02-1e0d-4aee-96d3-9033f9f918e8-20261211",
+    "openstates-executive-la-90d9e851-bec3-4bde-b883-bfa43d63194f-20261211",
+    "openstates-executive-la-e5d7ed7a-e3d9-4290-86d4-edc0b4113ac1-20261211",
+    "openstates-executive-ma-0587c400-b81a-4ced-b560-a4009519076a-20261211",
+    "openstates-executive-ma-34e31265-0ac9-4817-b54a-3dc5a02b313c-20261211",
+    "openstates-executive-ma-4e8f36fb-9017-4a35-a692-7f09958dcf61-20261211",
+    "openstates-executive-ma-d90a06b9-0edf-4fda-a823-4247987244dc-20261211",
+    "openstates-executive-ma-ead7f955-7ff0-4ac0-bc29-35688074b79f-20261211",
+    "openstates-executive-ma-ec37a070-639f-4c27-9228-33c9d38f9639-20261211",
+    "openstates-executive-md-1ad81709-e1d6-42bd-86bc-afdec934288c-20261211",
+    "openstates-executive-md-27dd7c4f-0e25-4cd0-b849-6830e5ec7fa1-20261211",
+    "openstates-executive-md-a6a4f3ad-59c0-471c-8fd3-ea06a8e21a87-20261211",
+    "openstates-executive-md-d0d1f668-64ae-40ba-b796-97234ddc96d1-20261211",
+    "openstates-executive-me-3a068db0-d252-4bf9-929d-feb15cb84087-20261211",
+    "openstates-executive-me-530fa17b-8a45-4d39-adb1-e9492081a761-20261211",
+    "openstates-executive-me-a641743d-e1c1-4bb6-bba0-ad1f143dbf20-20261211",
+    "openstates-executive-mi-9b425a88-36ae-439c-b2f9-8da167b9ff27-20261211",
+    "openstates-executive-mi-bcdc22e9-cca9-47d9-96a4-757fef25f866-20261211",
+    "openstates-executive-mi-d45a5608-2735-4ef3-883b-0ebdabed89e0-20261211",
+    "openstates-executive-mi-e077b72e-8c9e-4506-a4b5-1fd83d6f6226-20261211",
+    "openstates-executive-mn-029aa632-cefd-431d-bba0-e2ed611b2151-20261211",
+    "openstates-executive-mn-46deef0f-6af0-4cb8-b4ac-385aa505df50-20261211",
+    "openstates-executive-mn-aba9f63e-b8ee-4515-acac-af7a63a4d1ec-20261211",
+    "openstates-executive-mn-d563a09c-876b-4384-a7cc-a15f3d5d064c-20261211",
+    "openstates-executive-mo-43d8764b-a3b7-432a-8750-ae0e9165ecf9-20261211",
+    "openstates-executive-mo-b1263b48-7df4-443c-8a71-41abc892bd7e-20261211",
+    "openstates-executive-mo-c2f94a50-d59c-4c56-abe6-2eebbce40a68-20261211",
+    "openstates-executive-mo-fb5f8d73-1782-4478-b33b-1c6494933249-20261211",
+    "openstates-executive-ms-3a1d28c1-dd21-40b8-9a79-159441a5c88a-20261211",
+    "openstates-executive-ms-3c19275b-6e87-43fa-83fa-ced52c9119bf-20261211",
+    "openstates-executive-ms-a9b2b93d-b993-4a20-af9e-3e9e2c9cd770-20261211",
+    "openstates-executive-ms-c735ee81-f40f-4c16-aa57-e7068d7df10e-20261211",
+    "openstates-executive-mt-6932f017-6867-409a-8321-6cf9dce312ef-20261211",
+    "openstates-executive-mt-9539fe67-8a54-46b1-ac08-c5c6c9ca7fef-20261211",
+    "openstates-executive-mt-c40b88ef-ba7b-415f-a6d4-581bfecf0ea7-20261211",
+    "openstates-executive-mt-f4a7fa52-2f69-40f9-b806-7cec241ab27d-20261211",
+    "openstates-executive-nc-0a494878-c7fd-4a6a-8b82-3eb681e3fe6e-20261211",
+    "openstates-executive-nc-4c3a1120-2dd5-4fbe-a084-e64894e57163-20261211",
+    "openstates-executive-nc-59ece42c-d325-427b-bd54-96b3625bc43d-20261211",
+    "openstates-executive-nc-dfa5c5d2-cc09-4b52-98fd-26f169882e48-20261211",
+    "openstates-executive-nd-31c83885-ce7e-4b8f-ac6d-bf310c12acb8-20261211",
+    "openstates-executive-nd-482e4b71-bc8b-4c9e-80a5-bc2c51e90aa0-20261211",
+    "openstates-executive-nd-a6e733ce-ccdc-425a-bb9b-9010a09c3933-20261211",
+    "openstates-executive-nd-b86dfdcd-93e3-40d8-929f-47f1c86813e3-20261211",
+    "openstates-executive-ne-3eafc2ab-5448-40ac-9d5f-b317abdbc747-20261211",
+    "openstates-executive-ne-74c5deca-9550-45e2-a5dc-c3386623edef-20261211",
+    "openstates-executive-ne-c67c3ac8-3260-44d7-b419-3d8210c4f0bd-20261211",
+    "openstates-executive-ne-ecaf1ef5-c273-497b-8c05-74d0edc97e27-20261211",
+    "openstates-executive-nh-3eabef50-7d86-44cf-87db-8c549d2d21bd-20261211",
+    "openstates-executive-nh-e5a00ff2-baa7-41c5-b329-274a478f9108-20261211",
+    "openstates-executive-nh-f317bfaf-ded5-4ef7-88e3-02e675b20c17-20261211",
+    "openstates-executive-nj-45caac41-0f71-4243-99cc-bb18b7b82386-20261211",
+    "openstates-executive-nj-a239e47a-d97a-4c6e-a723-f03c207d003b-20261211",
+    "openstates-executive-nj-cf9793dd-4ef2-4db2-807c-4cf8fce4eecb-20261211",
+    "openstates-executive-nj-d0bf3dce-c5b7-4f9f-a4e2-9637582299ac-20261211",
+    "openstates-executive-nm-56e025c5-7367-4e17-98eb-d7a5cf0b5688-20261211",
+    "openstates-executive-nm-cb607080-ff7b-48c8-acf4-0180e6e2f999-20261211",
+    "openstates-executive-nm-d52c0e56-76f1-4b81-a62c-2a3dd7abcc4e-20261211",
+    "openstates-executive-nm-f28f6559-556c-4c2e-a023-08b9df9f1d71-20261211",
+    "openstates-executive-nv-05db3ab9-9801-410f-9d35-2f184df77f8e-20261211",
+    "openstates-executive-nv-7697f67a-9050-4e1d-9640-3710b6a53603-20261211",
+    "openstates-executive-nv-b71b3b3a-2122-43ec-a5e8-1ac394f13cf0-20261211",
+    "openstates-executive-nv-d2c166cc-f53f-491d-9c4a-6c3fc68274fe-20261211",
+    "openstates-executive-nv-e730bc7c-c97e-4428-8bc7-f1e9708cb878-20261211",
+    "openstates-executive-ny-6a95f6b7-1eb0-439b-af25-c9b26d19de9e-20261211",
+    "openstates-executive-ny-8af60485-fd92-4880-9cc4-07f72487de4c-20261211",
+    "openstates-executive-ny-a620faf8-81e3-490e-8d26-dbf84c707786-20261211",
+    "openstates-executive-ny-ccdd914d-9853-4fd2-9a80-ce6c962cdd18-20261211",
+    "openstates-executive-oh-37478cd9-ed21-43f7-b2cc-578df43ad32d-20261211",
+    "openstates-executive-oh-6aef5093-5720-48fd-9997-e4f5451014b4-20261211",
+    "openstates-executive-oh-b8ac5c3b-66e6-47f4-b8c2-1fd148a1f041-20261211",
+    "openstates-executive-oh-eaeed96a-2f5c-43f2-aef4-fa3432d33451-20261211",
+    "openstates-executive-ok-2de0b4a5-69b8-424a-bc60-af11e453c622-20261211",
+    "openstates-executive-ok-b4b14ac3-5ee6-4404-a4fc-ec6ea805ac90-20261211",
+    "openstates-executive-ok-c363ab87-72b9-4c52-af58-c5cb2da323d2-20261211",
+    "openstates-executive-ok-e55fbb4f-73e3-4ee7-a4c6-6e5ae860d360-20261211",
+    "openstates-executive-or-201cf42b-d036-4582-a6ff-f23b3ab3f442-20261211",
+    "openstates-executive-or-73710d6f-5ce6-4015-8b6f-92fa17458afc-20261211",
+    "openstates-executive-or-c136922d-c34a-4b53-a56b-2201b139d469-20261211",
+    "openstates-executive-pa-6726e869-3e54-4b33-8765-d4704529465d-20261211",
+    "openstates-executive-pa-ac7497c7-0a0d-495f-98ce-75dedbfeb0c7-20261211",
+    "openstates-executive-pa-d880fd50-7249-4f5d-b7d4-193a4ae8319e-20261211",
+    "openstates-executive-pa-e5de67f9-3e82-4e65-89ce-47aa0772d1f8-20261211",
+    "openstates-executive-ri-18b9f6aa-ba50-4c0a-953c-fba2720ef2a6-20261211",
+    "openstates-executive-ri-2c4e5251-d011-436c-8d4e-5142d174813e-20261211",
+    "openstates-executive-ri-7ca005d1-05b8-4ce2-80b4-04ff7acaa59e-20261211",
+    "openstates-executive-ri-811001df-7f40-4641-9461-fb2dc02bacce-20261211",
+    "openstates-executive-sc-333130a9-ecba-4992-b223-d2af0c9f2a06-20261211",
+    "openstates-executive-sc-b9f92b67-9de4-489e-861b-995274f4d20e-20261211",
+    "openstates-executive-sc-f96c83a2-ed1e-4ff6-b5a7-7bb83afdf2df-20261211",
+    "openstates-executive-sc-fd462977-6631-4203-820c-a91b0b4ebcd2-20261211",
+    "openstates-executive-sd-b305d3f4-6e90-44ab-a228-3ed2933e2989-20261211",
+    "openstates-executive-sd-b41fff76-c4dd-4e5c-b7f5-c6480a6b1710-20261211",
+    "openstates-executive-sd-c8d6a31f-a4e9-454a-a75a-28b668c1b729-20261211",
+    "openstates-executive-sd-e4192363-de65-4632-8224-6d59098f1e61-20261211",
+    "openstates-executive-tn-8a5fa491-f871-4b57-962e-8db9adf2c8c3-20261211",
+    "openstates-executive-tn-d94cf7a2-1ba6-46f2-bdbf-54ace20b8dfc-20261211",
+    "openstates-executive-tn-fd642e2d-42da-4d24-a0e8-0e99ab43644e-20261211",
+    "openstates-executive-tx-1c1b6320-5ed6-4739-9f53-389b724b0305-20261211",
+    "openstates-executive-tx-22c1bff3-e936-4398-8d7c-95233e85b5c5-20261211",
+    "openstates-executive-tx-d73f10ee-69f2-4ca8-ac00-405c453a62d7-20261211",
+    "openstates-executive-tx-ff63d52e-ec3f-4749-9b96-8e8323cd655f-20261211",
+    "openstates-executive-ut-34430fff-d52e-4218-a99b-3d2764578bc9-20261211",
+    "openstates-executive-ut-52dd3ff2-e7a2-458e-b8f1-797fdab69e4a-20261211",
+    "openstates-executive-ut-8bae8ef6-d21e-4eba-94e4-2aad97023cbc-20261211",
+    "openstates-executive-va-2ae6c10e-e6d0-4033-927f-0b067b2ba0fc-20261211",
+    "openstates-executive-va-30e93a95-5457-4263-96f9-2ea38017a253-20261211",
+    "openstates-executive-va-5dcee999-b5aa-4ba8-acbf-59dd13d56180-20261211",
+    "openstates-executive-va-7ef2fdd9-b55d-4ab4-83ea-17c47c2e5227-20261211",
+    "openstates-executive-vt-19d6cf01-f77c-4db7-8765-af838a00bc75-20261211",
+    "openstates-executive-vt-2cb218ea-52a4-4d1f-9732-217940ba260e-20261211",
+    "openstates-executive-vt-5ff8e24a-93df-4bc3-a669-7ea42d42c59b-20261211",
+    "openstates-executive-vt-f3e613ff-3cd6-4b2c-b268-f6460d029f05-20261211",
+    "openstates-executive-wa-117499b6-79e9-4eaf-827d-59c0ed14b7c0-20261211",
+    "openstates-executive-wa-4816d75e-eac4-4ff8-8270-fb79324b93c8-20261211",
+    "openstates-executive-wa-4a203502-87b1-49f6-8cf2-8cbf4dedb954-20261211",
+    "openstates-executive-wa-b1789e29-3532-4554-9ee1-853497224a85-20261211",
+    "openstates-executive-wi-21c76f44-b31e-4300-b8d1-bb8d4b93bc51-20261211",
+    "openstates-executive-wi-44ad52d1-4ba8-4ca2-b1e1-cda1621a0bc7-20261211",
+    "openstates-executive-wi-48f0bd58-e9cb-4e70-b61e-6c45e03764f8-20261211",
+    "openstates-executive-wi-827a69f2-8b85-4a72-ac01-14be2c08aa6c-20261211",
+    "openstates-executive-wv-0788d53c-8461-4f0f-ba32-07f626cb45e1-20261211",
+    "openstates-executive-wv-cf5ab5dc-33c4-4d93-a810-f42cd6f98f5d-20261211",
+    "openstates-executive-wv-f37cb5a5-e2b8-4c2b-83b8-9ea5c9651af3-20261211",
+    "openstates-executive-wy-d2a01d75-b8ff-4c5b-8e8e-38803e9502b4-20261211",
+    "openstates-executive-wy-d832b435-0a83-49ba-abd8-6ce265eb52ef-20261211",
+    "openstates-executive-wy-fc4a66ba-5fc1-47e2-8e8a-4fec762c7af6-20261211",
+    "ak-2026-general-enr-by-precinct-csv",
+    "hi-2026-general-summary-txt"
   ],
   "rows": [
     {
       "seatId": "seat_governor_ak_current",
       "seatLabel": "AK-Gov",
       "stateCode": "AK",
-      "governorName": "Mike Dunleavy",
-      "openStatesId": "ocd-person/80f0f5f8-976d-427b-b980-ce3a23a23e84",
-      "incumbentParty": "Republican",
-      "caucus": "Republican",
-      "termStart": "2022-12-05",
-      "termEnd": "2026-12-07",
-      "nextElectionYear": 2026,
+      "governorName": "Jonathan Kreiss-Tomkins",
+      "openStatesId": "ocd-person/8d0e5fc5-f11a-4c7a-a708-c5db6a96644d",
+      "incumbentParty": "Democratic",
+      "caucus": "Democratic",
+      "termStart": "2026-12-07",
+      "termEnd": "2030-12-02",
+      "nextElectionYear": 2030,
       "presidentialDemocraticMargin2024": -13.14,
       "stateContestation": null,
       "stateContestationCycleYear": null,
-      "route": "republican_fringe_general",
-      "score": 37,
-      "blueBaseline": null,
-      "competitiveness": 47.4,
-      "availableWeight": 0.45,
-      "coverageMultiplier": 0.78,
+      "route": "democratic_incumbent_primary",
+      "score": 0,
+      "blueBaseline": 0,
+      "competitiveness": null,
+      "availableWeight": 0.65,
+      "coverageMultiplier": 0.86,
       "drivers": [
         {
-          "key": "general_election_competitiveness",
-          "label": "General-election competitiveness",
-          "score": 47.4,
-          "weight": 0.45
+          "key": "blue_baseline",
+          "label": "Blue baseline",
+          "score": 0,
+          "weight": 0.45499999999999996
+        },
+        {
+          "key": "primary_feasibility",
+          "label": "Primary feasibility",
+          "score": null,
+          "weight": 0.195
+        },
+        {
+          "key": "incumbent_alignment_gap",
+          "label": "Incumbent alignment gap",
+          "score": null,
+          "weight": 0.2
         },
         {
           "key": "cash_vulnerability",
           "label": "Cash vulnerability",
           "score": null,
-          "weight": 0.2
-        },
-        {
-          "key": "local_context",
-          "label": "Local context",
-          "score": null,
           "weight": 0.15
-        },
-        {
-          "key": "state_primary_contestation",
-          "label": "State Democratic primary contestation",
-          "score": null,
-          "weight": 0.2
         }
       ],
-      "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ak-80f0f5f8-976d-427b-b980-ce3a23a23e84-20261206",
-      "rowSha256": "82f8577149b4e05538203ede1ed15dcae139ba2c5ec99204c25e3005e8e6315f"
+      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
+      "sourceId": "ak-2026-general-enr-by-precinct-csv",
+      "holderBasis": "certified_general_successor",
+      "rowSha256": "4f0e1ba629590b38e832c030fdb7f00bd150b7d835a6dcaea61dc6f35d1d1cf7"
     },
     {
       "seatId": "seat_governor_al_current",
@@ -325,8 +328,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-al-1fcc4f8d-90c5-4e7c-aa4c-3b58a3a87ba5-20261206",
-      "rowSha256": "480a8b99ef9dda0239028deee9713e114a418b36de2e316adf38ab345758abe7"
+      "sourceId": "openstates-executive-al-1fcc4f8d-90c5-4e7c-aa4c-3b58a3a87ba5-20261211",
+      "rowSha256": "2b67854d951156e2b05b17371b367e110ee607217ac944ec0e96ed69a033558b"
     },
     {
       "seatId": "seat_governor_ar_current",
@@ -375,8 +378,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ar-1c9262ce-53a4-4d0c-ab9e-45edb5377fa0-20261206",
-      "rowSha256": "399fbe88ef067cb0e0dbbba83ac35b4765d1303216540ad693799c4a95b8d419"
+      "sourceId": "openstates-executive-ar-1c9262ce-53a4-4d0c-ab9e-45edb5377fa0-20261211",
+      "rowSha256": "d8730965adb6c837003094fb8007e7a5658401c5e09eb20d7565afba2d4a0914"
     },
     {
       "seatId": "seat_governor_az_current",
@@ -425,8 +428,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-az-6e522a2a-e7b7-4713-a40f-c897e4341a87-20261206",
-      "rowSha256": "8b4b86b22895c6f2f6a3155ab3830981808775fa0c60881c4e752ec239c88f06"
+      "sourceId": "openstates-executive-az-6e522a2a-e7b7-4713-a40f-c897e4341a87-20261211",
+      "rowSha256": "32f202d90ac64aecf74a88b15f6a66cea5d07daacc9a654d414e2e5c8c9290aa"
     },
     {
       "seatId": "seat_governor_ca_current",
@@ -475,8 +478,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ca-19e0dbe3-0e2d-4dec-b5dd-c34618cdc2c3-20261206",
-      "rowSha256": "1c42d16cf85ed3517590a8719ee971c548881339c398d1342c956e11a8d7fb71"
+      "sourceId": "openstates-executive-ca-19e0dbe3-0e2d-4dec-b5dd-c34618cdc2c3-20261211",
+      "rowSha256": "92cb12f5784a7f9fd7cb52d3bddf7845a0a6959a4fb96b34203b93117ee9b503"
     },
     {
       "seatId": "seat_governor_co_current",
@@ -525,8 +528,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-co-be56ceea-ca7e-46b1-acdd-d4266e9d2893-20261206",
-      "rowSha256": "6e7526dc64c50fc793ccdfce6a247908cdd8abbaebb9aad34c8055f8cccf5943"
+      "sourceId": "openstates-executive-co-be56ceea-ca7e-46b1-acdd-d4266e9d2893-20261211",
+      "rowSha256": "421f0aaaacc8ca2c0bf17a640f8f7194b1aed5fb912fb626df36a1bc110bb7df"
     },
     {
       "seatId": "seat_governor_ct_current",
@@ -575,8 +578,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ct-4cd3e60f-3830-4121-965f-f29d9b5ec6e7-20261206",
-      "rowSha256": "2cae55f03953ac4df5018bd481a273986e8be8921437ba48bff0490d0677059f"
+      "sourceId": "openstates-executive-ct-4cd3e60f-3830-4121-965f-f29d9b5ec6e7-20261211",
+      "rowSha256": "3cf2f8fa4464ef314c4c1c1769764b39c0caa78ed676c9f384881f803b82e417"
     },
     {
       "seatId": "seat_governor_de_current",
@@ -625,8 +628,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-de-8c05321d-6737-437f-928b-adaf129103f5-20261206",
-      "rowSha256": "82f973685d861ba3c23432a4f1467b39d65b2cd057c831ae07d2ec9d35936489"
+      "sourceId": "openstates-executive-de-8c05321d-6737-437f-928b-adaf129103f5-20261211",
+      "rowSha256": "3d780f3ff5eb1383a9568e0db30da487b1d86c0cdd04602dd8a0520ae0c45dce"
     },
     {
       "seatId": "seat_governor_fl_current",
@@ -675,8 +678,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-fl-284392c5-5708-4014-9ea1-9552536c5a3e-20261206",
-      "rowSha256": "25ad73002f9b69c19cf67c502227352dbf69864dd0d17b9e7bbbcad57e9695fa"
+      "sourceId": "openstates-executive-fl-284392c5-5708-4014-9ea1-9552536c5a3e-20261211",
+      "rowSha256": "de0816df59c4952dc284514b18af26c6c9736208d2b36dc687b67c8e96f38467"
     },
     {
       "seatId": "seat_governor_ga_current",
@@ -725,8 +728,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ga-600e5c48-f5c0-4535-a219-60a5fd94c38f-20261206",
-      "rowSha256": "df1ffeceba2dca98c94a0ba31c42ab9ef9ffb443445613fc578eac94cbd3e830"
+      "sourceId": "openstates-executive-ga-600e5c48-f5c0-4535-a219-60a5fd94c38f-20261211",
+      "rowSha256": "6ca730192828a63f0ee5139ebdc291605a228fc6f58e551e0ae5bd931db7fd82"
     },
     {
       "seatId": "seat_governor_hi_current",
@@ -736,9 +739,9 @@
       "openStatesId": "ocd-person/c7e5e0d4-7a5d-42dc-a3cc-d7b54b1dc51b",
       "incumbentParty": "Democratic",
       "caucus": "Democratic",
-      "termStart": "2022-12-05",
-      "termEnd": "2026-12-07",
-      "nextElectionYear": 2026,
+      "termStart": "2026-12-07",
+      "termEnd": "2030-12-02",
+      "nextElectionYear": 2030,
       "presidentialDemocraticMargin2024": 22.86,
       "stateContestation": null,
       "stateContestationCycleYear": null,
@@ -775,8 +778,9 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-hi-c7e5e0d4-7a5d-42dc-a3cc-d7b54b1dc51b-20261206",
-      "rowSha256": "b219249e9d9015e691d1736c1adc16cf409c9b9240d251fd0777dbdcb42d1c41"
+      "sourceId": "hi-2026-general-summary-txt",
+      "holderBasis": "certified_general_successor",
+      "rowSha256": "8965dabdef2e351c63f34c22b16386c5ad445daebbd7fd4928c463a7d74e871e"
     },
     {
       "seatId": "seat_governor_ia_current",
@@ -825,8 +829,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ia-3895278c-5226-4b70-bce0-d2ac15b3bce1-20261206",
-      "rowSha256": "10c4459029b550056902a9bf62ff09802d57329391bddde3aa47199b171e98b2"
+      "sourceId": "openstates-executive-ia-3895278c-5226-4b70-bce0-d2ac15b3bce1-20261211",
+      "rowSha256": "c93f1efb19965b4028ba8e32d7e2239385793b02bc7b831a0f914ca386d08100"
     },
     {
       "seatId": "seat_governor_id_current",
@@ -875,8 +879,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-id-7b647b3d-a3e6-47b3-91b2-a26f0f7f711c-20261206",
-      "rowSha256": "dde5454c82f1760ad2c3e483adb6ac51918004dda8381b2432cfe4e1abec3072"
+      "sourceId": "openstates-executive-id-7b647b3d-a3e6-47b3-91b2-a26f0f7f711c-20261211",
+      "rowSha256": "18e0625cbd271e7266a9cf59c528bd50844e447fd58c2b88d7c989a997e485c7"
     },
     {
       "seatId": "seat_governor_il_current",
@@ -925,8 +929,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-il-db3adc7a-d2f8-4e61-a017-bf5d3804ba33-20261206",
-      "rowSha256": "6878cfc927dbc7215993f16643c54723b28489ab513f5d51704c4a9c903e06ce"
+      "sourceId": "openstates-executive-il-db3adc7a-d2f8-4e61-a017-bf5d3804ba33-20261211",
+      "rowSha256": "fffa6e8dc1f5f06864104ca1d4152cc7012a596a3b1f6291dfe1f11b8297457b"
     },
     {
       "seatId": "seat_governor_in_current",
@@ -975,8 +979,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-in-bdc262d7-ce67-4fd1-a96d-f92059ac0dfd-20261206",
-      "rowSha256": "988b874acc4ea1ed725e3afd7a4a7dac72d992216af24ad9409db3c045e3231a"
+      "sourceId": "openstates-executive-in-bdc262d7-ce67-4fd1-a96d-f92059ac0dfd-20261211",
+      "rowSha256": "f8a67f5f124e0d905e3fc448f10e9295de6d8258461dabd062c3900a4c79e92a"
     },
     {
       "seatId": "seat_governor_ks_current",
@@ -1025,8 +1029,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ks-2654d836-700f-464d-a0dd-81cb0bd77b9e-20261206",
-      "rowSha256": "f181f73e96cccf226aace40bb1b2d22d2fab28e692d422ddb3d7554134aaf9f3"
+      "sourceId": "openstates-executive-ks-2654d836-700f-464d-a0dd-81cb0bd77b9e-20261211",
+      "rowSha256": "bc261853216a2d86a549d4d3f323aebf6bde25b94dc6c66de9ab0698ecfd7377"
     },
     {
       "seatId": "seat_governor_ky_current",
@@ -1075,8 +1079,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ky-c7dbc1b4-67fb-4bb2-b1c5-cc5ef9356a5a-20261206",
-      "rowSha256": "1bcd310694a100a72fab5394c50898347fd363377b155b3f1729fa40ac0cff7d"
+      "sourceId": "openstates-executive-ky-c7dbc1b4-67fb-4bb2-b1c5-cc5ef9356a5a-20261211",
+      "rowSha256": "5ea451a58f1a56d57340c785eaff64180020c8d591fa1f91655c7b1335b92743"
     },
     {
       "seatId": "seat_governor_la_current",
@@ -1125,8 +1129,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-la-90d9e851-bec3-4bde-b883-bfa43d63194f-20261206",
-      "rowSha256": "9e87e66ecd731ec1cae33317069c07226812103966f4a21a6885d1b1217fb7e0"
+      "sourceId": "openstates-executive-la-90d9e851-bec3-4bde-b883-bfa43d63194f-20261211",
+      "rowSha256": "a72b5786366e1bd00dd35f33dd2d2591b8d13fc566508caac4919bbc8e95df35"
     },
     {
       "seatId": "seat_governor_ma_current",
@@ -1175,8 +1179,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ma-d90a06b9-0edf-4fda-a823-4247987244dc-20261206",
-      "rowSha256": "95e3d6164942d2396bdb2cc8df9602097533c7e059d1ae3056fba86805104b3d"
+      "sourceId": "openstates-executive-ma-d90a06b9-0edf-4fda-a823-4247987244dc-20261211",
+      "rowSha256": "bc5a6f5e8fb76c1e1ff0e5c5da711c948beeb24a6c08f7411b7fbbf4189e8ee1"
     },
     {
       "seatId": "seat_governor_md_current",
@@ -1225,8 +1229,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-md-a6a4f3ad-59c0-471c-8fd3-ea06a8e21a87-20261206",
-      "rowSha256": "4052633a61f0d1f590bb8ca3d5aa7d624821eed50faa6e9498c85d37e352ddf0"
+      "sourceId": "openstates-executive-md-a6a4f3ad-59c0-471c-8fd3-ea06a8e21a87-20261211",
+      "rowSha256": "d684b4dcae6f7b5ed2b1fd01235ac694863f0cb1b3c4e2e0131e4da5f1be48cb"
     },
     {
       "seatId": "seat_governor_me_current",
@@ -1275,8 +1279,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-me-3a068db0-d252-4bf9-929d-feb15cb84087-20261206",
-      "rowSha256": "25223f42b3a5769de8ba33c0fe80b0e8cb3b03822c8c0cd38f19058d96017341"
+      "sourceId": "openstates-executive-me-3a068db0-d252-4bf9-929d-feb15cb84087-20261211",
+      "rowSha256": "79bc15e4fca72e0be65015f3669e14f3d323271ec726ff3b56d7bee7c1b92446"
     },
     {
       "seatId": "seat_governor_mi_current",
@@ -1325,8 +1329,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-mi-9b425a88-36ae-439c-b2f9-8da167b9ff27-20261206",
-      "rowSha256": "8091f6a30f24242f3da78554ba323e008039b9427d05c2ef4f5e1ff33e712545"
+      "sourceId": "openstates-executive-mi-9b425a88-36ae-439c-b2f9-8da167b9ff27-20261211",
+      "rowSha256": "9e71b7a9dfe1c66f79a381372fd16b792bb8b0f92429bcd1f831958ac565f9a8"
     },
     {
       "seatId": "seat_governor_mn_current",
@@ -1375,8 +1379,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-mn-aba9f63e-b8ee-4515-acac-af7a63a4d1ec-20261206",
-      "rowSha256": "ddfb0bdc4905f1e04c809ef1360bbd97fc365101516119b9a1eb6857e49a8f03"
+      "sourceId": "openstates-executive-mn-aba9f63e-b8ee-4515-acac-af7a63a4d1ec-20261211",
+      "rowSha256": "3ee58413c23667f866bed0dce4c24e57d78866704dc65ffd18f8bb0cc1083ffe"
     },
     {
       "seatId": "seat_governor_mo_current",
@@ -1425,8 +1429,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-mo-b1263b48-7df4-443c-8a71-41abc892bd7e-20261206",
-      "rowSha256": "99992a48d4961c61c9f7884a5e57b746dc0007ccc2b0e4b3679d251b69810267"
+      "sourceId": "openstates-executive-mo-b1263b48-7df4-443c-8a71-41abc892bd7e-20261211",
+      "rowSha256": "a6778f7c137656ac462dedc53e1e88623b089523613b86f8dbcc8c5ca2b79588"
     },
     {
       "seatId": "seat_governor_ms_current",
@@ -1475,8 +1479,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ms-3c19275b-6e87-43fa-83fa-ced52c9119bf-20261206",
-      "rowSha256": "c1d6c53e73abe5037f8c77c0adb9e50b908045df72df2609a040e5d17c0c0284"
+      "sourceId": "openstates-executive-ms-3c19275b-6e87-43fa-83fa-ced52c9119bf-20261211",
+      "rowSha256": "89b3f686fc4bd8cdd50a2ebb4da83cd3a0fc467ca0f2ec5b7bcd071dbb2f929e"
     },
     {
       "seatId": "seat_governor_mt_current",
@@ -1525,8 +1529,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-mt-c40b88ef-ba7b-415f-a6d4-581bfecf0ea7-20261206",
-      "rowSha256": "90dbe857b92d40cf2fd0e84b353fd14a332ce01f2e6bb2b3189d4d7bd3610217"
+      "sourceId": "openstates-executive-mt-c40b88ef-ba7b-415f-a6d4-581bfecf0ea7-20261211",
+      "rowSha256": "d557427e2eb5588b61954fdd933c08451f54c7d26e4352a93773cf62ec770139"
     },
     {
       "seatId": "seat_governor_nc_current",
@@ -1575,8 +1579,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-nc-0a494878-c7fd-4a6a-8b82-3eb681e3fe6e-20261206",
-      "rowSha256": "b1b6c466ee0e05463c0e29520e78c7fdcea788a3b139b06ffe03a187e516a787"
+      "sourceId": "openstates-executive-nc-0a494878-c7fd-4a6a-8b82-3eb681e3fe6e-20261211",
+      "rowSha256": "430972fc4a1c364fda945c4544bb4de965c52a4528d419180e302d640d43c371"
     },
     {
       "seatId": "seat_governor_nd_current",
@@ -1625,8 +1629,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-nd-482e4b71-bc8b-4c9e-80a5-bc2c51e90aa0-20261206",
-      "rowSha256": "436952ffdffc9ad3d587d86166ae19a81d43216d0935e2834d479646a146cc30"
+      "sourceId": "openstates-executive-nd-482e4b71-bc8b-4c9e-80a5-bc2c51e90aa0-20261211",
+      "rowSha256": "db2e82b89394d9ad14dd2eea8f3c009653abc7ec178369963064304e53f112f8"
     },
     {
       "seatId": "seat_governor_ne_current",
@@ -1675,8 +1679,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ne-c67c3ac8-3260-44d7-b419-3d8210c4f0bd-20261206",
-      "rowSha256": "6c4c891f1fc290a5f36368c25957cd2e24635a50872d7705186eddaa4dcec523"
+      "sourceId": "openstates-executive-ne-c67c3ac8-3260-44d7-b419-3d8210c4f0bd-20261211",
+      "rowSha256": "763ed7652e6f0d94f49222c690877c9c50b6055d9b24c33e27d8f3ad339e7e5a"
     },
     {
       "seatId": "seat_governor_nh_current",
@@ -1725,8 +1729,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-nh-3eabef50-7d86-44cf-87db-8c549d2d21bd-20261206",
-      "rowSha256": "f155ff6732fc06335834b9b86b5900bea18a469addd4942154b0c064101dbb7b"
+      "sourceId": "openstates-executive-nh-3eabef50-7d86-44cf-87db-8c549d2d21bd-20261211",
+      "rowSha256": "72ccb98bec7ceaa48b63e88da01d341dacf3844b65de8c3f7f3473fba2be75aa"
     },
     {
       "seatId": "seat_governor_nj_current",
@@ -1775,8 +1779,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-nj-d0bf3dce-c5b7-4f9f-a4e2-9637582299ac-20261206",
-      "rowSha256": "ffdc52b07951be3b5df05ef24af3e6f91247c6c55d69275f94f25926b7064f9e"
+      "sourceId": "openstates-executive-nj-d0bf3dce-c5b7-4f9f-a4e2-9637582299ac-20261211",
+      "rowSha256": "abca1038789ed155b495899d91f341dbdf54a9fb0444c0e5ac7de652f9de01e7"
     },
     {
       "seatId": "seat_governor_nm_current",
@@ -1825,8 +1829,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-nm-cb607080-ff7b-48c8-acf4-0180e6e2f999-20261206",
-      "rowSha256": "77db43c1fb54675070e43b95ad05fb0fe5f428e6d12201bf7cae42d6740d88dd"
+      "sourceId": "openstates-executive-nm-cb607080-ff7b-48c8-acf4-0180e6e2f999-20261211",
+      "rowSha256": "0b6aeb0036f5909900fcf9988be837e0c45dcd3402847a13a6cdaadb64c51145"
     },
     {
       "seatId": "seat_governor_nv_current",
@@ -1875,8 +1879,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-nv-d2c166cc-f53f-491d-9c4a-6c3fc68274fe-20261206",
-      "rowSha256": "0bf3fb175c78eabeccf5889d8ee87bc0d9c2cfe74f42823d7fe10669bc0ec7e0"
+      "sourceId": "openstates-executive-nv-d2c166cc-f53f-491d-9c4a-6c3fc68274fe-20261211",
+      "rowSha256": "91be5344c83c929d5892ad81680032a824a5e278884deec2c3757d15e17ca382"
     },
     {
       "seatId": "seat_governor_ny_current",
@@ -1925,8 +1929,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ny-ccdd914d-9853-4fd2-9a80-ce6c962cdd18-20261206",
-      "rowSha256": "ff856013046407c3e8a4b4343a7b1aecce79b369edcadc8427e4e74ff516c671"
+      "sourceId": "openstates-executive-ny-ccdd914d-9853-4fd2-9a80-ce6c962cdd18-20261211",
+      "rowSha256": "d4aac40c1b6a9192afe0ba6ba4c2aef0e0aa59efcfa30fc767ca4b21d0d3d6a8"
     },
     {
       "seatId": "seat_governor_oh_current",
@@ -1975,8 +1979,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-oh-37478cd9-ed21-43f7-b2cc-578df43ad32d-20261206",
-      "rowSha256": "4e07db4275bca35baa1058f823494abd29e3d21625bbf18a1490639b126ad4c4"
+      "sourceId": "openstates-executive-oh-37478cd9-ed21-43f7-b2cc-578df43ad32d-20261211",
+      "rowSha256": "0d4e21acc3219b9774d5bfd93ef0658b608c116711c67b0497573919ca4a50c0"
     },
     {
       "seatId": "seat_governor_ok_current",
@@ -2025,8 +2029,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ok-b4b14ac3-5ee6-4404-a4fc-ec6ea805ac90-20261206",
-      "rowSha256": "1b19caccd2080aeabb82b934632e90962882b66d3e1024705df82cc5b00d25b8"
+      "sourceId": "openstates-executive-ok-b4b14ac3-5ee6-4404-a4fc-ec6ea805ac90-20261211",
+      "rowSha256": "6c99c1c7760d968120dfecbff9de05b796a63f8d8ff1084e252d914b7a28f391"
     },
     {
       "seatId": "seat_governor_or_current",
@@ -2075,8 +2079,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-or-c136922d-c34a-4b53-a56b-2201b139d469-20261206",
-      "rowSha256": "a5855c5b93dfd3c56df148de96dfe31f78165055a1241f091204edf7e170728d"
+      "sourceId": "openstates-executive-or-c136922d-c34a-4b53-a56b-2201b139d469-20261211",
+      "rowSha256": "2c6d216dcba2b27f7d9244aaaf428bac316c9de4a175c1159311f20938e3c6cd"
     },
     {
       "seatId": "seat_governor_pa_current",
@@ -2125,8 +2129,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-pa-ac7497c7-0a0d-495f-98ce-75dedbfeb0c7-20261206",
-      "rowSha256": "0f3cf4cdc0056ad634e73de1b9f8109b2ae3f6aa5481b21b59184ec6bfd3dcaf"
+      "sourceId": "openstates-executive-pa-ac7497c7-0a0d-495f-98ce-75dedbfeb0c7-20261211",
+      "rowSha256": "42d2e847f79b1d52654de8e18bcb36724f998994e36ec1807ac510390467de7d"
     },
     {
       "seatId": "seat_governor_ri_current",
@@ -2175,8 +2179,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-ri-7ca005d1-05b8-4ce2-80b4-04ff7acaa59e-20261206",
-      "rowSha256": "e68971b0413ce846c5c07aa2d1c47830e21ffabf3888b467b3663c4c0a6d8026"
+      "sourceId": "openstates-executive-ri-7ca005d1-05b8-4ce2-80b4-04ff7acaa59e-20261211",
+      "rowSha256": "1b632bcea00bd9be59c509c4bb06c1d3323b4c53460e340b673983346d9f7725"
     },
     {
       "seatId": "seat_governor_sc_current",
@@ -2225,8 +2229,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-sc-333130a9-ecba-4992-b223-d2af0c9f2a06-20261206",
-      "rowSha256": "c1c8e1726fb0a4abd7b1776b04fb53d2d41fa0e6cac9fab1d87605f6cbbb3798"
+      "sourceId": "openstates-executive-sc-333130a9-ecba-4992-b223-d2af0c9f2a06-20261211",
+      "rowSha256": "33aaff22e61917349163b68fad7a808b931084dfb9172ec27f54c6bea4a0a623"
     },
     {
       "seatId": "seat_governor_sd_current",
@@ -2275,8 +2279,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-sd-b41fff76-c4dd-4e5c-b7f5-c6480a6b1710-20261206",
-      "rowSha256": "06aaa9a5b80e8f970808f8ed022241359d1104e9511d6a8ee427c532bcf0aa83"
+      "sourceId": "openstates-executive-sd-b41fff76-c4dd-4e5c-b7f5-c6480a6b1710-20261211",
+      "rowSha256": "21863c809df977c6cfc3ef77ddd2b9497eb19fe55ddf52c83dc228f4075383f1"
     },
     {
       "seatId": "seat_governor_tn_current",
@@ -2325,8 +2329,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-tn-d94cf7a2-1ba6-46f2-bdbf-54ace20b8dfc-20261206",
-      "rowSha256": "f805a3bd1f36aa4a8254821906e8a03404f94cb9012aacb3858a277d0bef5eb6"
+      "sourceId": "openstates-executive-tn-d94cf7a2-1ba6-46f2-bdbf-54ace20b8dfc-20261211",
+      "rowSha256": "b22cc23cbf6ddd2650c881b1a41f56c4c0d49fdaeea52f8b461348f43de64eba"
     },
     {
       "seatId": "seat_governor_tx_current",
@@ -2375,8 +2379,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-tx-d73f10ee-69f2-4ca8-ac00-405c453a62d7-20261206",
-      "rowSha256": "08efdfafe2e7697ea8a8257442313757ba481db0bccd51c47043bf123311c727"
+      "sourceId": "openstates-executive-tx-d73f10ee-69f2-4ca8-ac00-405c453a62d7-20261211",
+      "rowSha256": "36d97b263e3a55728d3602a771f774ba9299ccfb6dc221a44a125dc818510178"
     },
     {
       "seatId": "seat_governor_ut_current",
@@ -2425,8 +2429,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-ut-52dd3ff2-e7a2-458e-b8f1-797fdab69e4a-20261206",
-      "rowSha256": "dc46c92f614e9f22105fa71398b011c5f65394b049204dccca3d83df26919821"
+      "sourceId": "openstates-executive-ut-52dd3ff2-e7a2-458e-b8f1-797fdab69e4a-20261211",
+      "rowSha256": "005df6dc89dae584486419bc20978f99c9f42b7354d2a9f69d113aec06f30ce4"
     },
     {
       "seatId": "seat_governor_va_current",
@@ -2475,8 +2479,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-va-30e93a95-5457-4263-96f9-2ea38017a253-20261206",
-      "rowSha256": "ba8a6c11cc1ea36091808cf98f60c9ea2de618d8e8bb9ea60de2e34c2b9752d0"
+      "sourceId": "openstates-executive-va-30e93a95-5457-4263-96f9-2ea38017a253-20261211",
+      "rowSha256": "3558bd82cd04196ab4c45d35960edca174ca28dde13f2b205a1ad2c9fa82a6c7"
     },
     {
       "seatId": "seat_governor_vt_current",
@@ -2525,8 +2529,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-vt-f3e613ff-3cd6-4b2c-b268-f6460d029f05-20261206",
-      "rowSha256": "f582f72b2ee1a4585fd5f01eabc0036b4bd422566000420ced904240420b16c0"
+      "sourceId": "openstates-executive-vt-f3e613ff-3cd6-4b2c-b268-f6460d029f05-20261211",
+      "rowSha256": "5b29aa729fca86f0862ca02174a99f7e2e71e341641d1ebf3d0aff671ec54b34"
     },
     {
       "seatId": "seat_governor_wa_current",
@@ -2575,8 +2579,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-wa-117499b6-79e9-4eaf-827d-59c0ed14b7c0-20261206",
-      "rowSha256": "36e16f899256631113986e5e473e306a97f719d3ebf0c9cfceca5aa2172bd263"
+      "sourceId": "openstates-executive-wa-117499b6-79e9-4eaf-827d-59c0ed14b7c0-20261211",
+      "rowSha256": "4cd0fb773968943183c6c2dd0d443d47e319a18b2b4f2d69c3ebc01df5c1b13c"
     },
     {
       "seatId": "seat_governor_wi_current",
@@ -2625,8 +2629,8 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "sourceId": "openstates-executive-wi-44ad52d1-4ba8-4ca2-b1e1-cda1621a0bc7-20261206",
-      "rowSha256": "b7d5cefa97b88f56e30cabec0c6e09a51d0841fc6834565399172a3ad74f343c"
+      "sourceId": "openstates-executive-wi-44ad52d1-4ba8-4ca2-b1e1-cda1621a0bc7-20261211",
+      "rowSha256": "128f9a4462318200e4c8352bb0197327d20c25f4889b19830959e70599d09b7c"
     },
     {
       "seatId": "seat_governor_wv_current",
@@ -2675,8 +2679,8 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-wv-cf5ab5dc-33c4-4d93-a810-f42cd6f98f5d-20261206",
-      "rowSha256": "95a8c3a5825ca04d43b67341501183cd40367441e20942e079b5f152ccdd9d3a"
+      "sourceId": "openstates-executive-wv-cf5ab5dc-33c4-4d93-a810-f42cd6f98f5d-20261211",
+      "rowSha256": "8cb5b3c537b052bb5e057abb6a3d3d33e6f9c0de69e4d64577972180ed1c66bb"
     },
     {
       "seatId": "seat_governor_wy_current",
@@ -2725,19 +2729,19 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "sourceId": "openstates-executive-wy-d832b435-0a83-49ba-abd8-6ce265eb52ef-20261206",
-      "rowSha256": "7f04a6f1a8362f9c63ba5a23336c33bde8896312d31232b24afede586ee4654a"
+      "sourceId": "openstates-executive-wy-d832b435-0a83-49ba-abd8-6ce265eb52ef-20261211",
+      "rowSha256": "f60f8923733a02832cb09fe9032fc0c0fc2161ad690bf03210da5e0f4931b3f2"
     }
   ],
   "summary": {
     "seats": 50,
-    "democraticCaucus": 24,
-    "republicanCaucus": 26,
-    "upIn2026": 36,
+    "democraticCaucus": 25,
+    "republicanCaucus": 25,
+    "upIn2026": 34,
     "stateContestationValues": 5,
     "democraticMaxScore": 81,
     "republicanMaxScore": 78
   },
-  "rowSetSha256": "1b42b5908b585fff4d08665b2f3c3c3f6e8a34ce2b2170b13d4978f8da75b790",
-  "packageSha256": "f5232a93b8ee82401f3246d680566ff1b6db43b9347fe2c7ec8dfefde48e87ae"
+  "rowSetSha256": "0211f063c0576a079b655f4c3c297f13bf30ea24417574c834a0bbbbf4382ead",
+  "packageSha256": "ed7eb64358bec3aa28a1cd3bac3eee53fed64d989870a8d59edde7e9f0f321b6"
 }

@@ -47,6 +47,8 @@ export interface StateGeneralContest {
   readonly democraticMarginPercentagePoints: number | null;
   readonly contested: boolean;
   readonly sourceId: string;
+  /** The winners a later official count names when this one does not decide: a ranked-choice final round or a runoff. */
+  readonly winners?: readonly string[];
   /** Present only for unofficial (election-night or pre-canvass) returns; absent means the certified canvass. */
   readonly resultStatus?: "unofficial";
   readonly contestSha256: string;
@@ -94,6 +96,11 @@ export interface RawGeneralContest {
   readonly electionKind?: "general" | "special_general";
   readonly seats?: number;
   readonly candidates: readonly Readonly<{ name: string; rawParty: string; party?: RosterParty; votes: number; writeIn?: boolean }>[];
+  /**
+   * The winners, by candidate name, when a later official count names them and this one does not decide: a
+   * ranked-choice final round or a runoff. The votes stay this count's, so the margin is still the first round's.
+   */
+  readonly winners?: readonly string[];
 }
 
 export interface StateGeneralSource {
@@ -199,8 +206,10 @@ function normalize(raw: RawGeneralContest, source: StateGeneralSource, stateCode
     stateCode, chamber: raw.chamber, district, districtKey: districtKey(district), position: raw.position ?? null, cycleYear: source.cycleYear,
     electionDate: raw.electionDate ?? source.electionDate, electionKind: raw.electionKind ?? "general", seats: raw.seats ?? 1,
     candidates, totalVotes, democraticVotes, republicanVotes, democraticMarginPercentagePoints: margin, contested, sourceId: source.id,
+    ...(raw.winners ? { winners: raw.winners } : {}),
     ...(source.resultStatus === "unofficial" ? { resultStatus: "unofficial" as const } : {}),
   };
+  if (raw.winners && (raw.winners.length !== unsigned.seats || raw.winners.some((winner) => !named.some((candidate) => candidate.name === winner)))) fail(`WINNERS_INVALID:${unsigned.contestId}`);
   return { ...unsigned, contestSha256: hash("dsa-seats:state-legislative-general-contest:v1", unsigned) };
 }
 

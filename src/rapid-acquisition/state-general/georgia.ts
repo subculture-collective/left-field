@@ -13,7 +13,12 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * Senate and 180 House districts. Contests on Gwinnett County's bilingual
  * ballot have a Spanish title after a slash ("State Senate - District 5/
  * Senador Estatal del Distrito 5"); the district is read from the English part.
+ *
+ * House District 151 went to a runoff on December 1, 2026. The runoff workbook
+ * only settles who won: its leader is recorded as that contest's winner, and
+ * the district's margin stays the November one.
  */
+const RUNOFF_2026 = "ga-2026-general-runoff-total-votes-workbook";
 const SOURCES: readonly StateGeneralSource[] = [
   {
     id: "ga-2024-general-total-votes-workbook",
@@ -30,6 +35,14 @@ const SOURCES: readonly StateGeneralSource[] = [
     cycleYear: 2026,
     electionDate: "2026-11-03",
     note: "Certified statewide totals for every contest; both chambers, 56 Senate and 180 House contests. House District 151 had no majority and went to the December 1, 2026 runoff, which this file does not carry.",
+  },
+  {
+    id: RUNOFF_2026,
+    url: "https://results.sos.ga.gov/cdn/results/09378a07-e6cf-4f66-be7c-ca4aa534f99a/Total%20Votes%20Results_2df9711a-a7d3-4430-b762-4d14b7388bc1.xlsx",
+    path: "data/source/rapid/state-general/ga/2026-general-runoff-total-votes.xlsx",
+    cycleYear: 2026,
+    electionDate: "2026-12-01",
+    note: "House District 151 runoff, December 1, 2026, official results. Names the winner of the November contest; its vote totals are not read.",
   },
 ];
 
@@ -68,6 +81,15 @@ export const GEORGIA_GENERAL: StateGeneralAdapter = {
   stateCode: "GA",
   authority: "Georgia Secretary of State, certified 2024 general election results",
   sources: SOURCES,
-  expectedContests: { "ga-2024-general-total-votes-workbook": 236, "ga-2026-general-total-votes-workbook": 236 },
-  parse: (bytes) => parse(bytes),
+  expectedContests: { "ga-2024-general-total-votes-workbook": 236, "ga-2026-general-total-votes-workbook": 236, [RUNOFF_2026]: 0 },
+  parse: (bytes, source, readSource) => {
+    if (source.id === RUNOFF_2026) return [];
+    const contests = parse(bytes);
+    if (source.cycleYear !== 2026) return contests;
+    const runoffs = new Map(parse(readSource(RUNOFF_2026)).map((contest) => [`${contest.chamber}|${contest.district}`, contest]));
+    return contests.map((contest) => {
+      const runoff = runoffs.get(`${contest.chamber}|${contest.district}`);
+      return runoff ? { ...contest, winners: [[...runoff.candidates].sort((left, right) => right.votes - left.votes)[0]!.name] } : contest;
+    });
+  },
 };
