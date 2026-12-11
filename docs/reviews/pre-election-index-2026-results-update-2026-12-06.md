@@ -2,7 +2,7 @@
 
 Written 2026-12-06. It reports where the 2026 results stand and how the frozen pre-election index, `priority-index-pre-election-2026-v1` (v1.17, package sha256 `a69ce67ac3bd6ab91d3d3b9b4abdd1638032a3ab721caf485a0c84c4f88f93ef`), did against them. It builds on `pre-election-index-primary-assessment-2026-11-06.md` and `pre-election-index-general-assessment-2026-12-04.md` and adds a fuller test of the Democratic-held routes, which score primary vulnerability.
 
-Inputs: `seat-outcome-ledger-v1` as corrected on 2026-12-07 (package `5a686a50dd858c675a866936e7047ef9ac5992558f93e3900762ebf332496f1b`, observed 2026-12-06), `state-primary-results-2026-v1` (package `927c83c9869836a6b2aa4754589b02a4daa10fefa9c6eef69748a99eb11d5392`) and `state-legislative-general-results-v1` (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`). `python3 -I scripts/assess-democratic-primaries-2026.py` reproduces every primary-route number below, and `python3 -I scripts/assess-state-legislative-general-2026.py` the state-legislative general numbers.
+Inputs: `seat-outcome-ledger-v1` as corrected on 2026-12-07 (package `5a686a50dd858c675a866936e7047ef9ac5992558f93e3900762ebf332496f1b`, observed 2026-12-06), `state-primary-results-2026-v1` (package `927c83c9869836a6b2aa4754589b02a4daa10fefa9c6eef69748a99eb11d5392`) and `state-legislative-general-results-v1` (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`). The endorsement counts under "Who won" (added 2026-12-11) read `primary-loss-endorsements-2026-v1` (package `e060bf51dc551716c1a9fc9adeef9159fb9d7f06e2ddcd916ed7fdc4e580b686`). `python3 -I scripts/assess-democratic-primaries-2026.py` reproduces every primary-route number below, and `python3 -I scripts/assess-state-legislative-general-2026.py` the state-legislative general numbers.
 
 **Correction, 2026-12-07.** The first version counted GA Senate 15 as a primary loss for Ed Harbison. He did not run in 2026; the "Edward D Harbison" on Georgia's ballot is his son ([NowGeorgia, May 2026](https://nowgeorgia.com/?p=395170)). The ledger now records the seat as an open seat Democrats held, and every primary-route figure below was rerun. Figures that changed: settled seats 2,239 to 2,238 and losses 56 to 55; after the leak, 2,118 seats and 51 losses, 1,921 of them state-legislative with 44 losses; at the 86 ceiling, 1,062 settled and 29 lost; the state-legislative score's AUC for losses 0.579 to 0.575, and the own-race margin's 0.618 to 0.611. No conclusion changed.
 
@@ -116,6 +116,34 @@ The pre-election snapshot was frozen on November 3, after every 2026 primary. Th
 
 The 7 federal and governor losses are listed in the November 6 assessment: NY-13 (83.8), NY-10 (79.5), CO-01 (74.6), TX-09 (72.4), CT-01 (68.1), TX-32 (64.6) and RI-Gov (30.2). That list is unchanged. One state-legislative loss on these routes was added after November 6: ND Senate 9 (Richard Marcellais, 61.2).
 
+### Who won: public endorsements
+
+Added 2026-12-11 (issue #82). For each loss, the project now records whether six organizations publicly endorsed the winner or the losing holder: Democratic Socialists of America (national and chapters), Working Families Party (national and state parties), Justice Democrats, Our Revolution, Sunrise Movement and Leaders We Deserve. The rules are in `docs/data/primary-loss-endorsements.md`.
+
+- **Endorsed:** the organization's page, or a news report attributing it, endorses, supports or recommends a vote for the person, before or in the primary.
+- **Listed only:** a roster or slate entry without that wording, or a voter-guide recommendation that the organization says is not an endorsement.
+- **Not found:** nothing on the pages searched for that person (listed in the package) or in a web search by name. That is not the same as "not endorsed", and it says nothing about the person's views.
+
+The table covers all 55 losses, including the four in the leaked states, because it describes who won, not how the score ranked them. Scores and ranks do not read this data.
+
+| Group | Score | Losses | Winner endorsed | Winner listed only | Holder endorsed or listed |
+|---|---|---|---|---|---|
+| House, Senate, governor | 70+ | 4 | 3 | 1 | 0 |
+| | 50–69.9 | 2 | 0 | 0 | 1 |
+| | under 50 | 1 | 0 | 0 | 0 |
+| State legislative | 70+ | 33 | 15 | 0 | 2 |
+| | 50–69.9 | 7 | 1 | 1 | 0 |
+| | under 50 | 8 | 2 | 1 | 0 |
+| All | | 55 | 21 | 3 | 3 |
+
+24 of the 55 losses went to a winner that a listed organization endorsed or listed. In the other 31, none of the six is on record backing the winner. A loss and a win by a candidate these organizations backed are therefore not the same thing. Scored 70 or more, 18 of 37 winners were endorsed and one more was listed. Below 70, 3 of 18 were endorsed and 2 listed.
+
+Three losing holders had such support:
+
+- John Larson (CT-01) was endorsed by Connecticut WFP.
+- Mandy Lindsay (CO House 42) was recommended by Denver DSA.
+- Gabby Salinas (TN House 96) was recommended by Memphis-Midsouth DSA.
+
 ## What to change
 
 1. **Freeze a pre-primary snapshot for 2028.** Keep the pre-general freeze, and add one before the first 2028 primaries (Texas and North Carolina vote in March). Without it, the primary route cannot be tested cleanly in states whose catalogs hold the new primary.
@@ -126,7 +154,7 @@ The 7 federal and governor losses are listed in the November 6 assessment: NY-13
 
 ## What this does not show
 
-- **Who won.** A loss counts the same whether the holder lost to a left challenger or to a more conservative Democrat. Telling them apart needs challenger data the project does not retain.
+- **Who won, beyond endorsements.** The endorsement records above say whether six organizations backed the winner. They do not say what the winner or the holder believes, and a missing record is not evidence of anything.
 - **One cycle.** 51 losses in all, 7 of them federal. One federal seat moves the top band by about three points.
 - **Missing primaries.** 143 seats in the 70+ band have no retained primary; most are in New Hampshire, Arizona and Michigan, whose official hosts refuse this project's network.
 - **Contested primaries.** Some states leave unopposed primaries off the ballot, so which seats count as settled varies by state.
