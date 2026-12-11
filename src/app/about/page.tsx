@@ -93,12 +93,14 @@ export default function About() {
               There are no accounts, no advertising, and no third-party
               scripts. The site does not profile voters.
             </dd>
-            <dt>Page-view counts</dt>
+            <dt>Visit records</dt>
             <dd>
-              The edge adds a self-hosted Umami counter served from this
-              domain. It records the page path and the referring site, not the
-              query string, and stays off when a browser sends Do Not Track or
-              Global Privacy Control.
+              The edge adds Rybbit, a self-hosted tracker served from this
+              domain. It records page addresses, the referring site, IP
+              address and approximate location, browser and device, clicks,
+              copied text, and page speed and errors. It records visits even
+              when a browser sends Do Not Track or Global Privacy Control, but
+              nothing on the address lookup and corrections pages.
             </dd>
             <dt>Address lookup</dt>
             <dd>
