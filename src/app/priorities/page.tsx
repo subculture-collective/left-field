@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Shell, fmtCount, fmtDate } from "@/components/presentational";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
-import { DEFAULT_MINIMUM_INPUTS, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
+import { DEFAULT_MINIMUM_INPUTS, lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/", "Election seat research", "Ranked research profiles for U.S. House and Senate seats, governorships, and state-legislative seats, with the evidence behind each score.");
@@ -197,7 +197,7 @@ export default async function Priorities({ searchParams }: Props) {
                     {standing.tiedWith > 1 && <small>Tie of {fmtCount(standing.tiedWith)}</small>}
                   </div>
                   <div>
-                    <span className="priority-seat">{row.districtLabel}{row.openSeatSignal ? " · open seat" : ""}{row.noDemocratFiled ? " · no Democrat filed" : ""}</span>
+                    <span className="priority-seat">{row.districtLabel}{row.openSeatSignal ? " · open seat" : ""}{row.noDemocratFiled ? " · no Democrat filed" : ""}{lacksPrimaryEvidence(row) ? " · no primary evidence" : ""}</span>
                     <h2>
                       <Link href={`/priorities/${row.seatCycleId}`}>{row.officialHouseName}</Link>
                     </h2>

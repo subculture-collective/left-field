@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PublicPriorityBrief } from "./house-priority-index";
-import { measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "./priority-index-view";
+import { lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "./priority-index-view";
 
 const brief = (seatCycleId: string, score: number, drivers: readonly (number | null)[] = [score]): PublicPriorityBrief => ({
   seatCycleId,
@@ -11,6 +11,17 @@ const brief = (seatCycleId: string, score: number, drivers: readonly (number | n
 describe("priority index view", () => {
   it("counts only inputs that carry a value, including a measured zero", () => {
     expect(measuredInputs(brief("a", 50, [100, 0, null, null]))).toBe(2);
+  });
+
+  it("marks only state-legislative seats whose primary feasibility has no value", () => {
+    const seat = (chamber: string, feasibility: number | null, key = "primary_feasibility") => ({
+      chamber, scoreDrivers: [{ key: "blue_baseline", score: 100 }, { key, score: feasibility }],
+    }) as unknown as PublicPriorityBrief;
+    expect(lacksPrimaryEvidence(seat("state_house", null))).toBe(true);
+    expect(lacksPrimaryEvidence(seat("state_senate", null))).toBe(true);
+    expect(lacksPrimaryEvidence(seat("state_house", 0))).toBe(false);
+    expect(lacksPrimaryEvidence(seat("house", null))).toBe(false);
+    expect(lacksPrimaryEvidence(seat("state_house", null, "local_context"))).toBe(false);
   });
 
   it("gives tied scores the rank of the first tied seat", () => {

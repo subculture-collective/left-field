@@ -34,7 +34,7 @@ function drivers(row: StateLegislativeScoreV01Row): PriorityDriver[] {
         : `The holder could not be matched to a named candidate in the latest retained Democratic primary, ${alone}`
       : `In the ${row.primaryEvidenceCycleYear ?? "latest retained"} Democratic primary the holder took ${(100 - row.primaryFeasibility).toFixed(1)}% of named-candidate votes; feasibility is 100 minus that share.`;
     return [
-      { key: "blue_baseline", label: "Blue baseline", score: row.blueBaseline, coverage: 1, inferred: false, explanation: `${baseline} The baseline is 0 at a 5-point Democratic margin and 100 at 30 points.` },
+      { key: "blue_baseline", label: "Blue baseline", score: row.blueBaseline, coverage: 1, inferred: false, explanation: `${baseline} The baseline is 0 at a 5-point Democratic margin, 90 at 27.5 points and 100 at 100 points, an uncontested race.` },
       { key: "primary_feasibility", label: "Primary feasibility", score: row.primaryFeasibility, coverage: row.primaryFeasibility === null ? 0 : 1, inferred: false, explanation: feasibility },
       { key: "incumbent_alignment_gap", label: "Incumbent alignment gap", score: null, coverage: 0, inferred: false, explanation: "The retained alignment trackers cover Congress only, so the weight is omitted." },
       { key: "cash_vulnerability", label: "Cash vulnerability", score: null, coverage: 0, inferred: false, explanation: "State campaign-finance filings are not retained, so the weight is omitted." },

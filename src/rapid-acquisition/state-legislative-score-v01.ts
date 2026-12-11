@@ -75,6 +75,16 @@ const PRIMARY_CYCLE = 2026;
  */
 export const SWING_SCENARIOS = [-12.8, -8, -4, 0, 4, 8, 12.8] as const;
 
+/**
+ * The Democratic route's blue baseline from the own-race margin. It rises 4 points per point of margin from D+5 to
+ * 90 at D+27.5, as the shared curve does, then evenly to 100 at D+100, an uncontested race. The shared curve
+ * reaches 100 at D+30, so every seat above that without a primary value tied at the route's ceiling of 86. In the
+ * 2026 primaries the margin kept ordering which holders lost above D+30, and replaying v1.17 with this curve moved
+ * the score's AUC for losses from 0.576 to 0.601 (docs/reviews/priority-index-release-v1.25-2026-12-11.md).
+ */
+export const ownRaceBlueBaselineScore = (margin: number): number =>
+  one(Math.max(0, Math.min(4 * (margin - 5), 90 + ((Math.min(margin, 100) - 27.5) * 10) / 72.5)));
+
 export interface StateLegislativeScoreV01Row {
   readonly seatId: string;
   readonly seatLabel: string;
@@ -133,6 +143,7 @@ export interface StateLegislativeScoreV01Projection {
     nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general";
     omitted: "finance_alignment_local_context";
     primaryEvidence: "holder_2026_democratic_primary_first_round_else_roster_catalog_primary";
+    blueBaseline: "own_race_margin_4_per_point_from_d5_to_90_at_d27_5_then_even_to_100_at_d100";
     winnerInference: false;
   }>;
   readonly parents: readonly Readonly<{ id: string; packageSha256: string | null }>[];
@@ -349,7 +360,7 @@ export function buildStateLegislativeScoreV01Projection(
     const noDemocratFiled = caucus === "Republican" && nextElectionYear === PRIMARY_CYCLE
       && democraticFiling(filings, { stateCode: seat.stateCode, office: seat.chamber === "lower" ? "state_lower" : seat.chamber === "upper" ? "state_upper" : "state_unicameral", district: seat.districtKey }) === "no_democrat_filed";
     const stateContestation = caucus === "Republican" ? contestation.get(seat.stateCode) ?? null : null;
-    const scored = scoreSeat({ caucus, presidentialDemocraticMargin2024: contest.democraticMarginPercentagePoints, primaryFeasibility: caucus === "Democratic" ? evidence.primaryFeasibility : null, alignmentGap: null, cashOnHand: null, localContext: null, stateContestation });
+    const scored = scoreSeat({ caucus, presidentialDemocraticMargin2024: contest.democraticMarginPercentagePoints, primaryFeasibility: caucus === "Democratic" ? evidence.primaryFeasibility : null, alignmentGap: null, cashOnHand: null, localContext: null, stateContestation, ...(caucus === "Democratic" ? { blueBaseline: ownRaceBlueBaselineScore(contest.democraticMarginPercentagePoints) } : {}) });
     const unsigned = {
       ...base, caucus, status: "scored" as const, ...identity(contest, caucus),
       baselineContestId: contest.contestId, baselineCycleYear: contest.cycleYear, baselineElectionDate: contest.electionDate, baselineContested: contest.contested, baselineSeats: contest.seats,
@@ -387,7 +398,7 @@ export function buildStateLegislativeScoreV01Projection(
   };
   const unsigned = {
     schema: "state-legislative-score-v01-projection-v1" as const, version: 1 as const,
-    methodology: { status: "active" as const, roster: "openstates_people_current_csv_cc0" as const, baseline: "own_race_general_election_democratic_margin_from_official_state_returns" as const, baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term" as const, nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general" as const, omitted: "finance_alignment_local_context" as const, primaryEvidence: "holder_2026_democratic_primary_first_round_else_roster_catalog_primary" as const, winnerInference: false as const },
+    methodology: { status: "active" as const, roster: "openstates_people_current_csv_cc0" as const, baseline: "own_race_general_election_democratic_margin_from_official_state_returns" as const, baselineSelection: "latest_retained_general_contest_for_the_chamber_and_district_from_the_seats_current_term" as const, nextElection: "baseline_cycle_year_plus_chamber_term_length_less_two_after_a_special_general" as const, omitted: "finance_alignment_local_context" as const, primaryEvidence: "holder_2026_democratic_primary_first_round_else_roster_catalog_primary" as const, blueBaseline: "own_race_margin_4_per_point_from_d5_to_90_at_d27_5_then_even_to_100_at_d100" as const, winnerInference: false as const },
     parents: [{ id: STATE_LEGISLATIVE_ROSTER.id, packageSha256: roster.packageSha256 }, { id: STATE_LEGISLATIVE_GENERAL_RESULTS.id, packageSha256: general.packageSha256 }, { id: STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, packageSha256: context.packageSha256 }, { id: STATE_PRIMARY_RESULTS_2026.id, packageSha256: primaries.packageSha256 }, { id: REFRESH_INPUTS.id, packageSha256: null }],
     sourceIds: STATE_LEGISLATIVE_SCORE_V01.parentIds(), coveredStates: [...covered].sort(), rows, summary,
     rowSetSha256: hash("dsa-seats:state-legislative-score-v01-row-set:v1", rows),
