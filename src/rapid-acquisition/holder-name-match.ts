@@ -40,18 +40,19 @@ const NICKNAMES: readonly (readonly string[])[] = [
   ["william", "bill", "billy", "will", "willie"], ["robert", "bob", "bobby", "rob", "robbie", "bert"], ["richard", "dick", "rick", "ricky", "rich", "richie"],
   ["michael", "mike", "mickey"], ["thomas", "tom", "tommy"], ["james", "jim", "jimmy", "jamie"], ["joseph", "joe", "joey"], ["john", "jack", "johnny"],
   ["charles", "chuck", "charlie", "chip"], ["david", "dave", "davey"], ["daniel", "danny"], ["edward", "ed", "eddie", "ted", "ned"], ["theodore", "ted", "teddy"],
-  ["anthony", "tony"], ["andrew", "andy", "drew"], ["stephen", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["gerald", "jerry"],
+  ["anthony", "tony"], ["antonio", "tony"], ["andrew", "andy", "drew", "dru"], ["andres", "andy"], ["arnold", "arnie"], ["arthur", "art", "artie"], ["gerard", "gerry"], ["stephen", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["gerald", "jerry"],
   ["terrence", "terry"], ["terence", "terry"], ["ronald", "ronnie"], ["donald", "donnie"], ["nicholas", "nick", "nicky"], ["patrick", "pat"], ["peter", "pete"],
   ["alexander", "alex", "al"], ["albert", "al", "bert"], ["alfred", "al", "fred"], ["henry", "hank", "harry"], ["harold", "hal", "harry"], ["frederick", "fred", "freddie"],
   ["francis", "frank"], ["franklin", "frank"], ["jonathan", "jon"], ["nathaniel", "nate", "nat"], ["nathan", "nate"], ["gabriel", "gabe"], ["jacob", "jake"],
   ["randall", "randy"], ["randolph", "randy"], ["leonard", "len", "lenny"], ["luis", "lou"], ["eugene", "gene"], ["zachary", "zach"], ["phillip", "phil"],
   ["benjamin", "ben", "benny"], ["samuel", "sam", "sammy"], ["matthew", "matt"], ["timothy", "tim", "timmy"], ["christopher", "chris"], ["kenneth", "ken", "kenny"],
   ["elizabeth", "liz", "beth", "betsy", "betty", "lisa", "libby", "eliza"], ["elisabeth", "liz", "lisa", "beth"], ["margaret", "peggy", "maggie", "meg", "marge"],
-  ["patricia", "patty", "pat", "trish", "tricia"], ["rebecca", "becky", "becca"], ["deborah", "debbie", "deb"], ["debra", "debbie", "deb"],
+  ["patricia", "patty", "pattie", "pat", "trish", "tricia"], ["rebecca", "becky", "becca"], ["deborah", "debbie", "deb"], ["debra", "debbie", "deb"],
   ["katherine", "kate", "katie", "kathy", "kat"], ["catherine", "cathy", "kate", "katie"], ["kathryn", "kate", "katie", "kathy"], ["kathleen", "kathy", "katie", "kate"],
   ["christine", "chris", "tina", "christy"], ["christina", "chris", "tina", "christy"], ["jennifer", "jen", "jenny"], ["jacqueline", "jackie"], ["susan", "sue", "susie"],
   ["suzanne", "sue", "suzy"], ["nicole", "nikki"], ["victoria", "vicky", "tori"], ["cynthia", "cindy"], ["virginia", "ginny"], ["dorothy", "dottie", "dot"],
   ["abigail", "abby"], ["judith", "judy"], ["martin", "marty"], ["anissa", "nissa"], ["nelida", "nellie", "nelly"], ["gwendolyn", "gwen"], ["roberta", "bobbie"],
+  ["anne", "annie"], ["cassandra", "cas"], ["jacquelyn", "jackie"], ["jasper", "jaz"], ["julia", "julie"], ["leonidas", "lou"], ["matthea", "mattie"], ["melissa", "missy"],
 ];
 /**
  * Ballot names that match a holder by the rules below but are a different person, keyed by roster person id.
@@ -63,12 +64,34 @@ export const KNOWN_NAMESAKES: Readonly<Record<string, readonly Readonly<{ name: 
     source: "https://nowgeorgia.com/?p=395170",
     note: "Ed Harbison (Georgia Senate 15) did not seek re-election in 2026; his son Edward ran in the May 19 Democratic primary and lost to Teddy Reese.",
   }],
+  "ocd-person/498eadb3-9999-4055-9358-84ccfe64f788": ["Harmony Tomaszewski", "Tomaszewski, Harmony"].map((name) => ({ name, source: "https://alaskabeacon.com/voter-guides/contests/2026-house-district-34/", note: "Alaska House 34: the candidate is Harmony Tomaszewski; the holder is Frank Tomaszewski." })),
+  "ocd-person/de8a5959-6572-44a9-bea5-ed73c27dd0ce": [{ name: "Janet Weninger", source: "https://www.kjzz.org/elections/2026-10-06/2026-arizona-house-13th-legislative-district-race-the-candidates-elex", note: "Arizona House 13: the candidate is Janet Weninger; the holder is Jeff Weninger." }],
+  "ocd-person/ad18dba4-9247-4542-95b1-2ccef815dbc7": [{ name: "Josh Clark", source: "https://ballotpedia.org/Josh_Clark_(Georgia)", note: "Georgia House 100: the candidate is Josh Clark; the holder, David Clark, ran for lieutenant governor." }],
+  "ocd-person/6daed22d-40c3-492c-948a-d3de94499e53": [{ name: "Paula Newell Ellis", source: "https://votesmart.org/candidate/biography/140713", note: "Kansas House 47: the candidate is Paula Newell Ellis; the holder is Ronald Ellis." }],
+  "ocd-person/fff43ce1-d209-4556-ba74-32f9ba46d3c0": [{ name: "Brenden J. Kelley", source: "https://themissouritimes.com/press-release-brenden-kelley-announces-campaign-for-state-representative/", note: "Missouri House 127: the candidate is Brenden Kelley; the holder is Ann Kelley." }],
+  "ocd-person/06e17e6f-a17c-4654-9ead-d0aa98a95110": [{ name: "Maryellen Murphy", source: "https://callnewspapers.com/maryellen-murphy-announces-candidacy-for-missouris-94th-house-district-seat/", note: "Missouri House 94: the candidate is Maryellen Murphy; the holder is Jim Murphy." }],
+  "ocd-person/637f0db7-9c93-478e-904b-a36d0a2a67b1": [{ name: "Lona R Running Wolf", source: "https://nativenews.jour.umt.edu/projects/2026-urban/", note: "Montana House 16: the candidate is Lona Running Wolf; the holder is Tyson Running Wolf." }],
+  "ocd-person/51c3b0b8-ee51-48bb-8b83-b50ea6f670ec": [{ name: "Joe Cohenour", source: "https://projects.montanafreepress.org/election-guide-2026/legislative-candidates-by-district/", note: "Montana House 83: the candidate is Joe Cohenour; the holder is Jill Cohenour." }],
+  "ocd-person/5b8b4c48-b09c-4669-a145-c733ae32e293": [{ name: "Michael R. Morgan", source: "https://vtdigger.org/2026-general-election-guide/chittenden-county/", note: "Vermont Grand Isle-Chittenden: the candidate is Michael Morgan, who holds the district's other seat; this seat's holder is Leland Morgan." }],
+  "ocd-person/81ee4925-031e-4d85-b35b-6561eefa9d24": [{ name: "Aida Nielsen", source: "https://legislature.vermont.gov/people/single/2026/40428", note: "Vermont Rutland-9: the candidate is Aida Nielsen; the holder is Todd Nielsen." }],
 };
 
-/** The holder's known namesakes, ready to add to a `HolderName`. */
-export const namesakesOf = (personId: string): Pick<HolderName, "namesakes"> => {
-  const known = KNOWN_NAMESAKES[personId];
-  return known ? { namesakes: known.map((entry) => entry.name) } : {};
+/**
+ * Given names a ballot prints for a holder whose roster keeps a different one, keyed by roster person id. Each is
+ * one person's own name, not a nickname others share, and cites the source that gives both.
+ */
+export const KNOWN_GIVEN_NAMES: Readonly<Record<string, Readonly<{ name: string; source: string; note: string }>>> = {
+  "ocd-person/e783687f-ea0d-480a-a1ff-3072f491fb44": { name: "Aaron", source: "https://house.mn.gov/members/Profile/15641", note: "Minnesota House 26A: the roster has Ripper Repinski; the ballot printed Aaron Repinski." },
+  "ocd-person/58b31138-e0a5-41ae-bd2f-5713e6c0cc0c": { name: "Nate", source: "https://en.wikipedia.org/wiki/Nate_Gustafson", note: "Wisconsin Assembly 55: the roster has Gus Gustafson; the ballot printed Nate Gustafson." },
+  "ocd-person/6cb1ca03-2ea8-4ee8-9ecb-faa37f4c5966": { name: "Arthur", source: "https://rilegislature.gov/representatives/corvese/Pages/Biography.aspx", note: "Rhode Island House 55: the roster has Doc Corvese; the ballot printed Arthur J. Corvese." },
+  "ocd-person/85b2ef21-1f02-4d9e-9f74-a40a2e942f7c": { name: "John", source: "https://en.wikipedia.org/wiki/John_Edwards_(Rhode_Island_politician)", note: "Rhode Island House 70: the roster has Jay Edwards; the ballot printed John G. Edwards." },
+  "ocd-person/bd417e77-81d9-4e60-8b2a-b940da10bc37": { name: "Harold", source: "https://ballotpedia.org/Harold_Stewart", note: "Maine Senate 2: the roster has Trey Stewart; the ballot printed Harold L. Stewart III." },
+};
+
+/** What is known about one holder's ballot names beyond the roster, ready to add to a `HolderName`. */
+export const knownNamesOf = (personId: string): Pick<HolderName, "namesakes" | "nickname"> => {
+  const namesakes = KNOWN_NAMESAKES[personId], given = KNOWN_GIVEN_NAMES[personId];
+  return { ...(given ? { nickname: given.name } : {}), ...(namesakes ? { namesakes: namesakes.map((entry) => entry.name) } : {}) };
 };
 const isNamesake = (holder: HolderName, candidateName: string): boolean =>
   holder.namesakes?.some((name) => normalizeName(name) === normalizeName(candidateName.replace(/\((?:I|i)\)|\*/g, " "))) ?? false;

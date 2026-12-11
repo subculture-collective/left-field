@@ -1,7 +1,7 @@
 {
   "schema": "state-legislative-roster-v1",
   "version": 1,
-  "snapshotDate": "2026-12-06",
+  "snapshotDate": "2026-12-11",
   "methodology": {
     "source": "openstates_people_current_csv_cc0",
     "identityGate": "exact_normalized_given_and_family_name_in_latest_retained_democratic_primary",
@@ -23,57 +23,57 @@
     "rapid-kentucky-state-legislative-primary-results-v1",
     "rapid-ohio-state-legislative-democratic-primary-results-v1",
     "rapid-tennessee-state-legislative-primary-results-v1",
-    "openstates-people-ak-20261206",
-    "openstates-people-al-20261206",
-    "openstates-people-ar-20261206",
-    "openstates-people-az-20261206",
-    "openstates-people-ca-20261206",
-    "openstates-people-co-20261206",
-    "openstates-people-ct-20261206",
-    "openstates-people-dc-20261206",
-    "openstates-people-de-20261206",
-    "openstates-people-fl-20261206",
-    "openstates-people-ga-20261206",
-    "openstates-people-hi-20261206",
-    "openstates-people-ia-20261206",
-    "openstates-people-id-20261206",
-    "openstates-people-il-20261206",
-    "openstates-people-in-20261206",
-    "openstates-people-ks-20261206",
-    "openstates-people-ky-20261206",
-    "openstates-people-la-20261206",
-    "openstates-people-ma-20261206",
-    "openstates-people-md-20261206",
-    "openstates-people-me-20261206",
-    "openstates-people-mi-20261206",
-    "openstates-people-mn-20261206",
-    "openstates-people-mo-20261206",
-    "openstates-people-ms-20261206",
-    "openstates-people-mt-20261206",
-    "openstates-people-nc-20261206",
-    "openstates-people-nd-20261206",
-    "openstates-people-ne-20261206",
-    "openstates-people-nh-20261206",
-    "openstates-people-nj-20261206",
-    "openstates-people-nm-20261206",
-    "openstates-people-nv-20261206",
-    "openstates-people-ny-20261206",
-    "openstates-people-oh-20261206",
-    "openstates-people-ok-20261206",
-    "openstates-people-or-20261206",
-    "openstates-people-pa-20261206",
-    "openstates-people-ri-20261206",
-    "openstates-people-sc-20261206",
-    "openstates-people-sd-20261206",
-    "openstates-people-tn-20261206",
-    "openstates-people-tx-20261206",
-    "openstates-people-ut-20261206",
-    "openstates-people-va-20261206",
-    "openstates-people-vt-20261206",
-    "openstates-people-wa-20261206",
-    "openstates-people-wi-20261206",
-    "openstates-people-wv-20261206",
-    "openstates-people-wy-20261206"
+    "openstates-people-ak-20261211",
+    "openstates-people-al-20261211",
+    "openstates-people-ar-20261211",
+    "openstates-people-az-20261211",
+    "openstates-people-ca-20261211",
+    "openstates-people-co-20261211",
+    "openstates-people-ct-20261211",
+    "openstates-people-dc-20261211",
+    "openstates-people-de-20261211",
+    "openstates-people-fl-20261211",
+    "openstates-people-ga-20261211",
+    "openstates-people-hi-20261211",
+    "openstates-people-ia-20261211",
+    "openstates-people-id-20261211",
+    "openstates-people-il-20261211",
+    "openstates-people-in-20261211",
+    "openstates-people-ks-20261211",
+    "openstates-people-ky-20261211",
+    "openstates-people-la-20261211",
+    "openstates-people-ma-20261211",
+    "openstates-people-md-20261211",
+    "openstates-people-me-20261211",
+    "openstates-people-mi-20261211",
+    "openstates-people-mn-20261211",
+    "openstates-people-mo-20261211",
+    "openstates-people-ms-20261211",
+    "openstates-people-mt-20261211",
+    "openstates-people-nc-20261211",
+    "openstates-people-nd-20261211",
+    "openstates-people-ne-20261211",
+    "openstates-people-nh-20261211",
+    "openstates-people-nj-20261211",
+    "openstates-people-nm-20261211",
+    "openstates-people-nv-20261211",
+    "openstates-people-ny-20261211",
+    "openstates-people-oh-20261211",
+    "openstates-people-ok-20261211",
+    "openstates-people-or-20261211",
+    "openstates-people-pa-20261211",
+    "openstates-people-ri-20261211",
+    "openstates-people-sc-20261211",
+    "openstates-people-sd-20261211",
+    "openstates-people-tn-20261211",
+    "openstates-people-tx-20261211",
+    "openstates-people-ut-20261211",
+    "openstates-people-va-20261211",
+    "openstates-people-vt-20261211",
+    "openstates-people-wa-20261211",
+    "openstates-people-wi-20261211",
+    "openstates-people-wv-20261211",
+    "openstates-people-wy-20261211"
   ],
   "rows": [
     {
@@ -142069,10 +142069,10 @@
       "district": "100",
       "districtKey": "100",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/fd5d0580-766c-482c-a12f-e4689e0bcf30",
-      "name": "Bryan Cutler",
-      "givenName": "Bryan",
-      "familyName": "Cutler",
+      "openStatesId": "ocd-person/01d50576-8ff0-4a80-9fdd-ab5adf46a6af",
+      "name": "Dave Nissley",
+      "givenName": "Dave",
+      "familyName": "Nissley",
       "party": "Republican",
       "rawParty": "Republican",
       "primaryEvidence": {
@@ -142086,7 +142086,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "5d62f15dcb9310edb413f179bbefc8a62eab97780ae70acdf71e92f224f83337"
+      "rowSha256": "cbbcd4ee7f475577b914a66abfb0d46f610da0870617fa3f58d648dfef55678d"
     },
     {
       "seatId": "seat_state_pa_lower_101_1",
@@ -142615,12 +142615,12 @@
       "district": "12",
       "districtKey": "12",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/f619eb4d-d296-46b9-af60-12f33d90e6e0",
-      "name": "Brandon Dukes",
-      "givenName": "Brandon",
-      "familyName": "Dukes",
-      "party": "Democratic",
-      "rawParty": "Democratic",
+      "openStatesId": "ocd-person/327f6705-9250-4f8c-aa01-0c7bea0c3970",
+      "name": "Scott Timko",
+      "givenName": "Scott",
+      "familyName": "Timko",
+      "party": "Republican",
+      "rawParty": "Republican",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -142632,7 +142632,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "0621a4cc44c65cede5dd5b18f91123c8a025291d28fd5185cfa62e864f346667"
+      "rowSha256": "fd8608d2a2e4a2c3da78dcc7d415805d59d3968de2f5381ddf899a928fb41145"
     },
     {
       "seatId": "seat_state_pa_lower_120_1",
@@ -142667,10 +142667,10 @@
       "district": "121",
       "districtKey": "121",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/c1cb6f95-37c8-4e25-802e-80387e70ad74",
-      "name": "Eddie Pashinski",
-      "givenName": "Eddie",
-      "familyName": "Pashinski",
+      "openStatesId": "ocd-person/d9bb5305-10fa-427a-92ba-2ceeb2f1d7dc",
+      "name": "Jessica McClay",
+      "givenName": "Jessica",
+      "familyName": "McClay",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -142684,7 +142684,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "1cc20194aa656aed22594662b9b3a161dba00e4c0a37ed42647ad91a5f68ad55"
+      "rowSha256": "b12c44610a8ef66d7b841dd53a7fe67b0a400f2317259ae2e5a97ee88052492a"
     },
     {
       "seatId": "seat_state_pa_lower_122_1",
@@ -142901,12 +142901,12 @@
       "district": "13",
       "districtKey": "13",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/8c1966e4-80f4-4a98-bf55-b1de0b9705b3",
-      "name": "John Lawrence",
-      "givenName": "John",
-      "familyName": "Lawrence",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/0120322d-c73e-43a8-beda-9bc0439ecb08",
+      "name": "Madelyn Alvarino",
+      "givenName": "Madelyn",
+      "familyName": "Alvarino",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -142918,7 +142918,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "a2c6b60802e0dd268f0115128da3e5534e8c6bcffe8e091bc01ac136afacc60d"
+      "rowSha256": "74c39edc07ab7b2e72aece0985afe436d29381eb45a8a74fb29894e66e679c09"
     },
     {
       "seatId": "seat_state_pa_lower_130_1",
@@ -142927,10 +142927,10 @@
       "district": "130",
       "districtKey": "130",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/fb4a0115-dd63-4e25-8d36-0ea6afc55faf",
-      "name": "David Maloney",
-      "givenName": "David",
-      "familyName": "Maloney",
+      "openStatesId": "ocd-person/7da79e00-1a0d-4ea4-aadc-bff4a72ec0f6",
+      "name": "Melissa Brewer",
+      "givenName": "Melissa",
+      "familyName": "Brewer",
       "party": "Republican",
       "rawParty": "Republican",
       "primaryEvidence": {
@@ -142944,7 +142944,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "4819f4b0fee7de8dc6c5a955b7c6fb61d0d4c5fa095d1d494b3d4e149ee82b35"
+      "rowSha256": "f7b50657cc46264dd0829497697f01f70334e596802135de9d6d7b80a475c8a1"
     },
     {
       "seatId": "seat_state_pa_lower_131_1",
@@ -142953,12 +142953,12 @@
       "district": "131",
       "districtKey": "131",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/b4559406-2139-4c7c-9ce9-7a2a604a8a95",
-      "name": "Milou Mackenzie",
-      "givenName": "Milou",
-      "familyName": "Mackenzie",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/63af6c8c-2104-4a0b-b27d-f659cf69d968",
+      "name": "Meriam Sabih",
+      "givenName": "Meriam",
+      "familyName": "Sabih",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -142970,7 +142970,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "9a5eea86f79205612927ba1833bfa2a8c0fe8f59959a2bb9c16a13a41bde3ece"
+      "rowSha256": "0eb477591f78cc3cfc7daf1b4deba73c18402a5cb643bcf1752ee8470b82941e"
     },
     {
       "seatId": "seat_state_pa_lower_132_1",
@@ -143109,12 +143109,12 @@
       "district": "137",
       "districtKey": "137",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/0e873ea0-c8a2-4fbb-a408-de0c5bd36de9",
-      "name": "Joe Emrick",
-      "givenName": "Joe",
-      "familyName": "Emrick",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/0a07af41-7b3a-4a1b-ad9a-9a2fd42d8e1b",
+      "name": "Jeff Warren",
+      "givenName": "Jeff",
+      "familyName": "Warren",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -143126,7 +143126,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "fd1832bb420104cee5cba8dffba63c36fb1eabdb63c63fa4c7bb592c36aed03b"
+      "rowSha256": "4a30f24157c1572112af8051a1c7e16e77a179e3360f9a6d4e2b095c689a8e38"
     },
     {
       "seatId": "seat_state_pa_lower_138_1",
@@ -143265,12 +143265,12 @@
       "district": "142",
       "districtKey": "142",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/b1beaa5c-93d2-479e-9408-47c7687cd212",
-      "name": "Joe Hogan",
-      "givenName": "Joe",
-      "familyName": "Hogan",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/df6fc854-79f6-4507-ad86-a6f9d655f90d",
+      "name": "Kristin Egan",
+      "givenName": "Kristin",
+      "familyName": "Egan",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -143282,7 +143282,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "7da365878860794af72e32fc43b0470f44c73a862267c76263fabdecc63e2381"
+      "rowSha256": "697c8d31308cc374903a2775ebd8abad91181ba982ea6a599a9daf6b4dca7328"
     },
     {
       "seatId": "seat_state_pa_lower_143_1",
@@ -143291,12 +143291,12 @@
       "district": "143",
       "districtKey": "143",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/7c0b9792-8ece-4ae8-b0f3-f5d4b79ff9f1",
-      "name": "Shelby Labs",
-      "givenName": "Shelby",
-      "familyName": "Labs",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/d6bd55e5-e960-401e-bbe7-6abb0043a745",
+      "name": "Tim Hayes",
+      "givenName": "Tim",
+      "familyName": "Hayes",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -143308,7 +143308,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "f56db70ecbe2fe7e4ecbf1378cf5bebb539db93efe398d4dfc6c8fb08be0a70b"
+      "rowSha256": "d989fa08548b49ea2ed70763665b707c128035688679f1b190cfabc707efa2d3"
     },
     {
       "seatId": "seat_state_pa_lower_144_1",
@@ -143395,36 +143395,10 @@
       "district": "147",
       "districtKey": "147",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/5913495d-53f8-4c39-8507-650cfe51c08b",
-      "name": "Donna Scheuren",
-      "givenName": "Donna",
-      "familyName": "Scheuren",
-      "party": "Republican",
-      "rawParty": "Republican",
-      "primaryEvidence": {
-        "status": "no_catalog_for_state",
-        "catalogId": null,
-        "cycleYear": null,
-        "contestId": null,
-        "incumbentVotes": null,
-        "contestVotes": null,
-        "incumbentVoteShare": null,
-        "primaryFeasibility": null,
-        "namedCandidates": null
-      },
-      "rowSha256": "2ffc8e3f234e8b38c6f6fd013e1c288c6d916fe4c4bcaf1bf57041a020225d58"
-    },
-    {
-      "seatId": "seat_state_pa_lower_148_1",
-      "stateCode": "PA",
-      "chamber": "lower",
-      "district": "148",
-      "districtKey": "148",
-      "seatSlot": 1,
-      "openStatesId": "ocd-person/2b9c199b-dd4e-477a-a5d0-849180c956a0",
-      "name": "Mary Jo Daley",
-      "givenName": "Mary Jo",
-      "familyName": "Daley",
+      "openStatesId": "ocd-person/26d1c817-642d-4491-804d-eb3dde34104c",
+      "name": "Margaret Burke",
+      "givenName": "Margaret",
+      "familyName": "Burke",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -143438,7 +143412,33 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "14f0ec3820222b9fe337316d584d4281c86f9294c70171d385f6bb722c2869aa"
+      "rowSha256": "7d59c66d1d97b4976778b48c6fbaba590d4dc6363c3a3fed0bdc1c43681fc5b2"
+    },
+    {
+      "seatId": "seat_state_pa_lower_148_1",
+      "stateCode": "PA",
+      "chamber": "lower",
+      "district": "148",
+      "districtKey": "148",
+      "seatSlot": 1,
+      "openStatesId": "ocd-person/c7850785-1f1b-489e-b38a-95e5a026030a",
+      "name": "Megan Griffin-Shelley",
+      "givenName": "Megan",
+      "familyName": "Griffin-Shelley",
+      "party": "Democratic",
+      "rawParty": "Democratic",
+      "primaryEvidence": {
+        "status": "no_catalog_for_state",
+        "catalogId": null,
+        "cycleYear": null,
+        "contestId": null,
+        "incumbentVotes": null,
+        "contestVotes": null,
+        "incumbentVoteShare": null,
+        "primaryFeasibility": null,
+        "namedCandidates": null
+      },
+      "rowSha256": "d6ea726da371755e9cca8c155d89512aa6e0efa11a36eec0328fd06b9b24f8b5"
     },
     {
       "seatId": "seat_state_pa_lower_149_1",
@@ -143785,12 +143785,12 @@
       "district": "160",
       "districtKey": "160",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/e17c51da-556e-4afe-aad4-137ee3a0881e",
-      "name": "Craig Williams",
-      "givenName": "Craig",
-      "familyName": "Williams",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/977cb39a-d068-4a70-8185-87050fffb597",
+      "name": "Elizabeth Moro",
+      "givenName": "Elizabeth",
+      "familyName": "Moro",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -143802,7 +143802,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "3cbe7f786e3f0199ab4dc7d6f6b7100f1e8af1083918827eee4d073f25d32fac"
+      "rowSha256": "991eca3b97b050b3b9a3fc52303733096f58ef97b7faf757347f2dce1cb18f0b"
     },
     {
       "seatId": "seat_state_pa_lower_161_1",
@@ -143941,10 +143941,10 @@
       "district": "166",
       "districtKey": "166",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/7a1f510f-12e0-4018-b6da-556b404399be",
-      "name": "Greg Vitali",
-      "givenName": "Greg",
-      "familyName": "Vitali",
+      "openStatesId": "ocd-person/0320f786-ac49-4c38-9b4d-5f2566d9c05f",
+      "name": "Judy Trombetta",
+      "givenName": "Judy",
+      "familyName": "Trombetta",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -143958,7 +143958,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "af1bcc9790dbbfe23bb7c85cb35051faf78c734bc28b5b230280a8548a397aad"
+      "rowSha256": "5b81b442eb6bd98f2a1f8fae19fef80da0148f986d9db8fba37fe07f96539437"
     },
     {
       "seatId": "seat_state_pa_lower_167_1",
@@ -144331,12 +144331,12 @@
       "district": "18",
       "districtKey": "18",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/26925ace-f614-409d-80a2-9b6a42e7ddb5",
-      "name": "K.C. Tomlinson",
-      "givenName": "K.C.",
-      "familyName": "Tomlinson",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/3b8a6b7f-2d33-45d0-87f8-7acf019874e3",
+      "name": "Bryan Allen",
+      "givenName": "Bryan",
+      "familyName": "Allen",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -144348,7 +144348,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "1eafe7e6be23b9af1691b5b5197fa68dca0b41ee73f4d5f02c34fe2f8364497e"
+      "rowSha256": "a7ee6ac0e29e767c6a23a82c0fac6f807a5da86cbc582d02919c355cfdb9c711"
     },
     {
       "seatId": "seat_state_pa_lower_180_1",
@@ -144539,12 +144539,12 @@
       "district": "187",
       "districtKey": "187",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/3088ff8e-d2d9-46b9-8ea3-bd35af9438c2",
-      "name": "Gary Day",
-      "givenName": "Gary",
-      "familyName": "Day",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/f5e62c86-58b8-40f2-a89d-5ba1cc4cea4b",
+      "name": "Rachel Cuevas",
+      "givenName": "Rachel",
+      "familyName": "Cuevas",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -144556,7 +144556,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "b3cefcd5492ca24d157489382d01a68a79d17f09b914d4cbf56098861584143b"
+      "rowSha256": "0c669593533f7cebd1168502176bf9c21586b6c3d431776baba42160c268ebda"
     },
     {
       "seatId": "seat_state_pa_lower_188_1",
@@ -144773,10 +144773,10 @@
       "district": "195",
       "districtKey": "195",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/99c32bc9-33c2-4394-94e6-2f9d0ff43133",
-      "name": "Keith Harris",
-      "givenName": "Keith",
-      "familyName": "Harris",
+      "openStatesId": "ocd-person/6447639c-c00e-48f2-a76f-48768bb211d7",
+      "name": "Sierra McNeil",
+      "givenName": "Sierra",
+      "familyName": "McNeil",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -144790,7 +144790,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "99ed61deae33978d2b96e64ba7c667bffa103080d21df7b49030969aef586430"
+      "rowSha256": "4b40a699d72133a9c37e600a36d290701f96858c9152642e57f3c4820cb07655"
     },
     {
       "seatId": "seat_state_pa_lower_196_1",
@@ -144955,10 +144955,10 @@
       "district": "200",
       "districtKey": "200",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/e6a8e555-0d65-4a1f-9673-56ad1e3c7855",
-      "name": "Chris Rabb",
+      "openStatesId": "ocd-person/94a4425a-6e88-46f8-a736-b25260cb5a92",
+      "name": "Chris Johnson",
       "givenName": "Chris",
-      "familyName": "Rabb",
+      "familyName": "Johnson",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -144972,7 +144972,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "72eee669ee6968da622db0667dc6707e1e171e550b30b9db7b9ee739470b8a8b"
+      "rowSha256": "bbfadf1e787d4edd38de8fa4e7b724f79f4214b0cd2492bb8dd842f3e385f380"
     },
     {
       "seatId": "seat_state_pa_lower_201_1",
@@ -145085,10 +145085,10 @@
       "district": "22",
       "districtKey": "22",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/19dca465-48d8-4b4a-84e2-79ef9797c986",
-      "name": "Ana Tiburcio",
-      "givenName": "Ana",
-      "familyName": "Tiburcio",
+      "openStatesId": "ocd-person/085a683a-2eab-4793-b6e5-59e91c07c6a3",
+      "name": "Ce-Ce Gerlach",
+      "givenName": "Ce-Ce",
+      "familyName": "Gerlach",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -145102,7 +145102,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "718dd72705d8122250c757362322689d88534590b18c3597f47a870730c90888"
+      "rowSha256": "b528e5e9ca133d216231fe3f9330c421a5e22fb6b27d2b138e8daa48dcd43fb3"
     },
     {
       "seatId": "seat_state_pa_lower_23_1",
@@ -145631,12 +145631,12 @@
       "district": "41",
       "districtKey": "41",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/1a6e36d3-ff44-4e21-bb9d-397a56482b34",
-      "name": "Brett Miller",
-      "givenName": "Brett",
-      "familyName": "Miller",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/f268d5f4-8364-452f-a179-b951115d197f",
+      "name": "Brad Chambers",
+      "givenName": "Brad",
+      "familyName": "Chambers",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -145648,7 +145648,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "7101c100f9fe8b0d8e550df23f127dd03e61574ee49c34ab431be5bb8c68885d"
+      "rowSha256": "20c9a4b58a944e9defcd4b19391eafae8ea467e16225077894caa5abb37d8fb4"
     },
     {
       "seatId": "seat_state_pa_lower_42_1",
@@ -145709,36 +145709,10 @@
       "district": "44",
       "districtKey": "44",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/590df273-5587-46bd-98dc-f3943cd1ddd8",
-      "name": "Valerie Gaydos",
-      "givenName": "Valerie",
-      "familyName": "Gaydos",
-      "party": "Republican",
-      "rawParty": "Republican",
-      "primaryEvidence": {
-        "status": "no_catalog_for_state",
-        "catalogId": null,
-        "cycleYear": null,
-        "contestId": null,
-        "incumbentVotes": null,
-        "contestVotes": null,
-        "incumbentVoteShare": null,
-        "primaryFeasibility": null,
-        "namedCandidates": null
-      },
-      "rowSha256": "34f5d20c7a1c13a3b86135bcffae851302f88434c90c35c3682e37501d497e07"
-    },
-    {
-      "seatId": "seat_state_pa_lower_45_1",
-      "stateCode": "PA",
-      "chamber": "lower",
-      "district": "45",
-      "districtKey": "45",
-      "seatSlot": 1,
-      "openStatesId": "ocd-person/999d1ffd-b893-4aac-9fbb-ae43b3039038",
-      "name": "Anita Kulik",
-      "givenName": "Anita",
-      "familyName": "Kulik",
+      "openStatesId": "ocd-person/4a48a6a7-2bec-4403-8c76-604b539021e5",
+      "name": "Hadley Haas",
+      "givenName": "Hadley",
+      "familyName": "Haas",
       "party": "Democratic",
       "rawParty": "Democratic",
       "primaryEvidence": {
@@ -145752,7 +145726,33 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "4ec0d31417cc9ca80c2544ba280992df4dc39b7bee0e8a60e0b53e4405b95eeb"
+      "rowSha256": "075b7a3fede716628fcfb86bc9bd075acb800851007d88f81327182eab089284"
+    },
+    {
+      "seatId": "seat_state_pa_lower_45_1",
+      "stateCode": "PA",
+      "chamber": "lower",
+      "district": "45",
+      "districtKey": "45",
+      "seatSlot": 1,
+      "openStatesId": "ocd-person/374bdb16-088a-4e9c-91f9-0ddfc0230452",
+      "name": "Brittany Bloam",
+      "givenName": "Brittany",
+      "familyName": "Bloam",
+      "party": "Democratic",
+      "rawParty": "Democratic",
+      "primaryEvidence": {
+        "status": "no_catalog_for_state",
+        "catalogId": null,
+        "cycleYear": null,
+        "contestId": null,
+        "incumbentVotes": null,
+        "contestVotes": null,
+        "incumbentVoteShare": null,
+        "primaryFeasibility": null,
+        "namedCandidates": null
+      },
+      "rowSha256": "2bc28ea4d3d1d6aa64e71f15edb13c975edd4ddc728ef623cd4dc2693170ae60"
     },
     {
       "seatId": "seat_state_pa_lower_46_1",
@@ -145891,10 +145891,10 @@
       "district": "50",
       "districtKey": "50",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/9b9857aa-5fad-4678-a4f9-7e40bc642f64",
-      "name": "Bud Cook",
-      "givenName": "Bud",
-      "familyName": "Cook",
+      "openStatesId": "ocd-person/4e3f8814-ae6e-4d67-9a0f-8b2c9c5a7d74",
+      "name": "Ben Humble",
+      "givenName": "Ben",
+      "familyName": "Humble",
       "party": "Republican",
       "rawParty": "Republican",
       "primaryEvidence": {
@@ -145908,7 +145908,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "86328332188c56645bc5b1c9ba296e5c0ba54a178f1b88f713fb73737d50b0d8"
+      "rowSha256": "6145dbd71af18b042f1cfe58223d419c6dad12ce26059afc98db9a3b0bcb4596"
     },
     {
       "seatId": "seat_state_pa_lower_51_1",
@@ -146957,12 +146957,12 @@
       "district": "88",
       "districtKey": "88",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/9e4954ab-971c-4620-9f9d-ebb68311e3f1",
-      "name": "Sheryl Delozier",
-      "givenName": "Sheryl",
-      "familyName": "Delozier",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/d17c0884-ebd9-4d22-917d-ca634f0c594a",
+      "name": "Sara Agerton",
+      "givenName": "Sara",
+      "familyName": "Agerton",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -146974,7 +146974,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "92507ffe812c2db62dad973e5615c5485f076e0da81cd61169fdbad877ec5f8e"
+      "rowSha256": "a3aac8fdbc60f981f12b7545bd0a71dc8e0589282243afdbbe61879572ed4459"
     },
     {
       "seatId": "seat_state_pa_lower_89_1",
@@ -147243,10 +147243,10 @@
       "district": "98",
       "districtKey": "98",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/7f6b3c0e-4446-4243-ae49-d2d33ab30273",
-      "name": "Tom Jones",
-      "givenName": "Tom",
-      "familyName": "Jones",
+      "openStatesId": "ocd-person/af38be09-4e61-4853-8502-e359404e6f31",
+      "name": "Nicky Woods",
+      "givenName": "Nicky",
+      "familyName": "Woods",
       "party": "Republican",
       "rawParty": "Republican",
       "primaryEvidence": {
@@ -147260,7 +147260,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "c6c01a3fea0c4a645d7aa4a8a49753c2e310107aae14f5d3b1ced4e4383c82f9"
+      "rowSha256": "691433a147a9447df7684f9f8a659167938bce536ec33619893ef841c83891e2"
     },
     {
       "seatId": "seat_state_pa_lower_99_1",
@@ -147477,12 +147477,12 @@
       "district": "16",
       "districtKey": "16",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/ecd51b53-a59b-4b92-b203-c1d24f748cb1",
-      "name": "Jarrett Coleman",
-      "givenName": "Jarrett",
-      "familyName": "Coleman",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/a9cb78b3-a613-438e-b8d0-d9002364b170",
+      "name": "Mark Pinsley",
+      "givenName": "Mark",
+      "familyName": "Pinsley",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -147494,7 +147494,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "7eb81ef4169b199c4006efcfb2bc303e3e8cf5d2ff6ea9712905f7dde19df3bb"
+      "rowSha256": "852060091d0f362ee79293f335854b00a8247edba0df3fe5995728274f3c7ba0"
     },
     {
       "seatId": "seat_state_pa_upper_17_1",
@@ -147711,12 +147711,12 @@
       "district": "24",
       "districtKey": "24",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/d9ad47a6-7e74-45f2-93a5-1b7e40ad36db",
-      "name": "Tracy Pennycuick",
-      "givenName": "Tracy",
-      "familyName": "Pennycuick",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/86976590-e925-4d0b-9223-ee766148adb4",
+      "name": "Chris Thomas",
+      "givenName": "Chris",
+      "familyName": "Thomas",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -147728,7 +147728,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "86bbcae2ac6316bf8d812f45c9c874b7c07ab1c4b322fd9e70b39d3e80d6cdc5"
+      "rowSha256": "2a2845e2e1ea1d7ca641cd25a39fea4d9ba9d36fccd871a80aa8a20e997493b5"
     },
     {
       "seatId": "seat_state_pa_upper_25_1",
@@ -148049,12 +148049,12 @@
       "district": "36",
       "districtKey": "36",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/fea0b7c4-d51a-463f-964a-75722678083b",
-      "name": "James Malone",
-      "givenName": "James",
-      "familyName": "Malone",
-      "party": "Democratic",
-      "rawParty": "Democratic",
+      "openStatesId": "ocd-person/7f6b3c0e-4446-4243-ae49-d2d33ab30273",
+      "name": "Tom Jones",
+      "givenName": "Tom",
+      "familyName": "Jones",
+      "party": "Republican",
+      "rawParty": "Republican",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -148066,7 +148066,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "ac5f4af6e2a3bbfa5a23bb83bcd926c3dc83b413c29979b91a1ff5a585a95fcf"
+      "rowSha256": "c36012a81578e2e67444422160bdc6f5312b9919545b5dd37bc53e0718b106be"
     },
     {
       "seatId": "seat_state_pa_upper_37_1",
@@ -148179,12 +148179,12 @@
       "district": "40",
       "districtKey": "40",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/3e2840e6-f904-43be-911e-235b906458a5",
-      "name": "Rosemary Brown",
-      "givenName": "Rosemary",
-      "familyName": "Brown",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/de500f64-b081-4ec4-849e-cb011f30ee11",
+      "name": "Brian Wrightson",
+      "givenName": "Brian",
+      "familyName": "Wrightson",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -148196,7 +148196,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "74c72bd3a071af36181a3bf1a0ded2c30d460f279fca8cb3e5099d10c586f8b5"
+      "rowSha256": "3fc654cf3c1af75d0d1c8f9fc46495d6ddcb69cc882336957c21f734cf8e6d37"
     },
     {
       "seatId": "seat_state_pa_upper_41_1",
@@ -148491,12 +148491,12 @@
       "district": "6",
       "districtKey": "6",
       "seatSlot": 1,
-      "openStatesId": "ocd-person/611d3c65-f30f-4dde-8f80-7db4ec405a36",
-      "name": "Frank Farry",
-      "givenName": "Frank",
-      "familyName": "Farry",
-      "party": "Republican",
-      "rawParty": "Republican",
+      "openStatesId": "ocd-person/85ff64c6-12c5-4af6-be41-6e21f9500168",
+      "name": "Eileen Hartnett Albillar",
+      "givenName": "Eileen",
+      "familyName": "Hartnett Albillar",
+      "party": "Democratic",
+      "rawParty": "Democratic",
       "primaryEvidence": {
         "status": "no_catalog_for_state",
         "catalogId": null,
@@ -148508,7 +148508,7 @@
         "primaryFeasibility": null,
         "namedCandidates": null
       },
-      "rowSha256": "93ecd4bae594414023016591dd0356aed4dc7de3172d317e58269f24abc0868f"
+      "rowSha256": "3d89afa3306c8402797df57522b765a124c3e967efd4aa4ccf151c61e6295dac"
     },
     {
       "seatId": "seat_state_pa_upper_7_1",
@@ -190817,8 +190817,8 @@
     "jurisdictions": 51,
     "legislators": 7336,
     "chambers": 100,
-    "democraticHolders": 3241,
-    "republicanHolders": 4019,
+    "democraticHolders": 3255,
+    "republicanHolders": 4005,
     "independentHolders": 75,
     "otherHolders": 1,
     "multiMemberDistricts": 406,
@@ -190827,6 +190827,6 @@
     "holdersNotInLatestPrimary": 75,
     "matchedContestVotes": 2713283
   },
-  "rowSetSha256": "9c037bb05fc4095c54b2a0960244535acb910673e5a35995ad65ed8071097eed",
-  "packageSha256": "b946cb5a7ba27ec5d63274fb5625e1c215c7460975e4186f81ddba559eb9372e"
+  "rowSetSha256": "9bd2a92bb6c88c5b689f13e4ea6601586793e0e8652a4ba165944738d78986ca",
+  "packageSha256": "dba67e3d22fd320ae22524b76e09821ca3556fa413051a46824dbeb8d6c1db7b"
 }

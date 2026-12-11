@@ -73,6 +73,12 @@ describe("probeStateReturns", () => {
     const [result] = await probeStateReturns([adapter([pinned])], { workingDirectory: root, fetch: respond({}) });
     expect(result).toMatchObject({ status: "unreachable", detail: "HTTP 404" });
   });
+
+  it("reports an empty body as unreachable, pinned or not", async () => {
+    const pinned = source("xx-2026-general-zip"), fresh = source("xx-2026-general-new-csv"), root = await testRoot([lockEntry(pinned, "bytes")]);
+    const results = await probeStateReturns([adapter([pinned, fresh])], { workingDirectory: root, fetch: respond({ [pinned.url]: "", [fresh.url]: "" }) });
+    expect(results).toMatchObject([pinned, fresh].map((entry) => ({ sourceId: entry.id, status: "unreachable", sha256: null, byteSize: null, detail: "empty body" })));
+  });
 });
 
 describe("formatResultStatusNote", () => {

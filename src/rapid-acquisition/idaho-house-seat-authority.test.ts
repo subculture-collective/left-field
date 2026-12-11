@@ -16,6 +16,8 @@ const KNOWN_ROSTER_CONFLICTS: Readonly<Record<string, readonly number[]>> = {
   // checked 2026-12-06, lists Kimberly Royer at 9A, Kelly Walton at 22A and no
   // Vander Woude.
   "openstates-people-id-20261206": [9, 22],
+  // Unchanged in the 2026-12-11 copy.
+  "openstates-people-id-20261211": [9, 22],
 };
 
 describe("Idaho district and separate House positions", () => {

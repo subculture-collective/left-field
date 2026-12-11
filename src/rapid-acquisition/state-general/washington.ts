@@ -20,8 +20,10 @@ import { parseCsv } from "../state-legislative-roster";
  * (multi-county contests only) matches this report. All 98 House positions
  * and the 24 Senate districts last elected in 2022 (not district 27, a 2022
  * special) were on the ballot. Legislative District 25 Pos. 2, 80 votes
- * apart, went to a Pierce County hand recount on 2026-12-04, to be certified
- * 2026-12-07; these are its county-certified totals from before the recount.
+ * apart, went to a Pierce County hand recount on 2026-12-04, certified
+ * 2026-12-07; these are its county-certified totals from before the recount,
+ * which took one vote from the winner (Strickling 28,543). On 2026-12-11 the
+ * state report still carried 28,544, so the one vote is not read.
  *
  * Washington's top-two general records a party preference, e.g.
  * "(Prefers Democratic Party)"; the preference is mapped to a caucus family.

@@ -127,7 +127,7 @@ describe("state-legislative general results", () => {
 
   it("sums Pennsylvania precinct returns and resolves the listed cross-filed candidate", () => {
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [PENNSYLVANIA_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["PA", 456, 406, 50, [2022, 2024]]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["PA", 684, 609, 75, [2022, 2024, 2026]]]);
     expect(value.contests.find((contest) => contest.contestId === "pa:state-leg-general:2024:upper:1")?.candidates).toEqual([{ name: "Nikil Saval", rawParty: "DEM", party: "Democratic", votes: 109193, writeIn: false }]);
     expect(value.contests.find((contest) => contest.contestId === "pa:state-leg-general:2024:lower:32")).toMatchObject({ contested: false, democraticMarginPercentagePoints: 100, candidates: [{ rawParty: "D/R", party: "Democratic", votes: 31207 }] });
     const senate2024 = value.contests.filter((contest) => contest.chamber === "upper" && contest.cycleYear === 2024).map((contest) => Number(contest.district) % 2);
@@ -137,7 +137,7 @@ describe("state-legislative general results", () => {
   it("reads Washington positions, Maryland multi-member districts, Connecticut fusion, Colorado and North Carolina", () => {
     expect(["(Prefers Democratic Party)", "(Prefers GOP Party)", "(States No Party Preference)", "(Prefers Culture Republican Party)"].map(washingtonPreference)).toEqual(["Democratic", "GOP", "No Party Preference", "Culture Republican"]);
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [COLORADO_GENERAL, CONNECTICUT_GENERAL, MARYLAND_GENERAL, NORTH_CAROLINA_GENERAL, WASHINGTON_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["CO", 251, 195, 56], ["CT", 374, 302, 72], ["MD", 236, 142, 94], ["NC", 339, 239, 100], ["WA", 368, 294, 74]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["CO", 251, 195, 56], ["CT", 374, 302, 72], ["MD", 236, 142, 94], ["NC", 340, 240, 100], ["WA", 368, 294, 74]]);
     const wa = value.contests.find((contest) => contest.contestId === "wa:state-leg-general:2024:lower:1:pos-1");
     expect(wa).toMatchObject({ position: "1", democraticVotes: 55168, republicanVotes: 24467, totalVotes: 79741 });
     const md = value.contests.filter((contest) => contest.stateCode === "MD" && contest.chamber === "lower" && contest.cycleYear === 2022);
@@ -193,7 +193,7 @@ describe("state-legislative general results", () => {
   it("reads Texas, and the PDF-extract states Kansas, Missouri and New Jersey", () => {
     expect(["First", "Twelfth", "Twentieth", "Thirty-Fifth", "Fortieth"].map(ordinalWord)).toEqual([1, 12, 20, 35, 40]);
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [KANSAS_GENERAL, MISSOURI_GENERAL, NEW_JERSEY_GENERAL, TEXAS_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["KS", 292, 250, 42], ["MO", 360, 326, 34], ["NJ", 80, 40, 40], ["TX", 186, 150, 36]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["KS", 292, 250, 42], ["MO", 540, 489, 51], ["NJ", 80, 40, 40], ["TX", 352, 300, 52]]);
     expect(value.contests.find((contest) => contest.contestId === "ks:state-leg-general:2024:upper:5")).toMatchObject({ democraticVotes: 15701, republicanVotes: 15732 });
     expect(value.contests.find((contest) => contest.contestId === "mo:state-leg-general:2024:lower:4")).toMatchObject({ democraticVotes: 2916, republicanVotes: 14066 });
     expect(value.contests.find((contest) => contest.contestId === "nj:state-leg-general:2025:lower:2")).toMatchObject({ seats: 2, democraticVotes: 78775, republicanVotes: 78523, totalVotes: 157298 });
@@ -204,10 +204,10 @@ describe("state-legislative general results", () => {
   it("reads the column-layout PDFs for Kentucky and Oregon", () => {
     expect(cells(" Jackson        0        0        0").map((cell) => cell.text)).toEqual(["Jackson", "0", "0", "0"]);
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [KENTUCKY_GENERAL, OREGON_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["KY", 119, 100, 19], ["OR", 150, 120, 30]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["KY", 238, 200, 38], ["OR", 225, 180, 45]]);
     expect(value.contests.find((contest) => contest.contestId === "ky:state-leg-general:2024:lower:66")?.candidates.map((candidate) => [candidate.name, candidate.party, candidate.votes])).toEqual([["T. J. ROBERTS", "Republican", 16368], ["Peggy HOUSTON-NIENABER", "Democratic", 6861]]);
     expect(value.contests.find((contest) => contest.contestId === "or:state-leg-general:2024:lower:46")?.candidates.map((candidate) => [candidate.name, candidate.votes])).toEqual([["Willy Chotzen", 25542], ["John Mark Alexander", 4414], ["Kevin Levy", 1252], ["Austin Daniel", 1040], ["Misc.", 58]]);
-    expect(value.contests.filter((contest) => contest.stateCode === "OR" && contest.chamber === "upper").map((contest) => contest.district).length).toBe(30);
+    expect(value.contests.filter((contest) => contest.stateCode === "OR" && contest.chamber === "upper").map((contest) => contest.district).length).toBe(45);
   });
 
   it("reads Minnesota text files, New Mexico results JSON, North Dakota results pages and the South Dakota canvass", () => {

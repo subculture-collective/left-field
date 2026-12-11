@@ -60,7 +60,11 @@ export function governorPriorityBrief(row: GovernorScoreV01Row): PublicPriorityB
     scoreSummary: democratic
       ? `${row.seatLabel} scores ${row.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: the ${margin} statewide baseline alone. No governor finance, alignment, or primary evidence is retained.`
       : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: statewide competitiveness${row.stateContestation === null ? "" : " and state-level Democratic primary contestation"}.`,
-    personSummary: `${row.governorName} is the ${row.incumbentParty} governor of ${row.stateCode}. The Open States roster records a term ending ${row.termEnd}; the office is next contested in ${row.nextElectionYear}.`,
+    personSummary: row.holderBasis === "certified_general_successor"
+      ? `${row.governorName} is the ${row.incumbentParty} governor of ${row.stateCode}, by the state's certified 2026 canvass; the Open States roster does not list the new term yet. The term runs from ${row.termStart} to ${row.termEnd}; the office is next contested in ${row.nextElectionYear}.`
+      : row.holderBasis === "term_ended_successor_not_listed"
+        ? `${row.governorName}'s term as the ${row.incumbentParty} governor of ${row.stateCode} ended on ${row.termEnd}. The Open States roster does not list a successor yet, so this brief still describes the outgoing governor.`
+        : `${row.governorName} is the ${row.incumbentParty} governor of ${row.stateCode}. The Open States roster records a term ending ${row.termEnd}; the office is next contested in ${row.nextElectionYear}.`,
     districtSummary: `${row.stateCode} recorded a ${margin} presidential margin statewide in 2024. State campaign-finance filings are not retained.`,
     limitations: "Statewide baseline and state contestation only. This is a comparative research index, not a forecast or endorsement; term limits and retirements are not observed.",
   };

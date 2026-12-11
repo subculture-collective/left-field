@@ -1,7 +1,7 @@
 import type { PriorityChamber, PriorityRoute } from "@/lib/house-priority-index";
 
 import { GOVERNOR_SCORE_V01 } from "./governor-score-v01";
-import { holderMatches, namesakesOf, type HolderName } from "./holder-name-match";
+import { holderMatches, knownNamesOf, type HolderName } from "./holder-name-match";
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { PRE_ELECTION_SNAPSHOT_2026, readPreElectionSnapshot2026, type PreElectionSeatRow, type PreElectionSnapshot2026 } from "./pre-election-snapshot-2026";
 import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-inputs";
@@ -98,7 +98,7 @@ const splitName = (name: string): HolderName => { const tokens = name.trim().spl
 
 /**
  * Family and given names for every frozen holder, from the rosters that name them; a holder no roster names falls
- * back to splitting the display name. Known namesakes are attached by person id.
+ * back to splitting the display name. Names known beyond the roster are attached by person id.
  */
 export function holderNames(root: string, lock: SourceLock, snapshot: PreElectionSnapshot2026): ReadonlyMap<string, HolderName> {
   const congress = new Map<string, HolderName>();
@@ -109,7 +109,7 @@ export function holderNames(root: string, lock: SourceLock, snapshot: PreElectio
     }
   }
   const legislators = new Map(readStateLegislativeRoster(root, lock).rows.map((row) => [row.openStatesId, { familyName: row.familyName, givenName: row.givenName }]));
-  return new Map(snapshot.rows.map((row) => [row.seatId, { ...((row.chamber === "house" || row.chamber === "senate" ? congress.get(row.holderId) : legislators.get(row.holderId)) ?? splitName(row.holderName)), ...namesakesOf(row.holderId) }]));
+  return new Map(snapshot.rows.map((row) => [row.seatId, { ...((row.chamber === "house" || row.chamber === "senate" ? congress.get(row.holderId) : legislators.get(row.holderId)) ?? splitName(row.holderName)), ...knownNamesOf(row.holderId) }]));
 }
 
 export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = readSourceLock(root)): SeatOutcomeLedger {

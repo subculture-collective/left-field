@@ -1,0 +1,113 @@
+Page: 1 / 3                                                             11/23/2026 11:06:46
+
+
+                                                     RCV Detailed Report
+                                                               General Election
+                                                                State of Alaska
+                                                              November 03, 2026
+Senate District M
+Official results
+Number of positions to elect is 1.
+
+
+Tabulation status:                                                         All Positions Filled
+Tabulation time:                                                   11/23/2026 10:06:17 AM
+
+
+
+                                     Tabulation Options
+RCV method                                                         IRV
+
+Previous rounds evaluation method                                 None
+
+Elimination type                                                  Single
+
+Votes to include in threshold calculation              Continuing ballots per round
+
+Fixed precision decimals                                            0
+
+Use previous tie break decision                                   False
+
+Exclude unresolved write-ins                                      True
+Declare winners by threshold                                      False
+Uses precincts                                                    True
+Pause after round                                                 False
+Perform elimination transfer in last round                        True
+Skip overvoted rankings                                           False
+Use first round suspension                                        False
+Handling skip rankings                           Exhausted On Two Or More Ranks Skipped
+Include disabled candidate rankings in
+                                                                  False
+overvote
+
+
+
+Ties are resolved in accordance with election law.
+Page: 2 / 3                                                          11/23/2026 11:06:46
+
+State of Alaska
+Round 1
+Candidate                            Votes           Percentage
+Vrvilo, Zane                                914            5.73%
+Berry, Ryan                               5,177          32.44%
+Tilton, Cathy L.                          5,248          32.88%
+Chesbro, Patricia R.                      4,621          28.95%
+      Continuing Ballots Total          15,960
+Blanks                                      647
+Exhausted                                       0
+Overvotes                                     10
+         Non Transferable Total             657
+
+
+Vrvilo, Zane is eliminated because the candidate had the least amount of votes.
+
+Elimination transfer for candidate Vrvilo, Zane.
+914 ballots have been transferred in the following manner:
+Transferred from                  Transferred to                   Ballots        Fraction       Votes
+Vrvilo, Zane                      Berry, Ryan                            436                 1       436
+Vrvilo, Zane                      Tilton, Cathy L.                           98              1           98
+Vrvilo, Zane                      Chesbro, Patricia R.                       51              1           51
+Vrvilo, Zane                      Exhausted                              328                 1       328
+Vrvilo, Zane                      Overvotes                                   1              1            1
+
+Round 2
+Candidate                            Votes           Percentage
+Vrvilo, Zane                                    0          0.00%
+Berry, Ryan                               5,613          35.91%
+Tilton, Cathy L.                          5,346          34.20%
+Chesbro, Patricia R.                      4,672          29.89%
+      Continuing Ballots Total          15,631
+Blanks                                      647
+Exhausted                                   328
+Overvotes                                     11
+         Non Transferable Total             986
+
+
+Chesbro, Patricia R. is eliminated because the candidate had the least amount of votes.
+
+Elimination transfer for candidate Chesbro, Patricia R..
+4672 ballots have been transferred in the following manner:
+Transferred from                  Transferred to                   Ballots        Fraction       Votes
+Chesbro, Patricia R.              Berry, Ryan                            696                 1       696
+Chesbro, Patricia R.              Tilton, Cathy L.                       496                 1       496
+Chesbro, Patricia R.              Exhausted                             3479                 1      3,479
+Chesbro, Patricia R.              Overvotes                                   1              1            1
+Page: 3 / 3                                                         11/23/2026 11:06:46
+
+Round 3
+Candidate                         Votes        Percentage
+Vrvilo, Zane                               0        0.00%
+Berry, Ryan                           6,309        51.92%
+Tilton, Cathy L.                      5,842        48.08%
+Chesbro, Patricia R.                       0        0.00%
+      Continuing Ballots Total       12,151
+Blanks                                  647
+Exhausted                             3,807
+Overvotes                                 12
+         Non Transferable Total       4,466
+
+
+Berry, Ryan is elected because all other candidates have been eliminated.
+
+Tilton, Cathy L. is eliminated because the candidate was not elected in the last round.
+

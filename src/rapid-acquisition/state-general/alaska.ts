@@ -7,14 +7,18 @@ import { parseCsv } from "../state-legislative-roster";
  * Alaska has used ranked-choice general elections since 2022. Both files give
  * first-choice totals only, so the baseline for an Alaska seat is the
  * first-round margin, not the final-round result; in the handful of
- * contests that went to later rounds the two can differ.
+ * contests that went to later rounds the two can differ. Where the
+ * first-choice leader lost the final round, the official "RCV Detailed
+ * Report" for that contest is retained too, and the winner it names is
+ * recorded on the contest. In 2026 that is House District 30 and Senate
+ * District M, of the twelve contests no candidate won outright.
  *
  * - 2026: "GA_ENR_Precinct_State_of_Alaska.csv", the 2024 layout under a new
  *   name and directory (enr/26GENR/results). All 40 House districts and the
  *   ten odd-lettered Senate districts (A, C, ... S). It is the canvass
- *   certified on 2026-11-23; the recounts of House Districts 29 and 30
- *   finished on 2026-12-01 are published only as PDFs and moved no candidate
- *   by more than two votes, so they are not read.
+ *   certified on 2026-11-23; the recounts of House Districts 6, 29 and 30
+ *   finished by 2026-12-02 are published only as PDFs and moved no candidate
+ *   by more than five votes, so their totals are not read.
  * - 2024: "ENRbyPrecinct.csv", one row per candidate per precinct or counting
  *   group ("District 16 - Absentee"), summed per candidate. All 40 House
  *   districts and the ten even-lettered Senate districts (B, D, ... T).
@@ -29,6 +33,8 @@ import { parseCsv } from "../state-legislative-roster";
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "ak-2026-general-enr-by-precinct-csv", url: "https://www.elections.alaska.gov/enr/26GENR/results/GA_ENR_Precinct_State_of_Alaska.csv", path: "data/source/rapid/state-general/ak/2026-general-enr-by-precinct.csv", cycleYear: 2026, electionDate: "2026-11-03", note: "40 House and 10 odd-lettered Senate contests, first-choice totals." },
+  { id: "ak-2026-general-house-30-rcv-recount-pdf", url: "https://www.elections.alaska.gov/enr/26GENR/results/HD30%20Recount.pdf", path: "data/source/rapid/state-general/ak/2026-general-house-30-rcv-recount.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "Names the House District 30 winner after the final round and recount; its vote totals are not read.", pdfLayoutExtract: true },
+  { id: "ak-2026-general-senate-m-rcv-pdf", url: "https://www.elections.alaska.gov/enr/26GENR/results/RCV-SenM.pdf", path: "data/source/rapid/state-general/ak/2026-general-senate-m-rcv.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "Names the Senate District M winner after the final round; its vote totals are not read.", pdfLayoutExtract: true },
   { id: "ak-2024-general-enr-by-precinct-csv", url: "https://www.elections.alaska.gov/results/24GENR/ENRbyPrecinct.csv", path: "data/source/rapid/state-general/ak/2024-general-enr-by-precinct.csv", cycleYear: 2024, electionDate: "2024-11-05", note: "40 House and 10 even-lettered Senate contests, first-choice totals." },
   { id: "ak-2022-general-summary-xml", url: "https://elections.alaska.gov/results/22GENR/ElectionSummaryReportRPT.xml", path: "data/source/rapid/state-general/ak/2022-general-summary.xml", cycleYear: 2022, electionDate: "2022-11-08", note: "Read only for the 10 odd-lettered Senate contests, first-choice totals." },
 ];
@@ -76,11 +82,33 @@ function parse2022(bytes: Buffer): RawGeneralContest[] {
   return contests;
 }
 
+const FINAL_ROUNDS_2026: readonly string[] = ["ak-2026-general-house-30-rcv-recount-pdf", "ak-2026-general-senate-m-rcv-pdf"];
+
+/** The district and winner an RCV Detailed Report names. */
+function parseFinalRound(bytes: Buffer): Readonly<{ key: string; winner: string }> {
+  const text = bytes.toString("utf8");
+  const title = text.match(/^(House|Senate) District ([0-9]+|[A-T])\s*$/m) ?? fail("FINAL_ROUND_TITLE");
+  const elected = [...text.matchAll(/^(.+) is elected because /gm)];
+  if (elected.length !== 1 || !/^Official results\s*$/m.test(text)) fail(`FINAL_ROUND_WINNER:${title[0].trim()}`);
+  return { key: `${title[1] === "Senate" ? "upper" : "lower"}|${title[2]}`, winner: elected[0]![1]!.trim() };
+}
+
+function parse2026(bytes: Buffer, readSource: (sourceId: string) => Buffer): RawGeneralContest[] {
+  const winners = new Map(FINAL_ROUNDS_2026.map((id) => { const report = parseFinalRound(readSource(id)); return [report.key, report.winner] as const; }));
+  const contests = parse2024(bytes).map((contest) => {
+    const key = `${contest.chamber}|${contest.district}`, winner = winners.get(key);
+    winners.delete(key);
+    return winner === undefined ? contest : { ...contest, winners: [winner] };
+  });
+  if (winners.size > 0) fail(`FINAL_ROUND_UNMATCHED:${[...winners.keys()].join(",")}`);
+  return contests;
+}
+
 export const ALASKA_GENERAL: StateGeneralAdapter = {
   stateCode: "AK",
   authority: "Alaska Division of Elections, official general election results (first-choice totals)",
   sources: SOURCES,
-  expectedContests: { "ak-2026-general-enr-by-precinct-csv": 50, "ak-2024-general-enr-by-precinct-csv": 50, "ak-2022-general-summary-xml": 10 },
+  expectedContests: { "ak-2026-general-enr-by-precinct-csv": 50, "ak-2026-general-house-30-rcv-recount-pdf": 0, "ak-2026-general-senate-m-rcv-pdf": 0, "ak-2024-general-enr-by-precinct-csv": 50, "ak-2022-general-summary-xml": 10 },
   // Dispatch on the file format, so a later ENRbyPrecinct.csv parses like 2024 without a code change.
-  parse: (bytes, source) => source.path.endsWith(".csv") ? parse2024(bytes) : source.path.endsWith(".xml") ? parse2022(bytes) : fail(`FORMAT_UNKNOWN:${source.id}`),
+  parse: (bytes, source, readSource) => FINAL_ROUNDS_2026.includes(source.id) ? [] : source.path.endsWith(".csv") ? (source.cycleYear === 2026 ? parse2026(bytes, readSource) : parse2024(bytes)) : source.path.endsWith(".xml") ? parse2022(bytes) : fail(`FORMAT_UNKNOWN:${source.id}`),
 };

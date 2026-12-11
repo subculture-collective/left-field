@@ -41,8 +41,10 @@ export function parseAlabamaGeneral(bytes: Buffer): RawGeneralContest[] {
  * Secretary of State's precinct-level workbooks (2026GeneralElectionPrecinctResults.zip, saved November 16, 2026):
  * 332 of 333 figures agree. Senate 10, Jesse Battles (I), is 20,392 in the canvass and 20,378 in the workbooks
  * (Cherokee 3,493 against 3,492, Etowah 15,759 against 15,746); the canvass county figures sum to its total, and the
- * canvass controls. A Cherokee County recount of Senate 10 on November 25, 2026 reported Battles 3,492 there; the
- * state has published no amended canvass.
+ * canvass controls. Senate 10 was recounted on November 25, 2026, and the State Canvassing Board certified the
+ * recount on December 10 (Jones 20,333, Battles 20,401, write-in 176; 20,320, 20,392 and 176 in the canvass). It is
+ * read from that certification, also a scan, whose page 4 prints the totals and the three counties that sum to them;
+ * the canvass skips it.
  */
 const TRANSCRIPTION_HEADER = "page\tchamber\tdistrict\tparty\tcandidate\twrite_in\tvotes";
 function parseAlabamaTranscription(bytes: Buffer): RawGeneralContest[] {
@@ -60,10 +62,13 @@ function parseAlabamaTranscription(bytes: Buffer): RawGeneralContest[] {
   return [...races.values()];
 }
 
+const CANVASS_2026 = "al-2026-general-certified-canvass-pdf", SENATE_10_RECOUNT_2026 = "al-2026-senate-10-recount-certification-pdf";
+
 export const ALABAMA_GENERAL: StateGeneralAdapter = {
   stateCode: "AL", authority: "Alabama Secretary of State, certified general canvasses of the State Canvassing Board (November 28, 2022; November 23, 2026)",
   sources: [{ id: "al-2022-general-certified-canvass-pdf", url: "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/Final%20Canvass%20of%20Results%20%28canvassed%20by%20state%20canvassing%20board%2011-28-2022%29.pdf", path: "data/source/rapid/state-general/al/2022-general-certified-canvass.pdf", cycleYear: 2022, electionDate: "2022-11-08", note: "All 105 House and 35 Senate districts; certified statewide totals.", pdfLayoutExtract: true },
-    { id: "al-2026-general-certified-canvass-pdf", url: "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf", path: "data/source/rapid/state-general/al/2026-general-certified-canvass.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "All 105 House and 35 Senate districts (140 contests); certified statewide totals, certified by the State Canvassing Board on November 23, 2026, read from a reviewed transcription of the scanned canvass.", transcription: true }],
-  expectedContests: { "al-2022-general-certified-canvass-pdf": 140, "al-2026-general-certified-canvass-pdf": 140 },
-  parse: (bytes: Buffer, source: StateGeneralSource) => source.transcription ? parseAlabamaTranscription(bytes) : parseAlabamaGeneral(bytes),
+    { id: CANVASS_2026, url: "https://www.sos.alabama.gov/sites/default/files/election-2026/2026StateCertificationofGeneralElectionResults-Canvassing.pdf", path: "data/source/rapid/state-general/al/2026-general-certified-canvass.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "139 contests: all 105 House and 35 Senate districts but Senate 10, which is read from its recount; certified statewide totals, certified by the State Canvassing Board on November 23, 2026, read from a reviewed transcription of the scanned canvass.", transcription: true },
+    { id: SENATE_10_RECOUNT_2026, url: "https://www.sos.alabama.gov/sites/default/files/election-2026/State%20Certification%20of%20Senate%20District%2010%20Recount%20Results.pdf", path: "data/source/rapid/state-general/al/2026-senate-10-recount-certification.pdf", cycleYear: 2026, electionDate: "2026-11-03", note: "Recount of Senate District 10 on November 25, 2026, certified by the State Canvassing Board on December 10, 2026: 1 contest, read from a reviewed transcription of the scan.", transcription: true }],
+  expectedContests: { "al-2022-general-certified-canvass-pdf": 140, [CANVASS_2026]: 139, [SENATE_10_RECOUNT_2026]: 1 },
+  parse: (bytes: Buffer, source: StateGeneralSource) => source.transcription ? parseAlabamaTranscription(bytes).filter((contest) => source.id !== CANVASS_2026 || contest.chamber !== "upper" || contest.district !== "10") : parseAlabamaGeneral(bytes),
 };

@@ -1,0 +1,4 @@
+page	chamber	district	party	candidate	write_in	votes
+4	upper	10	R	Andrew Jones	no	20333
+4	upper	10	I	Jesse Battles	no	20401
+4	upper	10		Write-In	yes	176
