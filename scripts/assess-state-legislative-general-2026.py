@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Compare the frozen pre-election Priority Index (v1.17) with certified 2026 state-legislative generals.
 
-    python3 -I scripts/assess-state-legislative-general-2026.py [--out metrics.json]
+    python3 -I scripts/assess-state-legislative-general-2026.py [--states TX,MO] [--out metrics.json]
+
+--states limits every figure to those states.
 
 Reads, from this checkout:
 - data/metadata/priority-index-pre-election-2026-v1.json (the frozen v1.17 rows, for rank);
@@ -10,9 +12,10 @@ Reads, from this checkout:
   seat's baseline contest, own-race margin and score components.
 
 A seat counts when it was scored in v1.17, its state has certified 2026 returns retained, and exactly one
-2026 general contest exists for its district and position. Winners are the top `seats` candidates of the
-certified count; a contest is left out when a write-in line reaches the winning places, when the last winning
-place is tied, or (Georgia) when the leader is at or under 50%. Single-seat contests carry the analysis;
+2026 general contest exists for its district and position. Winners are those the contest's `winners` names (a
+ranked-choice tabulation or a runoff), else the top `seats` candidates of the certified count; a contest is
+left out when a write-in line reaches the winning places, when the last winning place is tied, or (Georgia)
+when the leader is at or under 50% and no runoff winner is retained. Single-seat contests carry the analysis;
 multi-member contests (ND, SD, VT) are counted but left out of the rates.
 """
 import bisect
@@ -37,6 +40,8 @@ def load():
 
 
 def winners(contest):
+    if contest.get("winners"):
+        return [c for c in contest["candidates"] if c["name"] in contest["winners"]], None
     candidates = sorted(contest["candidates"], key=lambda c: -c["votes"])
     k = contest["seats"] or 1
     top = candidates[:k]
@@ -214,6 +219,10 @@ def assess(seats):
 
 def main():
     v117, snapshot, general = load()
+    if "--states" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--states") + 1].split(","))
+        v117 = {**v117, "rows": [row for row in v117["rows"] if row["stateCode"] in only]}
+        general = {**general, "contests": [c for c in general["contests"] if c["stateCode"] in only]}
     seats, skipped, states = join(v117, snapshot, general)
     result = {"v117Commit": V117_COMMIT, "generalResultsPackageSha256": general["packageSha256"], "snapshotPackageSha256": snapshot["packageSha256"],
               "states": states, "skipped": dict(skipped), **assess(seats)}
