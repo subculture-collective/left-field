@@ -96,8 +96,8 @@ export default function About() {
             <dt>Visit records</dt>
             <dd>
               The edge adds Rybbit, a self-hosted tracker served from this
-              domain. It records page addresses, the referring site, IP
-              address and approximate location, browser and device, clicks,
+              domain. It records page addresses, the referring site,
+              approximate location, browser and device, clicks,
               copied text, and page speed and errors. It records visits even
               when a browser sends Do Not Track or Global Privacy Control, but
               nothing on the address lookup and corrections pages.
