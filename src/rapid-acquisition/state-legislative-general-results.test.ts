@@ -98,9 +98,12 @@ describe("state-legislative general results", () => {
 
   it("reads California top-two and New York fusion returns", () => {
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [CALIFORNIA_GENERAL, NEW_YORK_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["CA", 200, 160, 40, [2022, 2024]], ["NY", 213, 150, 63, [2024]]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["CA", 300, 240, 60, [2022, 2024, 2026]], ["NY", 213, 150, 63, [2024]]]);
     const ca = value.contests.filter((contest) => contest.stateCode === "CA");
     expect(ca.filter((contest) => contest.cycleYear === 2024 && contest.chamber === "upper").map((contest) => Number(contest.district) % 2)).toEqual(Array(20).fill(1));
+    expect(ca.filter((contest) => contest.cycleYear === 2026 && contest.chamber === "upper").map((contest) => Number(contest.district) % 2)).toEqual(Array(20).fill(0));
+    // The Statement of Vote's Senate table (55-state-senator.pdf) gives these District Totals.
+    expect(ca.find((contest) => contest.contestId === "ca:state-leg-general:2026:upper:2")?.candidates.map((candidate) => [candidate.name, candidate.party, candidate.votes])).toEqual([["Damon Connolly", "Democratic", 315324], ["Tief Gibbs", "Republican", 106493]]);
     const sameParty = ca.find((contest) => contest.candidates.length === 2 && contest.candidates.every((candidate) => candidate.party === "Democratic"));
     expect(sameParty).toMatchObject({ contested: true, democraticMarginPercentagePoints: 100 });
     const ramos = value.contests.find((contest) => contest.contestId === "ny:state-leg-general:2024:upper:13");

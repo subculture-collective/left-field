@@ -4,14 +4,26 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
 /**
  * California Secretary of State, Statement of Vote candidate export (one row
  * per candidate per county). Assembly districts 1–80 are elected every two
- * years; Senate districts serve four-year staggered terms, odd numbers in
- * 2024 and even numbers in 2022, so both workbooks are read.
+ * years; Senate districts serve four-year staggered terms, even numbers in
+ * 2026 and 2022 and odd numbers in 2024. 2026 supersedes 2024's Assembly and
+ * 2022's Senate contests, and 2024 supplies the odd-numbered Senate seats. The
+ * workbook's name changes by election, so it is read from the Statement of
+ * Vote page.
  *
  * California's top-two general has one or two candidates per contest, who may
  * share a party; a single-candidate contest is uncontested. No write-in rows
  * exist for legislative contests.
  */
 const SOURCES: readonly (StateGeneralSource & { sheet: string })[] = [
+  {
+    id: "ca-2026-general-sov-candidates-workbook",
+    url: "https://elections.cdn.sos.ca.gov/statewide-elections/2026-general/sov/csv-voter-nominated.xlsx",
+    path: "data/source/rapid/state-general/ca/2026-general-sov-candidates.xlsx",
+    cycleYear: 2026,
+    electionDate: "2026-11-03",
+    note: "80 Assembly and 20 even-numbered Senate contests; certified 2026-12-11.",
+    sheet: "SOV Candidates Export",
+  },
   {
     id: "ca-2024-general-sov-candidates-workbook",
     url: "https://elections.cdn.sos.ca.gov/sov/2024-general/sov/csv-all-candidates.xlsx",
@@ -60,6 +72,6 @@ export const CALIFORNIA_GENERAL: StateGeneralAdapter = {
   stateCode: "CA",
   authority: "California Secretary of State, Statement of Vote",
   sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note }) => ({ id, url, path, cycleYear, electionDate, note })),
-  expectedContests: { "ca-2024-general-sov-candidates-workbook": 100, "ca-2022-general-sov-candidates-workbook": 100 },
+  expectedContests: { "ca-2026-general-sov-candidates-workbook": 100, "ca-2024-general-sov-candidates-workbook": 100, "ca-2022-general-sov-candidates-workbook": 100 },
   parse,
 };

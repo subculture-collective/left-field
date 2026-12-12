@@ -35076,20 +35076,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:10",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "5a699e71fab2d6f0dbd52bf08c0e107eeee3c682f7a4e9e051131964aa4b9a9f"
+      "rowSha256": "1de1b547c7c022f311a66cf05dfc54e07d96c69d66cbdc035bb63f9881588775"
     },
     {
       "chamber": "state_house",
@@ -35115,20 +35117,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:11",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "9a8150dbb5f37fa606b5c38278fd1155894baf51764eaf6d264fe614e69ad3b4"
+      "rowSha256": "13fa982074993776170ef14070060250002f14a896de66769f87ad760f44dada"
     },
     {
       "chamber": "state_house",
@@ -35154,20 +35158,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:12",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "41f6f7f753f397f9101cf02cb70f736ad0444fda13cb9f7bd598167a7e33fc47"
+      "rowSha256": "ad37f995f96230c1664c88badeea474c4707fa4dbee2d8e25c2ac203bbcd0d1c"
     },
     {
       "chamber": "state_house",
@@ -35193,20 +35199,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:13",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "09f334f0ef8944e381a4569f60fad518c6a5a64c1714b66f65e085a9a9288264"
+      "rowSha256": "098f9c43e330eacf4f36b8fc15836221f602dc37398cb2f75cd07480f32c1c58"
     },
     {
       "chamber": "state_house",
@@ -35232,20 +35240,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:14",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "20fa9e5bf9d56f0d5c4a3ae1abf27c0e15d3ab72b02743a027b1cea2037eae33"
+      "rowSha256": "63ddab2a73159ad524c42a6d553494e76c5baac9b634860cd205cbf9e8769eeb"
     },
     {
       "chamber": "state_house",
@@ -35271,20 +35281,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:15",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f41129f49f7e36d1b30018705b118f053de4030a849e87df298e2e761b0a4cef"
+      "rowSha256": "9e2bbc71e5d0490785c55d105590dd9f315d88f5ff73614052c224f487ee1727"
     },
     {
       "chamber": "state_house",
@@ -35310,20 +35322,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:16",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "dda57dff3289ace758a831d6abf71f22988f8c9d51dee92d6491a2571af93427"
+      "rowSha256": "a05d539599eb80fe36f2eeb29c40bf5941f907d9441bfa5c82ea88862c0e95e5"
     },
     {
       "chamber": "state_house",
@@ -35349,20 +35363,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:17",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b6cf12247a6ed457159bc3af157f9ffdeb385ec61b1bf5053c5b0ade58ac21f5"
+      "rowSha256": "2955c701b230c6f6ca365c09c3b14a3367fd03fe3705fa7a97ee7339e34a37e2"
     },
     {
       "chamber": "state_house",
@@ -35388,20 +35404,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:18",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "2c3f0d6ad0c543b594211c4d746ac097401a9bb91d73ed16d778e544ef96d504"
+      "rowSha256": "4561be78b718b1cdda6ff172b8f70a5766266e8846a66ede21e519b80239da81"
     },
     {
       "chamber": "state_house",
@@ -35427,20 +35445,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:19",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "db13bcde0c4332572d68f2dfc071b2a5b88a26f68a2c14368d26709a101c9be3"
+      "rowSha256": "a17cd7702702b33745538b01e31726a9c50c71a969fbce1cc07f75060ed3886b"
     },
     {
       "chamber": "state_house",
@@ -35466,20 +35486,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:1",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "70d22a0356c51d94abb0903876484f69d6b6e4920b55a6972b4f454e0e724411"
+      "rowSha256": "1f305b1ea062908ebf0380c2686e4b5625b61a8f69576c021db4025cbc01fdcc"
     },
     {
       "chamber": "state_house",
@@ -35505,20 +35527,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:20",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "7260a396a8dcf5f103c1b367f30834a871a9dc0fd41185c96959a821e53a3c2f"
+      "rowSha256": "5f274e6022f7ed0fca778e972d247c79829f04c8ec2c18a9eacfee5ba1e6dbdf"
     },
     {
       "chamber": "state_house",
@@ -35544,20 +35568,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:21",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b7f8066597a6dfc2d99e7639fb69fa2aabb8527104cc7fb474dcf29802102dfe"
+      "rowSha256": "085dd8971771c896d5df145b081361f4af52e79b5674bce96973b1aa32e0e8c3"
     },
     {
       "chamber": "state_house",
@@ -35583,20 +35609,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:22",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a1a765e9ebddf3f6b4dadf072c8e57447d232ed4c874334cbc94235a700d75e5"
+      "rowSha256": "c75bff064485fc27c5e1bed008c0414cea0d19f8ce6a4f2803e18b57c15e2c95"
     },
     {
       "chamber": "state_house",
@@ -35622,20 +35650,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:23",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "93baa04bf43400d9a0ef8f13e59e4b278e7d8ba5a703d3b15eb0ecc5738999f3"
+      "rowSha256": "f3c4725d789226cf30de3c73611c498e4c111e64f09862e05f66874baac6dc9c"
     },
     {
       "chamber": "state_house",
@@ -35661,20 +35691,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:24",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "0ce148ef1923b3169992234af5e26b2a7111c5ef57649a04cc4d01e939965e62"
+      "rowSha256": "e6dc53d6b3aee3b88f4c1f99eee35e3279fdec59adbcd1c063de126b05a939c8"
     },
     {
       "chamber": "state_house",
@@ -35700,20 +35732,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:25",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "3db51dccca16738a5154ab60e8cdc5d3a1c804dc201e341e2b4377f56cf548c3"
+      "rowSha256": "d84b4f1d5b42b280127de841591fcd7109816441bdb64aa79dde066b4d986c1b"
     },
     {
       "chamber": "state_house",
@@ -35739,20 +35773,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:26",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "ca93c090c313f7695a181e4f68df11351e4a13ee83de5eec2a7a511b741945ff"
+      "rowSha256": "b6d96723baa5c36d4e03a31b432939c80ce8f235f7ecb2c16d3a8d84547c205b"
     },
     {
       "chamber": "state_house",
@@ -35778,20 +35814,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:27",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "7d11935ebb00749a56667a3e2cb5471c0c2dd0ff63f06e28da73522c6cc26473"
+      "rowSha256": "99a243d7aad093213482e836b5e3d6b24430f0d8f377bb9cde07e7865e0ea42b"
     },
     {
       "chamber": "state_house",
@@ -35817,20 +35855,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:28",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "546eb8f48f0b07a31b80dcfab016ae42fab7944ec5add868e0cc6de72d50d0bd"
+      "rowSha256": "2d0d8a82fa1c22aaa42ac6aa9153fd097e3fcf4be4bd89a54a6a49456783c704"
     },
     {
       "chamber": "state_house",
@@ -35856,20 +35896,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:29",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "6e12ad5345484e3f8b89bb865aa8be30ccfe3d379230feeb76c3f2ba754f66b7"
+      "rowSha256": "6cab43bf13de39ca0aa228db67cc6d5a1552adbc5be7a4d661c08b580041b826"
     },
     {
       "chamber": "state_house",
@@ -35895,20 +35937,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:2",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "5667f226b827ebbccfdd17b41d9a8d147ea6f162d2a97238f4daf57cbd66e9ac"
+      "rowSha256": "c6a6fb6aec2abaa4d054fa0086f958f8671640001579ce778f369bf94947a29f"
     },
     {
       "chamber": "state_house",
@@ -35934,20 +35978,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:30",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "659703107ed13322b6916602829a9d17daa5b8ba11e37196258eb20d2729aecb"
+      "rowSha256": "18546fabb47c05b5df58bc6ca1ebc0e15b226bc843091d0e53ba5def809cf7a8"
     },
     {
       "chamber": "state_house",
@@ -35973,20 +36019,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:31",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "432cae91b586caa5c94a11e26916899e241b3997e51d8a5ad36b7a92fb89544c"
+      "rowSha256": "93920b55d5a2203835e800bd9fa8333c66bb78fcfba0b054878f77f87fbdba85"
     },
     {
       "chamber": "state_house",
@@ -36012,20 +36060,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:32",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "27a6442ff1e0eb6efd9628eb882130ef8ceed813abbb65e44c373b9df2ddd2af"
+      "rowSha256": "0fbce3a41cd3a4b78c57e84149471d69b61b3e588f6d8b31ad68fcc504ef44fc"
     },
     {
       "chamber": "state_house",
@@ -36051,20 +36101,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:33",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a62d0750894f42246813136c997d78e31402f45c1ee5b31f4bb6ff7e8a98ebb0"
+      "rowSha256": "e06f78c7035720080759329ceef430e18f1596e5b55c8c877645b207fc5f3ae5"
     },
     {
       "chamber": "state_house",
@@ -36090,20 +36142,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:34",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "62247834e42b11641406bbcea27eff05f196ae3d20330b6242f3aea2902c0cef"
+      "rowSha256": "2bc8e2b2fb9c9b10c18cc7926c537069181e32b2486f67088f8024173d1c3e42"
     },
     {
       "chamber": "state_house",
@@ -36129,20 +36183,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:35",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "90c699a39e77bb844ae91b3218878ee950e0303a19bfe58488647411283ae5ef"
+      "rowSha256": "1f45c1ed89a9caa3c45822d55d224e1d6b9076ab80433d6cad60d8af43e39008"
     },
     {
       "chamber": "state_house",
@@ -36168,20 +36224,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:36",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "edc9e1a89bfe4e336778dd121e815abaf9f5f43d62f1517957d60c14920e28e9"
+      "rowSha256": "f1762a11c61b4860ecb051619b2822e2930c82fca9aaef202112be2d4f588a5d"
     },
     {
       "chamber": "state_house",
@@ -36207,20 +36265,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:37",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f465292e2904348235241e323d4670118a47588bd4aafe6468f8675cad009435"
+      "rowSha256": "23cdbbcb0cef1bf7d0b96508a94bd5162fee7e492fae48ac2c83522814ff8795"
     },
     {
       "chamber": "state_house",
@@ -36246,20 +36306,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:38",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "fb3b64ed220654dfc7c014acf6366cb520dc9bc07420555727853f9b0d796ca8"
+      "rowSha256": "234c8a7fbe3beb07db38f721216bbbaeff5d0ecd78e4394af012a7f1eb4be4e7"
     },
     {
       "chamber": "state_house",
@@ -36285,20 +36347,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:39",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "8c9ff7dfe458cbf8a3b2eb2e4a04c459810cf7214cf804d86776d1afdc0fb76a"
+      "rowSha256": "a73bac34ba4a48dfbe7454b800bc966307d93d1b510561a87fbcbce04b3322cf"
     },
     {
       "chamber": "state_house",
@@ -36324,20 +36388,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:40",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f2f9a754a238dd998b7788f7cf61642d622039fa5cea138d11d7f374d1a4a3da"
+      "rowSha256": "b664c7d7d7b2f662fab361bdc902447f3cbf38591a0287f6716a78f2aa8e640c"
     },
     {
       "chamber": "state_house",
@@ -36363,20 +36429,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:41",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "c72de8794c27390ac932417ad592dd67f7d6f4d42cbfaabd44dc3b3b46905ae7"
+      "rowSha256": "92bc53c15dd568b9b7ec25adab35c3807d6ea0b14bced85fa5f72ca02aadbf62"
     },
     {
       "chamber": "state_house",
@@ -36402,20 +36470,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:42",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "504bdaa69ab7c6c234cd2aa081d51cc0f899c006861ec145a5f6756446f60274"
+      "rowSha256": "b0f36ff8d24454b9b52bc5971a29c1729d6c78f7d7a5c7eede29039b2fa48c5e"
     },
     {
       "chamber": "state_house",
@@ -36441,20 +36511,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:43",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "4887a9a3780af33d79c7774196046d590c970397c8b2b41d7e5b0fe06469f3ba"
+      "rowSha256": "0a27ac8c122f514f43f629242f2baa1c41dfe2a13aa3ac12ad5fac1e6dc01835"
     },
     {
       "chamber": "state_house",
@@ -36480,20 +36552,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:44",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "d0e6721ae4d89c0c04468f93c4264679f834ff833281eca5d0ecac5606affdea"
+      "rowSha256": "e618a42c0203c381f03542594c2a7893d03f1d1f33d7abba19b72d26dac4224e"
     },
     {
       "chamber": "state_house",
@@ -36519,20 +36593,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:45",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "4ed9f2b8b8c6626e1196f5e77d2620a470e4b6ffed4fb9421bf9780dddf44656"
+      "rowSha256": "011311549fe6cbfd1816634038ea0a3b90facf41bc97be1a1d083e867b683bc2"
     },
     {
       "chamber": "state_house",
@@ -36558,20 +36634,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:46",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "215decfb443290d38bf64774b761ec6a7cc0f12aa09e1d40b58ce1f5843a9658"
+      "rowSha256": "c3c1cef62bdd5c46a8fac4d68d6f528d4444126885f6064f5f8b45b5a6fab801"
     },
     {
       "chamber": "state_house",
@@ -36597,20 +36675,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:47",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "7652b814eb7af67ba8d1ed0d8946201b490e95623405a7a29cde8edb7f19e6da"
+      "rowSha256": "133f11f53c7ef6705b930467de1c60cc04a146e60f45eb7388651d7be3a2c600"
     },
     {
       "chamber": "state_house",
@@ -36636,20 +36716,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:48",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b093ba092c528e7bbe3815dd872300afde2f87eeb4778baaa813ee35d0820361"
+      "rowSha256": "1ffe90828fd2943bdb7c846372b6e082ae52298ee8a6e89df9f6450834d7fa84"
     },
     {
       "chamber": "state_house",
@@ -36675,20 +36757,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:49",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "96f02d53f911a52d31384b88e54b75783b5f249e7a72a408a605ba475f7693e9"
+      "rowSha256": "78f53faa4b1ae98395c0c98e370dcb9530ed8998b27eae1a174fa96dd85634d2"
     },
     {
       "chamber": "state_house",
@@ -36714,20 +36798,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:4",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "75596e1c198e37ac8b56fb927ddb899d26b41924c897ac7c79b449b5489d5118"
+      "rowSha256": "02e3cab12d0959b32dc5892b1be1bfaff747923d973d16e8bb2d8106409698a3"
     },
     {
       "chamber": "state_house",
@@ -36753,20 +36839,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:50",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "0d03b0b3fb7ec144e9c40f9fe79ae776ba38c4d60f92cfe4d570d1c62cedf1e4"
+      "rowSha256": "6e2557ccc2b388c92fb8fdf99114485d2fbe877f95381d32dbf63c3f31de0dd7"
     },
     {
       "chamber": "state_house",
@@ -36792,20 +36880,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:51",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b1ecda2a2d79a0157c5eba61d58db08a7456066e78948684de6e81fd5b2efacf"
+      "rowSha256": "0dddd4c67d096a3ffdf8b99c65db8a5a74b7b64ffaa16b68997006dd3578d7df"
     },
     {
       "chamber": "state_house",
@@ -36831,20 +36921,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:52",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "e118ebf03f44f4d40c77bd7292ff5240158e827af7eda35031222a53e9a59721"
+      "rowSha256": "02cc225b4a47eb4422a5c9b202ce0fcf0a1ce1ee51f82625831c565c125bde56"
     },
     {
       "chamber": "state_house",
@@ -36870,20 +36962,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:53",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "bcedd65e38d6261e55445ea1a44d759436a01bde748cac949e92b32bdde8c3ce"
+      "rowSha256": "0ede5aa64c0f82ea6b0757b5f12fc9c52022de4646651d6cfd595b9734c16407"
     },
     {
       "chamber": "state_house",
@@ -36909,20 +37003,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:54",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a964ec68fabbf30a98fa0eee69c915b0b0925c717d487cb4732f9c881d6b2388"
+      "rowSha256": "62602de899bc8e9d9cbfaac119e6f7d5e41289d4adbddc9d67345d1db0005679"
     },
     {
       "chamber": "state_house",
@@ -36948,20 +37044,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:55",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "5ba7b1f95429f3856661c5d4cf7854c8a130cd0b9d336c98dee33369f48a05ac"
+      "rowSha256": "9862e94174e792357eef88bdaf03b4e2cbfdd930923647f49329450d252e4f36"
     },
     {
       "chamber": "state_house",
@@ -36987,20 +37085,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:56",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a884cd4b355d22012e10ad89e19a08fb4dcfc75993da978c11e83724e587dfcd"
+      "rowSha256": "8ddde6101df94426bb0197558403b463dc966189c939a52df746556fbcae248b"
     },
     {
       "chamber": "state_house",
@@ -37026,20 +37126,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:57",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a26f997167a981534f812989253c8fc6534ac2f2b391cb99e7dddc24756ac5d8"
+      "rowSha256": "0cc2706f55b59db9d638975af79650dfb161a919735a36edf7e3271edf0b9979"
     },
     {
       "chamber": "state_house",
@@ -37065,20 +37167,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:58",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "33a2bb8e9c033fc64adb7207889927def358d0a1b69bee4678f871ffe8824a01"
+      "rowSha256": "72a746fbb8e80bfd4c5ccc739cb5ffc4b276b71f1d867cc9111c681005deaa9c"
     },
     {
       "chamber": "state_house",
@@ -37104,20 +37208,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:59",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "68f7912cffee08b56eebbfb14730c0f4c85bc4017e7675b6bb034379874cf368"
+      "rowSha256": "5c457dcb0e3ffa7b0415b7db4bc44bf19d0599f06c63baab5934d5a565b71640"
     },
     {
       "chamber": "state_house",
@@ -37143,20 +37249,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:5",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "9ec2878f1e528060359d15ef426798c408fae8aa44bb4894e22ba99866480b61"
+      "rowSha256": "7c81c613a497ee2ea7298b6cdf2aa36bcd633e7ac60cacdfef3c0b1386ee678f"
     },
     {
       "chamber": "state_house",
@@ -37182,20 +37290,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:60",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "38d4368ec3de5f1bcc38522b4cdaff460d5d8e433aaa44ba50d26d2db6cd70a8"
+      "rowSha256": "d242a51efb5d813c0373c92c8ba23550b44aa5f7fc239c48e7e053ae68b680a3"
     },
     {
       "chamber": "state_house",
@@ -37221,20 +37331,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:61",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b1845ca9b5f361881eefa3a5392e31b0529466a1c52157b1f520ace95e832b57"
+      "rowSha256": "81ecb7da272b5ff7c7bf2c98d077c60067a184feaf6c043d70e9b2f8e474dbf5"
     },
     {
       "chamber": "state_house",
@@ -37260,20 +37372,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:62",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "6ee6190954672b7ef34c2fdeb6a84c686a78f047d92f6c8743ef46926772055c"
+      "rowSha256": "25497b3a3a9173b334f19a3f377f37a6f35f8b57ae3975b7fc0f6ca1c3d79202"
     },
     {
       "chamber": "state_house",
@@ -37299,20 +37413,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:63",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "28c80ecd5ed4e727d65cd49f80193f3a787303393397e2178ff8a8f7e7343fb8"
+      "rowSha256": "46b4c9930c7bdeba25cded85bacb7235204c6c9b4a116797539cb37ba093cce5"
     },
     {
       "chamber": "state_house",
@@ -37338,20 +37454,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:64",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "af1f835156c81943a31924c658e03b3f4e76a5365da25717bf0d9bbd7dee2b6b"
+      "rowSha256": "4da2827839078193c32ca12ad14a41509d892522d48b919a772f9e5cfbab721c"
     },
     {
       "chamber": "state_house",
@@ -37377,20 +37495,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:65",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "3ab358fd0f90a1b669d1ac582b566329bd9aaa6160ea3808da81719866d955e6"
+      "rowSha256": "b3b712618984062a0053f72f7c6dfd04629d6f956211f93c151b018bd3ee1867"
     },
     {
       "chamber": "state_house",
@@ -37416,20 +37536,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:66",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "676169384d54be80d9ca5fb19f33030b3271e69561bc85320ea2eed7f954f3af"
+      "rowSha256": "2b052d45a402700f9234b1fe4b4ae3282e379712b09bf280f2dd20cf939ee37f"
     },
     {
       "chamber": "state_house",
@@ -37455,20 +37577,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:67",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "55750e048f60e92c5241e2eb406b02fe372592d3dd91dd0b39ecae647711514f"
+      "rowSha256": "1162e4c709a791552dd9aa829ee20fe0df01414a1e8855bbd27fdb44497949fe"
     },
     {
       "chamber": "state_house",
@@ -37494,20 +37618,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:68",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f98be2892b90672304582be959880040f254ba99748ee5f340791a7579406846"
+      "rowSha256": "f23e7b1773f5914b692ff27698ba56183a18a52e4280891b8e42aac49a7d3a09"
     },
     {
       "chamber": "state_house",
@@ -37533,20 +37659,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:69",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "2957761eabb080e7a77ce00db201e331e3ef5c6f5df51f0b855eb4030ea0b862"
+      "rowSha256": "4fd953ee99324020e8fdb6e7a53079d57d791e52b89c62ab466c07f3e0d33e75"
     },
     {
       "chamber": "state_house",
@@ -37572,20 +37700,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:6",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b33d66d4df7b8d92cad00ff8ddd58c2ff93b7cd2cb1f5ecc2e20f5a37ca5bc32"
+      "rowSha256": "08abf74271e121d1dd066c02b8322477ff2e51ae079ddb59c296893cb77889fa"
     },
     {
       "chamber": "state_house",
@@ -37611,20 +37741,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:70",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "b2d6e591ee9ed5c2385ef55887e8e8a3a788107db1f4134d2a968c8159102b74"
+      "rowSha256": "aacae84d186095ae2795ad5a963742597b2a2b2e5e7c457b38ba270f930c8079"
     },
     {
       "chamber": "state_house",
@@ -37650,20 +37782,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:71",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f234cae267c9b6d3fc728b4b31cb24661977a9ed966d82fba44b1ffcc7dec95e"
+      "rowSha256": "26d8ebce046af0671293c211b72ac3a93a32fac2d157f37f78453e0dfe6415bc"
     },
     {
       "chamber": "state_house",
@@ -37689,20 +37823,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:lower:72",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_flipped",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "1cd8f83f590654172f9615ffa2ae2174917ec7decebf7b0d919fee82edc86cf8"
+      "rowSha256": "314ee562df801f0d6b3044db4d4125f0368768698503b6f3bcd8f92e511df06d"
     },
     {
       "chamber": "state_house",
@@ -37728,20 +37864,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:73",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a2867f8aa89c26387cdc594fc0030dcea91aa6bd908af13704294a293b872195"
+      "rowSha256": "c17861dbbcd049a391be39ce6e8e3e996100f792b610d74ae984bb6d93aadffe"
     },
     {
       "chamber": "state_house",
@@ -37767,20 +37905,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:74",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "3b88027a6dfc20de2778ef8fb0af33835e02c8025a39455707e884d2d05c0dac"
+      "rowSha256": "b2422755a359d0013b9c3eb2f97a0dbd97185f9634c31fe39b9f770499ff82d4"
     },
     {
       "chamber": "state_house",
@@ -37806,20 +37946,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:75",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "9c8abc97106ab4c07c5b2162ba4b0a4a81727d6a3c1973e2d5d8f3ce1777b091"
+      "rowSha256": "44ac9531a87b1aefd556c49b63551cd7c37423f66f24fe3eb73701f3fde07494"
     },
     {
       "chamber": "state_house",
@@ -37845,20 +37987,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:76",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "1d6ad722e90eb4ef733b6cdf019e12057a4ca89fab72aa9d690b97f8d6691169"
+      "rowSha256": "e8733f6c2664cbfa220f096211b599dadb1c09fffa05288ca6f17996848f0fdb"
     },
     {
       "chamber": "state_house",
@@ -37884,20 +38028,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:77",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "2924586634bdf0d2e1e3f8bcbf5752c3b873bb2cd08ebf8c8cf4358cfdccee9a"
+      "rowSha256": "b2444607e9e421c352873bb7e2c7b4430328d990283d358f630f7fe26471b448"
     },
     {
       "chamber": "state_house",
@@ -37923,20 +38069,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:78",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "082515f6e7ba20d4728e4b2f0233e81129084813f4ae95eb504c3e63e1c98e60"
+      "rowSha256": "0981bf655d9001c069507089985928dda1974983dc17c74eada549b8d12ad945"
     },
     {
       "chamber": "state_house",
@@ -37962,20 +38110,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:79",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f1b67c50c6f9632fe40eef9c80206bfeeac5045bc2dba03f0038d59e0f75b8bd"
+      "rowSha256": "76d616e104c5ea63bc68351c63683b1ed934cb629edc2430cc7561b1d78a66d5"
     },
     {
       "chamber": "state_house",
@@ -38001,20 +38151,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:7",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "6a6c19e87cb84e07f5f70d1fe42630111bf118487644710e40e5541c91ed17a0"
+      "rowSha256": "fb8ac55b7f6344ce66f34ba5fdd163031cc00a93a801064db301bb6eb6666e47"
     },
     {
       "chamber": "state_house",
@@ -38040,20 +38192,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:80",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "3388b8138ac9a7c4f95b2de96de3a9319bd21074e452309e6770855ccbc531d0"
+      "rowSha256": "420188d19d57a4946e11055bea463e0ca8d442c63436c85427bd7c9f3c2ed6cc"
     },
     {
       "chamber": "state_house",
@@ -38079,20 +38233,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:8",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "cd57cbb32b4ce108c4d40f42cfb4c9731eecef9be4ba993a4446421ac6ffaa51"
+      "rowSha256": "4d07a97084ee5eb49d53a8bb1d39223b1ad6042fb176f2c9e3cc76d9964e4563"
     },
     {
       "chamber": "state_house",
@@ -38118,20 +38274,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:lower:9",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "f2b7863d2488823787d5e0fb963b954e843b15d96a496929f59b04f51ea6c5ae"
+      "rowSha256": "5c177ea3db3f8e806c92d75da44b4f9d5458e66ced7c4a06269d3059f82ba470"
     },
     {
       "chamber": "state_house",
@@ -241028,20 +241186,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:12",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "1cbf7d541ebfc57400a2a13d541ddf7375610ae2cb4a88e8b134a47a9d8a7138"
+      "rowSha256": "53d17e57625b319341d186f26a246fadcf080a0dce2062c3b332619e8b69175b"
     },
     {
       "chamber": "state_senate",
@@ -241103,20 +241263,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:14",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "dbb9df1677c7ba2b8a8c57f68055681db3e21df1e1a9461178d6772daccfca26"
+      "rowSha256": "583dc24df462ebece34089a122454034a0573a45cffd226c04ee066a6ef78f32"
     },
     {
       "chamber": "state_senate",
@@ -241178,20 +241340,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:16",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "59e68834dbee45f4663826052652c2b9e3afe1ae5b490f40d85923cff6979492"
+      "rowSha256": "135258f148fb03e4527ae17e21dedfe2bfab6c09df3e8c0ad68fb4755ade4f44"
     },
     {
       "chamber": "state_senate",
@@ -241253,20 +241417,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:18",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "566cc45dc8afff01b5385275d1ce99ad32fd71f933e2c9007ef79fa379f0c9be"
+      "rowSha256": "5caf1fddb63d17a8ecc4b1c8396c208f11a2bc157c0313545762183fe91f4d2f"
     },
     {
       "chamber": "state_senate",
@@ -241364,20 +241530,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:20",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "e02e3dee4d96d1da85cce5c2ef57807bd5822045f1c9b42bf8546ac6fe6e5d46"
+      "rowSha256": "7f66e7346359209272bfba4bc2a0ec56a59a313be96c5320d0a4425557208b1e"
     },
     {
       "chamber": "state_senate",
@@ -241439,20 +241607,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:22",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "a2e4e9b4405129afc115787dc11cdde41fe08c00072c6785bdeb6c6b59804fc7"
+      "rowSha256": "8fe1d6aaa06a593f776ce160a720726df161f8529bd74dc7b4805b93e8b09707"
     },
     {
       "chamber": "state_senate",
@@ -241514,20 +241684,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:24",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "2869420b0bae2a5e1627989f68f99bb1efca00cbaece4b25948d486ea2ecd3ba"
+      "rowSha256": "fb9e40b585753eb9e41f558d08dfa92950ffda36bf78c296be2d8b2161010d29"
     },
     {
       "chamber": "state_senate",
@@ -241589,20 +241761,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:26",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "df148acdcbbb8949bad9ab04d0604767eb223f4fc679641694accd485c0456f5"
+      "rowSha256": "d6da42835aa951543d393bda08928bc5bcfda56471f686fea1870ac115b67ea3"
     },
     {
       "chamber": "state_senate",
@@ -241664,20 +241838,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:28",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "29f9c18e4d96b84c2dcfbd293fb5844177072b30b7b0be48798833674f957be9"
+      "rowSha256": "88ded339d3618f07d2817aac4aac87f1cdc6fbca18295020c5f27a03d11719e2"
     },
     {
       "chamber": "state_senate",
@@ -241739,20 +241915,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:2",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "461a85b805842aa1d1714e92ea74047c282df8926c12e6af00b5400c023b94ff"
+      "rowSha256": "f0a2c554aa63960b20306d1599e471bcdb2e91f704df8c16476dd2b3993f3459"
     },
     {
       "chamber": "state_senate",
@@ -241778,20 +241956,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:30",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "71aca7b7d762c1d33c814992649e9f7c3a34b0527322e4af6748b4539bda7e93"
+      "rowSha256": "2fcff3564400059376ed702c78e535d4234d5a09460d4478aa839ff160fea543"
     },
     {
       "chamber": "state_senate",
@@ -241853,20 +242033,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:32",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "679ce84f83ef10741c3348fff86014ea8f282690bc074d8218960edb6180f370"
+      "rowSha256": "da48349db1ab2be1a1fae298f0e6499f572bb3de54556eb8b54739b65454896b"
     },
     {
       "chamber": "state_senate",
@@ -241928,20 +242110,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:34",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_held",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "95b030b16086e83b8a95d679da231d56bbb52f5f342e3b150decc3dc9ba916f8"
+      "rowSha256": "4eb6359d8057ef74e74a7098c863b4c505afd002ed12a41190a84ddb0557e1b6"
     },
     {
       "chamber": "state_senate",
@@ -242003,20 +242187,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:36",
+        "countStatus": "certified",
+        "status": "lost",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_lost_general",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "e1ededd8c0c02caeff8f19a034eefe2a4e5e05f2fba5c1a22d87dd47088643ed"
+      "rowSha256": "00573135d569121f992e4091177aa0fa551875536cb8a46b969d43879b7ae3f1"
     },
     {
       "chamber": "state_senate",
@@ -242078,20 +242264,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:38",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "1b542f7575d7cd4a32f11975d96aa5121fa99b3e2173810e432716b3a2a3e331"
+      "rowSha256": "31eec3ca5021a89077f01c6124d281b7681fcab09e9983e7483fbe7772e303f5"
     },
     {
       "chamber": "state_senate",
@@ -242189,20 +242377,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ca:state-leg-general:2026:upper:40",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Democratic",
+      "outcome": "open_seat_flipped",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "21433287e5e6f3d5b629d2d0be5d362c749e5ae989499066873c9c7495fa0b9e"
+      "rowSha256": "b6459529a882793dcb93f7c035b465970fda3ff19cca2fbbf343fa4c76569e74"
     },
     {
       "chamber": "state_senate",
@@ -242303,20 +242493,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:6",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "08a471032ebb455cbc49c606e2900dad5423c01ab310ba47f5ad79ae71583f3e"
+      "rowSha256": "1b9e279252350cf3cd47115184404365e6c063c490f97a6bfb176ce9669b401e"
     },
     {
       "chamber": "state_senate",
@@ -242378,20 +242570,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ca:state-leg-general:2026:upper:8",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_vote_order_certified"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ca-2026-primary-sov-voter-nominated-xlsx"
+        "ca-2026-primary-sov-voter-nominated-xlsx",
+        "state-legislative-general-results-v1",
+        "ca-2026-general-sov-candidates-workbook"
       ],
       "observedAt": "2026-12-11",
-      "rowSha256": "9ecaa529ea4b8b6319e6bde1db688cc420625f5b9b4dafe754a9e2d94fd644bc"
+      "rowSha256": "e3916e563b491030f1226be4d05a17f4b5d035887a71529923b2432f87d9e815"
     },
     {
       "chamber": "state_senate",
@@ -312664,12 +312858,12 @@
       "not_up_in_2026": 1307,
       "incumbent_ran_for_other_office": 16,
       "incumbent_lost_primary": 178,
-      "incumbent_lost_general": 335,
-      "incumbent_won": 3594,
-      "open_seat_held": 706,
-      "open_seat_flipped": 101,
+      "incumbent_lost_general": 343,
+      "incumbent_won": 3664,
+      "open_seat_held": 723,
+      "open_seat_flipped": 103,
       "seat_changed_hands": 0,
-      "unknown": 1679
+      "unknown": 1582
     },
     "byChamber": {
       "house": {
@@ -312709,23 +312903,23 @@
         "not_up_in_2026": 449,
         "incumbent_ran_for_other_office": 0,
         "incumbent_lost_primary": 121,
-        "incumbent_lost_general": 279,
-        "incumbent_won": 2890,
-        "open_seat_held": 526,
-        "open_seat_flipped": 72,
+        "incumbent_lost_general": 286,
+        "incumbent_won": 2950,
+        "open_seat_held": 537,
+        "open_seat_flipped": 73,
         "seat_changed_hands": 0,
-        "unknown": 1025
+        "unknown": 946
       },
       "state_senate": {
         "not_up_in_2026": 779,
         "incumbent_ran_for_other_office": 0,
         "incumbent_lost_primary": 44,
-        "incumbent_lost_general": 56,
-        "incumbent_won": 703,
-        "open_seat_held": 179,
-        "open_seat_flipped": 28,
+        "incumbent_lost_general": 57,
+        "incumbent_won": 713,
+        "open_seat_held": 185,
+        "open_seat_flipped": 29,
         "seat_changed_hands": 0,
-        "unknown": 185
+        "unknown": 167
       }
     }
   },
@@ -313080,12 +313274,12 @@
           "not_up_in_2026": 5,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 2,
-          "incumbent_lost_general": 43,
+          "incumbent_lost_general": 46,
           "incumbent_won": 9,
           "open_seat_held": 2,
           "open_seat_flipped": 11,
           "seat_changed_hands": 0,
-          "unknown": 25
+          "unknown": 22
         }
       },
       {
@@ -313096,12 +313290,12 @@
           "not_up_in_2026": 15,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 3,
-          "incumbent_lost_general": 72,
+          "incumbent_lost_general": 74,
           "incumbent_won": 18,
           "open_seat_held": 3,
           "open_seat_flipped": 19,
           "seat_changed_hands": 0,
-          "unknown": 59
+          "unknown": 57
         }
       },
       {
@@ -313112,12 +313306,12 @@
           "not_up_in_2026": 170,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 75,
-          "incumbent_lost_general": 141,
-          "incumbent_won": 1356,
-          "open_seat_held": 267,
-          "open_seat_flipped": 34,
+          "incumbent_lost_general": 143,
+          "incumbent_won": 1365,
+          "open_seat_held": 269,
+          "open_seat_flipped": 35,
           "seat_changed_hands": 0,
-          "unknown": 442
+          "unknown": 428
         }
       },
       {
@@ -313129,11 +313323,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 27,
           "incumbent_lost_general": 4,
-          "incumbent_won": 836,
-          "open_seat_held": 132,
+          "incumbent_won": 870,
+          "open_seat_held": 135,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 219
+          "unknown": 182
         }
       },
       {
@@ -313145,11 +313339,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 5,
           "incumbent_lost_general": 0,
-          "incumbent_won": 187,
-          "open_seat_held": 18,
+          "incumbent_won": 194,
+          "open_seat_held": 20,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 64
+          "unknown": 55
         }
       },
       {
@@ -313161,11 +313355,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 7,
           "incumbent_lost_general": 4,
-          "incumbent_won": 371,
-          "open_seat_held": 73,
+          "incumbent_won": 381,
+          "open_seat_held": 77,
           "open_seat_flipped": 5,
           "seat_changed_hands": 0,
-          "unknown": 163
+          "unknown": 149
         }
       },
       {
@@ -313195,9 +313389,9 @@
           "incumbent_lost_general": 22,
           "incumbent_won": 7,
           "open_seat_held": 1,
-          "open_seat_flipped": 7,
+          "open_seat_flipped": 8,
           "seat_changed_hands": 0,
-          "unknown": 7
+          "unknown": 6
         }
       },
       {
@@ -313208,12 +313402,12 @@
           "not_up_in_2026": 377,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 26,
-          "incumbent_lost_general": 18,
-          "incumbent_won": 280,
-          "open_seat_held": 77,
+          "incumbent_lost_general": 19,
+          "incumbent_won": 282,
+          "open_seat_held": 78,
           "open_seat_flipped": 12,
           "seat_changed_hands": 0,
-          "unknown": 79
+          "unknown": 75
         }
       },
       {
@@ -313225,11 +313419,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 6,
           "incumbent_lost_general": 1,
-          "incumbent_won": 202,
-          "open_seat_held": 39,
+          "incumbent_won": 205,
+          "open_seat_held": 42,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
-          "unknown": 40
+          "unknown": 34
         }
       },
       {
@@ -313241,11 +313435,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 2,
           "incumbent_lost_general": 0,
-          "incumbent_won": 42,
+          "incumbent_won": 44,
           "open_seat_held": 10,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 10
+          "unknown": 8
         }
       },
       {
@@ -313257,11 +313451,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 1,
           "incumbent_lost_general": 3,
-          "incumbent_won": 104,
-          "open_seat_held": 24,
+          "incumbent_won": 107,
+          "open_seat_held": 26,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
-          "unknown": 31
+          "unknown": 26
         }
       }
     ],
@@ -313272,12 +313466,12 @@
           "not_up_in_2026": 286,
           "incumbent_ran_for_other_office": 3,
           "incumbent_lost_primary": 39,
-          "incumbent_lost_general": 39,
-          "incumbent_won": 1005,
-          "open_seat_held": 168,
+          "incumbent_lost_general": 40,
+          "incumbent_won": 1041,
+          "open_seat_held": 174,
           "open_seat_flipped": 11,
           "seat_changed_hands": 0,
-          "unknown": 299
+          "unknown": 256
         }
       },
       {
@@ -313286,12 +313480,12 @@
           "not_up_in_2026": 230,
           "incumbent_ran_for_other_office": 5,
           "incumbent_lost_primary": 35,
-          "incumbent_lost_general": 204,
-          "incumbent_won": 597,
-          "open_seat_held": 97,
-          "open_seat_flipped": 63,
+          "incumbent_lost_general": 210,
+          "incumbent_won": 618,
+          "open_seat_held": 103,
+          "open_seat_flipped": 64,
           "seat_changed_hands": 0,
-          "unknown": 620
+          "unknown": 586
         }
       },
       {
@@ -313300,12 +313494,12 @@
           "not_up_in_2026": 243,
           "incumbent_ran_for_other_office": 8,
           "incumbent_lost_primary": 39,
-          "incumbent_lost_general": 49,
-          "incumbent_won": 895,
-          "open_seat_held": 178,
-          "open_seat_flipped": 10,
+          "incumbent_lost_general": 50,
+          "incumbent_won": 908,
+          "open_seat_held": 183,
+          "open_seat_flipped": 11,
           "seat_changed_hands": 0,
-          "unknown": 429
+          "unknown": 409
         }
       },
       {
@@ -313765,6 +313959,6 @@
       }
     ]
   },
-  "rowSetSha256": "1fe7912e78fa78133392c19edef9cd106fe53592008712a3849fb352d70fa9a7",
-  "packageSha256": "a523a2807d6decb57c642bdf2faf63edd89713abc4eb5adad0a613b3bbc34d29"
+  "rowSetSha256": "3e87fb784460bb3e67073fd9e6ec480896743f4952952af57f9731978867b699",
+  "packageSha256": "06f89d60976cd64ed986cded1d74901555165f83518810c1871c5f87b958575a"
 }
