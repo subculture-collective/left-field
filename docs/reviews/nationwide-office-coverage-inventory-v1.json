@@ -294,13 +294,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "ca-2026-general-sov-candidates-workbook",
             "ca-2024-general-sov-candidates-workbook",
             "ca-2022-general-sov-candidates-workbook"
           ],
-          "historicalContestCount": 200,
+          "historicalContestCount": 300,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },

@@ -20,7 +20,7 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 263, noMajorPartyInContest: 40, partyMismatches: 4, holderPartyNotScored: 11, rosterPredatesContest: 1244, noDemocratInBaseline: 891, holderLostPrimary: 7 });
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 263, noMajorPartyInContest: 40, partyMismatches: 3, holderPartyNotScored: 11, rosterPredatesContest: 1272, noDemocratInBaseline: 889, holderLostPrimary: 7 });
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
     expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary).toBe(value.summary.seats);
@@ -32,7 +32,7 @@ describe("state-legislative score v0.1", () => {
     const vaSenate = value.rows.filter((row) => row.stateCode === "VA" && row.chamber === "upper");
     expect(vaSenate.every((row) => row.baselineCycleYear === 2023 && row.nextElectionYear === 2027)).toBe(true);
     const caSenate = value.rows.filter((row) => row.stateCode === "CA" && row.chamber === "upper");
-    expect(new Set(caSenate.map((row) => `${row.baselineCycleYear}->${row.nextElectionYear}`))).toEqual(new Set(["2024->2028", "2022->2026"]));
+    expect(new Set(caSenate.map((row) => `${row.baselineCycleYear}->${row.nextElectionYear}`))).toEqual(new Set(["2024->2028", "2026->2030"]));
     expect(caSenate.every((row) => (Number(row.district) % 2 === 1) === (row.baselineCycleYear === 2024))).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => (matched(row) || row.status === "holder_lost_primary") && row.nextElectionYear === 2026)).toBe(true);
     const wiSenate = value.rows.filter((row) => row.stateCode === "WI" && row.chamber === "upper");
@@ -66,7 +66,7 @@ describe("state-legislative score v0.1", () => {
     expect(value.rows.filter((row) => row.stateCode === "UT" && row.status === "no_contest_for_district").every((row) => row.chamber === "upper")).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "ID" && row.chamber === "lower").every((row) => (matched(row) || row.status === "roster_predates_contest") && /^\d+[AB]$/.test(row.district))).toBe(true);
     // Holders whose roster caucus differs from the line they won on are flagged, not re-scored.
-    expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CA", "4", "Republican", "Democratic"], ["CT", "31", "Democratic", "Republican"]]);
+    expect(value.rows.filter((row) => row.partyMismatch && !["AL", "MS", "LA", "NH", "OK", "DC", "NE"].includes(row.stateCode)).map((row) => [row.stateCode, row.district, row.incumbentParty, row.holderBaselineParty]).sort()).toEqual([["CT", "31", "Democratic", "Republican"]]);
     // A contest with no Democratic or Republican candidate has no margin.
     expect(value.rows.filter((row) => row.status === "no_major_party_in_contest").every((row) => row.ownRaceDemocraticMargin === null)).toBe(true);
     // New Jersey Assembly districts elect two members from one contest; both holders share it.

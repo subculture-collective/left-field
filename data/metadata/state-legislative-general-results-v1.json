@@ -47,6 +47,7 @@
     "ar-2026-general-contest-results-json",
     "ar-2026-general-contest-list-json",
     "ar-2026-general-election-info-json",
+    "ca-2026-general-sov-candidates-workbook",
     "ca-2024-general-sov-candidates-workbook",
     "ca-2022-general-sov-candidates-workbook",
     "co-2026-general-clarity-detailxml-zip",
@@ -251,18 +252,20 @@
     {
       "stateCode": "CA",
       "sourceIds": [
+        "ca-2026-general-sov-candidates-workbook",
         "ca-2024-general-sov-candidates-workbook",
         "ca-2022-general-sov-candidates-workbook"
       ],
       "cycles": [
         2022,
-        2024
+        2024,
+        2026
       ],
-      "contests": 200,
-      "lowerContests": 160,
-      "upperContests": 40,
-      "uncontested": 3,
-      "candidateVotes": 37587830
+      "contests": 300,
+      "lowerContests": 240,
+      "upperContests": 60,
+      "uncontested": 7,
+      "candidateVotes": 56419574
     },
     {
       "stateCode": "CO",
@@ -34950,6 +34953,3478 @@
       "contested": true,
       "sourceId": "ca-2024-general-sov-candidates-workbook",
       "contestSha256": "448d8f35f8abbbababa4a7d4451f1f531544764292dfc6577a70b6b84f88bfd0"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:1",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Heather Hadwick",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 124397,
+          "writeIn": false
+        },
+        {
+          "name": "Dianna Margaret James",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 88500,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 212897,
+      "democraticVotes": 88500,
+      "republicanVotes": 124397,
+      "democraticMarginPercentagePoints": -16.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "200bba13a1b34989a3d91ba737088e78affed5d6c4c67c68f81040c3d60abf05"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:10",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "10",
+      "districtKey": "10",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Stephanie Nguyen",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 118933,
+          "writeIn": false
+        },
+        {
+          "name": "Vinaya Singh",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 41564,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 160497,
+      "democraticVotes": 118933,
+      "republicanVotes": 41564,
+      "democraticMarginPercentagePoints": 48.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "28a8c1043499946c10bce69d2457354c7e0ffcbe5aa46288ecc2ed832158f41a"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:11",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lori D Wilson",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 111683,
+          "writeIn": false
+        },
+        {
+          "name": "Jenny Leilani Callison",
+          "rawParty": "No Party Preference",
+          "party": "Independent",
+          "votes": 60251,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 171934,
+      "democraticVotes": 111683,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 65,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "3d61af2014f4d6672b57835758f2d8dca16ae4c4c1e1593573bf85fb0864e723"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:12",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "12",
+      "districtKey": "12",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jackie Elward",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 112880,
+          "writeIn": false
+        },
+        {
+          "name": "Eric Lucan",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 86768,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 199648,
+      "democraticVotes": 199648,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d71b9119a131efe0e59dd52393dbff2e3e6cbb76707cf9e461b0ed2440e5baf2"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:13",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "13",
+      "districtKey": "13",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rhodesia Ransom",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 79575,
+          "writeIn": false
+        },
+        {
+          "name": "Tom Patti",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 39108,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 118683,
+      "democraticVotes": 79575,
+      "republicanVotes": 39108,
+      "democraticMarginPercentagePoints": 34.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "6461bc07f549317fccb39710745b66c5341c939dc3078e25ce07accf8cb685a1"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:14",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Buffy Wicks",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 138419,
+          "writeIn": false
+        },
+        {
+          "name": "Mark Rendon",
+          "rawParty": "Green",
+          "party": "Other",
+          "votes": 38369,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 176788,
+      "democraticVotes": 138419,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 78.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "2abffb5a351e30360a34b8e933c6e09517dde82ec695ecfad0dc96d1ddfcf9f7"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:15",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Anamarie Avila Farias",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 120580,
+          "writeIn": false
+        },
+        {
+          "name": "Arthur Webb",
+          "rawParty": "No Party Preference",
+          "party": "Independent",
+          "votes": 51410,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 171990,
+      "democraticVotes": 120580,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 70.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "8d82930b8cd0e4d79a9ccc3f761bdb2487611b96ff1907779df98e867c023acd"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:16",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rebecca Bauer-Kahan",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 150293,
+          "writeIn": false
+        },
+        {
+          "name": "Joseph A. Rubay",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 67359,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 217652,
+      "democraticVotes": 150293,
+      "republicanVotes": 67359,
+      "democraticMarginPercentagePoints": 38.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "bc8ec0c996907a86f2fdaad655808c71fc7569c5c9d84197073115bfceae6148"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:17",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Matt Haney",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 160235,
+          "writeIn": false
+        },
+        {
+          "name": "Manuel Noris-Barrera",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 17503,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 177738,
+      "democraticVotes": 160235,
+      "republicanVotes": 17503,
+      "democraticMarginPercentagePoints": 80.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "cc19b0b261cffb2e51c9d02f6f9c37d9022d5680b6e3aaf67ead305aca01c794"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:18",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "18",
+      "districtKey": "18",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mia Bonta",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 117991,
+          "writeIn": false
+        },
+        {
+          "name": "Andre Sandford",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 31646,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 149637,
+      "democraticVotes": 149637,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "bcc6f378a02d727475fb734e8cec0fb08a220d7f24b056e37afcc27dc38021ef"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:19",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Catherine Stefani",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 154363,
+          "writeIn": false
+        },
+        {
+          "name": "Philip Louis Wing",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 30288,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 184651,
+      "democraticVotes": 154363,
+      "republicanVotes": 30288,
+      "democraticMarginPercentagePoints": 67.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "02aa2379d9e74db723ba2919621d1ea63d26a880b4aca128ea98ade575a9fcd3"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:2",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "2",
+      "districtKey": "2",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chris Rogers",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 147988,
+          "writeIn": false
+        },
+        {
+          "name": "Michael Greer",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 59581,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 207569,
+      "democraticVotes": 147988,
+      "republicanVotes": 59581,
+      "democraticMarginPercentagePoints": 42.6,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "b1ff6636aa2b95d5a2a7045124605606e9540db3e9ef00fb2d5f48935f420151"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:20",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "20",
+      "districtKey": "20",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Liz Ortega",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 115729,
+          "writeIn": false
+        },
+        {
+          "name": "Patricia Muga",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 33730,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 149459,
+      "democraticVotes": 115729,
+      "republicanVotes": 33730,
+      "democraticMarginPercentagePoints": 54.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "a18ad8a3d9474d76b4d93f64cb3e3f9a402d6ccfb0f942171ab0458c4a9c7d09"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:21",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "21",
+      "districtKey": "21",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Diane Papan",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 137288,
+          "writeIn": false
+        },
+        {
+          "name": "Jabra J Muhawieh",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 34704,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 171992,
+      "democraticVotes": 137288,
+      "republicanVotes": 34704,
+      "democraticMarginPercentagePoints": 59.6,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "28ddf106dbd8b424dc973446374736042ca7f4347ebfc6884f88dfc130f6710b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:22",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "22",
+      "districtKey": "22",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Juan Alanis",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 81768,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 81768,
+      "democraticVotes": 0,
+      "republicanVotes": 81768,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "10663ccbdf6d803214bf4a83c9bc6fed7a799e2c6d2676812a66335bc809d6be"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:23",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "23",
+      "districtKey": "23",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Marc Berman",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 142950,
+          "writeIn": false
+        },
+        {
+          "name": "David G. Johnson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 43255,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 186205,
+      "democraticVotes": 142950,
+      "republicanVotes": 43255,
+      "democraticMarginPercentagePoints": 53.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d1d7f4dc54e48813f6dc099cf115a39a24acc698dbf5344705d65c15c5a7a6d7"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:24",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Alex Lee",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 94566,
+          "writeIn": false
+        },
+        {
+          "name": "Max Hsia",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 36866,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 131432,
+      "democraticVotes": 94566,
+      "republicanVotes": 36866,
+      "democraticMarginPercentagePoints": 43.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "275cc3fc69aadff9748885b6601d9f77dde8c4cbbb14f9410911dbaf1ace5879"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:25",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "25",
+      "districtKey": "25",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Ash Kalra",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 100689,
+          "writeIn": false
+        },
+        {
+          "name": "Himat Singh Bainiwal",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 33262,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 133951,
+      "democraticVotes": 100689,
+      "republicanVotes": 33262,
+      "democraticMarginPercentagePoints": 50.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "3c3b5cf81ad913997db0c75de6857cc24f3a983197b4410dab9cd1ba3bc09f58"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:26",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "26",
+      "districtKey": "26",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Patrick Ahrens",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 98146,
+          "writeIn": false
+        },
+        {
+          "name": "Tim Gorsulowsky",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 29528,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 127674,
+      "democraticVotes": 98146,
+      "republicanVotes": 29528,
+      "democraticMarginPercentagePoints": 53.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "3c8df204d530f4b30aa874815fab50f360ab4eef2fdc3f47b13e8853795d3b21"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:27",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "27",
+      "districtKey": "27",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Brian Pacheco",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 81534,
+          "writeIn": false
+        },
+        {
+          "name": "Mike Murphy",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 44151,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 125685,
+      "democraticVotes": 81534,
+      "republicanVotes": 44151,
+      "democraticMarginPercentagePoints": 29.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "91a68a83fb7994cead138eee6e509eb9822f1bed8dc6899424af7d684269dc1b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:28",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "28",
+      "districtKey": "28",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Gail Pellerin",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 142556,
+          "writeIn": false
+        },
+        {
+          "name": "Carol Pefley",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 54289,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 196845,
+      "democraticVotes": 142556,
+      "republicanVotes": 54289,
+      "democraticMarginPercentagePoints": 44.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "e4512817c55ec7c71602fe7501bcf4c72aee1b0a9df4175d94055f473ce94cc1"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:29",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "29",
+      "districtKey": "29",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Robert Rivas",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 94913,
+          "writeIn": false
+        },
+        {
+          "name": "Dennis P. Sanchez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 36840,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 131753,
+      "democraticVotes": 94913,
+      "republicanVotes": 36840,
+      "democraticMarginPercentagePoints": 44.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d1b1ed840aa57423a02d242a59c5971eb65c406f863263347f866cca9fa49621"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:3",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "3",
+      "districtKey": "3",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Dom Belza",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 81439,
+          "writeIn": false
+        },
+        {
+          "name": "James \"Jamie\" Johansson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 63487,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 144926,
+      "democraticVotes": 0,
+      "republicanVotes": 144926,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "ee1cf8f4c9e2152d0d086cbcd5bccefa5186897e3f627b617cb1cc6d22aac897"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:30",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "30",
+      "districtKey": "30",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Dawn Addis",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 138583,
+          "writeIn": false
+        },
+        {
+          "name": "Shannon Kessler",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 72995,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 211578,
+      "democraticVotes": 138583,
+      "republicanVotes": 72995,
+      "democraticMarginPercentagePoints": 31,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "ddacfa5986006aba16c14fe5525e5f1e563f7194ea984dac6127a1bad63261f9"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:31",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "31",
+      "districtKey": "31",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Annalisa Perea",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 71398,
+          "writeIn": false
+        },
+        {
+          "name": "Jim Polsgrove",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 30236,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 101634,
+      "democraticVotes": 71398,
+      "republicanVotes": 30236,
+      "democraticMarginPercentagePoints": 40.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "3e01aa0bfb75c84b36abb9207465f1005dbdb961e9fe01f088fb35316183f94a"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:32",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "32",
+      "districtKey": "32",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "David Couch",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 129916,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 129916,
+      "democraticVotes": 0,
+      "republicanVotes": 129916,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "10ae0e34bda114abfe3b9df6f127dd20c1b714fd79dc6aafe8bb422add056e75"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:33",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "33",
+      "districtKey": "33",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Hipolito Angel Cerros",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 56885,
+          "writeIn": false
+        },
+        {
+          "name": "Alexandra (Ali) Macedo",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 54851,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 111736,
+      "democraticVotes": 56885,
+      "republicanVotes": 54851,
+      "democraticMarginPercentagePoints": 1.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "bc98cf6524f14be946ba3dde6eb24d44a5c5c27f67a4d934a09c5b86082272ed"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:34",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "34",
+      "districtKey": "34",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Charles Frederick Hughes",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 79761,
+          "writeIn": false
+        },
+        {
+          "name": "Randall Putz",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 72931,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 152692,
+      "democraticVotes": 72931,
+      "republicanVotes": 79761,
+      "democraticMarginPercentagePoints": -4.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "e8919d82f111ee5a52255109c27ed31999bba023e5dcc9911df690ccec9a5426"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:35",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "35",
+      "districtKey": "35",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Andrae Gonzales",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 67270,
+          "writeIn": false
+        },
+        {
+          "name": "Saul Ayon",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 29065,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 96335,
+      "democraticVotes": 67270,
+      "republicanVotes": 29065,
+      "democraticMarginPercentagePoints": 39.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "71a90c9ac1f3a9615ca1ad026c6efe3fa6533fbe2701d9cdd7952d7d58435d84"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:36",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "36",
+      "districtKey": "36",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Ida S. Obeso-Martinez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 77584,
+          "writeIn": false
+        },
+        {
+          "name": "Jeff Gonzalez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 51822,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 129406,
+      "democraticVotes": 77584,
+      "republicanVotes": 51822,
+      "democraticMarginPercentagePoints": 19.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "e80c5e1e81e8201773a54de2e3bb520b83e238b39ca03cb48a0e7cc7c151cef6"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:37",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "37",
+      "districtKey": "37",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Gregg Hart",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 112863,
+          "writeIn": false
+        },
+        {
+          "name": "Sari Domingues",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 55156,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 168019,
+      "democraticVotes": 112863,
+      "republicanVotes": 55156,
+      "democraticMarginPercentagePoints": 34.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "76844a3ad7e32ce63b9e487b6a5c1f20ec039736e6d88fbca47f0a44f4fc6b3c"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:38",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "38",
+      "districtKey": "38",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Steve Bennett",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 97775,
+          "writeIn": false
+        },
+        {
+          "name": "Michael MacDonald",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 42269,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 140044,
+      "democraticVotes": 140044,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d233be5df99960769ed658b75f716ce302b11fa35a36511ca02b4a8df19790c4"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:39",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "39",
+      "districtKey": "39",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Juan Carrillo",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 74736,
+          "writeIn": false
+        },
+        {
+          "name": "Paul Andre Marsh",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 30245,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 104981,
+      "democraticVotes": 74736,
+      "republicanVotes": 30245,
+      "democraticMarginPercentagePoints": 42.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "f6b3ae07418b7820f1937fbf17939394235d54f895bb8af551995c09baafefd4"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:4",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "4",
+      "districtKey": "4",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Cecilia M. Aguiar-Curry",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 136008,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 136008,
+      "democraticVotes": 136008,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "9d13ede8466d7ff22441e745bee3b367990b7ed096e82adbb5faad4729810a5a"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:40",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "40",
+      "districtKey": "40",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Pilar Schiavo",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 115234,
+          "writeIn": false
+        },
+        {
+          "name": "Rickey Tracy Hayes II",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 73622,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 188856,
+      "democraticVotes": 115234,
+      "republicanVotes": 73622,
+      "democraticMarginPercentagePoints": 22,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "0b260c570ec55588a9b66de112aab993d1c1deb9c62429b1bd7efe0979ffef86"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:41",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "41",
+      "districtKey": "41",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "John Harabedian",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 130151,
+          "writeIn": false
+        },
+        {
+          "name": "Adam Christopher Vena",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 68103,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 198254,
+      "democraticVotes": 130151,
+      "republicanVotes": 68103,
+      "democraticMarginPercentagePoints": 31.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "eb46cf0383e7bcbaadb2bf89c3e201dd331792c97c157895ae5dba7e32d1a978"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:42",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "42",
+      "districtKey": "42",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Deborah Klein Lopez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 126566,
+          "writeIn": false
+        },
+        {
+          "name": "Ted Nordblum",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 97308,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 223874,
+      "democraticVotes": 126566,
+      "republicanVotes": 97308,
+      "democraticMarginPercentagePoints": 13.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "2ea23a89302742353814408ea03bea7f7da173780d7408f325ca50a8f4ce78c5"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:43",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "43",
+      "districtKey": "43",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Celeste Rodriguez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 96865,
+          "writeIn": false
+        },
+        {
+          "name": "Ricardo Benitez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 23042,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 119907,
+      "democraticVotes": 96865,
+      "republicanVotes": 23042,
+      "democraticMarginPercentagePoints": 61.6,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d67ae315106f8cf6c1bdf76b5a5b8541323fd736aec7c43b7ec9409f6b66d007"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:44",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "44",
+      "districtKey": "44",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Nicholas \"Nick\" Schultz",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 134845,
+          "writeIn": false
+        },
+        {
+          "name": "Carolyn Daniels",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 48826,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 183671,
+      "democraticVotes": 134845,
+      "republicanVotes": 48826,
+      "democraticMarginPercentagePoints": 46.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "90726fd56d7ffcf4630f6d93f12e9230c2211d69dd892441bdca0350a0a2a5db"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:45",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "45",
+      "districtKey": "45",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "James C. Ramos",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 86698,
+          "writeIn": false
+        },
+        {
+          "name": "Greg Abdouch",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 32781,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 119479,
+      "democraticVotes": 86698,
+      "republicanVotes": 32781,
+      "democraticMarginPercentagePoints": 45.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "c77aec6c23bda6d70ff6f025af86aac54c4ce7c68d6611219a7fca7419d3aee2"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:46",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "46",
+      "districtKey": "46",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jesse Gabriel",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 105280,
+          "writeIn": false
+        },
+        {
+          "name": "Tracey Schroeder",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 43275,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 148555,
+      "democraticVotes": 105280,
+      "republicanVotes": 43275,
+      "democraticMarginPercentagePoints": 41.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "8e3462278f5e58996790af9bc8a5d7a9d413126a6d6df82aa92ec9120fd6a897"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:47",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "47",
+      "districtKey": "47",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Leila Namvar",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 112605,
+          "writeIn": false
+        },
+        {
+          "name": "Greg Wallis",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 88129,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 200734,
+      "democraticVotes": 112605,
+      "republicanVotes": 88129,
+      "democraticMarginPercentagePoints": 12.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "6aff728641bbf8436886e76c7a6d062c496c963c63e38b37a9c1854db347a984"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:48",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "48",
+      "districtKey": "48",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Blanca Rubio",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 100666,
+          "writeIn": false
+        },
+        {
+          "name": "Dan T. Tran",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 43193,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 143859,
+      "democraticVotes": 100666,
+      "republicanVotes": 43193,
+      "democraticMarginPercentagePoints": 40,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "1e3ea21cf2a42d155966273d11f40f65ef51c2be91bec4341da85c312a0984eb"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:49",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "49",
+      "districtKey": "49",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mike Fong",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 90008,
+          "writeIn": false
+        },
+        {
+          "name": "Long David Liu",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 38252,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 128260,
+      "democraticVotes": 90008,
+      "republicanVotes": 38252,
+      "democraticMarginPercentagePoints": 40.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "5b50b51458aebb8d1815134da4c741ffaeb54e04aa525a4d3fbccb1437a6b5eb"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:5",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "5",
+      "districtKey": "5",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Joe Patterson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 139502,
+          "writeIn": false
+        },
+        {
+          "name": "Neva Parker",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 105553,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 245055,
+      "democraticVotes": 105553,
+      "republicanVotes": 139502,
+      "democraticMarginPercentagePoints": -13.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "da29bbb0bd4253427711ac3930dd62b6c6daec7c0c1b5526a6d1d5bf632921c5"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:50",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "50",
+      "districtKey": "50",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Robert Garcia",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 91059,
+          "writeIn": false
+        },
+        {
+          "name": "Victoria Viveros Mageno",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 43741,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 134800,
+      "democraticVotes": 91059,
+      "republicanVotes": 43741,
+      "democraticMarginPercentagePoints": 35.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "85cf59f1df1fb85c5fedd9ab7e7dd72f6a0f319aaab4a9b8f866bfb3efa6187b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:51",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "51",
+      "districtKey": "51",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rick Chavez Zbur",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 93747,
+          "writeIn": false
+        },
+        {
+          "name": "Colin D. Hernandez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 63630,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 157377,
+      "democraticVotes": 157377,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "5ea2b872687f3d6f600802b9ef0938391bdc28cdd8f26d3fd1753177471b12a4"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:52",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "52",
+      "districtKey": "52",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jessica Caloza",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 140517,
+          "writeIn": false
+        },
+        {
+          "name": "Andrea Lee Anderson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 20031,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 160548,
+      "democraticVotes": 140517,
+      "republicanVotes": 20031,
+      "democraticMarginPercentagePoints": 75,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "4de6f61ec5e2e2548f63cf9158c98c9fe576d7a36979fc2b782b86a6e2ca30b6"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:53",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "53",
+      "districtKey": "53",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Michelle Rodriguez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 87438,
+          "writeIn": false
+        },
+        {
+          "name": "Rafaela Romero",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 39514,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 126952,
+      "democraticVotes": 87438,
+      "republicanVotes": 39514,
+      "democraticMarginPercentagePoints": 37.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "8484424480742b37b98b4c4a7d13c8015ecd5ee2e140292e5bf0ad4f38e5de26"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:54",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "54",
+      "districtKey": "54",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mark Gonzalez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 85563,
+          "writeIn": false
+        },
+        {
+          "name": "Alexandra Briseno",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 16867,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 102430,
+      "democraticVotes": 85563,
+      "republicanVotes": 16867,
+      "democraticMarginPercentagePoints": 67.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "46b4b8518465309669daa74cc254ce016c60997d7e02613a9d02b3a638f9bb6b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:55",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "55",
+      "districtKey": "55",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Isaac G. Bryan",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 102371,
+          "writeIn": false
+        },
+        {
+          "name": "Ashley M. Brown",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 52078,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 154449,
+      "democraticVotes": 154449,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "7710d1a2a0fc4c79c6bf617d719eefc4d43b7401f0c19e3c7755c813228c206f"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:56",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "56",
+      "districtKey": "56",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lisa Calderon",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 101523,
+          "writeIn": false
+        },
+        {
+          "name": "Jessica Martinez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 46865,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 148388,
+      "democraticVotes": 101523,
+      "republicanVotes": 46865,
+      "democraticMarginPercentagePoints": 36.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "8e721fc5bbe5e3c3d502522f9a14454ecf0c2fdc7b2ec1405c67c6ff4fbc8a9a"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:57",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "57",
+      "districtKey": "57",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Sade Elhawary",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 77009,
+          "writeIn": false
+        },
+        {
+          "name": "Constance Jewel Menzies",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 8756,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 85765,
+      "democraticVotes": 77009,
+      "republicanVotes": 8756,
+      "democraticMarginPercentagePoints": 79.6,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "2a91de9c0ce05e6f18888cf90889816d9859359731ec4d05641519bc01d63a0b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:58",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "58",
+      "districtKey": "58",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Clarissa Cervantes",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 86637,
+          "writeIn": false
+        },
+        {
+          "name": "Leticia Castillo",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 48003,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 134640,
+      "democraticVotes": 86637,
+      "republicanVotes": 48003,
+      "democraticMarginPercentagePoints": 28.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "52c6ceb917bd9ccbf3830630e69dbc735587a2c76013a6ebd68dda53fbd3e551"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:59",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "59",
+      "districtKey": "59",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Phillip Chen",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 109820,
+          "writeIn": false
+        },
+        {
+          "name": "Victor Hernandez",
+          "rawParty": "Green",
+          "party": "Other",
+          "votes": 74701,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 184521,
+      "democraticVotes": 0,
+      "republicanVotes": 109820,
+      "democraticMarginPercentagePoints": -59.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "e808037e32cbe85139f617a3a8f30443aea20b4abe28c7521d5406968a8bf7be"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:6",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "6",
+      "districtKey": "6",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Maggy Krell",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 127322,
+          "writeIn": false
+        },
+        {
+          "name": "Jagtar Singh",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 25305,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 152627,
+      "democraticVotes": 152627,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "89b99bd230a578972f211e100f1b938582e536176abf008136bcb5b48b53f404"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:60",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "60",
+      "districtKey": "60",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Corey A Jackson",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 79482,
+          "writeIn": false
+        },
+        {
+          "name": "Ed Delgado",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 34904,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 114386,
+      "democraticVotes": 79482,
+      "republicanVotes": 34904,
+      "democraticMarginPercentagePoints": 39,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "6ccefac7e30ce5ff4b306f31f65350a8c3242ca4392289018b56cd1a20bc1e16"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:61",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "61",
+      "districtKey": "61",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Tina Simone McKinnor",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 120454,
+          "writeIn": false
+        },
+        {
+          "name": "Brian Lockwood",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 22083,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 142537,
+      "democraticVotes": 120454,
+      "republicanVotes": 22083,
+      "democraticMarginPercentagePoints": 69,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "1ed361d476ec02e41e7b5bfe92ecf52873f941a8845f2e4f575794a37b6f99d3"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:62",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "62",
+      "districtKey": "62",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "José Luis Solache",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 92274,
+          "writeIn": false
+        },
+        {
+          "name": "Paul Irving Jones",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 25934,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 118208,
+      "democraticVotes": 92274,
+      "republicanVotes": 25934,
+      "democraticMarginPercentagePoints": 56.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "c9a57b9dd15ae240868fdf233a86cf067006cf2b7e7f972a076844c99098b5b0"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:63",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "63",
+      "districtKey": "63",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Natasha Johnson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 92683,
+          "writeIn": false
+        },
+        {
+          "name": "Kevin Akin",
+          "rawParty": "Peace and Freedom",
+          "party": "Other",
+          "votes": 73477,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 166160,
+      "democraticVotes": 0,
+      "republicanVotes": 92683,
+      "democraticMarginPercentagePoints": -55.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "67578165599b708bb3424597155adc4ba5bab2282299c01c4d101a24eadec529"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:64",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "64",
+      "districtKey": "64",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Blanca Pacheco",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 105977,
+          "writeIn": false
+        },
+        {
+          "name": "Raul Ortiz Jr.",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 40706,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 146683,
+      "democraticVotes": 105977,
+      "republicanVotes": 40706,
+      "democraticMarginPercentagePoints": 44.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "9d5e2c31e782d7f78bb6f8f31e2b3f433afe6951ccb4a0d364167e488425b9c7"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:65",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "65",
+      "districtKey": "65",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Ayanna Davis",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 96570,
+          "writeIn": false
+        },
+        {
+          "name": "Lydia A. Gutiérrez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 20814,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 117384,
+      "democraticVotes": 96570,
+      "republicanVotes": 20814,
+      "democraticMarginPercentagePoints": 64.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "bf635be9098b85d801477bc9f6a4e5ca2cd67ed0267eb4c1d6aafd37fd161fd4"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:66",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "66",
+      "districtKey": "66",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Paul Seo",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 98617,
+          "writeIn": false
+        },
+        {
+          "name": "Sara Deen",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 65920,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 164537,
+      "democraticVotes": 164537,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "65a7559ace2e7f58f4b5fc6c2f47b0dc6216c75f06f94e84917408ba37af3ec8"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:67",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "67",
+      "districtKey": "67",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mark Pulido",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 91408,
+          "writeIn": false
+        },
+        {
+          "name": "Paulo Morales",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 50307,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 141715,
+      "democraticVotes": 91408,
+      "republicanVotes": 50307,
+      "democraticMarginPercentagePoints": 29,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "2b43963ad5448384748d8fb86f0688b589f11318c13c6104082738b04d04a80d"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:68",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "68",
+      "districtKey": "68",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jessie Lopez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 58547,
+          "writeIn": false
+        },
+        {
+          "name": "David Penaloza",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 53244,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 111791,
+      "democraticVotes": 111791,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "f7dce766c455d557cd656b24cd23db64c2defdd4c0114cfd43bc8306b0dfde36"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:69",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "69",
+      "districtKey": "69",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Josh Lowenthal",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 90141,
+          "writeIn": false
+        },
+        {
+          "name": "Carolyn J. Essex",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 47027,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 137168,
+      "democraticVotes": 137168,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d7e6121609b72c741938d36a71c526152b8d20273df7269c56566d75ad8fd71b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:7",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "7",
+      "districtKey": "7",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Amy L. Slavensky",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 100281,
+          "writeIn": false
+        },
+        {
+          "name": "Josh Hoover",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 87051,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 187332,
+      "democraticVotes": 100281,
+      "republicanVotes": 87051,
+      "democraticMarginPercentagePoints": 7.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "b3d488da214bfcc776444380c36c9f922b273d90bf8efb64195413171253cc40"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:70",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "70",
+      "districtKey": "70",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Paula Swift",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 78945,
+          "writeIn": false
+        },
+        {
+          "name": "Tri Ta",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 72522,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 151467,
+      "democraticVotes": 78945,
+      "republicanVotes": 72522,
+      "democraticMarginPercentagePoints": 4.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d357a05141be67b6ccd21c6f2a055b90974a082f66aff8ca647889de234b00fd"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:71",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "71",
+      "districtKey": "71",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kate Sanchez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 106113,
+          "writeIn": false
+        },
+        {
+          "name": "JJ Galvez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 92702,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 198815,
+      "democraticVotes": 92702,
+      "republicanVotes": 106113,
+      "democraticMarginPercentagePoints": -6.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "be61732ca01c4aa208375c42a9cbbf77778757e817746a316cccc43f6602ea3b"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:72",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "72",
+      "districtKey": "72",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chris Kluwe",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 110558,
+          "writeIn": false
+        },
+        {
+          "name": "Gracey Van Der Mark",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 109625,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 220183,
+      "democraticVotes": 110558,
+      "republicanVotes": 109625,
+      "democraticMarginPercentagePoints": 0.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "115c2c2f9323e3fb3a3e62be33af5e32fd063e804824154aed37474f71ab0f1e"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:73",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "73",
+      "districtKey": "73",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Cottie Petrie-Norris",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 98498,
+          "writeIn": false
+        },
+        {
+          "name": "Urson Russell",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 54978,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 153476,
+      "democraticVotes": 98498,
+      "republicanVotes": 54978,
+      "democraticMarginPercentagePoints": 28.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "e51195e2eee30d88b44d02ecc7980c83c165f41cd38aa92928b20675cd819075"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:74",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "74",
+      "districtKey": "74",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Sergio Farias",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 102554,
+          "writeIn": false
+        },
+        {
+          "name": "Laurie Davies",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 94826,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 197380,
+      "democraticVotes": 102554,
+      "republicanVotes": 94826,
+      "democraticMarginPercentagePoints": 3.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "0f06a3d83d6b8bee2c26008151e919e190aceda227b46c96181acf83af35900f"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:75",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "75",
+      "districtKey": "75",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Carl DeMaio",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 109643,
+          "writeIn": false
+        },
+        {
+          "name": "Gerald C. Boursiquot",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 91947,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 201590,
+      "democraticVotes": 91947,
+      "republicanVotes": 109643,
+      "democraticMarginPercentagePoints": -8.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "b1f4528cd618c11ffdb3389484f714fc5f1dcf29f846913bae402b51ef983182"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:76",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "76",
+      "districtKey": "76",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Darshana Patel",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 114877,
+          "writeIn": false
+        },
+        {
+          "name": "Carrie S. Espinoza Villanueva",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 73016,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 187893,
+      "democraticVotes": 114877,
+      "republicanVotes": 73016,
+      "democraticMarginPercentagePoints": 22.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "c0c22126a78b579233d22ef6dbe304602ec7754b2b9b477707b408b5afd79333"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:77",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "77",
+      "districtKey": "77",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Tasha Boerner",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 143706,
+          "writeIn": false
+        },
+        {
+          "name": "Trinity Hannaway",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 76013,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 219719,
+      "democraticVotes": 143706,
+      "republicanVotes": 76013,
+      "democraticMarginPercentagePoints": 30.8,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "3c8e69a9ce7bc745829ddcd2e8628939b9455b1a4148652b104c2bb5ae632ebc"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:78",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "78",
+      "districtKey": "78",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chris Ward",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 150991,
+          "writeIn": false
+        },
+        {
+          "name": "Payton Galvez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 54023,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 205014,
+      "democraticVotes": 150991,
+      "republicanVotes": 54023,
+      "democraticMarginPercentagePoints": 47.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "d4003fdce0ac2173007e83efc7d3c138cc4248191c2783f2405843f85a0345af"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:79",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "79",
+      "districtKey": "79",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "LaShae Sharp-Collins",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 101976,
+          "writeIn": false
+        },
+        {
+          "name": "Andrew Lawson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 43011,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 144987,
+      "democraticVotes": 101976,
+      "republicanVotes": 43011,
+      "democraticMarginPercentagePoints": 40.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "67aea132b83746e8ce02898d4280c1d6e7a3d2912f8e678992fb1b32103f1623"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:8",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "David Jariustokaeutulelei Tangipa",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 138595,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 138595,
+      "democraticVotes": 0,
+      "republicanVotes": 138595,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "9cd9961bebac498a54c3ca2df6a467620e79217661e2b6d07611fe4f7ea4cb44"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:80",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "80",
+      "districtKey": "80",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "David A. Alvarez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 111025,
+          "writeIn": false
+        },
+        {
+          "name": "Alejandro Galicia",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 45449,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 156474,
+      "democraticVotes": 111025,
+      "republicanVotes": 45449,
+      "democraticMarginPercentagePoints": 41.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "e1b148c0dbafbf5dc9b90509dcd47f53ac61af879b459265b14667b3cf7269d8"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:lower:9",
+      "stateCode": "CA",
+      "chamber": "lower",
+      "district": "9",
+      "districtKey": "9",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Heath Flora",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 93411,
+          "writeIn": false
+        },
+        {
+          "name": "Matthew Adams",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 72694,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 166105,
+      "democraticVotes": 72694,
+      "republicanVotes": 93411,
+      "democraticMarginPercentagePoints": -12.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "5f787285b740f93b0a57e3843f59d1911128c804923124826811a24c927d0ef8"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:10",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "10",
+      "districtKey": "10",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Scott Sakakihara",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 208521,
+          "writeIn": false
+        },
+        {
+          "name": "Linda R. Price",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 71032,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 279553,
+      "democraticVotes": 208521,
+      "republicanVotes": 71032,
+      "democraticMarginPercentagePoints": 49.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "dbcf2c6e382c2156478cc417dee8b6cda0c6fa88ac8a07b53b4116bee16b3882"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:12",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "12",
+      "districtKey": "12",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Nathan Magsig",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 194340,
+          "writeIn": false
+        },
+        {
+          "name": "William Brown Jr.",
+          "rawParty": "Libertarian",
+          "party": "Other",
+          "votes": 122759,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 317099,
+      "democraticVotes": 0,
+      "republicanVotes": 194340,
+      "democraticMarginPercentagePoints": -61.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "4db2b4c4f1fe2732d5d3eb52f29a7271b91d081bbf022e9865b89cd75e3716d0"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:14",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Esmeralda Soria",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 148500,
+          "writeIn": false
+        },
+        {
+          "name": "Darin S. DuPont",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 75325,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 223825,
+      "democraticVotes": 148500,
+      "republicanVotes": 75325,
+      "democraticMarginPercentagePoints": 32.7,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "2e839ab596104d27c652746bd407f87cc97d778605c44dfb5272074f7a015ec8"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:16",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Melissa Hurtado",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 122457,
+          "writeIn": false
+        },
+        {
+          "name": "Guillermo Asuncion Gonzalez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 72636,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 195093,
+      "democraticVotes": 122457,
+      "republicanVotes": 72636,
+      "democraticMarginPercentagePoints": 25.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "f235419300caefc57045aaf471e916e16eb51918bbd5c004ba43c1c855dc6b14"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:18",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "18",
+      "districtKey": "18",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Steve Padilla",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 188116,
+          "writeIn": false
+        },
+        {
+          "name": "Art Hodges",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 81761,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 269877,
+      "democraticVotes": 188116,
+      "republicanVotes": 81761,
+      "democraticMarginPercentagePoints": 39.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "ccc3ac43ebb19dca817149106097c7211189917f96f7c925d1e2d29766448df6"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:2",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "2",
+      "districtKey": "2",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Damon Connolly",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 315324,
+          "writeIn": false
+        },
+        {
+          "name": "Tief Gibbs",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 106493,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 421817,
+      "democraticVotes": 315324,
+      "republicanVotes": 106493,
+      "democraticMarginPercentagePoints": 49.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "f29fb8b7aa46f37b3010737eb7067cf26974a4cb9f153417d13f46c3cc8af650"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:20",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "20",
+      "districtKey": "20",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Caroline Menjivar",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 183969,
+          "writeIn": false
+        },
+        {
+          "name": "Tony Rodriguez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 56540,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 240509,
+      "democraticVotes": 183969,
+      "republicanVotes": 56540,
+      "democraticMarginPercentagePoints": 53,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "0f66fba7d05370421ba173a0dc87d4cc1533d36e911c6a73fa0510657ad52d7d"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:22",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "22",
+      "districtKey": "22",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Susan Rubio",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 194672,
+          "writeIn": false
+        },
+        {
+          "name": "Mike Netter",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 84999,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 279671,
+      "democraticVotes": 194672,
+      "republicanVotes": 84999,
+      "democraticMarginPercentagePoints": 39.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "a21b2dfafe51e3d65781f4ecc09c93ad7857aa219c39c1176a9b4a6e563c3896"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:24",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Brian Goldsmith",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 198077,
+          "writeIn": false
+        },
+        {
+          "name": "John M. Erickson",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 159421,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 357498,
+      "democraticVotes": 357498,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "91bb81af34db086a1ed2b7f8913edb2017b729ec664b283e85c13c0dcb150994"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:26",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "26",
+      "districtKey": "26",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Sara Hernandez",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 129816,
+          "writeIn": false
+        },
+        {
+          "name": "Sarah Rascón",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 114075,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 243891,
+      "democraticVotes": 243891,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "8fce24abc6e34d7b716a99ba4f91775e7930d4af2688d7809ab8e4be9598ca41"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:28",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "28",
+      "districtKey": "28",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lola Smallwood-Cuevas",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 234800,
+          "writeIn": false
+        },
+        {
+          "name": "Joe Lisuzzo",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 40619,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 275419,
+      "democraticVotes": 234800,
+      "republicanVotes": 40619,
+      "democraticMarginPercentagePoints": 70.5,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "9cbfa2c4625c98e9aa7ecceca53595ab894e8c33d7df7cda50e56b5b4371ef0c"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:30",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "30",
+      "districtKey": "30",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Bob J. Archuleta",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 211256,
+          "writeIn": false
+        },
+        {
+          "name": "Araceli Martinez",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 92982,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 304238,
+      "democraticVotes": 211256,
+      "republicanVotes": 92982,
+      "democraticMarginPercentagePoints": 38.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "3c980ca014cc141b1d98093e035e7e166c08a5f05e9a83b18e98e89581723ad6"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:32",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "32",
+      "districtKey": "32",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kelly Seyarto",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 187333,
+          "writeIn": false
+        },
+        {
+          "name": "Tiffanie Tate",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 175083,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 362416,
+      "democraticVotes": 175083,
+      "republicanVotes": 187333,
+      "democraticMarginPercentagePoints": -3.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "b19f660454829e1d6bf4915027267276bf08f320558b177a3df0982faca3a474"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:34",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "34",
+      "districtKey": "34",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Avelino Valencia",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 169494,
+          "writeIn": false
+        },
+        {
+          "name": "Rhonda Shader",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 70389,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 239883,
+      "democraticVotes": 169494,
+      "republicanVotes": 70389,
+      "democraticMarginPercentagePoints": 41.3,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "4fe76197dc67a39995cb5d6b30a30f4feed26901304c4ae9085b063e8639663d"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:36",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "36",
+      "districtKey": "36",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chris Duncan",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 201350,
+          "writeIn": false
+        },
+        {
+          "name": "Tony Strickland",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 188714,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 390064,
+      "democraticVotes": 201350,
+      "republicanVotes": 188714,
+      "democraticMarginPercentagePoints": 3.2,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "67e417f90a86b2cf1f7b25d5c50d3afd7d0530e9064a3f7f11e60cc950fcdf1a"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:38",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "38",
+      "districtKey": "38",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Catherine S. Blakespear",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 237932,
+          "writeIn": false
+        },
+        {
+          "name": "Laura Bassett",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 172746,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 410678,
+      "democraticVotes": 237932,
+      "republicanVotes": 172746,
+      "democraticMarginPercentagePoints": 15.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "91baf947f1d7719378b41c860004bb917c8561d5585e3bf27f06cc8aebe11b79"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:4",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "4",
+      "districtKey": "4",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Alexandra Duarte",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 196908,
+          "writeIn": false
+        },
+        {
+          "name": "Jaron Brandon",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 183354,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 380262,
+      "democraticVotes": 183354,
+      "republicanVotes": 196908,
+      "democraticMarginPercentagePoints": -3.6,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "f036bf68950d325848a59d1d301357715be2379ca319b31ed64807f676300b9f"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:40",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "40",
+      "districtKey": "40",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mara Elliott",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 210975,
+          "writeIn": false
+        },
+        {
+          "name": "Kristie Bruce-Lane",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 172903,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 383878,
+      "democraticVotes": 210975,
+      "republicanVotes": 172903,
+      "democraticMarginPercentagePoints": 9.9,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "346b55ab63580b8c05eba8d40d770c1e984af3fc103bc41aa157b96414a5962a"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:6",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "6",
+      "districtKey": "6",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Roger Niello",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 204876,
+          "writeIn": false
+        },
+        {
+          "name": "Sean Frame",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 200355,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 405231,
+      "democraticVotes": 200355,
+      "republicanVotes": 204876,
+      "democraticMarginPercentagePoints": -1.1,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "91e06d7bfe7b25c928eef4fa280569c5f38bf209077f1cb595c057ba35692b58"
+    },
+    {
+      "contestId": "ca:state-leg-general:2026:upper:8",
+      "stateCode": "CA",
+      "chamber": "upper",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Angelique Ashby",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 227508,
+          "writeIn": false
+        },
+        {
+          "name": "Susan A Mason",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 77011,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 304519,
+      "democraticVotes": 227508,
+      "republicanVotes": 77011,
+      "democraticMarginPercentagePoints": 49.4,
+      "contested": true,
+      "sourceId": "ca-2026-general-sov-candidates-workbook",
+      "contestSha256": "cedb960bc1c412b562ca8fd3ef27ba57aaac26c4e9892f8aea8e792a554d5dd3"
     },
     {
       "contestId": "co:state-leg-general:2022:lower:1",
@@ -465989,11 +469464,11 @@
   ],
   "summary": {
     "states": 51,
-    "contests": 12848,
-    "uncontested": 3993,
-    "candidateVotes": 443615416,
+    "contests": 12948,
+    "uncontested": 3997,
+    "candidateVotes": 462447160,
     "multiMemberContests": 533
   },
-  "rowSetSha256": "4408be91732762c34e70c5ef3b3a4acc8a7f2ef62c67f89307ddf77231a7b744",
-  "packageSha256": "7cd024f10bb8995ebda9f582b298ad8ac127c1c669b37aa5d0e8ae3b892cc8e1"
+  "rowSetSha256": "6e0618f114272d032d0110508177de72ff46972c9e821ac357fe549afba6fbb1",
+  "packageSha256": "d59e1fb6ec395578471c20d0222eb6168d1ddadda8216d4729ad5ed68f1d55ac"
 }
