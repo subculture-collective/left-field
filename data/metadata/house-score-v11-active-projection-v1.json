@@ -17,7 +17,7 @@
     },
     {
       "id": "house-incumbent-candidacy-v1",
-      "packageSha256": "52d55d0e3ff07566984ad24bd34ac4b2165e085ad1200f7e2b593de9e551d991"
+      "packageSha256": "6dcdae1db5213820e3fa5b66c47c1e1f3de5d899bd1847e358938bd72c406dd9"
     }
   ],
   "rows": [
@@ -6553,5 +6553,5 @@
     "maxAbsoluteMovement": 26.5
   },
   "rowSetSha256": "0274e4c40b9187bed5173195742e0b19c7a35c203e60c4714ca9e4bf7b18c709",
-  "packageSha256": "d4c2fdaa264b5a79d4bfc60c4d54cfa823a0c6a2683fc52a2e4f3fc59dc42884"
+  "packageSha256": "b7f3ca75c9bb3fcc0a738dc2cc31c0a0f663faa1d24e2bc71f69411305d0eacc"
 }

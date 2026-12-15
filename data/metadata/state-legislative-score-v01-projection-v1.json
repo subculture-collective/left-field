@@ -15,7 +15,7 @@
   "parents": [
     {
       "id": "state-legislative-roster-v1",
-      "packageSha256": "dba67e3d22fd320ae22524b76e09821ca3556fa413051a46824dbeb8d6c1db7b"
+      "packageSha256": "79ad8ab60ee7f6a4a6b2d690febcf97f8ff8328a3f26e5948881e5a999c516ac"
     },
     {
       "id": "state-legislative-general-results-v1",
@@ -400289,5 +400289,5 @@
     ]
   },
   "rowSetSha256": "6780e9c70efccea2ea9d8ed0a5d795f43e140fd74490c44e11e8cf388e4ed701",
-  "packageSha256": "0562119e313c4986f263cbc5fddc8516ee3fc470563a7f6a5d321b69c4c99766"
+  "packageSha256": "8ca8ae5e6b3e3291ce84872ec460f3f9d16b49f85f2d38128ef730c447a6ff74"
 }
