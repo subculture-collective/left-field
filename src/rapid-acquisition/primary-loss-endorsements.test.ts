@@ -23,10 +23,10 @@ const withRecord = (change: Record<string, unknown>) =>
 
 describe("primary-loss endorsement package", () => {
   it("passes the verifier and covers every 2026 primary loss on the Democratic-held routes", () => {
-    expect(losses.size).toBe(55);
+    expect(losses.size).toBe(58);
     expect(pkg.ledger.version).toBe(ledger.version);
     expect(verifyEndorsementPackage(pkg, readRetained, losses)).toEqual([]);
-    expect(pkg.summary.losses).toBe(55);
+    expect(pkg.summary.losses).toBe(58);
     expect(pkg.organizations).toEqual([...ENDORSING_ORGANIZATIONS]);
   });
 

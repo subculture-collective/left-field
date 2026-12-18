@@ -1,0 +1,247 @@
+page	office	district	party	candidate	write_in	winner	votes
+1	us_house	1	REP	Joseph Chaplik	no	no	31347
+1	us_house	1	REP	Thomas "Jay" Feely IV	no	yes	43709
+1	us_house	1	REP	John Trobough	no	no	12718
+1	us_house	1	DEM	Marlene Galán-Woods	no	no	25267
+1	us_house	1	DEM	Rick McCartney	no	no	6248
+1	us_house	1	DEM	Amish Shah	no	yes	29002
+1	us_house	1	DEM	Jonathan Treble	no	no	13006
+1	us_house	1	LBT	Monica Alponte	no	yes	289
+2	us_house	2	REP	Eli Crane	no	yes	89205
+2	us_house	2	DEM	Jonathan Nez	no	yes	65118
+2	us_house	2	LBT	Curtis Goodwin	no	yes	318
+2	us_house	2	LBT	Alex Flores	yes	no	10
+2	us_house	3	REP	Nicholas N Glenn	yes	no	437
+2	us_house	3	DEM	Yassamin Ansari	no	yes	37553
+2	us_house	3	GRN	David Redkey	yes	yes	5
+2	us_house	3	NOL	Alan Aversa	no	yes	571
+2	us_house	4	REP	Zuhdi Jasser	no	yes	39431
+2	us_house	4	DEM	Kai Newkirk	no	no	21544
+2	us_house	4	DEM	Greg Stanton	no	yes	35551
+2	us_house	4	NOL	Tisha Benoit	no	yes	981
+2	us_house	4	NOL	John Fillmore	no	no	519
+2	us_house	5	REP	Daniel Keenan	no	no	36854
+2	us_house	5	REP	Mark Lamb	no	yes	52352
+2	us_house	5	DEM	Brian Hualde	no	no	6171
+2	us_house	5	DEM	Chris James	no	no	9703
+2	us_house	5	DEM	Elizabeth Lee	no	yes	30857
+2	us_house	6	REP	Juan Ciscomani	no	yes	76481
+2	us_house	6	DEM	JoAnna Mendoza	no	yes	78310
+2	us_house	6	LBT	Jereme Lance Peters	no	yes	277
+2	us_house	6	GRN	Gary Swing	yes	yes	29
+2	us_house	7	REP	Daniel Francis Butierez Sr.	no	yes	21934
+2	us_house	7	DEM	Adelita Grijalva	no	yes	59304
+3	us_house	8	REP	Abraham "Abe" Hamadeh	no	yes	69182
+3	us_house	8	DEM	Bernadette Greene-Placentia	no	yes	31312
+3	us_house	8	DEM	Raymond "Ray" Keeler	no	no	16324
+3	us_house	9	REP	Paul Gosar	no	yes	79336
+3	us_house	9	DEM	Danielle "Dani" Sterbinsky	no	yes	35700
+3	governor		REP	Andy Biggs	no	yes	453819
+3	governor		REP	Ken Miceli	no	no	28026
+3	governor		REP	Scott Neely	no	no	42871
+3	governor		REP	David Schweikert	no	no	88284
+3	governor		DEM	Katie Hobbs	no	yes	512550
+3	governor		GRN	Risa Lombardo	no	yes	430
+3	governor		GRN	Athena Maria Eastwood	yes	no	4
+3	governor		GRN	Carlos Melendez	yes	no	202
+3	governor		GRN	William "Rex" Josué Pounds IV	yes	no	4
+3	governor		NOL	Teri Ann Hourihan	no	yes	5596
+3	governor		NOL	Hugh Lytle	no	no	4384
+3	state_upper	1	REP	Mark Finchem	no	yes	41659
+3	state_upper	1	DEM	Christine Ellen Dargon	no	yes	17722
+3	state_upper	2	REP	Shawnna Bolick	no	yes	11617
+3	state_upper	2	REP	Timothy John Ferrara	no	no	4645
+3	state_upper	2	DEM	Amelia Gallitano	no	yes	11453
+3	state_upper	2	DEM	Daniel Toporek	no	no	3347
+3	state_upper	3	REP	John Kavanagh	no	yes	35902
+3	state_upper	3	REP	Robert Michael Wallace	no	no	6224
+3	state_upper	3	DEM	Jeffrey Fortney	no	yes	19696
+4	state_upper	4	REP	Carine Werner	no	yes	25102
+4	state_upper	4	DEM	Aaron Lieberman	no	yes	22545
+4	state_upper	5	DEM	Christine Marsh	no	yes	21771
+4	state_upper	5	NOL	Jason LaForest	no	yes	303
+4	state_upper	6	REP	Lloyd Johnson	no	yes	8872
+4	state_upper	6	DEM	Jamescita Peshlakai	no	yes	15987
+4	state_upper	6	DEM	Myron Tsosie	no	no	12468
+4	state_upper	7	REP	Wendy Rogers	no	yes	30032
+4	state_upper	7	DEM	Michiel "Mike" Montiel	no	yes	14211
+4	state_upper	8	REP	Bill Loughrige	yes	yes	572
+4	state_upper	8	DEM	Lauren Kuby	no	yes	12981
+4	state_upper	8	DEM	Deborah Nardozzi	no	no	3928
+4	state_upper	9	REP	Bridget Fitzgibbons	no	yes	10538
+4	state_upper	9	DEM	Kiana Maria Sears	no	yes	12161
+4	state_upper	10	REP	David Christian Farnsworth	no	yes	24189
+4	state_upper	10	DEM	Blair Moses	no	yes	14577
+4	state_upper	11	REP	Joshua Ayala	no	yes	3435
+4	state_upper	11	DEM	Catherine Miranda	no	yes	12905
+4	state_upper	12	DEM	Patricia "Patty" Contreras	no	yes	22070
+4	state_upper	12	NOL	Anthony Jason Ramirez	no	yes	445
+4	state_upper	13	REP	Julie Willoughby	no	yes	20222
+4	state_upper	13	DEM	Kristie O'Brien	no	yes	17165
+5	state_upper	14	REP	Mylie Biggs	no	yes	21255
+5	state_upper	14	DEM	Stephanie Walsh	no	yes	13317
+5	state_upper	15	REP	Jake Hoffman	no	yes	26391
+5	state_upper	15	DEM	Jayme Accalia	no	yes	12327
+5	state_upper	16	REP	Thomas "T.J." Shope	no	yes	17012
+5	state_upper	16	DEM	Elaine Aldrete	no	yes	14239
+5	state_upper	17	REP	Anthony Dunham	no	no	11672
+5	state_upper	17	REP	Christopher King	no	yes	19795
+5	state_upper	17	DEM	Edgar Soto	no	yes	27771
+5	state_upper	18	REP	Douglas Everett	no	yes	15215
+5	state_upper	18	DEM	Priya Sundareshan	no	yes	28891
+5	state_upper	19	REP	Gail Griffin	no	yes	25115
+5	state_upper	19	DEM	Bob Karp	yes	yes	2145
+5	state_upper	20	DEM	Alma Hernandez	no	yes	11184
+5	state_upper	20	DEM	Rocque Perez	no	no	10584
+5	state_upper	21	REP	Esteban Flores	no	yes	7785
+5	state_upper	21	DEM	Rosanna Gabaldón	no	yes	18920
+5	state_upper	22	DEM	Eva Diaz	no	yes	10499
+5	state_upper	23	REP	Michelle Altherr	no	yes	8563
+5	state_upper	23	DEM	Brian Fernandez	no	yes	12426
+6	state_upper	24	REP	Frank Steele	no	yes	4066
+6	state_upper	24	DEM	Analise Ortiz	no	yes	9938
+6	state_upper	24	GRN	Gerard Davis	yes	no	0
+6	state_upper	25	REP	Timothy "Tim" Dunn	no	yes	22443
+6	state_upper	25	DEM	Laura Huber	no	yes	11377
+6	state_upper	26	REP	Jim Bishop	no	yes	3153
+6	state_upper	26	DEM	Flavio Bravo	no	yes	7994
+6	state_upper	27	REP	Anthony Kern	no	no	8240
+6	state_upper	27	REP	Kevin Payne	no	yes	8536
+6	state_upper	27	DEM	Kyle Clayton	no	yes	12382
+6	state_upper	28	REP	Frank Carroll	no	yes	32411
+6	state_upper	28	DEM	Michael Braun	no	yes	18256
+6	state_upper	29	REP	Janae Shamp	no	yes	21466
+6	state_upper	29	DEM	Eric Stafford	no	yes	14015
+6	state_upper	30	REP	Leo Biasiucci	no	yes	35730
+6	state_lower	1	REP	Selina Bliss	no	yes	33391
+6	state_lower	1	REP	Quang Huu Nguyen	no	yes	33231
+6	state_lower	1	REP	Shawn Dell Wildman	no	no	12074
+6	state_lower	1	DEM	Sandy Zalecki	no	yes	17459
+6	state_lower	2	REP	Justin Wilmeth	no	yes	13407
+6	state_lower	2	REP	Paul Carver	yes	yes	1845
+6	state_lower	2	DEM	Stephanie Simacek	no	yes	14490
+7	state_lower	3	REP	George Khalaf	no	yes	23165
+7	state_lower	3	REP	Cody Reim	no	yes	18713
+7	state_lower	3	REP	Jay Schlum	no	no	18046
+7	state_lower	3	REP	Thomas M. Walsh II	no	no	8863
+7	state_lower	3	DEM	Julie Gable	no	yes	18522
+7	state_lower	3	DEM	Richard "Rick" Robert Spargo	no	yes	14509
+7	state_lower	3	NOL	John Skirbst	yes	yes	7
+7	state_lower	4	REP	Pamela Carter	no	yes	15572
+7	state_lower	4	REP	Sandra Christensen	no	no	9717
+7	state_lower	4	REP	Matt Gress	no	yes	20955
+7	state_lower	4	DEM	Tammy Caputi	no	yes	18762
+7	state_lower	4	DEM	Karen Gresham	no	yes	20079
+7	state_lower	5	DEM	Sarah Liguori	no	yes	19718
+7	state_lower	5	DEM	Aaron Márquez	no	yes	17403
+7	state_lower	6	DEM	Angela "Walker" Maloney	no	no	11452
+7	state_lower	6	DEM	Mae Peshlakai	no	yes	17323
+7	state_lower	6	DEM	Ian Teller	no	yes	12067
+7	state_lower	6	GRN	Brendan Trachsel	yes	yes	8
+7	state_lower	7	REP	Walter "Walt" Blackman	no	yes	19404
+7	state_lower	7	REP	David Cook Sr.	no	yes	14972
+7	state_lower	7	REP	Andrew Costanzo	no	no	11913
+7	state_lower	7	REP	Barby Ingle	no	no	9111
+7	state_lower	7	DEM	Samuel "Sam" Martin	no	yes	14308
+7	state_lower	7	GRN	Richard Grayson	yes	yes	1
+8	state_lower	8	REP	Donald Hawker	no	yes	6883
+8	state_lower	8	DEM	Janeen Connolly	no	yes	9015
+8	state_lower	8	DEM	Brian Garcia	no	yes	12315
+8	state_lower	8	DEM	Claudia Kline	no	no	7629
+8	state_lower	9	REP	Bradley D. Bettencourt	no	yes	10441
+8	state_lower	9	REP	Sage Stroh	yes	no	251
+8	state_lower	9	DEM	Lorena Austin	no	yes	11252
+8	state_lower	9	DEM	Jacob D. Martinez	no	yes	9290
+8	state_lower	10	REP	Ciara Anderson	no	no	9303
+8	state_lower	10	REP	Justin Olson	no	yes	19183
+8	state_lower	10	REP	James Rogers	no	yes	15086
+8	state_lower	10	DEM	Brian Calaway	no	yes	10428
+8	state_lower	10	DEM	Helen Hunter	no	yes	12862
+8	state_lower	10	DEM	Robert "Robbie" Hernandez McDonald Jr.	yes	no	32
+8	state_lower	10	NOL	David Scott	no	yes	516
+8	state_lower	11	REP	Cesar Aleman	no	yes	2574
+8	state_lower	11	REP	Joseph Charles Dailey	no	yes	2946
+8	state_lower	11	DEM	Junelle Cavero	no	yes	10446
+8	state_lower	11	DEM	Oscar De Los Santos	no	yes	11424
+8	state_lower	12	REP	David Richardson	no	yes	13668
+8	state_lower	12	DEM	Armando Montero	no	yes	18683
+8	state_lower	12	DEM	Stacey Travers	no	yes	18942
+8	state_lower	13	REP	Kevin Hartke	no	yes	15729
+8	state_lower	13	REP	Debra Schinke	no	no	7992
+8	state_lower	13	REP	Janet Weninger	no	yes	12594
+8	state_lower	13	DEM	Racquel "Rockee" Armstrong	no	yes	15298
+8	state_lower	13	DEM	Jacob Weinberg	no	yes	12972
+9	state_lower	14	REP	Tyler Andrew Farnsworth	no	yes	17364
+9	state_lower	14	REP	Laurin Hendrix	no	yes	15868
+9	state_lower	14	REP	Jedidiah "Jed" Storm Lyons	no	no	8424
+9	state_lower	14	DEM	Mary Rose	no	yes	13281
+9	state_lower	15	REP	Neal Carter	no	yes	22107
+9	state_lower	15	REP	Michael Way	no	yes	21212
+9	state_lower	16	REP	Chris Lopez	no	yes	13973
+9	state_lower	16	REP	Teresa Martinez	no	yes	13205
+9	state_lower	16	DEM	Julia Romero Gusse	no	yes	14511
+9	state_lower	17	REP	Rachel "Jones" Keshel	no	yes	21667
+9	state_lower	17	REP	John Winchester	no	yes	21720
+9	state_lower	17	DEM	Hollace "Holly" Lyon	no	yes	24109
+9	state_lower	17	DEM	Kevin Volk	no	yes	23293
+9	state_lower	18	REP	Bob Dohse	no	yes	15044
+9	state_lower	18	DEM	Nancy Gutierrez	no	yes	27096
+9	state_lower	18	DEM	Chris Mathis	no	yes	23557
+9	state_lower	19	REP	Cheryl Caswell	no	no	10601
+9	state_lower	19	REP	Lupe Diaz	no	yes	14307
+9	state_lower	19	REP	David Gowan	no	yes	19490
+9	state_lower	19	DEM	Jackie O'Donnell Anderson	no	yes	13456
+9	state_lower	19	DEM	Aiden Nicholette Swallow	no	yes	13430
+9	state_lower	20	REP	Katherine Weasel	yes	no	204
+9	state_lower	20	DEM	Genoveva Diaz	no	no	7290
+9	state_lower	20	DEM	Sally Ann Gonzales	no	yes	12532
+9	state_lower	20	DEM	Ben Koehler	no	no	6059
+9	state_lower	20	DEM	Betty Villegas	no	yes	12240
+10	state_lower	21	REP	Christopher Kibbey	no	yes	7830
+10	state_lower	21	DEM	Consuelo Hernandez	no	yes	10205
+10	state_lower	21	DEM	Maritza Higuera	no	no	6976
+10	state_lower	21	DEM	Miranda Lopez	no	yes	8677
+10	state_lower	21	DEM	Stephanie Stahl Hamilton	no	no	8395
+10	state_lower	22	REP	Blaine "Bj" Griffin Sr.	yes	no	118
+10	state_lower	22	REP	Diana Jones	yes	no	116
+10	state_lower	22	DEM	Veronica Bejarano-Malone	no	no	4846
+10	state_lower	22	DEM	Steven Chapman	no	no	1898
+10	state_lower	22	DEM	Gwen Johnston	no	no	1597
+10	state_lower	22	DEM	Elda Luna-Nájera	no	yes	5682
+10	state_lower	22	DEM	Betsy Munoz	no	yes	5392
+10	state_lower	23	REP	Gary Garcia Snyder	no	yes	6077
+10	state_lower	23	REP	Michele Peña	no	yes	6908
+10	state_lower	23	DEM	Emilia Cortez	no	yes	5719
+10	state_lower	23	DEM	Juan Manuel Guerrero	no	no	4096
+10	state_lower	23	DEM	Naomi Miguel	no	no	3976
+10	state_lower	23	DEM	Mariana Sandoval	no	yes	8546
+10	state_lower	24	REP	Delores McLaughlin	no	yes	3987
+10	state_lower	24	DEM	Lisbeth Arescurenaga	no	yes	6930
+10	state_lower	24	DEM	Rosa Cantu	no	no	1628
+10	state_lower	24	DEM	Alberto Flores	no	yes	7468
+10	state_lower	24	DEM	Lydia Hernandez	no	no	2666
+10	state_lower	25	REP	Michael Carbone	no	yes	18931
+10	state_lower	25	REP	Nickolas "Nick" Kupper	no	yes	16758
+10	state_lower	25	DEM	Tiffany Byrne	no	yes	11357
+11	state_lower	26	REP	Jonathan McKenna	no	yes	2448
+11	state_lower	26	REP	Frank Roberts	no	yes	2639
+11	state_lower	26	DEM	Cesar Aguilar	no	yes	7242
+11	state_lower	26	DEM	Quantá Crews	no	yes	6040
+11	state_lower	26	GRN	Hector Gomez	no	yes	10
+11	state_lower	27	REP	Lisa Fink	no	yes	13796
+11	state_lower	27	REP	Tony Rivero	no	yes	12442
+11	state_lower	27	DEM	Deborah Howard	no	yes	12510
+11	state_lower	28	REP	David Livingston	no	yes	23982
+11	state_lower	28	REP	Beverly Pingerelli	no	yes	25694
+11	state_lower	28	REP	Heather Rooks	no	no	11819
+11	state_lower	28	DEM	Barbara Fike	no	yes	15901
+11	state_lower	28	DEM	Marc Graham	no	yes	13352
+11	state_lower	29	REP	Steve Montenegro	no	yes	18695
+11	state_lower	29	REP	James Taylor	no	yes	16747
+11	state_lower	29	DEM	Christine Marie Scianna	no	yes	14068
+11	state_lower	30	REP	Mike Gannuscio	no	yes	21146
+11	state_lower	30	REP	Grace Hecht	no	no	12267
+11	state_lower	30	REP	Catherine Lopez-Rajaniemi	no	no	6565
+11	state_lower	30	REP	David Rose	no	yes	17903
+11	state_lower	30	REP	Caroline Strecker	no	no	3787
+11	state_lower	30	DEM	Brian McMahan	no	yes	7975

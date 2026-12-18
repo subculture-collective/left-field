@@ -1,8 +1,13 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import type { PreElectionSeatRow } from "./pre-election-snapshot-2026";
 import { buildPrimaryEvidenceIndex, primaryEvidenceForSeat, seatPrimaryKey, statePrimaryEntries } from "./seat-outcome-evidence";
 import type { StateGeneralSource } from "./state-legislative-general-results";
+import { ARIZONA_PRIMARY } from "./state-primary/arizona";
+import { MICHIGAN_PRIMARY } from "./state-primary/michigan";
 import { buildStatePrimaryResults2026, houseDistrictOf, normalizePrimaryContest, readStatePrimaryResults2026, type RawPrimaryContest } from "./state-primary-results-2026";
 
 const source: StateGeneralSource = { id: "xx-2026-primary", url: "https://example.test/primary.csv", path: "data/x.csv", cycleYear: 2026, electionDate: "2026-06-02", note: "" };
@@ -49,6 +54,36 @@ describe("state primary results 2026", () => {
     const pinned = readStatePrimaryResults2026();
     expect(pinned.summary.states).toBeGreaterThanOrEqual(45);
     expect(buildStatePrimaryResults2026().packageSha256).toBe(pinned.packageSha256);
+  });
+});
+
+describe("Arizona and Michigan 2026 primaries", () => {
+  const bytesOf = (path: string): Buffer => readFileSync(join(process.cwd(), path));
+  const michigan = () => bytesOf("data/source/rapid/state-primary/mi/2026-primary-mvic.html");
+  const arizona = () => bytesOf("data/source/rapid/state-primary/az/2026-primary-canvass-transcription.tsv");
+  const parseMichigan = (bytes: Buffer) => MICHIGAN_PRIMARY.parse(bytes, MICHIGAN_PRIMARY.sources[0]!, () => bytes);
+  const parseArizona = (bytes: Buffer) => ARIZONA_PRIMARY.parse(bytes, ARIZONA_PRIMARY.sources[0]!, () => bytes);
+
+  it("reads Michigan's contests by party and refuses rows that miss a printed total", () => {
+    expect(parseMichigan(michigan()).find((contest) => contest.office === "us_house" && contest.district === "1" && contest.rawParty === "DEMOCRATIC")?.candidates).toEqual([
+      { name: "Barr, Callie", votes: 62197 }, { name: "Blomquist, Kyle", votes: 37936 }, { name: "Stiles, Wayne", votes: 6213 },
+    ]);
+    // Unnamed write-ins are not opponents: Cynthia Neeley was unopposed in House 70.
+    expect(parseMichigan(michigan()).find((contest) => contest.office === "state_lower" && contest.district === "70" && contest.rawParty === "DEMOCRATIC")?.candidates.map((candidate) => [candidate.name, candidate.writeIn ?? false])).toEqual([["NEELEY, CYNTHIA R.", false], ["WRITE-IN", true]]);
+    const html = michigan().toString("utf8");
+    expect(() => parseMichigan(Buffer.from(html.replace(">62,197<", ">62,198<")))).toThrow("MICHIGAN_PRIMARY_PARTY_VOTES_MISMATCH");
+    expect(() => parseMichigan(Buffer.from(html.replace("STATE PRIMARY, OFFICIAL", "STATE PRIMARY, UNOFFICIAL")))).toThrow("MICHIGAN_PRIMARY_NOT_OFFICIAL");
+  });
+
+  it("reads Arizona's transcription with the canvass's nominees", () => {
+    const contests = parseArizona(arizona());
+    expect(contests.find((contest) => contest.office === "us_house" && contest.district === "4" && contest.rawParty === "Democratic")?.candidates).toEqual([
+      { name: "Kai Newkirk", votes: 21544 }, { name: "Greg Stanton", votes: 35551, winner: true },
+    ]);
+    // A write-in who led but fell short of the minimum vote was not nominated.
+    expect(contests.find((contest) => contest.office === "us_house" && contest.district === "3" && contest.rawParty === "Republican")?.candidates).toEqual([{ name: "Nicholas N Glenn", votes: 437 }]);
+    for (const contest of contests) expect(contest.candidates.filter((candidate) => candidate.winner).length).toBeLessThanOrEqual(contest.seats!);
+    expect(() => parseArizona(Buffer.from(arizona().toString("utf8").replace("us_house\t4\t", "us_house\t10\t")))).toThrow("ARIZONA_PRIMARY_DISTRICT");
   });
 });
 

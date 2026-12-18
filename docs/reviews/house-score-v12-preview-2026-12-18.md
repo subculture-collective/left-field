@@ -11,7 +11,7 @@ The numbers below come from a stand-in roster: the member The Downballot's sheet
 | Input | Source | Seats with a value (preview) |
 |---|---|---|
 | 2024 presidential margin on the 2026 lines | `house-district-presidential-2026-lines-v1` | 435 of 435 |
-| The member's own 2026 Democratic primary | `state-primary-results-2026-v1`, and the party labels in California's and Washington's certified files | 244 of 260 Democrats |
+| The member's own 2026 Democratic primary | `state-primary-results-2026-v1`, and the party labels in California's and Washington's certified files | 258 of 260 Democrats |
 | Cash on hand | FEC candidate summary in the refresh pointer | 434 of 435 |
 | Voting alignment | 119th House trackers, carried by person | 179 of 260 Democrats |
 | AIPAC support | 119th House evidence, carried by person | 171 of 260 Democrats |
@@ -23,7 +23,7 @@ The weights are those of the Senate model, plus v0.11's AIPAC-supported route. S
 
 **California and Washington holders get a primary value.** Their top-two primary puts every party on one ballot, and the retained results carry no party. The certified files behind them print it. v0.12 takes the member's share among the Democrats on that ballot. For example, Adam Smith (WA-09) took 79.0% of the votes cast for Democrats, so primary feasibility is 21.0. Kshama Sawant ran there as an Independent and is not counted.
 
-**A missing primary value costs coverage.** In the first draft it did not: the blue baseline stood in for it at full weight, and 11 of the 15 highest scores were seats with no primary value. The model now drops that part of the weight, so the score pays the same coverage penalty as for any other missing input. 16 Democrats are affected: nine in Michigan, five in Arizona, LA-02 and NH-01.
+**A missing primary value costs coverage.** In the first draft it did not: the blue baseline stood in for it at full weight, and 11 of the 15 highest scores were seats with no primary value. The model now drops that part of the weight, so the score pays the same coverage penalty as for any other missing input. With Arizona's and Michigan's primaries retained (v1.28), only two Democrats are affected: LA-02 and NH-01.
 
 The state-legislative model keeps the blue baseline at full weight and marks such seats "no primary evidence", as the owner decided on 2026-12-11. The House seats get that mark too, once v0.12 is live.
 
