@@ -3,6 +3,7 @@
  * boundary files (GENZ2025, shoreline-clipped):
  *
  *   public/map-data/national-v1.json                 states and 119th-Congress districts
+ *   public/map-data/national-v2.json                 states and 120th-Congress districts
  *   public/map-data/state-legislative/<st>-v1.json   upper and lower districts for one state
  *
  * Every layer is projected once with mapshaper's albersusa (Alaska and Hawaii
@@ -12,6 +13,11 @@
  * no voting House member, senator or state legislature covered by the index.
  * albersusa drops the Aleutian parts west of 180° and a few remote islets;
  * mapshaper reports them as unprojectable.
+ *
+ * The Census Bureau has no cartographic file for the 120th Congress yet. Nine
+ * states elected it on new lines; their districts come from TIGER/Line 2026,
+ * clipped to the same states' 2025 cartographic outline, because TIGER/Line
+ * districts run out over coastal water. The other states keep their v1 paths.
  *
  * Usage: npx tsx scripts/build-national-map.ts [--pin]
  * --pin records every written artifact in data/source-lock.json with the
@@ -28,6 +34,9 @@ import { TIGER_2025_JURISDICTIONS } from "@/ingestion/tiger/national";
 import { stateLegislativeDistrictKey } from "@/lib/map-district-key";
 
 const SOURCES = { states: "census-cb2025-states-5m", cd: "census-cb2025-cd119-500k", sldu: "census-cb2025-sldu-500k", sldl: "census-cb2025-sldl-500k" } as const;
+/** States whose 2026 House election used lines other than the 119th Congress's. */
+const REDRAWN_2026 = ["01", "06", "12", "22", "37", "39", "47", "48", "49"] as const;
+const cd120Source = (fips: string) => `census-tiger2026-cd120-${fips}`;
 export const MAP_WIDTH = 975;
 const MAPSHAPER = join(process.cwd(), "node_modules/.bin/mapshaper");
 
@@ -46,6 +55,22 @@ function layer(sourceId: string, filter: string, simplify: string): Feature[] {
   const features = (JSON.parse(readFileSync(out, "utf8")) as { features: Feature[] }).features.filter((feature) => feature.geometry);
   if (!features.length) throw new Error(`NATIONAL_MAP_EMPTY_LAYER:${entry.id}`);
   return features;
+}
+
+/** The redrawn states' 120th-Congress districts, cut at the 2025 cartographic shoreline. */
+function redrawnLayer(): Feature[] {
+  const shore = join(work, "redrawn-outline.json"), out = join(work, "redrawn.json");
+  const cd119 = join(work, `${SOURCES.cd}.zip`);
+  writeFileSync(cd119, readRetainedSource(lock, SOURCES.cd).bytes);
+  const zips = REDRAWN_2026.map((fips) => {
+    const zip = join(work, `${cd120Source(fips)}.zip`);
+    writeFileSync(zip, readRetainedSource(lock, cd120Source(fips)).bytes);
+    return zip;
+  });
+  const run = (args: string[]) => execFileSync(MAPSHAPER, args, { stdio: ["ignore", "ignore", "inherit"] });
+  run(["-i", cd119, "-filter", `${JSON.stringify(REDRAWN_2026)}.includes(STATEFP)`, "-dissolve", "STATEFP", "-o", "format=geojson", shore]);
+  run(["-i", ...zips, "combine-files", "-merge-layers", "-clip", shore, "-proj", "albersusa", "-simplify", "interval=600", "keep-shapes", "-o", "format=geojson", "precision=1", out]);
+  return (JSON.parse(readFileSync(out, "utf8")) as { features: Feature[] }).features.filter((feature) => feature.geometry);
 }
 
 const polygons = (feature: Feature): Ring[][] => feature.geometry!.type === "Polygon" ? [feature.geometry!.coordinates as Ring[]] : feature.geometry!.coordinates as Ring[][];
@@ -101,6 +126,23 @@ write("national-map-v1", "public/map-data/national-v1.json", {
   house: houseRows.map(({ stateCode, districtCode, path }) => ({ stateCode, districtCode, path })),
 }, [SOURCES.states, SOURCES.cd]);
 
+const stateOf = (fips: string) => TIGER_2025_JURISDICTIONS[fips as keyof typeof TIGER_2025_JURISDICTIONS];
+const redrawnStates = new Set<string>(REDRAWN_2026.map(stateOf));
+const house2026Rows = [
+  ...houseRows.filter((row) => !redrawnStates.has(row.stateCode)),
+  ...redrawnLayer().map((feature) => ({ stateCode: stateOf(feature.properties.STATEFP!), districtCode: feature.properties.CD120FP!, ...draw(feature, 1) })),
+].sort((a, b) => a.stateCode.localeCompare(b.stateCode) || a.districtCode.localeCompare(b.districtCode));
+const districtKeys = (rows: { stateCode: string; districtCode: string }[]) => rows.map((row) => `${row.stateCode}-${row.districtCode}`).join();
+if (districtKeys(house2026Rows) !== districtKeys(houseRows)) throw new Error("NATIONAL_MAP_2026_DISTRICTS");
+
+write("national-map-v2", "public/map-data/national-v2.json", {
+  schema: "national-map-v2",
+  source: "U.S. Census Bureau cartographic boundary files, 2025 (cb_2025_us_state_5m, cb_2025_us_cd119_500k) and TIGER/Line 2026 120th Congressional Districts for AL, CA, FL, LA, NC, OH, TN, TX and UT",
+  width: MAP_WIDTH, height,
+  states: stateRows.map(({ stateCode, name, path, bbox }) => ({ stateCode, name, path, bbox })),
+  house: house2026Rows.map(({ stateCode, districtCode, path }) => ({ stateCode, districtCode, path })),
+}, [SOURCES.states, SOURCES.cd, ...REDRAWN_2026.map(cd120Source)]);
+
 const upper = layer(SOURCES.sldu, STATES_ONLY, "20%"), lower = layer(SOURCES.sldl, STATES_ONLY, "20%");
 const nhFloterialId = "nh-house-floterial-2022-shapefile";
 const nhFloterial = layer(nhFloterialId, "FloatHse22.trim() !== ''", "20%");
@@ -138,7 +180,7 @@ rmSync(work, { recursive: true, force: true });
 for (const artifact of written) console.log(`${artifact.path} ${artifact.bytes.length} bytes sha256 ${createHash("sha256").update(artifact.bytes).digest("hex").slice(0, 12)}`);
 if (process.argv.includes("--pin")) {
   let next = readSourceLock();
-  for (const artifact of written) next = upsertSourceLockEntry(next, derivedArtifactEntry({ id: artifact.id, url: `urn:dsa-seats:${artifact.id.replace(/-v1$/, ":v1")}`, retainedPath: artifact.path, bytes: artifact.bytes, kind: "derived_map", parentIds: artifact.parents }));
+  for (const artifact of written) next = upsertSourceLockEntry(next, derivedArtifactEntry({ id: artifact.id, url: `urn:dsa-seats:${artifact.id.replace(/-(v\d+)$/, ":$1")}`, retainedPath: artifact.path, bytes: artifact.bytes, kind: "derived_map", parentIds: artifact.parents }));
   writeSourceLock(next);
   console.log(`pinned ${written.length} map artifacts`);
 }

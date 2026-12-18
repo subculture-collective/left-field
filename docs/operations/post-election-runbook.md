@@ -42,7 +42,7 @@ Do all of this in one pull request, kept as a draft or labelled `hold` until the
 3. Change `PRE_PRIMARY_SNAPSHOT_2028.parentIds` from `HOUSE_SCORE_V11.id` to `HOUSE_SCORE_V12.id`.
 4. End the cash hold: the Senate model reads the refresh pointer's FEC summary instead of `FEDERAL_CASH_HOLD`, and the hold message in `scripts/rapid/refresh.ts` goes. v0.10 is a frozen input and keeps its own.
 5. Update the Method and Sources pages. Name the source of every redrawn state's margins (The Downballot's national sheet and nine county tables) on the Method page and in the release note. The table is in `docs/reviews/house-district-presidential-2026-lines-2026-12-18.md`.
-6. Draw the House map on the same lines. The map uses the Census file for the 119th Congress; the 120th Congress boundaries are in the [TIGER/Line 2026 `CD` folder](https://www2.census.gov/geo/tiger/TIGER2026/CD/).
+6. Draw the House map on the same lines: read `/map-data/national-v2.json` instead of `national-v1.json` in `src/components/national-map.tsx`, point `src/lib/national-map.test.ts` at it, and change the boundary line under the map (`src/app/map/page.tsx`) and `docs/data/seat-map.md`.
 7. Delete `house-120-provisional-roster.ts` and run the v0.12 tests on the real roster.
 8. Publish with `npm run rapid:publish -- --bump`, run the checks, and close #48 from the merged pull request.
 
