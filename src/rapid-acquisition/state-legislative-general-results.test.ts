@@ -98,7 +98,7 @@ describe("state-legislative general results", () => {
 
   it("reads California top-two and New York fusion returns", () => {
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [CALIFORNIA_GENERAL, NEW_YORK_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["CA", 300, 240, 60, [2022, 2024, 2026]], ["NY", 213, 150, 63, [2024]]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["CA", 300, 240, 60, [2022, 2024, 2026]], ["NY", 426, 300, 126, [2024, 2026]]]);
     const ca = value.contests.filter((contest) => contest.stateCode === "CA");
     expect(ca.filter((contest) => contest.cycleYear === 2024 && contest.chamber === "upper").map((contest) => Number(contest.district) % 2)).toEqual(Array(20).fill(1));
     expect(ca.filter((contest) => contest.cycleYear === 2026 && contest.chamber === "upper").map((contest) => Number(contest.district) % 2)).toEqual(Array(20).fill(0));
@@ -109,7 +109,9 @@ describe("state-legislative general results", () => {
     const ramos = value.contests.find((contest) => contest.contestId === "ny:state-leg-general:2024:upper:13");
     expect(ramos).toMatchObject({ contested: false, democraticMarginPercentagePoints: 98.4, candidates: [{ name: "Jessica Ramos", party: "Democratic", votes: 48367 }, { name: "Scattering", writeIn: true, votes: 810 }] });
     const fused = value.contests.flatMap((contest) => contest.candidates).filter((candidate) => candidate.rawParty.includes("also"));
-    expect(fused.map((candidate) => [candidate.name, candidate.party])).toEqual([["Kalman Yeger", "Democratic"], ["Jaime R. Williams", "Democratic"], ["Simcha Felder", "Republican"]]);
+    expect(fused.map((candidate) => [candidate.name, candidate.party])).toEqual([["Kalman Yeger", "Democratic"], ["Jaime R. Williams", "Democratic"], ["Simcha Felder", "Republican"], ["Kalman Yeger", "Democratic"]]);
+    // The 2026 results are the Board's certified workbook, one sheet per contest, read into the same shape as the 2024 database export.
+    expect(value.contests.find((contest) => contest.contestId === "ny:state-leg-general:2026:lower:45")?.candidates.map((candidate) => [candidate.name, candidate.party, candidate.votes])).toEqual([["Joey Cohen-Saban", "Democratic", 15018], ["Michael Novakhov", "Republican", 9158], ["Scattering", "Independent", 93]]);
     expect(value.contests.flatMap((contest) => contest.candidates).some((candidate) => ["Blank", "Void", "Total Votes"].includes(candidate.name))).toBe(false);
   });
 
@@ -161,10 +163,12 @@ describe("state-legislative general results", () => {
 
   it("reads the fifth batch: Delaware, Indiana, Rhode Island, South Carolina, Tennessee, West Virginia", () => {
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [DELAWARE_GENERAL, INDIANA_GENERAL, RHODE_ISLAND_GENERAL, SOUTH_CAROLINA_GENERAL, TENNESSEE_GENERAL, WEST_VIRGINIA_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["DE", 165, 123, 42], ["IN", 250, 200, 50], ["RI", 226, 150, 76], ["SC", 295, 248, 47], ["TN", 346, 296, 50], ["WV", 234, 200, 34]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["DE", 165, 123, 42], ["IN", 375, 300, 75], ["RI", 226, 150, 76], ["SC", 295, 248, 47], ["TN", 346, 296, 50], ["WV", 353, 300, 53]]);
     expect(value.contests.find((contest) => contest.contestId === "sc:state-leg-general:2024:upper:35")?.candidates.map((candidate) => [candidate.name, candidate.party, candidate.votes])).toEqual([["Jeffrey R Graham", "Democratic", 25284], ["Mike Jones", "Republican", 23095], ["Write-In", "Independent", 77]]);
     expect(value.contests.find((contest) => contest.contestId === "ri:state-leg-general:2024:upper:1")?.candidates[0]).toMatchObject({ name: "Jacob Bissaillon", party: "Democratic" });
-    expect(value.contests.filter((contest) => contest.stateCode === "WV" && contest.chamber === "upper").map((contest) => contest.position).sort()).toEqual([...Array(17).fill("2022"), ...Array(17).fill("2024")]);
+    expect(value.contests.filter((contest) => contest.stateCode === "WV" && contest.chamber === "upper").map((contest) => contest.position).sort()).toEqual([...Array(34).fill("2022"), ...Array(19).fill("2024")]);
+    // Districts 3 and 17 also filled unexpired terms in 2026, filed with the seats last elected in 2024.
+    expect(value.contests.filter((contest) => contest.stateCode === "WV" && contest.chamber === "upper" && contest.cycleYear === 2026 && contest.position === "2024").map((contest) => contest.district).sort()).toEqual(["17", "3"]);
     expect(value.contests.find((contest) => contest.contestId === "tn:state-leg-general:2024:lower:1")).toMatchObject({ contested: false, democraticMarginPercentagePoints: -100 });
   });
 

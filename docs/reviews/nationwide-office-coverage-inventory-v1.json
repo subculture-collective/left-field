@@ -902,13 +902,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "in-2026-general-all-office-results-csv",
             "in-2024-general-all-office-results-csv",
             "in-2022-general-all-office-results-csv"
           ],
-          "historicalContestCount": 250,
+          "historicalContestCount": 375,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -1936,6 +1938,31 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "nh-2026-house-belknap-workbook",
+            "nh-2026-house-carroll-workbook",
+            "nh-2026-house-cheshire-workbook",
+            "nh-2026-house-coos-workbook",
+            "nh-2026-house-grafton-workbook",
+            "nh-2026-house-hillsborough-workbook",
+            "nh-2026-house-merrimack-workbook",
+            "nh-2026-house-rockingham-workbook",
+            "nh-2026-house-strafford-workbook",
+            "nh-2026-house-sullivan-workbook",
+            "nh-2026-state-senate-1-workbook",
+            "nh-2026-state-senate-2-workbook",
+            "nh-2026-state-senate-3-workbook",
+            "nh-2026-state-senate-4-workbook",
+            "nh-2026-state-senate-5-workbook",
+            "nh-2026-state-senate-6-workbook",
+            "nh-2026-state-senate-7-workbook",
+            "nh-2026-state-senate-8-workbook",
+            "nh-2026-state-senate-9-workbook",
+            "nh-2026-state-senate-10-11-workbook",
+            "nh-2026-state-senate-12-13-workbook",
+            "nh-2026-state-senate-14-16-workbook",
+            "nh-2026-state-senate-17-18-workbook",
+            "nh-2026-state-senate-19-21-workbook",
+            "nh-2026-state-senate-22-24-workbook",
             "nh-2024-house-belknap-workbook",
             "nh-2024-house-carroll-workbook",
             "nh-2024-house-cheshire-workbook",
@@ -1949,9 +1976,10 @@
             "nh-2024-senate-workbook",
             "nh-2024-general-all-sheets-csv-zip"
           ],
-          "historicalContestCount": 226,
+          "historicalContestCount": 453,
           "cycles": [
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -2168,11 +2196,13 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "ny-2026-general-certified-results-workbook",
             "ny-2024-general-legislative-contests-csv"
           ],
-          "historicalContestCount": 213,
+          "historicalContestCount": 426,
           "cycles": [
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },
@@ -3323,13 +3353,15 @@
           "status": "retained",
           "artifactIds": [
             "state-legislative-general-results-v1",
+            "wv-2026-general-clarity-summary-zip",
             "wv-2024-general-clarity-summary-zip",
             "wv-2022-general-clarity-summary-zip"
           ],
-          "historicalContestCount": 234,
+          "historicalContestCount": 353,
           "cycles": [
             2022,
-            2024
+            2024,
+            2026
           ],
           "note": "Retained official general-election contests; cycle coverage does not prove every seat or election is present."
         },

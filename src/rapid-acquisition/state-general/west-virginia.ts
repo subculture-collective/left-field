@@ -13,8 +13,13 @@ import { ordinal, parseClaritySummary } from "./clarity";
  * 1st Senatorial District (Vote For 1)"; candidate names are upper case. A
  * Senate seat vacated mid-term is filled in the next general under a second
  * heading, "... Senatorial District - UNEXPIRED TERM (Vote For 1)".
+ *
+ * 2026: the page read "Unofficial" on December 11 and has read "Official Results"
+ * since December 14, when this version (387804) was published. Districts 3 and
+ * 17 also filled the unexpired terms of the seats elected in 2024.
  */
 const SOURCES: readonly StateGeneralSource[] = [
+  { id: "wv-2026-general-clarity-summary-zip", url: "https://results.enr.clarityelections.com/WV/127496/387804/reports/summary.zip", path: "data/source/rapid/state-general/wv/2026-general-clarity-summary.zip", cycleYear: 2026, electionDate: "2026-11-03", note: "100 House of Delegates and 19 Senate contests, two of them for unexpired terms (Districts 3 and 17)." },
   { id: "wv-2024-general-clarity-summary-zip", url: "https://results.enr.clarityelections.com/WV/122766/356048/reports/summary.zip", path: "data/source/rapid/state-general/wv/2024-general-clarity-summary.zip", cycleYear: 2024, electionDate: "2024-11-05", note: "100 House of Delegates and 17 Senate contests." },
   { id: "wv-2022-general-clarity-summary-zip", url: "https://results.enr.clarityelections.com/WV/115844/316316/reports/summary.zip", path: "data/source/rapid/state-general/wv/2022-general-clarity-summary.zip", cycleYear: 2022, electionDate: "2022-11-08", note: "100 House of Delegates (superseded by 2024) and 17 Senate contests for the other seat in each district." },
 ];
@@ -26,7 +31,7 @@ export const WEST_VIRGINIA_GENERAL: StateGeneralAdapter = {
   stateCode: "WV",
   authority: "West Virginia Secretary of State, general election results (Clarity ENR)",
   sources: SOURCES,
-  expectedContests: { "wv-2024-general-clarity-summary-zip": 117, "wv-2022-general-clarity-summary-zip": 117 },
+  expectedContests: { "wv-2026-general-clarity-summary-zip": 119, "wv-2024-general-clarity-summary-zip": 117, "wv-2022-general-clarity-summary-zip": 117 },
   parse: (bytes, source) => parseClaritySummary(bytes, (contest) => {
     const house = contest.match(/^HOUSE OF DELEGATES, (\d+(?:st|nd|rd|th)) District \(Vote For (\d+)\)$/);
     if (house) return { chamber: "lower", district: ordinal(house[1]!), seats: Number(house[2]) };

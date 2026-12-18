@@ -49,6 +49,10 @@ describe("holder name match", () => {
     expect(holderMatches({ familyName: "Cook", givenName: "Bill" }, "William Cook")).toBe(true);
     expect(holderMatches({ familyName: "Schwanke", givenName: "Becky" }, "Rebecca A. Schwanke")).toBe(true);
     expect(holderMatches({ familyName: "Begich", givenName: "Nicholas" }, "Nick Begich")).toBe(true);
+    // New Hampshire's 2026 ballots: "Gerald W. R. Ward" and "Laurence A. Miner" are Gerry Ward and Larry Miner.
+    expect(holderMatches({ familyName: "Ward", givenName: "Gerry" }, "Gerald W. R. Ward")).toBe(true);
+    expect(holderMatches({ familyName: "Miner", givenName: "Larry" }, "Laurence A. Miner")).toBe(true);
+    expect(holderMatches({ familyName: "Paquette", givenName: "Kathi" }, "Kathleen Paquette")).toBe(true);
     // A nickname is not any name: Bill is not Robert.
     expect(holderMatches({ familyName: "Cook", givenName: "Bill" }, "Robert Cook")).toBe(false);
     // The Congress roster records "Charles (Chuck)" and a nickname field.

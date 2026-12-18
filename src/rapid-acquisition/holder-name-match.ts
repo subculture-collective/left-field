@@ -40,7 +40,7 @@ const NICKNAMES: readonly (readonly string[])[] = [
   ["william", "bill", "billy", "will", "willie"], ["robert", "bob", "bobby", "rob", "robbie", "bert"], ["richard", "dick", "rick", "ricky", "rich", "richie"],
   ["michael", "mike", "mickey"], ["thomas", "tom", "tommy"], ["james", "jim", "jimmy", "jamie"], ["joseph", "joe", "joey"], ["john", "jack", "johnny"],
   ["charles", "chuck", "charlie", "chip"], ["david", "dave", "davey"], ["daniel", "danny"], ["edward", "ed", "eddie", "ted", "ned"], ["theodore", "ted", "teddy"],
-  ["anthony", "tony"], ["antonio", "tony"], ["andrew", "andy", "drew", "dru"], ["andres", "andy"], ["arnold", "arnie"], ["arthur", "art", "artie"], ["gerard", "gerry"], ["stephen", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["gerald", "jerry"],
+  ["anthony", "tony"], ["antonio", "tony"], ["andrew", "andy", "drew", "dru"], ["andres", "andy"], ["arnold", "arnie"], ["arthur", "art", "artie"], ["gerard", "gerry"], ["stephen", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["laurence", "larry"], ["gerald", "jerry", "gerry"],
   ["terrence", "terry"], ["terence", "terry"], ["ronald", "ronnie"], ["donald", "donnie"], ["nicholas", "nick", "nicky"], ["patrick", "pat"], ["peter", "pete"],
   ["alexander", "alex", "al"], ["albert", "al", "bert"], ["alfred", "al", "fred"], ["henry", "hank", "harry"], ["harold", "hal", "harry"], ["frederick", "fred", "freddie"],
   ["francis", "frank"], ["franklin", "frank"], ["jonathan", "jon"], ["nathaniel", "nate", "nat"], ["nathan", "nate"], ["gabriel", "gabe"], ["jacob", "jake"],
@@ -48,7 +48,7 @@ const NICKNAMES: readonly (readonly string[])[] = [
   ["benjamin", "ben", "benny"], ["samuel", "sam", "sammy"], ["matthew", "matt"], ["timothy", "tim", "timmy"], ["christopher", "chris"], ["kenneth", "ken", "kenny"],
   ["elizabeth", "liz", "beth", "betsy", "betty", "lisa", "libby", "eliza"], ["elisabeth", "liz", "lisa", "beth"], ["margaret", "peggy", "maggie", "meg", "marge"],
   ["patricia", "patty", "pattie", "pat", "trish", "tricia"], ["rebecca", "becky", "becca"], ["deborah", "debbie", "deb"], ["debra", "debbie", "deb"],
-  ["katherine", "kate", "katie", "kathy", "kat"], ["catherine", "cathy", "kate", "katie"], ["kathryn", "kate", "katie", "kathy"], ["kathleen", "kathy", "katie", "kate"],
+  ["katherine", "kate", "katie", "kathy", "kat"], ["catherine", "cathy", "kate", "katie"], ["kathryn", "kate", "katie", "kathy"], ["kathleen", "kathy", "kathi", "katie", "kate"],
   ["christine", "chris", "tina", "christy"], ["christina", "chris", "tina", "christy"], ["jennifer", "jen", "jenny"], ["jacqueline", "jackie"], ["susan", "sue", "susie"],
   ["suzanne", "sue", "suzy"], ["nicole", "nikki"], ["victoria", "vicky", "tori"], ["cynthia", "cindy"], ["virginia", "ginny"], ["dorothy", "dottie", "dot"],
   ["abigail", "abby"], ["judith", "judy"], ["martin", "marty"], ["anissa", "nissa"], ["nelida", "nellie", "nelly"], ["gwendolyn", "gwen"], ["roberta", "bobbie"],
@@ -86,6 +86,8 @@ export const KNOWN_GIVEN_NAMES: Readonly<Record<string, Readonly<{ name: string;
   "ocd-person/6cb1ca03-2ea8-4ee8-9ecb-faa37f4c5966": { name: "Arthur", source: "https://rilegislature.gov/representatives/corvese/Pages/Biography.aspx", note: "Rhode Island House 55: the roster has Doc Corvese; the ballot printed Arthur J. Corvese." },
   "ocd-person/85b2ef21-1f02-4d9e-9f74-a40a2e942f7c": { name: "John", source: "https://en.wikipedia.org/wiki/John_Edwards_(Rhode_Island_politician)", note: "Rhode Island House 70: the roster has Jay Edwards; the ballot printed John G. Edwards." },
   "ocd-person/bd417e77-81d9-4e60-8b2a-b940da10bc37": { name: "Harold", source: "https://ballotpedia.org/Harold_Stewart", note: "Maine Senate 2: the roster has Trey Stewart; the ballot printed Harold L. Stewart III." },
+  "ocd-person/236f5df6-87b6-488d-86cd-a1ed3a5adb81": { name: "Walter", source: "https://gc.nh.gov/house/members/member.aspx?pid=9950", note: "New Hampshire House Sullivan 3: the roster has Terry Spilsbury; the ballot printed Walter Spilsbury." },
+  "ocd-person/3e2b0b14-23fb-4b1e-9d9f-48b97662ae1a": { name: "Michael", source: "https://ballotpedia.org/Michael_Novakhov", note: "New York Assembly 45: the roster has Misha Novakhov; the ballot printed Michael Novakhov." },
 };
 
 /** What is known about one holder's ballot names beyond the roster, ready to add to a `HolderName`. */
