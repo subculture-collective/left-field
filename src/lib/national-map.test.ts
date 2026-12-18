@@ -48,6 +48,20 @@ describe("map candidates", () => {
   });
 });
 
+describe("House districts on the 2026 lines", () => {
+  type National = { width: number; height: number; states: unknown[]; house: { stateCode: string; districtCode: string; path: string }[] };
+  const [current, next] = ["v1", "v2"].map((version) => JSON.parse(readFileSync(`public/map-data/national-${version}.json`, "utf8")) as National) as [National, National];
+
+  it("draws the same 435 districts in the same frame and changes only the nine redrawn states", () => {
+    expect({ width: next.width, height: next.height, states: next.states }).toEqual({ width: current.width, height: current.height, states: current.states });
+    const key = (district: National["house"][number]) => `${district.stateCode}-${district.districtCode}`;
+    expect(next.house.map(key)).toEqual(current.house.map(key));
+    expect(next.house.filter((district) => !district.path.startsWith("M"))).toEqual([]);
+    const changed = new Set(next.house.filter((district, index) => district.path !== current.house[index]!.path).map((district) => district.stateCode));
+    expect([...changed].sort()).toEqual(["AL", "CA", "FL", "LA", "NC", "OH", "TN", "TX", "UT"]);
+  });
+});
+
 describe("map read model against the release", () => {
   const briefs = getDefaultPriorityRepository().getBriefs();
 
