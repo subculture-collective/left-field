@@ -1,6 +1,7 @@
 import { buildHousePrimaryIncumbentEvidenceV2, INCUMBENT_EVIDENCE_V2 } from "@/rapid-acquisition/house-primary-incumbent-evidence-v2";
 import { buildHouseScoreV09ActiveProjection, HOUSE_SCORE_V09 } from "@/rapid-acquisition/house-score-v09-active";
 import { buildGovernorScoreV01Projection, GOVERNOR_SCORE_V01 } from "@/rapid-acquisition/governor-score-v01";
+import { buildHouseDistrictPresidential2026Lines, HOUSE_DISTRICT_PRESIDENTIAL_2026_LINES } from "@/rapid-acquisition/house-district-presidential-2026-lines";
 import { buildHouseIncumbentCandidacy, HOUSE_INCUMBENT_CANDIDACY } from "@/rapid-acquisition/house-incumbent-candidacy";
 import { buildHouseScoreV10ActiveProjection, HOUSE_SCORE_V10 } from "@/rapid-acquisition/house-score-v10-active";
 import { buildHouseScoreV11ActiveProjection, HOUSE_SCORE_V11 } from "@/rapid-acquisition/house-score-v11-active";
@@ -68,6 +69,12 @@ export const DERIVED_ARTIFACTS: readonly DerivedArtifact[] = [
     ...STATEWIDE_PRESIDENTIAL_2024,
     kind: "derived_artifact",
     build: (root, lock) => buildStatewidePresidential2024(root, lock),
+    describe: summaryLine,
+  },
+  {
+    ...HOUSE_DISTRICT_PRESIDENTIAL_2026_LINES,
+    kind: "derived_artifact",
+    build: (root, lock) => buildHouseDistrictPresidential2026Lines(root, lock),
     describe: summaryLine,
   },
   {

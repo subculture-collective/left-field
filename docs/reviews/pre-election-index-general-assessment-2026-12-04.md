@@ -245,20 +245,20 @@ Democrats won 260 House seats and Republicans 173; LA-5 and LA-6 go to runoffs. 
 
 ### House, Republican-held seats
 
-The House route uses the same weights as the legislatures: the components present among competitiveness (0.45), cash vulnerability (0.20), local context (0.15) and state contestation (0.20) are renormalized and scaled by 0.6 + 0.4 × their weight. Most seats have only the first two, which gives 0.86 × (0.69 × competitiveness + 0.31 × cash vulnerability). Competitiveness comes from the 2024 presidential margin on the 119th Congress lines. Ten states redrew for 2026 (AL, CA, FL, LA, MO, NC, OH, TN, TX, UT), so their scored district is not the one that voted. The table shows all seats and, separately, the seats on unchanged lines. The 430 rows in the snapshot omit CA-03, CA-14, FL-20, GA-13 and TX-23.
+The House route uses the same weights as the legislatures: the components present among competitiveness (0.45), cash vulnerability (0.20), local context (0.15) and state contestation (0.20) are renormalized and scaled by 0.6 + 0.4 × their weight. Most seats have only the first two, which gives 0.86 × (0.69 × competitiveness + 0.31 × cash vulnerability). Competitiveness comes from the 2024 presidential margin on the 119th Congress lines. Nine states elected their 2026 delegations on new lines (AL, CA, FL, LA, NC, OH, TN, TX, UT), so most of their scored districts are not the ones that voted. The table shows all seats and, separately, the seats in the 41 states that kept their lines. The 430 rows in the snapshot omit CA-03, CA-14, FL-20, GA-13 and TX-23.
 
-| Score | All seats | Flipped | Unchanged lines | Flipped |
+| Score | All seats | Flipped | States that kept their lines | Flipped |
 |---|---|---|---|---|
 | 70+ | 4 | 4 | 4 | 4 |
 | 50–69.9 | 25 | 22 | 17 | 16 |
-| under 50 | 188 | 21 | 98 | 9 |
-| Total | 217 | 47 | 119 | 29 |
+| under 50 | 188 | 21 | 104 | 10 |
+| Total | 217 | 47 | 125 | 30 |
 
-- AUC: 0.903 for the score and 0.920 for the 2024 presidential margin across all seats; 0.963 and 0.974 on unchanged lines. As in the legislatures, the score orders seats well and the cash term adds nothing measurable.
+- AUC: 0.903 for the score and 0.920 for the 2024 presidential margin across all seats; 0.966 and 0.976 in the states that kept their lines. As in the legislatures, the score orders seats well and the cash term adds nothing measurable.
 - The top 10, 25, 50 and 100 seats held 9, 22, 34 and 42 flips.
-- The median swing against the 2024 presidential margin was 14.2 points (13.3 on unchanged lines). On unchanged lines, seats from R+0 to R+10 flipped 18 of 19 times, R+10 to R+15 5 of 15, R+15 to R+20 3 of 13, and nothing beyond R+20 (0 of 69).
-- The five lowest-scored flips were all in redrawn states: NC-03 (12.0), CA-01 (15.8), UT-01 (18.3), NC-05 (19.3) and TN-04 (19.7). On unchanged lines the lowest were KY-06 (31.1, R+15.0), IN-05 (32.7, R+16.8) and CO-04 (32.8, R+18.3).
-- The highest-scored holds were CA-40 (63.8) and FL-07 (55.0), both redrawn, and CO-03 (53.8, unchanged).
+- The median swing against the 2024 presidential margin was 14.2 points (13.4 in the states that kept their lines). In those states, seats from R+0 to R+10 flipped 19 of 20 times, R+10 to R+15 5 of 15, R+15 to R+20 3 of 13, and nothing beyond R+20 (0 of 74).
+- The five lowest-scored flips were all in redrawn states: NC-03 (12.0), CA-01 (15.8), UT-01 (18.3), NC-05 (19.3, though its own lines did not change) and TN-04 (19.7). In the states that kept their lines the lowest were KY-06 (31.1, R+15.0), IN-05 (32.7, R+16.8) and CO-04 (32.8, R+18.3).
+- The highest-scored holds were CA-40 (63.8, redrawn), FL-07 (55.0) and CO-03 (53.8), the last two on unchanged lines.
 
 Democratic-held House seats lost in the general: ME-02 (AIPAC-supported blue, 73.7), TN-09 (deep blue, 64.1, redrawn) and TX-32 (deep blue, 64.6, redrawn; its holder had already lost the primary). LA-06 goes to a runoff. Again, these routes score the primary.
 
@@ -288,7 +288,9 @@ What v1.20 did:
 4. The Method page says the Republican state-legislative score is a margin ranking until state finance or alignment evidence is retained, and that the House cash term has not yet shown it adds information.
 5. Not done: the House model is frozen to the 119th Congress until January 3, 2027. Tracked in issue #48 and the post-election runbook.
 
-Corrected 2026-12-05: the first version gave the House formula as 0.7 × (0.75 × competitiveness + 0.25 × cash vulnerability), which predates v0.9, and counted Missouri's six Republican-held seats as unchanged lines. Missouri's 2026 primary file uses the map redrawn for 2026 (`src/rapid-acquisition/state-primary/missouri.ts`). Moving them changed the unchanged-lines figures above; no conclusion changed.
+Corrected 2026-12-05: the first version gave the House formula as 0.7 × (0.75 × competitiveness + 0.25 × cash vulnerability), which predates v0.9.
+
+Corrected 2026-12-18: the 2026-12-05 edit also moved Missouri into the redrawn states, which was wrong. Missouri's August primary used a map drawn in 2025. Its general election used the 2022 map, the one v0.11 scores, after the state's Supreme Court blocked the new one ([Ballotpedia, November 24](https://news.ballotpedia.org/2026/11/24/democrats-on-track-to-net-16-to-18-u-s-house-seats-in-nine-states-that-used-new-congressional-maps-this-year/)). The certified returns agree: MO-05 voted only in Clay and Jackson counties and Kansas City (`data/source/rapid/state-general/mo/2026-general-results-by-county-layout.txt`). The figures for the states that kept their lines are the first version's again. The seat counts, flips and AUCs were recomputed from retained files on this date and match; the swing and margin-band figures were not, because the House votes are not retained. No conclusion changed. See `house-district-presidential-2026-lines-2026-12-18.md`.
 
 ## What this does not show
 

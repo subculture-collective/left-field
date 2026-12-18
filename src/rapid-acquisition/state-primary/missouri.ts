@@ -13,9 +13,10 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * The PDF marks no nominee.
  *
  * Missouri held no U.S. Senate or governor election in 2026. Congressional
- * districts are the map redrawn for 2026; the district numbers are read as
- * printed. All 163 House districts and the 17 even-numbered Senate districts
- * were on the ballot.
+ * districts are the map drawn in 2025, which only this primary used: the
+ * general election went back to the 2022 map. The district numbers are read
+ * as printed. All 163 House districts and the 17 even-numbered Senate
+ * districts were on the ballot.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "mo-2026-primary-official-returns-pdf", url: "https://www.sos.mo.gov/CMSImages/ElectionResultsStatistics/2026PrimaryElection.pdf", path: "data/source/rapid/state-primary/mo/2026-primary-official-returns.pdf", cycleYear: 2026, electionDate: "2026-08-04", note: "Official returns announced by the Board of State Canvassers on 2026-08-25: 8 U.S. House, 17 Senate and 163 House districts, every party.", userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36", pdfLayoutExtract: true },
