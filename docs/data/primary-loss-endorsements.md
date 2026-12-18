@@ -1,12 +1,12 @@
 # Endorsements in the 2026 primaries Democratic holders lost
 
-Status: active, 2026-12-11. Issue #82, after the owner's decision on #65 (2026-12-11).
+Status: active, 2026-12-18. Issue #82, after the owner's decision on #65 (2026-12-11). Updated with the three losses that Arizona's and Michigan's canvasses added.
 
 `primary-loss-endorsements-2026-v1` (`data/metadata/primary-loss-endorsements-2026-v1.json`) records which of six organizations publicly endorsed the winner, and the losing holder, of each 2026 Democratic primary that a holder on a Democratic-held route lost. The evaluation counts a loss the same whether the winner ran with these organizations' backing or not; this package lets it say how many did. It is not a score input: no score or rank reads it.
 
 ## Who is covered
 
-The 55 seats that `seat-outcome-ledger-v1` marks `incumbent_lost_primary` on the `deep_blue`, `aipac_supported_blue` and `democratic_incumbent_primary` routes, the losses in `scripts/assess-democratic-primaries-2026.py`. For each seat: every winner (three in Maryland House 40 and 45, two in Vermont Windsor-1 and Windsor-Orange-2) and the losing holder, 116 people. Names are as the retained primary count spells them.
+The 58 seats that `seat-outcome-ledger-v1` marks `incumbent_lost_primary` on the `deep_blue`, `aipac_supported_blue` and `democratic_incumbent_primary` routes, the losses in `scripts/assess-democratic-primaries-2026.py`. For each seat: every winner (three in Maryland House 40 and 45, two in Vermont Windsor-1 and Windsor-Orange-2, two in Arizona House 21 and 24) and the losing holder, 124 people. Names are as the retained primary count spells them.
 
 - AL House 52: the holder finished third in the first round; the winner is GiGi Hayes, who won the June 16 runoff.
 - TX-09 and TX-32 are labelled by the holder's 119th Congress district. The 2026 races were in the new TX-18 (Christian Menefee beat Al Green in the runoff) and TX-33 (Colin Allred beat Julie Johnson).
@@ -50,14 +50,14 @@ Each page's visible text is saved under `data/source/endorsements/primary-2026/`
 Checked 2026-12-07 and 2026-12-11. This is a research note, not legal advice.
 
 - No terms of use were found on the Working Families Party, Justice Democrats, Our Revolution, Sunrise Movement or Leaders We Deserve sites, only privacy policies. That is not a grant of rights. A record states a fact with a link; the saved copy is kept as evidence, under license `unknown` like the project's other retained sources.
-- `electoral.dsausa.org` signals `search=yes, ai-train=no, use=reference` and disallows some AI crawlers. `dsausa.org` was not crawled: its endorsements were read from the site's feed, which named none of the 116 people.
+- `electoral.dsausa.org` signals `search=yes, ai-train=no, use=reference` and disallows some AI crawlers. `dsausa.org` was not crawled: its endorsements were read from the site's feed, which named none of the people (read 2026-12-11, and again 2026-12-18 for the eight added then).
 - `workingfamilies.org`, `leaderswedeserve.com` and `dedsa.org` refuse automated reads from this project's network, so their pages were saved from Wayback Machine copies. `web.archive.org` refuses some VPN addresses; the capture script takes a proxy for it.
 
-## Results, 2026-12-11
+## Results, 2026-12-18
 
-Of the 55 losses, 24 went to a winner that a listed organization endorsed (21) or only listed (3). Three losing holders had such support: John Larson (CT-01, Connecticut WFP), Mandy Lindsay (CO House 42, Denver DSA's recommendation) and Gabby Salinas (TN House 96, Memphis-Midsouth DSA's recommendation). Of the 61 winners, Working Families Party units endorsed or listed 19, DSA units 10, Our Revolution 8, Sunrise 3, Justice Democrats 2 and Leaders We Deserve 2. The evaluation reports these beside the loss counts by score band: `docs/reviews/pre-election-index-2026-results-update-2026-12-06.md`.
+Of the 58 losses, 27 went to a winner that a listed organization endorsed (23) or only listed (4). Four losing holders had such support: John Larson (CT-01, Connecticut WFP), Mandy Lindsay (CO House 42, Denver DSA's recommendation), Gabby Salinas (TN House 96, Memphis-Midsouth DSA's recommendation) and Stephanie Stahl Hamilton (AZ House 21, listed by Arizona WFP beside Miranda Lopez, who won one of the two nominations). Of the 66 winners, Working Families Party units endorsed or listed 23, DSA units 12, Our Revolution 9, Sunrise 4, Justice Democrats 3 and Leaders We Deserve 3. The evaluation reports these beside the loss counts by score band: `docs/reviews/pre-election-index-2026-results-update-2026-12-06.md`.
 
-Research gaps: Wichita DSA's old domain now serves spam and no current site was found (KS House 83 and 84); the WFP national roster loads its names by script and could not be read; Lehigh Valley DSA shows its 2026 endorsement of Ce-Ce Gerlach only as an image (the record cites Spotlight PA instead); Syracuse DSA's page lists only campaign links (the record for Maurice Brown cites City & State).
+Research gaps: Wichita DSA's old domain now serves spam and no current site was found (KS House 83 and 84); the WFP national roster loads its names by script and could not be read; Lehigh Valley DSA shows its 2026 endorsement of Ce-Ce Gerlach only as an image (the record cites Spotlight PA instead); Syracuse DSA's page lists only campaign links (the record for Maurice Brown cites City & State). Arizona WFP lists its candidates on its state page and published no release for them, so its four records are listings; the saved copy is the Wayback Machine's of July 15, six days before the primary. DSA announced its national endorsement of Donavan McKinney (MI-13) on social media, so that record cites Common Dreams. Phoenix DSA's site has no endorsements page.
 
 ## Updating it, and the 2028 cycle
 

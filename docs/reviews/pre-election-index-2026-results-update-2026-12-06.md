@@ -144,6 +144,23 @@ Three losing holders had such support:
 - Mandy Lindsay (CO House 42) was recommended by Denver DSA.
 - Gabby Salinas (TN House 96) was recommended by Memphis-Midsouth DSA.
 
+### Update, 2026-12-18: Arizona and Michigan
+
+Release v1.28 retains the certified primaries of Arizona and Michigan, which were missing above. Rerunning `scripts/assess-democratic-primaries-2026.py` adds 61 settled seats and three losses: MI-13 (Shri Thanedar, 66.6), AZ House 21 (Stephanie Stahl Hamilton, 86) and AZ House 24 (Lydia Hernandez, 86). The tables above keep their December 11 figures. The conclusions do not change.
+
+| Group | Score | Settled | Lost | Lost, % |
+|---|---|---|---|---|
+| House, Senate, governor | 70+ | 31 | 4 | 12.9% |
+| | 50–69.9 | 110 | 3 | 2.7% |
+| | under 50 | 65 | 1 | 1.5% |
+| State legislative | 70+ | 1,205 | 33 | 2.7% |
+| | 50–69.9 | 213 | 6 | 2.8% |
+| | under 50 | 555 | 7 | 1.3% |
+
+- **Ordering.** The score ranks losers above winners 77.7% of the time for House, Senate and governor seats (was 77.4%) and 58.2% for legislators (was 57.5%). The general-election margin alone gives 61.8% for legislators.
+- **The ceiling.** 31 of the 46 legislative losses in the test scored exactly 86.
+- **Endorsements.** 27 of 58 losses went to a winner that a listed organization endorsed (23) or only listed (4). Four losing holders had such support; the fourth is Stephanie Stahl Hamilton, listed by Arizona WFP.
+
 ## What to change
 
 1. **Freeze a pre-primary snapshot for 2028.** Keep the pre-general freeze, and add one before the first 2028 primaries (Texas and North Carolina vote in March). Without it, the primary route cannot be tested cleanly in states whose catalogs hold the new primary.

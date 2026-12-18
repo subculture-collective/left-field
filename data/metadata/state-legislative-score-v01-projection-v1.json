@@ -27,7 +27,7 @@
     },
     {
       "id": "state-primary-results-2026-v1",
-      "packageSha256": "927c83c9869836a6b2aa4754589b02a4daa10fefa9c6eef69748a99eb11d5392"
+      "packageSha256": "990d169958366bd2d3d35272da6bc6b854495fb56a177880273f8c22d0f6ef65"
     },
     {
       "id": "refresh-inputs-v1",
@@ -16023,9 +16023,9 @@
       "openStatesId": "ocd-person/94895484-6eda-42d7-823b-a4eab17071e8",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:11:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -16073,7 +16073,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "6ef52c01db67252cced963510f20500086fa70209b692bdb3ab2c0b3015d5c73"
+      "rowSha256": "cb753dcf286adbc0a7d37ff00fe1d03bf98df8ce1bce5d09fa9042474768eafb"
     },
     {
       "seatId": "seat_state_az_lower_11_2",
@@ -16086,9 +16086,9 @@
       "openStatesId": "ocd-person/a4fabea6-f50e-4fe9-8696-8b4505a481e8",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:11:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -16136,7 +16136,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "de009148dfc6f65d420a5dbe788831c5b49d4a64dd3a64249670dc0aea3df74f"
+      "rowSha256": "6dd8570c3ee62c03bf07904fe2c206fa4c835259e87dbc6d656d8c053f176a38"
     },
     {
       "seatId": "seat_state_az_lower_12_1",
@@ -16149,9 +16149,9 @@
       "openStatesId": "ocd-person/61dc96d8-140a-4042-b832-ac51bf0796f3",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:12:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -16174,7 +16174,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "20096febe82c5e71c79ae50d4446b162e7e761c022b2cf7987770fd4c1a16f7d"
+      "rowSha256": "545ab7c316f518340a87fff4fed20a8f02173e4c223dc67d9714d1b794a39343"
     },
     {
       "seatId": "seat_state_az_lower_12_2",
@@ -16187,9 +16187,9 @@
       "openStatesId": "ocd-person/7bd58fc8-e6df-4091-86c6-c64f54b96c35",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:12:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -16237,7 +16237,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ffc86ed85bf4fc21f1331e3e5f1706c3efa2dfa3b03d821ac748b4dcf4cff03a"
+      "rowSha256": "4ef82d019137d2e8ea8443abd1ffb58dd17131d659504de5c8b2f4c74b95ef83"
     },
     {
       "seatId": "seat_state_az_lower_13_1",
@@ -16617,9 +16617,9 @@
       "openStatesId": "ocd-person/183af2d0-dd61-476d-873f-305ae591968f",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:17:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -16667,7 +16667,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "cb131359674154b6ad0f294f99614440e678fe216bb307ee541362297aeabc8c"
+      "rowSha256": "ce0f1d126af79379216071f40bf044463bf96df69cc35f15bab4b12add3ea3f9"
     },
     {
       "seatId": "seat_state_az_lower_18_1",
@@ -16680,9 +16680,9 @@
       "openStatesId": "ocd-person/f9216229-6490-412d-aa30-8baac5c2be3e",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:18:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -16730,7 +16730,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "da53c7b487cc6d815ad58de0840fcde3f604fce67361196e86d3a47847746529"
+      "rowSha256": "b7b2d603e40567a94b2bb04109dba43351915e9b5fbb7677a4a8702631e26290"
     },
     {
       "seatId": "seat_state_az_lower_18_2",
@@ -16743,9 +16743,9 @@
       "openStatesId": "ocd-person/b2ed48a3-b9ae-42be-a2c8-22a47477acfd",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:18:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -16793,7 +16793,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "0a3502b3d06aa5ff4065ff1d4f8d030a233f31b68ffff65362d74877e4cf4260"
+      "rowSha256": "441c6d6d9e3262b3102a3588853eced100eb247474aaa9f1a3cc95940ade0e1a"
     },
     {
       "seatId": "seat_state_az_lower_19_1",
@@ -17033,9 +17033,9 @@
       "openStatesId": "ocd-person/6dba6afa-b274-4273-b8c6-270d27214eee",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:20:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -17058,7 +17058,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "e55e5bec00b3fac5dd636bfff48fe9780f4642de59c541e4a62725350a5a7d14"
+      "rowSha256": "f45b61d85e2cb0dfdd52d2f4b55a24b8f99ad1e2a50057412739f07da3320ff9"
     },
     {
       "seatId": "seat_state_az_lower_20_2",
@@ -17071,9 +17071,9 @@
       "openStatesId": "ocd-person/81d12f3a-b635-4111-be8d-a71d2f7565f2",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:20:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -17121,7 +17121,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "499a686d400789eb8f2c00920a334c72254cee9cbd9cd97789570cb1484e3bc1"
+      "rowSha256": "db5e190a0dcc0c34d2238335effc324e3a30bca0c9d2ee0cdbfb2cda7f332191"
     },
     {
       "seatId": "seat_state_az_lower_21_1",
@@ -17134,9 +17134,9 @@
       "openStatesId": "ocd-person/0a4e4b0a-a16e-475b-8aa1-75088657d8c1",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:21:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -17184,7 +17184,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f2c2b6e106f954a1e7c698a945a4e52409613e27fe4584c6d5ef798a7df8b976"
+      "rowSha256": "567ed24f92a9d19db928da17a47db799d2b5b38f9713468c45b9989315ab3275"
     },
     {
       "seatId": "seat_state_az_lower_21_2",
@@ -17197,9 +17197,9 @@
       "openStatesId": "ocd-person/df482d8a-1ed9-41ae-b4ba-d73d4cd9aa39",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:21:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -17222,7 +17222,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "9d3debc67eb1ae2bfa85634c856fb9b7b587db6df45b250f714152a85154b768"
+      "rowSha256": "88640a622c2af1f8e379c089c702c9ca358b5b57ce927d8370083d733fbd00bf"
     },
     {
       "seatId": "seat_state_az_lower_22_1",
@@ -17235,9 +17235,9 @@
       "openStatesId": "ocd-person/095a6754-d7ca-4f1f-b562-974d92e7eb3c",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:22:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -17260,7 +17260,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "d0f56aedc098d0cea444ce03abb11c8244a49767e564a792a6a93b41ddd85a3c"
+      "rowSha256": "ec970f2d0b151ca6c24a7116a1cec751338d8c2e7b5b1a445ffc18de4522c53e"
     },
     {
       "seatId": "seat_state_az_lower_22_2",
@@ -17273,9 +17273,9 @@
       "openStatesId": "ocd-person/93db82ca-c8b1-43e4-98ce-ba52f4d0f635",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:22:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -17323,7 +17323,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "fa35c197cd48ad1c12139e0e2498c99b014bc4dab982a7d3817eab9db5b8a29c"
+      "rowSha256": "3e4c37e43ebffa02ac0801c9910326439724a3d3fa4e2cbd8a3a8365e19f5344"
     },
     {
       "seatId": "seat_state_az_lower_23_1",
@@ -17374,9 +17374,9 @@
       "openStatesId": "ocd-person/3b6fa6b2-0a60-4f2e-9fd8-0882b04d9e0b",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:23:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -17424,7 +17424,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "2ca5b4229c625f5e71743c249654474c6820ff0c3af8233d0aadbda74a4b62a5"
+      "rowSha256": "cd95afc0fb2df10e1ac6432e96b5b71b417623f560630aca2ba7bc8a551f4901"
     },
     {
       "seatId": "seat_state_az_lower_24_1",
@@ -17437,9 +17437,9 @@
       "openStatesId": "ocd-person/2e9c0206-d392-48a3-a599-7f6d226527b7",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:24:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -17462,7 +17462,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "4594de563db4c77601eda140616259403783c2c777de8dedf9f287e0b48e4f2c"
+      "rowSha256": "7e6355be9a3e5747d262311a155ce0f4510cf8eec18342395754e1918e61a654"
     },
     {
       "seatId": "seat_state_az_lower_24_2",
@@ -17475,9 +17475,9 @@
       "openStatesId": "ocd-person/7a33e2bd-8394-45d9-967b-0c39430ff39b",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:24:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -17500,7 +17500,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "7c0694396a67ecb47e7a574306d72fd8f84eed97ff9e9a03a9b9229306873c6a"
+      "rowSha256": "45e3a44e97fbeeeea4cc79446f57e8df85db669baf30e1882e1bf144b6d85d8b"
     },
     {
       "seatId": "seat_state_az_lower_25_1",
@@ -17639,9 +17639,9 @@
       "openStatesId": "ocd-person/b1da595a-8c97-42f8-ae58-694c17efa3f3",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:26:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -17689,7 +17689,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "c3db8833297fce570823f367d2cf2ac02190d8e27cb9409b775af257b5e3401c"
+      "rowSha256": "6562f69254cf7b50645fbe7453616188221be1b7fb79ad6262fbcecd965e90bf"
     },
     {
       "seatId": "seat_state_az_lower_26_2",
@@ -17702,9 +17702,9 @@
       "openStatesId": "ocd-person/0fb2e73b-b140-4669-a9bd-b75facb342dd",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:26:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -17752,7 +17752,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "940bdc6862da30a580b0a0b487829f54296127fb220da26ced2b61617a4e1ba9"
+      "rowSha256": "ad503067a2f86cad8ebce330c0ae752be105c13681e384e4466f2c0f70202668"
     },
     {
       "seatId": "seat_state_az_lower_27_1",
@@ -18093,9 +18093,9 @@
       "openStatesId": "ocd-person/bf406953-ad2b-43f7-95ea-3af060525c90",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:2:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18143,7 +18143,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "48bfb291f4fc79f51462a828e4c39717b5dcb899bbb68718b93e82bc9c15e5bd"
+      "rowSha256": "43975029fb8c6e31152321c90862595430e047f32a19de93d875c01a20e1fa25"
     },
     {
       "seatId": "seat_state_az_lower_2_2",
@@ -18472,9 +18472,9 @@
       "openStatesId": "ocd-person/99f91f84-b1db-4a48-897a-4f87593357ea",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:5:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18522,7 +18522,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ae9f2ec9401002d355000adc807e5f746a363273b67131dddbb923d9a676a137"
+      "rowSha256": "890b9853f5b3f342d1be8bf1233f2f77186e5616289b3098d7352a46652f7c18"
     },
     {
       "seatId": "seat_state_az_lower_5_2",
@@ -18535,9 +18535,9 @@
       "openStatesId": "ocd-person/c6a181c7-b58e-4c2a-aa2d-9ca31fc6548f",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:5:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18585,7 +18585,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "edf7647087131643d98465721973b531e0f305503223d8f9b3665b3df40100b5"
+      "rowSha256": "7a99360135d0e8b12fcbaba7c1a2a5423347f202ddab2efefd788e3c0c3799d7"
     },
     {
       "seatId": "seat_state_az_lower_6_1",
@@ -18598,9 +18598,9 @@
       "openStatesId": "ocd-person/bcc217f5-fe08-4213-b8a5-78d1e4d64184",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:6:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18648,7 +18648,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "fdcb25191cdcb1e38644e4ecdd2282819efcf655ca37d042cac101f518c7cce2"
+      "rowSha256": "3b378080994dbab4001ad760f9051cc543dc5fef2ff15c5988682e5cde4280dc"
     },
     {
       "seatId": "seat_state_az_lower_6_2",
@@ -18661,9 +18661,9 @@
       "openStatesId": "ocd-person/a437a3ce-e3ba-44ec-af75-3308e70f5a87",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:6:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -18686,7 +18686,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "373a8d8b9ff1319898ade7060f2021034d0e8332718573af602815b362b2ccc2"
+      "rowSha256": "0df8025caf5e449d421c6f3d3f9b862f25363d5b94b5e244b57e039afddcb49f"
     },
     {
       "seatId": "seat_state_az_lower_7_1",
@@ -18800,9 +18800,9 @@
       "openStatesId": "ocd-person/acfd8972-7a82-41f3-9fd7-0993cfa7365c",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:8:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18850,7 +18850,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "011ff084c477ada35c3b8460fc99b4c9b0bd74c786880c6d8ca73ed0379f0daa"
+      "rowSha256": "d454057c60ceb596495c32c1b77adf91a90014273d04ffb67419bfef97aa72ef"
     },
     {
       "seatId": "seat_state_az_lower_8_2",
@@ -18863,9 +18863,9 @@
       "openStatesId": "ocd-person/c13f449f-0423-4ad5-836b-69913aad6600",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:8:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18913,7 +18913,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "72022aef1a9d158c6f9d559d17b0bfae0fec262537bbf18282b5abc19e937f51"
+      "rowSha256": "da5049980bd596a9ed8a83ac2730143646946ba299dc4530c1ee02f075e69f00"
     },
     {
       "seatId": "seat_state_az_lower_9_1",
@@ -18926,9 +18926,9 @@
       "openStatesId": "ocd-person/90a36fec-df56-4f22-bf16-790866d5b227",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:9:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -18976,7 +18976,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "1de690b72c1f4462a16d014704c58b69497503a4c89b9efa656678e007cb723b"
+      "rowSha256": "5739d2709170ece55e94b50509bfd0ba0c20ddca80257e9cc4a8391ddbaa5587"
     },
     {
       "seatId": "seat_state_az_lower_9_2",
@@ -18989,9 +18989,9 @@
       "openStatesId": "ocd-person/4b29d125-27ee-46c7-a6ac-ed870c1f10a7",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "multi_seat_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_lower:9:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -19014,7 +19014,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "dc1ac54c5c729959c6d57853ec9104b6637e55ac9e6caed1aa8df237916a9ed2"
+      "rowSha256": "881133a2dd7b842ad0643c97df56f4e17a4f1ff3e96b2271caed3806c97dac15"
     },
     {
       "seatId": "seat_state_az_upper_10_1",
@@ -19089,10 +19089,10 @@
       "holderName": "Catherine Miranda",
       "openStatesId": "ocd-person/6241112b-910b-4ad8-9c0d-9caad318874f",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:11:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19107,10 +19107,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 81.4,
+      "score": 57,
       "blueBaseline": 94.7,
       "competitiveness": null,
-      "structuralBaseline": 94.7,
+      "structuralBaseline": 66.3,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19123,7 +19123,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19140,7 +19140,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "edc138ca8d325a2da7da96add0bfea0f25f40b435400e94a050da81c2ab9344a"
+      "rowSha256": "4d8481ad2bfec1537a1585961702d32bc5a920cc3b7aa4ebb32e4e7ab2e448e6"
     },
     {
       "seatId": "seat_state_az_upper_12_1",
@@ -19153,9 +19153,9 @@
       "openStatesId": "ocd-person/f0175b18-52a0-407d-af38-c1fe118e209d",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:12:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -19178,7 +19178,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "00c7ff7725db3d7e6066cf34038875b371de329a12b2168d4d50b45f114feb32"
+      "rowSha256": "98d9b6d02da55e4c8627b197cd1748dd5f150d70e87d91cbb82a05a240e7dfc0"
     },
     {
       "seatId": "seat_state_az_upper_13_1",
@@ -19405,10 +19405,10 @@
       "holderName": "Priya Sundareshan",
       "openStatesId": "ocd-person/7ff01dde-5112-436f-a267-dd7a7f91ec9b",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:18:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19423,10 +19423,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78,
+      "score": 54.6,
       "blueBaseline": 90.7,
       "competitiveness": null,
-      "structuralBaseline": 90.7,
+      "structuralBaseline": 63.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19439,7 +19439,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19456,7 +19456,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "a566334effba9204c0afbd8e66771a916fa27a959952d19b4b8cdbdbdd6e6540"
+      "rowSha256": "0c292190e685950ea86732e868d53bb11ff1daf3a7136942fcbad61c9c3577db"
     },
     {
       "seatId": "seat_state_az_upper_19_1",
@@ -19570,9 +19570,9 @@
       "openStatesId": "ocd-person/3c965e03-1e51-4f10-a037-4fb2f35292c5",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:20:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -19595,7 +19595,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "1d5d4853b2395496cad3a6f8cf741afdc426c979da0022e4f207710df69cd8f4"
+      "rowSha256": "d235eca84f8d2c8c43d17a3d16c554588459009ee6be6fd03df664b3932d8055"
     },
     {
       "seatId": "seat_state_az_upper_21_1",
@@ -19607,10 +19607,10 @@
       "holderName": "Rosanna Gabaldón",
       "openStatesId": "ocd-person/6de57177-1b9e-4864-bb87-97c528842030",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:21:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19625,10 +19625,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78.7,
+      "score": 55.1,
       "blueBaseline": 91.5,
       "competitiveness": null,
-      "structuralBaseline": 91.5,
+      "structuralBaseline": 64.1,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19641,7 +19641,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19658,7 +19658,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "a26633c3e3d9d1dc922571ee2f6ec62efcd589a691a83d21ee0e7f1d4a5aa182"
+      "rowSha256": "a70fca9ed547e343963b84deb1bbfcc78db50b317aa8eac19b3dc95fa5be384b"
     },
     {
       "seatId": "seat_state_az_upper_22_1",
@@ -19670,10 +19670,10 @@
       "holderName": "Eva Diaz",
       "openStatesId": "ocd-person/e1cd66fa-a0de-45fd-ae53-a4db7d178d21",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:22:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19688,10 +19688,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 86,
+      "score": 60.2,
       "blueBaseline": 100,
       "competitiveness": null,
-      "structuralBaseline": 100,
+      "structuralBaseline": 70,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19704,7 +19704,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19721,7 +19721,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "7a4e377c0a8e5aa785f7379a329d6d2ab4288f37db6a78811147131a6582c330"
+      "rowSha256": "22619caa285c56dd0eb7105cacc2458dff1b7c8ada34dfa936bcd59440afe840"
     },
     {
       "seatId": "seat_state_az_upper_23_1",
@@ -19733,10 +19733,10 @@
       "holderName": "Brian Fernandez",
       "openStatesId": "ocd-person/5425612b-fb2c-4857-8f75-31523345eb2b",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:23:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19751,10 +19751,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 77.4,
+      "score": 54.2,
       "blueBaseline": 90,
       "competitiveness": null,
-      "structuralBaseline": 90,
+      "structuralBaseline": 63,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19767,7 +19767,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19784,7 +19784,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4edeffcf3958495d4689303a104b7f7936650ead368f0031d016affd2dd88c29"
+      "rowSha256": "d10f8b96dca5033a4949b78636f7cee42e11f60963e206b1b4f9a236e14f72c6"
     },
     {
       "seatId": "seat_state_az_upper_24_1",
@@ -19796,10 +19796,10 @@
       "holderName": "Analise Ortiz",
       "openStatesId": "ocd-person/87e6206a-c16e-4038-a86f-0d5c88b993e3",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:24:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19814,10 +19814,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 80.1,
+      "score": 56.1,
       "blueBaseline": 93.1,
       "competitiveness": null,
-      "structuralBaseline": 93.1,
+      "structuralBaseline": 65.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19830,7 +19830,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19847,7 +19847,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ae470482c23ee9a9be0c3a964afa647d9e90ae9753e125ca3aa5a124eccb2989"
+      "rowSha256": "ee7b40500b8233f7c708606a315eb958ca6e0384b0581ff8d6f23bed0feef30a"
     },
     {
       "seatId": "seat_state_az_upper_25_1",
@@ -19922,10 +19922,10 @@
       "holderName": "Flavio Bravo",
       "openStatesId": "ocd-person/36cc8d88-e944-4889-b8ab-cf5610f3f03e",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:26:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -19940,10 +19940,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 80.8,
+      "score": 56.5,
       "blueBaseline": 93.9,
       "competitiveness": null,
-      "structuralBaseline": 93.9,
+      "structuralBaseline": 65.7,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -19956,7 +19956,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -19973,7 +19973,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "89896a4ce61a6766808e822be869174fc92ac60631a3ee8952139188f15ebf5f"
+      "rowSha256": "d880086a94f60ac039debc70c9fbcbb51dd9b111c54f80c06fd2660d68dc77d6"
     },
     {
       "seatId": "seat_state_az_upper_27_1",
@@ -20327,9 +20327,9 @@
       "openStatesId": "ocd-person/030638cb-5fcd-4637-8c59-c129e28db988",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:5:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -20352,7 +20352,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "ff472f2a92da8a758f1fba4f2ee1149e0738fc301ab08394c3c3ee86671ceb58"
+      "rowSha256": "4eea34588dfb1b6291982151aa92b36466362666c90b0ecdd97133395a7744b7"
     },
     {
       "seatId": "seat_state_az_upper_6_1",
@@ -20365,9 +20365,9 @@
       "openStatesId": "ocd-person/384e8b4c-d85b-4414-9372-40116a10b3b6",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:6:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -20390,7 +20390,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "6752cdbe0bb9abfab0dbc065151cd92c310b592d456f45825401af93d7e2d293"
+      "rowSha256": "b7ad6e67fe37b2ddb9f9b1f8c2c95341f521e94cc41d0c88d51d74a51c90f70c"
     },
     {
       "seatId": "seat_state_az_upper_7_1",
@@ -20465,10 +20465,10 @@
       "holderName": "Lauren Kuby",
       "openStatesId": "ocd-person/159091af-9aa8-4cb8-8c9c-9e20ba83c0ed",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 23.2,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:8:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -20483,10 +20483,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78.9,
+      "score": 61.2,
       "blueBaseline": 91.8,
       "competitiveness": null,
-      "structuralBaseline": 91.8,
+      "structuralBaseline": 71.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -20499,7 +20499,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 23.2,
           "weight": 0.195
         },
         {
@@ -20516,7 +20516,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "9ee435e51291314e82fc2d1c4037910dd2563f039a2a01a89aca8d9cf8eaa7d7"
+      "rowSha256": "04f4947c8b603f181bac7edcbdbfa2329e47cc9583b4aa3fa646163f2bc9d632"
     },
     {
       "seatId": "seat_state_az_upper_9_1",
@@ -20528,10 +20528,10 @@
       "holderName": "Kiana Sears",
       "openStatesId": "ocd-person/78fce9ac-3aa4-484f-b345-f55bbbf9db9b",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "az:primary:2026:state_upper:9:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -20546,10 +20546,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 55.7,
+      "score": 39,
       "blueBaseline": 64.8,
       "competitiveness": null,
-      "structuralBaseline": 64.8,
+      "structuralBaseline": 45.4,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -20562,7 +20562,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -20579,7 +20579,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "22a632c016cf246aaede0e1ce84c4f5da5d5d5a8866bffe96ba6957ca8d24359"
+      "rowSha256": "cc0fa7e8ca84a26558d9f6d2058bae3ba1a53b9533c36e1623e1199488ec28c5"
     },
     {
       "seatId": "seat_state_ca_lower_10_1",
@@ -156752,10 +156752,10 @@
       "holderName": "Betsy Coffia",
       "openStatesId": "ocd-person/80ccf9a5-7303-4218-be3e-0ab6f8e90eee",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:103:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -156770,10 +156770,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 37.2,
+      "score": 26,
       "blueBaseline": 43.2,
       "competitiveness": null,
-      "structuralBaseline": 43.2,
+      "structuralBaseline": 30.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -156786,7 +156786,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -156803,7 +156803,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "c46fc28ca004810d43616c83103b8b56f8c906cef3d96d5874e1b0be038a0ef2"
+      "rowSha256": "db063433db32830071c34211f763f4cbbfc196787db2cc50afb97c984988ffad"
     },
     {
       "seatId": "seat_state_mi_lower_104_1",
@@ -157143,10 +157143,10 @@
       "holderName": "Veronica Paiz",
       "openStatesId": "ocd-person/8c335851-e7f6-40d6-b83c-fe413f21934e",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 26.4,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:10:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157161,10 +157161,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78.9,
+      "score": 62.1,
       "blueBaseline": 91.8,
       "competitiveness": null,
-      "structuralBaseline": 91.8,
+      "structuralBaseline": 72.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157177,7 +157177,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 26.4,
           "weight": 0.195
         },
         {
@@ -157194,7 +157194,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "fd579530a32d167d3a809fe1aba21ac57571f93bfeef279473a47311b355e410"
+      "rowSha256": "c733f62395e5899d8f6629fe1d1cbe8669cddb5da2b80d356f3fdb953a1cd11c"
     },
     {
       "seatId": "seat_state_mi_lower_110_1",
@@ -157270,9 +157270,9 @@
       "openStatesId": "ocd-person/36e87b55-c5db-4331-8088-8fe1dbc544f9",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:11:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -157295,7 +157295,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "1474a76a80aac78dfd0044ba4663cc51991d1173694c4c70e514dba207c6397a"
+      "rowSha256": "6fdb248bd9025986be62d26d5d15e0eb1dab72e2306df60b4fdd89f02a992197"
     },
     {
       "seatId": "seat_state_mi_lower_12_1",
@@ -157307,10 +157307,10 @@
       "holderName": "Kimberly Edwards",
       "openStatesId": "ocd-person/e1d87954-4ee4-4668-9075-c6240dbe8c9b",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:12:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157325,10 +157325,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 79.6,
+      "score": 55.7,
       "blueBaseline": 92.6,
       "competitiveness": null,
-      "structuralBaseline": 92.6,
+      "structuralBaseline": 64.8,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157341,7 +157341,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -157358,7 +157358,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f84c9a2602d54c05be6d5e9b22102911f4edb12d0e42cdf3f562f4db360bf6b7"
+      "rowSha256": "20a0a80c2df51f204123314e6e41add49658bc347d8145224cbddbb4cc8eeef0"
     },
     {
       "seatId": "seat_state_mi_lower_13_1",
@@ -157370,10 +157370,10 @@
       "holderName": "Mai Xiong",
       "openStatesId": "ocd-person/cd44a574-079b-4fd8-82cd-0daea8d7ff96",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:13:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157388,10 +157388,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 51.6,
+      "score": 36.1,
       "blueBaseline": 60,
       "competitiveness": null,
-      "structuralBaseline": 60,
+      "structuralBaseline": 42,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157404,7 +157404,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -157421,7 +157421,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "6546a0c728c36286ff056837a6eecc9aa1d608262cde09fe607d1e96b93f5104"
+      "rowSha256": "d000f0babbf0be816f460426aa0295f87f903d4072b8b0737b9227d0e5a534f4"
     },
     {
       "seatId": "seat_state_mi_lower_14_1",
@@ -157433,10 +157433,10 @@
       "holderName": "Mike McFall",
       "openStatesId": "ocd-person/b34263be-1f2e-49db-a261-b30e76ba790a",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 29.2,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:14:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157451,10 +157451,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78.5,
+      "score": 62.5,
       "blueBaseline": 91.3,
       "competitiveness": null,
-      "structuralBaseline": 91.3,
+      "structuralBaseline": 72.7,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157467,7 +157467,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 29.2,
           "weight": 0.195
         },
         {
@@ -157484,7 +157484,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "8dd653aa9facfc3ee331b0e1edb5510418837deafafdd02033dc949df5578f04"
+      "rowSha256": "452197f2039ffda839e9aa8f963a78d9ae61b6f23e84e76dff8b80d92f22064a"
     },
     {
       "seatId": "seat_state_mi_lower_15_1",
@@ -157497,9 +157497,9 @@
       "openStatesId": "ocd-person/3d6727ea-1a91-414d-aac4-ba312cbfaabc",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:15:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -157522,7 +157522,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "934d459ecd17a4d4cc6a79129d719f78e0b356e906a4deb7ec3ca91b60b84056"
+      "rowSha256": "b6e83c04b9c67c8314f3be6107b0ba6c91a15f5a785da83d30972d5e739e838d"
     },
     {
       "seatId": "seat_state_mi_lower_16_1",
@@ -157534,10 +157534,10 @@
       "holderName": "Stephanie Young",
       "openStatesId": "ocd-person/ea254169-e403-4e29-ab06-8f40fb869ac2",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:16:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157552,10 +157552,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 81.3,
+      "score": 56.8,
       "blueBaseline": 94.5,
       "competitiveness": null,
-      "structuralBaseline": 94.5,
+      "structuralBaseline": 66.1,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157568,7 +157568,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -157585,7 +157585,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "72d690603d27c7df8b53e2ed307cf00fde8e288d4992a8a56c17612fcaeb928e"
+      "rowSha256": "725cdb4e33bc81f91c26ca5e90155aee26dfd49814dcee3ee31d3cf7d4a5810c"
     },
     {
       "seatId": "seat_state_mi_lower_17_1",
@@ -157597,10 +157597,10 @@
       "holderName": "Laurie Pohutsky",
       "openStatesId": "ocd-person/64f12acb-0356-4726-ab8e-0c9c1945d5b0",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:17:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157615,10 +157615,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 79.4,
+      "score": 55.6,
       "blueBaseline": 92.3,
       "competitiveness": null,
-      "structuralBaseline": 92.3,
+      "structuralBaseline": 64.6,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157631,7 +157631,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -157648,7 +157648,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "8463af885c18b2f33877fd4005c106c15ab56ebb73f69f33337257fd1bd4f5d1"
+      "rowSha256": "baf90cf580f95440ef0ff9be8aba4776e8ed08fca40d49881986c4ca01a9f026"
     },
     {
       "seatId": "seat_state_mi_lower_18_1",
@@ -157661,9 +157661,9 @@
       "openStatesId": "ocd-person/d6da4c9b-26ef-4fa9-a1c6-a79d843abe09",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:18:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -157686,7 +157686,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "a9e700c68ea0123649f271db6a8abff7c594d065eb1aa7c37e374ee7a544d638"
+      "rowSha256": "c4c34b6bcb3c83de89b1935880d658b222d842a2f853965cf119e64f8c78bb74"
     },
     {
       "seatId": "seat_state_mi_lower_19_1",
@@ -157698,10 +157698,10 @@
       "holderName": "Samantha Steckloff",
       "openStatesId": "ocd-person/5a99ab1c-62e3-4424-9bb1-310ffcecc3e3",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 26.2,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:19:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157716,10 +157716,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78.8,
+      "score": 61.9,
       "blueBaseline": 91.6,
       "competitiveness": null,
-      "structuralBaseline": 91.6,
+      "structuralBaseline": 72,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157732,7 +157732,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 26.2,
           "weight": 0.195
         },
         {
@@ -157749,7 +157749,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4af7ada5559ed670b599c4d0272ca06ae6bbae88d176e731864afe53d1ded236"
+      "rowSha256": "edf11f4a33e415e9fce1683ec175fc821153653af8a22159164eaa96fa32c133"
     },
     {
       "seatId": "seat_state_mi_lower_1_1",
@@ -157761,10 +157761,10 @@
       "holderName": "Tyrone Carter",
       "openStatesId": "ocd-person/38d2f8c4-f40c-44b7-a2dd-57a4d5375572",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 30.4,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:1:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157779,10 +157779,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 83.6,
+      "score": 66.4,
       "blueBaseline": 97.2,
       "competitiveness": null,
-      "structuralBaseline": 97.2,
+      "structuralBaseline": 77.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157795,7 +157795,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 30.4,
           "weight": 0.195
         },
         {
@@ -157812,7 +157812,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "a4018d8018ea6119371c9de6db91d47dac286ef7546b06ee3c475c5199dd64d0"
+      "rowSha256": "34206d90058ccfa7903321027d46fb07c0cd66445960dde7860723f72070d7ef"
     },
     {
       "seatId": "seat_state_mi_lower_20_1",
@@ -157824,10 +157824,10 @@
       "holderName": "Noah Arbit",
       "openStatesId": "ocd-person/3b59f672-58f4-4d87-8b6e-6f9cc63a4d4c",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:20:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157842,10 +157842,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 47.5,
+      "score": 33.2,
       "blueBaseline": 55.2,
       "competitiveness": null,
-      "structuralBaseline": 55.2,
+      "structuralBaseline": 38.6,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157858,7 +157858,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -157875,7 +157875,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "0d9b920ba72cf102a412e00acd86087a98ea82c63ece6fd53c1dcaa08cd0ed12"
+      "rowSha256": "ce26f7c38b37c749828ac9b00dc5e1fbc91e4e55d429cf2b4ddc0e8181b093e5"
     },
     {
       "seatId": "seat_state_mi_lower_21_1",
@@ -157887,10 +157887,10 @@
       "holderName": "Kelly Breen",
       "openStatesId": "ocd-person/6f366c7a-8dab-4d39-90b0-3a25760d2234",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:21:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -157905,10 +157905,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 58.8,
+      "score": 41.2,
       "blueBaseline": 68.4,
       "competitiveness": null,
-      "structuralBaseline": 68.4,
+      "structuralBaseline": 47.9,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -157921,7 +157921,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -157938,7 +157938,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "487d12e625afd99e7ddb052ac1fcb1ee2487483857651e5c9b5de8a9d17c2fbc"
+      "rowSha256": "e14eabf7b172fa961830b30fbc6eb73cf2792842db4b0746a91119790e6776a2"
     },
     {
       "seatId": "seat_state_mi_lower_22_1",
@@ -157951,9 +157951,9 @@
       "openStatesId": "ocd-person/42a456fa-8979-468f-b2a6-30f81ff20299",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:22:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -157976,7 +157976,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "13d0d00cccf34f7b914aaf5af6132cd755ad60aa03935c469951a2bd8d1d876d"
+      "rowSha256": "7fea7d975b67ece064591ef420b057b6c2d1f89e3146e095b963d871b580df20"
     },
     {
       "seatId": "seat_state_mi_lower_23_1",
@@ -157988,10 +157988,10 @@
       "holderName": "Jason Morgan",
       "openStatesId": "ocd-person/9b0967d9-1238-4f90-8e03-233a17fc03e0",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:23:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158006,10 +158006,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78.3,
+      "score": 54.8,
       "blueBaseline": 91,
       "competitiveness": null,
-      "structuralBaseline": 91,
+      "structuralBaseline": 63.7,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158022,7 +158022,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -158039,7 +158039,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "fe86036cfce1349db71ee8e351ecedb4bc028685b8bf251c311359665e75e98b"
+      "rowSha256": "dc2a2d483ea0ecb6c2c87a35a0e59c3e21d29bd6f9810335c559199f372fdf47"
     },
     {
       "seatId": "seat_state_mi_lower_24_1",
@@ -158051,10 +158051,10 @@
       "holderName": "Ranjeev Puri",
       "openStatesId": "ocd-person/1a16bef8-b655-46da-a5c5-07a8c5569eed",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:24:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158069,10 +158069,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78,
+      "score": 54.6,
       "blueBaseline": 90.7,
       "competitiveness": null,
-      "structuralBaseline": 90.7,
+      "structuralBaseline": 63.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158085,7 +158085,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -158102,7 +158102,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "5ddcf44f3a918b4c3d4bdf3599f3abb13c1b0cfac52cda3f3fc931fe3f4b8c57"
+      "rowSha256": "5f81b3a601028eafc65366cd171916318b03d43332a62ae1699ffa6953295904"
     },
     {
       "seatId": "seat_state_mi_lower_25_1",
@@ -158114,10 +158114,10 @@
       "holderName": "Peter Herzberg",
       "openStatesId": "ocd-person/8e6c8809-d207-477d-8bdc-6646878249c5",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:25:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158132,10 +158132,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78,
+      "score": 54.6,
       "blueBaseline": 90.7,
       "competitiveness": null,
-      "structuralBaseline": 90.7,
+      "structuralBaseline": 63.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158148,7 +158148,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -158165,7 +158165,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "2224312423cc8f9dc62892f3bebbb728d5d72009c07c1e7d905b64fe7beae0e8"
+      "rowSha256": "44ef42048650fe4beb424f773b7ebe9c95da35f0eb873dd1215e14d3ee2c92ab"
     },
     {
       "seatId": "seat_state_mi_lower_26_1",
@@ -158177,10 +158177,10 @@
       "holderName": "Dylan Wegela",
       "openStatesId": "ocd-person/07ff51f1-6cd0-4004-b618-bc70e5a2e551",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:26:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158195,10 +158195,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 79.1,
+      "score": 55.4,
       "blueBaseline": 92,
       "competitiveness": null,
-      "structuralBaseline": 92,
+      "structuralBaseline": 64.4,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158211,7 +158211,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -158228,7 +158228,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f68c4d31b891b3bca7cf56e9803a3776017018dc957613984d3ef08605525e85"
+      "rowSha256": "7dc041a4ec74b31936ca6b6f874148de3afeec7aa1b44e316cdb5db7a5315b1f"
     },
     {
       "seatId": "seat_state_mi_lower_27_1",
@@ -158380,9 +158380,9 @@
       "openStatesId": "ocd-person/4d548157-c00e-4131-bf2b-5838ffc5281a",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:2:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -158405,7 +158405,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "28ddfa01f107cdd291c992473da8e6a1fde53a10dedab3dae63f4d980fe33d19"
+      "rowSha256": "7e579c783bd32b3eb0f9da63cce656ac4f07826a9084d531408b68eec8b09e74"
     },
     {
       "seatId": "seat_state_mi_lower_30_1",
@@ -158481,9 +158481,9 @@
       "openStatesId": "ocd-person/50d75ced-0a70-4f88-aada-57015d799fd0",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:31:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -158506,7 +158506,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "0a67390705e840d9f3178d362e2a5ff533114742d1ef8e1b989039c43023dd46"
+      "rowSha256": "aa6cc0ff58e67aa15f2e034a835d27c56e3c9431fcfa3f79d376a708faa0d1f5"
     },
     {
       "seatId": "seat_state_mi_lower_32_1",
@@ -158518,10 +158518,10 @@
       "holderName": "Jimmie Wilson",
       "openStatesId": "ocd-person/8560a009-9142-4824-bec4-67559d8d0add",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 20.7,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:32:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158536,10 +158536,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 81.7,
+      "score": 62.5,
       "blueBaseline": 95,
       "competitiveness": null,
-      "structuralBaseline": 95,
+      "structuralBaseline": 72.7,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158552,7 +158552,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 20.7,
           "weight": 0.195
         },
         {
@@ -158569,7 +158569,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "cf7473266e02b507f0df38c6c2a1a76cca65fe558ba34b7b8ff7cf7b67a755d2"
+      "rowSha256": "db653f913b3e98a61af43845ae80cf86cabbe0c82bb7026ce9bc0e5b734e8fff"
     },
     {
       "seatId": "seat_state_mi_lower_33_1",
@@ -158581,10 +158581,10 @@
       "holderName": "Morgan Foreman",
       "openStatesId": "ocd-person/0cec5462-4aa6-423a-a946-c13d03370565",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:33:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158599,10 +158599,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 80.9,
+      "score": 56.7,
       "blueBaseline": 94.1,
       "competitiveness": null,
-      "structuralBaseline": 94.1,
+      "structuralBaseline": 65.9,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158615,7 +158615,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -158632,7 +158632,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "958f9da75bcc956c12d72241f5f99cc049b32aec07ff2830ab0af535fcb07c65"
+      "rowSha256": "f097168c7503cda494e707ee4629750b4945825b4d6973c9be01a8fb5d46040b"
     },
     {
       "seatId": "seat_state_mi_lower_34_1",
@@ -158896,10 +158896,10 @@
       "holderName": "Joey Andrews",
       "openStatesId": "ocd-person/fd51ab83-f1b7-4044-b794-871ba167b504",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:38:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -158914,10 +158914,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 33.4,
+      "score": 23.4,
       "blueBaseline": 38.8,
       "competitiveness": null,
-      "structuralBaseline": 38.8,
+      "structuralBaseline": 27.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -158930,7 +158930,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -158947,7 +158947,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "adaadd114f770bf870011a1a87b67db0d6e3d73e83beb8786522ede15a970954"
+      "rowSha256": "eaf4a4cbf0b5a9105f5641a4609766b33d23f0b53d046e7cab8ae6713887e9ca"
     },
     {
       "seatId": "seat_state_mi_lower_39_1",
@@ -159022,10 +159022,10 @@
       "holderName": "Alabas Farhat",
       "openStatesId": "ocd-person/788d408d-cb80-43fd-802a-4778a930894d",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 36.8,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:3:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -159040,10 +159040,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 82.6,
+      "score": 67.3,
       "blueBaseline": 96,
       "competitiveness": null,
-      "structuralBaseline": 96,
+      "structuralBaseline": 78.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -159056,7 +159056,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 36.8,
           "weight": 0.195
         },
         {
@@ -159073,7 +159073,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "bc592fe19dd42621a3fce4f0b9b1075af630610912be12dff188ee397916fa91"
+      "rowSha256": "1ff3146f50cbc8ffde136dd1cd594ab5c355b7a45faf4a650714eda15293595b"
     },
     {
       "seatId": "seat_state_mi_lower_40_1",
@@ -159085,10 +159085,10 @@
       "holderName": "Matt Longjohn",
       "openStatesId": "ocd-person/cf865d78-f3ea-43f7-b843-a06dbb4bf4be",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:40:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -159103,10 +159103,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 77.5,
+      "score": 54.3,
       "blueBaseline": 90.1,
       "competitiveness": null,
-      "structuralBaseline": 90.1,
+      "structuralBaseline": 63.1,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -159119,7 +159119,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -159136,7 +159136,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ffd1f94586e5814b1684bd88146e87628c4d2028f9159d6a2f8e154ed27570bc"
+      "rowSha256": "062efd9caf0e3e420c1969e003ccfd18296e13e7f8204755e9e3107c274e0496"
     },
     {
       "seatId": "seat_state_mi_lower_41_1",
@@ -159149,9 +159149,9 @@
       "openStatesId": "ocd-person/5154033e-e367-449c-a719-9437a309e269",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:41:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -159174,7 +159174,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "68de9fa99985a9dc1578eccc057a64076478dafed7dff75e8d28738fdf54cbe8"
+      "rowSha256": "21ff493ac5e8adb6fb13116bf625748ccd3ab8995d546f04ea0ee39f809f0056"
     },
     {
       "seatId": "seat_state_mi_lower_42_1",
@@ -159451,10 +159451,10 @@
       "holderName": "Carrie Rheingans",
       "openStatesId": "ocd-person/2f75473d-b2e6-49fd-914e-1e552ebc38a6",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:47:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -159469,10 +159469,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 77.9,
+      "score": 54.5,
       "blueBaseline": 90.6,
       "competitiveness": null,
-      "structuralBaseline": 90.6,
+      "structuralBaseline": 63.4,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -159485,7 +159485,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -159502,7 +159502,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "1a0d1b425a037b1b9542434429fdb3002f4852a503065e8c9053fca129672914"
+      "rowSha256": "5f05b0c16f7d0385cf136b87b67b6acf0b0369ef088ba16e80ef59cdfa1917e2"
     },
     {
       "seatId": "seat_state_mi_lower_48_1",
@@ -159514,10 +159514,10 @@
       "holderName": "Jennifer Conlin",
       "openStatesId": "ocd-person/99ac6698-e0f9-4ddf-9df6-2d82aa70468f",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:48:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -159532,10 +159532,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 20.3,
+      "score": 14.2,
       "blueBaseline": 23.6,
       "competitiveness": null,
-      "structuralBaseline": 23.6,
+      "structuralBaseline": 16.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -159548,7 +159548,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -159565,7 +159565,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "81eea1522c9d9f6de61086abb865e5287ed1cf69e54eb3ebfd7b778babc74196"
+      "rowSha256": "bc13aaf29a5edef394a102163032ab822d34749dce93940a3fc6dee713bcca74"
     },
     {
       "seatId": "seat_state_mi_lower_49_1",
@@ -159641,9 +159641,9 @@
       "openStatesId": "ocd-person/1b71cbce-bf12-4009-b1cd-79da2f22b9aa",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:4:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -159666,7 +159666,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "570613006fd1daccb44efb8a3e9e878049cad45cbd20b27f6bbd8eeed1bb0601"
+      "rowSha256": "05bc598ab69cb34a54563d241cddc062ebed99765142fe257dcf97139c26b6b6"
     },
     {
       "seatId": "seat_state_mi_lower_50_1",
@@ -159867,10 +159867,10 @@
       "holderName": "Brenda Carter",
       "openStatesId": "ocd-person/0019e62f-6671-4085-b2d3-55d3c4a23717",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 7,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:53:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -159885,10 +159885,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 79.2,
+      "score": 57.3,
       "blueBaseline": 92.1,
       "competitiveness": null,
-      "structuralBaseline": 92.1,
+      "structuralBaseline": 66.6,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -159901,7 +159901,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 7,
           "weight": 0.195
         },
         {
@@ -159918,7 +159918,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4b85c4421f1d4773103852229c54cfac106f038d402220718e01a3ad8833a0d2"
+      "rowSha256": "e7fdc49c791f33ebf5e69b292c6c3006dd74a2db9f88e566d6236cbf56ade2f3"
     },
     {
       "seatId": "seat_state_mi_lower_54_1",
@@ -160006,10 +160006,10 @@
       "holderName": "Sharon MacDonell",
       "openStatesId": "ocd-person/55a6fa48-006b-48ee-bffd-655ed7e56fce",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:56:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -160024,10 +160024,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 72.2,
+      "score": 50.6,
       "blueBaseline": 84,
       "competitiveness": null,
-      "structuralBaseline": 84,
+      "structuralBaseline": 58.8,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -160040,7 +160040,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -160057,7 +160057,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "3d267d0c6344dc5057d4c82309a0c67208af35018a59713c16c91b963d7c46a0"
+      "rowSha256": "4c4c4c05f79dabf7ee0d135611fd47e333ecb41760aad2a4ec2eceebf9cbe42a"
     },
     {
       "seatId": "seat_state_mi_lower_57_1",
@@ -160184,9 +160184,9 @@
       "openStatesId": "ocd-person/ae5a3a48-9948-4c6c-95c2-c2d0915fd866",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:5:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -160209,7 +160209,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "a805e13f3e87ecf42d8b882e547e5cdceeb23d91564e40ac0d1f14dbc15bde80"
+      "rowSha256": "e54bd04504d846cf1ea756d8636638eaf0b1b742b8c1165f88257271bef0caa4"
     },
     {
       "seatId": "seat_state_mi_lower_60_1",
@@ -160284,10 +160284,10 @@
       "holderName": "Denise Mentzer",
       "openStatesId": "ocd-person/7e4be084-8c26-421f-ab31-81893f7ac525",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 15.8,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:61:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -160302,10 +160302,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 24.4,
+      "score": 21.2,
       "blueBaseline": 28.4,
       "competitiveness": null,
-      "structuralBaseline": 28.4,
+      "structuralBaseline": 24.6,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -160318,7 +160318,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 15.8,
           "weight": 0.195
         },
         {
@@ -160335,7 +160335,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "b96dfb34ee7016fdfb280d1a5ccdba6e3f61fdac1617507ee225be2e8705d1d9"
+      "rowSha256": "f1fda97a51aea6b920ffae944fea4c366bfb0a9c737b60c1428d794c056fe8e0"
     },
     {
       "seatId": "seat_state_mi_lower_62_1",
@@ -160738,10 +160738,10 @@
       "holderName": "Jaz Martus",
       "openStatesId": "ocd-person/124196c5-fa79-4958-97c1-364026ae5f36",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:69:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -160756,10 +160756,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 59.5,
+      "score": 41.6,
       "blueBaseline": 69.2,
       "competitiveness": null,
-      "structuralBaseline": 69.2,
+      "structuralBaseline": 48.4,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -160772,7 +160772,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -160789,7 +160789,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "32de5b763721dbd1f972e58725911794f142ef84eaa2ffb40116385bf1cf9193"
+      "rowSha256": "d5d0c6fe677d0e0996a1fd10e913d0817781b0aae9d1e0dfabaec746e68d99b9"
     },
     {
       "seatId": "seat_state_mi_lower_6_1",
@@ -160802,9 +160802,9 @@
       "openStatesId": "ocd-person/2c6f93a7-f08a-4ad4-9424-cdd857401e6e",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:6:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -160827,7 +160827,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "540df33da60a7a16d93a0c7175f87d8c63aeb9acb141e14c740f21a0111d543a"
+      "rowSha256": "80379c558641c9ce46d2840511c5391954fa108d7b09b8b50ce6785c1f989143"
     },
     {
       "seatId": "seat_state_mi_lower_70_1",
@@ -160839,10 +160839,10 @@
       "holderName": "Cynthia Neeley",
       "openStatesId": "ocd-person/7e3c6932-35bd-43f6-b1ca-d8fd6d5c0040",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:70:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -160857,10 +160857,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 81.7,
+      "score": 57.2,
       "blueBaseline": 95,
       "competitiveness": null,
-      "structuralBaseline": 95,
+      "structuralBaseline": 66.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -160873,7 +160873,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -160890,7 +160890,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "25b821700499978f5d91848bb767d3d95e105ec88f5020eb969cf644b30c8438"
+      "rowSha256": "56882a322a3909c10cd992cea53bd0f66aab5764ab126610d60acc15a87222ff"
     },
     {
       "seatId": "seat_state_mi_lower_71_1",
@@ -161028,10 +161028,10 @@
       "holderName": "Julie Brixie",
       "openStatesId": "ocd-person/192ea166-adcc-4d74-b497-2fd4db882a00",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:73:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161046,10 +161046,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 56.8,
+      "score": 39.7,
       "blueBaseline": 66,
       "competitiveness": null,
-      "structuralBaseline": 66,
+      "structuralBaseline": 46.2,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161062,7 +161062,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161079,7 +161079,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "d41784a2340ecc749dfededca50e39b1fba03b399e5a6d08952774aec4751634"
+      "rowSha256": "3078044f9988457892c76143c44c1375d965f47d5fe3f30af70de4ce043a7579"
     },
     {
       "seatId": "seat_state_mi_lower_74_1",
@@ -161092,9 +161092,9 @@
       "openStatesId": "ocd-person/f5c9b37d-39a5-4c63-a526-6f35f45cf5cf",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:74:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -161117,7 +161117,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "abe5909bd8e0995ab5ccf9e4b74e9f6659ed729443656a206a950c6d854de104"
+      "rowSha256": "f8320f85e4a514b65984ffea913d211509355f5fc6f156b3551f19b6b4533605"
     },
     {
       "seatId": "seat_state_mi_lower_75_1",
@@ -161129,10 +161129,10 @@
       "holderName": "Penelope Tsernoglou",
       "openStatesId": "ocd-person/026c8d4d-bdd5-4b1f-838e-12c191323540",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:75:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161147,10 +161147,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 77.6,
+      "score": 54.3,
       "blueBaseline": 90.2,
       "competitiveness": null,
-      "structuralBaseline": 90.2,
+      "structuralBaseline": 63.1,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161163,7 +161163,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161180,7 +161180,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4e679bd3505951e3496497dc79949b95f73f35e4b80191b5ed820ca07c5a2bcb"
+      "rowSha256": "0e59dcc19bbac4b6eb98b5fcce8aa5ee8bd4d9036cc0b8d4519c6ed8e0408869"
     },
     {
       "seatId": "seat_state_mi_lower_76_1",
@@ -161192,10 +161192,10 @@
       "holderName": "Angela Witwer",
       "openStatesId": "ocd-person/0db39d07-a543-4e52-82b0-457f406855e8",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:76:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161210,10 +161210,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 31.3,
+      "score": 21.9,
       "blueBaseline": 36.4,
       "competitiveness": null,
-      "structuralBaseline": 36.4,
+      "structuralBaseline": 25.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161226,7 +161226,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161243,7 +161243,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4f1ff8446751f31707048e09b9b9e224b70d0b20098aebcccd08d8ff32aaf4cf"
+      "rowSha256": "51f268dbf52d07785c633d35599893671ce671ccd6811d108e0ec3ecb220647f"
     },
     {
       "seatId": "seat_state_mi_lower_77_1",
@@ -161255,10 +161255,10 @@
       "holderName": "Emily Dievendorf",
       "openStatesId": "ocd-person/10e1b0b6-8c1d-4f2b-b29a-08770991b1d4",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:77:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161273,10 +161273,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 78,
+      "score": 54.6,
       "blueBaseline": 90.7,
       "competitiveness": null,
-      "structuralBaseline": 90.7,
+      "structuralBaseline": 63.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161289,7 +161289,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161306,7 +161306,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "a6ea28f7f603dbbe278f0c3bd6b47fae07ef8ea92f42f54ab9af93c498ab4da3"
+      "rowSha256": "5313cc11c015f8bba11972a4f05f34ae9659845d3511452870f7e2986d7c51ec"
     },
     {
       "seatId": "seat_state_mi_lower_78_1",
@@ -161419,10 +161419,10 @@
       "holderName": "Tonya Phillips",
       "openStatesId": "ocd-person/787d9bda-d4dd-47fe-aaf0-348c505211e4",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 36.8,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:7:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161437,10 +161437,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 84.9,
+      "score": 68.9,
       "blueBaseline": 98.7,
       "competitiveness": null,
-      "structuralBaseline": 98.7,
+      "structuralBaseline": 80.1,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161453,7 +161453,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 36.8,
           "weight": 0.195
         },
         {
@@ -161470,7 +161470,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ce1ae94fbb00460c5405f5d165f30443f1ceb84f1d250d75c4c6992b21709b0a"
+      "rowSha256": "f9be6ab6bea6dc26a78122c338c2adb18022871692216daedf7277aa989a51a6"
     },
     {
       "seatId": "seat_state_mi_lower_80_1",
@@ -161483,9 +161483,9 @@
       "openStatesId": "ocd-person/a61c6338-85df-446c-854a-17991386d252",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:80:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -161508,7 +161508,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "2fc0da782156bd9c41e0546b19ca760033e448d0aa565e9f4070edce63576bba"
+      "rowSha256": "8a84d944e96b386b148d64e2908b926753ee55699164db8f3227e9e77ec0bace"
     },
     {
       "seatId": "seat_state_mi_lower_81_1",
@@ -161520,10 +161520,10 @@
       "holderName": "Stephen Wooden",
       "openStatesId": "ocd-person/a071cb31-2347-40a8-a88b-ec72bacdeffd",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:81:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161538,10 +161538,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 58.5,
+      "score": 40.9,
       "blueBaseline": 68,
       "competitiveness": null,
-      "structuralBaseline": 68,
+      "structuralBaseline": 47.6,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161554,7 +161554,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161571,7 +161571,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4bab541fde5e34434fd0ba138ad1984be3c6e9f907fe3c8149b1aa044d2c5d85"
+      "rowSha256": "8c02a6fd4820583675476aebeccc434086a5d25ae0068a166c1aa610c41e7d77"
     },
     {
       "seatId": "seat_state_mi_lower_82_1",
@@ -161583,10 +161583,10 @@
       "holderName": "Kristian Grant",
       "openStatesId": "ocd-person/642baa61-66d3-44c1-997f-58b2c5740b4f",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 26,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:82:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161601,10 +161601,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 81.3,
+      "score": 63.6,
       "blueBaseline": 94.5,
       "competitiveness": null,
-      "structuralBaseline": 94.5,
+      "structuralBaseline": 73.9,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161617,7 +161617,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 26,
           "weight": 0.195
         },
         {
@@ -161634,7 +161634,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "86db05e483a9df83178065b9fa3838fef1b590b20a32bb7810107a5393a9430d"
+      "rowSha256": "1443a14012d1e0e937dd0126774eb40cb182f7de70050ccd5e3cfa58fd758639"
     },
     {
       "seatId": "seat_state_mi_lower_83_1",
@@ -161646,10 +161646,10 @@
       "holderName": "John Fitzgerald",
       "openStatesId": "ocd-person/9f4f8b82-e4ee-4e50-a2ea-d46bbf264d34",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:83:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161664,10 +161664,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 68.5,
+      "score": 47.9,
       "blueBaseline": 79.6,
       "competitiveness": null,
-      "structuralBaseline": 79.6,
+      "structuralBaseline": 55.7,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161680,7 +161680,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161697,7 +161697,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "41df81869b8491b789ba37f8c5f6068a0578cecc9d9dee36c206de75a1a1d0ed"
+      "rowSha256": "4b94836771932ba7952bd285da8f44ad1fa8a8fd37541698d25b10e0f3b26cfd"
     },
     {
       "seatId": "seat_state_mi_lower_84_1",
@@ -161710,9 +161710,9 @@
       "openStatesId": "ocd-person/86812673-e63a-4f36-aa3e-26de84380657",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:84:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -161735,7 +161735,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "506f39a44a693a37f360f25b98ccb1b80aff5c9a8d0aa51a06656c8a647b1635"
+      "rowSha256": "7cb598173930337e5e5d04171c22a234cf3ad2283b91761afd2090786f82595e"
     },
     {
       "seatId": "seat_state_mi_lower_85_1",
@@ -161848,10 +161848,10 @@
       "holderName": "Will Snyder",
       "openStatesId": "ocd-person/6f36a657-51ea-4c74-b1fd-7bc69ad222bd",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:87:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -161866,10 +161866,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 77.8,
+      "score": 54.5,
       "blueBaseline": 90.5,
       "competitiveness": null,
-      "structuralBaseline": 90.5,
+      "structuralBaseline": 63.4,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -161882,7 +161882,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -161899,7 +161899,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "53a25438ecd4930de440e0d969ce533220dda9857b0dc84aef2ce7b21d703301"
+      "rowSha256": "615041334633043ec21139256728e62ff6f32ffa66cfbe6019535a2eb487c983"
     },
     {
       "seatId": "seat_state_mi_lower_88_1",
@@ -162012,10 +162012,10 @@
       "holderName": "Helena Scott",
       "openStatesId": "ocd-person/6751fa70-04e4-45e1-b3c5-6e0a5a397f8f",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 57,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:8:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -162038,7 +162038,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "ee86ee4183db7c9449ca0607b965c848022924482eea2fd7ab91298dd4993d8f"
+      "rowSha256": "350fe14d15d23ff35609cb981fd41a19ed0d24a2d5801820127d2d690226b6b6"
     },
     {
       "seatId": "seat_state_mi_lower_90_1",
@@ -162277,10 +162277,10 @@
       "holderName": "Amos O'Neal",
       "openStatesId": "ocd-person/5f160dff-1ce1-4606-a469-fdd08125beb4",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:94:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
@@ -162295,10 +162295,10 @@
       "stateContestation": null,
       "nextElectionYear": 2028,
       "route": "democratic_incumbent_primary",
-      "score": 79.5,
+      "score": 55.6,
       "blueBaseline": 92.4,
       "competitiveness": null,
-      "structuralBaseline": 92.4,
+      "structuralBaseline": 64.7,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -162311,7 +162311,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -162328,7 +162328,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "c915e40aa1399c412c067d33adae83e958198c5e6f80fbd01bc74396ba9dbdeb"
+      "rowSha256": "61067726d7164c8cef603ccf7a32cb78c035301762a5e1f4851a10f60e7c3211"
     },
     {
       "seatId": "seat_state_mi_lower_95_1",
@@ -162631,9 +162631,9 @@
       "openStatesId": "ocd-person/19b8cf37-0b98-4194-9d2c-db6da3fae35c",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_lower:9:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -162656,7 +162656,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "eacd74a7d39f90cfb670a78f2faab0f4a45213ceb30c17131d13ead5d3172ba9"
+      "rowSha256": "afe713f109e88cb94b291bbc0515d7090691d34108c24ddd06c18414545141aa"
     },
     {
       "seatId": "seat_state_mi_upper_10_1",
@@ -162669,9 +162669,9 @@
       "openStatesId": "ocd-person/1d71200f-5f95-46e8-ac9b-a35c6c0178d8",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:10:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -162694,7 +162694,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "e44c807fa7a629008028b956a6a9667e43ef22c5607b435648a376f61f50f86f"
+      "rowSha256": "ce85760908d8740e4637a8b9bd9c4b5eced3e0f588d190bac04a4f8b29452f44"
     },
     {
       "seatId": "seat_state_mi_upper_11_1",
@@ -162706,10 +162706,10 @@
       "holderName": "Veronica Klinefelt",
       "openStatesId": "ocd-person/3cef42f4-ef0b-43c2-b0b8-01f7f399af2f",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 43.4,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:11:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -162724,10 +162724,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 63.3,
+      "score": 55.5,
       "blueBaseline": 73.6,
       "competitiveness": null,
-      "structuralBaseline": 73.6,
+      "structuralBaseline": 64.5,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -162740,7 +162740,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 43.4,
           "weight": 0.195
         },
         {
@@ -162757,7 +162757,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f8379f75dfffafe737021f1c6fb9633b5dc389bca7d7f6fc2372fc27d3a810ae"
+      "rowSha256": "bdf04c236c9f155ca8007b1ce2c0335a6a380ab9830b229a495bf78637f08e7f"
     },
     {
       "seatId": "seat_state_mi_upper_12_1",
@@ -162769,10 +162769,10 @@
       "holderName": "Kevin Hertel",
       "openStatesId": "ocd-person/cbfd5eae-d312-4498-a988-bcb52883f637",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:12:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -162787,10 +162787,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 6.5,
+      "score": 4.6,
       "blueBaseline": 7.6,
       "competitiveness": null,
-      "structuralBaseline": 7.6,
+      "structuralBaseline": 5.3,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -162803,7 +162803,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -162820,7 +162820,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4385042bc55b56b3f9f03323178402b84a53d93d945bb730e202db26162f4800"
+      "rowSha256": "99ad20627ea2eb205ac2d9c353e53d39998633f51dee0bf488c8ec3567cfc39a"
     },
     {
       "seatId": "seat_state_mi_upper_13_1",
@@ -162833,9 +162833,9 @@
       "openStatesId": "ocd-person/3e24c95f-2ed8-442a-a41f-1a3a9a0b95ed",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:13:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -162858,7 +162858,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "bd6ec4b1fd7c91ff7eb9465a7f34e41b66647930e5ad7f5e391638e7a99605a2"
+      "rowSha256": "4d0b7e16df7d97018b4847f1c2f0290651f8cb41b48b7403a0f5cf6c723f2817"
     },
     {
       "seatId": "seat_state_mi_upper_14_1",
@@ -162870,10 +162870,10 @@
       "holderName": "Sue Shink",
       "openStatesId": "ocd-person/38c58e5f-715a-4943-a8d9-2b557db3db02",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:14:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -162888,10 +162888,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 55,
+      "score": 38.5,
       "blueBaseline": 64,
       "competitiveness": null,
-      "structuralBaseline": 64,
+      "structuralBaseline": 44.8,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -162904,7 +162904,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -162921,7 +162921,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "15a87e0004c2095325e0912ae308eeabdcd94a450055937b7b8beb19e465f08c"
+      "rowSha256": "b42f8fc0f049ef2d22350c87450d502987a43bda897caaec4578c6ac4ce3a210"
     },
     {
       "seatId": "seat_state_mi_upper_15_1",
@@ -162934,9 +162934,9 @@
       "openStatesId": "ocd-person/a1c1163d-af8d-4b88-9365-07717d4a45c3",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:15:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -162959,7 +162959,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "a5a8226559a146f4308ad5aa7b852d3d347406641be92ae289b1249091cc6079"
+      "rowSha256": "c1af3564533527ea3f3966f2527b2887f6e6821e680760e789bb3bd0281abb85"
     },
     {
       "seatId": "seat_state_mi_upper_16_1",
@@ -163161,9 +163161,9 @@
       "openStatesId": "ocd-person/c15f272e-73f2-410c-8afe-1cc91ad3603a",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:19:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -163186,7 +163186,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "5aca744318b5b5f88647a32e3636e540016d8fadcb13c68e17ef99fc7d444943"
+      "rowSha256": "c08d36adf0f6e8c23b46cc3c03c06b29721633d1d17aad3b514b28cf3d8c4137"
     },
     {
       "seatId": "seat_state_mi_upper_1_1",
@@ -163199,9 +163199,9 @@
       "openStatesId": "ocd-person/ebc9981a-cbe1-4d37-99b0-89d3c350fd3f",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:1:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -163224,7 +163224,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "c9db6b77707a8758bb2eaeaa06a448e8f33ee47742ab3fbb1840aa16cca74250"
+      "rowSha256": "4ecd8e79deb39d94d58616d9225bfb99e514db1d1c6914abc288fc4863cf7e63"
     },
     {
       "seatId": "seat_state_mi_upper_20_1",
@@ -163274,10 +163274,10 @@
       "holderName": "Sarah Anthony",
       "openStatesId": "ocd-person/08eac592-a25a-444f-aea7-db0cdfa79e7b",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:21:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -163292,10 +163292,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 69.1,
+      "score": 48.4,
       "blueBaseline": 80.4,
       "competitiveness": null,
-      "structuralBaseline": 80.4,
+      "structuralBaseline": 56.3,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -163308,7 +163308,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -163325,7 +163325,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "fa371fe1a5e35a0733f7aab60b96b24a53631cd2a603b9ef4e161cad61444898"
+      "rowSha256": "8ffba0c1b72a73ec96bafd5a4c56a0f3aab6704eb8aa58faf6bc9ac0d90b5e49"
     },
     {
       "seatId": "seat_state_mi_upper_22_1",
@@ -163527,10 +163527,10 @@
       "holderName": "John Cherry",
       "openStatesId": "ocd-person/de1a4de4-aa34-4487-98f8-27b140fed784",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:27:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -163545,10 +163545,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 78.1,
+      "score": 54.7,
       "blueBaseline": 90.8,
       "competitiveness": null,
-      "structuralBaseline": 90.8,
+      "structuralBaseline": 63.6,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -163561,7 +163561,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -163578,7 +163578,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "1462137ee0e0cb1b6ccca7f0cf60431e798c3af244104573035b01a1dabb5c98"
+      "rowSha256": "0af0c8fce782b6b720697e17db22e78fcf0844395fb31f836894e0501d8d9c61"
     },
     {
       "seatId": "seat_state_mi_upper_28_1",
@@ -163591,9 +163591,9 @@
       "openStatesId": "ocd-person/9271c2c7-01d8-44f1-95a4-1496b8716268",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:28:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -163616,7 +163616,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "2b9d6cf21b9451644cdf891d3ffa3dca541ebe7a0aff4e41455bbf4d49521812"
+      "rowSha256": "aeca54274c482e344215c7e64809bd583fe133a8d8b6b690b432020b84532415"
     },
     {
       "seatId": "seat_state_mi_upper_29_1",
@@ -163629,9 +163629,9 @@
       "openStatesId": "ocd-person/de38477b-6f3e-44cd-96d0-bd81ff831948",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:29:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -163654,7 +163654,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "71c0a1f7d265f797b07e5d02fcc489899ab63e5925928c358177c40874eb9764"
+      "rowSha256": "8cae9bb8ef91f19a3ccd4cd709978d62b5f402958d43e371b578330aaa382d11"
     },
     {
       "seatId": "seat_state_mi_upper_2_1",
@@ -163667,9 +163667,9 @@
       "openStatesId": "ocd-person/8e302b97-4868-4575-a56f-3881e91ae0f8",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:2:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -163692,7 +163692,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "9880bbc71772ac27e2bb9c7c0b66040fa4534d0abb919e9a87419a81f18d090e"
+      "rowSha256": "6b3e3e7460c9a7e83c8ce42650492c1df80747ad0042d36f85dae30433776d72"
     },
     {
       "seatId": "seat_state_mi_upper_30_1",
@@ -163919,10 +163919,10 @@
       "holderName": "Chedrick Greene",
       "openStatesId": "ocd-person/b5b41ca8-2f16-4df4-9808-66b2a13bfecc",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:35:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -163937,10 +163937,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 26.1,
+      "score": 18.3,
       "blueBaseline": 30.4,
       "competitiveness": null,
-      "structuralBaseline": 30.4,
+      "structuralBaseline": 21.3,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -163953,7 +163953,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -163970,7 +163970,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "34bbc4b5bd4730e00ca92dd199f06953a4ae455665e7d5fe3421d5ecf7f27c3c"
+      "rowSha256": "0b29b8b435efe363efb53da01687c25bb7f7fc2f8238ece5b70ff19f5666b930"
     },
     {
       "seatId": "seat_state_mi_upper_36_1",
@@ -164147,9 +164147,9 @@
       "openStatesId": "ocd-person/1d297b7e-2e51-4e1a-a208-2f5505e9f1f7",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:3:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -164172,7 +164172,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "1523bf7640f2c4ee6e47939360628386592e2ddd7ed06de9038e3684b142a8b3"
+      "rowSha256": "d66dcaf3729b0cd34252ab22bf9f4bcd9170d4774b6a1b28b38c190ee6b2a986"
     },
     {
       "seatId": "seat_state_mi_upper_4_1",
@@ -164184,10 +164184,10 @@
       "holderName": "Darrin Camilleri",
       "openStatesId": "ocd-person/5d2fbcb4-0e27-4cb5-99bf-f94693b3aa12",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 0,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:4:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -164202,10 +164202,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 40.9,
+      "score": 28.6,
       "blueBaseline": 47.6,
       "competitiveness": null,
-      "structuralBaseline": 47.6,
+      "structuralBaseline": 33.3,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -164218,7 +164218,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 0,
           "weight": 0.195
         },
         {
@@ -164235,7 +164235,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "3cf8df1cf0bd6de42658d6487acd109fc5ce7601fa761b34bd7d6aa89896ffee"
+      "rowSha256": "fb62645cbb9ffb5fef384aa6141a2165d784bdc403e0c4f34208c710ea8d0f4a"
     },
     {
       "seatId": "seat_state_mi_upper_5_1",
@@ -164248,9 +164248,9 @@
       "openStatesId": "ocd-person/f266a938-3705-4c7c-994f-859b2b6024dc",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:5:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -164273,7 +164273,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "4bbbd1171699bb6932e2e2e5f90b3392c2628cfc4e74e23164c8c9c79a2d8173"
+      "rowSha256": "9e0477bd30b11c070e1dc14049cfc34aa3ad3cf3f5f0256384f5c69145fcb767"
     },
     {
       "seatId": "seat_state_mi_upper_6_1",
@@ -164285,10 +164285,10 @@
       "holderName": "Mary Cavanagh",
       "openStatesId": "ocd-person/a9e6b2e4-016d-481e-9f34-1f1b33d857ca",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryFeasibility": 14.3,
+      "primaryEvidenceStatus": "matched",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:6:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
@@ -164303,10 +164303,10 @@
       "stateContestation": null,
       "nextElectionYear": 2030,
       "route": "democratic_incumbent_primary",
-      "score": 84.3,
+      "score": 62.7,
       "blueBaseline": 98,
       "competitiveness": null,
-      "structuralBaseline": 98,
+      "structuralBaseline": 72.9,
       "availableWeight": 0.65,
       "coverageMultiplier": 0.86,
       "drivers": [
@@ -164319,7 +164319,7 @@
         {
           "key": "primary_feasibility",
           "label": "Primary feasibility",
-          "score": null,
+          "score": 14.3,
           "weight": 0.195
         },
         {
@@ -164336,7 +164336,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "0d198fb0d51b3712ec2072643755d4c41fb25dc8399e099906cf126ada702046"
+      "rowSha256": "2e3e849d252bc9ebad71c250f4396ecde317d8851ee4d0090f77524c726ed8ed"
     },
     {
       "seatId": "seat_state_mi_upper_7_1",
@@ -164349,9 +164349,9 @@
       "openStatesId": "ocd-person/d1c4631b-145d-4418-8a29-24683b83ae44",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:7:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -164374,7 +164374,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "a5baa27de35da80036b6eef90dd8661284c0b4c224d780d3652f56d142b92f80"
+      "rowSha256": "a4eb064233b77bdaaf8b8163ff1a57e8ffb2c9a2ca8e54580376666c526432b9"
     },
     {
       "seatId": "seat_state_mi_upper_8_1",
@@ -164387,9 +164387,9 @@
       "openStatesId": "ocd-person/dc6ff9c0-f2b1-433d-a96b-292cf05bcb50",
       "incumbentParty": "Democratic",
       "primaryFeasibility": null,
-      "primaryEvidenceStatus": "no_catalog_for_state",
-      "primaryEvidenceContestId": null,
-      "primaryEvidenceCycleYear": null,
+      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryEvidenceContestId": "mi:primary:2026:state_upper:8:democratic:primary",
+      "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
@@ -164412,7 +164412,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "d86cd8ddba9f4b36ef15e54d099012dd797389cb894c5f24000142a26fd8a607"
+      "rowSha256": "ece58b3f806ed8f1c2fc72639bd3068f70ff918946de64da5d35aa7db930231e"
     },
     {
       "seatId": "seat_state_mi_upper_9_1",
@@ -394353,7 +394353,7 @@
     "rosterPredatesContest": 1601,
     "democraticScored": 2683,
     "republicanScored": 1936,
-    "primaryFeasibilityValues": 1780,
+    "primaryFeasibilityValues": 1834,
     "uncontestedBaselines": 991,
     "democraticMaxScore": 86,
     "republicanMaxScore": 80.8,
@@ -394405,6 +394405,6 @@
       }
     ]
   },
-  "rowSetSha256": "4a04b51c9b396b9ef6be9c7d61a8d93210f95987d21a516d3d87bb5f9de8905d",
-  "packageSha256": "3cc7943e5a99382c5088796595808f17acb5d483258d5c01b9036d1ae19cf248"
+  "rowSetSha256": "7c404436fad64eb5d23ae47cb9e562681ba29fcade96b00bb551993e6b3d955a",
+  "packageSha256": "f20c1ad97634cecea6c0bd1a23b0cc8c2171a388f12abf2dc172ecc44e753c3c"
 }

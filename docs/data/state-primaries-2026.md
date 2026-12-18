@@ -2,6 +2,8 @@
 
 Status: 2026-11-04. `state-primary-results-2026-v1` holds 9,550 contests from 49 jurisdictions' official 2026 primary returns (135 sources). Of the 6,271 seats on the 2026 ballot, the ledger settles the holder's primary for 5,551 (won, lost, pending, or not on the ballot) and records 169 incumbent primary losses. The rest are unsettled: 669 seats have no contest and 51 have a contest whose candidates the holder cannot be matched to.
 
+Update 2026-12-18: Arizona and Michigan are retained, both from Internet Archive captures read through Kvant's ISP exit. The layer now holds 10,025 contests from all 50 states and D.C. (137 sources). The ledger records 182 incumbent primary losses. The other rows below still carry their November 4 counts.
+
 How the layer works, and how to add a state, is in `docs/data/outcome-ledger.md`.
 
 ## Gaps
@@ -9,14 +11,12 @@ How the layer works, and how to add a state, is in `docs/data/outcome-ledger.md`
 | State | Seats unsettled | Why |
 |---|---|---|
 | NH | 408 of 409 | sos.nh.gov refuses this project's network (HTTP 403). The Internet Archive holds only the Democratic 2nd District workbook; every other 2026 file returns 404 there, and Save Page Now refuses new captures from this network. |
-| AZ | 100 of 100 | apps.azsos.gov refuses this network. The certified canvass is a 19 MB scan with no text layer; archive captures exist (20260807005831, 20260828005914, 20260906221650) but the archive throttled the download. It also needs a reviewed transcription, as the 2024 general did. |
 | OH | 85 of 130 | Only the Democratic canvass workbook is retained. The Republican and Libertarian workbooks are refused by the official host and the archive holds only 404 captures. |
-| MI | 53 of 53 | mvic.sos.state.mi.us and mielections.us refuse this network; no usable capture was found. |
 | ME | 11 of 190 | Four seats with no contest, seven name mismatches. |
 | LA | 6 of 7 | The May 16 House party primaries were suspended for a redraw; those races moved to the November open primary, so no primary exists. |
 | others | 57 in total | Name matches the matcher leaves open on purpose (a different candidate with the holder's family name, as in TX-22 and AK-S2), nicknames outside the table (Bud, Arnie, Misha, Gus), roster names that differ from the ballot (TX House 87 "Caroline Fairly", NY Assembly 3 "De Stefano"), primaries in which the only line was a write-in, and independents who have no primary. |
 
-The runbook's residential network route for refusing publishers (a network namespace on Kvant) no longer exists. Retaining NH, AZ, OH and MI needs that route restored or another network path; the adapters and contract are ready for the files.
+The runbook's residential network route for refusing publishers (a network namespace on Kvant) no longer exists. Arizona and Michigan came through the archive instead. Retaining the rest of NH and OH needs that route restored or another network path; the adapters and contract are ready for the files.
 
 ## Source caveats
 
