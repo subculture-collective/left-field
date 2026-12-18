@@ -192,36 +192,47 @@ const one = (value: number): number => Math.round(value * 10) / 10;
 
 type PrimaryEvidence = Readonly<{ status: PrimaryEvidenceStatus; contestId: string | null; cycleYear: number | null; primaryFeasibility: number | null }>;
 
-/**
- * A Democratic holder's primary evidence. The 2026 first-round Democratic primary for the seat, where retained,
- * stands in for the roster's catalog primary: it is the latest. Feasibility is 100 minus the holder's share of the
- * named candidates' votes; a nominee the state names without a count was unopposed, a share of 100.
- */
 /** The roster holder as the name matcher reads them, with any names known beyond the roster. */
 const holderNameOf = (seat: StateLegislativeRosterRow): HolderName => ({ familyName: seat.familyName, givenName: seat.givenName, ...knownNamesOf(seat.openStatesId) });
 
 export const statePrimaryKey = (seat: Pick<StateLegislativeRosterRow, "stateCode" | "chamber" | "districtKey">): string => `${seat.stateCode}|${primaryOfficeOf(seat.chamber)}|${seat.districtKey}`;
 
-export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: ReadonlyMap<string, readonly StatePrimaryContest[]>): PrimaryEvidence {
-  const catalog: PrimaryEvidence = { status: seat.primaryEvidence.status, contestId: seat.primaryEvidence.contestId, cycleYear: seat.primaryEvidence.cycleYear, primaryFeasibility: seat.primaryEvidence.primaryFeasibility };
-  if (seat.party !== "Democratic") return catalog;
-  const contests = (rounds.get(statePrimaryKey(seat)) ?? []).filter((contest) => contest.stage === "primary");
+export type HolderPrimaryShareStatus = Extract<PrimaryEvidenceStatus, "matched" | "all_party_primary" | "holder_not_in_latest_primary" | "multi_seat_primary">;
+type HolderPrimaryShare = Readonly<{ status: HolderPrimaryShareStatus; contestId: string | null; primaryFeasibility: number | null }>;
+
+/**
+ * Primary feasibility from a holder's own first-round Democratic primary: 100 minus the holder's share of the named
+ * candidates' votes. A nominee the state names without a count was unopposed, a share of 100. Null when the contests
+ * hold neither a Democratic nor an all-party primary. The House reads its members' primaries with the same rule.
+ */
+export function holderPrimaryShare(contests: readonly StatePrimaryContest[], holder: HolderName): HolderPrimaryShare | null {
   const democratic = contests.filter((contest) => contest.system === "partisan" && contest.party === "Democratic");
   const allParty = contests.find((contest) => contest.system !== "partisan");
-  if (democratic.length === 0) return allParty ? { status: "all_party_primary", contestId: allParty.contestId, cycleYear: PRIMARY_CYCLE, primaryFeasibility: null } : catalog;
+  if (democratic.length === 0) return allParty ? { status: "all_party_primary", contestId: allParty.contestId, primaryFeasibility: null } : null;
   const named = (contest: StatePrimaryContest) => contest.candidates.filter((candidate) => !candidate.writeIn);
-  const holder = holderNameOf(seat), holderLine = (contest: StatePrimaryContest) => uniqueHolderMatch(holder, named(contest));
+  const holderLine = (contest: StatePrimaryContest) => uniqueHolderMatch(holder, named(contest));
   // Several Democratic primaries for one district elect separate positions; the holder's is the one naming them.
   const naming = democratic.filter((candidate) => holderLine(candidate) !== null);
   const contest = democratic.length === 1 ? democratic[0]! : naming.length === 1 ? naming[0]! : null;
-  if (!contest) return { status: "holder_not_in_latest_primary", contestId: null, cycleYear: PRIMARY_CYCLE, primaryFeasibility: null };
-  const found = { contestId: contest.contestId, cycleYear: PRIMARY_CYCLE };
-  if (contest.seats > 1) return { ...found, status: "multi_seat_primary", primaryFeasibility: null };
+  if (!contest) return { status: "holder_not_in_latest_primary", contestId: null, primaryFeasibility: null };
+  const { contestId } = contest;
+  if (contest.seats > 1) return { status: "multi_seat_primary", contestId, primaryFeasibility: null };
   const line = holderLine(contest), total = named(contest).reduce((sum, candidate) => sum + candidate.votes, 0);
-  if (!line) return { ...found, status: "holder_not_in_latest_primary", primaryFeasibility: null };
-  if (contest.unopposedWithoutCount) return { ...found, status: "matched", primaryFeasibility: 0 };
-  if (total === 0) return { ...found, status: "holder_not_in_latest_primary", primaryFeasibility: null };
-  return { ...found, status: "matched", primaryFeasibility: one(100 - one((line.votes / total) * 100)) };
+  if (!line) return { status: "holder_not_in_latest_primary", contestId, primaryFeasibility: null };
+  if (contest.unopposedWithoutCount) return { status: "matched", contestId, primaryFeasibility: 0 };
+  if (total === 0) return { status: "holder_not_in_latest_primary", contestId, primaryFeasibility: null };
+  return { status: "matched", contestId, primaryFeasibility: one(100 - one((line.votes / total) * 100)) };
+}
+
+/**
+ * A Democratic holder's primary evidence. The 2026 first-round Democratic primary for the seat, where retained,
+ * stands in for the roster's catalog primary: it is the latest.
+ */
+export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: ReadonlyMap<string, readonly StatePrimaryContest[]>): PrimaryEvidence {
+  const catalog: PrimaryEvidence = { status: seat.primaryEvidence.status, contestId: seat.primaryEvidence.contestId, cycleYear: seat.primaryEvidence.cycleYear, primaryFeasibility: seat.primaryEvidence.primaryFeasibility };
+  if (seat.party !== "Democratic") return catalog;
+  const own = holderPrimaryShare((rounds.get(statePrimaryKey(seat)) ?? []).filter((contest) => contest.stage === "primary"), holderNameOf(seat));
+  return own === null ? catalog : { status: own.status, contestId: own.contestId, cycleYear: PRIMARY_CYCLE, primaryFeasibility: own.primaryFeasibility };
 }
 
 export function buildStateLegislativeScoreV01Projection(

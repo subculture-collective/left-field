@@ -38,6 +38,7 @@ License: The Downballot's posts give no reuse terms, so the files are recorded a
 
 ## Which lines were used in November
 
+- The [Census Bureau](https://www.census.gov/geographies/mapping-files/2027/dec/rdo/120-congressional-district-bef.html) publishes 120th Congress block files for the states that changed their plans: the same nine. It regenerated its national file on October 7, 2026 to carry the Missouri plan used in the 2026 congressional elections, which is unchanged from 2022 and 2024.
 - [Ballotpedia](https://news.ballotpedia.org/2026/11/24/democrats-on-track-to-net-16-to-18-u-s-house-seats-in-nine-states-that-used-new-congressional-maps-this-year/) (November 24, 2026) counts nine states that used new maps in the general election, the same nine. It says Missouri used its 2022 map.
 - The Downballot titles the workbooks of those nine states "2024 pres-by-2026-CD" and the other 41, Missouri included, "2024 pres-by-CD".
 - Missouri's certified returns put MO-05 in Clay and Jackson counties and Kansas City only, as on the 2022 map (`data/source/rapid/state-general/mo/2026-general-results-by-county-layout.txt`).

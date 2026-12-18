@@ -24,6 +24,16 @@ describe("chamber-agnostic seat score", () => {
     const partial = scoreSeat({ caucus: "Democratic", presidentialDemocraticMargin2024: 30, primaryFeasibility: null, alignmentGap: null, cashOnHand: null, localContext: null, stateContestation: null });
     expect(partial).toMatchObject({ structuralBaseline: 100, availableWeight: 0.65, coverageMultiplier: 0.86, score: 86 });
   });
+
+  it("charges coverage for a structural route with evidence missing, and takes a caller's structural baseline", () => {
+    const input = { caucus: "Democratic", presidentialDemocraticMargin2024: 30, primaryFeasibility: null, alignmentGap: 60, cashOnHand: 50_000, localContext: null, stateContestation: null } as const;
+    // 0.455 × 100 + 0.20 × 60 + 0.15 × 100 over the 0.805 that is present: the flat weights without the primary.
+    const thin = scoreSeat({ ...input, structuralCoverage: 0.7 });
+    expect(thin).toMatchObject({ availableWeight: 0.805, coverageMultiplier: 0.922, score: one(one(72.5 / 0.805) * 0.922) });
+    expect(thin.formula).toContain("0.455 × structural");
+    expect(thin.score).toBeLessThan(scoreSeat(input).score);
+    expect(scoreSeat({ ...input, structuralBaseline: 50 })).toMatchObject({ blueBaseline: 100, structuralBaseline: 50, score: one(0.65 * 50 + 0.2 * 60 + 0.15 * 100) });
+  });
 });
 
 const one = (value: number) => Math.round(value * 10) / 10;

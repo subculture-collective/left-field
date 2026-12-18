@@ -32,6 +32,10 @@ export interface SeatScoreInput {
   readonly stateContestation: number | null;
   /** Replaces the blue baseline read from the margin: state legislatures pass their own-race curve. */
   readonly blueBaseline?: number;
+  /** Replaces the structural baseline of the Democratic route: the House passes its AIPAC-supported route. */
+  readonly structuralBaseline?: number;
+  /** Share of the structural weight the evidence backs, 1 when omitted. The House lowers it when a holder has no primary value, so the gap costs coverage like any other missing component. */
+  readonly structuralCoverage?: number;
 }
 
 export interface SeatScoreDriver {
@@ -71,7 +75,7 @@ export const competitivenessScore = (margin: number): number => one(clamp(100 - 
 export function coverageScaled(parts: readonly (readonly [weight: number, value: number | null])[]): { score: number; availableWeight: number; weightedMean: number; coverageMultiplier: number } {
   const present = parts.filter((part): part is readonly [number, number] => part[1] !== null);
   if (present.length === 0) throw new Error("SEAT_SCORE_NO_COMPONENTS");
-  const availableWeight = Math.round(present.reduce((sum, [weight]) => sum + weight, 0) * 100) / 100;
+  const availableWeight = Math.round(present.reduce((sum, [weight]) => sum + weight, 0) * 10_000) / 10_000;
   const weightedMean = one(present.reduce((sum, [weight, value]) => sum + weight * value, 0) / availableWeight);
   const coverageMultiplier = Math.round((0.6 + 0.4 * availableWeight) * 1000) / 1000;
   return { score: one(weightedMean * coverageMultiplier), availableWeight, weightedMean, coverageMultiplier };
@@ -82,8 +86,9 @@ export function scoreSeat(input: SeatScoreInput): SeatScore {
   if (input.caucus === "Democratic") {
     const weights = SEAT_ROUTE_WEIGHTS.democratic;
     const blue = input.blueBaseline ?? blueBaselineScore(input.presidentialDemocraticMargin2024);
-    const structural = input.primaryFeasibility === null ? blue : one(weights.structuralBlue * blue + weights.structuralFeasibility * input.primaryFeasibility);
-    const parts = [[weights.structural, structural], [weights.alignmentGap, input.alignmentGap], [weights.cashVulnerability, cash]] as const;
+    const structural = input.structuralBaseline ?? (input.primaryFeasibility === null ? blue : one(weights.structuralBlue * blue + weights.structuralFeasibility * input.primaryFeasibility));
+    const structuralWeight = weights.structural * (input.structuralCoverage ?? 1);
+    const parts = [[structuralWeight, structural], [weights.alignmentGap, input.alignmentGap], [weights.cashVulnerability, cash]] as const;
     const scaled = coverageScaled(parts);
     return {
       route: "democratic_incumbent_primary",
@@ -100,7 +105,7 @@ export function scoreSeat(input: SeatScoreInput): SeatScore {
         { key: "incumbent_alignment_gap", label: "Incumbent alignment gap", score: input.alignmentGap, weight: weights.alignmentGap },
         { key: "cash_vulnerability", label: "Cash vulnerability", score: cash, weight: weights.cashVulnerability },
       ],
-      formula: `renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × ${scaled.availableWeight})`,
+      formula: `renormalized(${structuralWeight === weights.structural ? "0.65" : Math.round(structuralWeight * 10_000) / 10_000} × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × ${scaled.availableWeight})`,
     };
   }
   const weights = SEAT_ROUTE_WEIGHTS.republican;

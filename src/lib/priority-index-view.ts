@@ -7,9 +7,12 @@ export const DEFAULT_MINIMUM_INPUTS = 2;
 
 export type PriorityStanding = Readonly<{ rank: number; tiedWith: number }>;
 
-/** A state-legislative seat on the Democratic route with no primary value, so its score rests on the margin alone. */
+/**
+ * A state-legislative or U.S. House seat on a Democratic-held route with no primary value. Senate and governor models
+ * use no primary, and the Republican-held House route lists the driver as not applicable.
+ */
 export const lacksPrimaryEvidence = (row: PublicPriorityBrief): boolean =>
-  (row.chamber === "state_house" || row.chamber === "state_senate") && row.scoreDrivers.some((driver) => driver.key === "primary_feasibility" && driver.score === null);
+  (row.chamber === "state_house" || row.chamber === "state_senate" || (row.chamber === "house" && row.qualifyingRoute !== "republican_fringe_general")) && row.scoreDrivers.some((driver) => driver.key === "primary_feasibility" && driver.score === null);
 
 /** Inputs that carry a value for this seat; omitted and non-applicable inputs are not counted. */
 export const measuredInputs = (row: PublicPriorityBrief): number =>
