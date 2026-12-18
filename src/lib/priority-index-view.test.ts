@@ -13,14 +13,16 @@ describe("priority index view", () => {
     expect(measuredInputs(brief("a", 50, [100, 0, null, null]))).toBe(2);
   });
 
-  it("marks only state-legislative seats whose primary feasibility has no value", () => {
-    const seat = (chamber: string, feasibility: number | null, key = "primary_feasibility") => ({
-      chamber, scoreDrivers: [{ key: "blue_baseline", score: 100 }, { key, score: feasibility }],
+  it("marks state-legislative and Democratic-held House seats whose primary feasibility has no value", () => {
+    const seat = (chamber: string, feasibility: number | null, key = "primary_feasibility", qualifyingRoute = "deep_blue") => ({
+      chamber, qualifyingRoute, scoreDrivers: [{ key: "blue_baseline", score: 100 }, { key, score: feasibility }],
     }) as unknown as PublicPriorityBrief;
     expect(lacksPrimaryEvidence(seat("state_house", null))).toBe(true);
     expect(lacksPrimaryEvidence(seat("state_senate", null))).toBe(true);
     expect(lacksPrimaryEvidence(seat("state_house", 0))).toBe(false);
-    expect(lacksPrimaryEvidence(seat("house", null))).toBe(false);
+    expect(lacksPrimaryEvidence(seat("house", null))).toBe(true);
+    expect(lacksPrimaryEvidence(seat("house", null, "primary_feasibility", "republican_fringe_general"))).toBe(false);
+    expect(lacksPrimaryEvidence(seat("senate", null))).toBe(false);
     expect(lacksPrimaryEvidence(seat("state_house", null, "local_context"))).toBe(false);
   });
 

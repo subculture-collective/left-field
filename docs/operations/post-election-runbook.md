@@ -19,8 +19,8 @@ Picked up without code changes:
 | Layer | Why | Action |
 |---|---|---|
 | State-legislative returns | Each source is a hand-written entry with its contest count | Add 2026 sources state by state (below) |
-| House | v0.11 is frozen to the 119th Congress: it requires 218 Republicans and 430 seats, and sets `nextElectionYear` 2026 as a literal (`src/lib/house-priority-index.ts`) | Build a House model for the 120th Congress after January 3, 2027, scored on the 2026 district lines. Nine states elected their 2026 delegations on new lines (AL, CA, FL, LA, NC, OH, TN, TX, UT); v0.11 scores them on the 119th Congress lines, and the five lowest-scored House flips in 2026 were all in those states (`docs/reviews/pre-election-index-general-assessment-2026-12-04.md`). The 2024 presidential margin for each district on the 2026 lines is retained (`house-district-presidential-2026-lines-v1`) |
-| FEC cycle | Stays on 2026 until moved | `--cycle 2028` (or the workflow `cycle` input) together with the model changes for 2028. The open-seat signal in `house-incumbent-candidacy.ts` filters on `electionYear === 2026`. |
+| House | v0.11 is frozen to the 119th Congress: it requires 218 Republicans and 430 seats, and sets `nextElectionYear` 2026 as a literal (`src/lib/house-priority-index.ts`) | Activate House v0.12, which scores the 120th Congress on the 2026 district lines, once the new House is seated. It is built and tested (`src/rapid-acquisition/house-score-v12.ts`, `src/lib/house-120-priority-index.ts`) but not registered, and its builder refuses any roster with a member whose term does not end on 2029-01-03. Steps: [Activating House v0.12](#activating-house-v012) |
+| FEC cycle | Stays on 2026 until moved | Run the refresh with `--cycle 2028` (or the workflow `cycle` input) once first-quarter 2027 reports are in, about April 20, 2027. The 2028 file is nearly empty before then and would drop cash from most seats, so v0.12 starts on the 2026 cycle. The open-seat signal in `house-incumbent-candidacy.ts` filters on `electionYear === 2026` and belongs to v0.11 only. |
 | Senate and governor summaries | `upIn2026` counts seats by `nextElectionYear` | Re-label for 2028 when the cycle moves |
 
 ## Timeline
@@ -28,8 +28,23 @@ Picked up without code changes:
 1. **November 3–4: election night.** No action is required. The project waits for each state's certified canvass (decided 2026-11-03). If unofficial returns are retained for a state as an exception, mark the source `resultStatus: "unofficial"` (see `docs/data/rapid-intake.md`): every affected seat brief then says the baseline is unofficial, the methodology and sources pages name the state, the release descriptor lists it under `unofficialStates`, and the review note records it.
 2. **November–December: certification.** States certify on their own schedules, from a few days to several weeks after the election. For each covered state, add the certified file as a new source with its contest count, then run `npm run rapid:state-returns -- --state XX` and `npm run rapid:publish -- --bump`. If the state had an unofficial source, remove that entry from the adapter and set `supersedes` on the certified one to its id (the build refuses both at once). The same publish settles that state's seats in `seat-outcome-ledger-v1`: holders who won or lost the general, and open seats held or flipped, by certified count. Before Open States seats the winners, a seat whose holder did not win is carried as `roster_predates_contest`, not scored; the rule applies to any contest held after the roster snapshot or up to 120 days before it. That is expected until the roster catches up.
 3. **December–January: swearing-in.** The weekly refresh picks up roster changes. Watch the `roster_predates_contest` count in the state-legislative summary fall toward zero. Every `rapid:publish` also rebuilds `seat-outcome-ledger-v1` (see `docs/data/outcome-ledger.md`): as rosters change, seats move from `unknown` to `roster_change` outcomes, and the review note's "2026 outcomes" line counts them. Check that a seat whose holder lost a certified primary is never later marked `incumbent_won`; the resolver's order forbids it, and the ledger test pins the four May losses.
-4. **January 3, 2027: 120th Congress.** The Senate layer follows the next refresh. The House needs the new model before it reflects the new members.
+4. **January 3, 2027: 120th Congress.** The Senate layer follows the next refresh. The House changes when v0.12 is activated (below).
 5. **January 2027: governors take office** (most states). The governor layer follows the next refresh.
+
+## Activating House v0.12
+
+v0.12 reads the Congress roster and FEC summary named in the refresh pointer, so it can be built only after a refresh has retained the seated 120th House. January 3, 2027 is a Sunday: the refresh of Monday, January 4 may still hold the 119th. If `buildHouseScoreV12Projection` throws `HOUSE_V12_ROSTER_NOT_SEATED`, run the refresh again a day or two later.
+
+Do all of this in one pull request, kept as a draft or labelled `hold` until the owner has read the release note:
+
+1. Retain the seated roster: `npm run rapid:refresh`, then build v0.12 and read its summary. Check the party split and the vacancies against the House Clerk.
+2. Register `HOUSE_SCORE_V12` in `scripts/rapid/derived-artifacts.ts`, name it in the release descriptor (`scripts/rapid/publish.ts`) and load `house120PriorityBriefs()` instead of `housePriorityBriefsV11()` in `src/lib/priority-index-store.ts`, which every page reads. The 2026 snapshot and the ledger's 2026 outcomes keep v0.11: they describe the 119th House. `git grep -n "v0\.11\|V11"` finds the text and tests that still name it.
+3. Change `PRE_PRIMARY_SNAPSHOT_2028.parentIds` from `HOUSE_SCORE_V11.id` to `HOUSE_SCORE_V12.id`.
+4. End the cash hold: the Senate model reads the refresh pointer's FEC summary instead of `FEDERAL_CASH_HOLD`, and the hold message in `scripts/rapid/refresh.ts` goes. v0.10 is a frozen input and keeps its own.
+5. Update the Method and Sources pages. Name the source of every redrawn state's margins (The Downballot's national sheet and nine county tables) on the Method page and in the release note. The table is in `docs/reviews/house-district-presidential-2026-lines-2026-12-18.md`.
+6. Draw the House map on the same lines. The map uses the Census file for the 119th Congress; the 120th Congress boundaries are in the [TIGER/Line 2026 `CD` folder](https://www2.census.gov/geo/tiger/TIGER2026/CD/).
+7. Delete `house-120-provisional-roster.ts` and run the v0.12 tests on the real roster.
+8. Publish with `npm run rapid:publish -- --bump`, run the checks, and close #48 from the merged pull request.
 
 ## Freezing the Priority Index for outcome tests
 
