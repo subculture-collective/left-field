@@ -20,7 +20,7 @@ describe("state-legislative score v0.1", () => {
     const value = buildStateLegislativeScoreV01Projection();
     expect(value.coveredStates).toEqual(["AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT", "WA", "WI", "WV", "WY"]);
     // Roster refreshes move the scored count as seats fall vacant and fill.
-    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 263, noMajorPartyInContest: 40, partyMismatches: 3, holderPartyNotScored: 11, rosterPredatesContest: 1272, noDemocratInBaseline: 889, holderLostPrimary: 7 });
+    expect(value.summary).toMatchObject({ seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: 262, noMajorPartyInContest: 40, partyMismatches: 1, holderPartyNotScored: 8, rosterPredatesContest: 1601, noDemocratInBaseline: 806, holderLostPrimary: 0 });
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
     expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary).toBe(value.summary.seats);
@@ -34,7 +34,7 @@ describe("state-legislative score v0.1", () => {
     const caSenate = value.rows.filter((row) => row.stateCode === "CA" && row.chamber === "upper");
     expect(new Set(caSenate.map((row) => `${row.baselineCycleYear}->${row.nextElectionYear}`))).toEqual(new Set(["2024->2028", "2026->2030"]));
     expect(caSenate.every((row) => (Number(row.district) % 2 === 1) === (row.baselineCycleYear === 2024))).toBe(true);
-    expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => (matched(row) || row.status === "holder_lost_primary") && row.nextElectionYear === 2026)).toBe(true);
+    expect(value.rows.filter((row) => row.stateCode === "NY").every((row) => (matched(row) || row.status === "roster_predates_contest") && row.baselineCycleYear === 2026 && row.nextElectionYear === 2028)).toBe(true);
     const wiSenate = value.rows.filter((row) => row.stateCode === "WI" && row.chamber === "upper");
     expect(wiSenate.every((row) => (Number(row.district) % 2 === 0) === (row.baselineCycleYear === 2024))).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "IL").every((row) => matched(row) || row.status === "roster_predates_contest")).toBe(true);
@@ -58,7 +58,7 @@ describe("state-legislative score v0.1", () => {
     expect(value.rows.filter((row) => row.stateCode === "ME" && row.status === "no_contest_for_district").map((row) => row.district).sort()).toEqual(["Houlton Band of Maliseet Indians", "Passamaquoddy Tribe"]);
     // West Virginia Senate districts elect two members in different years; each holder gets their own year's contest.
     const wvSenate = value.rows.filter((row) => row.stateCode === "WV" && row.chamber === "upper");
-    expect(wvSenate.every(matched)).toBe(true);
+    expect(wvSenate.every((row) => matched(row) || row.status === "roster_predates_contest")).toBe(true);
     const wvByDistrict = new Map<string, string[]>();
     for (const row of wvSenate) wvByDistrict.set(row.district, [...(wvByDistrict.get(row.district) ?? []), row.baselineContestId!]);
     expect([...wvByDistrict.values()].every((ids) => new Set(ids).size === ids.length)).toBe(true);
@@ -89,12 +89,21 @@ describe("state-legislative score v0.1", () => {
     expect(allParty.every((row) => ["all_party_primary", "no_catalog_for_state"].includes(row.primaryEvidenceStatus) && row.primaryFeasibility === null)).toBe(true);
     // A missing value is a named status, never a zero.
     const withoutValue = democrats.filter((row) => ["all_party_primary", "multi_seat_primary", "holder_not_in_latest_primary"].includes(row.primaryEvidenceStatus));
-    expect(withoutValue.length).toBeGreaterThan(300);
+    expect(withoutValue.length).toBeGreaterThan(250);
     expect(withoutValue.every((row) => row.primaryFeasibility === null)).toBe(true);
-    // A holder their 2026 primary settles as lost leaves office and is not ranked on their own defeat; runoffs count.
-    // Once a state's certified general is retained, its seats move to roster_predates_contest, so New York's are left.
+  });
+
+  it("does not rank a holder who lost the 2026 primary while the state's general is not retained", async () => {
+    const { NEW_YORK_GENERAL } = await import("./state-general/new-york");
+    const { buildStateLegislativeGeneralResults } = await import("./state-legislative-general-results");
+    const { readSourceLock } = await import("./intake/source-lock");
+    const lock = readSourceLock();
+    // Once a state's certified general is retained, these seats move to roster_predates_contest, so read New York as of 2024.
+    const before = buildStateLegislativeGeneralResults(process.cwd(), lock, [{ ...NEW_YORK_GENERAL, sources: NEW_YORK_GENERAL.sources.filter((source) => source.cycleYear === 2024) }]);
+    const value = buildStateLegislativeScoreV01Projection(process.cwd(), lock, before);
     const lost = value.rows.filter((row) => row.status === "holder_lost_primary");
-    expect(lost).toHaveLength(value.summary.holderLostPrimary);
+    expect(lost).toHaveLength(7);
+    expect(value.summary.holderLostPrimary).toBe(7);
     expect(lost.every((row) => row.caucus === "Democratic" && row.score === null && row.route === null)).toBe(true);
     expect(lost.map((row) => row.seatLabel)).toEqual(expect.arrayContaining(["NY House 38", "NY Senate 13"]));
   });
@@ -150,12 +159,12 @@ describe("result status through the score layer", () => {
     const { buildStateLegislativeGeneralResults } = await import("./state-legislative-general-results");
     const { readSourceLock } = await import("./intake/source-lock");
     const lock = readSourceLock();
-    const unofficial = buildStateLegislativeGeneralResults(process.cwd(), lock, [{ ...WEST_VIRGINIA_GENERAL, sources: WEST_VIRGINIA_GENERAL.sources.map((source) => source.cycleYear === 2024 ? { ...source, resultStatus: "unofficial" as const } : source) }]);
+    const unofficial = buildStateLegislativeGeneralResults(process.cwd(), lock, [{ ...WEST_VIRGINIA_GENERAL, sources: WEST_VIRGINIA_GENERAL.sources.map((source) => source.cycleYear === 2026 ? { ...source, resultStatus: "unofficial" as const } : source) }]);
     const before = buildStateLegislativeScoreV01Projection(process.cwd(), lock, unofficial);
-    const scored2024 = before.rows.filter((row) => row.stateCode === "WV" && row.baselineCycleYear === 2024);
-    expect(scored2024.length).toBeGreaterThan(50);
-    expect(scored2024.every((row) => row.baselineResultStatus === "unofficial")).toBe(true);
-    expect(before.rows.filter((row) => row.stateCode === "WV" && row.baselineCycleYear === 2022).some((row) => "baselineResultStatus" in row)).toBe(false);
+    const scored2026 = before.rows.filter((row) => row.stateCode === "WV" && row.baselineCycleYear === 2026);
+    expect(scored2026.length).toBeGreaterThan(50);
+    expect(scored2026.every((row) => row.baselineResultStatus === "unofficial")).toBe(true);
+    expect(before.rows.filter((row) => row.stateCode === "WV" && row.baselineCycleYear === 2024).some((row) => "baselineResultStatus" in row)).toBe(false);
     const certified = buildStateLegislativeGeneralResults(process.cwd(), lock, [WEST_VIRGINIA_GENERAL]);
     const after = buildStateLegislativeScoreV01Projection(process.cwd(), lock, certified);
     expect(after.rows.filter((row) => row.stateCode === "WV").some((row) => "baselineResultStatus" in row)).toBe(false);

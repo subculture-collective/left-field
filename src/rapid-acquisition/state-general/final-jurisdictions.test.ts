@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { ALABAMA_GENERAL } from "./alabama";
 import { MISSISSIPPI_GENERAL } from "./mississippi";
 import { NEBRASKA_GENERAL } from "./nebraska";
-import { NEW_HAMPSHIRE_GENERAL, parseNewHampshireCsv } from "./new-hampshire";
+import { NEW_HAMPSHIRE_GENERAL, parseNewHampshire2026, parseNewHampshireCsv } from "./new-hampshire";
 import { OKLAHOMA_GENERAL, parseOklahomaGeneral } from "./oklahoma";
 import { LOUISIANA_GENERAL } from "./louisiana";
 import { DISTRICT_OF_COLUMBIA_GENERAL } from "./district-of-columbia";
@@ -15,7 +15,7 @@ const adapters = [ALABAMA_GENERAL, MISSISSIPPI_GENERAL, NEBRASKA_GENERAL, NEW_HA
 describe("remaining state and DC general-result sources", () => {
   it("closes each declared source and preserves nonpartisan and omitted-race boundaries", () => {
     const results = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), adapters);
-    expect(results.states.map(s => [s.stateCode, s.contests])).toEqual([["AL",280],["DC",17],["LA",20],["MS",174],["NE",75],["NH",226],["OK",152]]);
+    expect(results.states.map(s => [s.stateCode, s.contests])).toEqual([["AL",280],["DC",17],["LA",20],["MS",174],["NE",75],["NH",453],["OK",152]]);
     const race = (state:string, chamber:string, district:string, year:number) => results.contests.find(c=>c.stateCode===state && c.chamber===chamber && c.district===district && c.cycleYear===year)!;
     expect(race("AL","upper","2",2022).candidates.map(c=>[c.name,c.votes])).toEqual([["Tom Butler",25951],["Kim Caudle Lewis",20749],["Write-In",43]]);
     expect(race("AL","lower","85",2022).totalVotes).toBe(12335);
@@ -47,5 +47,22 @@ describe("remaining state and DC general-result sources", () => {
     expect(parseNewHampshireCsv(source)[0]?.candidates.map(c=>c.votes)).toEqual([12,10]);
     expect(()=>parseNewHampshireCsv(source.replace('Totals,12,10','Totals,13,10'))).toThrow("NH_GENERAL_RECONCILIATION");
     expect(()=>parseNewHampshireCsv(source+source)).toThrow("NH_GENERAL_DUPLICATE_DISTRICT");
+  });
+
+  it("reads NH's 2026 workbooks: every seat, the latest count, and only the one known printed-total error", () => {
+    const contests = NEW_HAMPSHIRE_GENERAL.sources.filter((source) => source.cycleYear === 2026).flatMap((source) => NEW_HAMPSHIRE_GENERAL.parse(readFileSync(source.path), source, readFileSync));
+    const house = contests.filter((contest) => contest.chamber === "lower"), votes = (district: string) => contests.find((contest) => contest.district === district)?.candidates.map((candidate) => [candidate.name, candidate.votes]);
+    expect([house.length, house.reduce((sum, contest) => sum + (contest.seats ?? 1), 0), contests.length - house.length]).toEqual([203, 400, 24]);
+    // The Ballot Law Commission's decision, after the return and the recount.
+    expect(votes("Rockingham 14")).toEqual([["Paul C. Paone", 2085], ["Pam Brown", 2084], ["Kenneth L. Weyler", 2159], ["Write-Ins", 16]]);
+    expect(votes("Grafton 9")?.[0]).toEqual(["Ella V. Barrett", 1240]);
+
+    const sheet = (...rows: string[][]) => [["State Representatives - BELKNAP COUNTY", "", "", "", ""], ["District No. 1 (1)", "Ann Able, d", "Bob Baker, r", "Write-Ins", ""], ["Alton", "12", "10", "", ""], ["Barnstead", "3", "6", "1", ""], ...rows];
+    const totals = ["Totals", "15", "16", "1", ""];
+    expect(parseNewHampshire2026(sheet(totals))[0]).toMatchObject({ chamber: "lower", district: "Belknap 1", seats: 1, candidates: [{ name: "Ann Able", party: "Democratic", votes: 15 }, { name: "Bob Baker", party: "Republican", votes: 16 }, { name: "Write-Ins", writeIn: true, votes: 1 }] });
+    const recount = parseNewHampshire2026(sheet(totals, ["District No. 1 (1)", "RECOUNT Ann Able, d", "RECOUNT Bob Baker, r", "", ""], ["Alton", "13", "10", "", ""], ["Barnstead", "4", "6", "", ""], ["Totals", "17", "16", "", ""]));
+    expect(recount[0]?.candidates.map((candidate) => candidate.votes)).toEqual([17, 16, 1]);
+    expect(() => parseNewHampshire2026(sheet(["Totals", "15", "17", "1", ""]))).toThrow("NH_GENERAL_2026_RECONCILIATION");
+    expect(() => parseNewHampshire2026(sheet(totals, ["District No. 1 (1)", "Ann Able, d", "Bob Baker, r", "", ""]))).toThrow("NH_GENERAL_2026_CANDIDATE_REPEATED_OR_UNKNOWN");
   });
 });

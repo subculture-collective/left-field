@@ -4,7 +4,7 @@ Written 2026-12-04. It compares the frozen pre-election index, `priority-index-p
 
 State-legislative results are the certified canvasses in `state-legislative-general-results-v1` as of release v1.19 (package `d6078e530846fda21513916252b8be615d886ec463188691fce2158f4a3588fb`), 35 jurisdictions. `python3 -I scripts/assess-state-legislative-general-2026.py`, run at the commit that published v1.19 (`94ed72e`), reproduces the state-legislative numbers below. House, Senate and governor results come from a source this repository does not retain; see that section.
 
-**Updated 2026-12-11 and 2026-12-12** with six more states, in "Update, December 11" and "Update, December 12" below. Every other section is as of December 4.
+**Updated 2026-12-11, 2026-12-12 and 2026-12-18** with ten more states, in "Update, December 11", "Update, December 12" and "Update, December 18" below. Every other section is as of December 4.
 
 ## Short answer
 
@@ -184,6 +184,59 @@ California elected all 80 Assembly seats and the 20 even-numbered Senate seats. 
 - **The level missed by more.** The median swing was 16.3 points, across 60 contests. 4 of the 10 flips scored under 50: House 70 (48.7), Senate 36 (35.3), House 72 (19.0, by 0.4 points) and House 33 (0; its 2024 race had no Democrat).
 - **Top-two ballots.** 6 Republican-held seats had no Democrat in the 2026 general: House 8, 22, 32, 59 and 63 and Senate 12. In each, the June primary sent two Republicans, or a Republican and a candidate of another party, to November. None scored 50 or more.
 
+## Update, December 18: New York, Indiana, West Virginia and New Hampshire
+
+Release v1.27 adds the certified returns of four states, so 45 of the 47 jurisdictions are in (`state-legislative-general-results-v1` package `886b5735611982716bdca55916782b08c73d7d5d771c8f3d213819413532dd5e`). The conclusions stand. The median swing is 13.6 points, from 13.5, and more than half the flips (230 of 438) now come from seats scored under 50.
+
+`python3 -I scripts/assess-state-legislative-general-2026.py` reproduces the 45-jurisdiction numbers, and adding `--states NY,IN,WV,NH` those for the new states.
+
+### All 45 jurisdictions
+
+5,530 seats count: 4,857 single-seat (2,648 Republican-held, 2,209 Democratic-held) and 673 in multi-member districts, 286 of them in New Hampshire. 438 of the 2,648 flipped to a Democrat; 10 more went to an independent or other candidate.
+
+| Score | Seats | Flipped | Share | No Democrat on the 2026 ballot |
+|---|---|---|---|---|
+| 70+ | 77 | 66 | 86% | 4 |
+| 50–69.9 | 172 | 142 | 83% | 5 |
+| under 50 | 2,399 | 230 | 10% | 599 |
+
+The top 50, 100, 200 and 400 seats by score held 41, 87, 172 and 311 flips (9%, 20%, 39% and 71% of all flips).
+
+| Measure | AUC, pooled | AUC, within state |
+|---|---|---|
+| Score | 0.914 | 0.920 |
+| Baseline margin | 0.907 | 0.922 |
+| Competitiveness | 0.915 | 0.920 |
+| Cross-chamber rank | 0.912 | 0.917 |
+
+- **Swing.** Across the 2,413 contests with both parties on both ballots, the median swing toward Democrats was 13.6 points (mean 13.6, standard deviation 7.3). Seats at R+12 to R+14 flipped 34 times in 65, so the even-odds line still sits near R+13. Shifting every baseline by 13.6 points calls 391 flips, 304 correctly; the top 391 seats by score held 303.
+- **Uncontested baselines.** 962 Republican-held seats had no Democrat on the baseline ballot. A Democrat ran in 543 of them in 2026, and 35 won.
+- **Democratic-held seats.** 16 of 2,209 went to someone else, up from 14. The two new ones both scored 0: NH House Carroll 7 and NY House 119.
+
+### The four new states on their own
+
+76 of their 324 Republican-held single seats flipped.
+
+| Score | Seats | Flipped | Share | No Democrat on the 2026 ballot |
+|---|---|---|---|---|
+| 70+ | 8 | 8 | 100% | 0 |
+| 50–69.9 | 22 | 22 | 100% | 0 |
+| under 50 | 294 | 46 | 16% | 30 |
+
+| State | Republican-held seats | Flipped | Scored 50 or more | Flipped, scored 50 or more | Median swing to D, all seats | Score AUC |
+|---|---|---|---|---|---|---|
+| IN | 91 | 20 | 3 | 3 | 21.8 | 0.844 |
+| NH | 57 | 27 | 15 | 15 | 14.5 | 0.978 |
+| NY | 69 | 16 | 8 | 8 | 10.8 | 0.915 |
+| WV | 107 | 13 | 4 | 4 | 16.2 | 0.815 |
+
+- **Every seat scored 50 or more flipped,** 30 of 30. The highest-scored holds were WV House 67 (49.6) and NY Senate 7 (45.9).
+- **Below 50 the order was looser.** The score's AUC is 0.904 pooled and 0.875 within state, against 0.917 and 0.929 in the first 41 jurisdictions. Indiana and West Virginia pull it down. The baseline margin does no better (0.881 and 0.866). Six flips scored 0: NY House 49, NY Senate 9 and WV House 12, 27, 50 and 58. West Virginia's House 50 had no Republican on the 2026 ballot.
+- **The level missed by more.** The median swing was 14.8 points, and 46 of the 76 flips (61%) scored under 50. Indiana swung furthest, 21.8 points: 20 of its Republican-held seats flipped and only 3 had scored 50 or more.
+- **Uncontested baselines.** 112 of the 324 had no Democrat on the baseline ballot. A Democrat ran in 89 of them in 2026, and 8 won.
+
+**New Hampshire's multi-member districts** are left out of the rates above, because the returns do not say which holder a winner replaced. They hold 286 of the seats counted here, in 103 districts; 170 were Republican-held. All 15 Republican-held seats scored 70 or more were in districts where Democrats won every seat. Of the 34 scored 50 to 69.9, 30 were in districts where Democrats won most of the seats.
+
 ## House, Senate and governor
 
 These results are not retained here. Winners and votes come from Wikipedia's national and per-state 2026 election articles, read through its API on 2026-12-04 between 17:05 and 17:12 UTC (revision ids recorded). Every winner was then checked against NBC News's AP-based results pages: no party mismatches across all 435 House, 35 Senate and 36 governor races, and 11 vote totals were corrected. 121 House races were also checked against official state files. Many states have not certified their federal results, so treat this section as a one-off check, not part of the index.
@@ -242,5 +295,5 @@ Corrected 2026-12-05: the first version gave the House formula as 0.7 × (0.75 �
 - **One cycle, one wave.** A ranking that worked at about D+14 nationally may sort a neutral year differently, and the even-odds line will sit somewhere else next time.
 - **Who won.** A flip means a Democrat won the seat, not that the left candidate did. The index's purpose is broader than party control; this test only checks the general-election route.
 - **Cause.** Since the score is the margin, the result says the margin worked. It says nothing about the weights the score cannot use yet.
-- **Missing states.** NH, NV, OH, NY, WV and IN have not certified or are not yet retained (see `priority-index-release-v1.26-2026-12-12.md`). New Hampshire alone has 400 House seats. Multi-member districts are left out of the rates.
+- **Missing states.** Ohio and Nevada are not yet retained (see `priority-index-release-v1.27-2026-12-18.md`). Multi-member districts are left out of the rates.
 - **Federal figures.** They rest on an unretained secondary source checked against news results, before most states certified.
