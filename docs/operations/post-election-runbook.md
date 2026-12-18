@@ -35,6 +35,8 @@ Picked up without code changes:
 
 v0.12 reads the Congress roster and FEC summary named in the refresh pointer, so it can be built only after a refresh has retained the seated 120th House. January 3, 2027 is a Sunday: the refresh of Monday, January 4 may still hold the 119th. If `buildHouseScoreV12Projection` throws `HOUSE_V12_ROSTER_NOT_SEATED`, run the refresh again a day or two later.
 
+The owner settled two questions about the model on 2026-12-18: new members with no voting record are ranked, and a missing primary value costs coverage in the House ([preview note](../reviews/house-score-v12-preview-2026-12-18.md#decided-by-the-owner-on-2026-12-18)). Neither needs asking again.
+
 Do all of this in one pull request, kept as a draft or labelled `hold` until the owner has read the release note:
 
 1. Retain the seated roster: `npm run rapid:refresh`, then build v0.12 and read its summary. Check the party split and the vacancies against the House Clerk.

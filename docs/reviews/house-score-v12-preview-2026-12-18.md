@@ -34,11 +34,10 @@ The state-legislative model keeps the blue baseline at full weight and marks suc
 - **Republican-held seats score lower than before.** The highest is ME-02 at 60.4; v0.11's highest was 78.6. Democrats won 47 of the 218 Republican-held seats v0.11 ranks, most of them the competitive ones.
 - **TX-28 stays on the AIPAC-supported route** (Henry Cuellar, 76.7) although Trump carried the new district by 10.4 points. v0.11 treats it the same way.
 
-## For the owner to decide before January
+## Decided by the owner on 2026-12-18
 
-**1. How should the index show new members with no voting record?** The model ranks them, with the note above. The alternative is to list them without a rank until the trackers grade them. **Recommendation: rank them.** The Senate and state legislatures also rank seats with missing inputs.
-
-**2. Should a missing primary value cost coverage in the House?** v0.12 says yes, unlike the state-legislative model. **Recommendation: keep it.** It affects few seats, and without it they lead the list.
+1. **New members with no voting record are ranked**, with the note above in their brief. The alternative was to list them without a rank until the trackers grade them. The Senate and state legislatures also rank seats with missing inputs.
+2. **A missing primary value costs coverage in the House**, unlike in the state-legislative model. It affects few seats, and without it they lead the list.
 
 ## Limits
 
