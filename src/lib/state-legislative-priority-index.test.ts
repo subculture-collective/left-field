@@ -26,6 +26,14 @@ describe("state-legislative priority briefs", () => {
     expect(unofficial.limitations).toContain("unofficial");
   });
 
+  it("names the holder's party as a person's party", () => {
+    const scored = readStateLegislativeScoreV01Projection().rows.find((row) => row.status === "scored")!;
+    const summary = (incumbentParty: string) => stateLegislativePriorityBrief({ ...scored, incumbentParty }).personSummary;
+    expect(summary("Democratic")).toContain(" as a Democrat. ");
+    expect(summary("Republican")).toContain(" as a Republican. ");
+    expect(summary("Democratic-Farmer-Labor")).toContain(" as a Democratic-Farmer-Labor member. ");
+  });
+
   it("refuses an unscored row", () => {
     const unscored = readStateLegislativeScoreV01Projection().rows.find((row) => row.status !== "scored")!;
     expect(() => stateLegislativePriorityBrief(unscored)).toThrow("STATE_LEG_BRIEF_UNSCORED");

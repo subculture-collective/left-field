@@ -7,6 +7,7 @@ import type { FecCandidateSummaryRow } from "@/rapid-acquisition/fec-candidate-s
 import { houseDistrictKey, seatDistrictKey, stateLegislativeDistrictKey } from "./map-district-key";
 import { displayName, mapCandidates, mapStateDetail, mapSummary } from "./national-map";
 import { getDefaultPriorityRepository } from "./priority-index-store";
+import { priorityStandings } from "./priority-index-view";
 
 const master = (row: Partial<FecCandidateMasterRow>): FecCandidateMasterRow => ({ candidateId: "H6XX00001", candidateName: "DOE, JANE", party: "DEM", electionYear: 2026, officeState: "NY", office: "H", officeDistrict: "14", incumbentChallengerStatus: "C", status: "C", principalCommitteeId: null, ...row });
 const summary = (candidateId: string, totalReceipts: number): FecCandidateSummaryRow => ({ candidateId, candidateName: "", incumbentChallengerStatus: null, party: "", totalReceipts, totalDisbursements: 0, cashOnHandClose: totalReceipts / 2, officeState: "", officeDistrict: "", coverageEndDate: "2026-06-30" });
@@ -81,6 +82,13 @@ describe("map read model against the release", () => {
       return !layer.some((district) => district.key === seatDistrictKey(brief.stateCode, brief.districtCode));
     });
     expect(unmatched.map((brief) => brief.seatCycleId)).toEqual([]);
+  });
+
+  it("shows the rank the seat brief shows, shared by tied seats", () => {
+    const standings = priorityStandings(briefs);
+    const seats = [...new Set(briefs.map((brief) => brief.stateCode))].flatMap((stateCode) => Object.values(mapStateDetail(stateCode)!.seats).flat());
+    expect(seats).toHaveLength(briefs.length);
+    expect(seats.filter((seat) => seat.rank !== standings.get(seat.seatCycleId)!.rank)).toEqual([]);
   });
 
   it("returns one state's seats and candidates, and nothing for an unknown state", () => {
