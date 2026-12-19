@@ -6,6 +6,7 @@ import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import type { PriorityChamber, PublicPriorityBrief } from "./house-priority-index";
 import { houseDistrictKey, seatDistrictKey } from "./map-district-key";
 import { getDefaultPriorityRepository } from "./priority-index-store";
+import { priorityStandings } from "./priority-index-view";
 
 /**
  * Read model behind /map. Seats come from the released Priority Index; the
@@ -38,6 +39,7 @@ export type MapSeat = Readonly<{
   incumbentName: string;
   incumbentParty: "Democratic" | "Republican";
   score: number;
+  /** Seats with the same displayed score share a rank, as on the seat brief. */
   rank: number;
   route: PublicPriorityBrief["qualifyingRoute"];
   nextElectionYear: number;
@@ -72,9 +74,9 @@ export function seatKey(brief: PublicPriorityBrief): string {
   return brief.stateCode;
 }
 
-const toSeat = (brief: PublicPriorityBrief): MapSeat => ({
+const toSeat = (brief: PublicPriorityBrief, rank: number): MapSeat => ({
   seatCycleId: brief.seatCycleId, chamber: brief.chamber, label: brief.districtLabel, stateCode: brief.stateCode, key: seatKey(brief),
-  incumbentName: brief.incumbentName, incumbentParty: brief.incumbentParty, score: brief.provisionalTargetScore, rank: brief.rank,
+  incumbentName: brief.incumbentName, incumbentParty: brief.incumbentParty, score: brief.provisionalTargetScore, rank,
   route: brief.qualifyingRoute, nextElectionYear: brief.nextElectionYear, openSeatSignal: brief.openSeatSignal,
 });
 
@@ -113,7 +115,8 @@ function model(): Model {
   const cycle = inputs.fecCandidateSummaryCycle;
   const master = inputs.fecCandidateMasterId ? readFecCandidateMaster(lock, inputs.fecCandidateMasterId) : [];
   const summary = readFecCandidateSummary(lock, inputs.fecCandidateSummaryId);
-  cached = { cycle, snapshotDate: inputs.snapshotDate, seats: getDefaultPriorityRepository().getBriefs().map(toSeat), candidates: mapCandidates(master, summary, cycle) };
+  const briefs = getDefaultPriorityRepository().getBriefs(), standings = priorityStandings(briefs);
+  cached = { cycle, snapshotDate: inputs.snapshotDate, seats: briefs.map((brief) => toSeat(brief, standings.get(brief.seatCycleId)!.rank)), candidates: mapCandidates(master, summary, cycle) };
   return cached;
 }
 

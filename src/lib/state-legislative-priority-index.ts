@@ -11,6 +11,9 @@ import { formatPartisanMargin, type PriorityDriver, type PublicPriorityBrief } f
 const chamberOf = (row: StateLegislativeScoreV01Row): "state_house" | "state_senate" => row.chamber === "lower" ? "state_house" : "state_senate";
 const chamberLabel = (row: StateLegislativeScoreV01Row): string => row.stateCode === "DC" ? "Council" : row.chamber === "lower" ? "state House" : row.chamber === "unicameral" ? "Legislature" : "state Senate";
 
+/** "a Democrat", "a Republican", or "a Democratic-Farmer-Labor member" for any other party name. */
+const partyMember = (party: string): string => party === "Democratic" ? "a Democrat" : party === "Republican" ? "a Republican" : `a ${party} member`;
+
 const unofficialBaseline = (row: StateLegislativeScoreV01Row): boolean => row.baselineResultStatus === "unofficial";
 
 function baselineSentence(row: StateLegislativeScoreV01Row): string {
@@ -88,7 +91,7 @@ export function stateLegislativePriorityBrief(row: StateLegislativeScoreV01Row):
     scoreSummary: democratic
       ? `${row.seatLabel} scores ${row.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: the own-race ${margin} baseline${row.primaryFeasibility === null ? " alone" : " and retained primary evidence"}. No state finance or alignment evidence is retained.`
       : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: own-race competitiveness${row.stateContestation === null ? "" : " and state-level Democratic primary contestation"}.${noDemocrat}`,
-    personSummary: `${row.holderName} holds ${row.stateCode} ${chamberLabel(row)} district ${row.district} as a ${row.incumbentParty}. The Open States roster is the identity source; the seat is next regularly contested in ${row.nextElectionYear} on a ${row.termYears}-year term.${mismatch}`,
+    personSummary: `${row.holderName} holds ${row.stateCode} ${chamberLabel(row)} district ${row.district} as ${partyMember(row.incumbentParty)}. The Open States roster is the identity source; the seat is next regularly contested in ${row.nextElectionYear} on a ${row.termYears}-year term.${mismatch}`,
     districtSummary: `${baselineSentence(row)}${uncontested} The margin here is the seat's own race, not a presidential overlay; state campaign-finance filings are not retained.`,
     limitations: `Own-race margin and, where retained, primary evidence and state contestation only.${democratic ? "" : " With no state finance or alignment evidence retained, the score ranks Republican-held seats by that margin."}${unofficialBaseline(row) ? " The baseline rests on unofficial returns and will be rebuilt from the certified canvass." : ""} Term lengths are chamber defaults and special elections are not modelled. This is a comparative research index, not a forecast or endorsement.`,
   };
