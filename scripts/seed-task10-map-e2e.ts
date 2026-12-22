@@ -116,6 +116,9 @@ async function main(): Promise<void> {
     const layer = await simplifyNationalTigerDistrictLayer(districtBytes, { expectedSourceSha256: manifest.geometryArtifacts[0]!.checksumSha256 });
     await finalizeCandidateMaps({ pool, store: new LocalMapArtifactStore(mapRoot), candidateReleaseId: MAP_RELEASE, sourceReleaseId: SOURCE_RELEASE, layer });
     await publishForBrowserOnly(pool);
+    // Fresh rows have no planner statistics: as the web role, /sources then takes 40 times longer and can pass
+    // the 15 s statement timeout on a busy machine.
+    await pool.query("ANALYZE");
     console.log("SYNTHETIC UI EVIDENCE ONLY — not production data or lifecycle proof.");
     console.log(`Profile path: ${PROFILE_PATH}`);
     console.log(`Map release ID: ${MAP_RELEASE}`);
