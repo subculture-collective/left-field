@@ -1,5 +1,12 @@
 # Source coverage
 
+## Off-year legislative primaries and 2027 filing rules, 2026-12-22
+
+- **New Jersey and Virginia primaries.** `state-primary-results-2023-2025-v1` holds 197 certified contests: New Jersey's 2023 Senate (78), 2025 Assembly (78) and 2025 Senate District 35 special (2) primaries, and Virginia's 2023 Senate (22) and 2025 House of Delegates (17) primaries. It also records 219 nominations made without a state-run primary and 26 districts where a major party had no candidate. The package is separate from `state-primary-results-2026-v1`, so nothing in it counts as a 2026 outcome. Mississippi's and Louisiana's 2023 legislative primaries are not retained.
+- **Filing rules.** Twelve official files give the 2027 legislative filing deadline, primary date and signature or fee rule for New Jersey, Virginia, Mississippi and Louisiana, and the December 13, 2027 deadline for Texas's 2028 primary. Mississippi's 2027 and Texas's 2028 fee rules were not published when checked on 2026-12-22.
+
+Sources, count checks and score changes are in the [v1.29 release note](../reviews/priority-index-release-v1.29-2026-12-22.md).
+
 ## Source trust and nationwide seat inventory, 2026-10-30
 
 All retained and nonretained source-lock entries now record explicit license assessments, with unresolved terms kept as `unknown`. The new [source-trust review](../reviews/source-trust-and-seat-coverage-2026-10-30.md) links a reproducible rights dependency report, a pinned Arizona 2024 OpenElections comparison, the nationwide OCD state-seat crosswalk, and an [all-state office coverage inventory](../reviews/nationwide-office-coverage-inventory-v1.md). The inventory compares dated authorized legislative-seat counts with roster observations and keeps all-office denominators null where they are unknown. These review artifacts do not change scores or the public release.

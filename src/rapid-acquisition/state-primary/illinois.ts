@@ -62,8 +62,9 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
   for (const line of bytes.toString("utf8").split(/\r?\n/)) {
     const text = line.trim(), after = previous;
     previous = null;
-    // A long name wraps onto the next line, under the name column, with nothing else on it.
-    if (after && /^[A-Z][A-Z .,'"-]*$/.test(text) && !/\s{2}/.test(text) && TITLES[text] === undefined) { after.name = `${after.name} ${text}`; continue; }
+    // A long name wraps onto the next line, under the name column, with nothing else on it. A surname may keep a
+    // lowercase letter or two inside it ("DuBUCLET").
+    if (after && /^[A-Z](?:[a-z]{1,2}(?=[A-Z])|[A-Z .,'"-])*$/.test(text) && !/\s{2}/.test(text) && TITLES[text] === undefined) { after.name = `${after.name} ${text}`; continue; }
     // The district line sometimes loses its last word ("FIFTY-NINTH LEGISLATIVE").
     const districtLine = text.match(/^([A-Z-]+(?: HUNDRED(?:TH| AND [A-Z-]+))?) (CONGRESSIONAL|LEGISLATIVE|REPRESENTATIVE)(?: DISTRICT)?$/);
     if (districtLine && office && DISTRICT_WORD[office] !== undefined) {

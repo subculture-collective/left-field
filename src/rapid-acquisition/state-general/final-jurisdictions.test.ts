@@ -24,6 +24,8 @@ describe("remaining state and DC general-result sources", () => {
     expect(race("MS","upper","17",2023).candidates[0]?.name).toBe("Chuck Younger");
     expect(new Set(results.contests.filter(c=>c.stateCode==="NE").map(c=>c.district)).size).toBe(49);
     expect(results.contests.filter(c=>c.stateCode==="NE").every(c=>c.democraticMarginPercentagePoints===null && c.candidates.every(p=>p.rawParty==="Nonpartisan"))).toBe(true);
+    // The canvass book heads a contest for the rest of a term "Two Year Term".
+    expect(results.contests.filter(c=>c.termYears!==undefined).map(c=>[c.stateCode,c.cycleYear,c.district,c.termYears]).sort()).toEqual([["NE",2022,"31",2],["NE",2026,"41",2]]);
     const recount=race("NH","lower","Strafford 4",2024);
     expect(recount.seats).toBe(3);
     expect(recount.candidates.find(c=>c.name==="Heath Howard")?.votes).toBe(4200);

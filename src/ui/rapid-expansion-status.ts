@@ -109,6 +109,7 @@ export type RapidExpansionStatus = Readonly<{
       stateNotCovered: number;
       /** Republican-held seats held back because their baseline had no Democratic candidate. */
       noDemocratInBaseline: number;
+      otherPartyWonBaseline: number;
       /** Democratic holders their 2026 primary settles as lost: outgoing, so not ranked. */
       holderLostPrimary: number;
       /** Ranked Republican-held seats up in 2026 whose retained primaries name no Democratic filer. */
@@ -213,6 +214,7 @@ async function readRapidExpansionStatus(root: string): Promise<RapidExpansionSta
           primaryFeasibilityValues: stateScore.summary.primaryFeasibilityValues,
           stateNotCovered: stateScore.summary.stateNotCovered,
           noDemocratInBaseline: stateScore.summary.noDemocratInBaseline,
+          otherPartyWonBaseline: stateScore.summary.otherPartyWonBaseline,
           holderLostPrimary: stateScore.summary.holderLostPrimary,
           noDemocratFiled: stateScore.summary.noDemocratFiled,
           republicanBaselineCycles: stateScore.summary.republicanBaselineCycles,

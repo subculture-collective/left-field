@@ -4,6 +4,8 @@ Status: 2026-11-04. `state-primary-results-2026-v1` holds 9,550 contests from 49
 
 Update 2026-12-18: Arizona and Michigan are retained, both from Internet Archive captures read through Kvant's ISP exit. The layer now holds 10,025 contests from all 50 states and D.C. (137 sources). The ledger records 182 incumbent primary losses. The other rows below still carry their November 4 counts.
 
+Primaries held before 2026 are in a package of their own, `state-primary-results-2023-2025-v1` (New Jersey and Virginia, whose legislatures are elected in odd years). Only the state-legislative score reads it; the ledger never does. `src/rapid-acquisition/state-primary-results-earlier.ts` lists its adapters. New Jersey's lists print candidates' addresses, so their PDFs are pinned but not kept and the extracts have the addresses removed.
+
 How the layer works, and how to add a state, is in `docs/data/outcome-ledger.md`.
 
 ## Gaps
@@ -26,5 +28,5 @@ The runbook's residential network route for refusing publishers (a network names
 - **OK**: the race-level CSV export sits behind the results site's public app; the files were fetched once and placed at their paths.
 - **CT, AR**: unopposed nominations come from the state's election-night reporting site's ballot listing (candidate names and parties only; its vote counts are not read). **NY** uses the State Board's certification of the general-election ballot, through an archive capture.
 - **FL**: the candidate list was retained on November 4; the Division may later change statuses to Elected or Defeated, so the probe will report it changed.
-- **HI**: the certified summary was re-issued at the URL the earlier House artifact pinned; the statewide adapter retains the current bytes under its own id.
+- **HI**: the certified summary was re-issued at the URL the earlier House artifact pinned; the statewide adapter retains the current bytes under its own id. The notice of the drawing of lots in Senate 20 is retained beside it, and House 43's completed Republican primary is read from the certified general file.
 - **AL**: Districts 1, 2, 6 and 7 re-ran their nominations on August 11 under the new map. Those contests carry `special` so their ids do not collide with May's.

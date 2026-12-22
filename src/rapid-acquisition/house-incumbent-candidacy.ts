@@ -2,7 +2,6 @@ import { housePriorityBriefsV10 } from "@/lib/house-priority-index";
 
 import { readFecCandidateMaster, type FecCandidateMasterRow } from "./fec-candidate-master";
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
-import { readRefreshInputs, REFRESH_INPUTS } from "./refresh-inputs";
 import { byteCompare, hash } from "./shared";
 
 /**
@@ -20,6 +19,14 @@ import { byteCompare, hash } from "./shared";
  * office are not visible in federal filings and are left as "not_observed".
  */
 export type OpenSeatSignal = "incumbent_filed_for_senate_2026" | null;
+
+/**
+ * The FEC file these facts are read from: a fixed 2026 snapshot, not the one the refresh pointer names. The outcome
+ * ledger settles 2026 seats on them, and a file for the 2028 cycle does not carry them, so following the pointer
+ * would turn members who ran for the Senate in 2026 into unknown outcomes. The five 2026 snapshots retained from
+ * September 25 to December 11 all give the same rows.
+ */
+export const FEC_CANDIDATE_MASTER_2026 = { id: "fec-candidate-master-2026-20261211", snapshotDate: "2026-12-11" } as const;
 
 export interface HouseIncumbentCandidacyRow {
   readonly seatCycleId: string;
@@ -48,8 +55,7 @@ export const HOUSE_INCUMBENT_CANDIDACY = {
   id: "house-incumbent-candidacy-v1",
   path: "data/metadata/house-incumbent-candidacy-v1.json",
   url: "urn:dsa-seats:house-incumbent-candidacy:v1",
-  staticParentIds: ["congress-legislators-current-20260804", REFRESH_INPUTS.id],
-  parentIds: (root: string, lock: SourceLock): string[] => { const inputs = readRefreshInputs(root, lock); return [...HOUSE_INCUMBENT_CANDIDACY.staticParentIds, inputs.fecCandidateMasterId ?? fail("MASTER_POINTER_MISSING")]; },
+  parentIds: ["congress-legislators-current-20260804", FEC_CANDIDATE_MASTER_2026.id],
 } as const;
 
 type Legislator = { id?: { bioguide?: string; fec?: string[] }; name?: { first?: string; middle?: string; last?: string; nickname?: string; official_full?: string } };
@@ -73,9 +79,7 @@ export function senateFilingMatch(row: FecCandidateMasterRow, person: RosterIden
 }
 
 export function buildHouseIncumbentCandidacy(root = process.cwd(), lock: SourceLock = readSourceLock(root)): HouseIncumbentCandidacy {
-  const inputs = readRefreshInputs(root, lock);
-  const masterId = inputs.fecCandidateMasterId ?? fail("MASTER_POINTER_MISSING");
-  const master = readFecCandidateMaster(lock, masterId, root);
+  const master = readFecCandidateMaster(lock, FEC_CANDIDATE_MASTER_2026.id, root);
   const byId = new Map(master.map((row) => [row.candidateId, row]));
   const senate2026 = master.filter((row) => row.office === "S" && row.electionYear === 2026 && row.status === "C");
   const congress = JSON.parse(readRetainedSource(lock, "congress-legislators-current-20260804", root).bytes.toString("utf8")) as Legislator[];
@@ -100,8 +104,8 @@ export function buildHouseIncumbentCandidacy(root = process.cwd(), lock: SourceL
   const summary = { seats: 430 as const, houseStatutoryCandidates: rows.filter((row) => row.houseStatutoryCandidate2026).length, filedForSenate: rows.filter((row) => row.openSeatSignal !== null).length, noHouseRow: rows.filter((row) => row.houseCandidateIds.length === 0).length };
   const unsigned = {
     schema: "house-incumbent-candidacy-v1" as const, version: 1 as const,
-    methodology: { source: masterId, snapshotDate: inputs.snapshotDate, senateNameGate: "same_state_same_last_name_given_token_or_initial_or_unique_last_name" as const, retirementsAndStateOffice: "not_observed_in_federal_filings" as const, winnerInference: false as const },
-    sourceIds: HOUSE_INCUMBENT_CANDIDACY.parentIds(root, lock), rows, summary, rowSetSha256: hash("dsa-seats:house-incumbent-candidacy-row-set:v1", rows),
+    methodology: { source: FEC_CANDIDATE_MASTER_2026.id, snapshotDate: FEC_CANDIDATE_MASTER_2026.snapshotDate, senateNameGate: "same_state_same_last_name_given_token_or_initial_or_unique_last_name" as const, retirementsAndStateOffice: "not_observed_in_federal_filings" as const, winnerInference: false as const },
+    sourceIds: HOUSE_INCUMBENT_CANDIDACY.parentIds, rows, summary, rowSetSha256: hash("dsa-seats:house-incumbent-candidacy-row-set:v1", rows),
   };
   return { ...unsigned, packageSha256: hash("dsa-seats:house-incumbent-candidacy-package:v1", unsigned) };
 }

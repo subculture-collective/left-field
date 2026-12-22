@@ -122,6 +122,9 @@ describe("state-legislative general results", () => {
     expect(il31?.candidates.map((candidate) => [candidate.name.toUpperCase(), candidate.party, candidate.votes])).toEqual([["MARY EDLY-ALLEN", "Democratic", 52654], ["ASHLEY JENSEN", "Republican", 37880]]);
     // The largest write-in is House 103 in 2026: 1,420 votes against Carol Ammons.
     expect(value.contests.filter((contest) => contest.stateCode === "IL").flatMap((contest) => contest.candidates).filter((candidate) => candidate.writeIn).every((candidate) => candidate.rawParty === "" && candidate.votes < 1500)).toBe(true);
+    // The State Board of Elections' 2026 candidate guide elects every third Senate district (3, 6, ... 57) for two years; the rest take the chamber's four.
+    expect(value.contests.filter((contest) => contest.stateCode === "IL" && contest.termYears !== undefined).map((contest) => [contest.cycleYear, contest.chamber, Number(contest.district), contest.termYears]).sort((left, right) => Number(left[2]) - Number(right[2])))
+      .toEqual(Array.from({ length: 19 }, (_, index) => [2026, "upper", 3 * (index + 1), 2]));
     const wi1 = value.contests.find((contest) => contest.contestId === "wi:state-leg-general:2024:lower:1");
     expect(wi1).toMatchObject({ totalVotes: 38929, democraticVotes: 14801, republicanVotes: 24101, contested: true });
     expect(wi1?.candidates.filter((candidate) => candidate.writeIn).map((candidate) => [candidate.name, candidate.votes])).toEqual([["Scattering", 22], ["Milt Swagel", 5]]);
@@ -224,6 +227,11 @@ describe("state-legislative general results", () => {
     expect(value.contests.find((contest) => contest.contestId === "mn:state-leg-general:2024:upper:45")).toMatchObject({ electionKind: "special_general", democraticVotes: 29791, republicanVotes: 26969 });
     expect(votes("mn:state-leg-general:2024:lower:2a")).toEqual([["Bidal Duran Jr", "Republican", 11518], ["Reed Olson", "Democratic", 10667], ["Write-in", "Independent", 26]]);
     expect(votes("nd:state-leg-general:2024:lower:4a")).toEqual([["Lisa Finley-DeVille", "Democratic", 1627], ["Ronald Brugh", "Republican", 919], ["Write-in", "Independent", 15]]);
+    // North Dakota titles a contest for the rest of a term "Unexpired 2-Year Term"; every other contest takes the chamber's four years.
+    const shortTerms = value.contests.filter((contest) => contest.termYears !== undefined);
+    expect(shortTerms.every((contest) => contest.stateCode === "ND" && contest.termYears === 2)).toBe(true);
+    expect(shortTerms.filter((contest) => contest.cycleYear === 2026).map((contest) => [contest.chamber, contest.district, contest.position]).sort()).toEqual([["lower", "20", "unexpired"], ["lower", "26", "unexpired"], ["lower", "42", "unexpired"]]);
+    expect(value.contests.find((contest) => contest.contestId === "nd:state-leg-general:2024:lower:23:pos-unexpired")).toMatchObject({ termYears: 2 });
     // New Mexico House 57 takes the December 2024 automatic recount.
     expect(votes("nm:state-leg-general:2024:lower:57")).toEqual([["CATHERINE JEANETTE CULLEN", "Republican", 8373], ["MICHELLE ELEANOR SANDOVAL", "Democratic", 8240]]);
     expect(value.contests.find((contest) => contest.contestId === "sd:state-leg-general:2024:lower:15")).toMatchObject({ seats: 2, democraticVotes: 8915, republicanVotes: 8275 });

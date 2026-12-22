@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { blueBaselineScore } from "@/lib/seat-score";
-import { buildStateLegislativeScoreV01Projection, ownRaceBlueBaselineScore, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
+import { stateLegislativeRosterBeforeNewTerm } from "./roster-before-new-term";
+import { buildStateLegislativeScoreV01Projection, holderPrimaryShare, ownRaceBlueBaselineScore, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
+import type { StatePrimaryContest } from "./state-primary-results-2026";
 
 /** Seats matched to a baseline contest: ranked, or held back because that contest had no Democrat. */
 const matched = (row: { status: string }): boolean => row.status === "scored" || row.status === "no_democrat_in_baseline";
@@ -24,13 +26,13 @@ describe("state-legislative score v0.1", () => {
     const withStatus = (status: string) => value.rows.filter((row) => row.status === status).length;
     expect(value.summary).toMatchObject({
       seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: withStatus("no_contest_for_district"), noMajorPartyInContest: withStatus("no_major_party_in_contest"),
-      holderPartyNotScored: withStatus("holder_party_not_scored"), noDemocratInBaseline: withStatus("no_democrat_in_baseline"), holderLostPrimary: 0, partyMismatches: value.rows.filter((row) => row.partyMismatch).length,
+      holderPartyNotScored: withStatus("holder_party_not_scored"), noDemocratInBaseline: withStatus("no_democrat_in_baseline"), holderLostPrimary: 0, otherPartyWonBaseline: withStatus("other_party_won_baseline"), partyMismatches: value.rows.filter((row) => row.partyMismatch).length,
     });
     expect(value.summary.rosterPredatesContest ?? 0).toBe(withStatus("roster_predates_contest"));
     expect(value.summary.noContestForDistrict).toBeLessThan(400);
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
-    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary).toBe(value.summary.seats);
+    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary + value.summary.otherPartyWonBaseline).toBe(value.summary.seats);
     const ga = value.rows.filter((row) => row.stateCode === "GA");
     // Georgia's 2026 canvass is retained; holders who did not win it wait for the roster to seat their successors.
     expect(ga.every((row) => (matched(row) || row.status === "roster_predates_contest") && row.nextElectionYear === 2028 && row.baselineCycleYear === 2026)).toBe(true);
@@ -46,9 +48,8 @@ describe("state-legislative score v0.1", () => {
     expect(wiSenate.every((row) => (Number(row.district) % 2 === 0) === (row.baselineCycleYear === 2024))).toBe(true);
     expect(value.rows.filter((row) => row.stateCode === "IL").every((row) => matched(row) || row.status === "roster_predates_contest")).toBe(true);
     const waHouse = value.rows.filter((row) => row.stateCode === "WA" && row.chamber === "lower");
-    // Holders who did not win their 2026 position wait for the roster. In district 6 neither member ran in 2026, so
-    // neither position contest names them and both stay without a contest until the roster seats the winners.
-    expect(waHouse.every((row) => matched(row) || row.status === "roster_predates_contest" || (row.district === "6" && row.status === "no_contest_for_district"))).toBe(true);
+    // Holders who did not win their 2026 position wait for the roster.
+    expect(waHouse.every((row) => matched(row) || row.status === "roster_predates_contest")).toBe(true);
     const positions = new Map<string, string[]>();
     for (const row of waHouse.filter((row) => row.baselineContestId !== null)) positions.set(row.district, [...(positions.get(row.district) ?? []), row.baselineContestId!]);
     expect([...positions.values()].every((ids) => ids.length === 2 && new Set(ids).size === 2)).toBe(true);
@@ -89,6 +90,20 @@ describe("state-legislative score v0.1", () => {
     expect(other).toMatchObject({ status: "no_major_party_in_contest", score: null, route: null, drivers: [] });
   });
 
+  it("takes the next election from the contest's own term where it is shorter than the chamber's", () => {
+    const rows = buildStateLegislativeScoreV01Projection().rows, next = (stateCode: string, chamber: string, districts: readonly string[]) => rows.filter((row) => row.stateCode === stateCode && row.chamber === chamber && districts.includes(row.district) && row.baselineCycleYear === 2026).map((row) => [row.district, row.nextElectionYear, row.termYears]);
+    const everyThird = Array.from({ length: 19 }, (_, index) => String(3 * (index + 1)));
+    expect(next("IL", "upper", everyThird).sort((left, right) => Number(left[0]) - Number(right[0]))).toEqual(everyThird.map((district) => [district, 2028, 2]));
+    // One of the two seats in each North Dakota district; the other keeps its 2024 contest and also ends in 2028, after four years.
+    expect(next("ND", "lower", ["20", "26", "42"]).sort()).toEqual([["20", 2028, 2], ["26", 2028, 2], ["42", 2028, 2]]);
+    expect(next("NE", "unicameral", ["41"])).toEqual([["41", 2028, 2]]);
+    expect(rows.filter((row) => row.termYears === 2 && termYearsFor(row.stateCode, row.chamber) === 4)).toHaveLength(23);
+    // The same ballots' full terms, and a special general, are unchanged.
+    expect(next("IL", "upper", ["2", "36", "59"])).toEqual([["2", 2030, 4], ["36", 2028, 2], ["59", 2030, 4]]);
+    expect(next("NE", "unicameral", ["2"])).toEqual([["2", 2030, 4]]);
+    expect(rows.find((row) => row.stateCode === "CO" && row.chamber === "upper" && row.district === "17")).toMatchObject({ nextElectionYear: 2028, termYears: 4 });
+  });
+
   it("reads primary feasibility from the holder's 2026 Democratic primary in every state", () => {
     const value = buildStateLegislativeScoreV01Projection();
     const democrats = value.rows.filter((row) => row.status === "scored" && row.caucus === "Democratic");
@@ -104,6 +119,48 @@ describe("state-legislative score v0.1", () => {
     const withoutValue = democrats.filter((row) => ["all_party_primary", "multi_seat_primary", "holder_not_in_latest_primary"].includes(row.primaryEvidenceStatus));
     expect(withoutValue.length).toBeGreaterThan(250);
     expect(withoutValue.every((row) => row.primaryFeasibility === null)).toBe(true);
+  });
+
+  it("scores holders whose primary prints their name differently on that primary", () => {
+    const rows = buildStateLegislativeScoreV01Projection().rows, seat = (label: string) => rows.find((row) => row.seatLabel === label);
+    // All were unopposed. Without the match, the seat's blue baseline stood in for the primary and scored 78 to 86.
+    for (const [label, score] of [["IL House 5", 60.2], ["MA House 10th Suffolk", 59.3], ["PA House 49", 55.9], ["PA House 96", 54.9], ["PA House 127", 60.2], ["PA House 190", 60.2]] as const) {
+      expect(seat(label), label).toMatchObject({ status: "scored", primaryEvidenceStatus: "matched", primaryFeasibility: 0, score });
+    }
+  });
+
+  it("never reads a primary from before the seat's last general", () => {
+    const { rows } = buildStateLegislativeScoreV01Projection();
+    expect(rows.filter((row) => row.primaryEvidenceCycleYear !== null && row.baselineCycleYear !== null && row.primaryEvidenceCycleYear < row.baselineCycleYear)).toEqual([]);
+    // Delaware's Senate 6 was last elected in 2024; the 2022 primary the catalog holds was for the term before.
+    expect(rows.find((row) => row.seatLabel === "DE Senate 6")).toMatchObject({ status: "scored", baselineCycleYear: 2024, primaryEvidenceStatus: "no_contest_retained", primaryEvidenceContestId: null, primaryFeasibility: null });
+  });
+
+  it("cites the holder's own position where a district holds several all-party primaries", () => {
+    const contest = (position: string, name: string) => ({ system: "top_two", party: null, contestId: `wa:${position}`, position, candidates: [{ name, votes: 1, writeIn: false }] }) as unknown as StatePrimaryContest;
+    const contests = [contest("1", "Ann Able"), contest("2", "Bea Baker")];
+    expect(holderPrimaryShare(contests, { familyName: "Baker", givenName: "Bea" })).toEqual({ status: "all_party_primary", contestId: "wa:2", primaryFeasibility: null });
+    expect(holderPrimaryShare(contests, { familyName: "Cole", givenName: "Cy" })).toEqual({ status: "all_party_primary", contestId: null, primaryFeasibility: null });
+  });
+
+  it("reads New Jersey's and Virginia's latest primaries, held before 2026", () => {
+    const value = buildStateLegislativeScoreV01Projection();
+    const seat = (label: string) => value.rows.find((row) => row.seatLabel === label);
+    // One nominee per Senate district: Zwicker was unopposed in 2023, Creigh Deeds took 13,623 of 26,781.
+    expect(seat("NJ Senate 16")).toMatchObject({ primaryEvidenceStatus: "matched", primaryEvidenceContestId: "nj:primary:2023:state_upper:16:democratic:primary", primaryEvidenceCycleYear: 2023, primaryFeasibility: 0 });
+    expect(seat("VA Senate 11")).toMatchObject({ primaryEvidenceStatus: "matched", primaryEvidenceCycleYear: 2023, primaryFeasibility: 49.1 });
+    expect(seat("VA House 81")).toMatchObject({ primaryEvidenceStatus: "matched", primaryEvidenceCycleYear: 2025 });
+    // Senate District 35's holder ran in the 2025 primary for the rest of the term, not in 2023.
+    expect(seat("NJ Senate 35")).toMatchObject({ primaryEvidenceStatus: "matched", primaryEvidenceContestId: "nj:primary:2025:state_upper:35:democratic:primary:special", primaryEvidenceCycleYear: 2025 });
+    // Two Assembly nominees run together: the contest and its votes, never a holder's share.
+    const assembly = value.rows.filter((row) => row.stateCode === "NJ" && row.chamber === "lower" && row.caucus === "Democratic");
+    expect(assembly.length).toBeGreaterThan(50);
+    expect(assembly.every((row) => row.primaryEvidenceStatus === "multi_seat_primary" && row.primaryFeasibility === null && row.primaryEvidenceContest?.seats === 2)).toBe(true);
+    expect(seat("NJ House 15")?.primaryEvidenceContest).toEqual({ seats: 2, candidates: [{ name: "VERLINA REYNOLDS-JACKSON", votes: 20755 }, { name: "ANTHONY S. VERRELLI", votes: 17851 }] });
+    expect(value.rows.filter((row) => row.primaryEvidenceContest).every((row) => row.primaryEvidenceStatus === "multi_seat_primary")).toBe(true);
+    // A nomination made without a primary is not a 100% share.
+    expect(seat("VA Senate 34")).toMatchObject({ primaryEvidenceStatus: "nominated_without_primary", primaryEvidenceContestId: null, primaryEvidenceCycleYear: 2023, primaryFeasibility: null });
+    expect(value.rows.some((row) => ["NJ", "VA"].includes(row.stateCode) && row.caucus === "Democratic" && row.primaryEvidenceStatus === "no_catalog_for_state")).toBe(false);
   });
 
   it("does not rank a holder who lost the 2026 primary while the state's general is not retained", async () => {
@@ -125,6 +182,37 @@ describe("state-legislative score v0.1", () => {
     expect(value.summary.holderLostPrimary).toBe(lost.length);
     expect(lost.every((row) => row.caucus === "Democratic" && row.score === null && row.route === null)).toBe(true);
     expect(lost.map((row) => row.seatLabel)).toEqual(expect.arrayContaining(["NY House 38", "NY Senate 13"]));
+  });
+
+  it("does not score a holder on a single-seat race the other major party won", async () => {
+    const value = buildStateLegislativeScoreV01Projection(undefined, undefined, undefined, undefined, stateLegislativeRosterBeforeNewTerm());
+    // Mississippi's three changed hands in November 2025 specials that are not retained; Nevada's five members were elected in 2026.
+    expect(value.rows.filter((row) => row.status === "other_party_won_baseline").map((row) => row.seatLabel).sort()).toEqual(["MS House 22", "MS Senate 2", "MS Senate 45", "NV House 13", "NV House 2", "NV House 22", "NV House 35", "NV House 4"]);
+    expect(value.rows.find((row) => row.seatLabel === "MS House 22")).toMatchObject({ holderName: "Justin Crosby", caucus: "Democratic", score: null, route: null, ownRaceDemocraticMargin: -100, baselineContestId: "ms:state-leg-general:2023:lower:22", nextElectionYear: 2027 });
+    // Daniel Andrews is on the 2024 ballot, and lost it.
+    expect(value.rows.find((row) => row.seatLabel === "NV House 13")).toMatchObject({ holderName: "Dan Andrews", score: null, route: null, baselineContestId: "nv:state-leg-general:2024:lower:13", nextElectionYear: 2026 });
+
+    // The rule holds for either party, and leaves alone a holder who won the race under the other party's name.
+    const { readStateLegislativeGeneralResults } = await import("./state-legislative-general-results");
+    const { readSourceLock } = await import("./intake/source-lock");
+    const general = readStateLegislativeGeneralResults(), held = value.rows.filter((row) => row.stateCode === "VA" && row.chamber === "lower" && row.caucus === "Republican" && row.status === "scored" && row.holderBaselineParty !== null).slice(0, 2);
+    const changed = { ...general, contests: general.contests.map((contest) => {
+      const index = held.findIndex((row) => row.baselineContestId === contest.contestId);
+      if (index < 0) return contest;
+      return { ...contest, candidates: contest.candidates.map((candidate, place) => place > 0 ? candidate : { ...candidate, party: "Democratic" as const, rawParty: "Democratic", ...(index === 0 ? { name: "Someone Else" } : {}) }) };
+    }) };
+    const after = buildStateLegislativeScoreV01Projection(process.cwd(), readSourceLock(), changed, undefined, stateLegislativeRosterBeforeNewTerm()).rows;
+    expect(held.map((row) => after.find((other) => other.seatId === row.seatId)).map((row) => [row?.status, row?.partyMismatch])).toEqual([["other_party_won_baseline", false], ["scored", true]]);
+  });
+
+  it("reads a retained 2026 race for a holder who is in none of the district's contests", () => {
+    const rows = buildStateLegislativeScoreV01Projection(undefined, undefined, undefined, undefined, stateLegislativeRosterBeforeNewTerm()).rows, of = (label: string) => rows.filter((row) => row.seatLabel === label).map((row) => [row.holderName, row.status, row.baselineContestId]).sort();
+    // Both seats were on North Dakota House 23's 2026 ballot. Dennis Nehring won one of them against no Democrat; Nico Rios did not win.
+    expect(of("ND House 23")).toEqual([["Dennis Nehring", "no_democrat_in_baseline", "nd:state-leg-general:2026:lower:23"], ["Nico Rios", "roster_predates_contest", "nd:state-leg-general:2026:lower:23"]]);
+    // Washington House 6 elected two positions and neither member ran for one, so which position each held is not known.
+    expect(of("WA House 6")).toEqual([["Jenny Graham", "roster_predates_contest", null], ["Mike Volz", "roster_predates_contest", null]]);
+    // Anita Bonds was elected at large in 2022 and is not in the 2026 race for the same seats.
+    expect(of("DC Council At-Large").filter(([name]) => name === "Anita Bonds")).toEqual([["Anita Bonds", "roster_predates_contest", null]]);
   });
 
   it("keeps the own-race blue baseline rising past D+30 and equal to the shared curve up to D+27.5", () => {

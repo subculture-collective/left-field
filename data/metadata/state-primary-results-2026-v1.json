@@ -44,6 +44,8 @@
     "ga-2026-primary-total-votes-workbook",
     "ga-2026-primary-runoff-total-votes-workbook",
     "hi-2026-primary-certified-summary-txt",
+    "hi-2026-primary-senate-20-drawing-pdf",
+    "hi-2026-general-summary-txt",
     "ia-2026-primary-clarity-summary-zip",
     "id-2026-primary-ballot-items-json",
     "il-2026-primary-official-canvass-pdf",
@@ -332,13 +334,15 @@
       "stateCode": "HI",
       "system": "partisan",
       "sourceIds": [
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "hi-2026-primary-senate-20-drawing-pdf",
+        "hi-2026-general-summary-txt"
       ],
-      "contests": 112,
+      "contests": 113,
       "byOffice": {
         "us_house": 7,
         "governor": 3,
-        "state_lower": 85,
+        "state_lower": 86,
         "state_upper": 17
       }
     },
@@ -71009,6 +71013,39 @@
       "contestSha256": "4a8bad3ae63a7e84dcb6c16f4c0c4aec0634dfd2f8d1f0da57dce19778fdc7ba"
     },
     {
+      "contestId": "hi:primary:2026:state_lower:43:republican:runoff",
+      "stateCode": "HI",
+      "office": "state_lower",
+      "district": "43",
+      "position": null,
+      "system": "partisan",
+      "rawParty": "Republican",
+      "party": "Republican",
+      "stage": "runoff",
+      "special": false,
+      "electionDate": "2026-11-03",
+      "seats": 1,
+      "advance": 1,
+      "candidates": [
+        {
+          "name": "Kanani Souza",
+          "votes": 2591,
+          "writeIn": false
+        },
+        {
+          "name": "Sheila Medeiros",
+          "votes": 2488,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 5079,
+      "sourceMarkedWinners": null,
+      "unopposedWithoutCount": false,
+      "countStatus": "certified",
+      "sourceId": "hi-2026-general-summary-txt",
+      "contestSha256": "2bd120697f5e566f7d17326f9055dc0117dfee1566b400682058d4146952c6dd"
+    },
+    {
       "contestId": "hi:primary:2026:state_lower:44:democratic:primary",
       "stateCode": "HI",
       "office": "state_lower",
@@ -72006,11 +72043,14 @@
         }
       ],
       "totalVotes": 2757,
-      "sourceMarkedWinners": null,
+      "sourceMarkedWinners": [
+        "Bob Mcdermott"
+      ],
       "unopposedWithoutCount": false,
       "countStatus": "certified",
       "sourceId": "hi-2026-primary-certified-summary-txt",
-      "contestSha256": "a5a8465fadd8995b02483c357da42c35848ebc2b75ff511304d5b586985b2280"
+      "settledBySourceId": "hi-2026-primary-senate-20-drawing-pdf",
+      "contestSha256": "e6b919854a185307ff5a0c7f3818fdd16f91408bd5b35a6dafcbc19b20dac7fd"
     },
     {
       "contestId": "hi:primary:2026:state_upper:21:democratic:primary",
@@ -89579,19 +89619,19 @@
       "advance": 1,
       "candidates": [
         {
-          "name": "KIMBERLY NEELY",
+          "name": "KIMBERLY NEELY DuBUCLET",
           "votes": 12943,
           "writeIn": false
         }
       ],
       "totalVotes": 12943,
       "sourceMarkedWinners": [
-        "KIMBERLY NEELY"
+        "KIMBERLY NEELY DuBUCLET"
       ],
       "unopposedWithoutCount": false,
       "countStatus": "certified",
       "sourceId": "il-2026-primary-official-canvass-pdf",
-      "contestSha256": "0016403862b10bb08598e7691465be4ffe39b138c95249f499b1fcccaade52fd"
+      "contestSha256": "f6f54ff8b236f02ebe2998601d35875744c82dd3f1b762aed9f8758875cebb81"
     },
     {
       "contestId": "il:primary:2026:state_lower:60:dem:primary",
@@ -325095,16 +325135,16 @@
   ],
   "summary": {
     "states": 51,
-    "contests": 10025,
+    "contests": 10026,
     "byOffice": {
       "us_house": 828,
       "us_senate": 78,
       "governor": 76,
-      "state_lower": 7125,
+      "state_lower": 7126,
       "state_upper": 1879,
       "state_unicameral": 39
     }
   },
-  "rowSetSha256": "2c3c76b77f96a44c9d3cc7733fec828c56f3407aa1be5821c3724244cf80db94",
-  "packageSha256": "990d169958366bd2d3d35272da6bc6b854495fb56a177880273f8c22d0f6ef65"
+  "rowSetSha256": "d6c475fb52746ad9b5807dc66174a1dfd90146802cd91c47b5a07cdc15f5ead5",
+  "packageSha256": "ed2d9aa3442b70a320e7d5b2502882c627d8d8529928cf49d9033c22b0dd4633"
 }

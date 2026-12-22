@@ -1,105 +1,69 @@
 import { contestedClause } from "./election-years";
-import { readStateLegislativeScoreV01Projection, type StateLegislativeScoreV01Row } from "@/rapid-acquisition/state-legislative-score-v01";
-
-import { formatPartisanMargin, type PriorityDriver, type PublicPriorityBrief } from "./house-priority-index";
+import { formatPartisanMargin, type PublicPriorityBrief } from "./house-priority-index";
+import { stateLegislativeSeatSummaries, type StateLegislativeSeatSummary } from "./state-legislative-seat-record";
 
 /**
- * State-legislative briefs for the public index, read from the lock-verified
- * state-legislative projection. Only scored rows become briefs; unscored
- * seats stay in the roster views with their reason. `chamber` is
+ * State-legislative briefs for the public index, written from the seat
+ * records. Only scored seats become briefs; unscored seats keep their reason
+ * in the record. `chamber` is
  * "state_house" or "state_senate" (Nebraska's unicameral counts as a senate).
  */
-const chamberOf = (row: StateLegislativeScoreV01Row): "state_house" | "state_senate" => row.chamber === "lower" ? "state_house" : "state_senate";
-const chamberLabel = (row: StateLegislativeScoreV01Row): string => row.stateCode === "DC" ? "Council" : row.chamber === "lower" ? "state House" : row.chamber === "unicameral" ? "Legislature" : "state Senate";
+const chamberOf = (seat: StateLegislativeSeatSummary): "state_house" | "state_senate" => seat.chamber === "lower" ? "state_house" : "state_senate";
+const chamberLabel = (seat: StateLegislativeSeatSummary): string => seat.stateCode === "DC" ? "Council" : seat.chamber === "lower" ? "state House" : seat.chamber === "unicameral" ? "Legislature" : "state Senate";
 
 /** "a Democrat", "a Republican", or "a Democratic-Farmer-Labor member" for any other party name. */
 const partyMember = (party: string): string => party === "Democratic" ? "a Democrat" : party === "Republican" ? "a Republican" : `a ${party} member`;
 
-const unofficialBaseline = (row: StateLegislativeScoreV01Row): boolean => row.baselineResultStatus === "unofficial";
-
-function baselineSentence(row: StateLegislativeScoreV01Row): string {
-  const margin = formatPartisanMargin(row.ownRaceDemocraticMargin ?? 0);
-  const contest = row.baselineContested ? `the ${row.baselineCycleYear} general election for this seat` : `the ${row.baselineCycleYear} general election, which was uncontested`;
-  const multi = (row.baselineSeats ?? 1) > 1 ? ` The district elects ${row.baselineSeats} members, so party totals across all candidates are used.` : "";
-  return unofficialBaseline(row)
-    ? `${margin} comes from unofficial returns from ${contest}; the state has not certified its canvass, so the figure may change.${multi}`
-    : `The official state returns record ${margin} in ${contest}.${multi}`;
-}
-
-function drivers(row: StateLegislativeScoreV01Row): PriorityDriver[] {
-  const baseline = baselineSentence(row);
-  if (row.route === "democratic_incumbent_primary") {
-    const alone = "so the structural baseline is the own-race margin alone.";
-    const feasibility = row.primaryFeasibility === null
-      ? row.primaryEvidenceStatus === "no_catalog_for_state" ? `No retained Democratic primary covers this seat, ${alone}`
-        : row.primaryEvidenceStatus === "no_contest_retained" ? `The retained primary catalog has no contest for this seat, ${alone}`
-        : row.primaryEvidenceStatus === "all_party_primary" ? `The holder's ${row.primaryEvidenceCycleYear} primary put every party on one ballot, so it gives no Democratic primary share, ${alone}`
-        : row.primaryEvidenceStatus === "multi_seat_primary" ? `The holder's ${row.primaryEvidenceCycleYear} Democratic primary elected more than one member, so no single holder share applies, ${alone}`
-        : `The holder could not be matched to a named candidate in the latest retained Democratic primary, ${alone}`
-      : `In the ${row.primaryEvidenceCycleYear ?? "latest retained"} Democratic primary the holder took ${(100 - row.primaryFeasibility).toFixed(1)}% of named-candidate votes; feasibility is 100 minus that share.`;
-    return [
-      { key: "blue_baseline", label: "Blue baseline", score: row.blueBaseline, coverage: 1, inferred: false, explanation: `${baseline} The baseline is 0 at a 5-point Democratic margin, 90 at 27.5 points and 100 at 100 points, an uncontested race.` },
-      { key: "primary_feasibility", label: "Primary feasibility", score: row.primaryFeasibility, coverage: row.primaryFeasibility === null ? 0 : 1, inferred: false, explanation: feasibility },
-      { key: "incumbent_alignment_gap", label: "Incumbent alignment gap", score: null, coverage: 0, inferred: false, explanation: "The retained alignment trackers cover Congress only, so the weight is omitted." },
-      { key: "cash_vulnerability", label: "Cash vulnerability", score: null, coverage: 0, inferred: false, explanation: "State campaign-finance filings are not retained, so the weight is omitted." },
-    ];
-  }
-  return [
-    { key: "general_election_competitiveness", label: "General-election competitiveness", score: row.competitiveness, coverage: 1, inferred: false, explanation: `${baseline} A tied district begins at 100 and each Republican margin point subtracts four points.` },
-    { key: "cash_vulnerability", label: "Cash vulnerability", score: null, coverage: 0, inferred: false, explanation: "State campaign-finance filings are not retained, so the weight is omitted." },
-    { key: "local_context", label: "Local context", score: null, coverage: 0, inferred: false, explanation: "County-level local context is joined to House districts only, so the weight is omitted." },
-    { key: "state_primary_contestation", label: "State Democratic primary contestation", score: row.stateContestation, coverage: row.stateContestation === null ? 0 : 1, inferred: false, explanation: row.stateContestation === null ? "No retained state-legislative Democratic primary catalog records uncontested contests for this state, so the weight is omitted." : "Share of the state's latest retained state-legislative Democratic primaries that drew more than one named candidate, scaled so 40% contested equals 100." },
-  ];
-}
-
-export function stateLegislativePriorityBrief(row: StateLegislativeScoreV01Row): PublicPriorityBrief {
-  if (row.status !== "scored" || row.route === null || row.score === null || row.caucus === null || row.nextElectionYear === null) throw new Error(`STATE_LEG_BRIEF_UNSCORED:${row.seatId}`);
-  const margin = formatPartisanMargin(row.ownRaceDemocraticMargin ?? 0);
-  const democratic = row.route === "democratic_incumbent_primary";
-  const pct = Math.round((row.availableWeight ?? 0) * 100);
-  const uncontested = row.baselineContested === false ? Math.abs(row.ownRaceDemocraticMargin ?? 0) >= 100 ? " That race was uncontested, so the margin is the maximum." : " No more candidates ran than there were seats." : "";
-  const noDemocrat = row.noDemocratFiled ? ` The retained ${row.nextElectionYear} primaries list no Democratic candidate for this seat. A Democrat could still reach the ${row.nextElectionYear} general ballot by winning the primary as a write-in or through a nomination made after it.` : "";
-  const mismatch = row.partyMismatch ? ` The Open States roster lists ${row.holderName} as ${row.incumbentParty}, but the ${row.baselineCycleYear} returns show this holder on the ${row.holderBaselineParty} line: either a party switch since that election or a roster error.` : "";
+export function stateLegislativePriorityBrief(seat: StateLegislativeSeatSummary): PublicPriorityBrief {
+  const holder = seat.holder.value, next = seat.nextElection.value, general = seat.generalMargin.value, scored = seat.score.value;
+  if (!scored || !holder || !next || !general || holder.caucus === "Other") throw new Error(`STATE_LEG_BRIEF_UNSCORED:${seat.seatId}`);
+  const margin = formatPartisanMargin(general.democraticMargin);
+  const democratic = scored.route === "democratic_incumbent_primary";
+  const pct = Math.round(scored.availableWeight * 100);
+  const has = (key: string): boolean => scored.components.some((component) => component.key === key && component.value.value !== null);
+  const uncontested = general.contested ? "" : Math.abs(general.democraticMargin) >= 100 ? " That race was uncontested, so the margin is the maximum." : " No more candidates ran than there were seats.";
+  const noDemocrat = next.noDemocratFiled ? ` The retained ${next.year} primaries list no Democratic candidate for this seat. A Democrat could still reach the ${next.year} general ballot by winning the primary as a write-in or through a nomination made after it.` : "";
+  const mismatch = holder.ranAs ? ` The Open States roster lists ${holder.name} as ${holder.party}, but the ${general.year} returns show this holder on the ${holder.ranAs} line: either a party switch since that election or a roster error.` : "";
   return {
     rank: 0,
-    seatCycleId: row.seatId,
-    chamber: chamberOf(row),
-    nextElectionYear: row.nextElectionYear,
+    seatCycleId: seat.seatId,
+    chamber: chamberOf(seat),
+    nextElectionYear: next.year,
     openSeatSignal: null,
-    ...(row.noDemocratFiled ? { noDemocratFiled: true } : {}),
-    districtLabel: row.seatLabel,
-    stateCode: row.stateCode,
-    districtCode: `${row.chamber === "lower" ? "H" : "S"}${row.district}`,
-    incumbentName: row.holderName,
-    officialHouseName: row.holderName,
-    bioguideId: row.openStatesId,
+    ...(next.noDemocratFiled ? { noDemocratFiled: true } : {}),
+    districtLabel: seat.seatLabel,
+    stateCode: seat.stateCode,
+    districtCode: `${seat.chamber === "lower" ? "H" : "S"}${seat.district}`,
+    incumbentName: holder.name,
+    officialHouseName: holder.name,
+    bioguideId: holder.personId,
     birthYear: 0,
-    incumbentParty: row.caucus,
-    provisionalTargetScore: row.score,
-    baselineTargetScore: row.structuralBaseline ?? row.competitiveness ?? row.score,
-    formula: row.formula ?? "",
-    qualifyingRoute: row.route,
-    scoreDrivers: drivers(row),
-    presidentialDemocraticMargin2024: row.ownRaceDemocraticMargin ?? 0,
+    incumbentParty: holder.caucus,
+    provisionalTargetScore: scored.score,
+    baselineTargetScore: scored.baseline,
+    formula: scored.formula,
+    qualifyingRoute: scored.route,
+    scoreDrivers: scored.components.map(({ key, label, value, explanation }) => ({ key, label, score: value.value, coverage: value.value === null ? 0 : 1, inferred: false, explanation })),
+    presidentialDemocraticMargin2024: general.democraticMargin,
     incumbentCashOnHand: null,
     incumbentReceipts: null,
     incumbentDisbursements: null,
     financeCoverageThrough: null,
-    firstHouseServiceDate: row.baselineElectionDate ?? "",
-    cumulativeHouseServiceYears: row.termYears,
+    firstHouseServiceDate: general.electionDate,
+    cumulativeHouseServiceYears: next.termYears,
     districtChangeCount: 0,
-    serviceHistory: [{ stateCode: row.stateCode, district: row.district, start: row.baselineElectionDate ?? "", end: String(row.nextElectionYear), currentAtCutoff: true }],
+    serviceHistory: [{ stateCode: seat.stateCode, district: seat.district, start: general.electionDate, end: String(next.year), currentAtCutoff: true }],
     scoreSummary: democratic
-      ? `${row.seatLabel} scores ${row.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: the own-race ${margin} baseline${row.primaryFeasibility === null ? " alone" : " and retained primary evidence"}. No state finance or alignment evidence is retained.`
-      : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: own-race competitiveness${row.stateContestation === null ? "" : " and state-level Democratic primary contestation"}.${noDemocrat}`,
-    personSummary: `${row.holderName} holds ${row.stateCode} ${chamberLabel(row)} district ${row.district} as ${partyMember(row.incumbentParty)}. The Open States roster is the identity source; ${contestedClause("seat", row.nextElectionYear, true)} on a ${row.termYears}-year term.${mismatch}`,
-    districtSummary: `${baselineSentence(row)}${uncontested} The margin here is the seat's own race, not a presidential overlay; state campaign-finance filings are not retained.`,
-    limitations: `Own-race margin and, where retained, primary evidence and state contestation only.${democratic ? "" : " With no state finance or alignment evidence retained, the score ranks Republican-held seats by that margin."}${unofficialBaseline(row) ? " The baseline rests on unofficial returns and will be rebuilt from the certified canvass." : ""} Term lengths are chamber defaults and special elections are not modelled. This is a comparative research index, not a forecast or endorsement.`,
+      ? `${seat.seatLabel} scores ${scored.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: the own-race ${margin} baseline${has("primary_feasibility") ? " and retained primary evidence" : " alone"}. No state finance or alignment evidence is retained.`
+      : `${seat.seatLabel} enters through the Republican-held flip route at ${scored.score.toFixed(1)} with ${pct}% of the component weight available: own-race competitiveness${has("state_primary_contestation") ? " and state-level Democratic primary contestation" : ""}.${noDemocrat}`,
+    personSummary: `${holder.name} holds ${seat.stateCode} ${chamberLabel(seat)} district ${seat.district} as ${partyMember(holder.party)}. The Open States roster is the identity source; ${contestedClause("seat", next.year, true)} on a ${next.termYears}-year term.${mismatch}`,
+    districtSummary: `${general.statement}${uncontested} The margin here is the seat's own race, not a presidential overlay; state campaign-finance filings are not retained.`,
+    limitations: `Own-race margin and, where retained, primary evidence and state contestation only.${democratic ? "" : " With no state finance or alignment evidence retained, the score ranks Republican-held seats by that margin."}${general.unofficial ? " The baseline rests on unofficial returns and will be rebuilt from the certified canvass." : ""} Term lengths are chamber defaults unless the retained returns or state guide give a shorter one, and special elections are not modelled. This is a comparative research index, not a forecast or endorsement.`,
   };
 }
 
 let cache: PublicPriorityBrief[] | undefined;
 export function stateLegislativePriorityBriefs(): readonly PublicPriorityBrief[] {
-  if (!cache) cache = readStateLegislativeScoreV01Projection().rows.filter((row) => row.status === "scored").map(stateLegislativePriorityBrief);
+  if (!cache) cache = stateLegislativeSeatSummaries().filter((seat) => seat.score.value !== null).map(stateLegislativePriorityBrief);
   return cache;
 }

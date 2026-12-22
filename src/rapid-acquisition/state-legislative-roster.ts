@@ -1,3 +1,4 @@
+import { evidencePartyOf, type EvidenceParty } from "./evidence-party";
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { readRefreshInputs, REFRESH_INPUTS } from "./refresh-inputs";
 import { hash } from "./shared";
@@ -92,18 +93,18 @@ export const STATE_LEGISLATIVE_ROSTER = {
   parentIds: (root: string, lock: SourceLock): string[] => [REFRESH_INPUTS.id, STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, ...STATE_LEGISLATIVE_ROSTER.catalogIds, ...readRefreshInputs(root, lock).stateLegislativeRosterIds],
 } as const;
 
-/** Per-catalog reading rules: Democratic party labels, chamber spellings, district field, and whether candidates are listed. */
-const CATALOGS: Readonly<Record<string, { state: string; democraticLabels: readonly string[]; chambers: Readonly<Record<string, StateChamber>>; districtField: "district" | "districtCode"; candidates: "candidates" | "sourceObservations" }>> = {
-  "rapid-indiana-state-legislative-primary-results-v1": { state: "IN", democraticLabels: ["D"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-georgia-state-legislative-primary-results-v1": { state: "GA", democraticLabels: ["D"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-north-carolina-state-legislative-primary-results-v1": { state: "NC", democraticLabels: ["D"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-alabama-state-legislative-primary-results-v1": { state: "AL", democraticLabels: ["DEM"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-delaware-state-legislative-primary-results-v1": { state: "DE", democraticLabels: ["Democratic Party"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-hawaii-state-legislative-primary-results-v1": { state: "HI", democraticLabels: ["D"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-missouri-state-legislative-primary-results-v1": { state: "MO", democraticLabels: ["Democratic"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-kentucky-state-legislative-primary-results-v1": { state: "KY", democraticLabels: ["Democratic"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
-  "rapid-ohio-state-legislative-democratic-primary-results-v1": { state: "OH", democraticLabels: ["DEM"], chambers: { state_house: "lower", state_senate: "upper" }, districtField: "districtCode", candidates: "candidates" },
-  "rapid-tennessee-state-legislative-primary-results-v1": { state: "TN", democraticLabels: ["D"], chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "sourceObservations" },
+/** Per-catalog reading rules: chamber spellings, district field, and whether candidates are listed. */
+const CATALOGS: Readonly<Record<string, { state: string; chambers: Readonly<Record<string, StateChamber>>; districtField: "district" | "districtCode"; candidates: "candidates" | "sourceObservations" }>> = {
+  "rapid-indiana-state-legislative-primary-results-v1": { state: "IN", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-georgia-state-legislative-primary-results-v1": { state: "GA", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-north-carolina-state-legislative-primary-results-v1": { state: "NC", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-alabama-state-legislative-primary-results-v1": { state: "AL", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-delaware-state-legislative-primary-results-v1": { state: "DE", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-hawaii-state-legislative-primary-results-v1": { state: "HI", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-missouri-state-legislative-primary-results-v1": { state: "MO", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-kentucky-state-legislative-primary-results-v1": { state: "KY", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "candidates" },
+  "rapid-ohio-state-legislative-democratic-primary-results-v1": { state: "OH", chambers: { state_house: "lower", state_senate: "upper" }, districtField: "districtCode", candidates: "candidates" },
+  "rapid-tennessee-state-legislative-primary-results-v1": { state: "TN", chambers: { lower: "lower", upper: "upper" }, districtField: "district", candidates: "sourceObservations" },
 };
 
 const one = (value: number): number => Math.round(value * 10) / 10;
@@ -139,15 +140,18 @@ const partyOf = (value: string): RosterParty => {
   return "Other";
 };
 
-type Contest = { contestId: string; cycleYear: number; chamber: StateChamber; districtKey: string; candidates: { name: string; votes: number }[] };
+/** One primary from a state catalog, either party's. `sourceMarkedWinners` is null when the file marks none. */
+export type CatalogPrimary = { contestId: string; cycleYear: number; electionDate: string; stateCode: string; chamber: StateChamber; districtKey: string; party: EvidenceParty; candidates: { name: string; votes: number }[]; sourceMarkedWinners: string[] | null; certificationStatus: string | null; sourceIds: string[] };
 
-function catalogContests(lock: SourceLock, id: string, root: string): Contest[] {
+/** A catalog's Democratic and Republican primaries. Ohio's holds the Democratic side only. */
+export function readCatalogPrimaries(lock: SourceLock, id: string, root = process.cwd()): CatalogPrimary[] {
   const rules = CATALOGS[id] ?? fail(`CATALOG_RULES_MISSING:${id}`);
   const catalog = JSON.parse(readRetainedSource(lock, id, root).bytes.toString("utf8")) as { contests?: Record<string, unknown>[] };
   if (!Array.isArray(catalog.contests)) fail(`CATALOG_SHAPE:${id}`);
-  const contests: Contest[] = [];
+  const contests: CatalogPrimary[] = [];
   for (const contest of catalog.contests!) {
-    if (!rules.democraticLabels.includes(String(contest.rawParty))) continue;
+    const party = evidencePartyOf(String(contest.rawParty));
+    if (party === null) continue;
     const chamber = rules.chambers[String(contest.chamber)];
     if (!chamber) fail(`CATALOG_CHAMBER:${id}:${String(contest.chamber)}`);
     const list = (contest[rules.candidates] as Record<string, unknown>[] | undefined) ?? [];
@@ -155,18 +159,33 @@ function catalogContests(lock: SourceLock, id: string, root: string): Contest[] 
       .filter((row) => rules.candidates !== "sourceObservations" || row.entryKind === "source_named_candidate")
       .map((row) => ({ name: String(row.sourceName ?? row.candidateName ?? row.name ?? ""), votes: Number(row.votes ?? row.totalVotes ?? 0) }));
     if (candidates.some((row) => !Number.isSafeInteger(row.votes) || row.votes < 0)) fail(`CATALOG_VOTES:${id}`);
-    contests.push({ contestId: String(contest.contestId), cycleYear: Number(contest.cycleYear), chamber: chamber!, districtKey: districtKey(String(contest[rules.districtField] ?? "")), candidates });
+    const marked = list.filter((row) => row.sourceWinnerMarked === true).map((row) => String(row.sourceName));
+    contests.push({
+      contestId: String(contest.contestId), cycleYear: Number(contest.cycleYear), electionDate: String(contest.electionDate), stateCode: rules.state, chamber: chamber!, districtKey: districtKey(String(contest[rules.districtField] ?? "")), party, candidates,
+      sourceMarkedWinners: marked.length > 0 ? marked : null, certificationStatus: typeof contest.certificationStatus === "string" ? contest.certificationStatus : null, sourceIds: (contest.sourceLockIds as string[] | undefined) ?? [id],
+    });
   }
   return contests;
 }
 
-export function buildStateLegislativeRoster(root = process.cwd(), lock: SourceLock = readSourceLock(root)): StateLegislativeRoster {
-  const inputs = readRefreshInputs(root, lock);
+type RosterMember = Readonly<{ openStatesId: string; name: string; rawParty: string; district: string; chamber: StateChamber; givenName: string; familyName: string }>;
+
+/** Everyone one state's retained roster file lists, in file order. */
+export function readRosterMembers(lock: SourceLock, rosterId: string, root = process.cwd()): RosterMember[] {
+  const table = parseCsv(readRetainedSource(lock, rosterId, root).bytes.toString("utf8"));
+  const header = table[0] ?? fail(`ROSTER_EMPTY:${rosterId}`);
+  const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`ROSTER_COLUMN_MISSING:${rosterId}:${name}`); };
+  const idCol = column("id"), nameCol = column("name"), partyCol = column("current_party"), districtCol = column("current_district"), chamberCol = column("current_chamber"), givenCol = column("given_name"), familyCol = column("family_name");
+  return table.slice(1).map((cells) => ({ openStatesId: cells[idCol]!, name: cells[nameCol]!, rawParty: cells[partyCol]!, district: cells[districtCol]!, chamber: chamberOf(cells[chamberCol]!), givenName: cells[givenCol]!, familyName: cells[familyCol]! }));
+}
+
+export function buildStateLegislativeRoster(root = process.cwd(), lock: SourceLock = readSourceLock(root), inputs = readRefreshInputs(root, lock)): StateLegislativeRoster {
   readPinnedPackage<StateLegislativePrimaryContext>(lock, STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, "dsa-seats:rapid-state-legislative-primary-context-package:v1", root);
-  const latestByCatalog = new Map<string, Map<string, Contest>>();
+  const latestByCatalog = new Map<string, Map<string, CatalogPrimary>>();
   for (const id of STATE_LEGISLATIVE_ROSTER.catalogIds) {
-    const latest = new Map<string, Contest>();
-    for (const contest of catalogContests(lock, id, root)) {
+    const latest = new Map<string, CatalogPrimary>();
+    for (const contest of readCatalogPrimaries(lock, id, root)) {
+      if (contest.party !== "Democratic") continue;
       const key = `${contest.chamber}|${contest.districtKey}`, current = latest.get(key);
       if (!current || contest.cycleYear > current.cycleYear) latest.set(key, contest);
     }
@@ -179,11 +198,7 @@ export function buildStateLegislativeRoster(root = process.cwd(), lock: SourceLo
   for (const rosterId of inputs.stateLegislativeRosterIds) {
     const stateCode = (rosterId.match(/^openstates-people-([a-z]{2})-\d{8}$/)?.[1] ?? fail(`ROSTER_ID_INVALID:${rosterId}`)).toUpperCase();
     states.add(stateCode);
-    const table = parseCsv(readRetainedSource(lock, rosterId, root).bytes.toString("utf8"));
-    const header = table[0] ?? fail(`ROSTER_EMPTY:${rosterId}`);
-    const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`ROSTER_COLUMN_MISSING:${rosterId}:${name}`); };
-    const idCol = column("id"), nameCol = column("name"), partyCol = column("current_party"), districtCol = column("current_district"), chamberCol = column("current_chamber"), givenCol = column("given_name"), familyCol = column("family_name");
-    const members = table.slice(1).map((cells) => ({ openStatesId: cells[idCol]!, name: cells[nameCol]!, rawParty: cells[partyCol]!, district: cells[districtCol]!, chamber: chamberOf(cells[chamberCol]!), givenName: cells[givenCol]!, familyName: cells[familyCol]! }))
+    const members = readRosterMembers(lock, rosterId, root)
       .sort((left, right) => left.chamber.localeCompare(right.chamber) || districtKey(left.district).localeCompare(districtKey(right.district)) || left.familyName.localeCompare(right.familyName) || left.givenName.localeCompare(right.givenName) || left.openStatesId.localeCompare(right.openStatesId));
     const slots = new Map<string, number>();
     for (const member of members) {

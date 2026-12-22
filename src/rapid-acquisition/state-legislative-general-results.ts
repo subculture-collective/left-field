@@ -37,6 +37,8 @@ export interface StateGeneralContest {
   readonly cycleYear: number;
   readonly electionDate: string;
   readonly electionKind: "general" | "special_general";
+  /** Years this contest elected its winners for, present only when that is shorter than the chamber's regular term. */
+  readonly termYears?: number;
   /** Seats filled by this contest; margins for multi-member contests use party vote totals. */
   readonly seats: number;
   readonly candidates: readonly StateGeneralCandidate[];
@@ -94,6 +96,8 @@ export interface RawGeneralContest {
   readonly position?: string;
   readonly electionDate?: string;
   readonly electionKind?: "general" | "special_general";
+  /** Years the contest elects for, when a regular November contest elects for less than the chamber's term. */
+  readonly termYears?: number;
   readonly seats?: number;
   readonly candidates: readonly Readonly<{ name: string; rawParty: string; party?: RosterParty; votes: number; writeIn?: boolean }>[];
   /**
@@ -134,6 +138,11 @@ export interface StateGeneralSource {
    * pdftotext. The extract is retained beside the PDF with id `${id}-pdftotext-layout`.
    */
   readonly pdfLayoutExtract?: boolean;
+  /**
+   * For PDFs that print people's addresses: removes them from the extract. The PDF is then locked by URL, size and
+   * hash but not kept in the repository; only the extract this returns is.
+   */
+  readonly withoutAddresses?: (extract: string) => string;
   /**
    * For scanned PDFs with no text layer: parse a reviewed transcription retained beside the PDF instead, with id
    * `${id}-transcription`, pinned with the PDF as its parent. The transcription is made by hand or by OCR and
@@ -206,6 +215,7 @@ function normalize(raw: RawGeneralContest, source: StateGeneralSource, stateCode
     stateCode, chamber: raw.chamber, district, districtKey: districtKey(district), position: raw.position ?? null, cycleYear: source.cycleYear,
     electionDate: raw.electionDate ?? source.electionDate, electionKind: raw.electionKind ?? "general", seats: raw.seats ?? 1,
     candidates, totalVotes, democraticVotes, republicanVotes, democraticMarginPercentagePoints: margin, contested, sourceId: source.id,
+    ...(raw.termYears ? { termYears: raw.termYears } : {}),
     ...(raw.winners ? { winners: raw.winners } : {}),
     ...(source.resultStatus === "unofficial" ? { resultStatus: "unofficial" as const } : {}),
   };

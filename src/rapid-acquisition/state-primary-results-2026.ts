@@ -43,6 +43,8 @@ export interface RawPrimaryContest {
   readonly special?: boolean;
   readonly electionDate?: string;
   readonly seats?: number;
+  /** The companion source whose record settled a tie; the marked winner rests on it. */
+  readonly settledBySourceId?: string;
   /** Overrides the adapter's system for this contest, e.g. Nebraska's nonpartisan legislature in a partisan state. */
   readonly system?: PrimarySystem;
   /**
@@ -94,6 +96,7 @@ export interface StatePrimaryContest {
   readonly unopposedWithoutCount: boolean;
   readonly countStatus: CountStatus;
   readonly sourceId: string;
+  readonly settledBySourceId?: string;
   readonly contestSha256: string;
 }
 
@@ -162,13 +165,14 @@ export function normalizePrimaryContest(raw: RawPrimaryContest, source: StateGen
   const stage = raw.stage ?? "primary", special = raw.special ?? false, seats = raw.seats ?? 1;
   const partySlug = raw.rawParty === null ? "all" : raw.rawParty.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
   const unsigned = {
-    contestId: `${stateCode.toLowerCase()}:primary:2026:${raw.office}:${district === null ? "statewide" : district.replace(/ /g, "-")}${raw.position ? `:pos-${raw.position}` : ""}:${partySlug}:${stage}${special ? ":special" : ""}`,
+    contestId: `${stateCode.toLowerCase()}:primary:${source.cycleYear}:${raw.office}:${district === null ? "statewide" : district.replace(/ /g, "-")}${raw.position ? `:pos-${raw.position}` : ""}:${partySlug}:${stage}${special ? ":special" : ""}`,
     stateCode, office: raw.office, district, position: raw.position ?? null, system, rawParty: raw.rawParty, party: raw.rawParty === null ? null : evidencePartyOf(raw.rawParty),
     stage, special, electionDate: raw.electionDate ?? source.electionDate, seats, advance: system === "partisan" ? seats : ADVANCING[system],
     candidates, totalVotes: candidates.reduce((sum, candidate) => sum + candidate.votes, 0), sourceMarkedWinners: marked.length > 0 ? marked : null,
     unopposedWithoutCount: uncounted.length > 0, countStatus: source.resultStatus === "unofficial" ? "unofficial" as const : "certified" as const, sourceId: source.id,
+    ...(raw.settledBySourceId ? { settledBySourceId: raw.settledBySourceId } : {}),
   };
-  return { ...unsigned, contestSha256: hash("dsa-seats:state-primary-contest-2026:v1", unsigned) };
+  return { ...unsigned, contestSha256: hash(`dsa-seats:state-primary-contest-${source.cycleYear}:v1`, unsigned) };
 }
 
 /** Read and normalize one adapter's contests; `readBytes` returns a source's parsed bytes (from the lock, or from disk while an adapter is written). */
@@ -197,6 +201,8 @@ export function buildStatePrimaryResults2026(root = process.cwd(), lock: SourceL
   const codes = adapters.map((adapter) => adapter.stateCode);
   if (new Set(codes).size !== codes.length) fail("DUPLICATE_ADAPTER");
   for (const adapter of [...adapters].sort((left, right) => byteCompare(left.stateCode, right.stateCode))) {
+    // An earlier primary belongs to state-primary-results-earlier.ts; here it would count as a 2026 outcome.
+    if (adapter.sources.some((source) => source.cycleYear !== 2026)) fail(`CYCLE:${adapter.stateCode}`);
     const declared = new Set(adapter.sources.map((source) => source.id));
     const supersessions = adapter.sources.flatMap((source) => {
       if (source.supersedes === undefined) return [];

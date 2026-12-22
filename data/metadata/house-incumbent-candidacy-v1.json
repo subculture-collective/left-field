@@ -10,7 +10,6 @@
   },
   "sourceIds": [
     "congress-legislators-current-20260804",
-    "refresh-inputs-v1",
     "fec-candidate-master-2026-20261211"
   ],
   "rows": [
@@ -5752,5 +5751,5 @@
     "noHouseRow": 0
   },
   "rowSetSha256": "197c6530650edb878c7a43525802ed749aff5306639af5bf96dc989b65c335fc",
-  "packageSha256": "52d55d0e3ff07566984ad24bd34ac4b2165e085ad1200f7e2b593de9e551d991"
+  "packageSha256": "be273c338261cdf8ca6dd37ff80a2f4cb77c2059487d2d0a36d176b7833a06a1"
 }

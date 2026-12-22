@@ -22,7 +22,9 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * the old 9A and 9B have no current district. District 23's 2024 House
  * contest filled one of its two seats for an unexpired term; it is a
  * separate "unexpired" position so it does not replace the 2022 contest that
- * elected the other Representative.
+ * elected the other Representative. Every "Unexpired 2-Year Term" contest
+ * carries that term, so District 23's ended with 2026, when both its seats
+ * were on the ballot.
  *
  * 2026: the Secretary of State moved to a new results site (resultsnd.sos.nd.gov, linked from its election
  * results page as "General Election Official Results - November 3, 2026"); the old site still shows 2024. The
@@ -87,7 +89,7 @@ function parse(bytes: Buffer): RawGeneralContest[] {
     if (candidates.reduce((sum, candidate) => sum + candidate.votes, 0) !== votesOf(total[1]!)) fail(`TOTAL_MISMATCH:${title}`);
     // A single-seat unexpired House contest in a two-member district fills one seat; the other seat keeps its earlier contest.
     const partial = chamber === "lower" && unexpired && seats === 1 && /^\d+$/.test(district);
-    contests.push({ chamber, district, seats, ...(partial ? { position: "unexpired" } : {}), candidates });
+    contests.push({ chamber, district, seats, ...(partial ? { position: "unexpired" } : {}), ...(unexpired ? { termYears: 2 } : {}), candidates });
   }
   return contests;
 }
@@ -122,7 +124,7 @@ function parse2026(bytes: Buffer, readSource: (sourceId: string) => Buffer): Raw
     if (candidates.length === 0 || candidates.length !== Object.keys(contest.choices).length) fail(`CHOICE_COUNT:${title}`);
     if (candidates.reduce((sum, candidate) => sum + candidate.votes, 0) !== result.totalVotes) fail(`TOTAL_MISMATCH:${title}`);
     const partial = chamber === "lower" && unexpired && seats === 1 && /^\d+$/.test(district);
-    return [{ chamber, district, seats, ...(partial ? { position: "unexpired" } : {}), candidates }];
+    return [{ chamber, district, seats, ...(partial ? { position: "unexpired" } : {}), ...(unexpired ? { termYears: 2 } : {}), candidates }];
   });
   if (contests.length !== Object.keys(results.response.contests).length) fail("CONTEST_COUNT:2026");
   return contests;
