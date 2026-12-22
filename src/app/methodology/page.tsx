@@ -4,7 +4,6 @@ import Link from "next/link";
 import { loadMethodologyPage } from "@/ui/server-data";
 import { Shell, RouteState, fmtDate } from "@/components/presentational";
 import { housePriorityBriefsV11 } from "@/lib/house-priority-index";
-import { readHouseScoreV11ActiveProjection } from "@/rapid-acquisition/house-score-v11-active";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { loadOutcomeLedger } from "@/lib/outcome-ledger-view";
@@ -18,7 +17,8 @@ export default async function Methodology() {
   if (!result.ok) return <RouteState code={result.code} />;
   const { value: page } = result;
   const rows = housePriorityBriefsV11();
-  const openSeats = readHouseScoreV11ActiveProjection().summary;
+  const openSeats = rows.filter((row) => row.openSeatSignal !== null);
+  const democraticOpenSeats = openSeats.filter((row) => row.incumbentParty === "Democratic").length;
   const model = getDefaultPriorityRepository().getModelRelease();
   const democrats = rows.filter((row) => row.incumbentParty === "Democratic");
   const republicans = rows.filter((row) => row.incumbentParty === "Republican");
@@ -65,7 +65,7 @@ export default async function Methodology() {
       <p>House scores are built in layers. V0.10 replaces the incumbent&apos;s cash, receipts and disbursements with the FEC candidate summary snapshot and recalculates cash vulnerability. Where the snapshot has no principal-campaign row for an incumbent, the release figures stay.</p>
       <p>V0.11 treats a seat as open when the FEC candidate master records the incumbent as a 2026 Senate candidate. The departing incumbent&apos;s components are left out, so they are not read as weakness:</p>
       <div className="method-grid"><article><h3>Democratic-held open seat</h3><code>structural baseline</code><p>Incumbent alignment and cash are omitted.</p></article><article><h3>Republican-held open seat</h3><code>competitiveness, local context and state contestation</code><p>Cash is omitted. The rest are renormalized and scaled by the coverage multiplier above.</p></article></div>
-      <p>{openSeats.openSeats} seats are open under this rule: {openSeats.democraticOpenSeats} Democratic-held and {openSeats.republicanOpenSeats} Republican-held. The rule does not see retirements or runs for state office.</p>
+      <p>{openSeats.length} seats are open under this rule: {democraticOpenSeats} Democratic-held and {openSeats.length - democraticOpenSeats} Republican-held. The rule does not see retirements or runs for state office.</p>
     </section>
 
     <section className="record-section"><div className="section-heading-pair"><div><p className="eyebrow">COMPONENT DICTIONARY</p><h2>What every number represents</h2></div><p>Every component is expressed on a 0–100 scale. A high component always increases priority; it does not necessarily mean the underlying raw value is high.</p></div><div className="table-wrap component-dictionary" role="region" tabIndex={0} aria-label="Component dictionary. Scroll horizontally to view all columns."><table><thead><tr><th scope="col">Component</th><th scope="col">Evidence</th><th scope="col">What it measures</th></tr></thead><tbody>

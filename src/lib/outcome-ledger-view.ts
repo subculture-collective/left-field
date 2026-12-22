@@ -121,9 +121,11 @@ export interface CoverageRow {
 
 /** Seats and scored seats per chamber, with the unscored reasons the index recorded. */
 /** The two outcome artifacts as the lock pins them, for the sources page. */
+let sourcesCache: readonly Readonly<{ id: string; label: string; sha256: string; byteSize: number }>[] | undefined;
 export function ledgerSources(): readonly Readonly<{ id: string; label: string; sha256: string; byteSize: number }>[] {
+  if (sourcesCache) return sourcesCache;
   const lock = readSourceLock();
-  return [
+  sourcesCache = [
     { id: PRE_ELECTION_SNAPSHOT_2026.id, label: "Pre-election index, frozen 2026-11-03" },
     { id: STATE_PRIMARY_RESULTS_2026.id, label: "Official 2026 primary returns, one adapter per state" },
     { id: SEAT_OUTCOME_LEDGER.id, label: "Seat outcome ledger, rebuilt by each publish" },
@@ -131,6 +133,7 @@ export function ledgerSources(): readonly Readonly<{ id: string; label: string; 
     const entry = findSourceLockEntry(lock, artifact.id);
     return { ...artifact, sha256: entry?.sha256 ?? "not pinned", byteSize: entry?.byteSize ?? 0 };
   });
+  return sourcesCache;
 }
 
 export function coverageTable(ledger: SeatOutcomeLedger): CoverageRow[] {
