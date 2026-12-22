@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 import { loadProfilePage } from "@/ui/server-data";
 import { Shell, RouteState, Status, Lineage, fact, fmtDate, fmtMoney, fmtNumber, incumbencyLabel, partyLabel, words } from "@/components/presentational";
@@ -28,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SeatProfile({ params }: Props) {
   const result = await loadProfile((await params).id);
+  // No loading.tsx sits above this page, so notFound() can still set the status.
+  if (!result.ok && (result.code === "not_found" || result.code === "invalid_request")) notFound();
   if (!result.ok) return <RouteState code={result.code} />;
 
   const { value: page } = result;

@@ -28,9 +28,23 @@ test("shows empty, invalid, and missing-record states without server failures", 
   await navigate(page, "/browse?stateCode=ZZ");
   await expect(page.getByRole("heading", { name: "No records match these factual filters." })).toBeVisible();
   await navigate(page, "/browse?stateCode=not-a-state");
-  await expect(page.getByRole("heading", { name: "Request not available" })).toBeVisible();
-  await navigate(page, "/seats/seat_missing");
-  await expect(page.getByRole("heading", { name: "Seat not in this release" })).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("every record is shown");
+  await expect(page.locator(".browse-table caption")).toContainText("Showing 1–50 of");
+});
+
+test("answers 404 for unknown seats and briefs, with share images and security headers", async ({ page, request }) => {
+  for (const path of ["/seats/seat_missing", "/seats/nope", "/priorities/nope"]) expect((await request.get(path)).status(), path).toBe(404);
+  await navigate(page, "/about");
+  for (const path of ["/", "/browse", "/priorities", "/map", "/about", "/methodology", "/sources", "/outcomes", profilePath!]) {
+    const response = await request.get(path);
+    const headers = response.headers();
+    expect(headers["content-security-policy"], path).toContain("frame-ancestors 'none'");
+    expect(headers["x-content-type-options"], path).toBe("nosniff");
+    expect(headers["x-frame-options"], path).toBe("DENY");
+    expect(headers["referrer-policy"], path).toBe("no-referrer");
+    expect(headers["x-powered-by"], path).toBeUndefined();
+    expect((await response.text()).match(/property="og:image"/g), path).toHaveLength(1);
+  }
 });
 
 test("pages the browse table both ways and says which rows are shown", async ({ page }) => {
