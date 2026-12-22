@@ -38,6 +38,8 @@ export type PublicPriorityBrief = Readonly<{
   bioguideId: string;
   birthYear: number;
   incumbentParty: "Democratic" | "Republican";
+  /** Set when the holder is an independent; incumbentParty then names the party they caucus with. */
+  independent?: true;
   provisionalTargetScore: number;
   baselineTargetScore: number;
   formula: string;
@@ -178,7 +180,7 @@ function republicanBriefs(finance: Map<string, FinanceRow>): PublicPriorityBrief
       firstHouseServiceDate: serviceHistory[0]!.start, cumulativeHouseServiceYears, districtChangeCount, serviceHistory,
       scoreSummary: `${districtLabel} enters through the Republican-held fringe route at ${score.toFixed(1)}. The route is capped at 70 and combines 2024 general-election competitiveness${cashVulnerability === null ? "; incumbent finance is unavailable" : " with incumbent cash vulnerability"}.`,
       personSummary: `${officialHouseName} is the current Republican House member for ${districtLabel}. The retained congressional history records ${cumulativeHouseServiceYears.toFixed(1)} cumulative years of House service through the source cutoff.`,
-      districtSummary: `${districtLabel} recorded a ${marginLabel(margin)} presidential margin in 2024.${cash === null ? " Incumbent cash on hand is not reported in the release." : ` The incumbent reported $${Math.round(cash).toLocaleString("en-US")} cash on hand through ${financeRow.coverageThrough}.`} This route surfaces potentially competitive Republican-held districts without inventing Democratic-primary, AIPAC, or alignment evidence.`,
+      districtSummary: `${districtLabel} recorded a ${marginLabel(margin)} presidential margin in 2024. This route surfaces potentially competitive Republican-held districts without inventing Democratic-primary, AIPAC, or alignment evidence.`,
       limitations: "This is a structural fringe screen, not a forecast, endorsement, candidate-quality assessment, or claim that a Democratic challenger is present.",
     };
   });
@@ -210,7 +212,7 @@ export function housePriorityBriefsV03(): readonly PublicPriorityBrief[] {
         incumbentDisbursements: disbursements,
         financeCoverageThrough: financeRow.coverageThrough,
         scoreSummary: `${row.districtLabel} scores ${score.toFixed(1)} on the expanded model: ${row.qualifyingRoute === "aipac_supported_blue" ? "AIPAC-supported blue" : "deep-blue"} structure, incumbent alignment, and${cashVulnerability === null ? " no available" : " reported"} cash-on-hand evidence.`,
-        districtSummary: `${row.districtSummary}${cash === null ? " Incumbent cash on hand is not reported in the release." : ` The incumbent reported $${Math.round(cash).toLocaleString("en-US")} cash on hand through ${financeRow.coverageThrough}.`}`,
+        districtSummary: `${row.districtLabel} recorded a ${marginLabel(row.presidentialDemocraticMargin2024)} presidential margin in 2024.`,
       };
     });
     cacheV03 = [...democrats, ...republicanBriefs(finance)]
@@ -314,7 +316,7 @@ export function housePriorityBriefsV10(): readonly PublicPriorityBrief[] {
       }
       const cashExplanation = row.cashOnHand === null
         ? "The FEC candidate summary snapshot reports no cash-on-hand value, so finance is omitted and the available weights are renormalized."
-        : `The FEC candidate summary snapshot (${row.financeCoverageThrough}) reports $${Math.round(row.cashOnHand).toLocaleString("en-US")} cash on hand${row.previousCashOnHand === null ? "" : `, replacing the $${Math.round(row.previousCashOnHand).toLocaleString("en-US")} release aggregate`}. The inverse log scale is 100 at $50,000 or less and 0 at $5 million or more.`;
+        : `The FEC candidate summary snapshot (${row.financeCoverageThrough}) reports $${Math.round(row.cashOnHand).toLocaleString("en-US")} cash on hand. The inverse log scale is 100 at $50,000 or less and 0 at $5 million or more.`;
       const movement = row.movementFromV09 === 0 ? "leaving the score unchanged" : `moving the score ${row.movementFromV09 >= 0 ? "+" : ""}${row.movementFromV09.toFixed(1)} to ${row.activeScore.toFixed(1)}`;
       return {
         ...brief,

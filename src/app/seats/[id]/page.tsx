@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { loadProfilePage } from "@/ui/server-data";
 import { Shell, RouteState, Status, Lineage, fact, fmtDate, fmtMoney, fmtNumber, incumbencyLabel, partyLabel, words } from "@/components/presentational";
+import { formatPartisanMargin } from "@/lib/house-priority-index";
+import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import { holderPartyName } from "@/lib/priority-index-view";
 import { SeatMap } from "@/components/seat-map";
 import { ElectionAvailability } from "@/components/election-availability";
 import { FinanceAvailability } from "@/components/finance-availability";
@@ -26,6 +29,7 @@ export default async function SeatProfile({ params }: Props) {
   if (!result.ok) return <RouteState code={result.code} />;
 
   const { value: page } = result;
+  const brief = getDefaultPriorityRepository().getBrief((await params).id);
   const p = page.headlineFacts;
   const biography = page.biography;
 
@@ -38,7 +42,7 @@ export default async function SeatProfile({ params }: Props) {
       </div>
       <dl>
         <dt>Current holder</dt>
-        <dd>{page.identity.currentHolder ?? "No current holder recorded"}{page.identity.currentHolderParty ? ` · ${partyLabel(page.identity.currentHolderParty)}` : ""}</dd>
+        <dd>{page.identity.currentHolder ?? "No current holder recorded"}{page.identity.currentHolderParty ? ` · ${brief?.independent ? holderPartyName(brief) : partyLabel(page.identity.currentHolderParty)}` : ""}</dd>
         <dt>Occupancy</dt>
         <dd>{page.identity.occupancyStatus === "vacant" ? "Vacant" : words(page.identity.occupancyStatus)} as of {fmtDate(page.identity.occupancyAsOf)}</dd>
         <dt>Senate representation</dt>
@@ -51,7 +55,7 @@ export default async function SeatProfile({ params }: Props) {
     <section className="fact-grid" aria-label="Headline sourced facts">
       <article>
         <p className="eyebrow">2024 PRESIDENTIAL MARGIN</p>
-        <h2>{fact(p.presidentialMargin2024.value, x => `${x > 0 ? "+" : ""}${x.toFixed(1)} pp`)}</h2>
+        <h2>{fact(p.presidentialMargin2024.value, x => formatPartisanMargin(-x))}</h2>
         <Lineage status={p.presidentialMargin2024.status} asOf={p.presidentialMargin2024.asOf} methodology={p.presidentialMargin2024.methodology} inputs={p.presidentialMargin2024.inputSnapshotIds} />
       </article>
       <article>

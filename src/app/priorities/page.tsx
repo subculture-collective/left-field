@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Shell, fmtCount, fmtDate } from "@/components/presentational";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
-import { DEFAULT_MINIMUM_INPUTS, lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
+import { DEFAULT_MINIMUM_INPUTS, holderPartyName, lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/", "Election seat research", "Ranked research profiles for U.S. House and Senate seats, governorships, and state-legislative seats, with the evidence behind each score.");
@@ -202,7 +202,7 @@ export default async function Priorities({ searchParams }: Props) {
                       <Link href={`/priorities/${row.seatCycleId}`}>{row.officialHouseName}</Link>
                     </h2>
                     <p>
-                      {row.incumbentParty} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}{isStateChamber(row.chamber) ? " own race" : ""} ·{" "}
+                      {holderPartyName(row)} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}{isStateChamber(row.chamber) ? " own race" : ""} ·{" "}
                       {row.chamber === "governor" || isStateChamber(row.chamber) ? `${row.cumulativeHouseServiceYears.toFixed(1)}-year term` : `${row.cumulativeHouseServiceYears.toFixed(1)} years in ${row.chamber === "senate" ? "Senate" : "House"}`} · next election {row.nextElectionYear}
                     </p>
                   </div>

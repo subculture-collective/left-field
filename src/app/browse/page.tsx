@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { formatPartisanMargin } from "@/lib/house-priority-index";
+import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import { holderPartyName } from "@/lib/priority-index-view";
 import { loadBrowsePage } from "@/ui/server-data";
 import { Shell, RouteState, Status, fact, fmtDate, fmtMoney, incumbencyLabel, partyLabel, words } from "@/components/presentational";
 
@@ -8,18 +11,37 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/browse", "Browse seat records", "Factual House and Senate seat records for the active release, with source context and stated coverage.");
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-function nextPageHref(query: Record<string, string | number | undefined>, cursor: string) {
+const PAGE_SIZE = 50;
+
+/**
+ * Cursors only page forwards, so the address also carries the cursors of the pages before this one (`prev`, empty
+ * for the first page). Their count gives the row range.
+ */
+function pageHref(query: Record<string, string | number | undefined>, cursor: string | undefined, prev: readonly string[]) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) if (value !== undefined && value !== "") params.set(key, String(value));
-  params.set("cursor", cursor);
-  return `/browse?${params.toString()}`;
+  if (cursor) params.set("cursor", cursor);
+  for (const earlier of prev) params.append("prev", earlier);
+  return params.size ? `/browse?${params.toString()}` : "/browse";
+}
+
+function holderParty(seatCycleId: string, party: string) {
+  const brief = getDefaultPriorityRepository().getBrief(seatCycleId);
+  return brief?.independent ? holderPartyName(brief) : partyLabel(party);
 }
 
 export default async function Home({ searchParams }: Props) {
-  const result = await loadBrowsePage(await searchParams);
+  const { prev: earlier, ...query } = await searchParams;
+  const result = await loadBrowsePage(query);
   if (!result.ok) return <RouteState code={result.code} />;
   const { value: page } = result;
-  const nextHref = page.nextCursor ? nextPageHref(page.appliedQuery, page.nextCursor) : null;
+  const prev = [earlier ?? []].flat();
+  const cursor = typeof query.cursor === "string" && query.cursor ? query.cursor : undefined;
+  // A cursor without its trail (an address from before `prev`) has no known position.
+  const first = cursor && prev.length === 0 ? null : prev.length * PAGE_SIZE + 1;
+  const previousHref = prev.length > 0 ? pageHref(page.appliedQuery, prev.at(-1), prev.slice(0, -1)) : cursor ? pageHref(page.appliedQuery, undefined, []) : null;
+  const nextHref = page.nextCursor ? pageHref(page.appliedQuery, page.nextCursor, first === null ? [] : [...prev, cursor ?? ""]) : null;
+  const marginOrder = page.appliedQuery.sort === "presidential_margin_2024" ? `, ${page.appliedQuery.direction === "desc" ? "most Republican" : "most Democratic"} 2024 presidential margin first` : "";
   return <Shell release={page.release}><main id="content" className="page">
     <div className="section-head"><div><p className="eyebrow">FEDERAL SEAT RESEARCH / RELEASE LEDGER</p><h1>Browse the active record</h1><p className="lede">Factual seat records for this release, published with source context and stated coverage. Field availability varies by record.</p></div><aside className="disclosure">{page.disclosure.coverage}<br />{page.disclosure.rankings}<br />{page.disclosure.demographicFilters}</aside></div>
     <form className="filters" method="get">
@@ -35,8 +57,8 @@ export default async function Home({ searchParams }: Props) {
     </form>
     <p className="filter-note">Filters use recorded facts only. Ranked scores are in the Priority Index.</p>
     {page.rows.length === 0 ? <section className="empty"><h2>No records match these factual filters.</h2><Link prefetch={false} href="/browse">Clear filters</Link></section> : <>
-      <div className="table-wrap browse-table" role="region" tabIndex={0} aria-label="Browse seat records. Scroll horizontally to view all columns."><table><caption>Showing {page.rows.length} of {page.total} released seat records</caption><thead><tr><th>District / officeholder</th><th>Office</th><th>Election context</th><th>2024 presidential fact</th><th>FEC filing summary</th><th>Coverage</th></tr></thead><tbody>{page.rows.map((row) => <tr key={String(row.id)}><td><Link prefetch={false} className="record-link" href={`/seats/${row.id}`}>{row.label}</Link><strong>{row.incumbentName ?? "Vacant / no current holder recorded"}</strong><span>{row.incumbentParty ? partyLabel(row.incumbentParty) : "Party unavailable"} · {incumbencyLabel(row.incumbencyStatus)}</span></td><td><strong>{officeLabel(row.officeKind)}</strong><small>{words(row.chamber)} office</small></td><td>{row.electionYear}<span>{words(row.chamber)} record</span></td><td><strong>{fact(row.presidentialMargin2024.value, (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)} pp`)}</strong><Status>{row.presidentialMargin2024.status}</Status><small>As of {fmtDate(row.presidentialMargin2024.asOf)} · {words(row.presidentialMargin2024.methodology)}</small></td><td><strong>{row.cashOnHand.kind === "missing" ? `Unavailable — ${words(row.cashOnHand.reason)}` : row.cashOnHand.kind === "aggregate" ? `Aggregate — ${fmtMoney(row.cashOnHand.value)}` : fmtMoney(row.cashOnHand.value)}</strong><small>{row.cashOnHand.kind === "value" ? `Filed ${fmtDate(row.cashOnHand.filedAt)} · through ${fmtDate(row.cashOnHand.coverageThrough)}` : row.cashOnHand.kind === "aggregate" ? `Coverage through ${fmtDate(row.cashOnHand.coverageThrough)} · as of ${fmtDate(row.cashOnHand.asOf)}` : `As of ${fmtDate(row.cashOnHand.asOf)}`}</small></td><td>{row.coverageLabel}</td></tr>)}</tbody></table></div>
-      {nextHref && <nav className="pagination" aria-label="Browse records"><Link prefetch={false} className="button" href={nextHref}>Next 50 records <span aria-hidden="true">→</span></Link></nav>}
+      <div className="table-wrap browse-table" role="region" tabIndex={0} aria-label="Browse seat records. Scroll horizontally to view all columns."><table><caption>Showing {first === null ? page.rows.length : `${first}–${first + page.rows.length - 1}`} of {page.total} released seat records{marginOrder}</caption><thead><tr><th>District / officeholder</th><th>Office</th><th>Election context</th><th>2024 presidential fact</th><th>FEC filing summary</th><th>Coverage</th></tr></thead><tbody>{page.rows.map((row) => <tr key={String(row.id)}><td><Link prefetch={false} className="record-link" href={`/seats/${row.id}`}>{row.label}</Link><strong>{row.incumbentName ?? "Vacant / no current holder recorded"}</strong><span>{row.incumbentParty ? holderParty(String(row.id), row.incumbentParty) : "Party unavailable"}{row.incumbencyStatus === "unknown" ? "" : ` · ${incumbencyLabel(row.incumbencyStatus)}`}</span></td><td><strong>{officeLabel(row.officeKind)}</strong><small>{words(row.chamber)} office</small></td><td>{row.electionYear}<span>{words(row.chamber)} record</span></td><td><strong>{fact(row.presidentialMargin2024.value, (value) => formatPartisanMargin(-value))}</strong><Status>{row.presidentialMargin2024.status}</Status><small>As of {fmtDate(row.presidentialMargin2024.asOf)} · {words(row.presidentialMargin2024.methodology)}</small></td><td><strong>{row.cashOnHand.kind === "missing" ? `Unavailable — ${words(row.cashOnHand.reason)}` : row.cashOnHand.kind === "aggregate" ? `Aggregate — ${fmtMoney(row.cashOnHand.value)}` : fmtMoney(row.cashOnHand.value)}</strong><small>{row.cashOnHand.kind === "value" ? `Filed ${fmtDate(row.cashOnHand.filedAt)} · through ${fmtDate(row.cashOnHand.coverageThrough)}` : row.cashOnHand.kind === "aggregate" ? `Coverage through ${fmtDate(row.cashOnHand.coverageThrough)} · as of ${fmtDate(row.cashOnHand.asOf)}` : `As of ${fmtDate(row.cashOnHand.asOf)}`}</small></td><td>{row.coverageLabel}</td></tr>)}</tbody></table></div>
+      {(previousHref || nextHref) && <nav className="pagination" aria-label="Browse records">{previousHref && <Link prefetch={false} className="button" href={previousHref} rel="prev"><span aria-hidden="true">← </span>{prev.length > 0 ? "Previous 50 records" : "First records"}</Link>}<span />{nextHref && <Link prefetch={false} className="button" href={nextHref} rel="next">Next 50 records <span aria-hidden="true">→</span></Link>}</nav>}
     </>}
   </main></Shell>;
 }

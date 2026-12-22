@@ -38,6 +38,7 @@ export type MapSeat = Readonly<{
   key: string;
   incumbentName: string;
   incumbentParty: "Democratic" | "Republican";
+  independent?: true;
   score: number;
   /** Seats with the same displayed score share a rank, as on the seat brief. */
   rank: number;
@@ -76,7 +77,7 @@ export function seatKey(brief: PublicPriorityBrief): string {
 
 const toSeat = (brief: PublicPriorityBrief, rank: number): MapSeat => ({
   seatCycleId: brief.seatCycleId, chamber: brief.chamber, label: brief.districtLabel, stateCode: brief.stateCode, key: seatKey(brief),
-  incumbentName: brief.incumbentName, incumbentParty: brief.incumbentParty, score: brief.provisionalTargetScore, rank,
+  incumbentName: brief.incumbentName, incumbentParty: brief.incumbentParty, independent: brief.independent, score: brief.provisionalTargetScore, rank,
   route: brief.qualifyingRoute, nextElectionYear: brief.nextElectionYear, openSeatSignal: brief.openSeatSignal,
 });
 

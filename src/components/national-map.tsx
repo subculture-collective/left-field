@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import type { MapCandidate, MapFill, MapLayer, MapSeat, MapStateDetail, MapSummary } from "@/lib/national-map";
+import { holderPartyName } from "@/lib/priority-index-view";
 
 type Geometry = { width: number; height: number; states: { stateCode: string; name: string; path: string; bbox: [number, number, number, number] }[]; house: { stateCode: string; districtCode: string; path: string }[] };
 type LegislativeGeometry = { stateCode: string; upper: { name: string; key: string; path: string }[]; lower: { name: string; key: string; path: string }[] };
@@ -166,7 +167,7 @@ function StatePanel({ layer, stateName, detail, selected, onSelect, onClose, leg
     </div>}
     <details className="map-district-list" open={!selected}>
       <summary>{keys.length} {layer === "house" ? "districts" : "districts with scored seats"}</summary>
-      <ul>{keys.map((key) => { const held = seats.filter((seat) => seat.key === key); return <li key={key}><button type="button" aria-pressed={selected === key} onClick={() => onSelect(key)}><b>{layer === "house" ? districtName(key) : legislativeName(key) ?? held[0]!.label}</b><span>{held.map((seat) => `${seat.incumbentName} (${seat.incumbentParty[0]})`).join(", ")}</span></button></li>; })}</ul>
+      <ul>{keys.map((key) => { const held = seats.filter((seat) => seat.key === key); return <li key={key}><button type="button" aria-pressed={selected === key} onClick={() => onSelect(key)}><b>{layer === "house" ? districtName(key) : legislativeName(key) ?? held[0]!.label}</b><span>{held.map((seat) => `${seat.incumbentName} (${seat.independent ? "I" : seat.incumbentParty[0]})`).join(", ")}</span></button></li>; })}</ul>
     </details>
   </div>;
 }
@@ -176,7 +177,7 @@ const districtName = (key: string) => key.endsWith("-00") ? `${key.slice(0, 2)} 
 function SeatCard({ seat, cycle }: { seat: MapSeat; cycle: number }) {
   return <article className="map-seat">
     <div><Link prefetch={false} className="priority-seat" href={`/priorities/${encodeURIComponent(seat.seatCycleId)}`}>{seat.label}</Link><strong className="map-score" title="Provisional priority score">{seat.score.toFixed(1)}</strong></div>
-    <h3>{seat.incumbentName} <span className={`party-chip party-${seat.incumbentParty[0]}`}>{seat.incumbentParty}</span></h3>
+    <h3>{seat.incumbentName} <span className={`party-chip party-${seat.incumbentParty[0]}`}>{holderPartyName(seat)}</span></h3>
     <p>{ROUTES[seat.route]} · rank {seat.rank.toLocaleString("en-US")} · {seat.nextElectionYear === cycle ? `up in ${cycle}` : `next election ${seat.nextElectionYear}`}{seat.openSeatSignal ? " · incumbent has filed for the Senate" : ""}</p>
     <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.seatCycleId)}`}>Read the seat brief</Link>
   </article>;

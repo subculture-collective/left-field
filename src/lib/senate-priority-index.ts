@@ -52,6 +52,7 @@ export function senatePriorityBrief(row: SenateScoreV01Row): PublicPriorityBrief
     bioguideId: row.bioguideId,
     birthYear: row.birthYear ?? 0,
     incumbentParty: row.caucus,
+    ...(row.incumbentParty === "Independent" && { independent: true as const }),
     provisionalTargetScore: row.score,
     baselineTargetScore: row.structuralBaseline ?? row.competitiveness ?? row.score,
     formula: row.formula,
