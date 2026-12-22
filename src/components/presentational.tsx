@@ -180,6 +180,9 @@ export function Shell({
           <Link prefetch={false} href="/about">
             About
           </Link>
+          <Link prefetch={false} href="/about#paid-research">
+            Who can pay for research
+          </Link>
         </nav>
       </footer>
     </>
