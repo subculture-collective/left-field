@@ -356,8 +356,8 @@ export function congressRosterIdsSince2026(root: string, lock: SourceLock): stri
  * since a redrawn map can move them. One who has left since is found in the
  * Congress rosters retained before. State-legislative rosters carry no terms:
  * a frozen holder still listed there is null, and only a new name counts. In a
- * multi-member district the departed holders and the arrivals are paired in
- * holder-id order; a district with more departures than arrivals leaves the
+ * multi-member district the departed holders and the arrivals are paired within
+ * the same party first, then in holder-id order; a district with more departures than arrivals leaves the
  * rest null. The pairing carries a party, which is what the resolver reads.
  */
 export function readSuccessors(root = process.cwd(), lock: SourceLock = readSourceLock(root), snapshot: PreElectionSnapshot2026, rosters: SuccessorRosters = {}): ReadonlyMap<string, Successor | null> {

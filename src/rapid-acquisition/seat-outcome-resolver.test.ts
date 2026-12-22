@@ -82,6 +82,12 @@ describe("resolveOutcome", () => {
     expect(resolve({ successor: { ...successor, holderId: "C001068" } })).toMatchObject({ outcome: "incumbent_won", evidence: "roster_change", general: { status: "won", evidence: "roster_change" } });
   });
 
+  it("never says a nominee lost when someone from their own party now holds the seat", () => {
+    const successor: Successor = { holderId: "P000001", holderName: "Justin Pearson", party: "Democratic", sourceId: "congress-legislators-current-20270104" };
+    // A party's nominee cannot lose the general to the same party: the holder left another way, such as an appointment.
+    expect(resolve({ primaries: [primary()], successor })).toMatchObject({ outcome: "seat_changed_hands", evidence: "roster_change", primary: { status: "won" }, general: { status: "unknown", evidence: "none" }, successorParty: "Democratic" });
+  });
+
   it("records a holder the new term's roster names as re-elected, whatever came before, and names a new district", () => {
     const successor: Successor = { holderId: "C001068", holderName: "Steve Cohen", party: "Democratic", sourceId: "congress-legislators-current-20270104", newSeatLabel: "TN-05" };
     const won = { outcome: "incumbent_won", evidence: "roster_change", newSeatLabel: "TN-05", general: { status: "won", evidence: "roster_change" } };

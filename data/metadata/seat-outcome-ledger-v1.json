@@ -28,7 +28,7 @@
       "official_statewide_archive_retained_certification_instrument_not_retained"
     ],
     "holderMatch": "family_name_tokens_plus_given_name_first_token_or_any_token",
-    "successorPairing": "departed_and_arriving_holders_paired_in_id_order_within_district"
+    "successorPairing": "departed_and_arriving_holders_paired_same_party_first_then_in_id_order_within_district"
   },
   "rows": [
     {
@@ -165266,13 +165266,13 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "lost",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
-        "evidence": "roster_change"
+        "evidence": "none"
       },
       "successorParty": "Democratic",
-      "outcome": "incumbent_lost_general",
+      "outcome": "seat_changed_hands",
       "evidence": "roster_change",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -165280,7 +165280,7 @@
         "state-legislative-roster-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3fc8230fa27b6f3a30ec5491b88b42719278e20e7b22f37762f53288eaca3ede"
+      "rowSha256": "fc04f805889f3db67f3677a190a647c0b276f833672a66d9473a12e78b300d8f"
     },
     {
       "chamber": "state_house",
@@ -165384,13 +165384,13 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "lost",
+        "status": "unknown",
         "contestId": null,
         "countStatus": null,
-        "evidence": "roster_change"
+        "evidence": "none"
       },
       "successorParty": "Democratic",
-      "outcome": "incumbent_lost_general",
+      "outcome": "seat_changed_hands",
       "evidence": "roster_change",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
@@ -165398,7 +165398,7 @@
         "state-legislative-roster-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3abc3e8bc737d3fe8c08551c87562762ba13cddb6adff3f8fae3b22dfe8c0ee0"
+      "rowSha256": "ba106c587724ff9d71b183e53b72d202198110954fdbacd6494120549b48cd3b"
     },
     {
       "chamber": "state_house",
@@ -315472,11 +315472,11 @@
       "not_up_in_2026": 1306,
       "incumbent_ran_for_other_office": 15,
       "incumbent_lost_primary": 182,
-      "incumbent_lost_general": 475,
+      "incumbent_lost_general": 473,
       "incumbent_won": 4204,
       "open_seat_held": 842,
       "open_seat_flipped": 128,
-      "seat_changed_hands": 3,
+      "seat_changed_hands": 5,
       "unknown": 761
     },
     "byChamber": {
@@ -315517,11 +315517,11 @@
         "not_up_in_2026": 448,
         "incumbent_ran_for_other_office": 0,
         "incumbent_lost_primary": 124,
-        "incumbent_lost_general": 400,
+        "incumbent_lost_general": 398,
         "incumbent_won": 3399,
         "open_seat_held": 644,
         "open_seat_flipped": 97,
-        "seat_changed_hands": 2,
+        "seat_changed_hands": 4,
         "unknown": 248
       },
       "state_senate": {
@@ -315968,11 +315968,11 @@
           "not_up_in_2026": 35,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 7,
-          "incumbent_lost_general": 6,
+          "incumbent_lost_general": 4,
           "incumbent_won": 469,
           "open_seat_held": 102,
           "open_seat_flipped": 7,
-          "seat_changed_hands": 0,
+          "seat_changed_hands": 2,
           "unknown": 32
         }
       },
@@ -316094,11 +316094,11 @@
           "not_up_in_2026": 230,
           "incumbent_ran_for_other_office": 5,
           "incumbent_lost_primary": 35,
-          "incumbent_lost_general": 295,
+          "incumbent_lost_general": 294,
           "incumbent_won": 715,
           "open_seat_held": 122,
           "open_seat_flipped": 78,
-          "seat_changed_hands": 3,
+          "seat_changed_hands": 4,
           "unknown": 368
         }
       },
@@ -316122,11 +316122,11 @@
           "not_up_in_2026": 378,
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 58,
-          "incumbent_lost_general": 35,
+          "incumbent_lost_general": 34,
           "incumbent_won": 1082,
           "open_seat_held": 245,
           "open_seat_flipped": 15,
-          "seat_changed_hands": 0,
+          "seat_changed_hands": 1,
           "unknown": 38
         }
       }
@@ -316573,6 +316573,6 @@
       }
     ]
   },
-  "rowSetSha256": "3808499e439bf56629fc1eee792705e86782896f52786ae60fe7cec33037abde",
-  "packageSha256": "f2d7a3c8ca3b2abaa5d147d32bc4f465229928b340cedbdc01d162469eb27d2a"
+  "rowSetSha256": "1e0dea2a1060817c82f6851b55b92cd1b4b1f468c4916871e1cc270813993dc5",
+  "packageSha256": "3f8c0dbfd4d537b988b9389195d5d12f5cd13e7c1b14fa8d81b4ece8cce4dd24"
 }
