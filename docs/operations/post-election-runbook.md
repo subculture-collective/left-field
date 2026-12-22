@@ -22,7 +22,7 @@ Picked up without code changes:
 |---|---|---|
 | State-legislative returns | Each source is a hand-written entry with its contest count | Add 2026 sources state by state (below) |
 | House | v0.11 is frozen to the 119th Congress: it requires 218 Republicans and 430 seats, and sets `nextElectionYear` 2026 as a literal (`src/lib/house-priority-index.ts`) | Activate House v0.12, which scores the 120th Congress on the 2026 district lines, once the new House is seated. It is built and tested (`src/rapid-acquisition/house-score-v12.ts`, `src/lib/house-120-priority-index.ts`) but not registered, and its builder refuses any roster with a member whose term does not end on 2029-01-03. Steps: [Activating House v0.12](#activating-house-v012) |
-| FEC cycle | Stays on 2026 until moved | Run the refresh with `--cycle 2028` (or the workflow `cycle` input) once first-quarter 2027 reports are in, about April 20, 2027. The 2028 file is nearly empty before then and would drop cash from most seats, so v0.12 starts on the 2026 cycle. The open-seat signal in `house-incumbent-candidacy.ts` filters on `electionYear === 2026` and belongs to v0.11 only. |
+| FEC cycle | Stays on 2026 until moved | Run the refresh with `--cycle 2028` (or the workflow `cycle` input) once first-quarter 2027 reports are in, about April 20, 2027. The 2028 file is nearly empty before then and would drop cash from most seats, so v0.12 starts on the 2026 cycle. The 2026 candidacy evidence (`house-incumbent-candidacy.ts`) does not move with it. v0.11 reads it for open seats and the outcome ledger for members who ran for another office, so it stays pinned to `fec-candidate-master-2026-20261211`; a 2028 file would turn those 2026 outcomes into `unknown`. |
 | Senate and governor summaries | `upIn2026` counts seats by `nextElectionYear` | Re-label for 2028 when the cycle moves |
 
 ## Timeline
@@ -88,6 +88,8 @@ For each covered state:
 Status on 2026-12-18: 45 of 47 jurisdictions are in (release v1.27). Ohio and Nevada are still to add; what blocks each is in `docs/reviews/priority-index-release-v1.27-2026-12-18.md`.
 
 When the vote order does not settle who won (a runoff, or Alaska's ranked-choice tabulation), retain the report that does as a companion source with an expected count of 0, and set `winners` on the contest. The margin stays the November one; the outcome ledger follows `winners`. `state-general/alaska.ts` and `state-general/georgia.ts` are the examples.
+
+When a November contest elects for less than the chamber's regular term, set `termYears` on it, or the seat shows its next election too late. In 2026 that was 19 Illinois Senate districts, North Dakota House 20, 26 and 42 and Nebraska 41. North Dakota and Nebraska say so in the contest's own title; for Illinois the State Board of Elections' candidate guide lists the districts and is retained beside the canvass. A contest marked `special_general` needs nothing: its term already ends two years later. Look for a four-year district that was also on the ballot two years before.
 
 Adapter notes:
 

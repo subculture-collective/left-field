@@ -15,7 +15,8 @@
  *
  * The CLI is scripts/rapid/retain-state-returns.ts.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
@@ -55,10 +56,10 @@ async function download(source: StateGeneralSource, fetchImpl: typeof fetch): Pr
   return bytes;
 }
 
-async function retain(lock: SourceLock, source: StateGeneralSource, root: string, fetchImpl: typeof fetch, checkOnly: boolean, log: (line: string) => void): Promise<SourceLock> {
+async function retain(lock: SourceLock, source: StateGeneralSource, root: string, fetchImpl: typeof fetch, checkOnly: boolean, log: (line: string) => void, kind: string): Promise<SourceLock> {
   const existing = findSourceLockEntry(lock, source.id), path = join(root, source.path);
   const matchesPin = (bytes: Buffer): boolean => existing !== undefined && existing.sha256 === sha(bytes) && existing.byteSize === bytes.length;
-  const pin = (bytes: Buffer): SourceLock => existing ? lock : upsertSourceLockEntry(lock, derivedArtifactEntry({ id: source.id, url: pinnedUrl(source), retainedPath: source.path, bytes, kind: "official_state_returns", parentIds: [] }));
+  const pin = (bytes: Buffer): SourceLock => existing ? lock : upsertSourceLockEntry(lock, derivedArtifactEntry({ id: source.id, url: pinnedUrl(source), retainedPath: source.path, bytes, kind, parentIds: [] }));
   if (existsSync(path)) {
     const bytes = readFileSync(path);
     if (existing && !matchesPin(bytes)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${source.id}`);
@@ -75,15 +76,47 @@ async function retain(lock: SourceLock, source: StateGeneralSource, root: string
   return pin(bytes);
 }
 
+/**
+ * A PDF that prints addresses: pinned by URL, size and hash, read from a temporary file, never written to the
+ * repository. Only its extract without the addresses is retained.
+ */
+async function retainWithoutAddresses(lock: SourceLock, source: StateGeneralSource, root: string, fetchImpl: typeof fetch, checkOnly: boolean, log: (line: string) => void, kind: string): Promise<SourceLock> {
+  const path = join(root, pdfLayoutExtractPath(source.path)), id = pdfLayoutExtractId(source.id);
+  const pinned = findSourceLockEntry(lock, source.id), extract = findSourceLockEntry(lock, id);
+  if (existsSync(path) && pinned && extract) {
+    const bytes = readFileSync(path);
+    if (extract.sha256 !== sha(bytes) || extract.byteSize !== bytes.length) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${id}`);
+    log(`${id}: retained extract without addresses`);
+    return lock;
+  }
+  if (checkOnly) throw new Error(`STATE_RETURNS_MISSING:${id}`);
+  const pdf = await download(source, fetchImpl);
+  assertPdfHeader(pdf);
+  if (pinned && (pinned.sha256 !== sha(pdf) || pinned.byteSize !== pdf.length)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${source.id}`);
+  const directory = mkdtempSync(join(tmpdir(), "state-returns-"));
+  let bytes: Buffer;
+  try {
+    writeFileSync(join(directory, "source.pdf"), pdf);
+    bytes = Buffer.from(source.withoutAddresses!(extractPdfText(join(directory, "source.pdf"), "layout").toString("utf8")));
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+  if (extract && (extract.sha256 !== sha(bytes) || extract.byteSize !== bytes.length)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${id}`);
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, bytes);
+  log(`${id}: extracted ${bytes.length} bytes without addresses; ${source.id} pinned, not kept`);
+  if (!pinned) lock = upsertSourceLockEntry(lock, { ...derivedArtifactEntry({ id: source.id, url: pinnedUrl(source), retainedPath: source.path, bytes: pdf, kind, parentIds: [] }), retainedPath: null, retainedStatus: "nonretained" });
+  return extract ? lock : upsertSourceLockEntry(lock, derivedArtifactEntry({ id, url: `urn:dsa-seats:${PDF_EXTRACT_TAG.layout}-without-addresses:${source.id}`, retainedPath: pdfLayoutExtractPath(source.path), bytes, kind: "derived_extract", parentIds: [source.id] }));
+}
+
 /** What retention and probing read from an adapter: general-election and primary adapters both qualify. */
 export type ReturnsAdapter = Pick<StateGeneralAdapter, "stateCode" | "sources">;
 
-/** `downloadOnly` fetches missing files and leaves the lock untouched, so several adapters can be written at once and pinned together later. */
-export async function retainStateReturns(adapters: readonly ReturnsAdapter[], options: Readonly<{ checkOnly?: boolean; downloadOnly?: boolean }> = {}, runtime: StateReturnsRuntime = {}): Promise<SourceLock> {
+/** `downloadOnly` fetches missing files and leaves the lock untouched, so several adapters can be written at once and pinned together later. `kind` names what the files are in the lock, for sources that are not returns. */
+export async function retainStateReturns(adapters: readonly ReturnsAdapter[], options: Readonly<{ checkOnly?: boolean; downloadOnly?: boolean; kind?: string }> = {}, runtime: StateReturnsRuntime = {}): Promise<SourceLock> {
   const root = runtime.workingDirectory ?? process.cwd(), fetchImpl = runtime.fetch ?? fetch, log = runtime.log ?? (() => {}), checkOnly = options.checkOnly ?? false;
   let lock = readSourceLock(root);
   for (const adapter of adapters) for (const source of adapter.sources) {
-    lock = await retain(lock, source, root, fetchImpl, checkOnly, log);
+    if (source.withoutAddresses) { lock = await retainWithoutAddresses(lock, source, root, fetchImpl, checkOnly, log, options.kind ?? "official_state_returns"); continue; }
+    lock = await retain(lock, source, root, fetchImpl, checkOnly, log, options.kind ?? "official_state_returns");
     if (source.transcription) {
       // A reviewed transcription of a scanned PDF is written by hand, not generated, so it must already exist beside the PDF.
       assertPdfHeader(readFileSync(join(root, source.path)));

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FilingLine } from "@/components/filing-line";
 import { OutcomeLine } from "@/components/outcome-line";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { comingElectionYear, electionHeld } from "@/lib/election-years";
@@ -10,6 +11,7 @@ import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { lacksPrimaryEvidence, measuredInputs, priorityStandings } from "@/lib/priority-index-view";
+import { filingFor } from "@/rapid-acquisition/filing-deadlines";
 
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -76,6 +78,7 @@ export default async function PriorityBrief({ params }: Props) {
               <p className="outcome-line">This record is frozen on the member and district lines of the 119th Congress. The seat is next elected in {comingElectionYear(row)}.</p>
             )}
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
+            <FilingLine filing={filingFor(row.stateCode, row.chamber, row.nextElectionYear)} />
             <dl className="brief-facts">
               <dt>{row.chamber === "state_house" || row.chamber === "state_senate" ? "Own-race margin" : "2024 presidential margin"}</dt>
               <dd>{formatPartisanMargin(row.presidentialDemocraticMargin2024)}</dd>

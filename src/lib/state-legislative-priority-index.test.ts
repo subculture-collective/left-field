@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readStateLegislativeScoreV01Projection } from "@/rapid-acquisition/state-legislative-score-v01";
 
 import { stateLegislativePriorityBrief, stateLegislativePriorityBriefs } from "./state-legislative-priority-index";
+import { seatSummaryOf } from "./state-legislative-seat-record";
 
 describe("state-legislative priority briefs", () => {
   it("turns scored rows into briefs and skips unscored seats", () => {
@@ -18,9 +19,9 @@ describe("state-legislative priority briefs", () => {
 
   it("says when a baseline rests on unofficial returns", () => {
     const scored = readStateLegislativeScoreV01Projection().rows.find((row) => row.status === "scored" && row.baselineContested)!;
-    const certified = stateLegislativePriorityBrief(scored);
+    const certified = stateLegislativePriorityBrief(seatSummaryOf(scored, "roster"));
     expect(certified.districtSummary).not.toContain("unofficial");
-    const unofficial = stateLegislativePriorityBrief({ ...scored, baselineResultStatus: "unofficial" });
+    const unofficial = stateLegislativePriorityBrief(seatSummaryOf({ ...scored, baselineResultStatus: "unofficial" }, "roster"));
     expect(unofficial.districtSummary).toContain(`unofficial returns from the ${scored.baselineCycleYear} general election for this seat; the state has not certified`);
     expect(unofficial.scoreDrivers[0]?.explanation).toContain("unofficial returns");
     expect(unofficial.limitations).toContain("unofficial");
@@ -28,14 +29,24 @@ describe("state-legislative priority briefs", () => {
 
   it("names the holder's party as a person's party", () => {
     const scored = readStateLegislativeScoreV01Projection().rows.find((row) => row.status === "scored")!;
-    const summary = (incumbentParty: string) => stateLegislativePriorityBrief({ ...scored, incumbentParty }).personSummary;
+    const summary = (incumbentParty: string) => stateLegislativePriorityBrief(seatSummaryOf({ ...scored, incumbentParty }, "roster")).personSummary;
     expect(summary("Democratic")).toContain(" as a Democrat. ");
     expect(summary("Republican")).toContain(" as a Republican. ");
     expect(summary("Democratic-Farmer-Labor")).toContain(" as a Democratic-Farmer-Labor member. ");
   });
 
-  it("refuses an unscored row", () => {
+  it("shows a two-nominee primary's votes and says when a party nominated without a primary", () => {
+    const briefs = stateLegislativePriorityBriefs();
+    const primary = (label: string) => briefs.find((brief) => brief.districtLabel === label)?.scoreDrivers.find((driver) => driver.key === "primary_feasibility");
+    expect(primary("NJ House 15")).toMatchObject({ score: null, explanation: "The 2025 Democratic primary chose nominees for 2 seats together: VERLINA REYNOLDS-JACKSON 20,755 votes, ANTHONY S. VERRELLI 17,851 votes. No single holder share applies, so the structural baseline is the own-race margin alone." });
+    const uncounted = readStateLegislativeScoreV01Projection().rows.find((row) => row.status === "scored" && row.primaryEvidenceContest)!;
+    expect(stateLegislativePriorityBrief(seatSummaryOf({ ...uncounted, primaryEvidenceContest: { seats: 2, candidates: [{ name: "A. Nominee", votes: null }] } }, "roster")).scoreDrivers.find((driver) => driver.key === "primary_feasibility")?.explanation).toContain("2 seats together: A. Nominee unopposed, no count printed.");
+    expect(primary("VA Senate 34")).toMatchObject({ score: null, explanation: "Democrats chose their 2023 nominee for this seat without a state-run primary. There is no vote share to read, so the structural baseline is the own-race margin alone." });
+    expect(primary("VA Senate 11")?.explanation).toContain("In the 2023 Democratic primary the holder took 50.9%");
+  });
+
+  it("refuses an unscored seat", () => {
     const unscored = readStateLegislativeScoreV01Projection().rows.find((row) => row.status !== "scored")!;
-    expect(() => stateLegislativePriorityBrief(unscored)).toThrow("STATE_LEG_BRIEF_UNSCORED");
+    expect(() => stateLegislativePriorityBrief(seatSummaryOf(unscored, "roster"))).toThrow("STATE_LEG_BRIEF_UNSCORED");
   });
 });

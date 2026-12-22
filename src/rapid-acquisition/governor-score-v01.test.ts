@@ -16,7 +16,10 @@ describe("governor score v0.1", () => {
     expect(value.summary.seats).toBe(50);
     expect(value.summary.upIn2026).toBeLessThanOrEqual(36);
     expect(value.summary.democraticCaucus + value.summary.republicanCaucus).toBe(50);
-    expect(value.rows.find((row) => row.stateCode === "MN")).toMatchObject({ incumbentParty: "Democratic-Farmer-Labor", caucus: "Democratic" });
+    // Minnesota's Democrats run as the Democratic-Farmer-Labor Party and caucus with the national one.
+    const minnesota = value.rows.find((row) => row.stateCode === "MN")!;
+    expect(["Democratic-Farmer-Labor", "Republican"]).toContain(minnesota.incumbentParty);
+    expect(minnesota.caucus).toBe(minnesota.incumbentParty === "Republican" ? "Republican" : "Democratic");
     expect(value.rows.every((row) => row.drivers.every((driver) => driver.key !== "cash_vulnerability" || driver.score === null))).toBe(true);
     expect(readGovernorScoreV01Projection().packageSha256).toBe(value.packageSha256);
   });

@@ -5,10 +5,12 @@ import { describe, expect, it } from "vitest";
 
 import type { PreElectionSeatRow } from "./pre-election-snapshot-2026";
 import { buildPrimaryEvidenceIndex, primaryEvidenceForSeat, seatPrimaryKey, statePrimaryEntries } from "./seat-outcome-evidence";
-import type { StateGeneralSource } from "./state-legislative-general-results";
+import { pdfLayoutExtractPath, type StateGeneralSource } from "./state-legislative-general-results";
 import { ARIZONA_PRIMARY } from "./state-primary/arizona";
+import { HAWAII_PRIMARY } from "./state-primary/hawaii";
+import { ILLINOIS_PRIMARY } from "./state-primary/illinois";
 import { MICHIGAN_PRIMARY } from "./state-primary/michigan";
-import { buildStatePrimaryResults2026, houseDistrictOf, normalizePrimaryContest, readStatePrimaryResults2026, type RawPrimaryContest } from "./state-primary-results-2026";
+import { buildStatePrimaryResults2026, houseDistrictOf, normalizePrimaryContest, parseStatePrimaryAdapter, readStatePrimaryResults2026, type RawPrimaryContest } from "./state-primary-results-2026";
 
 const source: StateGeneralSource = { id: "xx-2026-primary", url: "https://example.test/primary.csv", path: "data/x.csv", cycleYear: 2026, electionDate: "2026-06-02", note: "" };
 const partisan = { stateCode: "XX", system: "partisan" as const };
@@ -84,6 +86,27 @@ describe("Arizona and Michigan 2026 primaries", () => {
     expect(contests.find((contest) => contest.office === "us_house" && contest.district === "3" && contest.rawParty === "Republican")?.candidates).toEqual([{ name: "Nicholas N Glenn", votes: 437 }]);
     for (const contest of contests) expect(contest.candidates.filter((candidate) => candidate.winner).length).toBeLessThanOrEqual(contest.seats!);
     expect(() => parseArizona(Buffer.from(arizona().toString("utf8").replace("us_house\t4\t", "us_house\t10\t")))).toThrow("ARIZONA_PRIMARY_DISTRICT");
+  });
+});
+
+describe("Hawaii 2026 primary", () => {
+  const contests = parseStatePrimaryAdapter(HAWAII_PRIMARY, (source) => readFileSync(join(process.cwd(), source.pdfLayoutExtract ? pdfLayoutExtractPath(source.path) : source.path)));
+  const find = (id: string) => contests.find((contest) => contest.contestId === `hi:primary:2026:${id}`);
+
+  it("reads the two tied Republican primaries with the records that settled them", () => {
+    // Senate 20 was drawn by lot; the office's notice names the winner.
+    expect(find("state_upper:20:republican:primary")).toMatchObject({ candidates: [{ name: "Bob Mcdermott", votes: 1212 }, { name: "Kurt Fevella", votes: 1212 }, { votes: 333 }], sourceMarkedWinners: ["Bob Mcdermott"] });
+    // House 43's drawing was set aside, and the vote on the November ballot decided it.
+    expect(find("state_lower:43:republican:primary")).toMatchObject({ candidates: [{ name: "Kanani Souza", votes: 842 }, { name: "Sheila Medeiros", votes: 842 }], sourceMarkedWinners: null });
+    expect(find("state_lower:43:republican:runoff")).toMatchObject({ candidates: [{ name: "Kanani Souza", votes: 2591 }, { name: "Sheila Medeiros", votes: 2488 }], electionDate: "2026-11-03", sourceId: "hi-2026-general-summary-txt" });
+  });
+});
+
+describe("Illinois 2026 primary", () => {
+  it("keeps a surname that wraps onto the next line of the canvass, lowercase letters and all", () => {
+    const canvass = readFileSync(join(process.cwd(), "data/source/rapid/state-primary/il/2026GPOfficialVote-layout.txt"));
+    const contests = ILLINOIS_PRIMARY.parse(canvass, ILLINOIS_PRIMARY.sources[0]!, () => canvass);
+    expect(contests.find((contest) => contest.office === "state_lower" && contest.district === "5" && contest.rawParty?.startsWith("D"))?.candidates).toEqual([{ name: "KIMBERLY NEELY DuBUCLET", votes: 12943, winner: true }]);
   });
 });
 

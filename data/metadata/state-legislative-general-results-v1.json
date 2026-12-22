@@ -97,6 +97,7 @@
     "id-2024-general-raw-races-workbook",
     "id-2026-general-ballot-items-json",
     "il-2026-general-vote-totals-pdf",
+    "il-2026-candidates-guide-pdf",
     "il-2024-general-vote-totals-txt",
     "il-2022-general-vote-totals-txt",
     "in-2026-general-all-office-results-csv",
@@ -457,6 +458,7 @@
       "stateCode": "IL",
       "sourceIds": [
         "il-2026-general-vote-totals-pdf",
+        "il-2026-candidates-guide-pdf",
         "il-2024-general-vote-totals-txt",
         "il-2022-general-vote-totals-txt"
       ],
@@ -129557,7 +129559,8 @@
       "democraticMarginPercentagePoints": 99.8,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "0293398ccdcbcf1042557241bc09aaf6a7e11f5b48715fba7783d02539d49a87"
+      "termYears": 2,
+      "contestSha256": "9cf04036a61d88937466e4ea5a625d8c2724276e10eac65b05405115dcabde07"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:14",
@@ -129627,7 +129630,8 @@
       "democraticMarginPercentagePoints": 100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "2c364528ebf5dcf4cc070e1638be930d08e8e94cd3a64663d5df0e0fd76854fa"
+      "termYears": 2,
+      "contestSha256": "7fa7f57033532ae0698c13fdd288d4fe33354d4aed02e45450b7f4ec85de5bed"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:17",
@@ -129697,7 +129701,8 @@
       "democraticMarginPercentagePoints": 35.3,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "22e0dab6e3611baf8dc0f039ad2752ef1ee1ae16338f96920510a2581c2ae5ed"
+      "termYears": 2,
+      "contestSha256": "ec121cce20861f77adeb7bb75a4fba6c9ee66b384792935652721f193951c161"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:2",
@@ -129788,7 +129793,8 @@
       "democraticMarginPercentagePoints": 33.5,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "2b5d1de9baa6bb56214a5f844767f6e65069c078cf1138147e359c6ea05a8a1d"
+      "termYears": 2,
+      "contestSha256": "2ab51731a4bad542c690b94d8f6028c3f0607cc2adc9bb3d3cc2f7cca56d0a10"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:23",
@@ -129858,7 +129864,8 @@
       "democraticMarginPercentagePoints": 9.8,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "22e38d238e851ea2ca3af8feba77108feeaab3770f360ebc089da42b29958662"
+      "termYears": 2,
+      "contestSha256": "fdcc3dcd7b7cbc48638fa5813341b420c298d0402e810e22f0c652aebd039c9b"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:26",
@@ -129928,7 +129935,8 @@
       "democraticMarginPercentagePoints": 33.9,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "10b06e1f8d2d33c0a11939d60c2dabdb25ce77517afa7d6dcb8b2755ae63e7bf"
+      "termYears": 2,
+      "contestSha256": "0633e755e44e114452c2c47cee81c3b6a622da482cbb7dea536d8d9593fd88f7"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:29",
@@ -129991,7 +129999,8 @@
       "democraticMarginPercentagePoints": 100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "161f4c7b2d0e055cfc202b1e3fed8747b8d71ea94b999272aff221945c62efcf"
+      "termYears": 2,
+      "contestSha256": "cf4a5abe55ea32ef7c465f1d178f7755adb8a86431a5c1736a8371d7c723f9ab"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:30",
@@ -130019,7 +130028,8 @@
       "democraticMarginPercentagePoints": 100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "08e667d317644b425a1b16944d363b426a301232b10f29154d570bd607ffc609"
+      "termYears": 2,
+      "contestSha256": "c3854fca0f94896f1a274a326133c6b43b276fc7c757d9bdcaefa0305c3c033c"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:32",
@@ -130089,7 +130099,8 @@
       "democraticMarginPercentagePoints": 16.5,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "dbfd3690719d66642280cf4647c27d46d3b9470e1232dfd3c14680fef1d6bdfb"
+      "termYears": 2,
+      "contestSha256": "1e6aedad0b75b2d6c2b7619c0a9eec9df13ce51c46fbe8c6f8863c5cdb6315de"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:35",
@@ -130159,7 +130170,8 @@
       "democraticMarginPercentagePoints": 20.5,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "d138d64144f476aeadf838e90700acc478fc5a28bf08c9b9b1fdd8d46672d45a"
+      "termYears": 2,
+      "contestSha256": "817123b58f8524fedd0a3692c3305899e61026b08882df10d199f01bc5d5dc26"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:38",
@@ -130222,7 +130234,8 @@
       "democraticMarginPercentagePoints": 100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "abc9743e4c55ede52873cf1e64f892db5daeac895758bcc0da626bf0c1773d1e"
+      "termYears": 2,
+      "contestSha256": "894b42ee50972035274a06a92b445aedbdeff453ef3f9fee67262f672816d5b2"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:41",
@@ -130285,7 +130298,8 @@
       "democraticMarginPercentagePoints": 37.9,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "8641dd4d9e95105d0daadb8033b9a59ea684e538923e657cef1ab5c178386094"
+      "termYears": 2,
+      "contestSha256": "c840af85caf5b2a399924964d66165fbba9bb8e0c8b4b59c55274ad0ccf9f12f"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:44",
@@ -130348,7 +130362,8 @@
       "democraticMarginPercentagePoints": -19.9,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "c1f67f30c62ae6141bf22b63afd21b0f5f391e8f972ee5ce94ee4693f9407c24"
+      "termYears": 2,
+      "contestSha256": "897749473f1987b0f3ed09ecc43ad17b224f5d5c408c71585e78a580c74e0c6c"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:47",
@@ -130411,7 +130426,8 @@
       "democraticMarginPercentagePoints": 17.8,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "0f6a034eafc85d03236e50e63213ea874bdafeecc8ee6c0cb003f8c8a156daf1"
+      "termYears": 2,
+      "contestSha256": "471622f292f6fbb55218d9340b80f457d2a98e7d2a30e5524f79ec8b3c0e3ee7"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:5",
@@ -130495,7 +130511,8 @@
       "democraticMarginPercentagePoints": -100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "fb472fc9d0013be9af820e72390e0d5ca2fbf1f4b1dbfea03c9f8ac623135a4f"
+      "termYears": 2,
+      "contestSha256": "a5a6e483688bd37bda32c4032eb4fa71d61798ccdc01d2e7d682de8f70462726"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:53",
@@ -130551,7 +130568,8 @@
       "democraticMarginPercentagePoints": -100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "6aee24455c3a9ef8b4e28d8ce64bc2085e639a4b5b075e79a750318d243b8cab"
+      "termYears": 2,
+      "contestSha256": "b0a67e22dd0b668d0073e73205c707b9214d6f86c19d0c48b80006cbee3f4234"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:56",
@@ -130621,7 +130639,8 @@
       "democraticMarginPercentagePoints": 20.2,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "59d5045a6689d81a5d5b8e84beed44417c3fe2cc946eed8a33aa31f77c4296fa"
+      "termYears": 2,
+      "contestSha256": "76fc5a000abdffbd38b32414b44f8465c1803f8c7abf05516413301e58039938"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:59",
@@ -130684,7 +130703,8 @@
       "democraticMarginPercentagePoints": 100,
       "contested": false,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "49a16d686315a5ef5e2e926a541ad909bf0a32fc47465f4ecccc1431ed0b4cee"
+      "termYears": 2,
+      "contestSha256": "d278bc04b3134504462b68a17871bbdd86503c16648c75026c811415fc93a138"
     },
     {
       "contestId": "il:state-leg-general:2026:upper:8",
@@ -130761,7 +130781,8 @@
       "democraticMarginPercentagePoints": 62.7,
       "contested": true,
       "sourceId": "il-2026-general-vote-totals-pdf",
-      "contestSha256": "2e5da79684fddc821d89b6bcc2079d002d106dce49d9c609d7d95b86773f57a6"
+      "termYears": 2,
+      "contestSha256": "5473ecc1e5a6d12630c26336256f4f152306c38d003dfecb5e38a5a69d32e867"
     },
     {
       "contestId": "in:state-leg-general:2022:lower:1",
@@ -270537,7 +270558,8 @@
       "democraticMarginPercentagePoints": 19.2,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "ea974ec7b19dfdcef9e09bf1c7f004cb97436982f37ba0d0ba24d45e489817a6"
+      "termYears": 2,
+      "contestSha256": "dd0d41ae2e7cdac55297daa5e9dad433ea24512c86d924bc72a336fd772360cc"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:11",
@@ -270838,7 +270860,8 @@
       "democraticMarginPercentagePoints": -58.6,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "099d178d20caa0dcd1e63e512cafe1c82a720dbb8d5733d24e7b9676262dc3f3"
+      "termYears": 2,
+      "contestSha256": "4b522da8269a40ef0c2051ad5722fba15df66c5f236f9e3256d98537b90c440a"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:21",
@@ -270978,7 +271001,8 @@
       "democraticMarginPercentagePoints": -51.7,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "26a81f8e437d69d3e25da6e9e5c3010a7bc4a5c4dcb63deef7ca6b9dcac89afb"
+      "termYears": 2,
+      "contestSha256": "66a51a16a6413b38dfc55f4df61465f7d109668872bfecf5c22aa29cb8ec3e9a"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:25",
@@ -271069,7 +271093,8 @@
       "democraticMarginPercentagePoints": -99,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "c0150687c2e7d238bdf390a1f2a4bb4672a200964517b0922a2df6cabae069f1"
+      "termYears": 2,
+      "contestSha256": "ad6769673322664a62d56e791027a67bdf2a6d7b3c55601ac8018a00e2cddc5f"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:27",
@@ -271174,7 +271199,8 @@
       "democraticMarginPercentagePoints": -65.4,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "eee338c016151aaccbbfd9af544653276f72f758c871d21062e1f819eed4b924"
+      "termYears": 2,
+      "contestSha256": "35a16f128fda3dd9fdc81f91245ffcf99830b7ac11188e5ad0f4ecf059c719b5"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:29",
@@ -271461,7 +271487,8 @@
       "democraticMarginPercentagePoints": -99.3,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "9a00d6de423e0748de3c4f8cd27dce6efc7cc63542cb7ac2eb129055e50a486a"
+      "termYears": 2,
+      "contestSha256": "d655183df3a88cb6f05f8229b899416d80d107a29e1063e8519f30560b4df83d"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:37",
@@ -271706,7 +271733,8 @@
       "democraticMarginPercentagePoints": 51.4,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "1bf7ed2d013b7944026b230ecbed50889c1ed8ac0a829584f7be3bdfbe999ac3"
+      "termYears": 2,
+      "contestSha256": "a407ce75fe28028b50f6f18090e24e2aac0bbd941a0c12f6875cc681473a554c"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:45",
@@ -271832,7 +271860,8 @@
       "democraticMarginPercentagePoints": 38.3,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "e59d4d5e3fd43da91cb26dfdb45f357e414bc5f2c4393b915b1e54d3099eccc3"
+      "termYears": 2,
+      "contestSha256": "495bb5ce1c0ca8751c12f29f7735dae2246ef935990a847a5e7c535964cf0ca7"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:4b",
@@ -271867,7 +271896,8 @@
       "democraticMarginPercentagePoints": -98.7,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "8dfb2a148124021221be63aae1a32f1b01d89dbc0da39954a94c3b8784c84e86"
+      "termYears": 2,
+      "contestSha256": "1e38b28febf090b46e9d5374f63f528a048ca6fae331fb50a20e4d6275019765"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:5",
@@ -271993,7 +272023,8 @@
       "democraticMarginPercentagePoints": -98.8,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "4c116fa3ebca9a57816af32bf54e16cda9c3cd51a769229902ad860d3a9fb1c9"
+      "termYears": 2,
+      "contestSha256": "f4056be81bf07109eb7302615653f4f7c7e360fe548d1b41ea9e10197b5a2b3d"
     },
     {
       "contestId": "nd:state-leg-general:2022:lower:9a",
@@ -272154,7 +272185,8 @@
       "democraticMarginPercentagePoints": 1.6,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "5440629e715217e2547350d54cd7f15ecda9b46a80ff8a489715945998718860"
+      "termYears": 2,
+      "contestSha256": "fa40a5407f479f75a9a4654dc033fda17af39adac21db22ac661255c43af950d"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:11",
@@ -272385,7 +272417,8 @@
       "democraticMarginPercentagePoints": -42.4,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "21bde68c4c7a104c928922e7f47f0fd994ed6504fd92372133182bcf9724fcf6"
+      "termYears": 2,
+      "contestSha256": "ace61494b705de18e2597b6291c9c2d8df2c55f93e79201eab215fdeaf12977f"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:21",
@@ -272539,7 +272572,8 @@
       "democraticMarginPercentagePoints": -99,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "bc83b89b548dcde31a66d6e8bd3372803f71227b9bd1a35bc2c9c068efc2e105"
+      "termYears": 2,
+      "contestSha256": "258fe1f9e61e7e9d3f58bbc1f9f7a407cf02c938999015f0ccb33af792f0415b"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:27",
@@ -272616,7 +272650,8 @@
       "democraticMarginPercentagePoints": -97.6,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "2f27b17fa8833d1b1cfb74aac03faad73ec3f169ad4bc96b543645bcf7b2968b"
+      "termYears": 2,
+      "contestSha256": "6df307b61444e31d77c61f7b70e41905466b396978b0d3a8039adb62941f2de2"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:29",
@@ -272840,7 +272875,8 @@
       "democraticMarginPercentagePoints": -98.6,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "61cde3b961fdf175f42f6049af8bbbb316eb4c4e964dbae54ce19de4055ea5eb"
+      "termYears": 2,
+      "contestSha256": "cebc94954aa9fba8898d30bda47a2908a6a4c0103b7e5fa81733819bdf8b30a0"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:37",
@@ -273036,7 +273072,8 @@
       "democraticMarginPercentagePoints": 24.7,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "f84de1226021fee2bb10ea2fe847f36c2db7047617caa26e4038ee0b5bfd4e27"
+      "termYears": 2,
+      "contestSha256": "e4667dd803f7ea1b389d6cae7c8df76c1b8ca6ea6b5cb18f1fcc31d6e9cd1e70"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:45",
@@ -273183,7 +273220,8 @@
       "democraticMarginPercentagePoints": -79.3,
       "contested": true,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "d5f9f3c1486c1ac1c062b4f1a2dc30c70d803687fe4dee0235cfdd659a84a938"
+      "termYears": 2,
+      "contestSha256": "70d7de51f66bcdbefaf90b93d765a832f2959565dc0ad7e70181f242a26db3b9"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:7",
@@ -273253,7 +273291,8 @@
       "democraticMarginPercentagePoints": -97.1,
       "contested": false,
       "sourceId": "nd-2022-general-legislative-results-html",
-      "contestSha256": "6c99cd895c3cc0082207d1779260b416ec26fe06e0cb07f20be2ab661da1b2af"
+      "termYears": 2,
+      "contestSha256": "2db02433811e8c5d022408f3aa6d380173ac143aacac691e847b8861c076c786"
     },
     {
       "contestId": "nd:state-leg-general:2022:upper:9",
@@ -273484,7 +273523,8 @@
       "democraticMarginPercentagePoints": -99.1,
       "contested": false,
       "sourceId": "nd-2024-general-legislative-results-html",
-      "contestSha256": "607e2710feeb2509165591a4ad780f488264b787ee58fcc1536330dacb08aca9"
+      "termYears": 2,
+      "contestSha256": "2f215efd309caa94d8a4cf08f39a81a066b98f80acf613f3b10d6fdfd3eb57aa"
     },
     {
       "contestId": "nd:state-leg-general:2024:lower:16",
@@ -273785,7 +273825,8 @@
       "democraticMarginPercentagePoints": -67.9,
       "contested": true,
       "sourceId": "nd-2024-general-legislative-results-html",
-      "contestSha256": "b38468458cdbee7928c90209c4bac88ba56ee679bd50ebd06071d115661fab20"
+      "termYears": 2,
+      "contestSha256": "28e6783189477a374555f65adf41def1b45604dd7634fe11264881a4e9646845"
     },
     {
       "contestId": "nd:state-leg-general:2024:lower:24",
@@ -274583,7 +274624,8 @@
       "democraticMarginPercentagePoints": 13.3,
       "contested": true,
       "sourceId": "nd-2024-general-legislative-results-html",
-      "contestSha256": "7a4c590f90f986e8bf35eb13601cf5859c0a2047001009df3a4c7d91fd63874d"
+      "termYears": 2,
+      "contestSha256": "c61af9dceed1643719283e858050f768cf21037a1048743528b53f1e29d7d602"
     },
     {
       "contestId": "nd:state-leg-general:2024:upper:10",
@@ -274744,7 +274786,8 @@
       "democraticMarginPercentagePoints": -98.5,
       "contested": false,
       "sourceId": "nd-2024-general-legislative-results-html",
-      "contestSha256": "7c28861df090fc70f454b889e0891c4f9de37806cc706ef139c0980151d79c52"
+      "termYears": 2,
+      "contestSha256": "158cae3ce4a9f429e566a3794b2da4951fb7b830cbfeab0bbc8b0705ca34322b"
     },
     {
       "contestId": "nd:state-leg-general:2024:upper:16",
@@ -275563,7 +275606,8 @@
       "democraticMarginPercentagePoints": 22.8,
       "contested": true,
       "sourceId": "nd-2024-general-legislative-results-html",
-      "contestSha256": "29e2336f15a5112549355e79b0bdfa057e8c3be578c60dbcb04a8833f9fce696"
+      "termYears": 2,
+      "contestSha256": "b254cff40a883aa65d4a6a61252314f3f28340085d827d2a6326428f4d060f35"
     },
     {
       "contestId": "nd:state-leg-general:2026:lower:1",
@@ -275913,7 +275957,8 @@
       "democraticMarginPercentagePoints": -34.1,
       "contested": true,
       "sourceId": "nd-2026-general-contest-results-json",
-      "contestSha256": "99579f445d50020d4839ac943eda624a40edea76653c98a8376b3ca5e53cb1f2"
+      "termYears": 2,
+      "contestSha256": "0edb149cf189e724761593b666a8d07957c10a08be932555aa8fdb54023d505d"
     },
     {
       "contestId": "nd:state-leg-general:2026:lower:21",
@@ -276081,7 +276126,8 @@
       "democraticMarginPercentagePoints": -98.6,
       "contested": false,
       "sourceId": "nd-2026-general-contest-results-json",
-      "contestSha256": "d0b6c176132e1f4cf779cc968e85ba3ee035b23bfa3735b67c8c1519c865cda5"
+      "termYears": 2,
+      "contestSha256": "9c03d78e8e9379288ea34f1054f191d273049950d0bb77e9ff43b307d232521a"
     },
     {
       "contestId": "nd:state-leg-general:2026:lower:27",
@@ -276606,7 +276652,8 @@
       "democraticMarginPercentagePoints": 9.3,
       "contested": true,
       "sourceId": "nd-2026-general-contest-results-json",
-      "contestSha256": "b6b152082c2e8b6002fd1dbc75439625ab89b87d59a4875ce75029c09e784068"
+      "termYears": 2,
+      "contestSha256": "f595fc812927fef88e1bb5846b84ba936b97267fbb835c7089afd325b314b009"
     },
     {
       "contestId": "nd:state-leg-general:2026:lower:43",
@@ -278328,7 +278375,8 @@
       "democraticMarginPercentagePoints": null,
       "contested": true,
       "sourceId": "ne-2022-general-canvass-pdf",
-      "contestSha256": "7b4762defffa15f043d2a4a22e57daeb56d69a535c4db3361957de61a388371c"
+      "termYears": 2,
+      "contestSha256": "ac682af4f80c3d7b49f1d6b9ff336504ebad58fe82cb3e3ed3dc98a8e8eecf7e"
     },
     {
       "contestId": "ne:state-leg-general:2022:unicameral:32",
@@ -280253,7 +280301,8 @@
       "democraticMarginPercentagePoints": null,
       "contested": true,
       "sourceId": "ne-2026-general-canvass-pdf",
-      "contestSha256": "db7d5deb6920047b6e6659606f1764591b61d1a7fb66fa595d7f6282244a9485"
+      "termYears": 2,
+      "contestSha256": "f01bd65879718f59304d4cfb2b869da9af2d29a3334c9fc17d488f7f2ed000d6"
     },
     {
       "contestId": "ne:state-leg-general:2026:unicameral:42",
@@ -498222,6 +498271,6 @@
     "candidateVotes": 480910878,
     "multiMemberContests": 636
   },
-  "rowSetSha256": "014303cf47febd2d29b651fd36d29833c2c9924ecb1ccbd08cd5d7b4e322faa9",
-  "packageSha256": "886b5735611982716bdca55916782b08c73d7d5d771c8f3d213819413532dd5e"
+  "rowSetSha256": "85a64d0380a0afc6ebf605e81ef7f68b51e2504e7bbc6f1c94a9311abc0d6826",
+  "packageSha256": "9d900fe7ee3cc04cdb2e52dc03176cd6b8160ed739ffb767255410b32dd3d252"
 }

@@ -20,8 +20,16 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * was held, the list must name the same candidate the primary marks as
  * winner, so a replacement nominee fails the parse instead of passing
  * silently.
+ *
+ * The legislative primaries are the same API's June 20, 2023 State Senate and
+ * June 17, 2025 House of Delegates contests, official results, one file per
+ * party. They hold only the primaries the Department ran; every other party
+ * nomination is recorded by state-primary-results-earlier.ts as made without
+ * a primary. The 2023 files also carry the 2023 House of Delegates primaries,
+ * which nominated for a term that has ended and are not read.
  */
 const ENR = "https://enr.elections.virginia.gov/results/public/api/elections/virginia";
+const LEGISLATIVE_ENR = "https://enr.elections.virginia.gov/results/public/api/elections/Virginia";
 const PARTIES = ["Democratic", "Republican"] as const;
 type Party = (typeof PARTIES)[number];
 const ballotItemsId = (party: Party): string => `va-2026-primary-${party.toLowerCase()}-ballot-items-json`;
@@ -31,16 +39,26 @@ const SOURCES: readonly StateGeneralSource[] = [
   { id: LIST_ID, url: "https://www.elections.virginia.gov/media/castyourballot/candidatelist/2026/2026-November-Federal-Offices-Candidate-List-(rev-10-6-2026).xlsx", path: "data/source/rapid/state-primary/va/2026-general-federal-candidate-list.xlsx", cycleYear: 2026, electionDate: "2026-08-04", note: "Official November 3, 2026 federal candidate list (rev. October 6, 2026); names the Democratic and Republican nominees chosen without a primary (unopposed, convention or firehouse primary)." },
 ];
 
+type LegislativeSource = StateGeneralSource & { readonly party: Party; readonly office: "state_upper" | "state_lower" };
+const LEGISLATIVE: readonly LegislativeSource[] = PARTIES.flatMap((party): LegislativeSource[] => {
+  const slug = party.toLowerCase(), name = (year: number) => ({ id: `va-${year}-primary-${slug}-ballot-items-json`, path: `data/source/rapid/state-primary/va/${year}-primary-${slug}-ballot-items.json`, party });
+  return [
+    { ...name(2023), url: `${LEGISLATIVE_ENR}/2023${party === "Democratic" ? "DEM" : "REP"}PRI/ballot-items`, cycleYear: 2023, electionDate: "2023-06-20", note: `${party} primary of June 20, 2023, official results (isOfficialResults true, updated February 14, 2025); State Senate contests actually held.`, office: "state_upper" },
+    { ...name(2025), url: `${LEGISLATIVE_ENR}/2025-June-${party}-Primary/ballot-items`, cycleYear: 2025, electionDate: "2025-06-17", note: `${party} primary of June 17, 2025, official results (isOfficialResults true, updated June 27, 2025); House of Delegates contests actually held.`, office: "state_lower" },
+  ];
+});
+
 type Localized = { languageId: string; text: string }[];
 type BallotItem = { name: Localized; voteTotal: number; voteFor: Localized; summaryResults: { ballotOptions: { name: Localized; voteCount: number; isWriteIn: boolean; isWinner: boolean }[] } };
 
 const fail = (code: string): never => { throw new Error(`VIRGINIA_PRIMARY_${code}`); };
 const english = (names: Localized): string => names.find((name) => name.languageId === "en")?.text ?? fail("NAME_MISSING");
 
+const OFFICES: Readonly<Record<string, RawPrimaryContest["office"]>> = { "House of Representatives": "us_house", "House of Delegates": "state_lower", "Senate of Virginia": "state_upper" };
 const officeOf = (title: string): Pick<RawPrimaryContest, "office" | "district"> | null => {
   if (title === "Member, United States Senate") return { office: "us_senate", district: null };
-  const match = title.match(/^Member, House of Representatives \((\d+)(?:st|nd|rd|th) District\)$/);
-  return match ? { office: "us_house", district: match[1]! } : null;
+  const match = title.match(/^Member, (House of Representatives|House of Delegates|Senate of Virginia) \((\d+)(?:st|nd|rd|th) District\)$/);
+  return match ? { office: OFFICES[match[1]!]!, district: match[2]! } : null;
 };
 
 function parseBallotItems(bytes: Buffer, party: Party): RawPrimaryContest[] {
@@ -91,5 +109,18 @@ export const VIRGINIA_PRIMARY: StatePrimaryAdapter = {
   parse: (bytes, source, readSource) => {
     if (source.id === LIST_ID) return parseCandidateList(bytes, readSource);
     return parseBallotItems(bytes, PARTIES.find((party) => source.id === ballotItemsId(party)) ?? fail(`SOURCE_UNKNOWN:${source.id}`));
+  },
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const VIRGINIA_LEGISLATIVE_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "VA",
+  authority: "Virginia Department of Elections, official primary results",
+  system: "partisan",
+  sources: LEGISLATIVE.map(({ id, url, path, cycleYear, electionDate, note }) => ({ id, url, path, cycleYear, electionDate, note })),
+  expectedContests: { "va-2023-primary-democratic-ballot-items-json": 15, "va-2025-primary-democratic-ballot-items-json": 9, "va-2023-primary-republican-ballot-items-json": 7, "va-2025-primary-republican-ballot-items-json": 8 },
+  parse: (bytes, source) => {
+    const { party, office } = LEGISLATIVE.find((candidate) => candidate.id === source.id) ?? fail(`SOURCE_UNKNOWN:${source.id}`);
+    return parseBallotItems(bytes, party).filter((contest) => contest.office === office);
   },
 };

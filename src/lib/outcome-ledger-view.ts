@@ -31,7 +31,7 @@ const EVIDENCE_LABELS: Readonly<Record<EvidenceGrade, string>> = {
   primary_vote_order_certified: "certified primary count",
   general_source_marked_winner: "general-election winner marked by the state",
   general_vote_order_certified: "certified general-election count",
-  roster_change: "the seat's roster names a new holder",
+  roster_change: "the roster after the election",
   none: "no settling evidence",
 };
 

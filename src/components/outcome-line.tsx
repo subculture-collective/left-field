@@ -14,6 +14,7 @@ export function outcomeNotes(row: SeatOutcomeRow): string[] {
     // "No filing observed" is a fact only where a filing source exists, which is the House.
     row.candidacy === "filed_for_other_office" || row.candidacy === "not_on_primary_ballot" ? `holder ${candidacyLabel(row.candidacy)}` : null,
     row.primary.status === "pending" || row.primary.status === "won" ? `primary ${contestStatusLabel(row.primary.status)}` : null,
+    row.newSeatLabel !== undefined ? `now holds ${row.newSeatLabel}` : null,
     row.successorParty !== null && row.outcome === "unknown" ? `roster now names a ${row.successorParty} holder` : null,
   ].filter((note): note is string => note !== null);
 }

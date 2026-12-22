@@ -28,7 +28,7 @@ describe("resolveOutcome", () => {
   });
 
   it("records a holder who filed for another office", () => {
-    const value = resolve({ candidacy: { status: "filed_for_other_office", sourceIds: ["house-incumbent-candidacy-v1"] }, primaries: [primary()] });
+    const value = resolve({ candidacy: { status: "filed_for_other_office", sourceIds: ["house-incumbent-candidacy-v1"] }, primaries: [primary({ candidates: [{ name: "Justin J. Pearson", votes: 32092 }] })] });
     expect(value).toMatchObject({ stage: "up_in_2026", candidacy: "filed_for_other_office", outcome: "incumbent_ran_for_other_office", evidence: "fec_filing", evidenceSourceIds: ["house-incumbent-candidacy-v1"] });
   });
 
@@ -80,6 +80,15 @@ describe("resolveOutcome", () => {
     // The holder won the primary, so was on the general ballot: a new holder means a general-election loss.
     expect(resolve({ primaries: [primary()], successor: { ...successor, party: "Republican" } })).toMatchObject({ outcome: "incumbent_lost_general", evidence: "roster_change", general: { status: "lost", evidence: "roster_change" }, successorParty: "Republican" });
     expect(resolve({ successor: { ...successor, holderId: "C001068" } })).toMatchObject({ outcome: "incumbent_won", evidence: "roster_change", general: { status: "won", evidence: "roster_change" } });
+  });
+
+  it("records a holder the new term's roster names as re-elected, whatever came before, and names a new district", () => {
+    const successor: Successor = { holderId: "C001068", holderName: "Steve Cohen", party: "Democratic", sourceId: "congress-legislators-current-20270104", newSeatLabel: "TN-05" };
+    const won = { outcome: "incumbent_won", evidence: "roster_change", newSeatLabel: "TN-05", general: { status: "won", evidence: "roster_change" } };
+    expect(resolve({ primaries: [primary()], successor })).toMatchObject(won);
+    expect(resolve({ primaries: [primary({ sourceMarkedWinners: ["Justin J. Pearson"] })], successor })).toMatchObject({ ...won, primary: { status: "lost" } });
+    expect(resolve({ candidacy: { status: "filed_for_other_office", sourceIds: ["fec"] }, successor })).toMatchObject({ ...won, candidacy: "filed_for_seat" });
+    expect(resolve({ successor: { ...successor, newSeatLabel: undefined } })).not.toHaveProperty("newSeatLabel");
   });
 
   it("reports a seat changed hands, not a defeat, when nothing shows the holder on the ballot", () => {
@@ -167,6 +176,59 @@ describe("resolveOutcome", () => {
     expect(topTwo([{ name: "Mai Vang", votes: 31 }, { name: "Third", votes: 30 }, { name: "Steve Cohen", votes: 29 }])).toMatchObject({ outcome: "incumbent_lost_primary" });
     // An independent holder faces the same ballot.
     expect(topTwo([{ name: "Steve Cohen", votes: 50 }, { name: "Other", votes: 10 }], "Independent").primary.status).toBe("won");
+  });
+
+  it("lets a certified general that names the holder under their own party settle a seat an earlier primary loss would have", () => {
+    // NC House 119: Anna Ferguson lost the March primary to Mike Clampitt, who then died; the party named Ferguson the nominee.
+    const seat = row({ chamber: "state_house", stateCode: "NC", seatLabel: "NC House 119", holderName: "Anna Ferguson", holderParty: "Republican" });
+    const lost = primary({ contestId: "nc:primary", sourceIds: ["nc-primary"], party: "Republican", district: "119", electionDate: "2026-03-03", candidates: [{ name: "Mike Clampitt", votes: 4508 }, { name: "Anna Ferguson", votes: 2988 }] });
+    const november = (overrides: Partial<PrimaryEvidence> = {}) => primary({ contestId: "nc:general", sourceIds: ["nc-general"], party: null, district: "119", electionDate: "2026-11-03", candidates: [{ name: "Mark Burrows", votes: 19617, party: "Democratic" }, { name: "Anna Ferguson", votes: 17806, party: "Republican" }], ...overrides });
+    const read = (general: PrimaryEvidence) => resolve({ row: seat, holder: { familyName: "Ferguson", givenName: "Anna" }, candidacy: null, primaries: [lost], generals: [general] });
+    expect(read(november())).toMatchObject({ outcome: "incumbent_lost_general", evidence: "general_vote_order_certified", primary: { status: "lost", contestId: "nc:primary" }, general: { status: "lost", contestId: "nc:general" }, evidenceSourceIds: ["nc-primary", "nc-general"] });
+    expect(read(november({ candidates: [{ name: "Anna Ferguson", votes: 2, party: "Republican" }, { name: "Mark Burrows", votes: 1, party: "Democratic" }] }))).toMatchObject({ outcome: "incumbent_won" });
+    // The primary loss stands when the count is not certified, the line is another party's, or the contest is another district's.
+    for (const general of [november({ countStatus: "unofficial" }), november({ district: "118" }), november({ candidates: [{ name: "Mark Burrows", votes: 2, party: "Democratic" }, { name: "Anna Ferguson", votes: 1, party: "Independent" }] })]) {
+      expect(read(general)).toMatchObject({ outcome: "incumbent_lost_primary", evidence: "primary_vote_order_certified", general: { status: "not_applicable", contestId: null }, evidenceSourceIds: ["nc-primary"] });
+    }
+  });
+
+  it("leaves a tie for the last winning place pending until a source says how it was settled", () => {
+    // HI House 43 and HI Senate 20, whose Republican primaries tied.
+    const hawaii = (familyName: string, givenName: string, primaries: readonly PrimaryEvidence[]) =>
+      resolve({ row: row({ chamber: "state_senate", stateCode: "HI", seatLabel: "HI Senate 20", holderName: `${givenName} ${familyName}`, holderParty: "Republican" }), holder: { familyName, givenName }, candidacy: null, primaries });
+    const tie = primary({ contestId: "hi:43", party: "Republican", candidates: [{ name: "Kanani Souza", votes: 842 }, { name: "Sheila Medeiros", votes: 842 }] });
+    for (const [family, given] of [["Souza", "Kanani"], ["Medeiros", "Sheila"]] as const) expect(hawaii(family, given, [tie])).toMatchObject({ outcome: "unknown", primary: { status: "pending", evidence: "none", countStatus: "certified" } });
+    const rerun = primary({ contestId: "hi:43:rerun", party: "Republican", electionDate: "2026-11-03", candidates: [{ name: "Kanani Souza", votes: 2591 }, { name: "Sheila Medeiros", votes: 2488 }] });
+    expect(hawaii("Souza", "Kanani", [tie, rerun]).primary).toMatchObject({ status: "won", contestId: "hi:43:rerun" });
+    expect(hawaii("Medeiros", "Sheila", [tie, rerun])).toMatchObject({ outcome: "incumbent_lost_primary", primary: { contestId: "hi:43:rerun" } });
+    const senate = primary({ contestId: "hi:20", party: "Republican", candidates: [{ name: "Bob Mcdermott", votes: 1212 }, { name: "Kurt Fevella", votes: 1212 }, { name: "Rida Cabanilla Arakawa", votes: 333 }] });
+    expect(hawaii("Fevella", "Kurt", [senate]).primary.status).toBe("pending");
+    // Below the tie is a loss whoever wins it, and a source's mark settles it.
+    expect(hawaii("Arakawa", "Rida Cabanilla", [senate])).toMatchObject({ outcome: "incumbent_lost_primary" });
+    expect(hawaii("Fevella", "Kurt", [{ ...senate, sourceMarkedWinners: ["Bob Mcdermott"] }])).toMatchObject({ outcome: "incumbent_lost_primary", evidence: "primary_source_marked_winner" });
+    // A tie above the last place decides nothing: both win in a two-seat contest.
+    expect(hawaii("Souza", "Kanani", [{ ...tie, seats: 2, advance: 2 }]).primary.status).toBe("won");
+    // A tie for second place in a runoff state leaves both of them in it.
+    const second = primary({ candidates: [{ name: "Leader", votes: 40 }, { name: "Other", votes: 30 }, { name: "Steve Cohen", votes: 30 }, { name: "Last", votes: 5 }] });
+    expect(resolve({ row: row({ stateCode: "GA" }), primaries: [second] }).primary.status).toBe("pending");
+  });
+
+  it("names no party for an open seat a tie across parties would fill", () => {
+    const open = primary({ candidates: [{ name: "Justin J. Pearson", votes: 1 }] });
+    const general = (second: "Democratic" | "Republican") => primary({ contestId: "x:general", party: null, electionDate: "2026-11-03", candidates: [{ name: "A", votes: 5, party: "Democratic" }, { name: "B", votes: 5, party: second }] });
+    expect(resolve({ primaries: [open], generals: [general("Republican")] })).toMatchObject({ outcome: "unknown" });
+    expect(resolve({ primaries: [open], generals: [general("Democratic")] })).toMatchObject({ outcome: "open_seat_held" });
+  });
+
+  it("does not let a filing for another office settle a seat whose own primary nominated the holder", () => {
+    // SC-07: Russell Fry has an FEC Senate filing, and South Carolina marks him the House nominee.
+    const fry = (overrides: Partial<PrimaryEvidence>, successor: Successor | null = null) => resolve({
+      row: row({ stateCode: "SC", seatLabel: "SC-07", holderName: "Russell Fry", holderId: "F000478", holderParty: "Republican" }), holder: { familyName: "Fry", givenName: "Russell" }, successor,
+      candidacy: { status: "filed_for_other_office", sourceIds: ["fec"] }, primaries: [primary({ contestId: "sc:07", sourceIds: ["sc-primary"], party: "Republican", candidates: [{ name: "Russell Fry", votes: 0 }], ...overrides })],
+    });
+    expect(fry({ sourceMarkedWinners: ["Russell Fry"] })).toMatchObject({ candidacy: "filed_for_seat", outcome: "unknown", primary: { status: "won", contestId: "sc:07" }, evidenceSourceIds: ["fec", "sc-primary"] });
+    // Not on that ballot, or not its nominee: the filing stands.
+    expect(fry({ candidates: [{ name: "Someone Else", votes: 5 }] })).toMatchObject({ candidacy: "filed_for_other_office", outcome: "incumbent_ran_for_other_office", primary: { status: "not_applicable" }, evidenceSourceIds: ["fec"] });
   });
 
   it("reports unknown with no evidence at all", () => {

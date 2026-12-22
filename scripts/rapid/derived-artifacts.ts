@@ -13,6 +13,7 @@ import { buildStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS 
 import { buildStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER } from "@/rapid-acquisition/state-legislative-roster";
 import { buildStateLegislativeScoreV01Projection, STATE_LEGISLATIVE_SCORE_V01 } from "@/rapid-acquisition/state-legislative-score-v01";
 import { buildStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026 } from "@/rapid-acquisition/state-primary-results-2026";
+import { buildEarlierStatePrimaryResults, EARLIER_STATE_PRIMARY_RESULTS } from "@/rapid-acquisition/state-primary-results-earlier";
 import { buildStatewidePresidential2024, STATEWIDE_PRESIDENTIAL_2024 } from "@/rapid-acquisition/statewide-presidential-2024";
 
 /**
@@ -145,6 +146,16 @@ export const DERIVED_ARTIFACTS: readonly DerivedArtifact[] = [
     kind: "derived_artifact",
     parentIds: STATE_PRIMARY_RESULTS_2026.parentIds,
     build: (root, lock) => buildStatePrimaryResults2026(root, lock),
+    describe: summaryLine,
+  },
+  {
+    // Before the state-legislative score, which reads it for seats that were not on the 2026 ballot. The outcome ledger never does.
+    id: EARLIER_STATE_PRIMARY_RESULTS.id,
+    path: EARLIER_STATE_PRIMARY_RESULTS.path,
+    url: EARLIER_STATE_PRIMARY_RESULTS.url,
+    kind: "derived_artifact",
+    parentIds: EARLIER_STATE_PRIMARY_RESULTS.parentIds,
+    build: (root, lock) => buildEarlierStatePrimaryResults(root, lock),
     describe: summaryLine,
   },
   {

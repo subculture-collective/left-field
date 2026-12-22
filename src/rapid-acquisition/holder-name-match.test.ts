@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { familyMatches, holderMatches, KNOWN_GIVEN_NAMES, KNOWN_NAMESAKES, knownNamesOf, normalizeName, uniqueHolderMatch } from "./holder-name-match";
+import { congressHolderName, familyMatches, holderMatches, KNOWN_BALLOT_NAMES, KNOWN_GIVEN_NAMES, KNOWN_NAMESAKES, knownNamesOf, normalizeName, uniqueHolderMatch } from "./holder-name-match";
 
 describe("holder name match", () => {
   it("normalizes to lowercase letters and single spaces", () => {
@@ -90,6 +90,50 @@ describe("holder name match", () => {
     expect(holderMatches(corvese, "Arthur J. Corvese")).toBe(false);
     expect(holderMatches({ ...corvese, ...knownNamesOf("ocd-person/6cb1ca03-2ea8-4ee8-9ecb-faa37f4c5966") }, "Arthur J. Corvese")).toBe(true);
     expect(Object.values(KNOWN_GIVEN_NAMES).every((entry) => entry.source.startsWith("https://") && entry.note !== "")).toBe(true);
+  });
+
+  it("matches a family name written with and without its spaces", () => {
+    // Illinois House 5, New York Assembly 3.
+    expect(holderMatches({ familyName: "Du Buclet", givenName: "Kimberly" }, "Kimberly Neely DuBuclet")).toBe(true);
+    expect(holderMatches({ familyName: "DeStefano", givenName: "Joe" }, "Joseph P. De Stefano")).toBe(true);
+    expect(familyMatches({ familyName: "DeStefano", givenName: "Joe" }, "Mary De Stefano")).toBe(true);
+    expect(holderMatches({ familyName: "DeStefano", givenName: "Joe" }, "Mary De Stefano")).toBe(false);
+    // The words must be whole: a name that only runs across part of two words is another name, and so is one that
+    // needs an initial to complete it.
+    expect(familyMatches({ familyName: "Destefan", givenName: "Joe" }, "Joe De Stefano")).toBe(false);
+    expect(familyMatches({ familyName: "Vann", givenName: "Joe" }, "Joe Van N. Stone")).toBe(false);
+  });
+
+  it("matches the sourced ballot names of holders the roster names differently", () => {
+    const known = (id: string, familyName: string, givenName: string) => ({ familyName, givenName, ...knownNamesOf(`ocd-person/${id}`) });
+    // Texas House 87, Massachusetts House 10th Suffolk (the primary file misspells the name).
+    const dunmoyer = known("5c40c2b0-07c1-4c73-b15b-14d0ef6df40e", "Dunmoyer", "Caroline"), macgregor = known("9f0c5984-accf-45a3-8922-07aa7ade0030", "MacGregor", "Billy");
+    expect(holderMatches(dunmoyer, "CAROLINE FAIRLY")).toBe(true);
+    expect(familyMatches(dunmoyer, "CAROLINE FAIRLY")).toBe(true);
+    expect(holderMatches(dunmoyer, "CAROLINE FAIRLY SMITH")).toBe(false);
+    expect(holderMatches({ familyName: "Dunmoyer", givenName: "Caroline" }, "CAROLINE FAIRLY")).toBe(false);
+    expect(holderMatches(macgregor, "William MaGgregor")).toBe(true);
+    expect(holderMatches(macgregor, "William MacGregor")).toBe(true);
+    // Pennsylvania House 50, 190, 49, 127 and 96.
+    expect(holderMatches(known("9b9857aa-5fad-4678-a4f9-7e40bc642f64", "Cook", "Bud"), "Donald Cook")).toBe(true);
+    expect(holderMatches(known("c3ad9b17-c8f5-450e-9aaa-f002e1414bd5", "Green", "Roni"), "Gwendolyn Green")).toBe(true);
+    expect(holderMatches(known("fefff26b-b89a-4400-b633-99e5aa09523b", "Smith-Wade-El", "Izzy"), "Ismail Smith-Wade-El")).toBe(true);
+    expect(holderMatches({ familyName: "Guzman", givenName: "Manny" }, "Manuel Guzman Jr")).toBe(true);
+    expect(holderMatches({ familyName: "Rivera", givenName: "Nikki" }, "Stephanie Nichole Rivera")).toBe(true);
+    expect(Object.values(KNOWN_BALLOT_NAMES).flat().every((entry) => entry.source.startsWith("https://") && entry.note !== "")).toBe(true);
+  });
+
+  it("reads a member who goes by a middle name from the Congress roster", () => {
+    // CA-46, AR-02, FL-17, FL-18 and NY-01, as the roster records them and as their 2026 ballots print them.
+    expect(holderMatches(congressHolderName({ first: "J.", middle: "Luis", last: "Correa" }), "Lou Correa")).toBe(true);
+    expect(holderMatches(congressHolderName({ first: "J.", middle: "French", last: "Hill" }), "French Hill")).toBe(true);
+    expect(holderMatches(congressHolderName({ first: "W.", middle: "Gregory", last: "Steube" }), "Greg Steube")).toBe(true);
+    expect(holderMatches(congressHolderName({ first: "C.", middle: "Scott", last: "Franklin" }), "Scott Franklin")).toBe(true);
+    expect(holderMatches(congressHolderName({ first: "Nicolas", middle: "Joseph", last: "LaLota" }), "Nicholas J. Lalota")).toBe(true);
+    // A middle name stands in only for a first name kept as a bare initial.
+    expect(congressHolderName({ first: "Michael", middle: "Garland", last: "Johnson" })).toEqual({ familyName: "Johnson", givenName: "Michael" });
+    expect(holderMatches(congressHolderName({ first: "Michael", middle: "Garland", last: "Johnson" }), "Garland Johnson")).toBe(false);
+    expect(congressHolderName({ first: "Charles", nickname: "Chuck", last: "Schumer" })).toEqual({ familyName: "Schumer", givenName: "Charles", nickname: "Chuck" });
   });
 
   it("tells a family-name match apart from no match at all", () => {

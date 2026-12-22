@@ -26,6 +26,8 @@ export interface ContestEvidence {
   /** The party whose nominee this contest chooses; null on a top-two or top-four ballot open to every party. */
   readonly party: EvidenceParty | null;
   readonly electionDate: string;
+  /** The district the contest filled, in the statewide layer's terms; set by `buildPrimaryEvidenceIndex`. */
+  readonly district?: string | null;
   readonly seats: number;
   /** Places that win or advance: the seats in a partisan primary, two or four on an all-party ballot. */
   readonly advance: number;
@@ -197,7 +199,8 @@ export type PrimaryEvidenceEntry = Readonly<{ stateCode: string; office: Primary
 
 export function buildPrimaryEvidenceIndex(entries: Iterable<PrimaryEvidenceEntry>): PrimaryEvidenceIndex {
   const byDistrict = new Map<string, PrimaryEvidence[]>(), byOffice = new Map<string, PrimaryEvidence[]>();
-  for (const { stateCode, office, district, evidence } of entries) {
+  for (const { stateCode, office, district, evidence: contest } of entries) {
+    const evidence = { ...contest, district };
     const districtKeyed = `${stateCode}|${office}|${district ?? ""}`, officeKeyed = `${stateCode}|${office}`;
     byDistrict.set(districtKeyed, [...(byDistrict.get(districtKeyed) ?? []), evidence]);
     byOffice.set(officeKeyed, [...(byOffice.get(officeKeyed) ?? []), evidence]);
@@ -210,7 +213,7 @@ export function statePrimaryEntries(results: Pick<StatePrimaryResults2026, "cont
   return results.contests.filter((contest) => contest.system !== "partisan" || contest.party !== null).map((contest) => ({
     stateCode: contest.stateCode, office: contest.office, district: contest.district,
     evidence: {
-      contestId: contest.contestId, sourceIds: [STATE_PRIMARY_RESULTS_2026.id, contest.sourceId], party: contest.party, electionDate: contest.electionDate, seats: contest.seats, advance: contest.advance,
+      contestId: contest.contestId, sourceIds: [STATE_PRIMARY_RESULTS_2026.id, contest.sourceId, ...(contest.settledBySourceId ? [contest.settledBySourceId] : [])], party: contest.party, electionDate: contest.electionDate, seats: contest.seats, advance: contest.advance,
       candidates: contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => ({ name: candidate.name, votes: candidate.votes })),
       sourceMarkedWinners: contest.sourceMarkedWinners, countStatus: contest.countStatus,
     },
@@ -311,58 +314,91 @@ export interface Successor {
   readonly holderName: string;
   readonly party: HolderParty;
   readonly sourceId: string;
+  /** The House district the frozen holder won when it is not the frozen seat's; a redrawn map can move a member. */
+  readonly newSeatLabel?: string;
 }
 
-export type Legislator = Readonly<{ id?: { bioguide?: string }; name?: { first?: string; last?: string; official_full?: string }; terms: readonly Readonly<{ type: string; state: string; district?: number; class?: number; party?: string }>[] }>;
+/** The day the regular House and Senate terms the 2026 general filled begin. */
+export const NEW_TERM_DATE_2026 = "2027-01-03";
+
+export type Legislator = Readonly<{ id?: { bioguide?: string }; name?: { first?: string; middle?: string; last?: string; nickname?: string; official_full?: string }; terms: readonly Readonly<{ type: string; state: string; district?: number; class?: number; party?: string; start?: string; how?: string }>[] }>;
 export type SuccessorRosters = Readonly<{
   congress?: readonly Legislator[];
-  governors?: readonly Pick<GovernorScoreV01Row, "stateCode" | "openStatesId" | "governorName" | "incumbentParty" | "holderBasis">[];
+  governors?: readonly Pick<GovernorScoreV01Row, "stateCode" | "openStatesId" | "governorName" | "incumbentParty" | "nextElectionYear">[];
   stateLegislative?: readonly Pick<StateLegislativeRosterRow, "stateCode" | "chamber" | "districtKey" | "openStatesId" | "name" | "party">[];
 }>;
 
 const legislatorName = (person: Legislator): string => person.name?.official_full ?? `${person.name?.first ?? ""} ${person.name?.last ?? ""}`.trim();
 
 /**
- * For every frozen seat, the holder the current rosters name in its place, or
- * null while the frozen holder is still there (or the seat is vacant). A governor
- * a certified 2026 general returned to office is their own successor. In a
+ * A term the November 2026 election filled: a House term from the first day of the new Congress, or a Senate term
+ * that began after the election and by that day (a special winner is seated early). Any other term says nothing
+ * about 2026: the old term, an appointment, or a special election held later.
+ */
+const filledIn2026 = (term: Legislator["terms"][number]): boolean => term.type === "rep" ? term.start === NEW_TERM_DATE_2026
+  : term.type === "sen" && term.how !== "appointment" && term.start !== undefined && term.start > GENERAL_ELECTION_DATE_2026 && term.start <= NEW_TERM_DATE_2026;
+
+/**
+ * The Congress rosters retained since the election, newest first. A member who leaves drops out of the newest one, and
+ * the term the 2026 election gave them is then only in an older one.
+ */
+export function congressRosterIdsSince2026(root: string, lock: SourceLock): string[] {
+  const newest = readRefreshInputs(root, lock).congressLegislatorsId ?? CONGRESS_LEGISLATORS_BASELINE_ID, stamp = (id: string): string => id.slice(-8);
+  const older = lock.entries.map((entry) => entry.id).filter((id) => /^congress-legislators-current-\d{8}$/.test(id) && stamp(id) > GENERAL_ELECTION_DATE_2026.replace(/-/g, "") && stamp(id) < stamp(newest));
+  return [newest, ...older.sort(byteCompare).reverse()];
+}
+
+/**
+ * For every frozen seat, the holder the current rosters name for the term the
+ * 2026 election filled, or null while the roster still shows the old term (or
+ * the seat is vacant). A House member, senator or governor the new term returns
+ * is their own successor, and a House member is looked for in every district,
+ * since a redrawn map can move them. One who has left since is found in the
+ * Congress rosters retained before. State-legislative rosters carry no terms:
+ * a frozen holder still listed there is null, and only a new name counts. In a
  * multi-member district the departed holders and the arrivals are paired in
  * holder-id order; a district with more departures than arrivals leaves the
  * rest null. The pairing carries a party, which is what the resolver reads.
  */
 export function readSuccessors(root = process.cwd(), lock: SourceLock = readSourceLock(root), snapshot: PreElectionSnapshot2026, rosters: SuccessorRosters = {}): ReadonlyMap<string, Successor | null> {
-  const congressId = readRefreshInputs(root, lock).congressLegislatorsId ?? CONGRESS_LEGISLATORS_BASELINE_ID;
-  const congress = rosters.congress ?? readJson<Legislator[]>(lock, congressId, root);
+  const congressIds = congressRosterIdsSince2026(root, lock);
+  const congress = rosters.congress ? [{ id: congressIds[0]!, people: rosters.congress }] : congressIds.map((id) => ({ id, people: readJson<readonly Legislator[]>(lock, id, root) }));
   const governors = rosters.governors ?? readGovernorScoreV01Projection(root, lock).rows;
   const legislators = rosters.stateLegislative ?? readStateLegislativeRoster(root, lock).rows;
-  const reps = new Map<string, Legislator>(), senators = new Map<string, Legislator>();
-  for (const person of congress) {
-    const term = person.terms.at(-1);
-    if (!term) continue;
-    if (term.type === "rep") reps.set(`${term.state}|${term.district ?? 0}`, person);
-    else if (term.type === "sen") senators.set(`${term.state}|${term.class ?? ""}`, person);
+  const reps = new Map<string, Successor>(), returned = new Map<string, Successor>(), senators = new Map<string, Successor>();
+  for (const { id: sourceId, people } of congress) for (const person of people) {
+    const term = person.terms.filter(filledIn2026).at(-1), bioguide = person.id?.bioguide;
+    if (!term || !bioguide) continue;
+    const seated: Successor = { holderId: bioguide, holderName: legislatorName(person), party: holderPartyOf(term.party ?? ""), sourceId };
+    if (term.type === "sen") {
+      const key = `${term.state}|${term.class ?? ""}`;
+      if (!senators.has(key)) senators.set(key, seated);
+    } else if (!returned.has(bioguide)) {
+      const label = `${term.state}-${term.district ? String(term.district).padStart(2, "0") : "AL"}`;
+      if (!reps.has(label)) reps.set(label, seated);
+      returned.set(bioguide, { ...seated, newSeatLabel: label });
+    }
   }
+  const houseSuccessor = (frozen: PreElectionSeatRow, label: string): Successor | null => {
+    const own = returned.get(frozen.holderId);
+    return own && own.newSeatLabel !== label ? own : reps.get(label) ?? null;
+  };
   const governorsByState = new Map(governors.map((row) => [row.stateCode, row]));
   const districts = new Map<string, NonNullable<SuccessorRosters["stateLegislative"]>[number][]>();
   for (const row of legislators) {
     const key = `${row.stateCode}|${row.chamber}|${row.districtKey}`;
     districts.set(key, [...(districts.get(key) ?? []), row]);
   }
-  const fromCongress = (person: Legislator | undefined, frozen: PreElectionSeatRow): Successor | null => {
-    const bioguide = person?.id?.bioguide;
-    if (!bioguide || bioguide === frozen.holderId) return null;
-    return { holderId: bioguide, holderName: legislatorName(person!), party: holderPartyOf(person!.terms.at(-1)?.party ?? ""), sourceId: congressId };
-  };
-
   const result = new Map<string, Successor | null>();
   const frozenDistricts = new Map<string, PreElectionSeatRow[]>();
   for (const row of snapshot.rows) {
     const house = row.seatId.match(/^seat_house_([a-z]{2})_(al|\d{2})_current$/), senate = row.seatId.match(/^seat_senate_([a-z]{2})_(\d)_current$/), governor = row.seatId.match(/^seat_governor_([a-z]{2})_current$/), state = row.seatId.match(/^seat_state_([a-z]{2})_(lower|upper|unicameral)_(.+)_(\d+)$/);
-    if (house) result.set(row.seatId, fromCongress(reps.get(`${house[1]!.toUpperCase()}|${house[2] === "al" ? 0 : Number(house[2])}`), row));
-    else if (senate) result.set(row.seatId, fromCongress(senators.get(`${senate[1]!.toUpperCase()}|${senate[2]}`), row));
+    if (house) result.set(row.seatId, houseSuccessor(row, `${house[1]}-${house[2]}`.toUpperCase()));
+    else if (senate) result.set(row.seatId, senators.get(`${senate[1]!.toUpperCase()}|${senate[2]}`) ?? null);
     else if (governor) {
       const current = governorsByState.get(governor[1]!.toUpperCase());
-      result.set(row.seatId, !current || (current.openStatesId === row.holderId && current.holderBasis !== "certified_general_successor") ? null : { holderId: current.openStatesId, holderName: current.governorName, party: holderPartyOf(current.incumbentParty), sourceId: GOVERNOR_SCORE_V01.id });
+      // A term that still ends with the 2026 election is the old one, whoever holds it.
+      result.set(row.seatId, !current || row.nextElectionYear !== 2026 || current.nextElectionYear <= 2026 ? null : { holderId: current.openStatesId, holderName: current.governorName, party: holderPartyOf(current.incumbentParty), sourceId: GOVERNOR_SCORE_V01.id });
     } else if (state) {
       const key = `${state[1]!.toUpperCase()}|${state[2]}|${state[3]!.replace(/-/g, " ")}`;
       frozenDistricts.set(key, [...(frozenDistricts.get(key) ?? []), row]);

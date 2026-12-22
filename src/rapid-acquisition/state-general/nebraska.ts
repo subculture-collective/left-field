@@ -6,7 +6,7 @@ import { assign, cells, count } from "./layout-columns";
 export function parseNebraskaGeneral(bytes: Buffer): RawGeneralContest[] {
  const lines=bytes.toString("utf8").split(/\r?\n/),out:RawGeneralContest[]=[];
  for(let i=0;i<lines.length;i++){
-  const headings=[...lines[i]!.matchAll(/Legislative District (\d+)/g)];if(!headings.length)continue;
+  const headings=[...lines[i]!.matchAll(/Legislative District (\d+)( – Two Year Term)?/g)];if(!headings.length)continue;
   const block=lines.slice(i+1,i+9);
   const split=headings.length===2 ? Math.min(...block.flatMap(l=>[...l.matchAll(/County/g)].map(m=>m.index!).filter(n=>n>50))) : Infinity;
   if(headings.length===2 && !Number.isFinite(split))throw new Error("NE_GENERAL_TABLE_BOUNDARY");
@@ -16,7 +16,7 @@ export function parseNebraskaGeneral(bytes: Buffer): RawGeneralContest[] {
    const totals=cells(table[end]!).filter(c=>count(c.text)!==null),anchors=totals.map(c=>c.centre),names=anchors.map(()=>[] as string[]);
    for(const row of table.slice(0,end)){const text=assign(anchors,cells(row).filter(c=>c.text!=="County" && !c.text.includes("Petition")));text.forEach((t,c)=>{if(t)names[c]!.push(t);});}
    const candidates=totals.map((t,c)=>{const name=names[c]!.join(" ").replace(/[✔✓]/g,"").replace(/(\w)- (?=\w)/g,"$1-").trim();if(!name)throw new Error("NE_GENERAL_NAME");return{name,rawParty:"Nonpartisan",votes:count(t.text)!,writeIn:/Write-In/i.test(name)};});
-   out.push({chamber:"unicameral",district:h[1]!,candidates});
+   out.push({chamber:"unicameral",district:h[1]!,...(h[2]?{termYears:2}:{}),candidates});
   });
  }
 

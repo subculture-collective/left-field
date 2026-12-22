@@ -71,18 +71,43 @@ describe("roster successors", () => {
     expect(value.get("seat_state_vt_lower_chittenden-18_2")).toMatchObject({ holderId: "ocd-person/c", party: "Republican" });
   });
 
-  it("reads House and Senate successors from the Congress roster by district and class", () => {
-    const snapshot = { ...readPreElectionSnapshot2026(), rows: [
-      seat({ chamber: "house", seatId: "seat_house_ak_al_current", seatLabel: "AK-AL", stateCode: "AK", holderId: "A000001" }),
-      seat({ chamber: "senate", seatId: "seat_senate_ak_2_current", seatLabel: "AK Senate class 2", stateCode: "AK", holderId: "S000001" }),
-    ] };
-    const congress = [
-      { id: { bioguide: "N000001" }, name: { first: "New", last: "Rep", official_full: "New Rep" }, terms: [{ type: "rep", state: "AK", district: 0, party: "Democrat" }] },
-      { id: { bioguide: "S000001" }, name: { first: "Same", last: "Senator" }, terms: [{ type: "sen", state: "AK", class: 2, party: "Republican" }] },
-    ];
-    const value = readSuccessors(process.cwd(), readSourceLock(), snapshot, { congress, governors: [], stateLegislative: [] });
+  const congressSeats = () => ({ ...readPreElectionSnapshot2026(), rows: [
+    seat({ chamber: "house", seatId: "seat_house_ak_al_current", seatLabel: "AK-AL", stateCode: "AK", holderId: "A000001" }),
+    seat({ chamber: "house", seatId: "seat_house_ca_06_current", seatLabel: "CA-06", stateCode: "CA", holderId: "M000001" }),
+    seat({ chamber: "senate", seatId: "seat_senate_ak_2_current", seatLabel: "AK Senate class 2", stateCode: "AK", holderId: "S000001" }),
+    seat({ chamber: "senate", seatId: "seat_senate_fl_3_current", seatLabel: "FL Senate class 3", stateCode: "FL", holderId: "S000002" }),
+  ] });
+  const congress = (house: string, senate: string, how?: string) => [
+    { id: { bioguide: "N000001" }, name: { first: "New", last: "Rep", official_full: "New Rep" }, terms: [{ type: "rep", state: "AK", district: 0, party: "Democrat", start: house }] },
+    { id: { bioguide: "M000001" }, name: { first: "Moved", last: "Member" }, terms: [{ type: "rep", state: "CA", district: 6, party: "Democrat", start: "2025-01-03" }, { type: "rep", state: "CA", district: 3, party: "Democrat", start: house }] },
+    { id: { bioguide: "N000002" }, name: { first: "Other", last: "Member" }, terms: [{ type: "rep", state: "CA", district: 6, party: "Democrat", start: house }] },
+    { id: { bioguide: "S000001" }, name: { first: "Same", last: "Senator" }, terms: [{ type: "sen", state: "AK", class: 2, party: "Republican", start: "2021-01-03" }, { type: "sen", state: "AK", class: 2, party: "Republican", start: senate }] },
+    { id: { bioguide: "N000003" }, name: { first: "New", last: "Senator" }, terms: [{ type: "sen", state: "FL", class: 3, party: "Democrat", start: "2026-12-01", ...(how ? { how } : {}) }] },
+  ];
+  const congressSuccessors = (roster: ReturnType<typeof congress>) => readSuccessors(process.cwd(), readSourceLock(), congressSeats(), { congress: roster, governors: [], stateLegislative: [] });
+
+  it("reads the terms the 2026 election filled: a new holder, a returned senator, and a member returned in another district", () => {
+    const value = congressSuccessors(congress("2027-01-03", "2027-01-03", "special-election"));
     expect(value.get("seat_house_ak_al_current")).toEqual({ holderId: "N000001", holderName: "New Rep", party: "Democratic", sourceId: expect.stringMatching(/^congress-legislators-current-\d{8}$/) });
-    expect(value.get("seat_senate_ak_2_current")).toBeNull();
+    expect(value.get("seat_house_ca_06_current")).toMatchObject({ holderId: "M000001", newSeatLabel: "CA-03" });
+    expect(value.get("seat_senate_ak_2_current")).toMatchObject({ holderId: "S000001", party: "Republican" });
+    expect(value.get("seat_senate_ak_2_current")).not.toHaveProperty("newSeatLabel");
+    expect(value.get("seat_senate_fl_3_current")).toMatchObject({ holderId: "N000003", party: "Democratic" });
+  });
+
+  it("settles nothing from an old roster, a later special election or an appointment", () => {
+    expect([...congressSuccessors(congress("2025-01-03", "2021-01-03", "appointment")).values()]).toEqual([null, null, null, null]);
+    expect(congressSuccessors(congress("2027-04-20", "2027-06-01")).get("seat_house_ak_al_current")).toBeNull();
+    expect(congressSuccessors(congress("2027-04-20", "2027-06-01")).get("seat_senate_ak_2_current")).toBeNull();
+  });
+
+  it("reads a governor only once the roster's term runs past the one 2026 filled", () => {
+    const snapshot = { ...readPreElectionSnapshot2026(), rows: [seat({ chamber: "governor", seatId: "seat_governor_tn_current", seatLabel: "TN-Gov", stateCode: "TN", holderId: "ocd-person/a" })] };
+    const read = (openStatesId: string, nextElectionYear: number) => readSuccessors(process.cwd(), readSourceLock(), snapshot, { congress: [], stateLegislative: [], governors: [{ stateCode: "TN", openStatesId, governorName: "Pat Governor", incumbentParty: "Republican", nextElectionYear }] }).get("seat_governor_tn_current");
+    expect(read("ocd-person/a", 2026)).toBeNull();
+    expect(read("ocd-person/b", 2026)).toBeNull();
+    expect(read("ocd-person/a", 2030)).toMatchObject({ holderId: "ocd-person/a", party: "Republican" });
+    expect(read("ocd-person/b", 2030)).toMatchObject({ holderId: "ocd-person/b" });
   });
 });
 

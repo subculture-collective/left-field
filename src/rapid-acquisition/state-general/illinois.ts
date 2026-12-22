@@ -15,7 +15,13 @@ import { ordinalNumber } from "../state-primary/illinois";
  * out ("FIFTY-NINTH LEGISLATIVE DISTRICT"), then one summary line per
  * candidate with party, total and percent. Write-in lines carry no party and
  * end "W-I". County tables follow and are not read.
+ *
+ * Senate terms run two or four years by group of districts. The canvass does not say which, so the board's 2026
+ * candidate guide, which lists the districts under "For 2-year terms" and "For 4-year terms", is retained beside it
+ * and gives each 2026 Senate contest its term. The board's site refuses automated requests, so the retained copy is
+ * the one the DeKalb County clerk publishes.
  */
+const GUIDE_2026 = "il-2026-candidates-guide-pdf";
 const SOURCES: readonly StateGeneralSource[] = [
   {
     id: "il-2026-general-vote-totals-pdf",
@@ -24,6 +30,15 @@ const SOURCES: readonly StateGeneralSource[] = [
     cycleYear: 2026,
     electionDate: "2026-11-03",
     note: "Official canvass book, 2026GEOfficialVote.pdf, certified 2026-12-04: 118 House and 39 Senate contests (every district except 1, 4, 7, ... 58, elected in 2024 for four years).",
+    pdfLayoutExtract: true,
+  },
+  {
+    id: GUIDE_2026,
+    url: "https://dekalbcountyclerkil.gov/wp-content/uploads/2026/07/2026candidatesguide_639195480298774670.pdf",
+    path: "data/source/rapid/state-general/il/2026-candidates-guide.pdf",
+    cycleYear: 2026,
+    electionDate: "2026-11-03",
+    note: "State Board of Elections 2026 Candidate's Guide, amended 2026-02-17: the Senate districts elected for two and for four years.",
     pdfLayoutExtract: true,
   },
   {
@@ -99,10 +114,33 @@ function parseCanvass(bytes: Buffer): RawGeneralContest[] {
   return contests;
 }
 
+/**
+ * The 2026 Senate districts elected for four years, from the candidate guide. Every other district on the ballot is
+ * in its two-year list, where the guide prints "26", also a four-year district, for 36. That one misprint is allowed
+ * for; any other disagreement between the lists fails.
+ */
+function fourYearSenate(guide: Buffer): ReadonlySet<string> {
+  const lines = guide.toString("utf8").split(/\r?\n/);
+  // Each list fills the page's left column over at most three lines; the right column holds qualifications.
+  const districts = (heading: string): string[] => {
+    const start = lines.findIndex((line) => line.startsWith(heading));
+    if (start < 0) fail(`GUIDE_HEADING:${heading}`);
+    return [lines[start]!.slice(heading.length), lines[start + 1]!, lines[start + 2]!].flatMap((line) => line.trim().split(/\s{2,}/)[0]!.match(/\d+/g) ?? []);
+  };
+  const two = districts("For 2-year terms:"), four = new Set(districts("For 4-year terms:"));
+  if (two.length !== 19 || four.size !== 20 || two.filter((district) => four.has(district)).join() !== "26") fail("GUIDE_DISTRICTS");
+  return four;
+}
+
 export const ILLINOIS_GENERAL: StateGeneralAdapter = {
   stateCode: "IL",
   authority: "Illinois State Board of Elections, general election vote totals",
   sources: SOURCES,
-  expectedContests: { "il-2026-general-vote-totals-pdf": 157, "il-2024-general-vote-totals-txt": 142, "il-2022-general-vote-totals-txt": 177 },
-  parse: (bytes, source) => source.pdfLayoutExtract ? parseCanvass(bytes) : parse(bytes),
+  expectedContests: { "il-2026-general-vote-totals-pdf": 157, [GUIDE_2026]: 0, "il-2024-general-vote-totals-txt": 142, "il-2022-general-vote-totals-txt": 177 },
+  parse: (bytes, source, readSource) => {
+    if (source.id === GUIDE_2026) return [];
+    if (!source.pdfLayoutExtract) return parse(bytes);
+    const four = fourYearSenate(readSource(GUIDE_2026));
+    return parseCanvass(bytes).map((contest) => contest.chamber === "upper" && !four.has(contest.district) ? { ...contest, termYears: 2 } : contest);
+  },
 };
