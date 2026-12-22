@@ -24,26 +24,21 @@ test("default correction status is dark: no controls, collection API, or form ch
   expect(await response?.text()).not.toContain("<form");
   await expect(page.getByRole("heading", { name: "Corrections are not enabled here" })).toBeVisible();
   await expect(page.getByText("Private collection is privacy-gated")).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "info@subcult.tv" })).toHaveAttribute("href", "mailto:info@subcult.tv?subject=Left%20Field%20correction%3A%20seat_browser");
   await expect(page.locator("main form, main input, main select, main textarea, main button")).toHaveCount(0);
   expect(traffic.requests).toEqual([]);
   expect(traffic.formChunks).toEqual([]);
 });
 
-test("profile correction link remains safe when collection is dark", async ({ page }) => {
+test("a seat record gives the contact address while collection is dark", async ({ page }) => {
   test.skip(!profilePath, "E2E_MAP_PROFILE_PATH fixture is not available");
   const traffic = watchPrivateCollection(page);
   await navigate(page, profilePath!);
-  const link = page.getByRole("link", { name: "Submit a correction" });
-  await expect(link).toBeVisible();
-  const href = await link.getAttribute("href");
-  expect(href).toBeTruthy();
-  const destination = new URL(href!, "http://127.0.0.1:3100");
-  expect(destination.pathname).toBe("/corrections");
-  expect([...destination.searchParams.keys()].sort()).toEqual(["release", "seat"]);
-  await link.click();
-  await expect(page).toHaveURL(/\/corrections\?release=/);
-  await expect(page.getByRole("heading", { name: "Corrections are not enabled here" })).toBeVisible();
-  await expect(page.locator("main form, main input, main select, main textarea, main button")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Submit a correction" })).toHaveCount(0);
+  const mail = page.locator(".correction-callout").getByRole("link", { name: "info@subcult.tv" });
+  const href = await mail.getAttribute("href");
+  expect(decodeURIComponent(href!)).toContain(`(${profilePath!.split("/").pop()})`);
+  expect(href).toMatch(/^mailto:info@subcult\.tv\?subject=/);
   expect(traffic.requests).toEqual([]);
   expect(traffic.formChunks).toEqual([]);
 });

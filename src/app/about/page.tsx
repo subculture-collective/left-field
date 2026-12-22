@@ -136,7 +136,7 @@ export default function About() {
             Write to <a href="mailto:info@subcult.tv">info@subcult.tv</a>, or
             reach the publisher through{" "}
             <a href="https://subcult.tv">subcult.tv</a>. To report an error in
-            a published record, use the correction link on that seat record.
+            a published record, use the link at the end of that seat record.
           </p>
         </section>
       </main>
