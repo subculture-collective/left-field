@@ -33,6 +33,24 @@ test("shows empty, invalid, and missing-record states without server failures", 
   await expect(page.getByRole("heading", { name: "Seat not in this release" })).toBeVisible();
 });
 
+test("pages the browse table both ways and says which rows are shown", async ({ page }) => {
+  await navigate(page, "/browse?sort=district");
+  const caption = page.locator(".browse-table caption");
+  await expect(caption).toContainText(/^Showing 1–50 of \d+/);
+  const links = page.getByRole("navigation", { name: "Browse records" });
+  await expect(links.getByRole("link", { name: /Previous/ })).toHaveCount(0);
+  const firstRow = await page.locator(".browse-table tbody tr").first().innerText();
+  await links.getByRole("link", { name: /Next 50/ }).click();
+  await expect(caption).toContainText(/^Showing 51–100 of/);
+  await links.getByRole("link", { name: /Next 50/ }).click();
+  await expect(caption).toContainText(/^Showing 101–150 of/);
+  await links.getByRole("link", { name: /Previous 50/ }).click();
+  await expect(caption).toContainText(/^Showing 51–100 of/);
+  await links.getByRole("link", { name: /Previous 50/ }).click();
+  await expect(caption).toContainText(/^Showing 1–50 of/);
+  await expect(page.locator(".browse-table tbody tr").first()).toHaveText(firstRow, { useInnerText: true });
+});
+
 test("keeps default address lookup disabled and exposes the correction entry point", async ({ page }) => {
   const addressRequests: string[] = [];
   page.on("request", request => { if (request.url().includes("/api/address/")) addressRequests.push(request.url()); });
