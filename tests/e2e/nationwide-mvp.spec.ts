@@ -51,6 +51,26 @@ test("pages the browse table both ways and says which rows are shown", async ({ 
   await expect(page.locator(".browse-table tbody tr").first()).toHaveText(firstRow, { useInnerText: true });
 });
 
+test("offers only coming elections and never calls 2026 the next one", async ({ page }) => {
+  await navigate(page, "/?cycle=2026&evidence=any");
+  const cycle = page.getByRole("combobox", { name: "Next election" });
+  await expect(cycle).toHaveValue("");
+  await expect(cycle.locator("option")).toContainText(["Any year", "2027 elections", "2028 elections"]);
+  await expect(cycle.locator("option", { hasText: "2026" })).toHaveCount(0);
+  await expect(page.locator(".priority-list")).not.toContainText("next election 2026");
+  await cycle.selectOption("2027");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page).toHaveURL(/cycle=2027/);
+  await expect(page.locator(".priority-entry").first()).toContainText("next election 2027");
+  await navigate(page, "/?chamber=house");
+  await expect(page.locator(".priority-entry").first()).toContainText(/2026(:| result not retained)/);
+
+  await navigate(page, "/map");
+  const toggle = page.getByRole("checkbox", { name: "Only seats on the 2026 ballot" });
+  await toggle.check();
+  await expect(toggle).toBeChecked();
+});
+
 test("keeps default address lookup disabled and exposes the correction entry point", async ({ page }) => {
   const addressRequests: string[] = [];
   page.on("request", request => { if (request.url().includes("/api/address/")) addressRequests.push(request.url()); });

@@ -549,7 +549,7 @@ export default async function Sources() {
               <article>
                 <div>
                   <h3>Senate {expansionStatus.senate.version}</h3>
-                  <strong>{expansionStatus.senate.seats} seats · {expansionStatus.senate.upIn2026} up in 2026</strong>
+                  <strong>{expansionStatus.senate.seats} seats · {expansionStatus.senate.upIn2026} on the 2026 ballot</strong>
                 </div>
                 <p>
                   {expansionStatus.senate.cashValues} cash values from{" "}

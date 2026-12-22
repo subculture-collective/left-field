@@ -4,6 +4,7 @@ import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 
 import type { PriorityChamber, PublicPriorityBrief } from "./house-priority-index";
+import { electionHeld } from "./election-years";
 import { houseDistrictKey, seatDistrictKey } from "./map-district-key";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 import { priorityStandings } from "./priority-index-view";
@@ -54,6 +55,8 @@ export type MapSeat = Readonly<{
  */
 export type MapSummary = Readonly<{
   cycle: number;
+  /** True once the cycle's general election has passed. */
+  held: boolean;
   snapshotDate: string;
   fills: Readonly<Record<MapLayer, Readonly<Record<string, MapFill>>>>;
 }>;
@@ -125,6 +128,7 @@ const emptyLayers = <T>(make: () => T): Record<MapLayer, T> => Object.fromEntrie
 
 export function mapSummary(): MapSummary {
   const { cycle, snapshotDate, seats } = model();
+  const held = electionHeld(cycle);
   const out = emptyLayers<Record<string, MapFill>>(() => ({}));
   for (const seat of seats) {
     const layer = LAYER_OF[seat.chamber];
@@ -138,7 +142,7 @@ export function mapSummary(): MapSummary {
       topScore: Math.max(fill.topScore, seat.score),
     };
   }
-  return { cycle, snapshotDate, fills: out };
+  return { cycle, held, snapshotDate, fills: out };
 }
 
 export function mapStateDetail(stateCode: string): MapStateDetail | undefined {

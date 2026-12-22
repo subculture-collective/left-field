@@ -98,7 +98,7 @@ export function NationalMap({ summary }: { summary: MapSummary }) {
     <div className="map-controls" role="group" aria-label="Map view">
       <fieldset><legend>Office</legend>{(Object.keys(LAYER_LABELS) as MapLayer[]).map((value) => <button key={value} type="button" aria-pressed={layer === value} onClick={() => chooseLayer(value)}>{LAYER_LABELS[value]}</button>)}</fieldset>
       <fieldset><legend>Color by</legend><button type="button" aria-pressed={mode === "party"} onClick={() => setMode("party")}>Party held</button><button type="button" aria-pressed={mode === "score"} onClick={() => setMode("score")}>Priority score</button></fieldset>
-      <label className="map-toggle"><input type="checkbox" checked={upOnly} onChange={(event) => setUpOnly(event.target.checked)} />Only seats up in {summary.cycle}</label>
+      <label className="map-toggle"><input type="checkbox" checked={upOnly} onChange={(event) => setUpOnly(event.target.checked)} />{summary.held ? `Only seats on the ${summary.cycle} ballot` : `Only seats up in ${summary.cycle}`}</label>
       <label className="map-jump">State<select value={focus ?? ""} onChange={(event) => openState(event.target.value || null)}><option value="">All states</option>{geo?.states.map((state) => <option key={state.stateCode} value={state.stateCode}>{state.name}</option>)}</select></label>
     </div>
     <div className="map-body">
@@ -126,7 +126,7 @@ export function NationalMap({ summary }: { summary: MapSummary }) {
       </figure>
       <aside className="map-panel" aria-live="polite">
         {!focus ? <Intro layer={layer} summary={summary} /> :
-          <StatePanel layer={layer} stateName={focusState?.name ?? focus} detail={detail} selected={selected} onSelect={setSelected} onClose={() => openState(null)} legislativeAvailable={!!summary.fills[layer][focus]} legislativeGeometry={legislativeGeometry} cycle={summary.cycle} />}
+          <StatePanel layer={layer} stateName={focusState?.name ?? focus} detail={detail} selected={selected} onSelect={setSelected} onClose={() => openState(null)} legislativeAvailable={!!summary.fills[layer][focus]} legislativeGeometry={legislativeGeometry} cycle={summary.cycle} held={summary.held} />}
       </aside>
     </div>
   </div>;
@@ -148,22 +148,22 @@ function Intro({ layer, summary }: { layer: MapLayer; summary: MapSummary }) {
   </div>;
 }
 
-function StatePanel({ layer, stateName, detail, selected, onSelect, onClose, legislativeAvailable, legislativeGeometry, cycle }: { layer: MapLayer; stateName: string; detail: Load<MapStateDetail> | null; selected: string | null; onSelect: (key: string) => void; onClose: () => void; legislativeAvailable: boolean; legislativeGeometry: Load<LegislativeGeometry> | null; cycle: number }) {
+function StatePanel({ layer, stateName, detail, selected, onSelect, onClose, legislativeAvailable, legislativeGeometry, cycle, held: cycleHeld }: { layer: MapLayer; stateName: string; detail: Load<MapStateDetail> | null; selected: string | null; onSelect: (key: string) => void; onClose: () => void; legislativeAvailable: boolean; legislativeGeometry: Load<LegislativeGeometry> | null; cycle: number; held: boolean }) {
   const header = <div className="map-panel-head"><p className="eyebrow">{LAYER_LABELS[layer]}</p><h2>{stateName}</h2><button type="button" className="map-back" onClick={onClose}>All states</button></div>;
   if (!detail || detail.state === "loading") return <div>{header}<p className="muted">Loading seats…</p></div>;
   if (detail.state === "unavailable") return <div>{header}<p>This state has no seats in the index.</p></div>;
   const value = detail.value, seats = value.seats[layer];
   if ((layer === "state_senate" || layer === "state_house") && !legislativeAvailable) return <div>{header}<p>This state&rsquo;s legislature is not in the index yet.</p></div>;
-  if (layer === "senate" || layer === "governor") return <div>{header}{seats.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} />)}
-    {layer === "senate" ? <Candidates candidates={value.candidates.senate} race={`${stateName} Senate race`} cycle={cycle} none={seats.some((seat) => seat.nextElectionYear === cycle) ? undefined : `Neither Senate seat is up in ${cycle}.`} /> : <p className="map-note">Governor candidates do not file with the FEC, so this panel lists the current officeholder only.</p>}</div>;
+  if (layer === "senate" || layer === "governor") return <div>{header}{seats.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} held={cycleHeld} />)}
+    {layer === "senate" ? <Candidates candidates={value.candidates.senate} race={`${stateName} Senate race`} cycle={cycle} held={cycleHeld} none={seats.some((seat) => seat.nextElectionYear === cycle) ? undefined : cycleHeld ? `Neither Senate seat was on the ${cycle} ballot.` : `Neither Senate seat is up in ${cycle}.`} /> : <p className="map-note">Governor candidates do not file with the FEC, so this panel lists the current officeholder only.</p>}</div>;
   const keys = [...new Set(seats.map((seat) => seat.key))].sort((a, b) => a.localeCompare(b, "en-US", { numeric: true }));
   const chosen = selected ? seats.filter((seat) => seat.key === selected) : [];
   const legislativeName = (key: string) => legislativeGeometry?.state === "loaded" ? legislativeGeometry.value[layer === "state_senate" ? "upper" : "lower"].find((district) => district.key === key)?.name : undefined;
   return <div>
     {header}
     {selected && <div className="map-selection">
-      {chosen.length ? chosen.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} />) : <p><strong>{layer === "house" ? districtName(selected) : `District ${legislativeName(selected) ?? selected}`}</strong>: no scored seat. The seat may be vacant, its winner may not be on the roster yet, its holder may sit outside both major parties, or its last race gave no usable baseline, such as one with no Democrat.</p>}
-      {layer === "house" ? <Candidates candidates={value.candidates[selected]} race={`${districtName(selected)} race`} cycle={cycle} /> : <p className="map-note">State-legislative candidates do not file with the FEC; this panel lists the current holder.</p>}
+      {chosen.length ? chosen.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} held={cycleHeld} />) : <p><strong>{layer === "house" ? districtName(selected) : `District ${legislativeName(selected) ?? selected}`}</strong>: no scored seat. The seat may be vacant, its winner may not be on the roster yet, its holder may sit outside both major parties, or its last race gave no usable baseline, such as one with no Democrat.</p>}
+      {layer === "house" ? <Candidates candidates={value.candidates[selected]} race={`${districtName(selected)} race`} cycle={cycle} held={cycleHeld} /> : <p className="map-note">State-legislative candidates do not file with the FEC; this panel lists the current holder.</p>}
     </div>}
     <details className="map-district-list" open={!selected}>
       <summary>{keys.length} {layer === "house" ? "districts" : "districts with scored seats"}</summary>
@@ -174,19 +174,19 @@ function StatePanel({ layer, stateName, detail, selected, onSelect, onClose, leg
 
 const districtName = (key: string) => key.endsWith("-00") ? `${key.slice(0, 2)} at-large` : `${key.slice(0, 2)}-${Number(key.slice(3))}`;
 
-function SeatCard({ seat, cycle }: { seat: MapSeat; cycle: number }) {
+function SeatCard({ seat, cycle, held }: { seat: MapSeat; cycle: number; held: boolean }) {
   return <article className="map-seat">
     <div><Link prefetch={false} className="priority-seat" href={`/priorities/${encodeURIComponent(seat.seatCycleId)}`}>{seat.label}</Link><strong className="map-score" title="Provisional priority score">{seat.score.toFixed(1)}</strong></div>
     <h3>{seat.incumbentName} <span className={`party-chip party-${seat.incumbentParty[0]}`}>{holderPartyName(seat)}</span></h3>
-    <p>{ROUTES[seat.route]} · rank {seat.rank.toLocaleString("en-US")} · {seat.nextElectionYear === cycle ? `up in ${cycle}` : `next election ${seat.nextElectionYear}`}{seat.openSeatSignal ? " · incumbent has filed for the Senate" : ""}</p>
+    <p>{ROUTES[seat.route]} · rank {seat.rank.toLocaleString("en-US")} · {seat.nextElectionYear === cycle ? (held ? `on the ${cycle} ballot` : `up in ${cycle}`) : `next election ${seat.nextElectionYear}`}{seat.openSeatSignal ? " · incumbent has filed for the Senate" : ""}</p>
     <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.seatCycleId)}`}>Read the seat brief</Link>
   </article>;
 }
 
-function Candidates({ candidates, race, cycle, none }: { candidates: readonly MapCandidate[] | undefined; race: string; cycle: number; none?: string }) {
+function Candidates({ candidates, race, cycle, held, none }: { candidates: readonly MapCandidate[] | undefined; race: string; cycle: number; held: boolean; none?: string }) {
   if (none) return <p className="map-note">{none}</p>;
   return <section className="map-candidates" aria-label={`${cycle} candidates`}>
-    <h3>{cycle} candidates registered with the FEC</h3>
+    <h3>{cycle} candidates registered with the FEC{held ? " (election held)" : ""}</h3>
     {!candidates?.length ? <p className="muted">No statutory candidates are on file for the {race}.</p> : <table>
       <thead><tr><th scope="col">Candidate</th><th scope="col">Raised</th><th scope="col">Cash on hand</th></tr></thead>
       <tbody>{candidates.map((candidate) => <tr key={candidate.candidateId}><td><strong>{candidate.name}</strong><small>{FEC_PARTIES[candidate.party] ?? candidate.party}{candidate.incumbent ? " · incumbent" : ""}</small></td><td>{money(candidate.receipts)}</td><td>{money(candidate.cashOnHand)}</td></tr>)}</tbody>

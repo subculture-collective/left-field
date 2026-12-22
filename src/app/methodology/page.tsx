@@ -22,7 +22,7 @@ export default async function Methodology() {
   const republicans = rows.filter((row) => row.incumbentParty === "Republican");
   const covered = (key: string, candidates = rows) => candidates.filter((row) => row.scoreDrivers.some((driver) => driver.key === key && driver.score !== null)).length;
   const stateScored = expansionStatus?.stateLegislative.scored ?? null;
-  const noDemocratFiledSentence = (count: number) => count === 0 ? "" : ` ${count} ranked Republican-held ${count === 1 ? "seat" : "seats"} up in 2026 ${count === 1 ? "has" : "have"} no Democratic filer in the retained 2026 primaries, and ${count === 1 ? "its brief says" : "their briefs say"} so. A Democrat could still reach such a seat's general ballot by winning the primary as a write-in or through a nomination made after it. The flag applies only where the 2026 general is not retained yet.`;
+  const noDemocratFiledSentence = (count: number) => count === 0 ? "" : ` ${count} ranked Republican-held ${count === 1 ? "seat" : "seats"} on the 2026 ballot ${count === 1 ? "has" : "have"} no Democratic filer in the retained 2026 primaries, and ${count === 1 ? "its brief says" : "their briefs say"} so. A Democrat could still reach such a seat's general ballot by winning the primary as a write-in or through a nomination made after it. The flag applies only where the 2026 general is not retained yet.`;
   const swingLabel = (shift: number) => shift === 0 ? "None (the published score)" : `${Math.abs(shift)} points toward ${shift > 0 ? "Democrats" : "Republicans"}`;
 
   return <Shell release={page.release}><main id="content" className="page method-page">

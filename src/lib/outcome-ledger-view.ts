@@ -85,6 +85,12 @@ export function outcomeFor(seatId: string): SeatOutcomeRow | undefined {
   return loadOutcomeLedger().rows.find((row) => row.seatId === seatId);
 }
 
+/** What a seat whose listed election has been held says about its result; names an earlier holder when the brief's has changed. */
+export function heldResultLabel(row: SeatOutcomeRow | undefined, year: number, currentHolderId: string): string {
+  if (!row || row.outcome === "unknown") return `${year} result not retained`;
+  return `${year}: ${outcomeLabel(row.outcome)}${row.holderId === currentHolderId ? "" : ` (${row.holderName})`}`;
+}
+
 export interface OutcomeFilters {
   readonly chamber?: string;
   readonly route?: string;
