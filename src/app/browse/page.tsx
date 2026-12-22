@@ -4,8 +4,9 @@ import Link from "next/link";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { holderPartyName } from "@/lib/priority-index-view";
+import { PageUnavailableError } from "@/ui/page-failure";
 import { loadBrowsePage } from "@/ui/server-data";
-import { Shell, RouteState, Status, fact, fmtDate, fmtMoney, incumbencyLabel, partyLabel, words } from "@/components/presentational";
+import { Shell, Status, fact, fmtDate, fmtMoney, incumbencyLabel, partyLabel, words } from "@/components/presentational";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/browse", "Browse seat records", "Factual House and Senate seat records for the active release, with source context and stated coverage.");
@@ -36,7 +37,7 @@ export default async function Home({ searchParams }: Props) {
   // An address with a filter the form cannot send shows every record and says so.
   const ignored = !asked.ok && asked.code === "invalid_request";
   const result = ignored ? await loadBrowsePage({}) : asked;
-  if (!result.ok) return <RouteState code={result.code} />;
+  if (!result.ok) throw new PageUnavailableError();
   const { value: page } = result;
   const prev = ignored ? [] : [earlier ?? []].flat();
   const cursor = !ignored && typeof query.cursor === "string" && query.cursor ? query.cursor : undefined;

@@ -2,7 +2,8 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadMethodologyPage } from "@/ui/server-data";
-import { Shell, RouteState, fmtDate } from "@/components/presentational";
+import { PageUnavailableError } from "@/ui/page-failure";
+import { Shell, fmtDate } from "@/components/presentational";
 import { housePriorityBriefsV11 } from "@/lib/house-priority-index";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata("/methodology", "Method", "How th
 export default async function Methodology() {
   const [result, expansionStatus] = await Promise.all([loadMethodologyPage(), loadRapidExpansionStatus()]);
   const outcomes = loadOutcomeLedger();
-  if (!result.ok) return <RouteState code={result.code} />;
+  if (!result.ok) throw new PageUnavailableError();
   const { value: page } = result;
   const rows = housePriorityBriefsV11();
   const openSeats = rows.filter((row) => row.openSeatSignal !== null);

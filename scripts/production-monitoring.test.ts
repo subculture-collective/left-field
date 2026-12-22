@@ -41,7 +41,8 @@ describe("factual production monitoring artifacts", () => {
       await tool("docker", `if [[ $1 == inspect ]]; then echo healthy; elif [[ "$*" == *nationwide_validation_gates* ]]; then echo rel_x,1,0,0,0,0,0; fi\n`);
       await tool("curl", `while (($#)); do case $1 in --output) out=$2; shift 2;; --dump-header|--write-out|--max-time|--header) shift 2;; --*) shift;; *) url=$1; shift;; esac; done
 if [[ $url == */maps/* ]]; then printf 404; exit; fi
-{ printf '%011000d' 0; echo "$PAGE_LABEL"; } > "$out"; printf 200\n`);
+# Only a page that reads the database prints the release label.
+{ printf '%011000d' 0; [[ $url == */methodology ]] && echo "$PAGE_LABEL"; } > "$out"; printf 200\n`);
       const monitor = (pageLabel: string) => promisify(execFile)("bash", [artifact("monitor-factual.sh")], { env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, METRIC_FILE: join(bin, "factual.prom"), EXPECTED_RELEASE_ID: "rel_x", EXPECTED_RELEASE_LABEL: "Release One", PAGE_LABEL: pageLabel, ATTEMPTS: "1" } });
       await expect(monitor("Release One")).resolves.toMatchObject({ stderr: "" });
       await expect(monitor("Release Two")).rejects.toMatchObject({ code: 1, stderr: "attempt 1 of 1 failed: public page content, release identity, Caddy route, origin route\n" });

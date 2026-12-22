@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { UNAVAILABLE_COPY } from "@/ui/page-failure";
 export function fmtDate(value: string | null | undefined) {
   if (!value) return "Not published";
   // Leave a value that is not a date readable instead of throwing on it.
@@ -204,17 +203,10 @@ export function RouteState({
   code,
 }: {
   code:
-    | "invalid_request"
     | "not_found"
-    | "page_not_found"
-    | "unavailable"
-    | "configuration";
+    | "page_not_found";
 }) {
   const copy = {
-    invalid_request: [
-      "Request not available",
-      "This URL includes a filter or value this factual release does not accept.",
-    ],
     not_found: [
       "Seat not in this release",
       "This seat is not present in the active factual release.",
@@ -222,11 +214,6 @@ export function RouteState({
     page_not_found: [
       "Page not found",
       "This address does not match a page, seat record, or brief in the current release.",
-    ],
-    unavailable: [UNAVAILABLE_COPY.heading, UNAVAILABLE_COPY.body],
-    configuration: [
-      "Research data unavailable",
-      "This deployment is not configured to serve the factual release.",
     ],
   }[code];
   return (

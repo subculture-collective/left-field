@@ -10,8 +10,9 @@ import { reportPageFailure, UNAVAILABLE_COPY } from "@/ui/page-failure";
  * A page cannot do this itself: the App Router has no way to set a page's
  * status, and `loading.tsx` commits 200 before the read finishes. So the read
  * every one of these pages starts with, the published release, runs here first.
- * Monitors, caches and search engines then see the outage. The Priority Index
- * and its briefs need no database and are not in the matcher.
+ * Monitors, caches and search engines then see the outage. A read that fails
+ * later in a page throws, which answers 500. The Priority Index and its briefs
+ * need no database and are not in the matcher.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   // Without a database, development serves the in-memory release.
@@ -25,7 +26,15 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   }
 }
 
-export const config = { matcher: ["/browse", "/methodology", "/seats/:id", "/sources"] };
+// A prefetch does not render the page, so it needs no check. Next reads this at build time: write every value out.
+export const config = {
+  matcher: [
+    { source: "/browse", missing: [{ type: "header", key: "next-router-prefetch" }] },
+    { source: "/methodology", missing: [{ type: "header", key: "next-router-prefetch" }] },
+    { source: "/seats/:id", missing: [{ type: "header", key: "next-router-prefetch" }] },
+    { source: "/sources", missing: [{ type: "header", key: "next-router-prefetch" }] },
+  ],
+};
 
 const unavailablePage = `<!doctype html>
 <html lang="en">

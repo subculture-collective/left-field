@@ -17,10 +17,14 @@ const ALIGNMENT_TRACKERS_AS_OF = "2026-08-04";
  */
 const lock = readSourceLock();
 const senators = (JSON.parse(readRetainedSource(lock, congressLegislatorsIdFor(readRefreshInputs())).bytes.toString("utf8")) as { terms: RosterTerm[] }[])
-  .map((person) => person.terms.at(-1)!)
+  .map((person) => ({ ...person.terms.at(-1)!, terms: person.terms }))
   .filter((term) => term.type === "sen")
   .map((term) => ({ ...term, seatId: `seat_senate_${term.state.toLowerCase()}_${term.class}_current`, caucus: term.party === "Republican" ? "Republican" : "Democratic", electionYear: Number(term.end.slice(0, 4)) - (term.end.slice(5, 7) === "01" ? 1 : 0) }));
 const caucusSize = (caucus: string): number => senators.filter((row) => row.caucus === caucus).length;
+
+/** Seats whose holder sat in the Senate on a day. A re-elected senator counts; one who left and came back later does not. */
+const seatsHeldBySenatorsOf = (day: string): Set<string> =>
+  new Set(senators.filter((row) => row.terms.some((term) => term.type === "sen" && term.start <= day && term.end >= day)).map((row) => row.seatId));
 
 describe("Senate score v0.1", () => {
   const value = buildSenateScoreV01Projection();
@@ -45,13 +49,15 @@ describe("Senate score v0.1", () => {
   it("measures alignment for every Democratic-caucus senator the trackers could cover", () => {
     expect(value.rows.filter((row) => row.caucus === "Republican" && row.alignmentGap !== null)).toEqual([]);
     const unmeasured = value.rows.filter((row) => row.caucus === "Democratic" && row.alignmentGap === null);
-    expect(unmeasured.filter((row) => row.firstSenateServiceDate <= ALIGNMENT_TRACKERS_AS_OF && row.termStart <= ALIGNMENT_TRACKERS_AS_OF).map((row) => row.officialName)).toEqual([]);
+    const covered = seatsHeldBySenatorsOf(ALIGNMENT_TRACKERS_AS_OF);
+    expect(unmeasured.filter((row) => covered.has(row.seatId)).map((row) => row.officialName)).toEqual([]);
   });
 
   it("leaves cash empty only where the held FEC snapshot has no Senate committee for the senator", () => {
     for (const row of value.rows) expect(row.cashOnHand === null, `${row.seatLabel} ${row.officialName}`).toBe(row.fecCandidateId === null);
     // A senator elected before the hold filed with the FEC, so only an appointee or a senator seated after it may be missing.
-    expect(value.rows.filter((row) => row.cashOnHand === null && !row.appointed && row.termStart <= FEDERAL_CASH_HOLD.asOf).map((row) => row.seatLabel)).toEqual([]);
+    const seated = seatsHeldBySenatorsOf(FEDERAL_CASH_HOLD.asOf);
+    expect(value.rows.filter((row) => row.cashOnHand === null && !row.appointed && seated.has(row.seatId)).map((row) => row.seatLabel)).toEqual([]);
   });
 
   it("holds cash at the last FEC snapshot before the 2026 general", () => {

@@ -1,12 +1,12 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageUnavailableError } from "@/ui/page-failure";
 import { loadSourcesPage } from "@/ui/server-data";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import type { SourcesPageViewModel } from "@/ui/view-models";
 import {
   Shell,
-  RouteState,
   Status,
   fmtCount,
   fmtDate,
@@ -30,7 +30,7 @@ export default async function Sources() {
       loadRapidLocalContextCoverage(),
       loadRapidExpansionStatus(),
     ]);
-  if (!result.ok) return <RouteState code={result.code} />;
+  if (!result.ok) throw new PageUnavailableError();
   const { value: page } = result;
   const indexRows = housePriorityBriefsV11();
   const outcomeLedger = loadOutcomeLedger();

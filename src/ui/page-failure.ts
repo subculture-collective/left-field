@@ -13,6 +13,14 @@ export function pageFailureCode(error: unknown): string {
   return error instanceof Error ? error.name : "UNKNOWN";
 }
 
+/**
+ * Stops a page whose read failed after `src/proxy.ts` let it through, so it answers 500 and shows `app/error.tsx`.
+ * Returning a "temporarily unavailable" page instead would answer 200, because a page cannot set its own status.
+ */
+export class PageUnavailableError extends Error {
+  public constructor() { super("The page's data could not be read"); this.name = "PageUnavailableError"; }
+}
+
 /** Writes the one log line for a page that could not be loaded. */
 export function reportPageFailure(route: string, error: unknown): void {
   console.error(JSON.stringify({ event: "page_load_failed", route, code: pageFailureCode(error) }));

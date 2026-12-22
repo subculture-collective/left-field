@@ -139,6 +139,13 @@ jobs:
             echo "::error::The refresh changed files outside data/ and docs/reviews/: ${outside//$'\n'/, }"
             exit 1
           fi
+          # A path alone would let through a symlink, a submodule or a .gitattributes file.
+          special="$(git diff --cached --raw --no-renames | grep -Ev '^:[0-9]{6} (100644|100755|000000) ' || true)"
+          special+="$(git diff --cached --name-only --no-renames | grep -E '(^|/)\.git' || true)"
+          if [ -n "$special" ]; then
+            echo "::error::The refresh may add only regular files: ${special//$'\n'/, }"
+            exit 1
+          fi
           git commit --quiet -m "Refresh priority index inputs ${date}"
           git push origin "$branch"
           { echo "date=$date"; echo "branch=$branch"; echo "head=$(git rev-parse HEAD)"; } >> "$GITHUB_OUTPUT"
@@ -217,9 +224,13 @@ jobs:
           echo "Mirror CI: $result"
           if [ "$result" = success ]; then exit 0; fi
           # A reviewer's push to the branch cancels this run and starts another, which they are watching.
-          if [ "$result" = cancelled ] && [ "$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha || true)" != "$HEAD" ]; then
-            echo "The branch has moved on."
-            exit 0
+          # If GitHub does not say where the branch is, this fails, so the alert goes out.
+          if [ "$result" = cancelled ]; then
+            now="$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha)"
+            if [ "$now" != "$HEAD" ]; then
+              echo "The branch has moved on."
+              exit 0
+            fi
           fi
           exit 1
 
@@ -256,7 +267,9 @@ jobs:
             steps="$(failed_steps "$MIRROR_RUN" | grep -v '^Mirror CI gate:' || true)"
             link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$MIRROR_RUN"
           fi
-          if [ -z "$steps" ]; then steps="$(failed_steps "$GITHUB_RUN_ID")"; fi
+          # The message goes out even when GitHub cannot list the steps.
+          if [ -z "$steps" ]; then steps="$(failed_steps "$GITHUB_RUN_ID" || true)"; fi
+          if [ -z "$steps" ]; then steps="an unknown step (GitHub did not list it)"; fi
           printf 'Failed at:\n%s\n' "$steps" | tee -a "$GITHUB_STEP_SUMMARY" |
             curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 20 --output /dev/null \
               -H "Authorization: Bearer $NTFY_TOKEN" -H "Title: Left Field weekly refresh failed" \

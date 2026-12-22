@@ -39,6 +39,8 @@ describe("database page proxy", () => {
   });
 
   it("guards every page that reads the database and leaves the Priority Index out", () => {
-    expect(config.matcher).toEqual(["/browse", "/methodology", "/seats/:id", "/sources"]);
+    expect(config.matcher.map((entry) => entry.source)).toEqual(["/browse", "/methodology", "/seats/:id", "/sources"]);
+    // A prefetch does not render the page, so it must not reach the database either.
+    expect(config.matcher.every((entry) => entry.missing.some((header) => header.key === "next-router-prefetch"))).toBe(true);
   });
 });
