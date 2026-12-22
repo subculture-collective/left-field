@@ -66,6 +66,27 @@ Acceptance testing has additional isolated-database and restricted-login
 requirements; follow the guardrails printed by `make acceptance` rather than
 pointing tests at an existing database.
 
+## Unreached and retired code
+
+`npm run report:unreached` lists the `src/` and `scripts/` modules that the
+site, the workflows, the deploy files and the commands named in the runbooks do
+not reach. Tests do not count as use. A script you only run by hand is listed
+unless a runbook names it.
+
+The August 2026 primary-evidence review packages are no longer built here. Their
+data files and source-lock entries are still in `data/`. The tag
+`retired-primary-evidence-builders` marks the last commit that has the builders,
+their scripts and their npm commands. To rebuild a package:
+
+```bash
+git checkout retired-primary-evidence-builders
+npm ci
+npm run <command>   # for example generate:ct-final-primary-ballot-receipt
+```
+
+`package.json` at that tag lists the commands. The California top-two extraction
+also needs the packages in `requirements-ca-primary-extraction.txt`.
+
 ## Privacy and evidence
 
 - Submitted addresses are intended for transient district resolution and must
