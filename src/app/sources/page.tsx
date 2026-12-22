@@ -411,7 +411,7 @@ export default async function Sources() {
         <section className="record-section">
           <div className="section-heading-pair">
             <div>
-              <p className="eyebrow">ACTIVE V0.9</p>
+              <p className="eyebrow">HOUSE LAYER V0.9</p>
               <h2>Coverage-scaled Republican route, direct primary evidence, and exact county context</h2>
             </div>
             <p>
