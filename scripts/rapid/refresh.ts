@@ -15,8 +15,10 @@
  * their public URL. Nothing is overwritten: a snapshot that already exists for
  * the date is verified against the lock instead of fetched again.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, join } from "node:path";
 
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { FEDERAL_CASH_HOLD, readRefreshInputs, REFRESH_INPUTS, serializeRefreshInputs, type RefreshInputs } from "@/rapid-acquisition/refresh-inputs";
@@ -58,6 +60,19 @@ async function retain(lock: SourceLock, id: string, path: string, url: string): 
   return upsertSourceLockEntry(lock, derivedArtifactEntry({ id, url, retainedPath: path, bytes, kind: "source", parentIds: [] }));
 }
 
+/**
+ * The Open States executive files on main. Git lists them, not the GitHub API: anonymous API calls share a limit of
+ * 60 an hour per address, which other jobs on a hosted runner's address use up.
+ */
+function listExecutiveFiles(): string[] {
+  const directory = mkdtempSync(join(tmpdir(), "openstates-people-"));
+  try {
+    execFileSync("git", ["clone", "--quiet", "--depth", "1", "--filter=blob:none", "--no-checkout", "--branch", "main", "https://github.com/openstates/people.git", directory], { stdio: ["ignore", "ignore", "inherit"] });
+    return execFileSync("git", ["-C", directory, "ls-tree", "-r", "-z", "--name-only", "HEAD", "data/"], { encoding: "utf8", maxBuffer: 64 << 20 })
+      .split("\0").filter((path) => /^data\/[a-z]{2}\/executive\/[^/]+\.yml$/.test(path));
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+}
+
 async function main(): Promise<void> {
   let lock = readSourceLock();
   const cycle = cycleOption !== undefined ? Number(cycleOption) : readRefreshInputs(process.cwd(), lock).fecCandidateSummaryCycle;
@@ -75,16 +90,16 @@ async function main(): Promise<void> {
     lock = await retain(lock, id, `data/source/rapid/state-legislative-roster/${stamp}/${code}.csv`, `https://data.openstates.org/people/current/${code}.csv`);
     rosterIds.push(id);
   }
-  // Open States executive rosters: one YAML per statewide officer, listed through the GitHub contents API (CC0).
+  // Open States executive rosters: one YAML per statewide officer (CC0).
   const executiveIds: string[] = [];
+  const executiveFiles = listExecutiveFiles();
   for (const code of Object.values(US_STATE_CODES).map((value) => value.toLowerCase()).sort()) {
-    const listing = await fetch(`https://api.github.com/repos/openstates/people/contents/data/${code}/executive`, { headers: { "User-Agent": "dsa-seats-intake" } });
-    if (!listing.ok) throw new Error(`REFRESH_EXECUTIVE_LISTING_FAILED:${listing.status}:${code}`);
-    const files = (await listing.json()) as { name: string; download_url: string }[];
-    for (const file of files.filter((entry) => entry.name.endsWith(".yml")).sort((left, right) => left.name.localeCompare(right.name))) {
-      const uuid = file.name.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.yml$/)?.[1] ?? file.name.replace(/\.yml$/, "");
+    const files = executiveFiles.filter((path) => path.startsWith(`data/${code}/`)).map((path) => basename(path)).sort((left, right) => left.localeCompare(right));
+    if (files.length === 0) throw new Error(`REFRESH_EXECUTIVE_LISTING_EMPTY:${code}`);
+    for (const name of files) {
+      const uuid = name.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.yml$/)?.[1] ?? name.replace(/\.yml$/, "");
       const id = `openstates-executive-${code}-${uuid}-${stamp}`;
-      lock = await retain(lock, id, `data/source/rapid/state-executives/${stamp}/${code}/${file.name}`, file.download_url);
+      lock = await retain(lock, id, `data/source/rapid/state-executives/${stamp}/${code}/${name}`, `https://raw.githubusercontent.com/openstates/people/main/data/${code}/executive/${encodeURIComponent(name)}`);
       executiveIds.push(id);
     }
   }
