@@ -24,7 +24,7 @@
     }
   ],
   "sourceIds": [
-    "congress-legislators-current-20261211",
+    "congress-legislators-current-20261222",
     "congressional-democrat-left-tracker-119th-house-20260804",
     "congressional-democrat-palestine-tracker-119th-house-20260730",
     "refresh-inputs-v1",
@@ -4523,65 +4523,65 @@
       "seatLabel": "OH-S3",
       "stateCode": "OH",
       "senateClass": 3,
-      "bioguideId": "H001104",
-      "officialName": "Jon Husted",
-      "birthYear": 1967,
-      "incumbentParty": "Republican",
-      "caucus": "Republican",
-      "termStart": "2025-01-21",
-      "termEnd": "2026-12-15",
-      "nextElectionYear": 2026,
-      "appointed": true,
-      "firstSenateServiceDate": "2025-01-21",
-      "cumulativeSenateServiceYears": 1.5,
+      "bioguideId": "B000944",
+      "officialName": "Sherrod Brown",
+      "birthYear": 1952,
+      "incumbentParty": "Democratic",
+      "caucus": "Democratic",
+      "termStart": "2026-12-15",
+      "termEnd": "2029-01-03",
+      "nextElectionYear": 2028,
+      "appointed": false,
+      "firstSenateServiceDate": "2007-01-04",
+      "cumulativeSenateServiceYears": 18,
       "presidentialDemocraticMargin2024": -11.21,
-      "fecCandidateId": "S6OH00304",
-      "cashOnHand": 4239096.57,
-      "receipts": 19894785.94,
-      "disbursements": 15655689.37,
-      "financeCoverageThrough": "2026-10-22",
+      "fecCandidateId": "S6OH00163",
+      "cashOnHand": 4452803.32,
+      "receipts": 68409199.85,
+      "disbursements": 63956396.53,
+      "financeCoverageThrough": "2026-10-14",
       "leftScore": null,
       "palestineScore": null,
       "alignmentGap": null,
       "alignmentCoverage": 0,
-      "stateContestation": 51,
-      "stateContestationCycleYear": 2026,
-      "route": "republican_fringe_general",
-      "score": 39.6,
-      "blueBaseline": null,
-      "competitiveness": 55.2,
-      "structuralBaseline": null,
-      "cashVulnerability": 3.6,
-      "availableWeight": 0.85,
-      "coverageMultiplier": 0.94,
+      "stateContestation": null,
+      "stateContestationCycleYear": null,
+      "route": "democratic_incumbent_primary",
+      "score": 0.5,
+      "blueBaseline": 0,
+      "competitiveness": null,
+      "structuralBaseline": 0,
+      "cashVulnerability": 2.5,
+      "availableWeight": 0.8,
+      "coverageMultiplier": 0.92,
       "drivers": [
         {
-          "key": "general_election_competitiveness",
-          "label": "General-election competitiveness",
-          "score": 55.2,
-          "weight": 0.45
+          "key": "blue_baseline",
+          "label": "Blue baseline",
+          "score": 0,
+          "weight": 0.45499999999999996
+        },
+        {
+          "key": "primary_feasibility",
+          "label": "Primary feasibility",
+          "score": null,
+          "weight": 0.195
+        },
+        {
+          "key": "incumbent_alignment_gap",
+          "label": "Incumbent alignment gap",
+          "score": null,
+          "weight": 0.2
         },
         {
           "key": "cash_vulnerability",
           "label": "Cash vulnerability",
-          "score": 3.6,
-          "weight": 0.2
-        },
-        {
-          "key": "local_context",
-          "label": "Local context",
-          "score": null,
+          "score": 2.5,
           "weight": 0.15
-        },
-        {
-          "key": "state_primary_contestation",
-          "label": "State Democratic primary contestation",
-          "score": 51,
-          "weight": 0.2
         }
       ],
-      "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.85)",
-      "rowSha256": "22b7321fd5e7a4244a12a42da129a7c5c58325ca1ef8b010490af0dc2771a5f7"
+      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.8)",
+      "rowSha256": "254532f20a14a14d152e47a1f300aea0d9449591fa64dc81a2fb4b72c8e1131a"
     },
     {
       "seatId": "seat_senate_ok_2_current",
@@ -6536,15 +6536,15 @@
   ],
   "summary": {
     "seats": 100,
-    "democraticCaucus": 47,
-    "republicanCaucus": 53,
-    "upIn2026": 34,
+    "democraticCaucus": 48,
+    "republicanCaucus": 52,
+    "upIn2026": 33,
     "cashValues": 99,
     "alignmentValues": 47,
-    "stateContestationValues": 8,
+    "stateContestationValues": 7,
     "democraticMaxScore": 76.3,
     "republicanMaxScore": 66.4
   },
-  "rowSetSha256": "00857afe882efc591c95ce18d4a9ad8cf1e46ffb5e1fde3ac04d6e0e318b4620",
-  "packageSha256": "a57884bdd1ac798684ddf9ce288ee463398051601f6afdf44ea3eab24ea079fb"
+  "rowSetSha256": "e55920bfaefe25371d483933bf97b384335c1f247d87dc6095f046e55cf99be7",
+  "packageSha256": "c7a7dd8864bbb8848c767229f1ad7ef52c2a672a5f6cbcccf6cadf0971fbae49"
 }
