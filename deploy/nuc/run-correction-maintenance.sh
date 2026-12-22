@@ -17,4 +17,7 @@ env_file=$app_base/runtime/factual.env
 [ -f "$compose_file" ] || { printf '%s\n' "exact release compose file is missing" >&2; exit 1; }
 [ -f "$env_file" ] || { printf '%s\n' "factual environment file is missing" >&2; exit 1; }
 
-exec /usr/bin/docker compose -p dsa-seats-r1 --env-file "$env_file" -f "$compose_file" run --rm correction-maintenance
+# --no-deps: the service depends on role-grants, which depends on migrate. Without
+# it every nightly run would migrate the database and reset its role passwords and
+# row policies from this release's image.
+exec /usr/bin/docker compose -p dsa-seats-r1 --env-file "$env_file" -f "$compose_file" run --rm --no-deps correction-maintenance

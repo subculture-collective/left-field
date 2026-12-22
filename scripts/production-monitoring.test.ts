@@ -1,5 +1,8 @@
-import { readFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
+import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 
 const artifact = (name: string): string => join(process.cwd(), "deploy", "nuc", name);
@@ -31,38 +34,18 @@ describe("factual production monitoring artifacts", () => {
     expect(script).not.toMatch(/printf 'dsa_seats_[^']*\{[^']*release_id=/);
   });
 
-  it("defines bounded alerts for route, storage, ingestion, validation, and maps", async () => {
-    const rules = await readFile(artifact("dsa-seats-alerts.yml"), "utf8");
-    for (const alert of [
-      "DsaSeatsFactualMonitorStale",
-      "DsaSeatsPublicRouteUnavailable",
-      "DsaSeatsPublicBodyContractFailed",
-      "DsaSeatsExpectedReleaseMismatch",
-      "DsaSeatsSyntheticContentDetected",
-      "DsaSeatsCaddyRouteFailed",
-      "DsaSeatsOriginRouteFailed",
-      "DsaSeatsComponentUnhealthy",
-      "DsaSeatsDatabaseProbeFailed",
-      "DsaSeatsValidationGateFailed",
-      "DsaSeatsIngestionFailed",
-      "DsaSeatsIngestionStuck",
-      "DsaSeatsBackupFailed",
-      "DsaSeatsBackupStale",
-      "DsaSeatsRestoreDrillFailed",
-      "DsaSeatsRestoreDrillStale",
-      "DsaSeatsMapIntegrityFailed",
-      "DsaSeatsSnapshotRestoreFailed",
-      "DsaSeatsSnapshotRestoreStale",
-    ]) expect(rules).toContain(`alert: ${alert}`);
-    expect(rules).not.toMatch(/receiver|webhook|token|address|correction|donor/i);
-  });
-
-  it("ships an idempotent registrar for the active Prometheus configuration", async () => {
-    const registrar = await readFile(artifact("register-prometheus-rules.sh"), "utf8");
-    expect(registrar).toContain("promtool check rules");
-    expect(registrar).toContain("promtool check config");
-    expect(registrar).toContain("PROMETHEUS_RULE_REFERENCE");
-    expect(registrar).toContain("rollback");
+  it("exits zero when every check passes, and names the failing checks when every attempt fails", async () => {
+    const bin = await mkdtemp(join(tmpdir(), "left-field-monitor-"));
+    try {
+      const tool = async (name: string, body: string): Promise<void> => { await writeFile(join(bin, name), `#!/bin/bash\n${body}`); await chmod(join(bin, name), 0o755); };
+      await tool("docker", `if [[ $1 == inspect ]]; then echo healthy; elif [[ "$*" == *nationwide_validation_gates* ]]; then echo rel_x,1,0,0,0,0,0; fi\n`);
+      await tool("curl", `while (($#)); do case $1 in --output) out=$2; shift 2;; --dump-header|--write-out|--max-time|--header) shift 2;; --*) shift;; *) url=$1; shift;; esac; done
+if [[ $url == */maps/* ]]; then printf 404; exit; fi
+{ printf '%011000d' 0; echo "$PAGE_LABEL"; } > "$out"; printf 200\n`);
+      const monitor = (pageLabel: string) => promisify(execFile)("bash", [artifact("monitor-factual.sh")], { env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, METRIC_FILE: join(bin, "factual.prom"), EXPECTED_RELEASE_ID: "rel_x", EXPECTED_RELEASE_LABEL: "Release One", PAGE_LABEL: pageLabel, ATTEMPTS: "1" } });
+      await expect(monitor("Release One")).resolves.toMatchObject({ stderr: "" });
+      await expect(monitor("Release Two")).rejects.toMatchObject({ code: 1, stderr: "attempt 1 of 1 failed: public page content, release identity, Caddy route, origin route\n" });
+    } finally { await rm(bin, { recursive: true, force: true }); }
   });
 
   it("schedules a hardened one-shot probe with an explicit release environment", async () => {
@@ -76,16 +59,13 @@ describe("factual production monitoring artifacts", () => {
   });
 
   it("schedules the snapshot restore drill without touching the lifecycle drill", async () => {
-    const [service, timer, rules] = await Promise.all([
+    const [service, timer] = await Promise.all([
       readFile(artifact("dsa-seats-snapshot-restore-drill.service"), "utf8"),
       readFile(artifact("dsa-seats-snapshot-restore-drill.timer"), "utf8"),
-      readFile(artifact("dsa-seats-alerts.yml"), "utf8"),
     ]);
     expect(service).toContain("ExecStart=/usr/local/sbin/dsa-seats-factual-restore-drill.sh --snapshot-only\n");
     expect(timer).toContain("OnCalendar=Wed *-*-* 11:05:00");
     expect(timer).toContain("Persistent=false");
-    // Fifteen days: one missed weekly run does not page.
-    expect(rules).toMatch(/dsa_seats_snapshot_restore_last_success_unixtime\{[^}]*\} > 1296000/);
   });
 
   it("includes factual monitoring configuration in the encrypted recovery set", async () => {
@@ -95,9 +75,8 @@ describe("factual production monitoring artifacts", () => {
       "dsa-seats-factual-monitor.service",
       "dsa-seats-factual-monitor.timer",
       "dsa-seats-factual-monitor.env",
-      "prometheus.yml",
-      "dsa-seats-alerts.yml",
       "dsa_seats_factual.prom",
     ]) expect(backup).toContain(recoveryFile);
+    expect(backup).not.toMatch(/prometheus/i);
   });
 });

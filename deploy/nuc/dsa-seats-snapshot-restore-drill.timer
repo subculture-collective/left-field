@@ -1,5 +1,5 @@
 [Unit]
-Description=Weekly isolated restore of the newest Left Field backup (alert after 15 days without a pass)
+Description=Weekly isolated restore of the newest Left Field backup (the job check alerts on a failure, or after 15 days without a pass)
 
 [Timer]
 # Outside NUC's 01:30-04:45 restic window and after the nightly backup. Not

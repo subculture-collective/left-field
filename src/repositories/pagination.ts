@@ -35,12 +35,15 @@ export function encodeSeatCursor(cursor: SeatCursorInput): string {
   return Buffer.from(JSON.stringify(cursor)).toString("base64url");
 }
 
+/** The address names a page this release and query do not have: the visitor's link is stale, not the database. */
+export class SeatCursorError extends Error {}
+
 export function decodeSeatCursor(encoded: string, releaseId: ReleaseId, query: SeatQuery): SeatCursor {
-  if (encoded.length > 500) throw new Error("Invalid seat page cursor");
+  if (encoded.length > 500) throw new SeatCursorError("Invalid seat page cursor");
   let raw: unknown;
-  try { raw = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")); } catch { throw new Error("Invalid seat page cursor"); }
+  try { raw = JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")); } catch { throw new SeatCursorError("Invalid seat page cursor"); }
   const cursor = cursorSchema.safeParse(raw);
-  if (!cursor.success || cursor.data.releaseId !== releaseId || JSON.stringify(cursor.data.query) !== JSON.stringify(query)) throw new Error("Seat page cursor does not match this request");
+  if (!cursor.success || cursor.data.releaseId !== releaseId || JSON.stringify(cursor.data.query) !== JSON.stringify(query)) throw new SeatCursorError("Seat page cursor does not match this request");
   return cursor.data as SeatCursor;
 }
 
@@ -55,7 +58,7 @@ export function pageSortedSeatItems(items: readonly SeatListItem[], releaseId: R
   if (parsed.cursor) {
     const cursor = decodeSeatCursor(parsed.cursor, releaseId, query);
     const index = items.findIndex((item) => String(item.id) === cursor.id && (seatSortValue(item, query) === null) === cursor.missing && seatSortValue(item, query) === cursor.sortValue);
-    if (index < 0) throw new Error("Seat page cursor is no longer valid");
+    if (index < 0) throw new SeatCursorError("Seat page cursor is no longer valid");
     start = index + 1;
   }
   const page = items.slice(start, start + parsed.limit);

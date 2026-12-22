@@ -13,12 +13,10 @@ readonly FEC_V2_VOLUME="${FEC_V2_VOLUME:-dsa-seats-r1_fec_v2_objects}"
 readonly RESTIC_REPOSITORY="${RESTIC_REPOSITORY:-sftp:onnwee@10.0.0.50:/mnt/data2/backups/nuc/restic}"
 readonly RESTIC_PASSWORD_FILE="${RESTIC_PASSWORD_FILE:-/etc/nuc-router-backup/restic-password}"
 readonly ROUTER_BACKUP_SSH_KEY="${ROUTER_BACKUP_SSH_KEY:-/home/onnwee/.ssh/id_ed25519}"
-readonly NTFY_URL="${NTFY_URL:-http://10.0.0.56:8085/backups}"
+readonly NTFY_URL="${NTFY_URL:-http://10.0.0.56:8085/homelab}"
 readonly METRIC_FILE="${METRIC_FILE:-/srv/server/monitoring/data/node-exporter-textfile/dsa_seats_backup.prom}"
 readonly RESTORE_METRIC_FILE="${RESTORE_METRIC_FILE:-/srv/server/monitoring/data/node-exporter-textfile/dsa_seats_restore.prom}"
 readonly FACTUAL_METRIC_FILE="${FACTUAL_METRIC_FILE:-/srv/server/monitoring/data/node-exporter-textfile/dsa_seats_factual.prom}"
-readonly PROMETHEUS_CONFIG="${PROMETHEUS_CONFIG:-/srv/server/monitoring/config/prometheus/prometheus.yml}"
-readonly PROMETHEUS_ALERTS="${PROMETHEUS_ALERTS:-/srv/server/monitoring/config/prometheus/alerts/dsa-seats-alerts.yml}"
 readonly RESTORE_EVIDENCE_ROOT="${RESTORE_EVIDENCE_ROOT:-/srv/server/restore-evidence/dsa-seats}"
 readonly RELEASE_ROOT="${RELEASE_ROOT:-/srv/server/projects/dsa-seats-r1/releases}"
 readonly SOURCE_RECEIPT_FILE="${SOURCE_RECEIPT_FILE:-/srv/server/projects/dsa-seats-r1/runtime/backup-source.json}"
@@ -42,7 +40,9 @@ fatal() { log "ERROR: $*"; exit 1; }
 
 notify_failure() {
   command -v curl >/dev/null || return 0
+  # NTFY_TOKEN comes from the unit's ntfy-token drop-in; ntfy refuses anonymous posts.
   curl -fsS \
+    ${NTFY_TOKEN:+-H "Authorization: Bearer $NTFY_TOKEN"} \
     -H 'Title: Left Field factual backup failed' \
     -H 'Priority: high' \
     -H 'Tags: warning,floppy_disk' \
@@ -218,8 +218,6 @@ main() {
   cp --preserve=mode,timestamps /etc/systemd/system/dsa-seats-factual-monitor.service "$stage/dsa-seats-factual-monitor.service"
   cp --preserve=mode,timestamps /etc/systemd/system/dsa-seats-factual-monitor.timer "$stage/dsa-seats-factual-monitor.timer"
   cp --preserve=mode,timestamps /etc/dsa-seats-factual-monitor.env "$stage/dsa-seats-factual-monitor.env"
-  cp --preserve=mode,timestamps "$PROMETHEUS_CONFIG" "$stage/prometheus.yml"
-  cp --preserve=mode,timestamps "$PROMETHEUS_ALERTS" "$stage/dsa-seats-alerts.yml"
   local latest_restore_evidence
   latest_restore_evidence="$(find "$RESTORE_EVIDENCE_ROOT" -maxdepth 1 -type f -name '*.txt' -printf '%T@ %p\n' 2>/dev/null | LC_ALL=C sort -nr | head -1 | cut -d' ' -f2-)"
   if [[ -n "$latest_restore_evidence" && -r "$latest_restore_evidence" ]]; then
@@ -279,7 +277,7 @@ main() {
     > "$stage/ingest-runs.csv"
   (
     cd "$stage"
-    sha256sum dsa_seats_r1.dump raw_objects.tgz map_artifacts.tgz fec_v2_objects.tgz source.tar source-lock.json fec-v2-retention-evidence.txt fec-v2-root.crt backup-factual.sh restore-factual-drill.sh monitor-factual.sh dsa-seats-factual-backup.service dsa-seats-factual-backup.timer dsa-seats-factual-monitor.service dsa-seats-factual-monitor.timer dsa-seats-factual-monitor.env prometheus.yml dsa-seats-alerts.yml latest-restore-evidence.txt dsa_seats_restore.prom dsa_seats_factual.prom deployment.csv container-images.txt volumes.txt releases.csv release-digests.csv ingest-runs.csv > SHA256SUMS
+    sha256sum dsa_seats_r1.dump raw_objects.tgz map_artifacts.tgz fec_v2_objects.tgz source.tar source-lock.json fec-v2-retention-evidence.txt fec-v2-root.crt backup-factual.sh restore-factual-drill.sh monitor-factual.sh dsa-seats-factual-backup.service dsa-seats-factual-backup.timer dsa-seats-factual-monitor.service dsa-seats-factual-monitor.timer dsa-seats-factual-monitor.env latest-restore-evidence.txt dsa_seats_restore.prom dsa_seats_factual.prom deployment.csv container-images.txt volumes.txt releases.csv release-digests.csv ingest-runs.csv > SHA256SUMS
   )
   chmod 0600 "$stage"/*
   mv -- "$stage" "$final"

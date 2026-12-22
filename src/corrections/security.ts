@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { isIP } from "node:net";
+
+import { canonicalClientIp, rateLimitSubject } from "@/lib/client-ip";
 
 const MAX_CSRF_AGE_MS = 30 * 60 * 1000;
 const forbiddenIpHeaders = new Set(["forwarded", "x-forwarded-for", "x-real-ip", "cf-connecting-ip", "true-client-ip"]);
@@ -79,18 +80,11 @@ export function validateCorrectionRequestHeaders(headers: HeaderSource, config: 
   if (fetchSite !== null && fetchSite !== "same-origin") return undefined;
   const contentType = headers.get("content-type");
   if (!contentType || !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(contentType)) return undefined;
-  return canonicalTrustedIp(headers.get(config.trustedIpHeader));
+  return canonicalClientIp(headers.get(config.trustedIpHeader));
 }
 
-export function canonicalTrustedIp(value: string | null): string | undefined {
-  if (!value || value.trim() !== value || value.includes(",") || isIP(value) === 0) return undefined;
-  try {
-    const url = isIP(value) === 6 ? new URL(`http://[${value}]/`) : new URL(`http://${value}/`);
-    return url.hostname.replace(/^\[|\]$/g, "");
-  } catch { return undefined; }
-}
-
+/** One IPv6 /64 is one visitor; the identity rotates daily. */
 export function correctionAnonymousSubjectHash(config: Pick<CorrectionSecurityConfig, "rateHmacSecret">, canonicalIp: string, now = new Date()): string {
   const day = now.toISOString().slice(0, 10);
-  return hmac(config.rateHmacSecret, `correction-rate:${day}:${canonicalIp}`).toString("hex");
+  return hmac(config.rateHmacSecret, `correction-rate:${day}:${rateLimitSubject(canonicalIp)}`).toString("hex");
 }

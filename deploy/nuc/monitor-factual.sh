@@ -11,6 +11,10 @@ readonly APP_CONTAINER="${APP_CONTAINER:-dsa-seats-r1-app-1}"
 readonly RAWSTORE_CONTAINER="${RAWSTORE_CONTAINER:-dsa-seats-r1-rawstore-1}"
 readonly FECSTORE_CONTAINER="${FECSTORE_CONTAINER:-dsa-seats-r1-fecstore-1}"
 readonly CURL_TIMEOUT_SECONDS="${CURL_TIMEOUT_SECONDS:-15}"
+# A deploy restarts the app for under a minute. A failure counts only when every attempt fails.
+readonly ATTEMPTS="${ATTEMPTS:-4}"
+readonly RETRY_SECONDS="${RETRY_SECONDS:-30}"
+readonly ATTEMPT="${ATTEMPT:-1}"
 
 [[ "${EXPECTED_RELEASE_ID:-}" =~ ^rel_[A-Za-z0-9_-]+$ ]] || {
   printf 'EXPECTED_RELEASE_ID must be a release ID\n' >&2
@@ -47,9 +51,10 @@ container_health() {
   [[ "$(docker inspect "$container" --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' 2>/dev/null || true)" == healthy ]] && printf 1 || printf 0
 }
 
-public_probe="$(response_probe public "$PUBLIC_URL/")"
-caddy_probe="$(response_probe caddy "$CADDY_URL/" "$CADDY_HOST")"
-origin_probe="$(response_probe origin "$ORIGIN_URL/")"
+# /methodology prints the published release's label, so it also proves the page read the database.
+public_probe="$(response_probe public "$PUBLIC_URL/methodology")"
+caddy_probe="$(response_probe caddy "$CADDY_URL/methodology" "$CADDY_HOST")"
+origin_probe="$(response_probe origin "$ORIGIN_URL/methodology")"
 IFS=, read -r public_available public_body public_label public_synthetic public_bytes <<<"$public_probe"
 IFS=, read -r caddy_available caddy_body caddy_label caddy_synthetic caddy_bytes <<<"$caddy_probe"
 IFS=, read -r origin_available origin_body origin_label origin_synthetic origin_bytes <<<"$origin_probe"
@@ -84,6 +89,7 @@ database_probe="$(
                THEN 1 ELSE 0 END,
           (SELECT count(*) FROM current_runs WHERE status='\''failed'\''),
           (SELECT count(*) FROM current_runs WHERE status='\''running'\''),
+          (SELECT count(*) FROM current_runs WHERE status='\''running'\'' AND started_at<now()-interval '\''30 minutes'\''),
           (SELECT count(*) FROM map_artifacts WHERE release_id=(SELECT id FROM published)),
           (SELECT count(*) FROM map_artifacts ma
              WHERE ma.release_id=(SELECT id FROM published)
@@ -93,7 +99,15 @@ database_probe="$(
                    AND mr.map_artifact_id=ma.id
                    AND mr.sha256 ~ '\''^[a-f0-9]{64}$'\''
                    AND mr.byte_size>0
-                   AND length(mr.version_id)>0
+                   AND (
+                     (mr.raw_store_kind='\''local'\''
+                       AND mr.version_id IS NULL
+                       AND mr.etag IS NULL)
+                     OR
+                     (mr.raw_store_kind='\''s3'\''
+                       AND length(mr.version_id)>0
+                       AND length(mr.etag)>0)
+                   )
                ))
       "
   ' 2>/dev/null || true
@@ -104,10 +118,11 @@ published_release_id=""
 validation_gate_valid=0
 failed_ingestion=0
 running_ingestion=0
+stuck_ingestion=0
 map_artifacts=0
 map_integrity_failures=0
-if [[ "$database_probe" =~ ^rel_[A-Za-z0-9_-]+,[01],[0-9]+,[0-9]+,[0-9]+,[0-9]+$ ]]; then
-  IFS=, read -r published_release_id validation_gate_valid failed_ingestion running_ingestion map_artifacts map_integrity_failures <<<"$database_probe"
+if [[ "$database_probe" =~ ^rel_[A-Za-z0-9_-]+,[01],[0-9]+,[0-9]+,[0-9]+,[0-9]+,[0-9]+$ ]]; then
+  IFS=, read -r published_release_id validation_gate_valid failed_ingestion running_ingestion stuck_ingestion map_artifacts map_integrity_failures <<<"$database_probe"
   database_read_healthy=1
 fi
 release_identity_valid=0
@@ -205,3 +220,32 @@ metric_tmp="${METRIC_FILE}.tmp.$$"
 } > "$metric_tmp"
 chmod 0644 "$metric_tmp"
 mv -f -- "$metric_tmp" "$METRIC_FILE"
+
+# Prometheus is retired. NUC's job check (/etc/homelab-job-metrics.json) alerts
+# when this unit's last run failed, so the exit status is the alarm.
+failing=()
+require() { (($1)) || failing+=("$2"); }
+require "$public_available" "public route"
+require "$public_body" "public page content"
+require "$release_identity_valid" "release identity"
+require "$((!(public_synthetic || caddy_synthetic || origin_synthetic)))" "no synthetic content"
+require "$caddy_body" "Caddy route"
+require "$origin_body" "origin route"
+require "$app_healthy" "app container"
+require "$postgres_healthy" "postgres container"
+require "$rawstore_healthy" "rawstore container"
+require "$fecstore_healthy" "fecstore container"
+require "$database_read_healthy" "database read"
+require "$validation_gate_valid" "validation gate"
+require "$((failed_ingestion == 0))" "no failed ingestion"
+require "$((stuck_ingestion == 0))" "no ingestion running over 30 minutes"
+require "$((map_integrity_failures == 0))" "map receipts"
+require "$map_route_healthy" "map route"
+((${#failing[@]})) || exit 0
+
+printf -v failed_checks '%s, ' "${failing[@]}"
+printf 'attempt %s of %s failed: %s\n' "$ATTEMPT" "$ATTEMPTS" "${failed_checks%, }" >&2
+((ATTEMPT < ATTEMPTS)) || exit 1
+cleanup
+sleep "$RETRY_SECONDS"
+exec env ATTEMPT=$((ATTEMPT + 1)) "$0"

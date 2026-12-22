@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { canonicalTrustedIp, correctionAnonymousSubjectHash, generateCorrectionIdempotencyToken, issueCorrectionCsrf, parseCorrectionCsrfCookie, parseCorrectionSecurityConfig, validateCorrectionRequestHeaders, verifyCorrectionCsrf } from "./security";
+import { correctionAnonymousSubjectHash, generateCorrectionIdempotencyToken, issueCorrectionCsrf, parseCorrectionCsrfCookie, parseCorrectionSecurityConfig, validateCorrectionRequestHeaders, verifyCorrectionCsrf } from "./security";
 
 const env = { CORRECTION_KILL_SWITCH: "allow", CORRECTION_APPROVAL_REVISION: "a".repeat(64), CORRECTION_PUBLIC_ORIGIN: "https://example.test", CORRECTION_TRUSTED_IP_HEADER: "x-edge-client-ip", CORRECTION_CSRF_SECRET: "a".repeat(32), CORRECTION_RATE_HMAC_SECRET: "b".repeat(32) };
 const verified = { packageSha256: "a".repeat(64), expiresAt: "2099-01-01T00:00:00.000Z" };
@@ -33,10 +33,14 @@ describe("correction security", () => {
     const good = new Headers({ origin: env.CORRECTION_PUBLIC_ORIGIN, "sec-fetch-site": "same-origin", "content-type": "application/json; charset=utf-8", "x-edge-client-ip": "2001:0db8::1" });
     expect(validateCorrectionRequestHeaders(good, config)).toBe("2001:db8::1");
     for (const headers of [new Headers({ "content-type": "application/json", "x-edge-client-ip": "1.2.3.4" }), new Headers({ origin: env.CORRECTION_PUBLIC_ORIGIN, "sec-fetch-site": "cross-site", "content-type": "application/json", "x-edge-client-ip": "1.2.3.4" }), new Headers({ origin: env.CORRECTION_PUBLIC_ORIGIN, "content-type": "text/plain", "x-edge-client-ip": "1.2.3.4" })]) expect(validateCorrectionRequestHeaders(headers, config)).toBeUndefined();
-    for (const ip of [null, "1.2.3.4, 5.6.7.8", " 1.2.3.4", "not-an-ip"]) expect(canonicalTrustedIp(ip)).toBeUndefined();
   });
   it("hashes anonymously and rotates daily", () => {
     expect(correctionAnonymousSubjectHash(config, "203.0.113.1", new Date("2026-01-01T01:00:00Z"))).toBe(correctionAnonymousSubjectHash(config, "203.0.113.1", new Date("2026-01-01T23:00:00Z")));
     expect(correctionAnonymousSubjectHash(config, "203.0.113.1", new Date("2026-01-01T01:00:00Z"))).not.toBe(correctionAnonymousSubjectHash(config, "203.0.113.1", new Date("2026-01-02T01:00:00Z")));
+  });
+  it("counts one IPv6 /64 as one visitor", () => {
+    const at = new Date("2026-01-01T01:00:00Z");
+    expect(correctionAnonymousSubjectHash(config, "2001:db8:1:2::1", at)).toBe(correctionAnonymousSubjectHash(config, "2001:db8:1:2:3:4:5:6", at));
+    expect(correctionAnonymousSubjectHash(config, "2001:db8:1:2::1", at)).not.toBe(correctionAnonymousSubjectHash(config, "2001:db8:1:3::1", at));
   });
 });

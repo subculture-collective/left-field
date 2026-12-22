@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { readSourceLock } from "./intake/source-lock";
+import { readGovernorScoreV01Projection } from "./governor-score-v01";
+import { readRetainedSource, readSourceLock } from "./intake/source-lock";
 import { readPreElectionSnapshot2026, type PreElectionSeatRow } from "./pre-election-snapshot-2026";
 import { buildPrimaryEvidenceIndex, countStatusOf, primaryEvidenceForSeat, readHouseCandidacyEvidence, readHousePrimaryEvidence2026, readStateLegislativePrimaryEvidence2026, readSuccessors, stateLegislativeGeneralEntries } from "./seat-outcome-evidence";
+import { congressLegislatorsIdFor, readRefreshInputs } from "./refresh-inputs";
 import type { StateGeneralContest } from "./state-legislative-general-results";
+import { readStateLegislativeRoster } from "./state-legislative-roster";
 
 const seat = (overrides: Partial<PreElectionSeatRow>): PreElectionSeatRow => ({
   chamber: "state_house", seatId: "seat", seatLabel: "VT House Chittenden-18", stateCode: "VT", holderName: "", holderId: "", holderParty: "Democratic", scoreStatus: "scored",
@@ -23,15 +26,16 @@ describe("House candidacy evidence", () => {
 });
 
 describe("roster successors", () => {
-  it("finds few successors while most rosters predate seating", () => {
-    const snapshot = readPreElectionSnapshot2026();
-    const value = readSuccessors(process.cwd(), readSourceLock(), snapshot);
+  it("names only people the current rosters list, for every frozen seat", () => {
+    const lock = readSourceLock(), snapshot = readPreElectionSnapshot2026();
+    const value = readSuccessors(process.cwd(), lock, snapshot);
     expect(value.size).toBe(snapshot.rows.length);
-    const changed = [...value.entries()].filter(([, successor]) => successor !== null);
-    expect(changed.length).toBeLessThan(60);
-    // Nevada seats its legislators the day after the election and Pennsylvania on December 1, so their rosters change
-    // first; a governor counts once certified.
-    expect(changed.every(([seatId]) => ["seat_house_", "seat_senate_", "seat_governor_", "seat_state_nv_", "seat_state_pa_"].some((prefix) => seatId.startsWith(prefix)))).toBe(true);
+    // How many seats have a successor depends on which states have seated their winners, so the count is not pinned.
+    const congress = JSON.parse(readRetainedSource(lock, congressLegislatorsIdFor(readRefreshInputs())).bytes.toString("utf8")) as { id: { bioguide: string } }[];
+    const listed = new Set([...congress.map((person) => person.id.bioguide), ...readGovernorScoreV01Projection().rows.map((row) => row.openStatesId), ...readStateLegislativeRoster().rows.map((row) => row.openStatesId)]);
+    const successors = [...value.values()].filter((successor) => successor !== null);
+    expect(successors.length).toBeGreaterThan(0);
+    expect(successors.filter((successor) => !listed.has(successor.holderId))).toEqual([]);
     // Hawaii's governor won re-election: the certified holder is their own successor.
     expect(value.get("seat_governor_hi_current")?.holderId).toBe(snapshot.rows.find((row) => row.seatId === "seat_governor_hi_current")?.holderId);
   });

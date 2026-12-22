@@ -46,7 +46,7 @@ describe("factual production FEC runtime wiring", () => {
     expect(sql).toContain("GRANT dsa_seats_correction_maintenance TO dsa_seats_correction_maintenance_login");
     expect(wrapper).toContain('CORRECTION_MAINTENANCE_DATABASE_URL="postgresql://dsa_seats_correction_maintenance_login:');
     expect(runner).toContain("release_dir=$app_base/releases/$release_id");
-    expect(runner).toContain("run --rm correction-maintenance");
+    expect(runner).toContain("run --rm --no-deps correction-maintenance");
     expect(service).toContain("EnvironmentFile=/srv/apps/projects/dsa-seats-r1/runtime/factual.env");
     expect(service).toContain("ExecStart=/usr/local/sbin/dsa-seats-correction-maintenance.sh");
     expect(timer).toContain("Persistent=true");
