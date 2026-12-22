@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState, type KeyboardEvent, type SVGProps } from "react";
 
 import type { MapCandidate, MapFill, MapLayer, MapSeat, MapStateDetail, MapSummary } from "@/lib/national-map";
 import { holderPartyName } from "@/lib/priority-index-view";
@@ -9,7 +10,7 @@ import { holderPartyName } from "@/lib/priority-index-view";
 type Geometry = { width: number; height: number; states: { stateCode: string; name: string; path: string; bbox: [number, number, number, number] }[]; house: { stateCode: string; districtCode: string; path: string }[] };
 type LegislativeGeometry = { stateCode: string; upper: { name: string; key: string; path: string }[]; lower: { name: string; key: string; path: string }[] };
 type Mode = "party" | "score";
-type Load<T> = { state: "loading" } | { state: "loaded"; value: T } | { state: "unavailable" };
+type Load<T> = { state: "loading" } | { state: "loaded"; value: T } | { state: "missing" } | { state: "failed" };
 
 export const LAYER_LABELS: Record<MapLayer, string> = { house: "U.S. House", senate: "U.S. Senate", governor: "Governor", state_senate: "State senate / DC Council", state_house: "State house" };
 const FEC_PARTIES: Record<string, string> = { DEM: "Democratic", REP: "Republican", LIB: "Libertarian", GRE: "Green", IND: "Independent", NPA: "No party", NNE: "No party", UN: "Unaffiliated", CON: "Constitution", DFL: "Democratic-Farmer-Labor", WFP: "Working Families", OTH: "Other" };
@@ -21,10 +22,11 @@ const mix = (a: string, b: string, t: number) => {
   return `#${[1, 3, 5].map((at) => Math.round(channel(a, at) + (channel(b, at) - channel(a, at)) * Math.min(1, Math.max(0, t))).toString(16).padStart(2, "0")).join("")}`;
 };
 const NO_DATA = "#d9d6cc";
+const NOT_UP = "#ebe8df";
 /** Party: share of scored seats held by Democrats, red through purple to blue. Score: highest priority score, light to dark. */
 export function fillColor(fill: MapFill | undefined, mode: Mode, upOnly: boolean): string {
   if (!fill || fill.democratic + fill.republican === 0) return NO_DATA;
-  if (upOnly && fill.up === 0) return "#ebe8df";
+  if (upOnly && fill.up === 0) return NOT_UP;
   if (mode === "score") return mix("#f1e7cc", "#7a2414", fill.topScore / 100);
   const share = fill.democratic / (fill.democratic + fill.republican);
   return share >= 0.5 ? mix("#8d7aa6", "#2f5f9e", (share - 0.5) * 2) : mix("#b8483a", "#8d7aa6", share * 2);
@@ -44,31 +46,87 @@ export function pathBox(path: string): [number, number, number, number] {
   return [x0, y0, x1, y1];
 }
 
-function useJson<T>(url: string | null): Load<T> | null {
-  const [result, setResult] = useState<{ url: string; load: Load<T> } | null>(null);
+function useJson<T>(url: string | null): [Load<T> | null, () => void] {
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<{ request: string; load: Load<T> } | null>(null);
+  const request = `${attempt} ${url}`;
   useEffect(() => {
     if (!url) return;
     const controller = new AbortController();
+    const finish = (load: Load<T>) => setResult({ request, load });
     fetch(url, { signal: controller.signal })
-      .then((response) => { if (!response.ok) throw new Error(String(response.status)); return response.json() as Promise<T>; })
-      .then((value) => setResult({ url, load: { state: "loaded", value } }))
-      .catch((error: unknown) => { if ((error as { name?: string }).name !== "AbortError") setResult({ url, load: { state: "unavailable" } }); });
+      .then(async (response) => {
+        if (response.status === 404) return finish({ state: "missing" });
+        if (!response.ok) throw new Error(String(response.status));
+        finish({ state: "loaded", value: await response.json() as T });
+      })
+      .catch((error: unknown) => { if ((error as { name?: string }).name !== "AbortError") finish({ state: "failed" }); });
     return () => controller.abort();
-  }, [url]);
-  if (!url) return null;
-  return result?.url === url ? result.load : { state: "loading" };
+  }, [url, request]);
+  const retry = () => setAttempt((value) => value + 1);
+  if (!url) return [null, retry];
+  return [result?.request === request ? result.load : { state: "loading" }, retry];
+}
+
+export type MapView = { layer: MapLayer; mode: Mode; upOnly: boolean; focus: string | null; selected: string | null };
+
+/** The view held in the address: layer, color, cycle (the "on this ballot" filter), state and seat. */
+export function mapView(params: Pick<URLSearchParams, "get">, cycle: number): MapView {
+  const layer = (Object.keys(LAYER_LABELS) as MapLayer[]).find((value) => value === params.get("layer")) ?? "house";
+  const mode: Mode = params.get("color") === "score" ? "score" : "party";
+  const state = params.get("state");
+  const focus = state && /^[A-Z]{2}$/.test(state) ? state : null;
+  const seat = params.get("seat");
+  const fits = !!focus && !!seat && (layer === "house" ? seat.startsWith(`${focus}-`) && /^[A-Z]{2}-\d{2}$/.test(seat) : layer === "senate" || layer === "governor" ? seat === focus : true);
+  return { layer, mode, upOnly: params.get("cycle") === String(cycle), focus, selected: fits ? seat : null };
+}
+
+export function mapQuery({ layer, mode, upOnly, focus, selected }: MapView, cycle: number): string {
+  const params = new URLSearchParams();
+  if (layer !== "house") params.set("layer", layer);
+  if (mode !== "party") params.set("color", mode);
+  if (upOnly) params.set("cycle", String(cycle));
+  if (focus) params.set("state", focus);
+  if (focus && selected) params.set("seat", selected);
+  return params.size ? `?${params}` : "";
+}
+
+function Failed({ what, retry }: { what: string; retry: () => void }) {
+  return <div role="alert"><p>{what} could not be loaded.</p><button type="button" onClick={retry}>Try again</button></div>;
+}
+
+type Shape = { key: string; name: string; choose: () => void };
+
+/** Arrow keys walk the shapes of one layer, which share a single tab stop. */
+function shapeKeys(event: KeyboardEvent<SVGPathElement>, shapes: readonly Shape[], index: number) {
+  if (event.key === "Enter" || event.key === " ") { event.preventDefault(); shapes[index]!.choose(); return; }
+  const last = shapes.length - 1;
+  const next = event.key === "ArrowRight" || event.key === "ArrowDown" ? (index === last ? 0 : index + 1)
+    : event.key === "ArrowLeft" || event.key === "ArrowUp" ? (index === 0 ? last : index - 1)
+    : event.key === "Home" ? 0 : event.key === "End" ? last : null;
+  if (next === null) return;
+  event.preventDefault();
+  event.currentTarget.ownerSVGElement?.querySelector<SVGPathElement>(`[data-shape="${CSS.escape(shapes[next]!.key)}"]`)?.focus();
 }
 
 export function NationalMap({ summary }: { summary: MapSummary }) {
-  const [layer, setLayer] = useState<MapLayer>("house");
-  const [mode, setMode] = useState<Mode>("party");
-  const [upOnly, setUpOnly] = useState(false);
-  const [focus, setFocus] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const geometry = useJson<Geometry>("/map-data/national-v1.json");
-  const detail = useJson<MapStateDetail>(focus ? `/api/map/${focus}` : null);
+  const params = useSearchParams(), address = params.toString();
+  const [view, setView] = useState(() => mapView(params, summary.cycle));
+  // A link followed while the map is open changes the address without remounting.
+  const [seen, setSeen] = useState(address);
+  if (seen !== address) { setSeen(address); setView(mapView(params, summary.cycle)); }
+  const { layer, mode, upOnly, focus, selected } = view;
+  // The view changes at once, so a control never waits for the address to catch up.
+  const show = (change: Partial<MapView>) => {
+    const next = { ...view, ...change };
+    setView(next);
+    window.history.replaceState(null, "", mapQuery(next, summary.cycle) || window.location.pathname);
+  };
+  const [cursor, setCursor] = useState<string | null>(null);
+  const [geometry, retryGeometry] = useJson<Geometry>("/map-data/national-v1.json");
+  const [detail, retryDetail] = useJson<MapStateDetail>(focus ? `/api/map/${focus}` : null);
   const legislative = layer === "state_senate" || layer === "state_house";
-  const legislativeGeometry = useJson<LegislativeGeometry>(focus && legislative && summary.fills[layer][focus] ? `/map-data/state-legislative/${focus.toLowerCase()}-v1.json` : null);
+  const [legislativeGeometry, retryLegislative] = useJson<LegislativeGeometry>(focus && legislative && summary.fills[layer][focus] ? `/map-data/state-legislative/${focus.toLowerCase()}-v1.json` : null);
   const geo = geometry?.state === "loaded" ? geometry.value : null;
   const stateDetail = detail?.state === "loaded" ? detail.value : null;
   const focusState = geo?.states.find((state) => state.stateCode === focus) ?? null;
@@ -90,51 +148,76 @@ export function NationalMap({ summary }: { summary: MapSummary }) {
     return `${(x0 - pad).toFixed(1)} ${(y0 - pad).toFixed(1)} ${(x1 - x0 + 2 * pad).toFixed(1)} ${(y1 - y0 + 2 * pad).toFixed(1)}`;
   }, [geo, focusState, selectedPath]);
 
-  const openState = (stateCode: string | null, key: string | null = null) => { setFocus(stateCode); setSelected(key); };
-  const chooseLayer = (next: MapLayer) => { setLayer(next); setSelected(null); };
+  const openState = (stateCode: string | null, key: string | null = null) => show({ focus: stateCode, selected: key });
+  const chooseLayer = (next: MapLayer) => show({ layer: next, selected: null });
+  const chooseState = (stateCode: string) => openState(stateCode, legislative || layer === "house" ? null : stateCode);
   const legislativeSeats = (key: string) => (stateDetail?.seats[layer] ?? []).filter((seat) => seat.key === key);
+  const houseKey = (district: Geometry["house"][number]) => `${district.stateCode}-${district.districtCode}`;
+  const legislativeShapeName = (name: string) => `${focus} ${layer === "state_senate" ? "Senate" : "House"} ${name}`;
+
+  // The shapes a keyboard can reach: districts where the layer draws them, states otherwise.
+  const shapes: Shape[] = !geo ? []
+    : layer === "house" ? geo.house.filter((district) => !focus || district.stateCode === focus).map((district) => ({ key: houseKey(district), name: `District ${districtName(houseKey(district))}`, choose: () => openState(district.stateCode, houseKey(district)) }))
+    : legislative && focus && legislativeFeatures.length ? legislativeFeatures.map((district) => ({ key: district.key, name: legislativeShapeName(district.name), choose: () => show({ selected: district.key }) }))
+    : geo.states.map((state) => ({ key: state.stateCode, name: state.name, choose: () => chooseState(state.stateCode) }));
+  const tabStop = [cursor, selected, focus].find((key) => shapes.some((shape) => shape.key === key)) ?? shapes[0]?.key;
+  const shapeProps = (key: string): SVGProps<SVGPathElement> & { "data-shape"?: string } => {
+    const index = shapes.findIndex((shape) => shape.key === key);
+    if (index < 0) return {};
+    return { "data-shape": key, role: "button", tabIndex: key === tabStop ? 0 : -1, "aria-label": shapes[index]!.name, "aria-pressed": key === selected, onFocus: () => setCursor(key), onKeyDown: (event) => shapeKeys(event, shapes, index) };
+  };
 
   return <div className="national-map">
     <div className="map-controls" role="group" aria-label="Map view">
       <fieldset><legend>Office</legend>{(Object.keys(LAYER_LABELS) as MapLayer[]).map((value) => <button key={value} type="button" aria-pressed={layer === value} onClick={() => chooseLayer(value)}>{LAYER_LABELS[value]}</button>)}</fieldset>
-      <fieldset><legend>Color by</legend><button type="button" aria-pressed={mode === "party"} onClick={() => setMode("party")}>Party held</button><button type="button" aria-pressed={mode === "score"} onClick={() => setMode("score")}>Priority score</button></fieldset>
-      <label className="map-toggle"><input type="checkbox" checked={upOnly} onChange={(event) => setUpOnly(event.target.checked)} />{summary.held ? `Only seats on the ${summary.cycle} ballot` : `Only seats up in ${summary.cycle}`}</label>
+      <fieldset><legend>Color by</legend><button type="button" aria-pressed={mode === "party"} onClick={() => show({ mode: "party" })}>Party held</button><button type="button" aria-pressed={mode === "score"} onClick={() => show({ mode: "score" })}>Priority score</button></fieldset>
+      <label className="map-toggle"><input type="checkbox" checked={upOnly} onChange={(event) => show({ upOnly: event.target.checked })} />{summary.held ? `Only seats on the ${summary.cycle} ballot` : `Only seats up in ${summary.cycle}`}</label>
       <label className="map-jump">State<select value={focus ?? ""} onChange={(event) => openState(event.target.value || null)}><option value="">All states</option>{geo?.states.map((state) => <option key={state.stateCode} value={state.stateCode}>{state.name}</option>)}</select></label>
     </div>
     <div className="map-body">
       <figure className="map-canvas">
-        {!geo ? <div className="map-fallback">{geometry?.state === "unavailable" ? "Map boundaries are temporarily unavailable." : "Loading map…"}</div> :
-          <svg viewBox={viewBox} role="img" aria-label={`${LAYER_LABELS[layer]} map${focusState ? ` of ${focusState.name}` : " of the United States"}, colored by ${mode === "party" ? "party holding the seat" : "priority score"}`}>
+        {!geo ? <div className="map-fallback">{geometry?.state === "loading" ? "Loading map…" : <Failed what="The map" retry={retryGeometry} />}</div> :
+          <svg viewBox={viewBox} role="group" aria-label={`${LAYER_LABELS[layer]} map${focusState ? ` of ${focusState.name}` : " of the United States"}, colored by ${mode === "party" ? "party holding the seat" : "priority score"}. Arrow keys move between ${layer === "house" || (legislative && focus) ? "districts" : "states"}; Enter selects.`}>
             <g className="map-states">{geo.states.map((state) => {
               const dim = !!focus && state.stateCode !== focus;
-              const fill = layer === "house" ? NO_DATA : focus === state.stateCode && legislative ? "#f4f0e6" : fillColor(summary.fills[layer][state.stateCode], mode, upOnly);
-              return <path key={state.stateCode} d={state.path} fill={fill} className={dim ? "dim" : selected === state.stateCode ? "selected" : undefined} onClick={() => openState(state.stateCode, legislative || layer === "house" ? null : state.stateCode)}><title>{state.name}</title></path>;
+              const fill = layer === "house" || (focus === state.stateCode && legislative) ? NO_DATA : fillColor(summary.fills[layer][state.stateCode], mode, upOnly);
+              return <path key={state.stateCode} d={state.path} fill={fill} className={dim ? "dim" : selected === state.stateCode ? "selected" : undefined} onClick={() => chooseState(state.stateCode)} {...(layer === "house" ? {} : shapeProps(state.stateCode))}><title>{state.name}</title></path>;
             })}</g>
             {layer === "house" && <g className="map-districts">{geo.house.map((district) => {
-              const key = `${district.stateCode}-${district.districtCode}`;
+              const key = houseKey(district);
               const dim = !!focus && district.stateCode !== focus;
-              return <path key={key} d={district.path} fill={fillColor(summary.fills.house[key], mode, upOnly)} className={dim ? "dim" : selected === key ? "selected" : undefined} onClick={() => openState(district.stateCode, key)}><title>{district.districtCode === "00" ? `${district.stateCode} at-large` : `${district.stateCode}-${Number(district.districtCode)}`}</title></path>;
+              return <path key={key} d={district.path} fill={fillColor(summary.fills.house[key], mode, upOnly)} className={dim ? "dim" : selected === key ? "selected" : undefined} onClick={() => openState(district.stateCode, key)} {...shapeProps(key)}><title>{districtName(key)}</title></path>;
             })}</g>}
             {legislative && focus && <g className="map-districts">{legislativeFeatures.map((district) => {
               const fill = stateDetail ? fillColor(seatFill(legislativeSeats(district.key), summary.cycle), mode, upOnly) : NO_DATA;
-              return <path key={district.key} d={district.path} fill={fill} className={selected === district.key ? "selected" : undefined} onClick={() => setSelected(district.key)}><title>{`${focus} ${layer === "state_senate" ? "Senate" : "House"} ${district.name}`}</title></path>;
+              return <path key={district.key} d={district.path} fill={fill} className={selected === district.key ? "selected" : undefined} onClick={() => show({ selected: district.key })} {...shapeProps(district.key)}><title>{legislativeShapeName(district.name)}</title></path>;
             })}</g>}
             {layer === "house" && <g className="map-outlines">{geo.states.map((state) => <path key={state.stateCode} d={state.path} />)}</g>}
             {(selectedPath ?? (selected && focusState && (layer === "senate" || layer === "governor") ? focusState.path : null)) && <path className="map-highlight" d={selectedPath ?? focusState!.path} />}
           </svg>}
-        <Legend mode={mode} layer={layer} />
+        {(legislativeGeometry?.state === "failed" || legislativeGeometry?.state === "missing") && <Failed what="This state’s district map" retry={retryLegislative} />}
+        <Legend mode={mode} layer={layer} notUp={upOnly ? (summary.held ? `Not on the ${summary.cycle} ballot` : `Not up in ${summary.cycle}`) : null} />
       </figure>
-      <aside className="map-panel" aria-live="polite">
+      <p className="map-announce" role="status">{announcement(layer, selected, stateDetail)}</p>
+      <aside className="map-panel">
         {!focus ? <Intro layer={layer} summary={summary} /> :
-          <StatePanel layer={layer} stateName={focusState?.name ?? focus} detail={detail} selected={selected} onSelect={setSelected} onClose={() => openState(null)} legislativeAvailable={!!summary.fills[layer][focus]} legislativeGeometry={legislativeGeometry} cycle={summary.cycle} held={summary.held} />}
+          <StatePanel layer={layer} stateName={focusState?.name ?? focus} detail={detail} retry={retryDetail} selected={selected} onSelect={(key) => show({ selected: key })} onClose={() => openState(null)} legislativeAvailable={!!summary.fills[layer][focus]} legislativeGeometry={legislativeGeometry} cycle={summary.cycle} held={summary.held} />}
       </aside>
     </div>
   </div>;
 }
 
-function Legend({ mode, layer }: { mode: Mode; layer: MapLayer }) {
+/** What a screen reader hears after a selection: that seat and nothing else on the panel. */
+function announcement(layer: MapLayer, selected: string | null, detail: MapStateDetail | null): string {
+  if (!selected || !detail) return "";
+  const seats = detail.seats[layer].filter((seat) => layer === "senate" || layer === "governor" || seat.key === selected);
+  if (!seats.length) return `${layer === "house" ? districtName(selected) : "This district"}: no scored seat.`;
+  return seats.map((seat) => `${seat.label}: ${seat.incumbentName}, ${holderPartyName(seat)}, priority score ${seat.score.toFixed(1)}.`).join(" ");
+}
+
+function Legend({ mode, layer, notUp }: { mode: Mode; layer: MapLayer; notUp: string | null }) {
   const stops = mode === "party" ? [["#b8483a", "Republican"], ["#8d7aa6", "Split"], ["#2f5f9e", "Democratic"]] : [["#f1e7cc", "0"], [mix("#f1e7cc", "#7a2414", 0.5), "50"], ["#7a2414", "100"]];
-  return <figcaption className="map-legend"><span>{mode === "score" ? "Highest priority score" : layer === "house" ? "Party holding the seat" : "Party holding the scored seats"}</span>{stops.map(([color, label]) => <span key={label}><i style={{ background: color }} />{label}</span>)}<span><i style={{ background: NO_DATA }} />Not in the index</span></figcaption>;
+  return <figcaption className="map-legend"><span>{mode === "score" ? "Highest priority score" : layer === "house" ? "Party holding the seat" : "Party holding the scored seats"}</span>{stops.map(([color, label]) => <span key={label}><i style={{ background: color }} />{label}</span>)}<span><i style={{ background: NO_DATA }} />Not in the index</span>{notUp && <span><i style={{ background: NOT_UP }} />{notUp}</span>}</figcaption>;
 }
 
 function Intro({ layer, summary }: { layer: MapLayer; summary: MapSummary }) {
@@ -148,10 +231,11 @@ function Intro({ layer, summary }: { layer: MapLayer; summary: MapSummary }) {
   </div>;
 }
 
-function StatePanel({ layer, stateName, detail, selected, onSelect, onClose, legislativeAvailable, legislativeGeometry, cycle, held: cycleHeld }: { layer: MapLayer; stateName: string; detail: Load<MapStateDetail> | null; selected: string | null; onSelect: (key: string) => void; onClose: () => void; legislativeAvailable: boolean; legislativeGeometry: Load<LegislativeGeometry> | null; cycle: number; held: boolean }) {
+function StatePanel({ layer, stateName, detail, retry, selected, onSelect, onClose, legislativeAvailable, legislativeGeometry, cycle, held: cycleHeld }: { layer: MapLayer; stateName: string; detail: Load<MapStateDetail> | null; retry: () => void; selected: string | null; onSelect: (key: string) => void; onClose: () => void; legislativeAvailable: boolean; legislativeGeometry: Load<LegislativeGeometry> | null; cycle: number; held: boolean }) {
   const header = <div className="map-panel-head"><p className="eyebrow">{LAYER_LABELS[layer]}</p><h2>{stateName}</h2><button type="button" className="map-back" onClick={onClose}>All states</button></div>;
   if (!detail || detail.state === "loading") return <div>{header}<p className="muted">Loading seats…</p></div>;
-  if (detail.state === "unavailable") return <div>{header}<p>This state has no seats in the index.</p></div>;
+  if (detail.state === "missing") return <div>{header}<p>This state has no seats in the index.</p></div>;
+  if (detail.state === "failed") return <div>{header}<Failed what="The seats for this state" retry={retry} /></div>;
   const value = detail.value, seats = value.seats[layer];
   if ((layer === "state_senate" || layer === "state_house") && !legislativeAvailable) return <div>{header}<p>This state&rsquo;s legislature is not in the index yet.</p></div>;
   if (layer === "senate" || layer === "governor") return <div>{header}{seats.map((seat) => <SeatCard key={seat.seatCycleId} seat={seat} cycle={cycle} held={cycleHeld} />)}

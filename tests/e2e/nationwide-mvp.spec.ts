@@ -85,6 +85,54 @@ test("offers only coming elections and never calls 2026 the next one", async ({ 
   await expect(toggle).toBeChecked();
 });
 
+test("opens a shared map link and keeps the view in the address", async ({ page }) => {
+  await navigate(page, "/map?color=score&cycle=2026&state=NY&seat=NY-14");
+  const panel = page.locator(".map-panel");
+  for (const reload of [false, true]) {
+    if (reload) await page.reload({ waitUntil: "networkidle" });
+    await expect(page.getByRole("button", { name: "Priority score" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".map-toggle input")).toBeChecked();
+    await expect(page.locator(".map-jump select")).toHaveValue("NY");
+    await expect(panel.getByRole("link", { name: "NY-14" })).toBeVisible();
+    await expect(page.locator(".map-legend")).toContainText(/Not (up in|on the) 2026/i);
+  }
+  await page.getByRole("button", { name: "U.S. Senate" }).click();
+  await expect(page).toHaveURL(/\/map\?layer=senate&color=score&cycle=2026&state=NY$/);
+  await page.locator(".map-jump select").selectOption("");
+  await expect(page).toHaveURL(/\/map\?layer=senate&color=score&cycle=2026$/);
+});
+
+test("focuses and selects a district from the keyboard and announces only that seat", async ({ page }) => {
+  await navigate(page, "/map?state=NY");
+  const first = page.locator('.map-districts path[tabindex="0"]');
+  await expect(first).toHaveCount(1);
+  await first.focus();
+  await page.keyboard.press("ArrowRight");
+  const focused = page.locator(".map-districts path:focus");
+  const key = (await focused.getAttribute("data-shape"))!;
+  expect(key).toMatch(/^NY-/);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`state=NY&seat=${key}$`));
+  await expect(focused).toHaveAttribute("aria-pressed", "true");
+  const announced = page.locator(".map-announce");
+  await expect(announced).toContainText(`${key}:`);
+  expect((await announced.innerText()).match(/priority score|no scored seat/g)).toHaveLength(1);
+  await expect(page.locator(".map-panel")).not.toHaveAttribute("aria-live", "polite");
+});
+
+test("says a failed map request failed and retries it", async ({ page }) => {
+  // An unreadable body fails the request without tripping the browser guards on 5xx.
+  let broken = true;
+  await page.route("**/api/map/NY", (route) => broken ? route.fulfill({ contentType: "application/json", body: "{" }) : route.continue());
+  await navigate(page, "/map?state=NY");
+  const panel = page.locator(".map-panel");
+  await expect(panel.getByRole("alert")).toContainText("could not be loaded");
+  await expect(panel).not.toContainText("no seats");
+  broken = false;
+  await panel.getByRole("button", { name: "Try again" }).click();
+  await expect(panel.locator(".map-district-list")).toBeVisible();
+});
+
 test("keeps default address lookup disabled and exposes the correction entry point", async ({ page }) => {
   const addressRequests: string[] = [];
   page.on("request", request => { if (request.url().includes("/api/address/")) addressRequests.push(request.url()); });
@@ -110,7 +158,7 @@ test("renders the seeded map and keyboard-accessible profile tables", async ({ p
 });
 
 test("@a11y has no detectable WCAG A/AA violations across nationwide routes", async ({ page }) => {
-  for (const path of ["/", "/browse", "/sources", "/methodology", "/about", "/lookup", profilePath!]) {
+  for (const path of ["/", "/browse", "/map", "/map?state=NY&seat=NY-14", "/sources", "/methodology", "/about", "/lookup", profilePath!]) {
     await navigate(page, path);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations, path).toEqual([]);
