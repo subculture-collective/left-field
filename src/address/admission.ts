@@ -1,6 +1,7 @@
 import { createHmac } from "node:crypto";
 import { Client, type ClientConfig, type Pool, type PoolClient, type QueryResultRow } from "pg";
 import { getAddressPool } from "@/db/client";
+import { rateLimitSubject } from "@/lib/client-ip";
 import { CallerAbortError, isCallerAbort, throwIfCallerAborted } from "./census-geocoder";
 
 export type AdmissionResult = { allowed: boolean; retryAfter: number | null };
@@ -17,12 +18,12 @@ function hash32(value: Buffer, name: string): Buffer {
   return value;
 }
 
-/** Purpose-separated anonymous identity. Metadata rotates by minute; lookup rotates by hour. */
-export function addressAnonymousSubjectHash(secret: string, canonicalSubject: string, generation: string, purpose: AnonymousAdmissionPurpose, now = new Date()): Buffer {
+/** Purpose-separated anonymous identity; one IPv6 /64 is one visitor. Metadata rotates by minute; lookup rotates by hour. */
+export function addressAnonymousSubjectHash(secret: string, canonicalIp: string, generation: string, purpose: AnonymousAdmissionPurpose, now = new Date()): Buffer {
   if (!secret || Buffer.byteLength(secret) < 32) throw new Error("address HMAC secret must contain at least 32 UTF-8 bytes");
-  if (!canonicalSubject || !generation) throw new Error("canonical subject and active generation are required");
+  if (!canonicalIp || !generation) throw new Error("canonical IP and active generation are required");
   const window = purpose === "metadata" ? now.toISOString().slice(0, 16) + ":00Z" : now.toISOString().slice(0, 13) + ":00:00Z";
-  return createHmac("sha256", secret).update(`dsa-seats-address-admission:v1:${purpose}:${generation}:${window}:${canonicalSubject}`).digest();
+  return createHmac("sha256", secret).update(`dsa-seats-address-admission:v1:${purpose}:${generation}:${window}:${rateLimitSubject(canonicalIp)}`).digest();
 }
 
 function cancellationConfig(pool: Pool): ClientConfig {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import corpusV1 from "../../data/metadata/address-resolution-corpus-v1.json";
 import corpusV2 from "../../data/metadata/address-resolution-corpus-v2.json";
-import contract from "../../data/metadata/census-geocoder-contract-v1.json";
+import contract from "../../data/metadata/census-geocoder-contract-v2.json";
 import { CENSUS_BENCHMARK, CENSUS_GEOCODER_DOCUMENTATION_URL, CENSUS_GEOCODER_ENDPOINT, CENSUS_LAYERS, CENSUS_VINTAGE } from "./census-geocoder";
 import type { CensusGeocodeResult, CensusGeocoder } from "./census-geocoder";
 import { PostgresAddressResolver, type LocatorResult, type SeatLocator } from "./postgres-resolver";
@@ -13,8 +13,8 @@ type Corpus = { version: number; purpose: string; scenarios: Scenario[] };
 const input = { address: "Synthetic test input" };
 const candidate = { longitude: -77, latitude: 39, stateGeoid: "11", congressionalDistrictGeoid: "1100" };
 const coded = (candidates: CensusGeocodeResult["candidates"]): CensusGeocodeResult => ({
-  benchmark: { id: "8", name: "Public_AR_ACS2025" },
-  vintage: { id: "825", name: "ACS2025_ACS2025" },
+  benchmark: { id: "4", name: "Public_AR_Current" },
+  vintage: { id: "425", name: "ACS2025_Current" },
   candidates,
 });
 const houseSeat = { officeTermId: "term_house", seatCycleId: "seat_house", geographyVersionId: "geo_house" };
@@ -138,7 +138,7 @@ describe("address-resolution corpus and Census contract", () => {
     expect(Object.keys(contract.request).sort()).toEqual(["benchmark", "format", "layers", "origin", "path", "vintage"]);
     expect(Object.keys(contract.request.benchmark).sort()).toEqual(["id", "name"]);
     expect(Object.keys(contract.request.vintage).sort()).toEqual(["id", "name"]);
-    expect(contract.version).toBe(1);
+    expect(contract.version).toBe(2);
     const endpoint = new URL(CENSUS_GEOCODER_ENDPOINT);
     expect(contract.request).toEqual({ origin: endpoint.origin, path: endpoint.pathname, benchmark: CENSUS_BENCHMARK, vintage: CENSUS_VINTAGE, layers: CENSUS_LAYERS, format: "json" });
     expect(contract.documentationUrls).toEqual([CENSUS_GEOCODER_DOCUMENTATION_URL]);

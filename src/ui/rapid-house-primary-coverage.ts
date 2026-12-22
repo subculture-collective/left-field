@@ -1,3 +1,4 @@
+import { oncePerProcess } from "./once-per-process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -21,8 +22,7 @@ const isRow = (value: unknown): value is RapidHousePrimaryCoverageRow => {
 };
 
 /** Optional, file-backed acquisition read model. It is deliberately not release coverage or score input. */
-export async function loadRapidHousePrimaryCoverage(root?: string): Promise<RapidHousePrimaryCoverageViewModel | null> {
-  const base = root ?? process.cwd();
+async function readRapidHousePrimaryCoverage(base: string): Promise<RapidHousePrimaryCoverageViewModel | null> {
   let raw: Buffer, projectionRaw: Buffer, lockRaw: Buffer;
   try { [raw, projectionRaw, lockRaw] = await Promise.all([readAllowlisted(join(/*turbopackIgnore: true*/ base, files.ledger.path)), readAllowlisted(join(/*turbopackIgnore: true*/ base, files.projection.path)), readAllowlisted(join(/*turbopackIgnore: true*/ base, "data/source-lock.json"))]); } catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return null; throw error; }
   let value: unknown, projection: Record<string, unknown>, lock: { entries?: readonly Record<string, unknown>[] };
@@ -39,3 +39,5 @@ export async function loadRapidHousePrimaryCoverage(root?: string): Promise<Rapi
   if (rows.length !== 48 || rows.flatMap((row) => row.expectedTargetDistricts).length !== 78 || rows.reduce((sum, row) => sum + row.parsedDistrictCount, 0) !== 50 || rows.reduce((sum, row) => sum + row.sourceAbsentDistrictCount, 0) !== 6) return null;
   return { schema: "rapid-house-primary-coverage-ledger-v25", version: 25, rows: [...rows].sort((left, right) => left.stateCode.localeCompare(right.stateCode) || left.cycleYear - right.cycleYear) };
 }
+
+export const loadRapidHousePrimaryCoverage = oncePerProcess<RapidHousePrimaryCoverageViewModel>(readRapidHousePrimaryCoverage);

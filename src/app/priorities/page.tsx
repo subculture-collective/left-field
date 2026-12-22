@@ -2,9 +2,11 @@ import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Shell, fmtCount, fmtDate } from "@/components/presentational";
+import { comingElectionYear, electionHeld } from "@/lib/election-years";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
+import { heldResultLabel, outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
-import { DEFAULT_MINIMUM_INPUTS, lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
+import { DEFAULT_MINIMUM_INPUTS, holderPartyName, lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/", "Election seat research", "Ranked research profiles for U.S. House and Senate seats, governorships, and state-legislative seats, with the evidence behind each score.");
@@ -28,11 +30,12 @@ export default async function Priorities({ searchParams }: Props) {
     state = value(params.state),
     route = value(params.route),
     chamber = value(params.chamber),
-    cycle = value(params.cycle),
     evidence = value(params.evidence),
     minimumInputs = parseMinimumInputs(evidence);
   const states = [...new Set(briefs.map((row) => row.stateCode))].sort();
-  const cycles = [...new Set(briefs.map((row) => row.nextElectionYear))].sort();
+  const cycles = [...new Set(briefs.map((row) => comingElectionYear(row)).filter((year) => year !== null))].sort();
+  // Only a year the control offers filters; a held year in an old link shows every seat.
+  const cycle = cycles.map(String).includes(value(params.cycle)) ? value(params.cycle) : "";
   const matching = briefs.filter(
     (row) =>
       (!query ||
@@ -42,7 +45,7 @@ export default async function Priorities({ searchParams }: Props) {
       (!state || row.stateCode === state) &&
       (!route || row.qualifyingRoute === route) &&
       (!chamber || row.chamber === chamber) &&
-      (!cycle || String(row.nextElectionYear) === cycle),
+      (!cycle || String(comingElectionYear(row)) === cycle),
   );
   const filtered = matching.filter((row) => measuredInputs(row) >= minimumInputs);
   const view = paginate(filtered, value(params.page));
@@ -89,6 +92,10 @@ export default async function Priorities({ searchParams }: Props) {
               tie; choose “Any evidence” under Evidence to include them.{" "}
               <Link href="/methodology">How the score is built</Link>
             </p>
+            <p className="hero-note">
+              House records are frozen on the members and district lines of the
+              119th Congress. Every House seat is next elected in 2028.
+            </p>
           </div>
           <div className="index-mark">
             <strong>{fmtCount(briefs.length)}</strong>
@@ -132,7 +139,7 @@ export default async function Priorities({ searchParams }: Props) {
             <select name="cycle" defaultValue={cycle}>
               <option value="">Any year</option>
               {cycles.map((year) => (
-                <option key={year} value={String(year)}>{year}</option>
+                <option key={year} value={String(year)}>{year} elections</option>
               ))}
             </select>
           </label>
@@ -202,8 +209,10 @@ export default async function Priorities({ searchParams }: Props) {
                       <Link href={`/priorities/${row.seatCycleId}`}>{row.officialHouseName}</Link>
                     </h2>
                     <p>
-                      {row.incumbentParty} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}{isStateChamber(row.chamber) ? " own race" : ""} ·{" "}
-                      {row.chamber === "governor" || isStateChamber(row.chamber) ? `${row.cumulativeHouseServiceYears.toFixed(1)}-year term` : `${row.cumulativeHouseServiceYears.toFixed(1)} years in ${row.chamber === "senate" ? "Senate" : "House"}`} · next election {row.nextElectionYear}
+                      {holderPartyName(row)} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}{isStateChamber(row.chamber) ? " own race" : ""} ·{" "}
+                      {row.chamber === "governor" || isStateChamber(row.chamber) ? `${row.cumulativeHouseServiceYears.toFixed(1)}-year term` : `${row.cumulativeHouseServiceYears.toFixed(1)} years in ${row.chamber === "senate" ? "Senate" : "House"}`} · {electionHeld(row.nextElectionYear) ? heldResultLabel(outcomeFor(row.seatCycleId), row.nextElectionYear, row.bioguideId) : null}
+                      {electionHeld(row.nextElectionYear) && comingElectionYear(row) !== null ? " · " : null}
+                      {comingElectionYear(row) !== null ? `next election ${comingElectionYear(row)}` : null}
                     </p>
                   </div>
                   <div className="driver-snapshot">

@@ -2,8 +2,14 @@ import { z } from "zod";
 
 export const CENSUS_GEOCODER_ENDPOINT = "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress";
 export const CENSUS_GEOCODER_DOCUMENTATION_URL = "https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.html";
-export const CENSUS_BENCHMARK = { id: "8", name: "Public_AR_ACS2025" } as const;
-export const CENSUS_VINTAGE = { id: "825", name: "ACS2025_ACS2025" } as const;
+/**
+ * The current address ranges, with the 2025 boundaries: the last ones that carry the 119th Congress districts the
+ * published release shows. Census renames its yearly benchmarks (`Public_AR_ACS2025` became `Public_AR_ACS2026`) but
+ * not this one. When the House lines move to the 120th Congress, move the vintage and the layer with them, and add a
+ * new `census-geocoder-contract` file; `npm run address:check-geocoder` tests the result against Census.
+ */
+export const CENSUS_BENCHMARK = { id: "4", name: "Public_AR_Current" } as const;
+export const CENSUS_VINTAGE = { id: "425", name: "ACS2025_Current" } as const;
 export const CENSUS_LAYERS = ["States", "119th Congressional Districts"] as const;
 const endpointUrl = new URL(CENSUS_GEOCODER_ENDPOINT);
 const CONGRESSIONAL_LAYER = CENSUS_LAYERS[1];

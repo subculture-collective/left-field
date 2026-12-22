@@ -6,6 +6,11 @@ name: Refresh priority index inputs
 # reviews the diff, fills in the review note, marks the pull request ready and
 # merges it. GitHub is the source, so this runs on GitHub Actions; Gitea pull
 # requests are turned off for this repository.
+#
+# Four jobs. `refresh` installs packages and runs project code, so its token can
+# only read. `propose` can push, so it runs nothing from the repository or npm:
+# it applies the patch, opens the draft and starts Mirror CI. `verify` waits for
+# Mirror CI. `alert` sends one ntfy message when any of them fails.
 on:
   schedule:
     - cron: "17 9 * * 1"
@@ -29,19 +34,18 @@ concurrency:
 
 jobs:
   refresh:
+    name: Retain and publish
     if: github.repository == 'subculture-collective/left-field'
     runs-on: ubuntu-24.04
-    permissions:
-      # Push the refresh branch, open the pull request, and start Mirror CI on
-      # it: a push made with the job token starts no workflow by itself.
-      contents: write
-      pull-requests: write
-      actions: write
     timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           lfs: false
+          # npm packages run in this job, so the token stays out of .git/config.
+          persist-credentials: false
       - name: Fetch pinned LFS sources without conflicting headers
         env:
           CI_LFS_TOKEN: ${{ github.token }}
@@ -74,25 +78,199 @@ jobs:
           npm run data:coverage
           npm run data:licenses
           npm run data:identity:state-seats
-      - run: npm run data:verify
-      - run: npm run typecheck
-      - run: npm run test:fast
-      - name: Open a draft pull request and start Mirror CI on it
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Package the changes
+        id: patch
+        run: |
+          set -euo pipefail
+          git add data docs/reviews
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No source changed, so there is nothing to propose." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mkdir "$RUNNER_TEMP/proposal"
+          git diff --cached --binary > "$RUNNER_TEMP/proposal/refresh.patch"
+          mv "$RUNNER_TEMP/state-returns-probe.md" "$RUNNER_TEMP/proposal/"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: refresh-proposal
+          path: ${{ runner.temp }}/proposal
+          if-no-files-found: error
+          retention-days: 7
+
+  propose:
+    name: Open the draft pull request
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      # Push the refresh branch, open the pull request, close the ones it
+      # replaces, and start Mirror CI: a push made with the job token starts no
+      # workflow by itself.
+      contents: write
+      pull-requests: write
+      actions: write
+    timeout-minutes: 10
+    outputs:
+      branch: ${{ steps.push.outputs.branch }}
+      head: ${{ steps.push.outputs.head }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: refresh-proposal
+          path: ${{ runner.temp }}/proposal
+      - name: Push the refresh branch
+        id: push
         run: |
           set -euo pipefail
           date="$(date -u +%F)"
-          branch="refresh/${date}"
+          branch="refresh/${date}-${GITHUB_RUN_NUMBER}"
           git config user.name "priority-index-refresh"
           git config user.email "noreply@subcult.tv"
           git checkout -b "$branch"
-          git add data docs/reviews
-          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "Refresh priority index inputs ${date}"
+          git apply --index --binary "$RUNNER_TEMP/proposal/refresh.patch"
+          outside="$(git diff --cached --name-only --no-renames | grep -Ev '^(data|docs/reviews)/' || true)"
+          if [ -n "$outside" ]; then
+            echo "::error::The refresh changed files outside data/ and docs/reviews/: ${outside//$'\n'/, }"
+            exit 1
+          fi
+          # A path alone would let through a symlink, a submodule or a .gitattributes file.
+          special="$(git diff --cached --raw --no-renames | grep -Ev '^:[0-9]{6} (100644|100755|000000) ' || true)"
+          special+="$(git diff --cached --name-only --no-renames | grep -E '(^|/)\.git' || true)"
+          if [ -n "$special" ]; then
+            echo "::error::The refresh may add only regular files: ${special//$'\n'/, }"
+            exit 1
+          fi
+          git commit --quiet -m "Refresh priority index inputs ${date}"
           git push origin "$branch"
+          { echo "date=$date"; echo "branch=$branch"; echo "head=$(git rev-parse HEAD)"; } >> "$GITHUB_OUTPUT"
+      - name: Open a draft pull request
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DATE: ${{ steps.push.outputs.date }}
+          BRANCH: ${{ steps.push.outputs.branch }}
+        run: |
+          set -euo pipefail
           pr_body="$RUNNER_TEMP/pr-body.md"
-          { echo "Automated refresh. Review the generated note under docs/reviews/ and the artifact diffs, then mark this pull request ready; it merges once Mirror CI passes. A changed state-returns file below means the publisher re-issued it since it was pinned: retain it under a new source id with \`supersedes\` (see docs/operations/post-election-runbook.md)."; echo; echo "House and Senate cash stay on the last FEC snapshot before the 2026 general (\`FEDERAL_CASH_HOLD\` in src/rapid-acquisition/refresh-inputs.ts) until the 120th Congress is scored (#48). This refresh retains the new FEC snapshot but does not apply it to House or Senate cash."; echo; cat "$RUNNER_TEMP/state-returns-probe.md"; } > "$pr_body"
-          gh pr create --draft --title "Refresh priority index inputs ${date}" --body-file "$pr_body" --base main --head "$branch"
-          # Branch protection requires "Mirror CI gate" on the head commit.
-          gh workflow run mirror-ci.yml --ref "$branch"
+          { echo "Automated refresh. Mirror CI is running on it; if a check fails, one ntfy message names the step. Review the generated note under docs/reviews/ and the artifact diffs, then mark this pull request ready; it merges once Mirror CI passes. A changed state-returns file below means the publisher re-issued it since it was pinned: retain it under a new source id with \`supersedes\` (see docs/operations/post-election-runbook.md)."; echo; echo "House and Senate cash stay on the last FEC snapshot before the 2026 general (\`FEDERAL_CASH_HOLD\` in src/rapid-acquisition/refresh-inputs.ts) until the 120th Congress is scored (#48). This refresh retains the new FEC snapshot but does not apply it to House or Senate cash."; echo; cat "$RUNNER_TEMP/proposal/state-returns-probe.md"; } > "$pr_body"
+          url="$(gh pr create --draft --title "Refresh priority index inputs ${DATE}" --body-file "$pr_body" --base main --head "$BRANCH")"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Start Mirror CI on it
+        # Branch protection requires "Mirror CI gate" on the head commit.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.push.outputs.branch }}
+        run: gh workflow run mirror-ci.yml --ref "$BRANCH"
+      - name: Close the refresh pull requests this one replaces
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.open.outputs.url }}
+          BRANCH: ${{ steps.push.outputs.branch }}
+        run: |
+          set -euo pipefail
+          gh pr list --state open --limit 100 --json number,headRefName,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | select(.headRefName | startswith("refresh/")) | select(.headRefName != env.BRANCH) | .number' |
+            while read -r number; do
+              gh pr close "$number" --comment "Replaced by $URL, which holds newer snapshots."
+            done
+
+  verify:
+    name: Wait for Mirror CI
+    needs: propose
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    # Mirror CI takes about 35 minutes; its longest job stops at 60.
+    timeout-minutes: 90
+    outputs:
+      run: ${{ steps.find.outputs.run }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Find the Mirror CI run
+        id: find
+        env:
+          HEAD: ${{ needs.propose.outputs.head }}
+        run: |
+          set -euo pipefail
+          for _ in $(seq 20); do
+            run="$(gh run list --workflow mirror-ci.yml --commit "$HEAD" --limit 1 --json databaseId --jq '.[].databaseId')"
+            if [ -n "$run" ]; then echo "run=$run" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 15
+          done
+          echo "::error::Mirror CI did not start on $HEAD"
+          exit 1
+      - name: Wait for Mirror CI to pass
+        env:
+          RUN: ${{ steps.find.outputs.run }}
+          BRANCH: ${{ needs.propose.outputs.branch }}
+          HEAD: ${{ needs.propose.outputs.head }}
+        run: |
+          set -euo pipefail
+          # One failed API read must not read as a failed refresh, so this polls; the job timeout ends it.
+          while true; do
+            result="$(gh run view "$RUN" --json status,conclusion --jq 'select(.status == "completed") | .conclusion' || true)"
+            if [ -n "$result" ]; then break; fi
+            sleep 60
+          done
+          echo "Mirror CI: $result"
+          if [ "$result" = success ]; then exit 0; fi
+          # A reviewer's push to the branch cancels this run and starts another, which they are watching.
+          # If GitHub does not say where the branch is, this fails, so the alert goes out.
+          if [ "$result" = cancelled ]; then
+            now="$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha)"
+            if [ "$now" != "$HEAD" ]; then
+              echo "The branch has moved on."
+              exit 0
+            fi
+          fi
+          exit 1
+
+  alert:
+    name: Report a failed refresh
+    needs: [refresh, propose, verify]
+    if: always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    timeout-minutes: 5
+    steps:
+      - name: Send one ntfy message that names the failing step
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Write-only, and only for the homelab topic.
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          MIRROR_RUN: ${{ needs.verify.outputs.run }}
+          MIRROR_RESULT: ${{ needs.verify.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          failed_steps() {
+            # shellcheck disable=SC2016 # $job belongs to jq
+            gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$1/jobs" --jq '
+              def failed: .conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out";
+              .jobs[] | select(failed) | .name as $job
+              | ([.steps[]? | select(failed) | .name] | if length == 0 then ["no step recorded"] else . end)[]
+              | "\($job): \(.)"'
+          }
+          steps="" link="$RUN_URL"
+          if [ -n "$MIRROR_RUN" ] && [ "$MIRROR_RESULT" != success ]; then
+            # The gate job only repeats that another job failed.
+            steps="$(failed_steps "$MIRROR_RUN" | grep -v '^Mirror CI gate:' || true)"
+            link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$MIRROR_RUN"
+          fi
+          # The message goes out even when GitHub cannot list the steps.
+          if [ -z "$steps" ]; then steps="$(failed_steps "$GITHUB_RUN_ID" || true)"; fi
+          if [ -z "$steps" ]; then steps="an unknown step (GitHub did not list it)"; fi
+          printf 'Failed at:\n%s\n' "$steps" | tee -a "$GITHUB_STEP_SUMMARY" |
+            curl --fail --silent --show-error --retry 5 --retry-all-errors --max-time 20 --output /dev/null \
+              -H "Authorization: Bearer $NTFY_TOKEN" -H "Title: Left Field weekly refresh failed" \
+              -H "Tags: warning" -H "Click: $link" --data-binary @- https://ntfy.subcult.tv/homelab

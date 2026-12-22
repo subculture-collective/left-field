@@ -4,7 +4,7 @@
   "brand": "Left Field",
   "direction": "The field ledger",
   "copied": "2026-11-13",
-  "note": "Files are byte-identical to the Studio pack at this revision (subcult-tv PR 53, merged to main). The share card and the About banner were replaced on 2026-11-13 with the index-scale layouts the owner approved on 2026-11-12; they print the index totals with their model version and publication date, so replace them again when the index republishes. The icons are unchanged since 2026-10-02. The header mark in src/components/presentational.tsx redraws logos/mark-primary.svg with the page colours. The site keeps Georgia and Arial and loads no font files; the pack's Liberation Serif, Public Sans and JetBrains Mono are stand-ins for exports (Studio GUIDE.md, Type). Replace these files from Studio; do not edit them here.",
+  "note": "Files other than the About banner and the share card are byte-identical to the Studio pack at this revision (subcult-tv PR 53, merged to main). The share card and the About banner differ from the Studio pack since 2026-12-22: the model line and seat totals were removed, because they went stale with each release, and the headline was moved to the left margin. The share card and the README banner are rendered from the edited About banner with rsvg-convert. Studio still holds the versions with totals, so do not copy those back. The icons are unchanged since 2026-10-02. The header mark in src/components/presentational.tsx redraws logos/mark-primary.svg with the page colours. The site keeps Georgia and Arial and loads no font files; the pack's Liberation Serif, Public Sans and JetBrains Mono are stand-ins for exports (Studio GUIDE.md, Type). Otherwise replace these files from Studio.",
   "files": [
     {
       "target": "src/app/icon.svg",
@@ -19,12 +19,12 @@
     {
       "target": "src/app/opengraph-image.png",
       "source": "studio/brands/left-field/product/og.png",
-      "sha256": "4af0a3f34e43ede0f3eed7e8dc580810f75cc19f84aea4b8f026f77ea2878c21"
+      "sha256": "5d64805a2747e04e01bdaa1109e336f774670990eeb99692dbb4d6272e0fd236"
     },
     {
       "target": "src/app/twitter-image.png",
       "source": "studio/brands/left-field/product/og.png",
-      "sha256": "4af0a3f34e43ede0f3eed7e8dc580810f75cc19f84aea4b8f026f77ea2878c21"
+      "sha256": "5d64805a2747e04e01bdaa1109e336f774670990eeb99692dbb4d6272e0fd236"
     },
     {
       "target": "public/icons/icon-192.png",
@@ -39,7 +39,7 @@
     {
       "target": "public/brand/left-field-hero.svg",
       "source": "studio/brands/left-field/product/hero-outlined.svg",
-      "sha256": "4559b56cba520e40209feec744d6fbf5bed83dd2239868205241fd2071e144fa"
+      "sha256": "73602612051750d67bd21d5f9e403092752709c5293f165b9679d1808cf2336f"
     }
   ]
 }

@@ -124,7 +124,7 @@ describe("OutcomeLine", () => {
     render(<OutcomeLine row={rowOf({ stage: "not_up_in_2026", nextElectionYear: 2028, outcome: "not_up_in_2026" })} />);
     expect(screen.getByText(/Not on the 2026 ballot/)).toBeTruthy();
     render(<OutcomeLine row={rowOf({ primary: { status: "pending", contestId: "x", countStatus: "unofficial", evidence: "none" } })} />);
-    expect(screen.getByText(/No retained evidence yet/)).toBeTruthy();
+    expect(screen.getByText(/Result not retained/)).toBeTruthy();
     expect(screen.getByText(/primary pending/)).toBeTruthy();
     render(<OutcomeLine row={undefined} />);
     expect(screen.getByText(/not in the 2026 outcome ledger/)).toBeTruthy();

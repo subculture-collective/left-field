@@ -34,11 +34,14 @@ export function priorityStandings(briefs: readonly PublicPriorityBrief[]): Reado
   return standings;
 }
 
-/** "any" or a positive whole number; anything else falls back to the default. */
+/** The holder's party as pages name it: an independent is not given the party they caucus with. */
+export const holderPartyName = (row: Pick<PublicPriorityBrief, "incumbentParty" | "independent">): string =>
+  row.independent ? `Independent (caucuses with ${row.incumbentParty === "Democratic" ? "Democrats" : "Republicans"})` : row.incumbentParty;
+
+/** Only the values the Evidence control offers; anything else falls back to the default. */
 export function parseMinimumInputs(value: string): number {
   if (value === "any") return 1;
-  const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed >= 1 && parsed <= 9 ? parsed : DEFAULT_MINIMUM_INPUTS;
+  return value === "3" ? 3 : DEFAULT_MINIMUM_INPUTS;
 }
 
 export function paginate<T>(rows: readonly T[], requestedPage: string, pageSize = PRIORITY_PAGE_SIZE): Readonly<{ page: number; pageCount: number; first: number; last: number; rows: readonly T[] }> {

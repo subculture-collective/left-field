@@ -8,6 +8,8 @@ Written 2026-10-20. Commands and file paths refer to this repository.
 
 The weekly GitHub Actions workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) retains the FEC candidate summary and master, the Congress roster (`legislators-current.json`), Open States legislator CSVs and executive files. It re-derives the derived artifacts, bumps the release and opens a draft pull request. Review the generated note under `docs/reviews/`, then mark the pull request ready; it merges once Mirror CI passes.
 
+The draft opens before the tests run, so a refresh that breaks a test still shows its diff. Opening it closes any older open `refresh/*` pull request with a link to the new one. The workflow then waits for Mirror CI. If any step fails, one message on the ntfy topic `homelab` names it and links to the run. The message uses the repository secret `NTFY_TOKEN`, a token that can only write to that topic. npm packages run only in the first job, whose token cannot push.
+
 Picked up without code changes:
 
 - **Senate**: new senators appear once `legislators-current.json` lists them. The builder requires exactly 100 senators. If a seat is vacant on refresh day, publish fails with `SENATE_V01_CLOSURE_INVALID`; rerun the next week or dispatch the workflow by hand.

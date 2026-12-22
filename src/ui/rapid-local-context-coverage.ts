@@ -1,3 +1,4 @@
+import { oncePerProcess } from "./once-per-process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -39,7 +40,7 @@ type Lock = Readonly<{ entries: readonly Readonly<{ id: string; retainedPath?: s
 const childPaths: Readonly<Record<string, string>> = Object.fromEntries(registry.map((artifact) => [artifact.id, artifact.path]));
 
 /** Lightweight server read model: validates retained artifact bytes and source-lock topology, without rebuilding raw Census/EAVS inputs. */
-export async function loadRapidLocalContextCoverage(root = process.cwd()): Promise<RapidLocalContextCoverageViewModel | null> {
+async function readRapidLocalContextCoverage(root: string): Promise<RapidLocalContextCoverageViewModel | null> {
   let lockRaw: string;
   try { lockRaw = await readAllowlistedText(join(/*turbopackIgnore: true*/ root, "data/source-lock.json")); } catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return null; throw error; }
   let lock: Lock;
@@ -76,3 +77,5 @@ async function loadCandidate(value: unknown, raw: Buffer, lock: Lock, candidate:
   } catch { return null; }
   return { schema: candidate.schema, version: candidate.version, artifacts: [...receipt.artifacts as RapidLocalContextArtifact[]].sort((left, right) => left.label.localeCompare(right.label)) };
 }
+
+export const loadRapidLocalContextCoverage = oncePerProcess<RapidLocalContextCoverageViewModel>(readRapidLocalContextCoverage);

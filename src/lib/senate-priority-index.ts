@@ -1,3 +1,4 @@
+import { contestedClause } from "./election-years";
 import { readSenateScoreV01Projection, type SenateScoreV01Row } from "@/rapid-acquisition/senate-score-v01";
 
 import { formatPartisanMargin, type PriorityDriver, type PublicPriorityBrief } from "./house-priority-index";
@@ -52,6 +53,7 @@ export function senatePriorityBrief(row: SenateScoreV01Row): PublicPriorityBrief
     bioguideId: row.bioguideId,
     birthYear: row.birthYear ?? 0,
     incumbentParty: row.caucus,
+    ...(row.incumbentParty === "Independent" && { independent: true as const }),
     provisionalTargetScore: row.score,
     baselineTargetScore: row.structuralBaseline ?? row.competitiveness ?? row.score,
     formula: row.formula,
@@ -69,7 +71,7 @@ export function senatePriorityBrief(row: SenateScoreV01Row): PublicPriorityBrief
     scoreSummary: democratic
       ? `${row.seatLabel} scores ${row.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: a ${margin} statewide baseline${row.alignmentGap === null ? "" : ", tracker alignment"}${row.cashOnHand === null ? ", and no reported cash" : ", and reported cash on hand"}. Senate primary feasibility is not measured.`
       : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: statewide competitiveness${row.cashOnHand === null ? "" : ", incumbent cash vulnerability"}${row.stateContestation === null ? "" : ", and state-level Democratic primary contestation"}.`,
-    personSummary: `${row.officialName} is the ${partyLabel} senator in ${row.stateCode} Class ${row.senateClass}${row.appointed ? ", serving by appointment" : ""}. The retained roster records ${row.cumulativeSenateServiceYears.toFixed(1)} cumulative years of Senate service through the source cutoff; the seat is next contested in ${row.nextElectionYear}.`,
+    personSummary: `${row.officialName} is the ${partyLabel} senator in ${row.stateCode} Class ${row.senateClass}${row.appointed ? ", serving by appointment" : ""}. The retained roster records ${row.cumulativeSenateServiceYears.toFixed(1)} cumulative years of Senate service through the source cutoff; ${contestedClause("seat", row.nextElectionYear)}.`,
     districtSummary: `${row.stateCode} recorded a ${margin} presidential margin statewide in 2024.${row.cashOnHand === null ? " No FEC candidate summary row is retained for this senator." : ` The senator reported ${money(row.cashOnHand)} cash on hand through ${row.financeCoverageThrough}.`}`,
     limitations: democratic
       ? "Statewide baseline only, no Senate primary evidence, and no AIPAC component. This is a comparative research index, not a forecast or endorsement."

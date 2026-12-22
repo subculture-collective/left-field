@@ -1,12 +1,12 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageUnavailableError } from "@/ui/page-failure";
 import { loadSourcesPage } from "@/ui/server-data";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import type { SourcesPageViewModel } from "@/ui/view-models";
 import {
   Shell,
-  RouteState,
   Status,
   fmtCount,
   fmtDate,
@@ -30,7 +30,7 @@ export default async function Sources() {
       loadRapidLocalContextCoverage(),
       loadRapidExpansionStatus(),
     ]);
-  if (!result.ok) return <RouteState code={result.code} />;
+  if (!result.ok) throw new PageUnavailableError();
   const { value: page } = result;
   const indexRows = housePriorityBriefsV11();
   const outcomeLedger = loadOutcomeLedger();
@@ -411,7 +411,7 @@ export default async function Sources() {
         <section className="record-section">
           <div className="section-heading-pair">
             <div>
-              <p className="eyebrow">ACTIVE V0.9</p>
+              <p className="eyebrow">HOUSE LAYER V0.9</p>
               <h2>Coverage-scaled Republican route, direct primary evidence, and exact county context</h2>
             </div>
             <p>
@@ -549,7 +549,7 @@ export default async function Sources() {
               <article>
                 <div>
                   <h3>Senate {expansionStatus.senate.version}</h3>
-                  <strong>{expansionStatus.senate.seats} seats · {expansionStatus.senate.upIn2026} up in 2026</strong>
+                  <strong>{expansionStatus.senate.seats} seats · {expansionStatus.senate.upIn2026} on the 2026 ballot</strong>
                 </div>
                 <p>
                   {expansionStatus.senate.cashValues} cash values from{" "}

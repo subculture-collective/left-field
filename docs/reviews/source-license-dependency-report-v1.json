@@ -3,8 +3,8 @@
   "version": 1,
   "interpretation": "Recorded terms are evidence for review, not legal approval. Unknown terms remain unknown; derived licenses do not remove upstream terms. Published roots come from the byte-verified active release descriptor, not its empty parentIds.",
   "summary": {
-    "entries": 3036,
-    "unknownLicenses": 2727,
+    "entries": 3037,
+    "unknownLicenses": 2728,
     "unknownMedslLicenses": 103,
     "publishedOutputs": 4,
     "publishedOutputsWithUnknownTerms": 4,
@@ -255,6 +255,7 @@
     {"id":"census-cd119-texas-block-equivalency-extract-20260806","url":"urn:dsa-seats:census-cd119-bef:NationalCD119.txt:state-fips-48","sha256":"4eec50a54cf0dca2e6126a12f84a619bbeadbe68b5b23005030a82c78f5069df","byteSize":13375152,"kind":"derived_extract","medsl":false},
     {"id":"census-county-changes-2010s-20260809","url":"https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.2010.html","sha256":"edbee4c6ab07c5c544e5161bf5b5b0afe06829aa23ce2b8b91f9931e81cf992c","byteSize":329445,"kind":"source","medsl":false},
     {"id":"census-geocoder-contract-v1","url":"https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress","sha256":"262deaca1859fa20616684ace0388ced37bed927d3588648bfb4888ef4ba36cb","byteSize":574,"kind":"api_contract","medsl":false},
+    {"id":"census-geocoder-contract-v2","url":"https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress","sha256":"8428472a70404954ee57d9ac62bb52a952b860dff70a79d77c53ca32e247de56","byteSize":574,"kind":"api_contract","medsl":false},
     {"id":"census-new-york-county-codes-20260806","url":"https://tigerweb.geo.census.gov/tigerwebmain/Files/bas26/tigerweb_bas26_county_ny.html","sha256":"954a0769119995337c524336cfd021e1bac8166489b5940ea7411e78f2cf03fa","byteSize":44499,"kind":"official_county_code_reference","medsl":false},
     {"id":"census-tiger2026-cd120-01","url":"https://www2.census.gov/geo/tiger/TIGER2026/CD/tl_2026_01_cd120.zip","sha256":"0c6742aa2cd407ad6b78b6931844ef7ce9774635c66042e7a0c148597c1c171b","byteSize":814772,"kind":"source","medsl":false},
     {"id":"census-tiger2026-cd120-06","url":"https://www2.census.gov/geo/tiger/TIGER2026/CD/tl_2026_06_cd120.zip","sha256":"644e5a3f2468c882749ba51877917cea473f649be195cd3d0349f7b1c696ed1d","byteSize":4350751,"kind":"source","medsl":false},
@@ -2833,7 +2834,7 @@
     {"id":"wy-2026-general-results-zip","url":"https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip","sha256":"c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1","byteSize":647239,"kind":"official_state_returns","medsl":false},
     {"id":"wy-2026-primary-results-zip","url":"https://sos.wyo.gov/Elections/Docs/2026/Results/Primary/2026_Wyoming_Primary_Results.zip","sha256":"f17a674877d0e069198c4c914c1deb104deb8849d7de3624ad105c14c4cb6416","byteSize":1110807,"kind":"official_state_returns","medsl":false}
   ],
-  "sourceLockSha256": "9af4ba6c39eea295a1d8820a2813bd472cafa7e5ce5ea301e0a124f6c603c415",
+  "sourceLockSha256": "4b100959fb3d3a32456f0bd1438b98ad672cb3ba71d08b0cf1c8d5a0c93a3493",
   "activeRelease": {
     "id": "priority-index-release-v1",
     "modelVersion": "v1.28",

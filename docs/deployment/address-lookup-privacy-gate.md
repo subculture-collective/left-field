@@ -42,12 +42,16 @@ The Census single-record API necessarily transmits the address in an outbound HT
 - [ ] Pre-submission copy clearly states that the address is sent to the U.S. Census Bureau in a request URL for geocoding.
 - [ ] The disclosure links the applicable Census privacy/retention material and does not claim that Census never retains requests unless verified contractually.
 - [ ] Vendor review records the exact allowed HTTPS origin/path, redirect rejection, expected benchmark/vintage, and review date.
+- [ ] `npm run address:check-geocoder` passes against the real geocoder on the day of activation, from the host that will run lookup. It asks for one public building and checks the benchmark, the vintage and the Congress district layer. Census has already renamed one benchmark this feature depended on.
+- [ ] The vintage and the district layer in `src/address/census-geocoder.ts` match the House lines the published release shows. They are the 119th Congress lines now; when the release moves to the 120th (#48), move them in the same change.
 
 ## Abuse controls and retention
 
 - [ ] Shared rate limiting works across all instances without retaining raw addresses.
 - [ ] If IP-derived identifiers are used, their derivation, key rotation, access, TTL, deletion, log retention, and backup expiry are documented and approved.
 - [ ] Logs cannot associate IP/timestamp identifiers with returned seat IDs or other political-interest records beyond the minimum approved operational window.
+- [ ] The limits count one IPv6 /64 as one visitor, and the trusted header carries the visitor's address rather than a proxy's.
+- [ ] A daily timer runs `npm run address:maintain -- cleanup` with `ADDRESS_MAINTENANCE_DATABASE_URL`, a login that has only the `dsa_seats_address_maintenance` role. It deletes expired quota and canary records until none are left. The timer's failure raises an alarm, and its first run is recorded here.
 - [ ] Retention limits are tested against primary stores, replicas, archives, backups, vendor systems, and support exports.
 
 ## Canary procedure

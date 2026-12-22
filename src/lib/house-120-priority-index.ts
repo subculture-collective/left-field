@@ -1,3 +1,4 @@
+import { contestedClause } from "./election-years";
 import { readHouseScoreV12Projection, type HouseScoreV12Row } from "@/rapid-acquisition/house-score-v12";
 
 import { formatPartisanMargin, type PriorityDriver, type PublicPriorityBrief } from "./house-priority-index";
@@ -73,6 +74,7 @@ export function house120PriorityBrief(row: HouseScoreV12Row): PublicPriorityBrie
     bioguideId: row.bioguideId,
     birthYear: row.birthYear ?? 0,
     incumbentParty: row.caucus,
+    ...(row.incumbentParty === "Independent" && { independent: true as const }),
     provisionalTargetScore: row.score,
     baselineTargetScore: row.structuralBaseline ?? row.competitiveness ?? row.score,
     formula: row.formula,
@@ -88,7 +90,7 @@ export function house120PriorityBrief(row: HouseScoreV12Row): PublicPriorityBrie
     districtChangeCount: new Set(row.serviceHistory.map((term) => `${term.stateCode}-${term.district}`)).size - 1,
     serviceHistory: row.serviceHistory,
     scoreSummary: `${row.districtLabel} scores ${row.score.toFixed(1)} on the ${ROUTE_LABEL[row.route]} with ${Math.round(row.availableWeight * 100)}% of the component weight available.${omitted.length === 0 ? "" : ` No ${omitted.join(" or ")} evidence is retained for this member.`}`,
-    personSummary: `${row.officialName} is the ${partyLabel} member for ${row.districtLabel} in the 120th Congress. The retained roster records ${row.cumulativeHouseServiceYears.toFixed(1)} years of House service through the source cutoff; the seat is next contested in ${row.nextElectionYear}.`,
+    personSummary: `${row.officialName} is the ${partyLabel} member for ${row.districtLabel} in the 120th Congress. The retained roster records ${row.cumulativeHouseServiceYears.toFixed(1)} years of House service through the source cutoff; ${contestedClause("seat", row.nextElectionYear)}.`,
     districtSummary: `${row.districtLabel} recorded a ${margin} presidential margin in 2024 on ${lines(row)}.${row.cashOnHand === null ? " No cash on hand is reported for the member." : ` The member reported ${money(row.cashOnHand)} cash on hand through ${row.financeCoverageThrough}.`}`,
     limitations: democratic
       ? `This is a comparative research index, not a forecast or endorsement.${row.alignmentGap === null ? " This member has no graded voting record yet, so a high score reflects the district, the primary and cash, not a judgment of the member." : ""}`

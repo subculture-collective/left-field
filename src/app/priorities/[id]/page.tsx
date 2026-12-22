@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OutcomeLine } from "@/components/outcome-line";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
+import { comingElectionYear, electionHeld } from "@/lib/election-years";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
@@ -58,7 +59,7 @@ export default async function PriorityBrief({ params }: Props) {
               <dt>{row.chamber === "governor" ? "Term start" : row.chamber === "state_house" || row.chamber === "state_senate" ? "Baseline election" : `First ${row.chamber === "senate" ? "Senate" : "House"} service`}</dt>
               <dd>{fmtDate(row.firstHouseServiceDate)}</dd>
               <dt>{row.chamber === "house" ? "District changes" : "Next election"}</dt>
-              <dd>{row.chamber === "house" ? row.districtChangeCount : row.nextElectionYear}</dd>
+              <dd>{row.chamber === "house" ? row.districtChangeCount : comingElectionYear(row) ?? `Not recorded after ${row.nextElectionYear}`}</dd>
               <dt>Alignment gap</dt>
               <dd>
                 {row.scoreDrivers.find((driver) => driver.key === "incumbent_alignment_gap")?.score?.toFixed(1) ?? "Not in this score"}
@@ -71,6 +72,9 @@ export default async function PriorityBrief({ params }: Props) {
             <p className="eyebrow">{row.chamber === "house" || row.chamber === "state_house" || row.chamber === "state_senate" ? "THE DISTRICT" : "THE STATE"}</p>
             <h2>{row.districtLabel}</h2>
             <p>{row.districtSummary}</p>
+            {row.chamber === "house" && electionHeld(row.nextElectionYear) && (
+              <p className="outcome-line">This record is frozen on the member and district lines of the 119th Congress. The seat is next elected in {comingElectionYear(row)}.</p>
+            )}
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
             <dl className="brief-facts">
               <dt>{row.chamber === "state_house" || row.chamber === "state_senate" ? "Own-race margin" : "2024 presidential margin"}</dt>

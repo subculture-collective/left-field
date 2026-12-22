@@ -26,9 +26,13 @@ migration-owner nor release-operator credentials:
 ```bash
 docker compose -p dsa-seats-r1 \
   --env-file /srv/apps/projects/dsa-seats-r1/runtime/factual.env \
-  -f deploy/nuc/factual.compose.yml run --rm correction-reviewer \
+  -f deploy/nuc/factual.compose.yml run --rm --no-deps correction-reviewer \
   npm run corrections:review -- list --limit 50
 ```
+
+Keep `--no-deps` here and in the maintenance command below. Both services depend
+on `role-grants`, which depends on `migrate`. Without the flag each run migrates
+the database and resets role passwords and row policies from that image.
 
 Create the secret once with a cryptographically random value, mode `0600`, in
 the factual `SECRETS_DIR`; then rerun `role-grants` so the dedicated login is
@@ -119,16 +123,19 @@ Create an independent `db_correction_maintenance_password` in the factual
 ```bash
 docker compose -p dsa-seats-r1 \
   --env-file /srv/apps/projects/dsa-seats-r1/runtime/factual.env \
-  -f deploy/nuc/factual.compose.yml run --rm correction-maintenance
+  -f deploy/nuc/factual.compose.yml run --rm --no-deps correction-maintenance
 ```
 
 The command emits only the two nonnegative deletion counts. It never emits a
-correction identifier or submitted content. Production scheduling uses
-`dsa-seats-correction-maintenance.timer`; install the service, timer, and
-`run-correction-maintenance.sh` from the exact deployed release, then enable the
-timer. The runner derives the release directory from the exact 64-character
-`APP_IMAGE` tag in the factual environment and fails closed if that release or
-compose file is absent.
+correction identifier or submitted content.
+
+**The timer stays off until corrections are enabled.** While intake is off there
+is nothing to clean up. When the activation evidence below is complete, install
+the service, timer, and `run-correction-maintenance.sh` from the exact deployed
+release, then turn `dsa-seats-correction-maintenance.timer` on in the same change
+that enables intake. The runner derives the release directory from the exact
+64-character `APP_IMAGE` tag in the factual environment and fails closed if that
+release or compose file is absent.
 
 ```bash
 sudo install -m 0755 deploy/nuc/run-correction-maintenance.sh \
@@ -142,6 +149,9 @@ sudo systemctl status dsa-seats-correction-maintenance.service \
   dsa-seats-correction-maintenance.timer
 ```
 
-The timer is operational plumbing, not correction-intake approval. Keep intake
+If corrections are switched off again, turn the timer off too:
+`sudo systemctl disable --now dsa-seats-correction-maintenance.timer`.
+
+Turning the timer on is not approval to take corrections. Keep intake
 disabled until the independent retention, backup-expiry, privacy, edge, and
 two-person activation evidence is complete.

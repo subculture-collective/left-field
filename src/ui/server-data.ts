@@ -4,8 +4,10 @@ import { seatPageRequestSchema, seatQuerySchema, seatRouteParamsSchema } from "@
 import type { DataRelease, ReleaseId, SeatCycleId, Source, SourceSnapshot } from "@/domain/contracts";
 import type { ReleaseCoverageAggregate, SeatFacets, SeatListItem, SeatPage, SeatProfile, SeatPageRequest, SeatQuery, SeatResearchRepository } from "@/domain/repository";
 import { getPool } from "@/db/client";
+import { SeatCursorError } from "@/repositories/pagination";
 import { PostgresSeatResearchRepository } from "@/repositories/postgres";
 import { getRuntimeOperationalSignalSink } from "@/operations/runtime-signals";
+import { reportPageFailure } from "./page-failure";
 import type { BrowsePageViewModel, MethodologyPageViewModel, ProfilePageViewModel, PublishedEvidenceViewModel, SourcesPageViewModel } from "./view-models";
 
 // ---- Public types ----
@@ -44,25 +46,31 @@ async function repository(): Promise<SeatResearchRepository> {
   const { InMemorySeatResearchRepository } = await import("@/repositories/in-memory");
   return new InMemorySeatResearchRepository(canonicalManifest);
 }
-class RouteDataConfigurationError extends Error { public constructor() { super("WEB_DATABASE_URL is required in production for route data"); } }
-async function safely<T>(load: () => Promise<T>): Promise<RouteDataResult<T>> { try { return { ok: true, value: await load() }; } catch (error) { return { ok: false, code: error instanceof RouteDataConfigurationError ? "configuration" : "unavailable" }; } }
+class RouteDataConfigurationError extends Error { public readonly code = "CONFIGURATION"; public constructor() { super("WEB_DATABASE_URL is required in production for route data"); } }
+/** Turns a failed read into the page state it shows, and leaves one log line unless the address itself was the mistake. */
+function failure(route: string, error: unknown): Readonly<{ ok: false; code: "invalid_request" | "unavailable" | "configuration" }> {
+  if (error instanceof SeatCursorError) return { ok: false, code: "invalid_request" };
+  reportPageFailure(route, error);
+  return { ok: false, code: error instanceof RouteDataConfigurationError ? "configuration" : "unavailable" };
+}
+async function safely<T>(route: string, load: () => Promise<T>): Promise<RouteDataResult<T>> { try { return { ok: true, value: await load() }; } catch (error) { return failure(route, error); } }
 
 // ---- Page loaders ----
 
 export async function loadBrowsePage(query: UrlQuery, repositoryOverride?: SeatResearchRepository): Promise<RouteDataResult<BrowsePageViewModel>> {
   const parsed = parseBrowseQuery(query); if (!parsed.ok) return parsed;
-  return safely(async () => { const repo = repositoryOverride ?? await repository(); const active = await repo.getActiveRelease(); const [page, facets] = await Promise.all([repo.listSeatPage(active.id, parsed.value), repo.getSeatFacets(active.id)]); return compileBrowsePage(active, page, queryFromPageRequest(parsed.value), facets); });
+  return safely("/browse", async () => { const repo = repositoryOverride ?? await repository(); const active = await repo.getActiveRelease(); const [page, facets] = await Promise.all([repo.listSeatPage(active.id, parsed.value), repo.getSeatFacets(active.id)]); return compileBrowsePage(active, page, queryFromPageRequest(parsed.value), facets); });
 }
 export async function loadProfilePage(params: Record<string, string>, repositoryOverride?: SeatResearchRepository): Promise<RouteDataResult<ProfilePageViewModel>> {
   let repo: SeatResearchRepository; let active;
-  try { repo = repositoryOverride ?? await repository(); active = await repo.getActiveRelease(); } catch (error) { return { ok: false, code: error instanceof RouteDataConfigurationError ? "configuration" : "unavailable" }; }
+  try { repo = repositoryOverride ?? await repository(); active = await repo.getActiveRelease(); } catch (error) { return failure("/seats/[id]", error); }
   const parsed = classifyProfileRequest(active.id, params); if (!parsed.ok) return parsed;
-  try { const [profile, seat] = await Promise.all([repo.getSeatProfile(active.id, parsed.value.id), repo.getSeatListItem(active.id, parsed.value.id)]); const foundProfile = classifyProfileLookup(profile); const foundSeat = classifyProfileLookup(seat); if (!foundProfile.ok) return foundProfile; if (!foundSeat.ok) return foundSeat; return { ok: true, value: compileProfilePage(foundProfile.value, foundSeat.value) }; } catch { return { ok: false, code: "unavailable" }; }
+  try { const [profile, seat] = await Promise.all([repo.getSeatProfile(active.id, parsed.value.id), repo.getSeatListItem(active.id, parsed.value.id)]); const foundProfile = classifyProfileLookup(profile); const foundSeat = classifyProfileLookup(seat); if (!foundProfile.ok) return foundProfile; if (!foundSeat.ok) return foundSeat; return { ok: true, value: compileProfilePage(foundProfile.value, foundSeat.value) }; } catch (error) { return failure("/seats/[id]", error); }
 }
 export async function loadSourcesPage(repositoryOverride?: SeatResearchRepository): Promise<RouteDataResult<SourcesPageViewModel>> {
-  return safely(async () => { const repo = repositoryOverride ?? await repository(); const active = await repo.getActiveRelease(); const [sources, snapshots, coverage] = await Promise.all([repo.listSources(active.id), repo.listSourceSnapshots(active.id), repo.listReleaseCoverage(active.id)]); return compileSourcesPage(active, sources, snapshots, coverage); });
+  return safely("/sources", async () => { const repo = repositoryOverride ?? await repository(); const active = await repo.getActiveRelease(); const [sources, snapshots, coverage] = await Promise.all([repo.listSources(active.id), repo.listSourceSnapshots(active.id), repo.listReleaseCoverage(active.id)]); return compileSourcesPage(active, sources, snapshots, coverage); });
 }
-export async function loadMethodologyPage(repositoryOverride?: SeatResearchRepository): Promise<RouteDataResult<MethodologyPageViewModel>> { return safely(async () => compileMethodologyPage(await (repositoryOverride ?? await repository()).getActiveRelease())); }
+export async function loadMethodologyPage(repositoryOverride?: SeatResearchRepository): Promise<RouteDataResult<MethodologyPageViewModel>> { return safely("/methodology", async () => compileMethodologyPage(await (repositoryOverride ?? await repository()).getActiveRelease())); }
 
 // ---- View-model compilers ----
 

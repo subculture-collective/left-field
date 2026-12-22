@@ -32,19 +32,8 @@ npm run release:health -- --release <rel_release_id>
 
 The JSON report is deliberately sanitized to counts/statuses/durations. It checks the 541/441/100 universe, 497 valid geometries, source/snapshot status, coverage/quarantine count, unresolved current ingestion runs, seven-domain gate, and bounded repository reads. A local repository gate is clean only when `repositoryStatus` is `pass`. Overall production readiness remains non-pass because production telemetry is explicitly `not_observed`; this is not launch approval.
 
-Run the combined production report from a verifier container that can reach both
-the factual database network and the monitoring network:
-
-```bash
-npm run production:health -- --release <rel_release_id>
-```
-
-The command uses the restricted preflight database role and Prometheus API. A
-healthy deployment reports `repositoryStatus=pass` and
-`productionTelemetryStatus=pass`. `alertDeliveryStatus` remains `blocked` until
-a named human receiver owns the Left Field alert route and an end-to-end test
-receipt is retained; a technically configured receiver name alone is not
-delivery evidence.
+Production telemetry comes from the monitor and the job check on NUC; see
+[Alarms](#alarms).
 
 Run the lifecycle drill only on one loopback `*_test` database, with six distinct LOGIN users, nonproduction `NODE_ENV`, and `RELEASE_DRILL_OPT_IN=RUN_SYNTHETIC_RELEASE_DRILL` already supplied by the disposable test environment:
 
@@ -142,6 +131,8 @@ production writes; local compilation is not production readiness evidence.
 
 Only the root-owned, latched `/run/dsa-seats/feature-gates.json` signed v2 activation package can enable correction intake or address lookup. Production verifies it against `/etc/dsa-seats/feature-gate-public-key.json`; both are root:`dsa-seats-gates`, exact `0640`, beneath root-owned exact-`0750` directories. The key document is `{version:1,keyId,publicKeyPem}` and the gate is an offline Ed25519 signature over canonical JSON; private signing keys must never be deployed. Use separate approved package SHA-256 values when both features are enabled. On uncertainty, replace it with the disabled signed package (or use the negative-only address/correction kill switches); do not use environment variables to activate either feature. Nonproduction may use the explicitly named path overrides only. On address/correction privacy uncertainty, disable first, preserve only nonsensitive incident evidence, and follow [`address-lookup-privacy-gate.md`](../deployment/address-lookup-privacy-gate.md).
 
+### Alarms
+
 The NUC runs `/usr/local/sbin/dsa-seats-factual-monitor.sh` through
 `dsa-seats-factual-monitor.timer`. Inspect the latest result and its
 low-cardinality textfile metrics with:
@@ -157,33 +148,30 @@ The monitor checks public HTTPS, the reverse-proxy hop, the NUC origin,
 container health, restricted database access, the published release pointer,
 the seven-domain gate, unresolved ingestion, and the exact map receipt/route
 contract. It emits no release, run, source, URL, address, or receipt identifiers
-as metric labels. Prometheus loads the DSA rules from
-`/etc/prometheus/alerts/dsa-seats-alerts.yml`.
+as metric labels. When a check fails four times over about two minutes, the unit
+exits non-zero and its journal names the check.
 
-Register the checked-in rule group in the active NUC Prometheus configuration
-with the idempotent registrar. The active Prometheus container bind-mounts the
-configuration file itself, so restart that container after the registrar's
-atomic replacement; an HTTP reload alone can continue reading the old inode.
+NUC's `homelab-job-metrics.timer` reads the result of every unit listed in
+`/etc/homelab-job-metrics.json` every five minutes and reports to the Uptime
+Kuma monitor "Backups: nuc", which alerts on the ntfy topic `homelab`. It
+replaced Prometheus on 2026-12-11. Three Left Field units are listed there:
 
-```bash
-sudo env \
-  PROMETHEUS_CONFIG=/srv/apps/monitoring/config/prometheus/prometheus.yml \
-  INSTALLED_RULES=/srv/apps/monitoring/config/prometheus/alerts/dsa-seats-alerts.yml \
-  SOURCE_RULES=/path/to/release/deploy/nuc/dsa-seats-alerts.yml \
-  sh /path/to/release/deploy/nuc/register-prometheus-rules.sh
-docker restart prometheus
-curl -fsS 'http://10.0.0.56:9090/api/v1/rules?type=alert'
-```
+| Unit | `kind` | `max_age_hours` |
+|---|---|---|
+| `dsa-seats-factual-backup.service` | `backup` | 36 |
+| `dsa-seats-factual-monitor.service` | `monitor` | 0.25 |
+| `dsa-seats-snapshot-restore-drill.service` | `drill` | 360 |
 
-The API result must contain exactly one healthy `dsa-seats-factual` group with
-17 inactive rules before `production:health` is run.
+A failed last run alerts at once. The age covers a timer that stopped: 360 hours
+lets one weekly drill be missed. To read the current state without alerting
+anyone, run `sudo /usr/local/sbin/homelab-job-check --dry-run` on NUC.
 
 The encrypted factual backup runs through
 `dsa-seats-factual-backup.timer`. A successful backup includes the database,
 immutable raw objects, map objects, exact source archive and source lock,
 deployment/image identity, release and ingest manifests, backup/restore/monitor
-scripts and units, monitor environment, Prometheus config and alert rules, the
-FEC retention evidence and public root CA, and the latest sanitized
+scripts and units, monitor environment, the FEC
+retention evidence and public root CA, and the latest sanitized
 metrics/evidence. The FEC server private key is deliberately excluded and must
 be recovered through the separately approved secret-recovery path. Validate the
 local manifest before using a snapshot:

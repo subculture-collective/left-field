@@ -8,7 +8,7 @@ import { REFRESH_INPUTS } from "./refresh-inputs";
 import { byteCompare, hash } from "./shared";
 import { readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, type StateGeneralContest, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
 import { STATE_LEGISLATIVE_PRIMARY_CONTEXT, type StateLegislativePrimaryContext } from "./state-legislative-primary-context";
-import { readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber, type StateLegislativeRosterRow } from "./state-legislative-roster";
+import { readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber, type StateLegislativeRoster, type StateLegislativeRosterRow } from "./state-legislative-roster";
 import { readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryContest, type StatePrimaryResults2026 } from "./state-primary-results-2026";
 
 /**
@@ -237,9 +237,8 @@ export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: R
 
 export function buildStateLegislativeScoreV01Projection(
   root = process.cwd(), lock: SourceLock = readSourceLock(root), general: StateLegislativeGeneralResults = readStateLegislativeGeneralResults(root, lock),
-  primaries: StatePrimaryResults2026 = readStatePrimaryResults2026(root, lock),
+  primaries: StatePrimaryResults2026 = readStatePrimaryResults2026(root, lock), roster: StateLegislativeRoster = readStateLegislativeRoster(root, lock),
 ): StateLegislativeScoreV01Projection {
-  const roster = readStateLegislativeRoster(root, lock);
   const context = readPinnedPackage<StateLegislativePrimaryContext>(lock, STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, "dsa-seats:rapid-state-legislative-primary-context-package:v1", root).value;
   const contestation = new Map(context.stateContext.map((row) => [row.state, row.contestationScore]));
   const covered = new Set(general.states.map((state) => state.stateCode));

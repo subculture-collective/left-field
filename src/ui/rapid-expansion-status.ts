@@ -1,3 +1,4 @@
+import { oncePerProcess } from "./once-per-process";
 import { readHouseScoreV09ActiveProjection } from "@/rapid-acquisition/house-score-v09-active";
 import { INCUMBENT_EVIDENCE_V2, type HousePrimaryIncumbentEvidenceV2 } from "@/rapid-acquisition/house-primary-incumbent-evidence-v2";
 import { readPinnedPackage, readRetainedSource, readSourceLock } from "@/rapid-acquisition/intake/source-lock";
@@ -127,7 +128,7 @@ const LOCAL_OFFICE_CATALOGS = [
 
 const finite = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value);
 
-export async function loadRapidExpansionStatus(root = process.cwd()): Promise<RapidExpansionStatus | null> {
+async function readRapidExpansionStatus(root: string): Promise<RapidExpansionStatus | null> {
   try {
     const lock = readSourceLock(root);
     const projection = readHouseScoreV09ActiveProjection(root, lock);
@@ -253,3 +254,5 @@ export async function loadRapidExpansionStatus(root = process.cwd()): Promise<Ra
     return null;
   }
 }
+
+export const loadRapidExpansionStatus = oncePerProcess<RapidExpansionStatus>(readRapidExpansionStatus);

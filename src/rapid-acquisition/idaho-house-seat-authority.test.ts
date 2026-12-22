@@ -6,18 +6,20 @@ import { sha } from "./shared";
 import { buildStateLegislativeOcdCrosswalk, matchStateSeatOcdDivision } from "./state-legislative-ocd-division";
 
 /**
- * Districts where a pinned Open States Idaho roster does not hold exactly one
- * position A and one position B, each checked against the Idaho Legislature's
- * own roster. A conflict not listed here fails the test below.
+ * Districts where the Open States Idaho roster does not hold exactly one
+ * position A and one position B, with the positions it shows instead. Each was
+ * checked against the Idaho Legislature's own roster. The list is keyed by the
+ * conflict, not by the snapshot, so the same error in next week's roster does
+ * not stop the refresh. A conflict not listed here fails the test below, and a
+ * district that Open States has since corrected passes.
  */
-const KNOWN_ROSTER_CONFLICTS: Readonly<Record<string, readonly number[]>> = {
+const KNOWN_ROSTER_CONFLICTS: Readonly<Record<number, readonly string[]>> = {
   // Open States lists John Vander Woude at 9A beside John Shirts and nobody at
   // 22A (on 2026-12-02 he was at 22A). The Idaho Legislature House roster,
   // checked 2026-12-06, lists Kimberly Royer at 9A, Kelly Walton at 22A and no
-  // Vander Woude.
-  "openstates-people-id-20261206": [9, 22],
-  // Unchanged in the 2026-12-11 copy.
-  "openstates-people-id-20261211": [9, 22],
+  // Vander Woude. Unchanged in the 2026-12-11 copy.
+  9: ["A", "A", "B"],
+  22: ["B"],
 };
 
 describe("Idaho district and separate House positions", () => {
@@ -34,11 +36,10 @@ describe("Idaho district and separate House positions", () => {
       expect(row.districtSeatPosition).toBe(row.district.slice(-1));
     }
     const rosterId = readRefreshInputs().stateLegislativeRosterIds.find((id) => id.startsWith("openstates-people-id-"));
-    const known = KNOWN_ROSTER_CONFLICTS[rosterId ?? ""] ?? [];
     for (let district = 1; district <= 35; district++) {
       const positions = mapped.filter((row) => row.divisionId.endsWith(`/sldl:${district}`)).map((row) => row.districtSeatPosition).sort();
-      if (known.includes(district)) expect(positions, `district ${district} conflict is listed for ${rosterId}`).not.toEqual(["A", "B"]);
-      else expect(positions, `district ${district} in ${rosterId}`).toEqual(["A", "B"]);
+      const known = KNOWN_ROSTER_CONFLICTS[district];
+      expect([["A", "B"], ...(known ? [known] : [])], `district ${district} in ${rosterId} holds ${positions.join(", ")}`).toContainEqual(positions);
     }
   });
 

@@ -14,6 +14,11 @@ describe("address admission subject hashing", () => {
     expect(lookup).not.toEqual(addressAnonymousSubjectHash(secret, "203.0.113.1", "g2", "lookup", at));
     expect(lookup).not.toEqual(addressAnonymousSubjectHash(secret, "203.0.113.1", "g1", "lookup", new Date("2026-01-01T02:00:00Z")));
   });
+  it("counts one IPv6 /64 as one visitor", () => {
+    const at = new Date("2026-01-01T01:30:00Z"), hash = (ip: string) => addressAnonymousSubjectHash(secret, ip, "g1", "lookup", at);
+    expect(hash("2001:db8:1:2::1")).toEqual(hash("2001:db8:1:2:3:4:5:6"));
+    expect(hash("2001:db8:1:2::1")).not.toEqual(hash("2001:db8:1:3::1"));
+  });
   it("fails closed for missing generation or weak secret", () => {
     expect(() => addressAnonymousSubjectHash("weak", "x", "g", "lookup")).toThrow();
     expect(() => addressAnonymousSubjectHash(secret, "x", "", "lookup")).toThrow();

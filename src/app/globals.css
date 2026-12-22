@@ -139,6 +139,8 @@ footer nav { gap:1.1rem; font-size:.72rem; }
 .map-canvas path:hover { filter:brightness(1.12); }
 .map-canvas path.dim { opacity:.35; }
 .map-canvas path.selected { stroke:var(--ink); stroke-width:2.5; }
+.map-canvas path:focus-visible { outline:none; stroke:var(--signal); stroke-width:3.5; }
+.map-announce { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); }
 .map-canvas .map-fallback { min-height:360px; display:grid; place-items:center; border:2px solid var(--ink); background:var(--wash); }
 .map-legend { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:.7rem 0; border-top:1px solid var(--rule); font:700 .66rem Arial,sans-serif; letter-spacing:.04em; text-transform:uppercase; }
 .map-legend span { display:inline-flex; align-items:center; gap:.35rem; }

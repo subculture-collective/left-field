@@ -2,7 +2,8 @@ import { addressInputSchema, type AddressResolver } from "@/domain/address";
 import { addressAnonymousSubjectHash, type AddressAdmissionRepository } from "@/address/admission";
 import { parseAddressConfig, type AddressConfig } from "@/address/config";
 import { createAddressRuntime } from "@/address/runtime";
-import { canaryAuthorizationLooksValid, canonicalIp, digest, issueAddressCsrf, verifyAddressCsrf, verifyCanary } from "@/address/security";
+import { canaryAuthorizationLooksValid, digest, issueAddressCsrf, verifyAddressCsrf, verifyCanary } from "@/address/security";
+import { canonicalClientIp } from "@/lib/client-ip";
 import { boundedDuration, emitOperationalSignal, signalTimestamp, type OperationalSignalSink } from "@/operations/signals";
 import { getRuntimeOperationalSignalSink } from "@/operations/runtime-signals";
 import { readFeatureGates, type FeatureGates } from "@/features/gates";
@@ -27,7 +28,7 @@ function methodNotAllowed() { return json(405, { status: "method_not_allowed" })
 function exactPath(request: Request) { const url = new URL(request.url); return url.pathname === "/api/address/resolve" && !url.search; }
 function enabledHeaders(request: Request, config: AddressConfig, at: number): string | undefined {
   if (new URL(request.url).search || request.headers.get("origin") !== config.publicOrigin || (request.headers.get("sec-fetch-site") !== null && request.headers.get("sec-fetch-site") !== "same-origin") || request.headers.get("content-encoding") || !/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get("content-type") ?? "") || !verifyAddressCsrf(config, request.headers.get("cookie"), request.headers.get("x-csrf-token"), at)) return undefined;
-  return canonicalIp(request.headers.get(config.trustedIpHeader!));
+  return canonicalClientIp(request.headers.get(config.trustedIpHeader!));
 }
 export function createAddressHandler(deps: AddressHandlerDependencies = {}) {
   const getGates = deps.getGates ?? readFeatureGates; const getConfig = deps.getConfig ?? ((mode, verified) => parseAddressConfig(process.env, mode, verified)); const createRuntime = deps.createRuntime ?? createAddressRuntime; const now = deps.now ?? (() => new Date()); const signalSink = deps.signalSink ?? getRuntimeOperationalSignalSink();

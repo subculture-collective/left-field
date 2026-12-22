@@ -144,10 +144,10 @@ describe("UI data boundary", () => {
     expect(result).toMatchObject({ ok: true, value: { total: 3, nextCursor: null, appliedQuery: { stateCode: "AL", sort: "state", direction: "asc" }, available: { states: projection.facets().states } } });
     expect(calls).toEqual(["getActiveRelease", "listSeatPage", "getSeatFacets"]);
   });
-  it("accepts opaque cursors and leaves cursor mismatch validation to the repository", async () => {
+  it("accepts opaque cursors and reports the repository's mismatch as a bad address, not an outage", async () => {
     const { repo, calls } = recordingRepository(); const cursor = encodeSeatCursor({ v: 1, releaseId: canonicalManifest.release.id, query: seatQuerySchema.parse({ stateCode: "CA" }), missing: false, sortValue: "CA", id: "seat_ca_sen_2026" });
     expect(parseBrowseQuery({ cursor })).toMatchObject({ ok: true, value: { cursor, limit: 50 } });
-    await expect(loadBrowsePage({ stateCode: "AL", cursor }, repo)).resolves.toEqual({ ok: false, code: "unavailable" });
+    await expect(loadBrowsePage({ stateCode: "AL", cursor }, repo)).resolves.toEqual({ ok: false, code: "invalid_request" });
     expect(calls).toEqual(["getActiveRelease", "listSeatPage", "getSeatFacets"]);
   });
   it("loads a profile by direct profile and list-item lookup", async () => {

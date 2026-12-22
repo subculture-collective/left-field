@@ -203,17 +203,10 @@ export function RouteState({
   code,
 }: {
   code:
-    | "invalid_request"
     | "not_found"
-    | "page_not_found"
-    | "unavailable"
-    | "configuration";
+    | "page_not_found";
 }) {
   const copy = {
-    invalid_request: [
-      "Request not available",
-      "This URL includes a filter or value this factual release does not accept.",
-    ],
     not_found: [
       "Seat not in this release",
       "This seat is not present in the active factual release.",
@@ -221,14 +214,6 @@ export function RouteState({
     page_not_found: [
       "Page not found",
       "This address does not match a page, seat record, or brief in the current release.",
-    ],
-    unavailable: [
-      "Data temporarily unavailable",
-      "The research record cannot be loaded right now. Please try again later.",
-    ],
-    configuration: [
-      "Research data unavailable",
-      "This deployment is not configured to serve the factual release.",
     ],
   }[code];
   return (
