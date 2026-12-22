@@ -24,7 +24,7 @@ Below, "before" means the refresh alone and "after" means this release, unless a
 - **State legislators.** The roster goes from 7,336 to 7,350 people: 243 names left and 257 arrived. Most are in Maine (66), Florida (44), Indiana (36), California (25), Alabama (22), Idaho (19) and Delaware (14). Seats that waited for a roster newer than their 2026 contest fall from 1,601 to 1,355, which is why more seats have a score.
 - **Ohio's special Senate seat** (OH-S3) has a Democratic holder, Sherrod Brown. It was Jon Husted's, with a score of 39.6 and a 2026 election. It now scores 0.5 as a Democratic-held seat and is next up in 2028.
 - **Hawaii Senate 23.** Brenton Awa is now listed as an independent, so the seat loses its score of 72.9.
-- **Nevada Senate 6.** Shea Backus moved from the Assembly to the Senate, and the score goes from 0 to 4.1.
+- **Nevada Senate 6.** Shea Backus moved from the Assembly to this seat, which Nicole Cannizzaro held. Its score stays 4.1.
 - **Outcomes.** 13 seats that read unknown now have an outcome: 7 open seats held, 1 open seat flipped, 3 that changed hands and 2 holders who lost the general.
 - **Cash.** House and Senate cash stay on `fec-candidate-summary-2026-20261103`, the last FEC snapshot before the 2026 general, until the 120th Congress is scored (#48). The newer `fec-candidate-summary-2026-20261222` is retained and not used for them.
 

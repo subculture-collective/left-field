@@ -191,7 +191,8 @@ export function resolveOutcome(input: ResolveInput): Resolution {
     if (candidacy === "not_on_primary_ballot" || general.holderOnBallot === false) return done(successor.party === row.holderParty ? "open_seat_held" : "open_seat_flipped", "roster_change", primary.resolution, general.resolution, successor.party);
     // Only a holder known to have reached the general ballot can have lost it there. A filing alone does not
     // show that: a retirement after filing and an unretained primary loss both end as a new holder seated.
-    if (primary.resolution.status === "won" || general.holderOnBallot === true) return done("incumbent_lost_general", "roster_change", primary.resolution, viaRoster("lost"), successor.party);
+    // Nor can a nominee lose it to their own party: that holder left the seat another way, such as an appointment.
+    if (successor.party !== row.holderParty && (primary.resolution.status === "won" || general.holderOnBallot === true)) return done("incumbent_lost_general", "roster_change", primary.resolution, viaRoster("lost"), successor.party);
     return done("seat_changed_hands", "roster_change", primary.resolution, general.resolution, successor.party);
   }
   return done("unknown", "none", primary.resolution, general.resolution);

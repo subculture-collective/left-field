@@ -146,6 +146,12 @@ describe("seat outcome ledger", () => {
     // special seated its senator the next day.
     expect(value.rows.filter((row) => row.chamber === "house" && row.evidence === "roster_change")).toHaveLength(0);
     expect(value.rows.find((row) => row.seatLabel === "FL-S3")).toMatchObject({ holderName: "Ashley Moody", outcome: "incumbent_won", evidence: "roster_change" });
+    // Nevada retains no 2026 general. Shea Backus won the Assembly primary and moved to the Senate, and another
+    // Democrat holds the old seat, so nothing says Backus lost.
+    const byRoster = value.rows.filter((row) => row.outcome === "incumbent_lost_general" && row.evidence === "roster_change");
+    expect(byRoster.length).toBeGreaterThan(0);
+    expect(byRoster.filter((row) => row.successorParty === row.holderParty)).toEqual([]);
+    expect(value.rows.find((row) => row.seatLabel === "NV House 37")).toMatchObject({ holderName: "Shea Backus", outcome: "seat_changed_hands", general: { status: "unknown" } });
     // Nebraska's nonpartisan ballot keeps a nonpartisan seat as held.
     expect(value.rows.filter((row) => row.stateCode === "NE" && row.outcome === "open_seat_flipped")).toHaveLength(0);
     expect(value.rows.find((row) => row.seatLabel === "NE Legislature 41")).toMatchObject({ outcome: "open_seat_held" });

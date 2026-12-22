@@ -196,7 +196,7 @@ export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = 
     schema: "seat-outcome-ledger-v1" as const, version: 1 as const, snapshotId: PRE_ELECTION_SNAPSHOT_2026.id, observedAt,
     methodology: {
       winnerInference: false as const, resolutionOrder: [...RESOLUTION_ORDER], certifiedCountStatuses: [...CERTIFIED_COUNT_STATUSES],
-      holderMatch: "family_name_tokens_plus_given_name_first_token_or_any_token", successorPairing: "departed_and_arriving_holders_paired_in_id_order_within_district",
+      holderMatch: "family_name_tokens_plus_given_name_first_token_or_any_token", successorPairing: "departed_and_arriving_holders_paired_same_party_first_then_in_id_order_within_district",
     },
     rows,
     summary: { seats: rows.length, upIn2026: rows.filter((row) => row.stage === "up_in_2026").length, byOutcome: countOutcomes(rows), byChamber: Object.fromEntries(CHAMBERS.map((chamber) => [chamber, countOutcomes(rows.filter((row) => row.chamber === chamber))])) as Record<PriorityChamber, OutcomeCounts> },

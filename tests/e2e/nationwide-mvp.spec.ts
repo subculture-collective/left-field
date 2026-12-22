@@ -157,6 +157,13 @@ test("renders the seeded map and keyboard-accessible profile tables", async ({ p
   }
 });
 
+test("no page is wider than the screen", async ({ page }) => {
+  for (const path of ["/", "/browse", "/priorities", "/map", "/sources", "/methodology", "/about", "/outcomes", profilePath!]) {
+    await navigate(page, path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
+  }
+});
+
 test("@a11y has no detectable WCAG A/AA violations across nationwide routes", async ({ page }) => {
   for (const path of ["/", "/browse", "/map", "/map?state=NY&seat=NY-14", "/sources", "/methodology", "/about", "/lookup", profilePath!]) {
     await navigate(page, path);
