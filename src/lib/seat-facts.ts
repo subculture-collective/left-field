@@ -52,6 +52,7 @@ export interface SeatGeneral extends SeatContest {
 export interface SeatPresident {
   /** Harris minus Trump, in points of all presidential votes. */
   readonly margin: number;
+  /** "published" is the figure the federal seat index uses. */
   readonly quality: DistrictPresidentialQuality | "published";
   readonly harrisVotes: number | null;
   readonly trumpVotes: number | null;
@@ -149,6 +150,12 @@ const summaries = (): ReadonlyMap<string, StateLegislativeSeatSummary> => (summa
 function build(): SeatFacts[] {
   const lock = readSourceLock(), root = process.cwd(), briefs = getDefaultPriorityRepository().getBriefs(), standings = priorityStandings(briefs), byId = new Map(briefs.map((row) => [row.seatCycleId, row]));
   const president = readStateDistrictPresidential2024(root, lock), presidentRows = new Map(president.rows.map((row) => [`${row.stateCode}|${row.chamber}|${row.districtKey}`, row])), presidentGaps = new Map(president.withheld.map((row) => [`${row.stateCode}|${row.chamber}|${row.districtKey}`, row.reason]));
+  const districtPresident = (key: string): Pick<SeatFacts, "president" | "presidentReason"> => {
+    const row = presidentRows.get(key), gap = presidentGaps.get(key);
+    return row
+      ? { president: { margin: row.democraticMarginPercentagePoints, quality: row.quality, harrisVotes: row.harrisVotes, trumpVotes: row.trumpVotes }, presidentReason: null }
+      : { president: null, presidentReason: gap ? WITHHELD[gap] : "No presidential figure is retained for this district." };
+  };
   const standing = (id: string): Pick<SeatFacts, "score" | "rank"> => ({ score: byId.get(id)?.provisionalTargetScore ?? null, rank: standings.get(id)?.rank ?? null });
   const people = (seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): Pick<SeatFacts, "people" | "peopleReason"> => {
     const profile = profileForSeat(seat);
@@ -156,7 +163,7 @@ function build(): SeatFacts[] {
   };
 
   const states = stateLegislativeSeatSummaries().map((seat): SeatFacts => {
-    const record = stateLegislativeSeatRecord(seat.seatId)!, key = `${seat.stateCode}|${seat.chamber}|${districtKey(seat.district)}`, row = presidentRows.get(key), gap = presidentGaps.get(key);
+    const record = stateLegislativeSeatRecord(seat.seatId)!, key = `${seat.stateCode}|${seat.chamber}|${districtKey(seat.district)}`;
     const facts = { id: seat.seatId, label: seat.seatLabel, stateCode: seat.stateCode, chamber: chamberOf(seat.chamber) };
     const general = record.lastGeneral, primary = record.lastPrimary;
     return {
@@ -164,8 +171,7 @@ function build(): SeatFacts[] {
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
       general: general.value ? { ...contestOf(general.value), democraticMargin: seat.generalMargin.value?.democraticMargin ?? null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican") } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
-      president: row ? { margin: row.democraticMarginPercentagePoints, quality: row.quality, harrisVotes: row.harrisVotes, trumpVotes: row.trumpVotes } : null,
-      presidentReason: row ? null : gap ? WITHHELD[gap] : "No presidential figure is retained for this district.",
+      ...districtPresident(key),
       ...people(facts),
     };
   });

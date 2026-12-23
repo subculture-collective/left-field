@@ -7,6 +7,7 @@ import { answerOf, BALLOT_QUESTIONS, questionFor } from "@/rapid-acquisition/bal
 import { DISTRICT_QUESTION_VOTES, QUESTION_PACKAGE_DOMAIN, questionSetDigest, type DistrictQuestionRow, type DistrictQuestionVotes, type QuestionResult } from "@/rapid-acquisition/district-question-votes";
 import { parseDistrictSheet } from "@/rapid-acquisition/house-district-presidential-2026-lines";
 import { derivedArtifactEntry, findSourceLockEntry, readRetainedSource, readSourceLock, upsertSourceLockEntry, writeSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { parseOfficialDistrictPresidential } from "@/rapid-acquisition/official-district-presidential-2024";
 import { crossYearUnit, districtName, isCandidateRow, marginOf, placePrecincts, PrecinctCollector, sameFileUnit, sideTotal, tallyPresident, tallyQuestion, tallyTotal, type DistrictTally, type PlacedPrecincts, type PrecinctOffice, type PrecinctRow, type PrecinctUnit, type VoteSide } from "@/rapid-acquisition/precinct-vote-allocation";
 import { hash } from "@/rapid-acquisition/shared";
 import { ESTIMATE_SPLIT, ESTIMATE_UNPLACED, LINES_CHANGED_AFTER_2024, MEASURED_SPLIT, MEASURED_UNPLACED, PACKAGE_DOMAIN, REDRAWN_BETWEEN_2022_AND_2024, rowSetDigest, SAME_LINES, STATE_DISTRICT_PRESIDENTIAL_2024, UPPER_FROM_LOWER, type DistrictPresidentialMethod, type MethodCheck, type StateDistrictPresidential2024, type StateDistrictPresidentialRow, type WithheldDistrict } from "@/rapid-acquisition/state-district-presidential-2024";
@@ -271,17 +272,32 @@ async function main(): Promise<void> {
   console.log(JSON.stringify(houseCheck), worst(houseErrors, MEASURED_SPLIT));
   console.log(JSON.stringify(earlierDistrictCheck), worst(earlierErrors, MEASURED_UNPLACED));
   if (only) return;
+  // A state's own count by district replaces the figure placed from precincts, and first tests it.
+  const officialErrors: typeof houseErrors = [], officialParents = new Set<string>();
+  for (const counted of parseOfficialDistrictPresidential(root, lock)) {
+    const same = (row: { stateCode: string; chamber: string; districtKey: string }): boolean => row.stateCode === counted.stateCode && row.chamber === counted.chamber && row.districtKey === counted.districtKey;
+    const placed = rows.findIndex(same), gap = withheld.findIndex(same);
+    if (placed < 0 && gap < 0) continue;
+    const { harrisVotes, trumpVotes, totalVotes } = counted, margin = round((100 * (harrisVotes - trumpVotes)) / totalVotes, 1);
+    if (placed >= 0) officialErrors.push({ share: rows[placed]!.splitShare, error: rows[placed]!.democraticMarginPercentagePoints - (100 * (harrisVotes - trumpVotes)) / totalVotes, label: `${counted.stateCode} ${counted.chamber} ${counted.districtKey}` });
+    const row: StateDistrictPresidentialRow = { stateCode: counted.stateCode, chamber: counted.chamber, districtKey: counted.districtKey, harrisVotes, trumpVotes, otherVotes: totalVotes - harrisVotes - trumpVotes, democraticMarginPercentagePoints: margin, splitShare: counted.splitShare, unplacedShare: 0, method: "official_count", quality: "official", sourceIds: counted.sourceIds };
+    if (placed >= 0) rows[placed] = row; else { withheld.splice(gap, 1); rows.push(row); }
+    for (const id of counted.sourceIds) officialParents.add(id);
+  }
+  const officialCheck = [MEASURED_SPLIT, ESTIMATE_SPLIT].map(band(officialErrors));
+  console.log(JSON.stringify(officialCheck), worst(officialErrors, ESTIMATE_SPLIT));
   const order = (left: { stateCode: string; chamber: string; districtKey: string }, right: typeof left): number => left.stateCode.localeCompare(right.stateCode) || left.chamber.localeCompare(right.chamber) || left.districtKey.localeCompare(right.districtKey, "en", { numeric: true });
   rows.sort(order); withheld.sort(order);
   if (rows.length + withheld.length !== districts.size) fail(`DISTRICTS_UNACCOUNTED:${rows.length + withheld.length}:${districts.size}`);
   if (houseCheck[0]!.districts < 300 || houseCheck[0]!.meanAbsoluteError > 0.2 || earlierDistrictCheck[0]!.meanAbsoluteError > 0.5) fail("HOUSE_CHECK");
-  const parentIds = [...states.flatMap((code) => [source2024(code), source2022(code)]), CD_SOURCE, COUNTY_BALLOTS, STATEWIDE_PRESIDENTIAL_2024.id, STATE_LEGISLATIVE_ROSTER.id];
+  if (officialCheck[0]!.districts < 250 || officialCheck[0]!.meanAbsoluteError > 0.2) fail("OFFICIAL_CHECK");
+  const parentIds = [...new Set([...states.flatMap((code) => [source2024(code), source2022(code)]), ...officialParents])].concat(CD_SOURCE, COUNTY_BALLOTS, STATEWIDE_PRESIDENTIAL_2024.id, STATE_LEGISLATIVE_ROSTER.id);
   for (const id of parentIds) if (!findSourceLockEntry(lock, id)) fail(`PARENT_MISSING:${id}`);
   const unsigned = {
     schema: "state-district-presidential-2024-v1" as const, version: 1 as const, sourceIds: parentIds,
     methodology: { election: "2024-11-05" as const, marginDefinition: "harris_minus_trump_share_of_all_presidential_votes" as const, splitPrecincts: "each_candidates_votes_follow_that_partys_legislative_votes" as const, measuredSplitShareAtMost: MEASURED_SPLIT, estimateSplitShareAtMost: ESTIMATE_SPLIT, measuredUnplacedShareAtMost: MEASURED_UNPLACED, estimateUnplacedShareAtMost: ESTIMATE_UNPLACED },
-    houseCheck, earlierDistrictCheck, unreliableCounties: unreliable, rows, withheld,
-    summary: { districts: districts.size, measured: rows.filter((row) => row.quality === "measured").length, estimates: rows.filter((row) => row.quality === "estimate").length, withheld: withheld.length, harrisDistricts: rows.filter((row) => row.harrisVotes > row.trumpVotes).length, trumpDistricts: rows.filter((row) => row.trumpVotes > row.harrisVotes).length },
+    houseCheck, earlierDistrictCheck, officialCheck, unreliableCounties: unreliable, rows, withheld,
+    summary: { districts: districts.size, official: rows.filter((row) => row.quality === "official").length, measured: rows.filter((row) => row.quality === "measured").length, estimates: rows.filter((row) => row.quality === "estimate").length, withheld: withheld.length, harrisDistricts: rows.filter((row) => row.harrisVotes > row.trumpVotes).length, trumpDistricts: rows.filter((row) => row.trumpVotes > row.harrisVotes).length },
     rowSetSha256: rowSetDigest(rows),
   };
   const value: StateDistrictPresidential2024 = { ...unsigned, packageSha256: hash(PACKAGE_DOMAIN, unsigned) };

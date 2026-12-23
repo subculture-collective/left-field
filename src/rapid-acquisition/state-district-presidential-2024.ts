@@ -3,7 +3,8 @@ import { hash } from "./shared";
 import type { StateChamber } from "./state-legislative-roster";
 
 /**
- * The 2024 presidential vote in state legislative districts, worked out from
+ * The 2024 presidential vote in state legislative districts: a state's own
+ * count by district where ten states give one, otherwise worked out from
  * precinct returns (MIT Election Data and Science Lab, 2024 and 2022).
  *
  * No open nationwide file of this exists. Each precinct's presidential vote is
@@ -12,10 +13,12 @@ import type { StateChamber } from "./state-legislative-roster";
  * district in the roster gets a figure or a reason it has none.
  *
  * The method is checked against a known answer on every build: applied to US
- * House districts, it must reproduce The Downballot's published totals.
+ * House districts, it must reproduce The Downballot's published totals, and in
+ * the ten states it must reproduce the official counts.
  */
-export type DistrictPresidentialMethod = "precincts_2024" | "precincts_2022_districts" | "whole_house_districts" | "same_lines_other_chamber";
-export type DistrictPresidentialQuality = "measured" | "estimate";
+export type DistrictPresidentialMethod = "precincts_2024" | "precincts_2022_districts" | "whole_house_districts" | "same_lines_other_chamber" | "official_count";
+/** "official" is a state's own count by district; the other two are placed from precincts, with less or more of the vote shared between districts. */
+export type DistrictPresidentialQuality = "official" | "measured" | "estimate";
 export type WithheldReason = "no_district_in_precinct_files" | "county_file_unreliable" | "too_many_split_precincts" | "too_many_unplaced_precincts" | "lines_changed_after_2024" | "elected_at_large";
 
 export interface StateDistrictPresidentialRow {
@@ -57,10 +60,12 @@ export interface StateDistrictPresidential2024 {
   readonly houseCheck: readonly MethodCheck[];
   /** The 2022-district method against the 2024-ballot method, where a district has both, by the share of unplaced precincts. */
   readonly earlierDistrictCheck: readonly MethodCheck[];
+  /** The precinct method against the states' own counts, where a district has both. The official count is the one kept. */
+  readonly officialCheck: readonly MethodCheck[];
   readonly unreliableCounties: readonly Readonly<{ countyFips: string; stateCode: string; presidentialVotesPerBallotCast: number }>[];
   readonly rows: readonly StateDistrictPresidentialRow[];
   readonly withheld: readonly WithheldDistrict[];
-  readonly summary: Readonly<{ districts: number; measured: number; estimates: number; withheld: number; harrisDistricts: number; trumpDistricts: number }>;
+  readonly summary: Readonly<{ districts: number; official: number; measured: number; estimates: number; withheld: number; harrisDistricts: number; trumpDistricts: number }>;
   readonly rowSetSha256: string;
   readonly packageSha256: string;
 }
