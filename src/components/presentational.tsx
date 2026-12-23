@@ -106,7 +106,7 @@ export function Shell({ children }: { children: ReactNode }) {
           LEFT FIELD
         </Link>
         <nav aria-label="Primary navigation">
-          <Link prefetch={false} href="/">
+          <Link prefetch={false} href="/priorities">
             Priority index
           </Link>
           <Link prefetch={false} href="/find">
@@ -137,7 +137,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <a href="https://subcult.tv">subcult.tv</a>. Support goes to the studio’s development work, not a campaign, and cannot buy a conclusion or change a score. <a href="https://subcult.tv/support">Support SUBCULT</a>
         </span>
         <nav aria-label="Footer navigation">
-          <Link prefetch={false} href="/">
+          <Link prefetch={false} href="/priorities">
             Priority index
           </Link>
           <Link prefetch={false} href="/states">
@@ -155,6 +155,12 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/registered">
             Registered to run
           </Link>
+          <Link prefetch={false} href="/open-seats">
+            Open seats
+          </Link>
+          <Link prefetch={false} href="/special-elections">
+            Special elections
+          </Link>
           <Link prefetch={false} href="/cities">
             City elections
           </Link>
@@ -166,6 +172,9 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <Link prefetch={false} href="/challengers">
             Primary challengers
+          </Link>
+          <Link prefetch={false} href="/member-money">
+            Who pays for Congress
           </Link>
           <Link prefetch={false} href="/outside-money">
             Outside money
@@ -222,8 +231,8 @@ export function RouteState({
         <h1>{copy[0]}</h1>
         <p>{copy[1]}</p>
         <div className="state-actions">
-          <Link prefetch={false} className="button" href="/">
-            Open the Priority Index
+          <Link prefetch={false} className="button" href="/priorities">
+            Open the priority index
           </Link>
           <Link prefetch={false} className="button" href="/find">
             Find a seat

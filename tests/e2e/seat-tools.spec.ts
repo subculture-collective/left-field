@@ -7,7 +7,7 @@ import { strFromU8, unzipSync } from "fflate";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/priorities/seat_house_co_01_current", "/cities", "/cities?state=PA&office=mayor&when=all&sort=harris", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/open-seats", "/open-seats?party=all&year=2028&state=CO", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/cities?state=PA&office=mayor&when=all&sort=harris", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -47,7 +47,7 @@ test("a state's counts open the seats behind them", async ({ page }) => {
 });
 
 test("a county, city or town leads to the seats its residents vote for", async ({ page }) => {
-  await navigate(page, "/find");
+  await navigate(page, "/");
   await page.getByRole("textbox", { name: /Start from your area/ }).fill("Dane County, WI");
   await page.getByRole("button", { name: "Show its seats" }).click();
   await expect(page).toHaveURL(/\/find\?area=C55025$/);
@@ -113,6 +113,31 @@ test("challengers can be put in order and downloaded", async ({ page }) => {
   expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/)).toHaveLength(count + 1);
 });
 
+for (const [path, controls, show] of [
+  ["/member-money", { "PACs of": "energy", Party: "all" }, "Show members"],
+  ["/open-seats", { "Held by": "all", State: "CO" }, "Show seats"],
+] as const) test(`${path} keeps its choices in the address and downloads the same list`, async ({ page }) => {
+  await navigate(page, path);
+  for (const [name, value] of Object.entries(controls)) await page.getByRole("combobox", { name, exact: true }).selectOption(value);
+  await page.getByRole("button", { name: show }).click();
+  await expect(page).toHaveURL(new RegExp(Object.values(controls).map((value) => `=${value}`).join(".*") + "|" + Object.values(controls).reverse().map((value) => `=${value}`).join(".*")));
+  const count = Number((await page.locator(".finder-count").first().getByRole("heading").innerText()).replace(/\D/g, ""));
+  expect(count).toBeGreaterThan(0);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/)).toHaveLength(count + 1);
+});
+
+test("a special election leads from its state and its seat to the dates", async ({ page, request }) => {
+  await navigate(page, "/priorities/seat_state_ms_upper_33_1");
+  await page.getByRole("link", { name: "Dates and candidates" }).click();
+  await expect(page).toHaveURL(/\/special-elections#ms-upper-33$/);
+  const row = page.locator("#ms-upper-33");
+  await expect(row).toContainText("Mississippi Senate 33");
+  const file = await request.get("/special-elections/special-elections.ics?race=ms-upper-33");
+  expect(file.headers()["content-type"]).toContain("text/calendar");
+  expect((await file.text()).match(/BEGIN:VEVENT/g)?.length).toBeGreaterThan(1);
+});
+
 test("a bill's count opens the members behind it", async ({ page }) => {
   await navigate(page, "/congress");
   const link = page.getByRole("region", { name: "Bills and how many members signed" }).getByRole("link", { name: /Democrats in safe seats did not sign, Medicare for All/ });
@@ -121,7 +146,7 @@ test("a bill's count opens the members behind it", async ({ page }) => {
   await expect(page).toHaveURL(/bill=medicare-for-all&signed=no/);
   await expect(page.locator(".finder-count h2")).toHaveText(new RegExp(`^${count} seats?$`));
   await expect(page.locator(".finder-table tbody tr").first()).toContainText("Not signed");
-  await page.getByRole("combobox", { name: "The member" }).selectOption("yes");
+  await page.getByRole("combobox", { name: /^The member/ }).selectOption("yes");
   await page.getByRole("button", { name: "Show seats" }).click();
   await expect(page).toHaveURL(/signed=yes/);
   await expect(page.locator(".finder-table tbody tr").first()).toContainText("Signed");

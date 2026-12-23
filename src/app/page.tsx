@@ -1,5 +1,97 @@
-import Priorities, { metadata } from "./priorities/page";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-export { metadata };
+import { fmtCount, fmtDate, Shell } from "@/components/presentational";
+import { PrivateLink } from "@/components/private-page";
+import { leavingCongress } from "@/lib/congress-record";
+import { closingNext, homeFindings } from "@/lib/home";
+import { formatPartisanMargin } from "@/lib/house-priority-index";
+import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import { holderPartyName, measuredInputs, DEFAULT_MINIMUM_INPUTS } from "@/lib/priority-index-view";
+import { seatFacts, seatFactsFor } from "@/lib/seat-facts";
+import { pageMetadata } from "@/lib/seo";
+
 export const dynamic = "force-dynamic";
-export default Priorities;
+export const metadata: Metadata = pageMetadata("/", "Election seat research", "Find a seat worth running for, see what it takes to win it and file on time. Congress, governorships and state legislatures, with the sources listed.");
+
+type Tool = Readonly<{ href: string; name: string; what: string; isPrivate?: true }>;
+const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
+  { title: "Choose a seat", tools: [
+    { href: "/find", name: "Find a seat", what: "Filter every seat by its results, voters and holder" },
+    { href: "/states", name: "Read a state", what: "Offices, primaries, issues and rules on one page" },
+    { href: "/open-seats", name: "Open seats", what: "Term limits and people who are leaving" },
+    { href: "/map", name: "Map", what: "House, Senate and legislative districts" },
+    { href: "/compare", name: "Compare seats", what: "Up to four, side by side" },
+  ] },
+  { title: "Know who holds it", tools: [
+    { href: "/congress", name: "Bills they signed", what: "Twenty bills, member by member" },
+    { href: "/member-money", name: "Who pays them", what: "Small donors, industries and AIPAC" },
+    { href: "/outside-money", name: "Who else will spend", what: "Outside groups and the people behind them" },
+    { href: "/issues", name: "What voters decided", what: "Ballot questions counted by district" },
+    { href: "/unions", name: "Who organizes there", what: "Union elections by district" },
+  ] },
+  { title: "Plan the run", tools: [
+    { href: "/tools/campaign-math", name: "Votes to win", what: "Conversations, volunteers and money", isPrivate: true },
+    { href: "/tools/precincts", name: "Where to knock", what: "A district’s precincts in order" },
+    { href: "/tools/polling", name: "Poll the district", what: "Sample, questions, weights and methods", isPrivate: true },
+    { href: "/tools/brief", name: "Write the brief", what: "A few printed pages for the people who decide" },
+    { href: "/calendar", name: "File on time", what: "Every state’s 2027 and 2028 deadlines" },
+  ] },
+];
+
+export default function Home() {
+  const seats = seatFacts(), closing = closingNext(new Date()), top = getDefaultPriorityRepository().getBriefs().filter((row) => { const seat = seatFactsFor(row.seatCycleId); return measuredInputs(row) >= DEFAULT_MINIMUM_INPUTS && !(seat && leavingCongress(seat)); }).slice(0, 5);
+  return (
+    <Shell>
+      <main id="content" className="page home-page">
+        <header className="tool-hero">
+          <h1>Where the field bends.</h1>
+          <p className="lede">Find a seat worth running for, see what it takes to win it, and file on time. Left Field covers {fmtCount(seats.length)} seats in Congress, the governorships and the state legislatures, and lists its sources.</p>
+        </header>
+
+        <section className="finder-place" aria-labelledby="place-title">
+          <form className="tool-start" method="get" action="/find">
+            <h2 id="place-title"><label htmlFor="place">Start from your area</label></h2>
+            <span><input id="place" name="place" placeholder="County, city or town" autoComplete="off" /><button className="button">Show its seats</button></span>
+            <small>Every seat its residents vote for, from the legislature to Congress.</small>
+          </form>
+        </section>
+
+        {closing.length > 0 && <section className="calendar-next" aria-labelledby="closing-title">
+          <h2 id="closing-title">Next filing deadlines</h2>
+          <ol>{closing.map(({ date, days, name, what, href }) => <li key={href}><Link prefetch={false} href={href}><strong>{days}</strong> <span>{days === 1 ? "day" : "days"}</span> {name}</Link><small>{what}. File by {fmtDate(date)}.</small></li>)}</ol>
+          <p className="spaced-link">All of them: <Link href="/special-elections">special elections</Link>, <Link href="/cities">city elections</Link>, <Link href="/calendar">state and federal primaries</Link>.</p>
+        </section>}
+
+        <section className="home-findings" aria-labelledby="findings-title">
+          <h2 id="findings-title">What the records show</h2>
+          <ul>{homeFindings().map(({ figure, says, href, more }) => <li key={href}><p><strong>{figure}</strong> {says}</p><Link prefetch={false} href={href}>{more}</Link></li>)}</ul>
+        </section>
+
+        <section className="home-work" aria-labelledby="work-title">
+          <h2 id="work-title" className="sr-only">Tools</h2>
+          {WORK.map(({ title, tools }) => (
+            <div key={title}>
+              <h3>{title}</h3>
+              <ul>{tools.map(({ href, name, what, isPrivate }) => <li key={href}>{isPrivate ? <PrivateLink href={href}>{name}</PrivateLink> : <Link prefetch={false} href={href}>{name}</Link>}<span>{what}</span></li>)}</ul>
+            </div>
+          ))}
+        </section>
+
+        <section className="home-index" aria-labelledby="index-title">
+          <div>
+            <h2 id="index-title">Highest in the priority index</h2>
+            <p>The index orders seats by how much reason the evidence gives to look closer. It is not a forecast. Members who lost or are leaving Congress are left out here.</p>
+            <p><Link className="button" href="/priorities">See every scored seat</Link></p>
+          </div>
+          <ol>{top.map((row) => <li key={row.seatCycleId}><strong>{row.provisionalTargetScore.toFixed(1)}</strong><span><Link prefetch={false} href={`/priorities/${row.seatCycleId}`}>{row.districtLabel}, {row.officialHouseName}</Link><small>{holderPartyName(row)} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}</small></span></li>)}</ol>
+        </section>
+
+        <section className="home-hire" aria-labelledby="hire-title">
+          <h2 id="hire-title">Want it done with you?</h2>
+          <p>Everything here is free to use. A chapter, union or campaign can also hire the people who publish it for a shortlist, a seat brief, a vote plan or a district poll. <Link href="/research">Seat research</Link></p>
+        </section>
+      </main>
+    </Shell>
+  );
+}

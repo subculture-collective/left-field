@@ -53,7 +53,7 @@ a { color: inherit; }
 <main id="content">
 <h1>${UNAVAILABLE_COPY.heading}</h1>
 <p>${UNAVAILABLE_COPY.body}</p>
-<p>The <a href="/">Priority Index</a>, the seat pages and the tools still work.</p>
+<p>The <a href="/priorities">priority index</a>, the seat pages and the tools still work.</p>
 </main>
 </body>
 </html>

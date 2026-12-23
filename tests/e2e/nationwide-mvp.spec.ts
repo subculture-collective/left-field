@@ -11,7 +11,7 @@ test.afterEach(async ({ page }, testInfo) => {
 });
 
 test("opens the public pages", async ({ page }) => {
-  for (const [path, heading] of [["/", "Where the field bends."], ["/find", "Find a seat"], ["/sources", "What we have, and what we do not."], ["/methodology", "How the Priority Index works"], ["/outcomes", "How the index did in 2026"], ["/about", "Who publishes this"]] as const) {
+  for (const [path, heading] of [["/", "Where the field bends."], ["/priorities", "Priority index"], ["/find", "Find a seat"], ["/sources", "What we have, and what we do not."], ["/methodology", "How the Priority Index works"], ["/outcomes", "How the index did in 2026"], ["/about", "Who publishes this"]] as const) {
     const response = await navigate(page, path);
     expect(response?.status(), path).toBeLessThan(500);
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
@@ -50,6 +50,7 @@ test("the footer leads to the research on offer and who can pay for it", async (
 
 test("offers only coming elections and never calls 2026 the next one", async ({ page }) => {
   await navigate(page, "/?cycle=2026&evidence=any");
+  await expect(page).toHaveURL(/\/priorities\?cycle=2026&evidence=any$/);
   const cycle = page.getByRole("combobox", { name: "Next election" });
   await expect(cycle).toHaveValue("");
   await expect(cycle.locator("option")).toContainText(["Any year", "2027 elections", "2028 elections"]);
@@ -135,7 +136,7 @@ test("no page is wider than the screen", async ({ page }) => {
 });
 
 test("@a11y has no detectable WCAG A/AA violations across nationwide routes", async ({ page }) => {
-  for (const path of ["/", "/map", "/map?state=NY&seat=NY-14", "/sources", "/methodology", "/about", "/lookup"]) {
+  for (const path of ["/", "/priorities", "/map", "/map?state=NY&seat=NY-14", "/sources", "/methodology", "/about", "/lookup"]) {
     await navigate(page, path);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations, path).toEqual([]);

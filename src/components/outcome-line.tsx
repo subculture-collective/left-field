@@ -29,10 +29,10 @@ export function OutcomeLine({ row, currentHolderId }: { row: SeatOutcomeRow | un
   const notes = outcomeNotes(row);
   return (
     <p className="outcome-line">
-      <strong>2026:</strong>{whose} {row.outcome === "unknown" ? "Result not retained" : outcomeLabel(row.outcome)}
+      <strong>2026:</strong>{whose} {row.outcome === "unknown" ? "No November result recorded yet" : outcomeLabel(row.outcome)}
       {row.outcome !== "unknown" ? ` (${evidenceLabel(row.evidence)})` : ""}
       {notes.length > 0 ? ` · ${notes.join(" · ")}` : ""}
-      {` · as of ${row.observedAt}`}. <Link className="screen-links" href="/outcomes">How the index did</Link>
+      {` · as of ${fmtDate(row.observedAt)}`}. <Link className="screen-links" href="/outcomes">How the index did</Link>
     </p>
   );
 }

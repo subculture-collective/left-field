@@ -9,6 +9,7 @@ import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
+import { MemberMoneyDetail, memberMoneyFindings } from "@/components/money-mix";
 import { moneyFindings, PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
@@ -17,11 +18,13 @@ import { DistrictUnions } from "@/components/union-elections";
 import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
 import { districtCode } from "@/lib/district-areas";
+import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
 import { filingEntryFor } from "@/lib/filing-calendar";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { serviceSentence } from "@/lib/priority-index-view";
+import { seatAhead } from "@/lib/seat-ahead";
 import { BRIEF_NOTE_IDS, BRIEF_NOTES, briefBallots, briefFindings, sourceLink, votesToWin, type Ballot, type BriefNoteId } from "@/lib/seat-brief";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFacts, seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata, publicOrigin } from "@/lib/seo";
@@ -67,7 +70,7 @@ function BallotTable({ ballot }: { ballot: Ballot }) {
 export default async function SeatBriefPage({ params }: Props) {
   const id = (await params).id, seat = seatFactsFor(id);
   if (!seat) notFound();
-  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), findings = briefFindings(seat, races, ballots, planned.shared);
+  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), paid = moneyForSeat(seat);
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
@@ -81,7 +84,7 @@ export default async function SeatBriefPage({ params }: Props) {
           <header className="brief-head">
             <p className="eyebrow">SEAT BRIEF · LEFT FIELD</p>
             <h1>{seat.label}</h1>
-            <p className="lede">{CHAMBER_NAMES[seat.chamber]}. Held by {seat.holder}{seat.party === "Other" ? "" : `, ${seat.party}`}. {seat.nextElection === null ? "The next election is not recorded." : `Next election ${seat.nextElection}.`}</p>
+            <p className="lede">{CHAMBER_NAMES[seat.chamber]}. {ahead?.kind === "special" ? "Last won by" : "Held by"} {seat.holder}{seat.party === "Other" ? "" : `, ${seat.party}`}. {seat.nextElection === null ? "The next election is not recorded." : `Next election ${seat.nextElection}.`}</p>
             <BriefNames />
             <p className="brief-date">{printed}</p>
           </header>
@@ -92,7 +95,8 @@ export default async function SeatBriefPage({ params }: Props) {
             <div className="brief-findings">
               <h3>What the record shows</h3>
               <ul>
-                {[...findings, ...moneyFindings(seat, row?.bioguideId)].map((finding) => <li key={finding}>{finding}</li>)}
+                {ahead && <li>{ahead.label}: {ahead.text}</li>}
+                {[...findings, ...memberMoneyFindings(paid), ...moneyFindings(seat, row?.bioguideId)].map((finding) => <li key={finding}>{finding}</li>)}
                 {seat.score !== null && seat.rank !== null && <li>Left Field scores it {seat.score.toFixed(1)}, number {fmtCount(seat.rank)} of {fmtCount(scored)} seats. The score ranks where to look first. It is not a forecast.</li>}
               </ul>
             </div>
@@ -140,6 +144,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {row && federal && row.incumbentCashOnHand !== null
               ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
               : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field retains no campaign finance reports for state offices."}</p>}
+            {paid && <><h3>Who pays for {seat.holder}</h3><MemberMoneyDetail row={paid} most={6} links={false} /></>}
             {seat.chamber === "house" && <><h3>What a primary here costs</h3><PrimaryMoney seat={seat} memberId={row?.bioguideId} most={5} links={false} /></>}
             {note("money", <Look links={records.money} />)}
           </section>

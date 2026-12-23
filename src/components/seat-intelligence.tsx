@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
+import { MemberMoneyDetail } from "@/components/money-mix";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
 import { DistrictPrecincts } from "@/components/seat-precincts";
@@ -10,6 +11,7 @@ import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { standingAmongPeers, standingWords } from "@/lib/congress-record";
+import { moneyForSeat } from "@/lib/member-money";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { districtCode } from "@/lib/district-areas";
 import { nearbyIssues } from "@/lib/nearby-issues";
@@ -138,7 +140,7 @@ export function MemberRecord({ record }: { record: MemberRecordRow }) {
 }
 
 export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
-  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null;
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat);
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
@@ -206,9 +208,17 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         </section>
       )}
 
+      {paid && (
+        <section className="record-section" aria-labelledby="paid-title">
+          <p className="eyebrow">THE MEMBER’S MONEY</p>
+          <h2 id="paid-title">Who pays for {seat.holder}</h2>
+          <MemberMoneyDetail row={paid} />
+        </section>
+      )}
+
       {seat.chamber === "house" && (
         <section className="record-section" aria-labelledby="money-title">
-          <p className="eyebrow">MONEY</p>
+          <p className="eyebrow">MONEY IN THE PRIMARY</p>
           <h2 id="money-title">What a primary here costs</h2>
           <PrimaryMoney seat={seat} memberId={bioguideId} />
         </section>

@@ -10,7 +10,7 @@ import { DEFAULT_MINIMUM_INPUTS, holderPartyName, lacksPrimaryEvidence, measured
 import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/", "Election seat research", "Ranked research profiles for U.S. House and Senate seats, governorships, and state-legislative seats, with the evidence behind each score.");
+export const metadata: Metadata = pageMetadata("/priorities", "Priority index", "Ranked research profiles for U.S. House and Senate seats, governorships, and state-legislative seats, with the evidence behind each score.");
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
@@ -56,12 +56,12 @@ export default async function Priorities({ searchParams }: Props) {
     for (const [key, entry] of [["q", value(params.q).trim()], ["state", state], ["chamber", chamber], ["cycle", cycle], ["route", route], ["evidence", evidence]] as const) if (entry) next.set(key, entry);
     if (page > 1) next.set("page", String(page));
     const search = next.toString();
-    return search ? `/?${search}` : "/";
+    return `/priorities${search ? `?${search}` : ""}`;
   };
   const anyEvidenceHref = (() => {
-    const next = new URLSearchParams(pageHref(1).slice(2));
+    const next = new URLSearchParams(pageHref(1).split("?")[1]);
     next.set("evidence", "any");
-    return `/?${next.toString()}`;
+    return `/priorities?${next.toString()}`;
   })();
 
   const houseSeats = briefs.filter((row) => row.chamber === "house").length;
@@ -81,11 +81,11 @@ export default async function Priorities({ searchParams }: Props) {
       <main id="content" className="page priorities-page">
         <header className="priority-hero">
           <div>
-            <p className="eyebrow">{`PRIORITY INDEX · MODEL ${model.version} · PUBLISHED ${fmtDate(model.publishedAt)} · HOUSE SOURCE CUTOFF ${fmtDate(model.cutoffDate)}`}</p>
-            <h1>Where the field bends.</h1>
+            <p className="eyebrow">{`MODEL ${model.version} · PUBLISHED ${fmtDate(model.publishedAt)} · HOUSE SOURCE CUTOFF ${fmtDate(model.cutoffDate)}`}</p>
+            <h1>Priority index</h1>
             <p className="lede">
               {fmtCount(houseSeats)} House seats, {fmtCount(senateSeats)} Senate seats, {fmtCount(governorSeats)} governorships{stateRows.length > 0 ? `, and ${fmtCount(stateRows.length)} state-legislative seats in ${stateCount} ${stateCount === 1 ? "state" : "states"}${stateRows.some((row) => row.stateCode === "DC") ? " and DC" : ""}` : ""}, ordered
-              by how much reason the retained evidence gives to investigate
+              by how much reason the evidence gives to look closer at
               each one. A score is a research priority, not a forecast.
             </p>
             <p className="hero-note">
@@ -106,15 +106,6 @@ export default async function Priorities({ searchParams }: Props) {
             <span>with two or more inputs</span>
           </div>
         </header>
-
-        <nav className="start-here" aria-label="Work on a seat">
-          <ul>
-            <li><Link prefetch={false} href="/find">Find a seat</Link><p>By how the holder won, how it voted and who lives there</p></li>
-            <li><Link prefetch={false} href="/issues">See what voters decided</Link><p>Ballot questions counted in every district</p></li>
-            <li><Link prefetch={false} href="/tools">Plan a campaign</Link><p>Votes needed, hours, money and a poll</p></li>
-            <li><Link prefetch={false} href="/calendar">Check the filing day</Link><p>Every state’s 2027 and 2028 deadlines</p></li>
-          </ul>
-        </nav>
 
         <form key={[value(params.q), state, chamber, cycle, route, minimumInputs].join("|")} className="priority-filters" method="get">
           <label>
@@ -272,7 +263,7 @@ export default async function Priorities({ searchParams }: Props) {
                 <Link href={anyEvidenceHref}>Include {matching.length === 1 ? "it" : "them"}</Link>
               </p>
             )}
-            <Link href="/">Reset the index</Link>
+            <Link href="/priorities">Reset the index</Link>
           </section>
         )}
         {filtered.length > 0 && (
