@@ -17,6 +17,7 @@ describe("Task13 E2E harness safety", () => {
 
   it("runs the complete desktop and exact-390 mandatory matrix with no focused tests", () => {
     expect(task13PlaywrightArgs).toContain("tests/e2e/nationwide-mvp.spec.ts");
+    expect(task13PlaywrightArgs).toContain("tests/e2e/seat-tools.spec.ts");
     expect(task13PlaywrightArgs).toContain("tests/e2e/task10-map.spec.ts");
     expect(task13PlaywrightArgs).toContain("tests/e2e/task11-corrections.spec.ts");
     expect(task13PlaywrightArgs).toContain("tests/e2e/task12-lookup.spec.ts");

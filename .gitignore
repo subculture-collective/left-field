@@ -20,3 +20,7 @@ FEC/
 # Nonpublishable local FEC acquisition outputs.
 /data/fec-local*.json
 /data/fec-local*.artifacts/
+
+# Playwright output
+test-results/
+playwright-report/

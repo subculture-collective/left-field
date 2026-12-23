@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 export type Task13Environment = { databaseUrl: string; mapRoot: string; profilePath: string };
 
 export const task13PlaywrightArgs = [
-  "playwright", "test", "tests/e2e/nationwide-mvp.spec.ts", "tests/e2e/task10-map.spec.ts", "tests/e2e/task11-corrections.spec.ts", "tests/e2e/task12-lookup.spec.ts",
+  "playwright", "test", "tests/e2e/nationwide-mvp.spec.ts", "tests/e2e/seat-tools.spec.ts", "tests/e2e/task10-map.spec.ts", "tests/e2e/task11-corrections.spec.ts", "tests/e2e/task12-lookup.spec.ts",
   "--project=desktop-chromium", "--project=task13-390px", "--workers=1", "--forbid-only", "--reporter=list,./scripts/task13-playwright-reporter.ts",
 ];
 

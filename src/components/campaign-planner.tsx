@@ -18,7 +18,7 @@ function Field({ field, values, overrides, set, note }: FieldProps) {
       <span className="plan-input">
         {rule.unit === "$" && <i aria-hidden="true">$</i>}
         <input id={`plan-${field}`} name={field} inputMode="decimal" autoComplete="off" value={draft ?? count(values[field])} aria-describedby={help ? `plan-${field}-help` : undefined}
-          onFocus={(event) => { setDraft(String(values[field])); event.currentTarget.select(); }} onBlur={() => setDraft(null)}
+          onFocus={(event) => { setDraft(event.currentTarget.value); event.currentTarget.select(); }} onBlur={() => setDraft(null)}
           onChange={(event) => { setDraft(event.target.value); set(field, planNumber(field, event.target.value)); }} />
         {rule.unit === "%" && <i aria-hidden="true">%</i>}
         {changed && <button type="button" onClick={() => { setDraft(null); set(field, undefined); }}>Undo<span className="sr-only"> the change to {rule.label.toLowerCase()}</span></button>}

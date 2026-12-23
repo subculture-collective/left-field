@@ -158,7 +158,7 @@ export function OutcomesView({ ledger, params, modelVersion, publishedAt, briefI
 
       <section className="record-section">
         <div className="section-heading-pair"><div><p className="eyebrow">SEATS</p><h2>Every seat on the 2026 ballot</h2></div><p>In pre-election rank order. A row links to the seat&apos;s brief when the current release has one.</p></div>
-        <form className="priority-filters" method="get" action="/outcomes">
+        <form key={JSON.stringify(filters)} className="priority-filters" method="get" action="/outcomes">
           <label>Search<input name="q" defaultValue={filters.query} placeholder="Seat or holder" /></label>
           <label>State<select name="state" defaultValue={filters.state}><option value="">All states</option>{states.map((code) => <option key={code}>{code}</option>)}</select></label>
           <label>Chamber<select name="chamber" defaultValue={filters.chamber}><option value="">All chambers</option>{CHAMBER_ORDER.map((chamber) => <option key={chamber} value={chamber}>{CHAMBER_LABELS[chamber]}</option>)}</select></label>

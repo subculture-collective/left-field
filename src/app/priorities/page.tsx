@@ -114,7 +114,7 @@ export default async function Priorities({ searchParams }: Props) {
           </ul>
         </nav>
 
-        <form className="priority-filters" method="get">
+        <form key={[value(params.q), state, chamber, cycle, route, minimumInputs].join("|")} className="priority-filters" method="get">
           <label>
             Search
             <input

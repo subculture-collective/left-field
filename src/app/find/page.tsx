@@ -54,7 +54,8 @@ export default async function FindSeat({ searchParams }: Props) {
           </ul>
         </section>
 
-        <form className="finder-filters" method="get">
+        {/* Keyed, so the choices follow a link that changes them without a new document. */}
+        <form key={search} className="finder-filters" method="get">
           <label className="wide">Search<input name="q" defaultValue={query.q} placeholder="District or holder" /></label>
           <label>State<select name="state" defaultValue={query.state}><option value="">All states</option>{states.map((code) => <option key={code}>{code}</option>)}</select></label>
           <label>Office<select name="chamber" defaultValue={query.chamber}><option value="">All offices</option>{options(CHAMBER_NAMES)}</select></label>

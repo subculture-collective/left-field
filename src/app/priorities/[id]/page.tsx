@@ -159,7 +159,7 @@ export default async function PriorityBrief({ params }: Props) {
         <section className="record-section">
           <p className="eyebrow">{row.chamber === "senate" ? "SENATE TERM" : row.chamber === "governor" ? "GUBERNATORIAL TERM" : row.chamber === "state_house" || row.chamber === "state_senate" ? "CURRENT TERM" : "HOUSE HISTORY"}</p>
           <h2>Recorded service</h2>
-          <div className="service-timeline">
+          <div className="service-timeline" tabIndex={0} role="region" aria-label="Recorded service, scrolls sideways">
             {row.serviceHistory.map((term) => (
               <div key={`${term.stateCode}-${term.district}-${term.start}`}>
                 <span>

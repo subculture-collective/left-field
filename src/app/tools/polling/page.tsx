@@ -11,7 +11,7 @@ import { CHAMBER_NAMES } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
 /** Other pages are told only the site they were reached from. */
-export const metadata: Metadata = { ...pageMetadata("/tools/polling", "Poll kit", "Plan, write, weight and report a district poll in your browser. Respondent data never leaves your computer."), referrer: "origin" };
+export const metadata: Metadata = pageMetadata("/tools/polling", "Poll kit", "Plan, write, weight and report a district poll in your browser. Respondent data never leaves your computer.");
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

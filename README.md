@@ -9,11 +9,13 @@ Left Field is a research site for seats in the U.S. House and Senate,
 governorships and state legislatures. It puts seat-level public election,
 geography and campaign-finance records beside their sources, scores each seat
 with a provisional, versioned model, and says which inputs it does not have.
+Around the score it shows what a campaign asks next: how the district voted,
+who lives there, what it takes to win, when to file and how to poll it.
 Missing information stays missing; it is never shown as a zero.
 
 The site is in active development and published at
 <https://left-field.subcult.tv/>. It works with public records at seat level
-only. Individual voter files, inferred ideology and demographic targeting are
+only. Individual voter files, inferred beliefs and individual donor lookup are
 outside its scope, and nothing on the site implies a DSA endorsement.
 
 ## Features
@@ -21,7 +23,18 @@ outside its scope, and nothing on the site implies a DSA endorsement.
 - **Priority index** (`/priorities`): seats ranked by a provisional, versioned
   model, with component scores, evidence filters, publication and source dates,
   and coverage limits.
-- **Seat pages** (`/seats/<id>`): factual House and Senate seat records with
+- **Seat briefs** (`/priorities/<id>`): one page per seat with its score, past
+  votes, ballot question results, Census profile, member record, filing deadline
+  and similar seats.
+- **Find a seat** (`/find`): filter, sort and download seats by those facts.
+- **Issues** (`/issues`): ballot questions since 2022 beside the 2024
+  presidential vote in the same districts.
+- **Planning tools** (`/tools`): campaign math from votes to win to budget, and
+  a poll kit that sizes, writes, weights and reports a small poll in the
+  browser.
+- **Filing calendar** (`/calendar`): filing deadlines and primaries for 2027 and
+  2028, with a calendar file.
+- **Seat records** (`/seats/<id>`): factual House and Senate seat records with
   their sources.
 - **Seat map** (`/map`): House districts, the Senate, governors and state
   legislatures on one map.

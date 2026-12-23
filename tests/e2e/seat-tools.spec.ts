@@ -1,0 +1,132 @@
+import { readFile } from "node:fs/promises";
+
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
+
+const NY14 = "seat_house_ny_14_current";
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/issues", "/calendar", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+
+test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
+test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
+
+test("finds seats, keeps the choices in the address and downloads the same list", async ({ page }) => {
+  await navigate(page, "/find");
+  await page.getByRole("link", { name: /Democrats who won a primary under 60%/ }).click();
+  await expect(page).toHaveURL(/party=D&primary=under60&president=harris30/);
+  const heading = page.locator(".finder-count h2");
+  const presetCount = Number((await heading.innerText()).replace(/\D/g, ""));
+  expect(presetCount).toBeGreaterThan(10);
+  await page.getByRole("combobox", { name: "Office" }).selectOption("house");
+  await page.getByRole("button", { name: "Show seats" }).click();
+  await expect(page).toHaveURL(/chamber=house/);
+  const count = Number((await heading.innerText()).replace(/\D/g, ""));
+  expect(count).toBeGreaterThan(0);
+  expect(count).toBeLessThan(presetCount);
+  await expect(page.locator(".finder-table tbody tr")).toHaveCount(Math.min(50, count));
+
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  const lines = (await readFile(await download.path(), "utf8")).trim().split(/\r?\n/);
+  expect(lines[0]).toContain("seat_id");
+  expect(lines).toHaveLength(count + 1);
+});
+
+test("filter forms follow links that change or clear the filters", async ({ page }) => {
+  await navigate(page, "/find");
+  await page.getByRole("link", { name: /Republican seats that backed abortion rights/ }).click();
+  await expect(page.getByRole("combobox", { name: "Held by" })).toHaveValue("R");
+  await expect(page.getByRole("combobox", { name: "Voted on" })).toHaveValue("abortion");
+  await page.locator(".finder-actions").getByRole("link", { name: "Clear" }).click();
+  await expect(page).toHaveURL(/\/find$/);
+  await expect(page.getByRole("combobox", { name: "Held by" })).toHaveValue("");
+
+  await navigate(page, "/?state=NY&q=nobody-has-this-name");
+  await expect(page.getByRole("combobox", { name: "State" })).toHaveValue("NY");
+  await page.locator("main").getByRole("link", { name: /Reset/ }).click();
+  await expect(page.getByRole("combobox", { name: "State" })).toHaveValue("");
+});
+
+test("an issue question leads to the seats that voted on it", async ({ page }) => {
+  await navigate(page, "/issues");
+  const question = page.locator("#MO-2024-a, .issue-topic li").first();
+  await question.getByRole("link", { name: "See the seats" }).click();
+  await expect(page).toHaveURL(/\/find\?.*issue=/);
+  await expect(page.locator(".finder-table tbody tr").first()).toContainText("statewide");
+});
+
+test("a seat's page opens both tools with that seat filled in", async ({ page }) => {
+  await navigate(page, `/priorities/${NY14}`);
+  for (const heading of ["What it took to win", "Who lives here", "Where else to look"]) await expect(page.getByRole("heading", { name: heading })).toBeVisible();
+  const next = page.getByRole("navigation", { name: "Work with this seat" });
+  await next.locator('a[href^="/tools/campaign-math"]').click();
+  await expect(page.getByRole("heading", { name: /What this primary takes/ })).toBeVisible();
+  await expect(page.locator("main")).toContainText("NY-14");
+});
+
+test("campaign math recalculates, keeps the plan in the address and reopens it", async ({ page }) => {
+  await navigate(page, `/tools/campaign-math?seat=${NY14}`);
+  const votes = page.locator(".plan-win strong"), before = await votes.innerText();
+  await page.getByRole("textbox", { name: "Votes expected in this race" }).click();
+  await page.keyboard.type("90,000");
+  await expect(votes).not.toHaveText(before);
+  await expect(page).toHaveURL(/turnout=90000/);
+  const after = await votes.innerText();
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(votes).toHaveText(after);
+  await page.getByRole("textbox", { name: "Votes expected in this race" }).fill("60000");
+  await expect(page).toHaveURL(/turnout=60000/);
+  await page.getByRole("radio", { name: "General election" }).check();
+  await expect(page.getByRole("heading", { name: /What this general election takes/ })).toBeVisible();
+});
+
+test("the poll kit plans, drafts a questionnaire and keeps both in the browser", async ({ page }) => {
+  await navigate(page, `/tools/polling?seat=${NY14}`);
+  await expect(page.getByRole("heading", { name: "Check your sample against real votes" })).toBeVisible();
+  const requests: string[] = [];
+  page.on("request", (request) => { if (request.method() !== "GET") requests.push(request.url()); });
+  await page.getByRole("button", { name: "2. Questionnaire" }).click();
+  const list = page.getByRole("heading", { name: /^Your questionnaire \(/ });
+  await expect(list).toBeVisible();
+  const drafted = await list.innerText();
+  await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "2. Questionnaire" }).click();
+  await expect(list).toHaveText(drafted);
+  expect(requests).toEqual([]);
+});
+
+test("the planning tools tell the visit tracker to stand down", async ({ page }) => {
+  for (const path of [`/tools/campaign-math?seat=${NY14}`, "/tools/polling"]) {
+    await navigate(page, path);
+    expect(await page.evaluate(() => (window as unknown as { __subcultRybbit?: boolean }).__subcultRybbit), path).toBe(true);
+  }
+  await navigate(page, "/tools");
+  expect(await page.evaluate(() => (window as unknown as { __subcultRybbit?: boolean }).__subcultRybbit)).toBeUndefined();
+});
+
+test("serves the filing calendar as a calendar file", async ({ page, request }) => {
+  await navigate(page, "/calendar");
+  await expect(page.getByRole("heading", { name: "Next to close" })).toBeVisible();
+  const all = await request.get("/calendar/filing-deadlines.ics"), one = await request.get("/calendar/filing-deadlines.ics?state=KY");
+  expect(all.headers()["content-type"]).toContain("text/calendar");
+  const events = async (response: typeof all) => ((await response.text()).match(/BEGIN:VEVENT/g) ?? []).length;
+  expect(await events(all)).toBeGreaterThan(50);
+  expect(await events(one)).toBeGreaterThan(0);
+  expect(await events(one)).toBeLessThan(5);
+});
+
+test("the seat pages and tools fit the viewport", async ({ page }) => {
+  for (const path of PAGES) {
+    const response = await navigate(page, path);
+    expect(response?.status(), path).toBe(200);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
+  }
+});
+
+test("@a11y has no detectable WCAG A/AA violations on the seat pages and tools", async ({ page }) => {
+  for (const path of PAGES) {
+    await navigate(page, path);
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
+    expect(results.violations.map(({ id, nodes }) => `${id}: ${nodes.slice(0, 3).map((node) => node.target.join(" ")).join(", ")} (${nodes.length})`), path).toEqual([]);
+  }
+});

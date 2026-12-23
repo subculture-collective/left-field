@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 /** The address can hold a plan, so other pages are told only the site they were reached from. */
-export const metadata: Metadata = { ...pageMetadata("/tools/campaign-math", "Campaign math", "How many votes a seat takes to win, how many a campaign has to find, and the conversations, volunteer hours and money that takes. Starts from the seat's own results."), referrer: "origin" };
+export const metadata: Metadata = pageMetadata("/tools/campaign-math", "Campaign math", "How many votes a seat takes to win, how many a campaign has to find, and the conversations, volunteer hours and money that takes. Starts from the seat's own results.");
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
