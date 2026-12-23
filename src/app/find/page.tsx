@@ -102,7 +102,7 @@ export default async function FindSeat({ searchParams }: Props) {
                     <tr key={seat.id}>
                       <th scope="row">
                         <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link>
-                        <small>{seat.holder} <span className={`party-letter party-${seat.party[0]}`}>{seat.party === "Other" ? "Ind." : seat.party[0]}</span></small>
+                        <small>{seat.holder} <span className={`party-letter holder-${seat.party[0]}`}>{seat.party === "Other" ? "Ind." : seat.party[0]}</span></small>
                       </th>
                       <td><PrimaryCell seat={seat} /></td>
                       <td><GeneralCell seat={seat} /></td>

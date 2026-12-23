@@ -1,0 +1,179 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
+import { Gap, generalWords, GeneralCell, PresidentCell, presidentWords, PrimaryCell } from "@/components/seat-cells";
+import { answersForSeat, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
+import { seatQuerySearch } from "@/lib/seat-finder";
+import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
+import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
+import { readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles, type ShareKey } from "@/rapid-acquisition/district-profiles";
+import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF, memberRecordFor, type MemberRecordRow } from "@/rapid-acquisition/member-records";
+
+/** What a campaign needs to know about a seat beyond its score: votes, issues, people, the member's record and seats like it. */
+const percent = (value: number): string => `${value.toFixed(1)}%`;
+/** The fewest voters who would have had to pick the runner-up instead of the holder, or the other way round for a holder who lost. */
+export const votersToSwitch = (lead: number): number => Math.floor(Math.abs(lead) / 2) + 1;
+
+function Contest({ title, contest, reason, extra }: { title: string; contest: SeatContest | null; reason: string | null; extra?: ReactNode }) {
+  if (!contest) return <article><h3>{title}</h3><p className="seat-gap">{reason}</p></article>;
+  const { contested, share, lead, holderVotes, totalVotes, won, places } = contest;
+  return (
+    <article>
+      <h3>{title}</h3>
+      <p className="seat-when">{fmtDate(contest.date)}{contest.kind === "all_party_primary" ? ` · all parties on one ballot, ${places} advance` : places > 1 ? ` · ${places} seats filled together` : ""}</p>
+      {!contested && <p className="seat-say"><strong>Unopposed.</strong> No more candidates ran than there were places{totalVotes === null ? ", and the state printed no count" : ""}.</p>}
+      {contest.holderReason && contested && <p className="seat-gap">{contest.holderReason}</p>}
+      <dl>
+        {totalVotes !== null && <div><dt>Votes cast</dt><dd>{fmtCount(totalVotes)}</dd></div>}
+        {contested && holderVotes !== null && <div><dt>For the holder</dt><dd>{fmtCount(holderVotes)}{share !== null ? ` · ${percent(share)}` : ""}</dd></div>}
+        {contested && lead !== null && <div><dt>{won === false ? "Short of winning by" : places > 1 ? "Lead over the first to miss" : "Lead over the runner-up"}</dt><dd>{fmtCount(Math.abs(lead))} votes</dd></div>}
+        {contested && lead !== null && lead !== 0 && places === 1 && <div className="seat-key"><dt>Voters who could have changed the result</dt><dd>{fmtCount(votersToSwitch(lead))}</dd></div>}
+      </dl>
+      {extra}
+    </article>
+  );
+}
+
+function Issues({ seat, answers }: { seat: SeatFacts; answers: readonly SeatAnswer[] }) {
+  const statewide = seat.chamber === "senate" || seat.chamber === "governor";
+  if (answers.length === 0) return <p className="seat-gap">None of the statewide ballot questions Left Field retains can be placed in this district. The retained questions are from 2022 and 2024, in 23 states.</p>;
+  return (
+    <>
+      <ul className="issue-list">
+        {answers.map(({ question, share, statewideShare, quality }) => (
+          <li key={question.id}>
+            <p><strong>{percent(share)}</strong> voted {question.stand}</p>
+            <div className="issue-bar" aria-hidden="true"><i style={{ width: `${share}%` }} />{!statewide && <b style={{ left: `${statewideShare}%` }} />}</div>
+            <small>{QUESTION_TOPICS[question.topic]} · {question.name}, {question.year}{statewide ? "" : ` · ${percent(statewideShare)} statewide`}{quality === "estimate" ? " · estimate" : ""}</small>
+          </li>
+        ))}
+      </ul>
+      <p className="seat-note">Counted from the precincts’ own votes, so these are results, not a poll.{statewide ? "" : " The upright mark is the statewide share."}{seat.chamber === "house" ? " House districts are those used in 2024; Alabama, California, Florida, Louisiana, North Carolina, Ohio, Tennessee, Texas and Utah have redrawn theirs since." : ""}</p>
+    </>
+  );
+}
+
+const PEOPLE: readonly (readonly [label: string, share: ShareKey])[] = [
+  ["Rent their home", "renters"], ["Renters paying 30% or more of income", "rentBurdened30Plus"], ["Bachelor’s degree or more, age 25+", "bachelorsOrHigher"], ["Below the poverty line", "poverty"], ["No health insurance", "uninsured"],
+  ["Work for a government", "publicSector"], ["Commute by public transit", "publicTransit"], ["In college or graduate school", "collegeEnrolled"],
+  ["White, not Hispanic", "nonHispanicWhite"], ["Black, not Hispanic", "nonHispanicBlack"], ["Hispanic", "hispanic"], ["Asian, not Hispanic", "nonHispanicAsian"],
+];
+let profiles: DistrictProfiles | undefined;
+function People({ seat, profile }: { seat: SeatFacts; profile: DistrictProfile | null }) {
+  if (!profile) return <p className="seat-gap">{seat.peopleReason}</p>;
+  const state = profile.level === "state" ? null : stateProfileFor((profiles ??= readDistrictProfiles()), seat.stateCode);
+  const value = (from: DistrictProfile, key: ShareKey): ReactNode => { const share = sharePercent(from, key); return share === null ? <Gap reason="The Census Bureau publishes no estimate." /> : percent(share); };
+  const money = (from: DistrictProfile, key: "medianHouseholdIncome" | "medianGrossRent"): ReactNode => { const amount = from.measures[key].estimate; return amount === null ? <Gap reason="The Census Bureau publishes no estimate." /> : fmtMoney(amount); };
+  const adults = profile.measures.citizenVotingAgePopulation.estimate, people = profile.measures.totalPopulation.estimate;
+  return (
+    <>
+      <p className="seat-say">{people !== null && <><strong>{fmtCount(people)}</strong> people live here</>}{adults !== null && <>, and <strong>{fmtCount(adults)}</strong> are citizens aged 18 or over</>}.</p>
+      <div className="table-wrap">
+        <table className="seat-people">
+          <thead><tr><td /><th scope="col">{state ? "District" : "State"}</th>{state && <th scope="col">{seat.stateCode}</th>}</tr></thead>
+          <tbody>
+            <tr><th scope="row">Median household income</th><td>{money(profile, "medianHouseholdIncome")}</td>{state && <td>{money(state, "medianHouseholdIncome")}</td>}</tr>
+            <tr><th scope="row">Median rent</th><td>{money(profile, "medianGrossRent")}</td>{state && <td>{money(state, "medianGrossRent")}</td>}</tr>
+            {PEOPLE.map(([label, key]) => <tr key={key}><th scope="row">{label}</th><td>{value(profile, key)}</td>{state && <td>{value(state, key)}</td>}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p className="seat-note">Census Bureau American Community Survey, 2020 to 2024. These are survey estimates with a margin of error, which can be several points in a small district.{profile.redrawnAfterVintage ? " The district’s lines have changed since, so the figures describe the earlier district." : ""}</p>
+    </>
+  );
+}
+
+function MemberRecord({ record }: { record: MemberRecordRow }) {
+  const rows = MEMBER_RECORD_ISSUES.map((issue) => ({ issue, standing: record.issues.find((row) => row.issueId === issue.id)!.congresses }));
+  const signed = rows.filter(({ standing }) => standing.some((row) => row.status === "sponsored" || row.status === "cosponsored"));
+  const open = rows.filter(({ standing }) => !standing.some((row) => row.status === "sponsored" || row.status === "cosponsored") && standing.some((row) => row.status === "not_signed" || row.status === "withdrew"));
+  const when = (standing: (typeof rows)[number]["standing"]): string => {
+    const words = standing.flatMap((row) => row.status === "sponsored" ? [`sponsor, ${row.congress}th Congress`] : row.status === "cosponsored" ? [`cosponsor since ${fmtDate(row.date)}`] : row.status === "withdrew" ? [`withdrew ${fmtDate(row.date)}`] : row.status === "not_signed" && row.joinedOn ? [`joined ${fmtDate(row.joinedOn)}, after it was introduced`] : []);
+    return words.join("; ");
+  };
+  const list = (items: typeof rows) => <ul>{items.map(({ issue, standing }) => <li key={issue.id}><details><summary>{issue.name}{when(standing) && <small> {when(standing)}</small>}</summary><p>{issue.summary}{issue.scopeNote ? ` ${issue.scopeNote}` : ""}</p></details></li>)}</ul>;
+  return (
+    <>
+      <div className="member-record">
+        <article><h3>Signed on ({signed.length})</h3>{signed.length > 0 ? list(signed) : <p>None of the listed bills.</p>}</article>
+        <article><h3>Not signed ({open.length})</h3>{open.length > 0 ? list(open) : <p>None: the member is on every listed bill that was open to them.</p>}</article>
+      </div>
+      <p className="seat-note">{MEMBER_RECORD_ISSUES.length} bills and resolutions from the 118th and 119th Congresses, chosen by Left Field and read from the official bill records on {fmtDate(MEMBER_RECORDS_AS_OF)}. A member who has not signed a bill has not necessarily opposed it.</p>
+    </>
+  );
+}
+
+export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined;
+  const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
+  return (
+    <>
+      <section className="record-section seat-votes" aria-labelledby="votes-title">
+        <p className="eyebrow">VOTES</p>
+        <h2 id="votes-title">What it took to win</h2>
+        <div className="seat-contests">
+          <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} />
+          <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general && seat.general.contested ? <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p> : undefined} />
+          <article>
+            <h3>President, 2024</h3>
+            {president ? (
+              <>
+                <p className="seat-figure">{presidentWords(president)}</p>
+                {president.harrisVotes !== null && president.trumpVotes !== null && <dl><div><dt>Harris</dt><dd>{fmtCount(president.harrisVotes)}</dd></div><div><dt>Trump</dt><dd>{fmtCount(president.trumpVotes)}</dd></div></dl>}
+                <p className="seat-note">{president.quality === "official" ? "The state’s own count by district." : president.quality === "published" ? (statewide ? "The official statewide count." : "The district’s published total.") : president.quality === "measured" ? "Added up from precinct returns." : "An estimate: many of its precincts are shared with neighboring districts."}</p>
+              </>
+            ) : <p className="seat-gap">{seat.presidentReason}</p>}
+          </article>
+        </div>
+      </section>
+
+      <section className="record-section" aria-labelledby="issues-title">
+        <p className="eyebrow">ISSUES</p>
+        <h2 id="issues-title">How the {place} voted on the issues</h2>
+        <Issues seat={seat} answers={answers} />
+      </section>
+
+      <section className="record-section" aria-labelledby="people-title">
+        <p className="eyebrow">PEOPLE</p>
+        <h2 id="people-title">Who lives here</h2>
+        <People seat={seat} profile={profile} />
+      </section>
+
+      {record && (
+        <section className="record-section" aria-labelledby="record-title">
+          <p className="eyebrow">THE MEMBER’S RECORD</p>
+          <h2 id="record-title">Bills they have and have not signed</h2>
+          <MemberRecord record={record} />
+        </section>
+      )}
+
+      {near.length > 0 && (
+        <section className="record-section" aria-labelledby="similar-title">
+          <p className="eyebrow">SEATS LIKE THIS ONE</p>
+          <h2 id="similar-title">Where else to look</h2>
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Similar seats">
+            <table className="browse-table finder-table">
+              <thead><tr><th scope="col">Seat</th><th scope="col">Last primary</th><th scope="col">Last general</th><th scope="col">President, 2024</th><th scope="col">Renters</th></tr></thead>
+              <tbody>
+                {near.map((other) => (
+                  <tr key={other.id}>
+                    <th scope="row"><Link prefetch={false} href={`/priorities/${encodeURIComponent(other.id)}`}>{other.label}</Link><small>{other.holder} <span className={`party-letter holder-${other.party[0]}`}>{other.party === "Other" ? "Ind." : other.party[0]}</span></small></th>
+                    <td><PrimaryCell seat={other} /></td><td><GeneralCell seat={other} /></td><td><PresidentCell seat={other} /></td><td>{other.people?.renters == null ? "—" : percent(other.people.renters)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="seat-note">The nearest {place}s of the same office and a similar size, by {SIMILARITY_TRAITS.slice(0, -1).join(", ")} and {SIMILARITY_TRAITS.at(-1)}.</p>
+        </section>
+      )}
+
+      <nav className="seat-next" aria-label="Work with this seat">
+        <Link prefetch={false} className="button" href={`/tools/campaign-math?${seatQuery}`}>Plan the votes needed</Link>
+        <Link prefetch={false} className="button" href={`/tools/polling?${seatQuery}`}>Plan a poll here</Link>
+        <Link prefetch={false} className="button" href={`/find${seatQuerySearch({ state: seat.stateCode, chamber: seat.chamber })}`}>All {seat.stateCode} seats of this office</Link>
+      </nav>
+    </>
+  );
+}

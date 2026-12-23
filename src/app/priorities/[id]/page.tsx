@@ -5,28 +5,52 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FilingLine } from "@/components/filing-line";
 import { OutcomeLine } from "@/components/outcome-line";
+import { SeatIntelligence } from "@/components/seat-intelligence";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
-import { comingElectionYear, electionHeld } from "@/lib/election-years";
+import { comingElectionYear, electionHeld, nextRegularElectionYear } from "@/lib/election-years";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { lacksPrimaryEvidence, measuredInputs, priorityStandings } from "@/lib/priority-index-view";
+import { CHAMBER_NAMES, seatFactsFor, type SeatFacts } from "@/lib/seat-facts";
 import { filingFor } from "@/rapid-acquisition/filing-deadlines";
 
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const row = getDefaultPriorityRepository().getBrief((await params).id);
+  const id = (await params).id, row = getDefaultPriorityRepository().getBrief(id), seat = row ? undefined : seatFactsFor(id);
+  if (seat) return pageMetadata(`/priorities/${encodeURIComponent(seat.id)}`, `${seat.label} · ${seat.holder}`, `Votes, issues and people in ${seat.label}. ${seat.unscoredReason ?? ""}`.trim());
   return row
     ? pageMetadata(`/priorities/${encodeURIComponent(row.seatCycleId)}`, `${row.districtLabel} · ${row.officialHouseName}`, row.scoreSummary)
     : { title: "Brief not found", robots: { index: false, follow: false } };
+}
+
+/** A seat the score cannot rank still has votes, issues and people worth reading. */
+function UnscoredSeat({ seat }: { seat: SeatFacts }) {
+  return (
+    <Shell>
+      <main id="content" className="page priority-detail">
+        <Link className="back-link" href="/find">← Find a seat</Link>
+        <header className="brief-hero unscored">
+          <div>
+            <p className="eyebrow">{seat.label} · {CHAMBER_NAMES[seat.chamber]} · NOT SCORED</p>
+            <h1>{seat.holder}</h1>
+            <p className="lede">{seat.party === "Other" ? "Belongs to neither major party" : seat.party}. {seat.nextElection === null ? "The seat’s next election is not recorded." : electionHeld(seat.nextElection) ? `The seat was on the ${seat.nextElection} ballot, and its result is not retained.` : `Next election ${seat.nextElection}.`}</p>
+          </div>
+          <div className="unscored-why"><strong>Why there is no score</strong><p>{seat.unscoredReason}</p></div>
+        </header>
+        {seat.nextElection !== null && <FilingLine filing={filingFor(seat.stateCode, seat.chamber, seat.nextElection)} />}
+        <SeatIntelligence seat={seat} />
+      </main>
+    </Shell>
+  );
 }
 
 export default async function PriorityBrief({ params }: Props) {
   const repo = getDefaultPriorityRepository();
   const model = repo.getModelRelease();
   const briefs = repo.getBriefs();
-  const row = repo.getBrief((await params).id);
-  if (!row) notFound();
+  const id = (await params).id, row = repo.getBrief(id), seat = seatFactsFor(id);
+  if (!row) return seat ? <UnscoredSeat seat={seat} /> : notFound();
   const standing = priorityStandings(briefs).get(row.seatCycleId)!;
   const inputs = measuredInputs(row);
   const stateOffice = row.chamber === "governor" || row.chamber === "state_house" || row.chamber === "state_senate";
@@ -61,7 +85,7 @@ export default async function PriorityBrief({ params }: Props) {
               <dt>{row.chamber === "governor" ? "Term start" : row.chamber === "state_house" || row.chamber === "state_senate" ? "Baseline election" : `First ${row.chamber === "senate" ? "Senate" : "House"} service`}</dt>
               <dd>{fmtDate(row.firstHouseServiceDate)}</dd>
               <dt>{row.chamber === "house" ? "District changes" : "Next election"}</dt>
-              <dd>{row.chamber === "house" ? row.districtChangeCount : comingElectionYear(row) ?? `Not recorded after ${row.nextElectionYear}`}</dd>
+              <dd>{row.chamber === "house" ? row.districtChangeCount : nextRegularElectionYear(row) ?? `Not recorded after ${row.nextElectionYear}`}</dd>
               <dt>Alignment gap</dt>
               <dd>
                 {row.scoreDrivers.find((driver) => driver.key === "incumbent_alignment_gap")?.score?.toFixed(1) ?? "Not in this score"}
@@ -107,6 +131,8 @@ export default async function PriorityBrief({ params }: Props) {
             </dl>
           </article>
         </section>
+
+        {seat && <SeatIntelligence seat={seat} bioguideId={row.chamber === "house" || row.chamber === "senate" ? row.bioguideId : undefined} />}
 
         <section className="score-anatomy" style={{ "--drivers": row.scoreDrivers.length } as CSSProperties}>
           <div className="section-intro">
