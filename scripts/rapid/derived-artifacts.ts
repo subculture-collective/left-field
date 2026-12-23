@@ -106,6 +106,16 @@ export const DERIVED_ARTIFACTS: readonly DerivedArtifact[] = [
     describe: summaryLine,
   },
   {
+    // Before the House score, which reads it for members nominated for the seat they hold, and the state-legislative score, for the no-Democrat-filed flag.
+    id: STATE_PRIMARY_RESULTS_2026.id,
+    path: STATE_PRIMARY_RESULTS_2026.path,
+    url: STATE_PRIMARY_RESULTS_2026.url,
+    kind: "derived_artifact",
+    parentIds: STATE_PRIMARY_RESULTS_2026.parentIds,
+    build: (root, lock) => buildStatePrimaryResults2026(root, lock),
+    describe: summaryLine,
+  },
+  {
     ...HOUSE_SCORE_V11,
     kind: "derived_artifact",
     build: (root, lock) => buildHouseScoreV11ActiveProjection(root, lock),
@@ -136,16 +146,6 @@ export const DERIVED_ARTIFACTS: readonly DerivedArtifact[] = [
     kind: "derived_artifact",
     parentIds: STATE_LEGISLATIVE_GENERAL_RESULTS.parentIds,
     build: (root, lock) => buildStateLegislativeGeneralResults(root, lock),
-    describe: summaryLine,
-  },
-  {
-    // Before the state-legislative score, which reads it for the no-Democrat-filed flag.
-    id: STATE_PRIMARY_RESULTS_2026.id,
-    path: STATE_PRIMARY_RESULTS_2026.path,
-    url: STATE_PRIMARY_RESULTS_2026.url,
-    kind: "derived_artifact",
-    parentIds: STATE_PRIMARY_RESULTS_2026.parentIds,
-    build: (root, lock) => buildStatePrimaryResults2026(root, lock),
     describe: summaryLine,
   },
   {

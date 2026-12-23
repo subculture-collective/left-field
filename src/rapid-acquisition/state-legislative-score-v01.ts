@@ -10,7 +10,7 @@ import { readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, 
 import { STATE_LEGISLATIVE_PRIMARY_CONTEXT, type StateLegislativePrimaryContext } from "./state-legislative-primary-context";
 import { readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber, type StateLegislativeRoster, type StateLegislativeRosterRow } from "./state-legislative-roster";
 import { EARLIER_STATE_PRIMARY_RESULTS, readEarlierStatePrimaryResults, type EarlierStatePrimaryResults } from "./state-primary-results-earlier";
-import { readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryContest, type StatePrimaryResults2026 } from "./state-primary-results-2026";
+import { primaryContestEvidence, readStatePrimaryResults2026, STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryContest, type StatePrimaryResults2026 } from "./state-primary-results-2026";
 
 /**
  * State-legislative score v0.1: every sitting legislator in a covered state on
@@ -290,11 +290,7 @@ export function buildStateLegislativeScoreV01Projection(
   }
   // The holder's Democratic primary over every round, as the outcome ledger reads it.
   const lostPrimary = (seat: StateLegislativeRosterRow): boolean => {
-    const own = (rounds.get(statePrimaryKey(seat)) ?? []).filter((contest) => contest.system === "partisan" && contest.party === "Democratic").map((contest) => ({
-      contestId: contest.contestId, sourceIds: [contest.sourceId], party: contest.party, electionDate: contest.electionDate, seats: contest.seats, advance: contest.advance,
-      candidates: contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => ({ name: candidate.name, votes: candidate.votes })),
-      sourceMarkedWinners: contest.sourceMarkedWinners, countStatus: contest.countStatus,
-    }));
+    const own = (rounds.get(statePrimaryKey(seat)) ?? []).filter((contest) => contest.system === "partisan" && contest.party === "Democratic").map(primaryContestEvidence);
     return own.length > 0 && resolveHolderPrimary(own, holderNameOf(seat), seat.stateCode).status === "lost";
   };
 
