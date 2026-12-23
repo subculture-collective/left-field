@@ -12,6 +12,7 @@ import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail, memberMoneyFindings } from "@/components/money-mix";
+import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { moneyFindings, PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
@@ -75,7 +76,7 @@ function BallotTable({ ballot }: { ballot: Ballot }) {
 export default async function SeatBriefPage({ params }: Props) {
   const id = (await params).id, seat = seatFactsFor(id);
   if (!seat) notFound();
-  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), paid = moneyForSeat(seat), voted = votesForSeat(seat);
+  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), endorsed = endorsedRaceFor(seat), paid = moneyForSeat(seat), voted = votesForSeat(seat);
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...(ballot.page ? [{ url: ballot.page, host: "Wikipedia" }] : []), ...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const leaves = takesOffice(seat), ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
@@ -152,6 +153,7 @@ export default async function SeatBriefPage({ params }: Props) {
               : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field retains no campaign finance reports for state offices."}</p>}
             {paid && <><h3>Who pays for {seat.holder}</h3><MemberMoneyDetail row={paid} most={6} links={false} /></>}
             {seat.chamber === "house" && <><h3>What a primary here costs</h3><PrimaryMoney seat={seat} memberId={row?.bioguideId} most={5} links={false} /></>}
+            {endorsed && <><h3>Who backed whom in the {endorsed.year} Democratic primary</h3><PrimaryEndorsements seat={seat} race={endorsed} most={5} links={false} /></>}
             {note("money", <Look links={records.money} />)}
           </section>
 

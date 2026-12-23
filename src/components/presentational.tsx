@@ -188,6 +188,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/outside-money">
             Outside money
           </Link>
+          <Link prefetch={false} href="/endorsements">
+            Endorsements
+          </Link>
           <Link prefetch={false} href="/corrections">
             Corrections
           </Link>

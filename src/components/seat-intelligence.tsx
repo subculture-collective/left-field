@@ -5,6 +5,7 @@ import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
+import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
 import { DistrictPrecincts } from "@/components/seat-precincts";
@@ -142,7 +143,7 @@ export function MemberRecord({ record }: { record: MemberRecordRow }) {
 }
 
 export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
-  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), voted = votesForSeat(seat);
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), endorsed = endorsedRaceFor(seat), voted = votesForSeat(seat);
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
@@ -231,6 +232,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">MONEY IN THE PRIMARY</p>
           <h2 id="money-title">What a primary here costs</h2>
           <PrimaryMoney seat={seat} memberId={bioguideId} />
+        </section>
+      )}
+
+      {endorsed && (
+        <section className="record-section" aria-labelledby="endorsed-title">
+          <p className="eyebrow">ENDORSEMENTS</p>
+          <h2 id="endorsed-title">Who backed whom in the {endorsed.year} Democratic primary</h2>
+          <PrimaryEndorsements seat={seat} race={endorsed} />
         </section>
       )}
 
