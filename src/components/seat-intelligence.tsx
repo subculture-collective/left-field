@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { Gap, generalWords, GeneralCell, PresidentCell, presidentWords, PrimaryCell } from "@/components/seat-cells";
-import { answersForSeat, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
+import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { seatQuerySearch } from "@/lib/seat-finder";
 import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
@@ -14,6 +14,8 @@ import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF, memberRecordFor, type Membe
 const percent = (value: number): string => `${value.toFixed(1)}%`;
 /** The fewest voters who would have had to pick the runner-up instead of the holder, or the other way round for a holder who lost. */
 export const votersToSwitch = (lead: number): number => Math.floor(Math.abs(lead) / 2) + 1;
+
+const REDRAWN = Object.values(HOUSE_LINES_CHANGED).join(", ").replace(/, (?=[^,]*$)/, " and ");
 
 function Contest({ title, contest, reason, extra }: { title: string; contest: SeatContest | null; reason: string | null; extra?: ReactNode }) {
   if (!contest) return <article><h3>{title}</h3><p className="seat-gap">{reason}</p></article>;
@@ -49,7 +51,7 @@ function Issues({ seat, answers }: { seat: SeatFacts; answers: readonly SeatAnsw
           </li>
         ))}
       </ul>
-      <p className="seat-note">Counted from the precincts’ own votes, so these are results, not a poll.{statewide ? "" : " The upright mark is the statewide share."}{seat.chamber === "house" ? " House districts are those used in 2024; Alabama, California, Florida, Louisiana, North Carolina, Ohio, Tennessee, Texas and Utah have redrawn theirs since." : ""}</p>
+      <p className="seat-note">Counted from the precincts’ own votes, so these are results, not a poll.{statewide ? "" : " The upright mark is the statewide share."}{seat.chamber === "house" ? ` House districts are those used in 2024; ${REDRAWN} have redrawn theirs since.` : ""}</p>
     </>
   );
 }
@@ -114,7 +116,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <h2 id="votes-title">What it took to win</h2>
         <div className="seat-contests">
           <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} />
-          <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general && seat.general.contested ? <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p> : undefined} />
+          <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general ? <>{seat.general.contested && <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p>}{seat.general.note && <p className="seat-gap">{seat.general.note}</p>}</> : undefined} />
           <article>
             <h3>President, 2024</h3>
             {president ? (
