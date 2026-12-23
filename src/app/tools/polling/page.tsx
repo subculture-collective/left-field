@@ -2,30 +2,54 @@ import type { Metadata } from "next";
 
 import { PollKit } from "@/components/polling/PollKit";
 import { Shell } from "@/components/presentational";
-import { lookupTargets, stateTargets } from "@/lib/polling/district-lookup";
+import { PrivatePage } from "@/components/private-page";
+import { ToolSeat } from "@/components/tool-seat";
+import { lookupSeat, lookupTargets, stateTargets } from "@/lib/polling/district-lookup";
+import { knownResults } from "@/lib/polling/known-results";
 import { parseDistrictQuery } from "@/lib/polling/targets";
+import { CHAMBER_NAMES } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata("/tools/polling", "Poll kit", "Plan, write, weight and report a district poll in your browser. Respondent data never leaves your computer.");
+/** Other pages are told only the site they were reached from. */
+export const metadata: Metadata = { ...pageMetadata("/tools/polling", "Poll kit", "Plan, write, weight and report a district poll in your browser. Respondent data never leaves your computer."), referrer: "origin" };
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
 export default async function PollingToolPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const query = parseDistrictQuery(await searchParams);
-  const { targets, notice } = lookupTargets(query);
-  const states = stateTargets().map((state) => state.targets);
+  const params = await searchParams, id = typeof params.seat === "string" ? params.seat : null;
+  const { seat, targets, notice } = id === null ? { seat: null, ...lookupTargets(parseDistrictQuery(params)) } : lookupSeat(id);
+  const states = stateTargets().map((state) => state.targets), known = seat ? knownResults(seat) : [];
   return (
     <Shell>
+      <PrivatePage />
       <main id="content" className="page poll-page">
-        <p className="eyebrow">TOOLS</p>
-        <h1>Poll kit</h1>
-        <p className="lede">Plan a district poll, write the questions, weight the responses to Census targets and write the methods statement. It runs in your browser. Respondent files are read on this page and are not sent anywhere or saved.</p>
+        <header className="tool-hero">
+          <p className="eyebrow">PLANNING TOOL</p>
+          <h1>Poll kit</h1>
+          <p className="lede">Plan a district poll, write the questions, weight the responses to Census targets and write the methods statement. It runs in your browser. Respondent files are read on this page and are not sent anywhere or saved.</p>
+        </header>
+        <ToolSeat seat={seat ? { ...seat, office: CHAMBER_NAMES[seat.chamber] } : null} missing={id !== null && !seat} start="Fill in a seat’s Census targets" help="Open the seat’s page and choose Plan a poll. You can also pick a state, or type targets by hand, under Weight and report." />
         <div className="disclosure poll-honest">
           <strong>What this does not do.</strong> It does not draw a sample, collect interviews or use a voter file. A margin shown here is the margin for a random sample of that size; a poll where people chose to take part, or where most people contacted did not respond, has no true margin of error.
         </div>
-        {notice ? <p className="notice" role="status">{notice}</p> : null}
-        {targets ? <p className="muted">Targets prefilled for {targets.label}.</p> : null}
-        <PollKit initial={targets} states={states} />
+        {notice && (id === null || seat) ? <p className="notice" role="status">{notice}</p> : null}
+        {targets ? <p className="muted">Targets filled in for {targets.label}, from the Census Bureau.</p> : null}
+        <PollKit key={targets?.key ?? "none"} initial={targets} states={states} />
+        {seat && (
+          <section className="poll-known" aria-labelledby="known-title">
+            <h2 id="known-title">Check your sample against real votes</h2>
+            <p>Voters in {seat.label} have already answered these. Ask one or two of them, then compare the weighted answer with the count. A gap much wider than the margin means the sample is missing people the weights cannot replace.</p>
+            {known.length === 0 ? <p className="seat-gap">Left Field retains no past result that can be placed in this district.</p> : (
+              <div className="table-wrap">
+                <table className="poll-known-table">
+                  <thead><tr><th scope="col">Question to ask</th><th scope="col">The count</th></tr></thead>
+                  <tbody>{known.map((row) => <tr key={row.id}><th scope="row">{row.ask}</th><td><strong>{row.result}</strong><small>{row.from}.</small></td></tr>)}</tbody>
+                </table>
+              </div>
+            )}
+            <p className="seat-note">Compare only people who say they voted. People tend to over-report voting, and to remember voting for the winner, so a gap of a few points is normal. Do not weight to these results unless you say so in the methods statement.</p>
+          </section>
+        )}
       </main>
     </Shell>
   );

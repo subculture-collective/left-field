@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FilingLine } from "@/components/filing-line";
+import { SeatFilingLine } from "@/components/filing-line";
 import { OutcomeLine } from "@/components/outcome-line";
 import { SeatIntelligence } from "@/components/seat-intelligence";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
@@ -13,7 +13,6 @@ import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { lacksPrimaryEvidence, measuredInputs, priorityStandings } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFactsFor, type SeatFacts } from "@/lib/seat-facts";
-import { filingFor } from "@/rapid-acquisition/filing-deadlines";
 
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -38,7 +37,7 @@ function UnscoredSeat({ seat }: { seat: SeatFacts }) {
           </div>
           <div className="unscored-why"><strong>Why there is no score</strong><p>{seat.unscoredReason}</p></div>
         </header>
-        {seat.nextElection !== null && <FilingLine filing={filingFor(seat.stateCode, seat.chamber, seat.nextElection)} />}
+        <SeatFilingLine seat={seat} />
         <SeatIntelligence seat={seat} />
       </main>
     </Shell>
@@ -102,7 +101,7 @@ export default async function PriorityBrief({ params }: Props) {
               <p className="outcome-line">This record is frozen on the member and district lines of the 119th Congress. The seat is next elected in {comingElectionYear(row)}.</p>
             )}
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
-            <FilingLine filing={filingFor(row.stateCode, row.chamber, row.nextElectionYear)} />
+            <SeatFilingLine seat={seat ?? { stateCode: row.stateCode, chamber: row.chamber, nextElection: row.nextElectionYear }} />
             <dl className="brief-facts">
               <dt>{row.chamber === "state_house" || row.chamber === "state_senate" ? "Own-race margin" : "2024 presidential margin"}</dt>
               <dd>{formatPartisanMargin(row.presidentialDemocraticMargin2024)}</dd>

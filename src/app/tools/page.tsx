@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+import { Shell } from "@/components/presentational";
+import { PrivateLink } from "@/components/private-page";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata("/tools", "Tools", "From an idea to a filed candidate: find a seat, read its votes, count the votes needed, plan a poll and know the filing day.");
+
+/** In the order a campaign meets them, which is why they are numbered. */
+const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; gives: readonly string[]; isPrivate?: true }>[] = [
+  { href: "/find", title: "Find a seat", what: "Search every seat in Congress, the governorships and the state legislatures by how the holder won, how the district voted and who lives there.", gives: ["Holders who won a primary with under 60%", "Seats nobody contested", "Any list as a spreadsheet"] },
+  { href: "/issues", title: "See what its voters decided", what: "Ballot questions on wages, housing, health care and abortion, counted in each district beside the vote for president.", gives: ["Issues that ran ahead of the party", "Republican seats where the left’s side won"] },
+  { href: "/tools/campaign-math", title: "Count the votes", what: "Start from the seat’s own turnout and work out the votes to win, the conversations and hours to find them, and the money to raise.", gives: ["A plan you can print or send as a link", "What changes if turnout or support is off"], isPrivate: true },
+  { href: "/tools/polling", title: "Ask the district", what: "Plan a poll one person can run, write the questions, weight the answers to the district’s Census figures and write the methods statement.", gives: ["A question checker for leading wording", "Themes and tone in open-ended answers", "Real votes to test the sample against"], isPrivate: true },
+  { href: "/calendar", title: "File on time", what: "The filing day and primary for every state’s 2027 and 2028 elections, with the rule behind each date.", gives: ["A calendar file for your phone"] },
+];
+
+export default function Tools() {
+  return (
+    <Shell>
+      <main id="content" className="page tools-page">
+        <header className="tool-hero">
+          <p className="eyebrow">TOOLS</p>
+          <h1>From a seat to a campaign</h1>
+          <p className="lede">Five free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+        </header>
+        <ol className="tool-steps">
+          {STEPS.map((step) => (
+            <li key={step.href}>
+              <div><h2>{step.isPrivate ? <PrivateLink href={step.href}>{step.title}</PrivateLink> : <Link href={step.href}>{step.title}</Link>}</h2><p>{step.what}</p></div>
+              <ul>{step.gives.map((item) => <li key={item}>{item}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+        <section className="finder-reading" aria-labelledby="tools-limits">
+          <h2 id="tools-limits">What they leave out</h2>
+          <ul>
+            <li>No voter files, no names of voters or donors, and no forecast of who will win.</li>
+            <li>The poll kit keeps your work in your browser. A campaign plan is kept in the page’s address, so anyone you send it to can read it. The site’s visit records are off on both pages.</li>
+            <li>A tool shows where its numbers come from and marks the ones that are guesses. Replace the guesses with your own.</li>
+          </ul>
+          <p>Want someone to do this for a seat with you? <Link href="/about#paid-research">Who can pay for research</Link>.</p>
+        </section>
+      </main>
+    </Shell>
+  );
+}

@@ -41,7 +41,7 @@ export function PollKit({ initial, states }: { initial: TargetSet | null; states
   const subgroups = useMemo<SubgroupShares[]>(() => w.setups.flatMap((setup) => {
     const total = setup.categories.reduce((sum, category) => sum + (setup.targetPercent[category.id] ?? NaN), 0);
     if (!Number.isFinite(total) || total <= 0) return [];
-    return [{ label: setup.label, rows: setup.categories.map((category) => ({ label: category.label, share: ((setup.targetPercent[category.id] as number) / total) })) }];
+    return [{ label: setup.label, rows: setup.categories.map((category) => ({ label: category.label, share: ((setup.targetPercent[category.id] as number) / total) * 100 })) }];
   }), [w.setups]);
 
   const analysis = w.analysis;

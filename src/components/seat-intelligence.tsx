@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
+import { PrivateLink } from "@/components/private-page";
 import { Gap, generalWords, GeneralCell, PresidentCell, presidentWords, PrimaryCell } from "@/components/seat-cells";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { seatQuerySearch } from "@/lib/seat-finder";
@@ -172,8 +173,8 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
       )}
 
       <nav className="seat-next" aria-label="Work with this seat">
-        <Link prefetch={false} className="button" href={`/tools/campaign-math?${seatQuery}`}>Plan the votes needed</Link>
-        <Link prefetch={false} className="button" href={`/tools/polling?${seatQuery}`}>Plan a poll here</Link>
+        <PrivateLink className="button" href={`/tools/campaign-math?${seatQuery}`}>Plan the votes needed</PrivateLink>
+        <PrivateLink className="button" href={`/tools/polling?${seatQuery}`}>Plan a poll here</PrivateLink>
         <Link prefetch={false} className="button" href={`/find${seatQuerySearch({ state: seat.stateCode, chamber: seat.chamber })}`}>All {seat.stateCode} seats of this office</Link>
       </nav>
     </>

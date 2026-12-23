@@ -1,4 +1,5 @@
 import { districtProfileFor, readDistrictProfiles, stateProfileFor, type DistrictProfiles } from "@/rapid-acquisition/district-profiles";
+import { profileForSeat, seatFactsFor, type SeatFacts } from "@/lib/seat-facts";
 import { districtKey } from "@/rapid-acquisition/state-legislative-roster";
 
 import { buildTargets, type DistrictQuery, type ProfileForTargets, type TargetSet } from "./targets";
@@ -38,6 +39,15 @@ export function lookupTargets(query: DistrictQuery, read: () => DistrictProfiles
   return profile
     ? { targets: buildTargets(profile as ProfileForTargets, "state-seat", profile.name, `seat:${query.stateCode}:${query.chamber}:${query.district}`), notice: null }
     : { targets: null, notice: `No ${query.stateCode} ${CHAMBER_WORD[query.chamber]} district "${query.district}" in the Census package. Check the number or name, or enter targets by hand.` };
+}
+
+/** A seat's page links here with its id. The people come from the same Census package. */
+export function lookupSeat(id: string): Lookup & { readonly seat: SeatFacts | null } {
+  const seat = seatFactsFor(id);
+  if (!seat) return { seat: null, targets: null, notice: "No seat has that address. Search for it on Find a seat, or enter targets by hand." };
+  const profile = profileForSeat(seat);
+  if (!profile) return { seat, targets: null, notice: `${seat.peopleReason ?? "The Census package has no figures for this district."} Enter targets by hand.` };
+  return { seat, targets: buildTargets(profile as ProfileForTargets, profile.level === "state" ? "state" : seat.chamber === "house" ? "house" : "state-seat", seat.label, `seat:${seat.id}`), notice: null };
 }
 
 export interface StateTargets {

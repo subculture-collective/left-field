@@ -8,6 +8,7 @@ import { Field, Missing, Results, Table, show } from "./parts";
 
 export interface SubgroupShares {
   readonly label: string;
+  /** `share` is a percentage, 0 to 100. */
   readonly rows: readonly { readonly label: string; readonly share: number }[];
 }
 

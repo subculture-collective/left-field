@@ -105,6 +105,15 @@ export default async function Priorities({ searchParams }: Props) {
           </div>
         </header>
 
+        <nav className="start-here" aria-label="Work on a seat">
+          <ul>
+            <li><Link prefetch={false} href="/find">Find a seat</Link><p>By how the holder won, how it voted and who lives there</p></li>
+            <li><Link prefetch={false} href="/issues">See what voters decided</Link><p>Ballot questions counted in every district</p></li>
+            <li><Link prefetch={false} href="/tools">Plan a campaign</Link><p>Votes needed, hours, money and a poll</p></li>
+            <li><Link prefetch={false} href="/calendar">Check the filing day</Link><p>Every state’s 2027 and 2028 deadlines</p></li>
+          </ul>
+        </nav>
+
         <form className="priority-filters" method="get">
           <label>
             Search

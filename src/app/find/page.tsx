@@ -5,7 +5,7 @@ import { Shell, fmtCount } from "@/components/presentational";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { paginate } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFacts } from "@/lib/seat-facts";
-import { findSeats, GENERAL_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, SHARE_STEPS, SORT_CHOICES, SUPPORT_STEPS } from "@/lib/seat-finder";
+import { findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, SHARE_STEPS, SORT_CHOICES, SUPPORT_STEPS } from "@/lib/seat-finder";
 import { pageMetadata } from "@/lib/seo";
 import { electionHeld } from "@/lib/election-years";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
@@ -16,6 +16,8 @@ export const metadata: Metadata = pageMetadata("/find", "Find a seat", "Every U.
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const options = (choices: Readonly<Record<string, string | Readonly<{ label: string }>>>) =>
   Object.entries(choices).map(([value, choice]) => <option key={value} value={value}>{typeof choice === "string" ? choice : choice.label}</option>);
+
+const questions = Object.fromEntries(Object.entries(ISSUE_CHOICES).filter(([key]) => !(key in QUESTION_TOPICS)));
 
 export default async function FindSeat({ searchParams }: Props) {
   const params = await searchParams, seats = seatFacts(), query = parseSeatQuery(params), found = findSeats(seats, query);
@@ -65,7 +67,7 @@ export default async function FindSeat({ searchParams }: Props) {
           <details className="wide" open={extras}>
             <summary>Issues, people and score</summary>
             <div>
-              <label>Voted on<select name="issue" defaultValue={query.issue}><option value="">Any issue</option>{options(QUESTION_TOPICS)}</select></label>
+              <label>Voted on<select name="issue" defaultValue={query.issue}><option value="">Any issue</option>{options(QUESTION_TOPICS)}<optgroup label="One question">{options(questions)}</optgroup></select></label>
               <label>With at least<select name="support" defaultValue={query.support ?? ""}><option value="">Any share</option>{SUPPORT_STEPS.map((step) => <option key={step} value={step}>{step}% on the left’s side</option>)}</select></label>
               <label>Who lives there<select name="people" defaultValue={query.people}><option value="">Anyone</option>{options(PEOPLE_CHOICES)}</select></label>
               <label>At least<select name="share" defaultValue={query.share ?? ""}><option value="">Any share</option>{SHARE_STEPS.map((step) => <option key={step} value={step}>{step}%</option>)}</select></label>
@@ -83,7 +85,7 @@ export default async function FindSeat({ searchParams }: Props) {
           {/* A download must not be fetched ahead of the click, so this is a plain link. */}
           {found.length > 0 && <a className="button" href={`/find/seats.csv${search}`} download>Download as CSV</a>}
         </div>
-        {query.issue && <p className="finder-note">Only districts whose own precincts voted on {QUESTION_TOPICS[query.issue].toLocaleLowerCase("en-US")} are listed. Questions differ between states, so compare a district with its statewide result before comparing two states.</p>}
+        {query.issue && <p className="finder-note">Only districts whose own precincts voted on {query.issue in questions ? `${questions[query.issue]},` : ISSUE_CHOICES[query.issue]!.toLocaleLowerCase("en-US")} are listed. <Link prefetch={false} href="/issues">Every question and its result</Link>. Questions differ between states, so compare a district with its statewide result before comparing two states.</p>}
 
         {found.length > 0 ? (
           <>
@@ -92,7 +94,7 @@ export default async function FindSeat({ searchParams }: Props) {
                 <thead>
                   <tr>
                     <th scope="col">Seat</th><th scope="col">Last primary</th><th scope="col">Last general</th><th scope="col">President, 2024</th>
-                    {query.issue && <th scope="col">{QUESTION_TOPICS[query.issue]}</th>}
+                    {query.issue && <th scope="col">{ISSUE_CHOICES[query.issue]}</th>}
                     {query.people && <th scope="col">{PEOPLE_CHOICES[query.people]}</th>}
                     <th scope="col">Next</th><th scope="col">Priority</th>
                   </tr>

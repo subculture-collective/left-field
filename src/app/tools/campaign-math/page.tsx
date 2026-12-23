@@ -3,13 +3,16 @@ import Link from "next/link";
 
 import { CampaignPlanner } from "@/components/campaign-planner";
 import { Shell } from "@/components/presentational";
+import { PrivatePage } from "@/components/private-page";
+import { ToolSeat } from "@/components/tool-seat";
 import { candidateCounts, defaultCandidates, parseOverrides, type Race } from "@/lib/campaign-math";
 import { planSeat, targetShares } from "@/lib/planning-norms";
 import { seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/tools/campaign-math", "Campaign math", "How many votes a seat takes to win, how many a campaign has to find, and the conversations, volunteer hours and money that takes. Starts from the seat's own results.");
+/** The address can hold a plan, so other pages are told only the site they were reached from. */
+export const metadata: Metadata = { ...pageMetadata("/tools/campaign-math", "Campaign math", "How many votes a seat takes to win, how many a campaign has to find, and the conversations, volunteer hours and money that takes. Starts from the seat's own results."), referrer: "origin" };
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -18,22 +21,14 @@ export default async function CampaignMath({ searchParams }: Props) {
   const race: Race = params.race === "primary" || params.race === "general" ? params.race : seat?.race ?? "primary", asked = Number(params.candidates), candidates = candidateCounts(seat).includes(asked) ? asked : defaultCandidates(seat);
   return (
     <Shell>
+      <PrivatePage />
       <main id="content" className="page planner-page">
         <header className="tool-hero">
           <p className="eyebrow">PLANNING TOOL</p>
           <h1>Campaign math</h1>
           <p className="lede">How many votes a seat takes, how many you still have to find, and the hours and money that takes. Change any number. The page’s address keeps your changes, so you can save it or send it.</p>
         </header>
-        {seat ? (
-          <p className="tool-seat"><Link href={`/priorities/${seat.id}`}><strong>{seat.label}</strong></Link> <span>{seat.office}, held by {seat.holder}{seat.party === "Other" ? "" : ` (${seat.party === "Democratic" ? "D" : "R"})`}{seat.nextElection ? `. Next elected in ${seat.nextElection}` : ""}.</span> <Link href="/find">Plan a different seat</Link></p>
-        ) : (
-          <form className="tool-start" action="/find">
-            {id && <p className="plan-warning">No seat has that address. Search for it instead.</p>}
-            <label htmlFor="start-seat">Start from a seat’s own results</label>
-            <span><input id="start-seat" name="q" placeholder="Name, state or district" /><button className="button">Find it</button></span>
-            <small>Open the seat’s page and choose Plan a campaign. You can also fill in the numbers below by hand.</small>
-          </form>
-        )}
+        <ToolSeat seat={seat} missing={id !== null && !seat} start="Start from a seat’s own results" help="Open the seat’s page and choose Plan a campaign. You can also fill in the numbers below by hand." />
         {/* A new seat starts a new plan instead of keeping the last one's numbers. */}
         <CampaignPlanner key={seat?.id ?? "none"} seat={seat} targets={targetShares()} initial={{ race, candidates, overrides: parseOverrides(params) }} />
         <section className="finder-reading" aria-labelledby="plan-sources">

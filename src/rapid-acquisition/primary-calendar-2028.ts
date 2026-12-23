@@ -297,7 +297,7 @@ interface Entry {
   readonly stateName: string;
   readonly primary: CalendarDate;
   readonly deadline: Computed | CalendarDate;
-  readonly legislature?: Computed;
+  readonly legislature?: Computed | CalendarDate;
   readonly runoff?: Computed | CalendarDate;
   readonly presidentialPrimary?: Read;
   readonly notes?: readonly Read[];
@@ -768,8 +768,8 @@ const ENTRIES: readonly Entry[] = [
     presidentialPrimary: note("Massachusetts holds its presidential primary separately and earlier (March 5 in 2024).", fec24("Massachusetts 3/05")),
     notes: [
       note("The certified papers are then due with the Secretary of the Commonwealth on the first Tuesday in June (June 6, 2028).", on("ma-gl-c53-s48-html", "shall be filed on or before the first Tuesday in June of the year in which a state election is to be held")),
-      note("State legislative candidates file earlier: the law says the last Tuesday in May, with registrars 28 days before that (May 2, 2028). That rule has not been checked against a date the state used.", on("ma-gl-c53-s48-html", "on or before the last Tuesday in May")),
     ],
+    legislature: none("untested_rule", "The law says the last Tuesday in May, with papers at the local registrars 28 days before that (May 2, 2028). That rule has not been checked against a date the state used.", on("ma-gl-c53-s48-html", "on or before the last Tuesday in May")),
   },
   {
     stateCode: "MN", stateName: "Minnesota",

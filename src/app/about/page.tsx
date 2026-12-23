@@ -134,7 +134,8 @@ export default function About() {
               approximate location, browser and device, clicks,
               copied text, and page speed and errors. It records visits even
               when a browser sends Do Not Track or Global Privacy Control, but
-              nothing on the address lookup and corrections pages.
+              nothing on the address lookup, corrections, campaign math and poll
+              kit pages.
             </dd>
             <dt>Address lookup</dt>
             <dd>

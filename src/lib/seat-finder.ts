@@ -1,4 +1,4 @@
-import { QUESTION_TOPICS, type QuestionTopic } from "@/rapid-acquisition/ballot-questions";
+import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 
 import type { PriorityChamber } from "./house-priority-index";
 import { answersForSeat, CHAMBER_NAMES, type SeatAnswer, type SeatContest, type SeatFacts, type SeatPeople } from "./seat-facts";
@@ -84,6 +84,9 @@ export const SORT_CHOICES: Readonly<Record<SortKey, string>> = {
   issue: "Support on the chosen issue", people: "Share of the chosen group", name: "State and district",
 };
 
+/** Every topic, then every question by itself. */
+export const ISSUE_CHOICES: Readonly<Record<string, string>> = { ...QUESTION_TOPICS, ...Object.fromEntries(BALLOT_QUESTIONS.map((question) => [question.id, `${question.stateCode} ${question.year}, ${question.name}`])) };
+
 export interface SeatQuery {
   readonly q: string;
   readonly state: string;
@@ -93,7 +96,8 @@ export interface SeatQuery {
   readonly primary: string;
   readonly general: string;
   readonly president: string;
-  readonly issue: QuestionTopic | "";
+  /** A topic, or one question's id. */
+  readonly issue: string;
   readonly support: number | null;
   readonly people: PeopleKey | "";
   readonly share: number | null;
@@ -108,7 +112,7 @@ export function parseSeatQuery(params: Params): SeatQuery {
   const text = (key: string): string => { const value = params[key]; return typeof value === "string" ? value.trim() : ""; };
   const one = <T extends string>(key: string, choices: Readonly<Record<T, unknown>>): T | "" => { const value = text(key); return Object.prototype.hasOwnProperty.call(choices, value) ? value as T : ""; };
   const step = (key: string, steps: readonly number[]): number | null => steps.find((value) => String(value) === text(key)) ?? null;
-  const issue = one("issue", QUESTION_TOPICS), people = one("people", PEOPLE_CHOICES), sort = one("sort", SORT_CHOICES) || "rank";
+  const issue = one("issue", ISSUE_CHOICES), people = one("people", PEOPLE_CHOICES), sort = one("sort", SORT_CHOICES) || "rank";
   return {
     q: text("q").slice(0, 80), state: /^[A-Z]{2}$/.test(text("state")) ? text("state") : "", chamber: one("chamber", CHAMBER_NAMES), party: one("party", PARTY_CHOICES), next: /^20\d\d$/.test(text("next")) ? text("next") : "",
     primary: one("primary", PRIMARY_CHOICES), general: one("general", GENERAL_CHOICES), president: one("president", PRESIDENT_CHOICES), scored: one("scored", SCORED_CHOICES),
@@ -145,7 +149,7 @@ export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answers
     (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
     pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))
-    .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter((answer) => answer.question.topic === query.issue)) : null }))
+    .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null }))
     .filter(({ answer }) => !query.issue || (answer !== null && answer.share >= (query.support ?? 0)));
   const value = ({ seat, answer }: FoundSeat): number | null =>
     query.sort === "name" ? 0 : query.sort === "issue" ? (answer ? -answer.share : null) : query.sort === "people" ? (query.people && seat.people?.[query.people] != null ? -seat.people[query.people]! : null) : SORT_KEYS[query.sort].value(seat);

@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { publicOrigin } from "@/lib/seo";
-import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import { seatFacts } from "@/lib/seat-facts";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const repository = getDefaultPriorityRepository();
-  const routes = ["/", "/about", "/browse", "/corrections", "/map", "/methodology", "/outcomes", "/sources"];
-  const briefs = repository.getBriefs().map(row => `/priorities/${encodeURIComponent(row.seatCycleId)}`);
+  const routes = ["/", "/about", "/browse", "/calendar", "/corrections", "/find", "/issues", "/map", "/methodology", "/outcomes", "/sources", "/tools", "/tools/campaign-math", "/tools/polling"];
+  const briefs = seatFacts().map(seat => `/priorities/${encodeURIComponent(seat.id)}`);
   return [...new Set([...routes, ...briefs])].map(path => ({ url: new URL(path, publicOrigin).href }));
 }
