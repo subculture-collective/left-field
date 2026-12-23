@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
-const profilePath = process.env.E2E_MAP_PROFILE_PATH;
+const seatId = "seat_house_co_01_current";
 
 function watchPrivateCollection(page: Page) {
   const requests: string[] = [];
@@ -31,13 +31,12 @@ test("default correction status is dark: no controls, collection API, or form ch
 });
 
 test("a seat record gives the contact address while collection is dark", async ({ page }) => {
-  test.skip(!profilePath, "E2E_MAP_PROFILE_PATH fixture is not available");
   const traffic = watchPrivateCollection(page);
-  await navigate(page, profilePath!);
+  await navigate(page, `/priorities/${seatId}`);
   await expect(page.getByRole("link", { name: "Submit a correction" })).toHaveCount(0);
-  const mail = page.locator(".correction-callout").getByRole("link", { name: "info@subcult.tv" });
+  const mail = page.locator("main").getByRole("link", { name: "info@subcult.tv" });
   const href = await mail.getAttribute("href");
-  expect(decodeURIComponent(href!)).toContain(`(${profilePath!.split("/").pop()})`);
+  expect(decodeURIComponent(href!)).toContain(`(${seatId})`);
   expect(href).toMatch(/^mailto:info@subcult\.tv\?subject=/);
   expect(traffic.requests).toEqual([]);
   expect(traffic.formChunks).toEqual([]);
