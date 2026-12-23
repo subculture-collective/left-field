@@ -113,6 +113,15 @@ export function tally(rows: readonly PlacedElection[], most = 5): UnionTally {
   };
 }
 
+let byPlace: Map<string, PlacedElection[]> | undefined;
+function electionsIn(code: string): readonly PlacedElection[] | undefined {
+  if (!byPlace) {
+    byPlace = new Map();
+    for (const row of unionElections()) if (row.place) { const rows = byPlace.get(row.place.code); if (rows) rows.push(row); else byPlace.set(row.place.code, [row]); }
+  }
+  return byPlace.get(code);
+}
+
 /** A place counts as wholly in a district when at most this percent of its people live outside. */
 const SLIVER = 5;
 export interface SharedPlace { readonly area: Area; /** Percent of the place's people who live in the district. */ readonly ofArea: number; readonly tally: UnionTally }
@@ -121,11 +130,9 @@ export function unionsFor(seat: SeatFacts, most = 5): DistrictUnions | null {
   if (coversState(seat)) return { inside: tally(unionElections().filter(({ stateCode }) => stateCode === seat.stateCode), most), shared: [], statewide: true };
   const places = placesOf(seat);
   if (!places) return null;
-  const byPlace = new Map<string, PlacedElection[]>();
-  for (const row of unionElections()) if (row.place && row.stateCode === seat.stateCode) byPlace.set(row.place.code, [...(byPlace.get(row.place.code) ?? []), row]);
   const inside: PlacedElection[] = [], shared: SharedPlace[] = [];
   for (const { area, ofArea, ofDistrict } of [...places.communities, ...places.counties]) {
-    const rows = byPlace.get(area.code);
+    const rows = electionsIn(area.code);
     if (!rows) continue;
     if (ofArea >= 100 - SLIVER) inside.push(...rows);
     else if (ofArea >= 1 || ofDistrict >= 1) shared.push({ area, ofArea, tally: tally(rows, most) });
