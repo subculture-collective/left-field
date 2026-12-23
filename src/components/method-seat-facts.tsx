@@ -1,0 +1,63 @@
+import Link from "next/link";
+
+import { fmtCount, fmtDate } from "@/components/presentational";
+import { PrivateLink } from "@/components/private-page";
+import { targetShares } from "@/lib/planning-norms";
+import { readDistrictQuestionVotes } from "@/rapid-acquisition/district-question-votes";
+import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF } from "@/rapid-acquisition/member-records";
+import { readStateDistrictPresidential2024, type StateDistrictPresidential2024 } from "@/rapid-acquisition/state-district-presidential-2024";
+
+/** The methods behind the facts and tools that are not part of the score. */
+const load = () => { const lock = readSourceLock(), { summary, houseCheck, officialCheck, methodology } = readStateDistrictPresidential2024(process.cwd(), lock); return { summary, houseCheck, officialCheck, methodology, questions: readDistrictQuestionVotes(process.cwd(), lock).summary }; };
+let facts: ReturnType<typeof load> | undefined;
+const percent = (share: number): string => `${Math.round(share * 100)}%`;
+const check = ([measured]: StateDistrictPresidential2024["houseCheck"]): string => `${measured!.meanAbsoluteError.toFixed(2)} points on average, and within ${measured!.ninetyFifthPercentile.toFixed(2)} in 95% of them`;
+
+export function MethodSeatFacts() {
+  const { summary, houseCheck, officialCheck, methodology, questions } = (facts ??= load()), party = targetShares().filter((row) => row.advance === 1);
+  return (
+    <>
+      <section className="record-section" id="district-votes">
+        <div className="section-heading-pair"><div><p className="eyebrow">VOTES IN A DISTRICT</p><h2>How a statewide vote is placed in a legislative district</h2></div><p>No open file gives the 2024 presidential vote for every state-legislative district. Left Field takes a state’s own count where ten states publish one, and works out the rest from precinct returns.</p></div>
+        <div className="method-grid">
+          <article><h3>Whole precincts</h3><p>Each precinct’s ballots also show which legislative race its voters were given. If they all had the same race, the precinct’s whole presidential vote goes to that district.</p></article>
+          <article><h3>Shared precincts</h3><p>Where a precinct is split between districts, Harris’s votes follow the Democratic votes for the legislature and Trump’s follow the Republican ones. Where a party did not run in every part, votes follow the total.</p></article>
+        </div>
+        <ul>
+          <li>{fmtCount(summary.districts)} districts: {fmtCount(summary.official)} from the state’s own count, {fmtCount(summary.measured)} measured, {fmtCount(summary.estimates)} estimates and {fmtCount(summary.withheld)} without a figure.</li>
+          <li>A district is “measured” when at most {percent(methodology.measuredSplitShareAtMost)} of its vote came from shared precincts, and an “estimate” up to {percent(methodology.estimateSplitShareAtMost)}. Above that no figure is published, and the seat’s page says why.</li>
+          <li>The same steps run on U.S. House districts, where the answer is known, miss it by {check(houseCheck)}. Against the ten states’ own counts they miss by {check(officialCheck)}.</li>
+          <li>These votes are shown on seat pages and in the finder. They do not change a state-legislative score, which still uses the seat’s own last general election.</li>
+        </ul>
+        <h3>Ballot questions</h3>
+        <p>{fmtCount(questions.questions)} statewide questions from 2022 and 2024 in {questions.states} states are placed the same way, in {fmtCount(questions.stateDistricts)} legislative and {fmtCount(questions.houseDistricts)} U.S. House districts. A question is used only when its precincts add up to the state’s published result. Left Field chose the questions and which answer counts as the left’s. <Link prefetch={false} href="/issues">All of them, with that choice shown</Link>.</p>
+      </section>
+
+      <section className="record-section" id="people-and-records">
+        <div className="section-heading-pair"><div><p className="eyebrow">PEOPLE AND RECORDS</p><h2>Who lives there, and what the member signed</h2></div><p>Neither is part of the score.</p></div>
+        <ul>
+          <li>People come from the Census Bureau’s American Community Survey for 2020 to 2024, for the district as a whole. They are survey estimates of residents, not of voters. Left Field does not describe or list individual voters.</li>
+          <li>“Seats like this one” ranks seats of the same office by how close they are on the presidential vote, renters, college graduates, household income, adults under 30, and Black, Hispanic and Asian residents. It says nothing about politics beyond those figures.</li>
+          <li>A member’s record covers {MEMBER_RECORD_ISSUES.length} issues chosen by Left Field, read from Congress’s own bill records on {fmtDate(MEMBER_RECORDS_AS_OF)}. Not signing a bill is not the same as opposing it.</li>
+        </ul>
+      </section>
+
+      <section className="record-section" id="planning">
+        <div className="section-heading-pair"><div><p className="eyebrow">PLANNING TOOLS</p><h2>Where the starting numbers come from</h2></div><p>The <PrivateLink href="/tools/campaign-math">campaign math</PrivateLink> page starts from retained results where it can and marks everything else as a guess.</p></div>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Primaries by number of candidates. Scroll horizontally to view all columns."><table>
+          <caption>Democratic primaries for one nominee in 2026, by number of candidates on the ballot</caption>
+          <thead><tr><th scope="col">Candidates</th><th scope="col">Primaries</th><th scope="col">Share to aim for</th><th scope="col">Median winner</th></tr></thead>
+          <tbody>{party.map((row) => <tr key={row.candidates}><th scope="row">{row.candidates === 6 ? "6 or more" : row.candidates}</th><td>{fmtCount(row.contests)}</td><td>{row.share.toFixed(1)}%</td><td>{row.medianLast.toFixed(1)}%</td></tr>)}</tbody>
+        </table></div>
+        <ul>
+          <li><strong>Share to aim for.</strong> In nine of ten of these primaries, second place finished below this share. Reaching it would have won most of them. It is not a chance of winning. In a state with runoffs the page shows the share that avoids one as well.</li>
+          <li><strong>A typical contested primary.</strong> The votes cast in the state’s contested Democratic primaries for the same office, as a share of the Democratic votes in the same districts in 2024. The median is used, from at least five contests in the state or else from the whole country.</li>
+          <li><strong>Everything else.</strong> Contact rates, support rates and prices are not measured. They are there so the page is not empty.</li>
+        </ul>
+        <h3 id="polling">Polls</h3>
+        <p>The <PrivateLink href="/tools/polling">poll kit</PrivateLink> weights answers with raking: it adjusts each person’s weight until the sample matches the district’s Census figures for sex, age, education, and race and ethnicity together. Its margin of error includes the loss from weighting. No margin covers a sample that misses the kind of people who do not answer polls, which is why the page asks you to compare the result with votes already counted. The tone of open-ended answers comes from a word list and is a way to sort them, not a measurement.</p>
+      </section>
+    </>
+  );
+}

@@ -91,8 +91,9 @@ also needs the packages in `requirements-ca-primary-extraction.txt`.
 
 - Submitted addresses are intended for transient district resolution and must
   not be retained.
-- Individual voter files, inferred ideology, and demographic targeting are out
-  of scope.
+- Individual voter files, inferred beliefs, and individual donor lookup are out
+  of scope. District-level facts are in scope and never feed the score; see the
+  [scope decision](docs/decisions/2026-12-23-seat-intelligence-scope.md).
 - Material published facts require sources, retrieval context, and an explicit
   review state.
 - Synthetic fixtures, proposals, reviewer decisions, and published outputs are

@@ -48,12 +48,19 @@ export default function About() {
         <section className="record-section">
           <h2>What it is</h2>
           <p>
-            A research index of seats in Congress, governorships, and state
-            legislatures. Each seat is scored from public election, geography,
-            and campaign-finance records, and every score shows the inputs
-            behind it. Start with the <Link href="/">Priority Index</Link>, or{" "}
-            <Link prefetch={false} href="/browse">browse the factual seat records</Link>{" "}
-            for the House and Senate.
+            Research on seats in Congress, governorships, and state
+            legislatures. The <Link href="/">Priority index</Link> scores each
+            seat from public election, geography, and campaign-finance records,
+            and every score shows the inputs behind it.
+          </p>
+          <p>
+            Each seat also has a page with its past votes, the people who live
+            there, how it voted on ballot questions, and its filing deadline.{" "}
+            <Link href="/find">Find a seat</Link> filters every seat by those
+            facts, <Link href="/issues">Issues</Link> compares ballot questions
+            with the vote for president, and the{" "}
+            <Link href="/tools">planning tools</Link> work out votes to win, a
+            budget, and a poll. None of those facts changes a score.
           </p>
         </section>
 
@@ -134,7 +141,8 @@ export default function About() {
               approximate location, browser and device, clicks,
               copied text, and page speed and errors. It records visits even
               when a browser sends Do Not Track or Global Privacy Control, but
-              nothing on the address lookup and corrections pages.
+              nothing on the address lookup, corrections, campaign math and poll
+              kit pages.
             </dd>
             <dt>Address lookup</dt>
             <dd>

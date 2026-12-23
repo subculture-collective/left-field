@@ -6,6 +6,15 @@ Left Field is a public, evidence-based tool for exploring U.S. House and Senate 
 
 The MVP is nationwide and federal-only. It supports research about where credible primary or general-election contests may be feasible, but it does not profile individual voters, recommend persuasion targets, or infer political beliefs from an address or demographic characteristics.
 
+### Scope since December 2026
+
+The product now covers governorships and state legislatures as well as Congress, and it has two parts:
+
+1. The **Priority index**, a versioned research ranking (section 5).
+2. **Seat facts and planning tools**: past votes by district, ballot question results, Census profiles, member records, filing deadlines, a seat finder, a campaign math planner and a poll kit.
+
+Seat facts are never inputs to the score. The finder may filter, sort and export seats by them, which earlier versions of this document did not allow. [The decision record](docs/decisions/2026-12-23-seat-intelligence-scope.md) gives the reasons and what stays excluded. Where an MVP section below says otherwise, that record applies.
+
 ## 2. Goal
 
 Make fragmented public information about federal seats legible, comparable, reproducible, and easy to verify.
@@ -47,7 +56,7 @@ Make fragmented public information about federal seats legible, comparable, repr
 - State, county, municipal, school-board, judicial, party, or other local offices.
 - Voter files, consumer data, device data, inferred ideology, turnout propensity, persuasion scores, or individualized recommendations.
 - Retention of submitted addresses or precise coordinates.
-- Demographic, age, ethnicity, religion, education, or issue-position inputs in the opportunity score, ranking cohorts, or ranked exports.
+- Demographic, age, ethnicity, religion, education, or issue-position inputs in the opportunity score or its cohorts.
 - Unsupported labels for an incumbent's beliefs or identity.
 - Candidate recruitment, campaign contact lists, canvassing, fundraising solicitation, or ad targeting.
 - Predictions presented as probabilities of winning.
@@ -74,7 +83,7 @@ The list supports:
 - A compact score explanation appears only post-MVP, when opportunity scores are released.
 - Clear distinction between `unknown`, `not applicable`, and zero.
 
-Demographics are profile and side-by-side comparison fields only. They cannot filter, order, subset, or export a ranked seat list. Issue evidence is available only after its post-MVP editorial release and is not a ranking input.
+District-level demographics and ballot question results can filter, sort and export seats in the finder. They are never inputs to the score, and a filter never changes a score or a rank. Issue evidence about officeholders is available only after its post-MVP editorial release and is not a ranking input.
 
 ### C. Seat profile
 
@@ -231,7 +240,7 @@ The public factual-profile MVP is acceptable when:
 1. 100% of the defined current federal seat universe has canonical identity records and boundary-version identifiers; observation coverage is reported separately. The universe and as-of date explicitly identify voting House seats, delegates/resident commissioner, regular Senate classes, vacancies, and special-election seats.
 2. A valid address resolves without persistence to the correct current federal seats, with ambiguity handled explicitly.
 3. Every displayed metric includes source, as-of date, geography vintage, and methodology status.
-4. Demographics cannot filter, order, subset, or export ranked lists.
+4. Demographics and issue results are not inputs to any score, and filtering by them changes no score or rank.
 5. Modeled election results are visibly distinct from certified results, and unavailable states are labeled `unavailable—not defensibly modeled`.
 6. FEC figures identify reporting cutoff and included committees.
 7. Automated tests catch duplicate seat identities, incompatible geography vintages, and broken provenance.
@@ -249,7 +258,7 @@ Post-MVP rankings add acceptance criteria requiring complete component dictionar
 - Data-release freshness relative to source publication.
 - User ability to explain a ranking from visible components in usability testing.
 
-Do not optimize for campaign conversion, persuasion, voter contact, or demographic targeting.
+Do not optimize for campaign conversion, persuasion, or voter contact.
 
 ## 11. Delivery phases
 

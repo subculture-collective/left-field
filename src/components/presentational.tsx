@@ -136,20 +136,23 @@ export function Shell({
           <Link prefetch={false} href="/">
             Priority index
           </Link>
+          <Link prefetch={false} href="/find">
+            Find a seat
+          </Link>
           <Link prefetch={false} href="/map">
             Map
           </Link>
-          <Link prefetch={false} href="/browse">
-            Browse
+          <Link prefetch={false} href="/issues">
+            Issues
           </Link>
-          <Link prefetch={false} href="/sources">
-            Sources
+          <Link prefetch={false} href="/tools">
+            Tools
+          </Link>
+          <Link prefetch={false} href="/calendar">
+            Calendar
           </Link>
           <Link prefetch={false} href="/methodology">
             Method
-          </Link>
-          <Link prefetch={false} href="/outcomes">
-            2026 outcomes
           </Link>
         </nav>
       </header>
@@ -170,6 +173,9 @@ export function Shell({
           </Link>
           <Link prefetch={false} href="/sources">
             Source ledger
+          </Link>
+          <Link prefetch={false} href="/browse">
+            Browse records
           </Link>
           <Link prefetch={false} href="/outcomes">
             2026 outcomes
@@ -229,8 +235,8 @@ export function RouteState({
           <Link prefetch={false} className="button" href="/">
             Open the Priority Index
           </Link>
-          <Link prefetch={false} className="button" href="/browse">
-            Browse seat records
+          <Link prefetch={false} className="button" href="/find">
+            Find a seat
           </Link>
         </div>
       </main>

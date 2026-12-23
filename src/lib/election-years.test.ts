@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { comingElectionYear, contestedClause, electionHeld } from "./election-years";
+import { comingElectionYear, contestedClause, electionHeld, nextRegularElectionYear } from "./election-years";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 
 const now = new Date("2026-12-22T00:00:00Z");
@@ -25,5 +25,43 @@ describe("election years", () => {
     expect(contestedClause("seat", 2028, true, now)).toBe("the seat is next regularly contested in 2028");
     const stale = getDefaultPriorityRepository().getBriefs().filter((row) => /next (regularly )?contested in 2026/.test(`${row.personSummary} ${row.districtSummary} ${row.scoreSummary}`));
     expect(stale.map((row) => row.seatCycleId)).toEqual([]);
+  });
+
+  describe("nextRegularElectionYear", () => {
+    const next = (chamber: Parameters<typeof nextRegularElectionYear>[0]["chamber"], nextElectionYear: number, stateCode: string) =>
+      nextRegularElectionYear({ chamber, nextElectionYear, stateCode }, now);
+
+    it("gives the year itself while that election is still to come", () => {
+      expect(next("senate", 2028, "AZ")).toBe(2028);
+      expect(next("governor", 2027, "KY")).toBe(2027);
+      expect(next("house", 2028, "NY")).toBe(2028);
+    });
+
+    it("rolls the House on by two years from a held year", () => {
+      expect(next("house", 2026, "NY")).toBe(2028);
+      expect(next("house", 2022, "NY")).toBe(2028);
+    });
+
+    it("adds a six-year Senate term to a held year", () => {
+      expect(next("senate", 2026, "TX")).toBe(2032);
+      expect(next("senate", 2024, "TX")).toBe(2030);
+    });
+
+    it("gives Florida and Ohio 2028 for their 2026 Senate races, which filled the rest of a term", () => {
+      expect(next("senate", 2026, "FL")).toBe(2028);
+      expect(next("senate", 2026, "OH")).toBe(2028);
+      expect(next("senate", 2024, "FL")).toBe(2030);
+    });
+
+    it("adds a four-year governor's term, or two years in New Hampshire and Vermont", () => {
+      expect(next("governor", 2026, "TX")).toBe(2030);
+      expect(next("governor", 2026, "NH")).toBe(2028);
+      expect(next("governor", 2026, "VT")).toBe(2028);
+    });
+
+    it("has no answer for a state chamber's held year", () => {
+      expect(next("state_house", 2026, "NY")).toBeNull();
+      expect(next("state_senate", 2026, "NY")).toBeNull();
+    });
   });
 });

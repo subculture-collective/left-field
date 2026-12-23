@@ -17,10 +17,15 @@ import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { loadRapidHousePrimaryCoverage } from "@/ui/rapid-house-primary-coverage";
 import { loadRapidLocalContextCoverage } from "@/ui/rapid-local-context-coverage";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
+import { BALLOT_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
+import { MEMBER_RECORD_ISSUES } from "@/rapid-acquisition/member-records";
+import { readStateDistrictPresidential2024 } from "@/rapid-acquisition/state-district-presidential-2024";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/sources", "Source ledger", "Which inputs feed the Priority Index, how many seats each one covers, and the retained snapshots behind them.");
 type Coverage = SourcesPageViewModel["coverage"][number];
+
+let districtSummary: ReturnType<typeof readStateDistrictPresidential2024>["summary"] | undefined;
 
 export default async function Sources() {
   const [result, rapidCoverage, localContextCoverage, expansionStatus] =
@@ -34,6 +39,7 @@ export default async function Sources() {
   const { value: page } = result;
   const indexRows = housePriorityBriefsV11();
   const outcomeLedger = loadOutcomeLedger();
+  const districtVotes = (districtSummary ??= readStateDistrictPresidential2024().summary);
   const priorityRepository = getDefaultPriorityRepository();
   const rankedRows = priorityRepository.getBriefs();
   const model = priorityRepository.getModelRelease();
@@ -585,7 +591,7 @@ export default async function Sources() {
                   {expansionStatus.stateLegislative.holdersNotInLatestPrimary} do not.{" "}
                   {expansionStatus.stateLegislative.scored
                     ? `${expansionStatus.stateLegislative.scored.seats} seats in ${expansionStatus.stateLegislative.scored.coveredStates.join(", ")} are ranked from ${expansionStatus.stateLegislative.scored.generalContests} official general-election contests retained from each state's election authority; the seat's own most recent margin is the district baseline. ${expansionStatus.stateLegislative.scored.stateNotCovered.toLocaleString("en-US")} seats in other states wait for their returns.${expansionStatus.stateLegislative.scored.unofficialStates.length > 0 ? ` Returns for ${expansionStatus.stateLegislative.scored.unofficialStates.join(", ")} are unofficial and will be replaced by the certified canvass.` : ""}`
-                    : "No state-legislative seats are ranked yet: no open nationwide file gives presidential results by legislative district, and no state returns are retained."}
+                    : "No state-legislative seats are ranked yet: no state returns are retained."}
                 </small>
               </article>
               <article>
@@ -610,6 +616,57 @@ export default async function Sources() {
               </article>
             </div>
           )}
+        </section>
+        <section className="record-section">
+          <div className="section-heading-pair">
+            <div>
+              <p className="eyebrow">SEAT PAGES AND TOOLS</p>
+              <h2>Facts beside the score</h2>
+            </div>
+            <p>
+              Seat pages, the finder and the planning tools use these. None of
+              them changes a score.{" "}
+              <Link prefetch={false} href="/methodology#district-votes">How votes are placed in districts</Link>
+            </p>
+          </div>
+          <div className="source-input-grid">
+            <SourceInput
+              title="President by legislative district"
+              coverage={`${(districtVotes.districts - districtVotes.withheld).toLocaleString("en-US")} / ${districtVotes.districts.toLocaleString("en-US")}`}
+              source="Official district counts from ten states; elsewhere precinct returns from the MIT Election Data and Science Lab"
+              use="The 2024 vote for president in each state-legislative district. A district without a figure shows the reason."
+            />
+            <SourceInput
+              title="Ballot questions"
+              coverage={`${BALLOT_QUESTIONS.length} questions`}
+              source="Precinct returns for 2022 and 2024, MIT Election Data and Science Lab, checked against each state's published result"
+              use="How each district voted on wages, housing, health care, abortion and other statewide questions."
+            />
+            <SourceInput
+              title="Congressional generals"
+              coverage="House and Senate"
+              source="Statistics of the election of November 5, 2024, Clerk of the U.S. House"
+              use="Votes, shares and leads for each member's last general election."
+            />
+            <SourceInput
+              title="People"
+              coverage="2020–2024"
+              source="American Community Survey five-year estimates, U.S. Census Bureau"
+              use="Who lives in each district, and the targets a poll is weighted to. Estimates of residents, not a list of voters."
+            />
+            <SourceInput
+              title="Member records"
+              coverage={`${MEMBER_RECORD_ISSUES.length} issues`}
+              source="Bill status files from GovInfo and member lists from congress-legislators"
+              use="Which bills each member of Congress sponsored, cosponsored or did not sign."
+            />
+            <SourceInput
+              title="Filing days and primaries"
+              coverage="50 states"
+              source="State election offices and state election laws"
+              use="The filing deadline and primary for 2027 and 2028, each with the law or page it comes from."
+            />
+          </div>
         </section>
         <section className="record-section">
           <p className="eyebrow">SOURCE INVENTORY</p>

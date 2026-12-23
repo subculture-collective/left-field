@@ -31,6 +31,25 @@ The current published release is R1 only: **541 offices** (441 House and 100 Sen
 | R3 elections | candidate-only/blocked | reviewed state/year source, geometry, policy, and reconciliation evidence remains |
 | R4 maps, corrections, lookup | disabled/blocked | R3 predecessor plus production retention, correction lifecycle, lookup privacy, and accessibility evidence remains |
 
+## Seat facts and planning tools (2026-12-23)
+
+The Priority index and the seat facts read files in the image, not the database. A fact reaches a page this way:
+
+1. An acquisition script retains the source under `data/source/rapid/` and pins it in `data/source-lock.json`.
+2. A generator writes a typed package to `data/metadata/` with a hash of its rows and of itself. The reader checks both hashes and throws when they differ.
+3. `src/lib/seat-facts.ts` joins the packages into one row per seat. The seat pages, `/find`, `/issues`, `/calendar` and both planning tools read that row, so they cannot disagree.
+
+| Package or module | Holds |
+|---|---|
+| `state-district-presidential-2024-v1.json`, `house-district-presidential-2026-lines-v1.json`, `official-district-presidential-2024.ts` | 2024 presidential vote by district: official, added up from precincts, or estimated |
+| `district-question-votes-v1.json` | Ballot question results by district, from precinct returns |
+| `district-profiles-v1.json` | ACS profile and margins of error by district |
+| `member-records-v1.json` | Terms, committees and contact pages of members |
+| `congress-general-2024.ts` | 2024 House and Senate results, from the Clerk's published table |
+| `primary-calendar-2028.ts` | 2027 and 2028 filing deadlines and primaries, with the statute for each |
+
+These facts do not pass through a priority release and are not inputs to the score. The campaign math planner and the poll kit run in the browser and send nothing to the server. `private-page.tsx` turns the edge's visit tracker off on both.
+
 ## Deliberately post-MVP
 
 The HTTP API sketch is conceptual, not a stable public API. Ranking, comparison, aggregate downloads, score explanations, and evidence publication/editorial classification are post-MVP domains. They require their own approved contracts and must not be inferred from the present schema or synthetic fixtures.
@@ -39,5 +58,5 @@ The HTTP API sketch is conceptual, not a stable public API. Ranking, comparison,
 
 - Submitted addresses and returned coordinates are transient; they must not enter product logs, analytics, telemetry, error reporting, storage, or public responses.
 - Public data is release-addressed and provenance-bound. `NULL` is not zero; coverage and missing reasons remain explicit.
-- No voter-level records, individual donor lookup, demographic ranking/filtering, or inferred ideology is part of this system.
+- No voter-level records, individual donor lookup, demographic score inputs, or inferred ideology is part of this system.
 - Axe checks are useful automated regression checks, not WCAG conformance. Manual WCAG 2.2 AA and assistive-technology core-flow validation remain required before public acceptance.

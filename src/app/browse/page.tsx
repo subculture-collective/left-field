@@ -48,7 +48,7 @@ export default async function Home({ searchParams }: Props) {
   const marginOrder = page.appliedQuery.sort === "presidential_margin_2024" ? `, ${page.appliedQuery.direction === "desc" ? "most Republican" : "most Democratic"} 2024 presidential margin first` : "";
   return <Shell release={page.release}><main id="content" className="page">
     <div className="section-head"><div><p className="eyebrow">FEDERAL SEAT RESEARCH / RELEASE LEDGER</p><h1>Browse the active record</h1><p className="lede">Factual seat records for this release, published with source context and stated coverage. Field availability varies by record.</p></div><aside className="disclosure">{page.disclosure.coverage}<br />{page.disclosure.rankings}<br />{page.disclosure.demographicFilters}</aside></div>
-    <form className="filters" method="get">
+    <form key={JSON.stringify(page.appliedQuery)} className="filters" method="get">
       <label>Find a district or officeholder<input name="identitySearch" defaultValue={page.appliedQuery.identitySearch} /></label>
       <label>Chamber<select name="chamber" defaultValue={page.appliedQuery.chamber ?? ""}><option value="">All</option><option value="house">House</option><option value="senate">Senate</option></select></label>
       <label>State<select name="stateCode" defaultValue={page.appliedQuery.stateCode ?? ""}><option value="">All</option>{page.available.states.map((x) => <option key={x}>{x}</option>)}</select></label>

@@ -93,6 +93,9 @@
     "generate:rapid-county-demographics": "tsx scripts/rapid/generate-county-demographics.ts",
     "acquire:rapid-county-cvap": "tsx scripts/rapid/acquire-county-cvap.ts",
     "generate:rapid-county-cvap": "tsx scripts/rapid/generate-county-cvap.ts",
+    "acquire:district-profiles": "tsx scripts/rapid/acquire-district-profiles.ts",
+    "generate:district-votes": "tsx scripts/rapid/generate-district-votes.ts",
+    "generate:district-profiles": "tsx scripts/rapid/generate-district-profiles.ts",
     "generate:house-score-v04-shadow": "tsx scripts/rapid/generate-house-score-v04-shadow.ts",
     "generate:house-score-v04-active": "tsx scripts/rapid/generate-house-score-v04-active.ts",
     "generate:house-score-v05-active": "tsx scripts/rapid/generate-house-score-v05-active.ts",
@@ -202,10 +205,13 @@
     "rapid:state-returns": "tsx scripts/rapid/retain-state-returns.ts",
     "rapid:state-primaries": "tsx scripts/rapid/retain-state-primaries.ts",
     "rapid:filing-deadlines": "tsx scripts/rapid/retain-filing-deadlines.ts",
+    "rapid:primary-calendar": "tsx scripts/rapid/retain-primary-calendar.ts",
     "rapid:check-state-primary": "tsx scripts/rapid/check-state-primary.ts",
     "rapid:check-state-general": "tsx scripts/rapid/check-state-general.ts",
     "rapid:freeze-pre-election": "tsx scripts/rapid/freeze-pre-election-snapshot.ts",
-    "report:unreached": "tsx scripts/report-unreached-modules.ts"
+    "report:unreached": "tsx scripts/report-unreached-modules.ts",
+    "acquire:member-records": "tsx scripts/rapid/acquire-member-records.ts",
+    "generate:member-records": "tsx scripts/rapid/generate-member-records.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1017.0",
