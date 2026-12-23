@@ -18,9 +18,10 @@ concurrency:
 
 jobs:
   acceptance:
-    # Only Kvant's own runner carries kvant-host. Buran is too slow for this suite (tests timed out
-    # on 2026-12-03, and the job hit its 30-minute limit on 2026-12-04), and on the Kuznya VM, which
-    # also carries kvant, tests hit their 20 s timeouts. The image is ubuntu-latest's, the first label.
+    # Only the build host's own runner carries kvant-host. The slower CI runner is too slow for this suite
+    # (tests timed out on 2026-12-03, and the job hit its 30-minute limit on 2026-12-04), and on the CI
+    # virtual machine, which also carries kvant, tests hit their 20 s timeouts. The image is ubuntu-latest's,
+    # the first label.
     runs-on: [ubuntu-latest, kvant-host]
     # Cold Turbopack + TypeScript builds exceed the runner default of 4 GiB.
     container:
@@ -29,8 +30,8 @@ jobs:
     defaults:
       run:
         shell: bash
-    # Runs took 27 to 36 minutes on Kvant and Kuznya between 2026-12-04 and 2026-12-06,
-    # and 42 minutes on Kvant under load (run 24146, 2026-12-06).
+    # Runs took 27 to 36 minutes on the build host and the CI virtual machine between 2026-12-04 and
+    # 2026-12-06, and 42 minutes on the build host under load (run 24146, 2026-12-06).
     timeout-minutes: 60
     env:
       ACCEPTANCE_TESTS: "1"
@@ -165,7 +166,7 @@ jobs:
   web_image:
     name: Web image
     needs: acceptance
-    # Kvant's runners only, as for acceptance: the image build is as heavy as the suite.
+    # The build host's runners only, as for acceptance: the image build is as heavy as the suite.
     runs-on: [ubuntu-latest, kvant]
     container:
       image: docker.gitea.com/runner-images@sha256:58ea92624c7c09582e05594d95488331045053d3a3f34cf09649f2a32313a614

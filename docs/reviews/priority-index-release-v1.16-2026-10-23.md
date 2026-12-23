@@ -54,6 +54,6 @@ npm run test:fast
 
 ## Local validation
 
-On Kvant, the source-lock verifier passed all 1,595 entries; 139 fast checks and 28 focused general-result/scoring checks passed. Typecheck, lint, production build and `git diff --check` passed. Map checks require a polygon for every scored seat, including DC and New Hampshire floterials. The built application rendered v1.16, New Hampshire results, and DC council results through the T3 browser. The build still reports existing broad file-tracing warnings, and the fast suite emits PDF fixture diagnostics while passing.
+On the development host, the source-lock verifier passed all 1,595 entries; 139 fast checks and 28 focused general-result/scoring checks passed. Typecheck, lint, production build and `git diff --check` passed. Map checks require a polygon for every scored seat, including DC and New Hampshire floterials. The built application rendered v1.16, New Hampshire results, and DC council results through the T3 browser. The build still reports existing broad file-tracing warnings, and the fast suite emits PDF fixture diagnostics while passing.
 
 These are local checks. Hosted CI and production activation are recorded separately in the deployment receipt.

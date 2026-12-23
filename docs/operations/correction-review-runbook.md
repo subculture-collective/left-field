@@ -64,7 +64,7 @@ npm run corrections:review -- completion fish
 ```
 
 The bare npm examples in the sections below are for a controlled development
-shell with `CORRECTION_REVIEWER_DATABASE_URL` already injected. On the NUC,
+shell with `CORRECTION_REVIEWER_DATABASE_URL` already injected. On the production server,
 replace them with the isolated Compose invocation above and pass the same CLI
 arguments after `npm run corrections:review --`.
 
