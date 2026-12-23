@@ -1,6 +1,6 @@
 import { ballotQuestion, type BallotQuestion } from "@/rapid-acquisition/ballot-questions";
 import { districtProfileFor, readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles } from "@/rapid-acquisition/district-profiles";
-import { readDistrictQuestionVotes } from "@/rapid-acquisition/district-question-votes";
+import { readDistrictQuestionVotes, type DistrictQuestionVotes } from "@/rapid-acquisition/district-question-votes";
 import { uniqueHolderMatch } from "@/rapid-acquisition/holder-name-match";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { readPreElectionSnapshot2026 } from "@/rapid-acquisition/pre-election-snapshot-2026";
@@ -11,6 +11,7 @@ import { readStatePrimaryResults2026 } from "@/rapid-acquisition/state-primary-r
 import { readStatewidePresidential2024Pinned } from "@/rapid-acquisition/statewide-presidential-2024";
 
 import type { PriorityChamber, PublicPriorityBrief } from "./house-priority-index";
+import { nextRegularElectionYear } from "./election-years";
 import { loadOutcomeLedger } from "./outcome-ledger-view";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 import { priorityStandings } from "./priority-index-view";
@@ -25,6 +26,7 @@ import { stateLegislativeSeatRecord, stateLegislativeSeatSummaries, type SeatEle
  * A missing value is null and its reason is kept beside it. It is never zero.
  */
 export interface SeatContest {
+  readonly kind: SeatElection["kind"];
   readonly year: number;
   readonly date: string;
   /** More candidates than places. */
@@ -34,8 +36,18 @@ export interface SeatContest {
   readonly lead: number | null;
   readonly holderVotes: number | null;
   readonly totalVotes: number | null;
+  /** False for a holder who lost: they keep the seat until the winner takes office. */
   readonly won: boolean | null;
   readonly places: number;
+  /** Why the holder has no line of their own in this election, when they have none. */
+  readonly holderReason: string | null;
+}
+export interface SeatGeneral extends SeatContest {
+  /** The Democratic lead over the Republican in points, across every candidate of each party. */
+  readonly democraticMargin: number | null;
+  /** Named candidates of each party on the ballot; null where the ballot prints no parties, as in Nebraska. */
+  readonly democrats: number | null;
+  readonly republicans: number | null;
 }
 export interface SeatPresident {
   /** Harris minus Trump, in points of all presidential votes. */
@@ -70,7 +82,7 @@ export interface SeatFacts {
   readonly score: number | null;
   readonly rank: number | null;
   readonly unscoredReason: string | null;
-  readonly general: (SeatContest & { readonly democraticMargin: number | null }) | null;
+  readonly general: SeatGeneral | null;
   readonly generalReason: string | null;
   readonly primary: SeatContest | null;
   readonly primaryReason: string | null;
@@ -98,9 +110,14 @@ const round = (value: number | null): number | null => value === null ? null : M
 function contestOf(election: SeatElection): SeatContest {
   const holder = election.holder.value;
   return {
-    year: Number(election.electionDate.slice(0, 4)), date: election.electionDate, contested: election.contested, places: election.places,
-    share: holder?.share.value ?? null, lead: holder?.lead.value ?? null, holderVotes: holder?.votes.value ?? null, won: holder?.won.value ?? null, totalVotes: election.totalVotes.value,
+    kind: election.kind, year: Number(election.electionDate.slice(0, 4)), date: election.electionDate, contested: election.contested, places: election.places,
+    share: holder?.share.value ?? null, lead: holder?.lead.value ?? null, holderVotes: holder?.votes.value ?? null, won: holder?.won.value ?? null, totalVotes: election.totalVotes.value, holderReason: election.holder.value ? null : election.holder.reason,
   };
+}
+
+function named(election: SeatElection, party: string): number | null {
+  const candidates = election.candidates.filter((candidate) => !candidate.writeIn), count = candidates.filter((candidate) => candidate.party.value === party).length;
+  return count === 0 && candidates.some((candidate) => candidate.party.value === null || candidate.party.value === "Nonpartisan") ? null : count;
 }
 
 function peopleOf(profile: DistrictProfile): SeatPeople {
@@ -145,7 +162,7 @@ function build(): SeatFacts[] {
     return {
       ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: seat.nextElection.value?.year ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
-      general: general.value ? { ...contestOf(general.value), democraticMargin: seat.generalMargin.value?.democraticMargin ?? null } : null, generalReason: general.value ? null : general.reason,
+      general: general.value ? { ...contestOf(general.value), democraticMargin: seat.generalMargin.value?.democraticMargin ?? null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican") } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
       president: row ? { margin: row.democraticMarginPercentagePoints, quality: row.quality, harrisVotes: row.harrisVotes, trumpVotes: row.trumpVotes } : null,
       presidentReason: row ? null : gap ? WITHHELD[gap] : "No presidential figure is retained for this district.",
@@ -158,17 +175,18 @@ function build(): SeatFacts[] {
   const federalPrimary = (brief: PublicPriorityBrief): Pick<SeatFacts, "primary" | "primaryReason"> => {
     const row = ledger.get(brief.seatCycleId), contest = row?.primary.contestId ? contests.get(row.primary.contestId) : undefined, name = names.get(brief.seatCycleId);
     if (!contest || !name || row?.holderId !== brief.bioguideId || row.primary.status === "not_applicable") return { primary: null, primaryReason: "No 2026 primary with the present holder on the ballot is retained." };
-    if (contest.unopposedWithoutCount) return { primary: { year: 2026, date: contest.electionDate, contested: false, share: null, lead: null, holderVotes: null, totalVotes: null, won: true, places: contest.advance }, primaryReason: null };
-    const named = contest.candidates.filter((candidate) => !candidate.writeIn).sort((left, right) => right.votes - left.votes), line = uniqueHolderMatch(name, named);
+    const kind = contest.system === "partisan" ? "party_primary" as const : "all_party_primary" as const;
+    if (contest.unopposedWithoutCount) return { primary: { kind, year: 2026, date: contest.electionDate, contested: false, share: null, lead: null, holderVotes: null, totalVotes: null, won: true, places: contest.advance, holderReason: null }, primaryReason: null };
+    const lines = contest.candidates.filter((candidate) => !candidate.writeIn).sort((left, right) => right.votes - left.votes), line = uniqueHolderMatch(name, lines);
     if (!line) return { primary: null, primaryReason: "No single candidate in the retained 2026 primary can be matched to the holder." };
-    const total = named.reduce((sum, candidate) => sum + candidate.votes, 0), rival = named.indexOf(line) < contest.advance ? named[contest.advance] : named[contest.advance - 1];
-    return { primary: { year: 2026, date: contest.electionDate, contested: named.length > contest.advance, share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance }, primaryReason: null };
+    const total = lines.reduce((sum, candidate) => sum + candidate.votes, 0), rival = lines.indexOf(line) < contest.advance ? lines[contest.advance] : lines[contest.advance - 1];
+    return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > contest.advance, share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
   };
   const statewide = new Map(readStatewidePresidential2024Pinned(root, lock).rows.map((row) => [row.stateCode, row]));
   const federal = briefs.filter((row) => row.chamber === "house" || row.chamber === "senate" || row.chamber === "governor").map((brief): SeatFacts => {
     const facts = { id: brief.seatCycleId, label: brief.districtLabel, stateCode: brief.stateCode, chamber: brief.chamber }, state = brief.chamber === "house" ? undefined : statewide.get(brief.stateCode);
     return {
-      ...facts, holder: brief.incumbentName, party: brief.incumbentParty, nextElection: brief.nextElectionYear, ...standing(brief.seatCycleId), unscoredReason: null,
+      ...facts, holder: brief.incumbentName, party: brief.incumbentParty, nextElection: nextRegularElectionYear(brief), ...standing(brief.seatCycleId), unscoredReason: null,
       general: null, generalReason: NO_CONGRESS_GENERAL, ...federalPrimary(brief),
       president: { margin: round(brief.presidentialDemocraticMargin2024)!, quality: "published", harrisVotes: state?.democraticVotes ?? null, trumpVotes: state?.republicanVotes ?? null }, presidentReason: null,
       ...people(facts),
@@ -190,11 +208,13 @@ export interface SeatAnswer {
   readonly votes: number;
   readonly quality: DistrictPresidentialQuality;
 }
+let questions: DistrictQuestionVotes | undefined;
+const questionPackage = (): DistrictQuestionVotes => (questions ??= readDistrictQuestionVotes());
 let answers: ReadonlyMap<string, readonly SeatAnswer[]> | undefined;
 function answerIndex(): ReadonlyMap<string, readonly SeatAnswer[]> {
   if (answers) return answers;
   const map = new Map<string, SeatAnswer[]>();
-  for (const result of readDistrictQuestionVotes().questions) {
+  for (const result of questionPackage().questions) {
     const question = ballotQuestion(result.id), percent = (votes: Readonly<{ yes: number; no: number }>): number => round((100 * votes[question.counted]) / (votes.yes + votes.no))!;
     for (const row of result.rows) {
       const key = `${question.stateCode}|${row.chamber}|${row.district}`;
@@ -203,9 +223,12 @@ function answerIndex(): ReadonlyMap<string, readonly SeatAnswer[]> {
   }
   return (answers = map);
 }
-/** The questions a seat's own district voted on, newest first. Statewide offices have none: their answer is the statewide result. */
+/** The questions a seat's own voters answered, newest first. For a statewide office that is the whole state's answer. */
 export function answersForSeat(seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): readonly SeatAnswer[] {
-  if (seat.chamber === "senate" || seat.chamber === "governor") return [];
+  if (seat.chamber === "senate" || seat.chamber === "governor") {
+    return questionPackage().questions.map((result) => ({ result, question: ballotQuestion(result.id) })).filter(({ question }) => question.stateCode === seat.stateCode).sort((left, right) => right.question.year - left.question.year)
+      .map(({ result: { statewide }, question }) => { const share = round((100 * statewide[question.counted]) / (statewide.yes + statewide.no))!; return { question, share, statewideShare: share, votes: statewide.yes + statewide.no, quality: "measured" as const }; });
+  }
   const summary = summaries().get(seat.id);
   const key = seat.chamber === "house" ? `${seat.stateCode}|house|${seat.label}` : summary ? `${summary.stateCode}|${summary.chamber}|${districtKey(summary.district)}` : null;
   return key === null ? [] : [...(answerIndex().get(key) ?? [])].sort((left, right) => right.question.year - left.question.year);

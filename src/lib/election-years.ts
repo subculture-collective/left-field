@@ -25,3 +25,19 @@ export function comingElectionYear(row: Readonly<{ chamber: PriorityChamber; nex
 /** For generated summaries, which must not call a held election the next one. */
 export const contestedClause = (subject: string, year: number, regularly = false, now = new Date()): string =>
   electionHeld(year, now) ? `the ${subject} was on the ${year} ballot` : `the ${subject} is next ${regularly ? "regularly " : ""}contested in ${year}`;
+
+/** Both Florida's and Ohio's 2026 Senate races filled the rest of a term that ends with the 2028 election. */
+const SENATE_TERMS_ENDING_2028 = new Set(["FL", "OH"]);
+const TWO_YEAR_GOVERNORS = new Set(["NH", "VT"]);
+
+/**
+ * The seat's next regular election to a federal office or a governorship, rolled past an election already held by the
+ * length of the term. The index records only the next election each frozen record was made for.
+ */
+export function nextRegularElectionYear(row: Readonly<{ chamber: PriorityChamber; nextElectionYear: number; stateCode: string }>, now = new Date()): number | null {
+  const coming = comingElectionYear(row, now);
+  if (coming !== null) return coming;
+  if (row.chamber === "senate") return row.nextElectionYear === 2026 && SENATE_TERMS_ENDING_2028.has(row.stateCode) ? 2028 : row.nextElectionYear + 6;
+  if (row.chamber === "governor") return row.nextElectionYear + (TWO_YEAR_GOVERNORS.has(row.stateCode) ? 2 : 4);
+  return null;
+}
