@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import type { SeatOutcomeLedger, SeatOutcomeRow } from "@/rapid-acquisition/seat-outcome-ledger";
 import { OUTCOMES, type Outcome } from "@/rapid-acquisition/seat-outcome-resolver";
 
+import { seatFactsFor } from "@/lib/seat-facts";
+
 import { OutcomeLine } from "./outcome-line";
 import { OutcomesView } from "./outcomes-view";
 
@@ -118,6 +120,13 @@ describe("OutcomeLine", () => {
   it("does not call an office without a filing source unobserved", () => {
     render(<OutcomeLine row={rowOf({ chamber: "governor", candidacy: "not_observed" })} currentHolderId="C001068" />);
     expect(screen.queryByText(/no filing observed/)).toBeNull();
+  });
+
+  it("names November's winner from the count the seat page uses", () => {
+    render(<OutcomeLine row={rowOf({})} seat={seatFactsFor("seat_house_pa_10_current")!} />);
+    expect(screen.getByText(/Janelle Stelson, a Democrat, won the 2026 general election with 55\.2%/)).toBeTruthy();
+    expect(screen.queryByText(/No November result recorded yet/)).toBeNull();
+    expect(screen.getByRole("link", { name: "Wikipedia’s count" }).getAttribute("href")).toMatch(/oldid=\d+$/);
   });
 
   it("says a seat is not on the ballot, or that nothing is retained yet", () => {

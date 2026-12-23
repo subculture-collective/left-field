@@ -1,4 +1,4 @@
-import { candidateParty, CONGRESS_GENERAL_DATE } from "@/rapid-acquisition/congress-general-2024";
+import { candidateParty } from "@/rapid-acquisition/congress-general-2024";
 import { uniqueHolderMatch, type HolderName } from "@/rapid-acquisition/holder-name-match";
 import { findSourceLockEntry, readSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { districtKey } from "@/rapid-acquisition/state-legislative-roster";
@@ -12,6 +12,7 @@ import { harrisShare } from "./issue-results";
 import { voteFindings, votesForSeat } from "./key-votes";
 import { planSeat, targetShares } from "./planning-norms";
 import { answersForSeat, federalBallotsFor, type SeatFacts } from "./seat-facts";
+import { electedWords } from "./seat-words";
 import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
 
 /**
@@ -30,6 +31,8 @@ export interface Ballot {
   readonly totalVotes: number | null;
   readonly notes: readonly string[];
   readonly sourceIds: readonly string[];
+  /** The page a count was read from, where it is not in the source ledger. */
+  readonly page?: string;
 }
 
 const one = (value: number): number => Math.round(value * 10) / 10;
@@ -101,12 +104,13 @@ const primaryTitle = (kind: SeatElection["kind"], party: string | null | undefin
 export function briefBallots(seat: SeatFacts): Ballot[] {
   const ballots: Ballot[] = [], federal = federalBallotsFor(seat.id);
   if (federal) {
-    const { primary, general } = federal;
+    const { primary, presidentialYear, lines } = federal;
     if (primary) ballots.push(primaryBallot("primary", primaryTitle(primary.system === "partisan" ? "party_primary" : "all_party_primary", primary.party, primary.electionDate.slice(0, 4)), primary));
-    if (general) ballots.push({
-      id: "general", title: "General election, 2024", date: CONGRESS_GENERAL_DATE, places: 1, totalVotes: general.totalVotes, sourceIds: ["clerk-text"],
+    // A district drawn again since kept its number and little else, so its earlier candidates ran somewhere else.
+    for (const [id, general, note] of [["general", federal.general, seat.general?.note], ...(lines ? [] : [["general-presidential-year", presidentialYear, null] as const])] as const) if (general) ballots.push({
+      id, title: `General election, ${general.date.slice(0, 4)}`, date: general.date, places: 1, totalVotes: general.totalVotes, ...(general.page ? { page: general.page, sourceIds: [] } : { sourceIds: ["clerk-text"] }),
       lines: general.unopposed ? [{ name: general.unopposed.name, party: partyOf(general.unopposed.party), votes: null, share: null, holder: false }] : general.candidates.map((candidate) => ({ name: candidate.name, party: partyOf(candidate.party), votes: candidate.votes, share: shareOf(candidate.votes, general.totalVotes), holder: false })),
-      notes: [...(general.unopposed ? ["The only candidate, and the state printed no count."] : []), ...(seat.general?.note ? [seat.general.note] : [])],
+      notes: [...(general.unopposed ? ["The only candidate, and the state printed no count."] : []), ...(note ? [note] : [])],
     });
   } else {
     const record = stateLegislativeSeatRecord(seat.id), primary = record?.lastPrimary.value, general = record?.lastGeneral.value;
@@ -158,22 +162,27 @@ const points = (value: number): string => { const rounded = Math.round(value); r
 /** What the record says about the seat, in sentences. None of them is a recommendation. */
 export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = votesToWin(seat), ballots: readonly Ballot[] = briefBallots(seat), shared: readonly SharedRace[] = planSeat(seat).shared): string[] {
   const { president, primary, general } = seat, findings: string[] = [], place = seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
+  // Somebody else has won the seat: that comes before anything about the holder.
+  const next = general?.winner && !general.winner.holds ? general.winner : null, elected = next ? electedWords(seat) : null, party = next && next.party !== "Other" ? next.party : seat.party;
+  if (elected) findings.push(elected);
   if (president) {
     const lead = Math.abs(president.margin), who = president.margin >= 0 ? "Harris" : "Trump", carried = lead === 0 ? `Harris and Trump tied in the ${place} in 2024.` : `${who} carried the ${place} by ${lead.toFixed(1)} points in 2024.`;
-    if (seat.party === "Republican") findings.push(`${carried} ${president.margin > 0 ? "A Republican holds a seat that voted for Harris." : lead < 10 ? "A general election here is close enough to contest." : "A Democrat would have to run well ahead of the party to win a general election here."}`);
-    else findings.push(`${carried} ${president.margin >= 20 ? "The primary usually decides this seat." : president.margin >= 0 ? "A nominee has to win the primary and then a real general election." : "The holder sits in a seat that voted for Trump, so the general election is the harder one."}`);
+    if (party === "Republican") findings.push(`${carried} ${president.margin > 0 ? `A Republican ${next ? "will hold" : "holds"} a seat that voted for Harris.` : lead < 10 ? "A general election here is close enough to contest." : "A Democrat would have to run well ahead of the party to win a general election here."}`);
+    else findings.push(`${carried} ${president.margin >= 20 ? "The primary usually decides this seat." : president.margin >= 0 ? "A nominee has to win the primary and then a real general election." : `${next ? `${next.name} will sit` : "The holder sits"} in a seat that voted for Trump, so the general election is the harder one.`}`);
   }
-  if (primary) findings.push(!primary.contested ? `Nobody ran against ${seat.holder} in the ${primary.year} primary, so their support inside the party has not been tested since.`
+  if (primary && !(next && (!primary.contested || primary.share === null))) findings.push(!primary.contested ? `Nobody ran against ${seat.holder} in the ${primary.year} primary, so their support inside the party has not been tested since.`
     : primary.share === null ? `The ${primary.year} primary was contested, but ${seat.holder} was not on that ballot.`
     : primary.won === false ? `${seat.holder} lost the ${primary.year} primary with ${primary.share.toFixed(1)}%.`
     : `${seat.holder} won the ${primary.year} primary with ${primary.share.toFixed(1)}%${primary.lead ? `, ${whole(primary.lead)} votes ahead${primary.places > 1 ? " of the first candidate to miss" : ""}` : ""}.`);
-  else if (seat.primaryReason) findings.push("Left Field has no result for the last primary here, so how the holder stands inside the party is unknown.");
-  const peers = standingAmongPeers(seat);
+  else if (seat.primaryReason && !next) findings.push("Left Field has no result for the last primary here, so how the holder stands inside the party is unknown.");
+  // The bills and votes of somebody on the way out stay further down the page; they say nothing about the next holder.
+  const peers = next ? null : standingAmongPeers(seat);
   if (peers) findings.push(standingWords(peers, seat.holder));
-  findings.push(...voteFindings(votesForSeat(seat)));
+  if (!next) findings.push(...voteFindings(votesForSeat(seat)));
   const winner = ballots.find((ballot) => ballot.id === "general")?.lines[0];
   if (general && !general.contested) findings.push(`The ${general.year} general election was uncontested.`);
-  else if (general?.holderReason && general.places === 1 && winner && seat.chamber !== "house") findings.push(`${winner.name} won the ${general.year} general election. ${seat.holder} was not on that ballot.`);
+  else if (general?.holderReason && general.places === 1 && winner && !general.winner) findings.push(`${winner.name} won the ${general.year} general election. ${seat.holder} was not on that ballot.`);
+  else if (general?.won && general.places === 1 && general.share !== null && (seat.party === "Republican" || Math.abs(general.democraticMargin ?? 100) < 15)) findings.push(`${seat.holder} won the ${general.year} general election with ${general.share.toFixed(1)}%.`);
   const first = races[0], main = shared.find((row) => row.race === (seat.party === "Republican" ? "general" : "primary"));
   if (main) findings.push(sharedWords(main));
   else if (first?.rows[0]) findings.push(`At the turnout of ${first.rows[0].evidence.label.startsWith("A ") ? "a" : "the"} ${first.rows[0].evidence.label.replace(/^A /, "").replace(/^./, (letter) => letter.toLowerCase())} (${whole(first.rows[0].evidence.value)} votes), ${whole(first.rows[0].votesToWin)} votes win ${first.race === "general" ? "a two-way general election" : first.aim.value < 50 ? "a place in the general election" : "a two-way primary"}.`);

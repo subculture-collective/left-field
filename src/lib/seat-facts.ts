@@ -1,11 +1,12 @@
 import { ballotQuestion, type BallotQuestion } from "@/rapid-acquisition/ballot-questions";
-import { candidateParty, CONGRESS_GENERAL_DATE, readCongressGeneral2024, type CongressGeneral } from "@/rapid-acquisition/congress-general-2024";
+import { candidateParty, CONGRESS_GENERAL_DATE, readCongressGeneral2024 } from "@/rapid-acquisition/congress-general-2024";
 import { districtProfileFor, readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles } from "@/rapid-acquisition/district-profiles";
 import { readDistrictQuestionVotes, type DistrictQuestionVotes } from "@/rapid-acquisition/district-question-votes";
+import { GENERAL_RESULTS, type GeneralContest } from "@/rapid-acquisition/general-results";
 import { uniqueHolderMatch, type HolderName } from "@/rapid-acquisition/holder-name-match";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { readPreElectionSnapshot2026 } from "@/rapid-acquisition/pre-election-snapshot-2026";
-import { holderNames } from "@/rapid-acquisition/seat-outcome-ledger";
+import { holderNames, splitName } from "@/rapid-acquisition/seat-outcome-ledger";
 import { readStateDistrictPresidential2024, type DistrictPresidentialQuality, type WithheldReason } from "@/rapid-acquisition/state-district-presidential-2024";
 import { districtKey, type StateChamber } from "@/rapid-acquisition/state-legislative-roster";
 import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
@@ -55,6 +56,10 @@ export interface SeatGeneral extends SeatContest {
   readonly democraticVotes: number | null;
   /** What a reader must know before comparing this election with the next one. */
   readonly note: string | null;
+  /** Who won, for Congress and governors; a state seat's record lists its own candidates. */
+  readonly winner: Readonly<{ name: string; party: SeatFacts["party"]; share: number | null; holds: boolean }> | null;
+  /** The page the count was read from, where it is not in the source ledger. */
+  readonly page: string | null;
 }
 export interface SeatPresident {
   /** Harris minus Trump, in points of all presidential votes. */
@@ -110,11 +115,7 @@ const WITHHELD: Readonly<Record<WithheldReason, string>> = {
   lines_changed_after_2024: "The district was redrawn after the 2024 election.",
   elected_at_large: "The seat is elected by the whole District of Columbia, not by a ward.",
 };
-const NO_GENERAL = {
-  governor: "Left Field does not hold vote counts for governor general elections yet.",
-  senate: "This seat was not on the 2024 ballot, and the counts of its last general election are not retained yet.",
-  house: "The House Clerk's 2024 statistics list no election for this seat.",
-};
+const NO_GENERAL = "No general election for this seat is retained.";
 /** States that have drawn new US House districts since the 2024 election. */
 export const HOUSE_LINES_CHANGED: Readonly<Record<string, string>> = { AL: "Alabama", CA: "California", FL: "Florida", LA: "Louisiana", NC: "North Carolina", OH: "Ohio", TN: "Tennessee", TX: "Texas", UT: "Utah" };
 
@@ -146,17 +147,24 @@ function partyVotes(election: SeatElection, party: string): number | null {
   return votes.length === 0 || votes.some((value) => value === null) ? null : (votes as number[]).reduce((sum, value) => sum + value, 0);
 }
 
-/** A 2024 congressional general in the shape the state seats use. */
-function congressGeneral(contest: CongressGeneral, holder: HolderName | undefined, note: string | null): SeatGeneral {
+/** A rival with the holder’s own name, by holder: two men named Dan Sullivan ran for the Senate in Alaska in 2026. */
+const NAMESAKES: Readonly<Record<string, readonly string[]>> = { S001198: ["Daniel J. Sullivan Jr."] };
+const ROUNDS = { ranked: "Nobody had a majority of first choices, so these are the votes of the last round.", runoff: "Nobody had a majority in the first count, so these are the votes of the runoff.", primary: "The winner had a majority in the all-party primary, so there was no runoff." };
+/** A contest for Congress or governor in the shape the state seats use. */
+function federalGeneralOf(contest: GeneralContest, holder: HolderName | undefined, lines: string | null): SeatGeneral {
   const count = (party: "Democratic" | "Republican"): number => contest.candidates.filter((candidate) => candidateParty(candidate.party) === party).length + (contest.unopposed && candidateParty(contest.unopposed.party) === party ? 1 : 0);
   const votes = (party: "Democratic" | "Republican"): number => contest.candidates.filter((candidate) => candidateParty(candidate.party) === party).reduce((sum, candidate) => sum + candidate.votes, 0);
-  const democrats = count("Democratic"), republicans = count("Republican"), base = { kind: "general" as const, year: 2024, date: CONGRESS_GENERAL_DATE, places: 1, democrats, republicans, note };
-  if (contest.totalVotes === null) return { ...base, democraticVotes: null, contested: false, share: null, lead: null, holderVotes: null, totalVotes: null, won: holder && uniqueHolderMatch(holder, [contest.unopposed!]) ? true : null, holderReason: null, democraticMargin: null };
-  const total = contest.totalVotes, line = holder ? uniqueHolderMatch(holder, contest.candidates) : null, best = contest.candidates[0], rival = line && line === best ? contest.candidates[1] : best;
+  const notes = [...(contest.unexpiredTerm ? ["A special election for the rest of the term."] : []), ...(contest.settledBy ? [ROUNDS[contest.settledBy]] : []), ...(lines ? [lines] : [])];
+  const democrats = count("Democratic"), republicans = count("Republican"), base = { kind: "general" as const, year: Number(contest.date.slice(0, 4)), date: contest.date, places: 1, democrats, republicans, note: notes.join(" ") || null, page: contest.page };
+  if (contest.totalVotes === null) {
+    const { name, party } = contest.unopposed!, holds = holder !== undefined && uniqueHolderMatch(holder, [contest.unopposed!]) !== null;
+    return { ...base, democraticVotes: null, contested: false, share: null, lead: null, holderVotes: null, totalVotes: null, won: holds ? true : null, holderReason: null, democraticMargin: null, winner: { name, party: candidateParty(party), share: null, holds } };
+  }
+  const total = contest.totalVotes, line = holder ? uniqueHolderMatch(holder, contest.candidates) : null, best = contest.candidates[0]!, rival = line === best ? contest.candidates[1] : best, percent = (value: number): number => round((value / total) * 100)!;
   return {
-    ...base, democraticVotes: democrats > 0 ? votes("Democratic") : null, contested: contest.candidates.length > 1, totalVotes: total, democraticMargin: democrats > 0 && republicans > 0 ? round(((votes("Democratic") - votes("Republican")) / total) * 100) : null,
-    share: line ? round((line.votes / total) * 100) : null, holderVotes: line?.votes ?? null, lead: line && rival ? line.votes - rival.votes : null, won: line ? line === best : null,
-    holderReason: line ? null : "The present holder was not a candidate in this election.",
+    ...base, democraticVotes: democrats > 0 ? votes("Democratic") : null, contested: contest.candidates.length > 1, totalVotes: total, democraticMargin: democrats > 0 && republicans > 0 ? percent(votes("Democratic") - votes("Republican")) : null,
+    share: line ? percent(line.votes) : null, holderVotes: line?.votes ?? null, lead: line && rival ? line.votes - rival.votes : null, won: line ? line === best : null,
+    holderReason: line ? null : "The present holder was not a candidate in this election.", winner: { name: best.name, party: candidateParty(best.party), share: percent(best.votes), holds: line === best },
   };
 }
 
@@ -203,7 +211,7 @@ export function districtPresident(stateCode: string, chamber: StateChamber, dist
 export const holderPersonId = (seatId: string): string | null => summaries().get(seatId)?.holder.value?.personId ?? getDefaultPriorityRepository().getBrief(seatId)?.bioguideId ?? null;
 
 /** The contests a federal seat's row was read from, for pages that list every candidate. */
-export interface FederalBallots { readonly holder: HolderName | null; readonly primary: StatePrimaryContest | null; readonly general: CongressGeneral | null }
+export interface FederalBallots { readonly holder: HolderName | null; readonly primary: StatePrimaryContest | null; readonly general: GeneralContest | null; /** A House seat's general election in 2024, a presidential year, on the lines `lines` says have changed since. */ readonly presidentialYear: GeneralContest | null; readonly lines: string | null }
 const federalBallots = new Map<string, FederalBallots>();
 
 function build(): SeatFacts[] {
@@ -224,7 +232,7 @@ function build(): SeatFacts[] {
     return {
       ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: years.get(seat.seatId) ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
-      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null } : null, generalReason: general.value ? null : general.reason,
+      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
       ...districtPresident(seat.stateCode, seat.chamber, seat.district),
       ...people(facts),
@@ -243,20 +251,26 @@ function build(): SeatFacts[] {
     const total = lines.reduce((sum, candidate) => sum + candidate.votes, 0), rival = lines.indexOf(line) < contest.advance ? lines[contest.advance] : lines[contest.advance - 1];
     return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > contest.advance, share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
   };
-  const congress = readCongressGeneral2024(root, lock).filter((contest) => !contest.unexpiredTerm), houseGenerals = new Map(congress.filter((contest) => contest.office === "house").map((contest) => [`${contest.stateCode}-${contest.district}`, contest])), senateGenerals = new Map(congress.filter((contest) => contest.office === "senate").map((contest) => [contest.stateCode, contest]));
-  // A Senate seat filled for a full term in 2024 is next elected in 2030.
-  const generalFor = (brief: PublicPriorityBrief): CongressGeneral | undefined => brief.chamber === "house" ? houseGenerals.get(brief.districtLabel) : brief.chamber === "senate" && nextRegularElectionYear(brief) === 2030 ? senateGenerals.get(brief.stateCode) : undefined;
+  const clerk = readCongressGeneral2024(root, lock).filter((contest) => !contest.unexpiredTerm).map((contest): GeneralContest => ({ ...contest, date: CONGRESS_GENERAL_DATE, settledBy: null, page: null }));
+  // The newest count comes last and stands. Each senator's seat is told apart by the year it was last filled for.
+  const generals = new Map([...clerk, ...GENERAL_RESULTS].sort((left, right) => left.date.localeCompare(right.date)).map((contest) => [`${contest.office}|${contest.stateCode}|${contest.office === "senate" ? contest.unexpiredTerm ? 2028 : Number(contest.date.slice(0, 4)) + 6 : contest.district ?? ""}`, contest]));
+  const generalFor = (brief: PublicPriorityBrief): GeneralContest | undefined => generals.get(`${brief.chamber}|${brief.stateCode}|${brief.chamber === "senate" ? nextRegularElectionYear(brief) : brief.chamber === "house" ? brief.districtLabel.slice(3) : ""}`);
+  /** The holder's name as their own roster keeps it, or read off the page for someone seated since. */
+  const holderOf = (brief: PublicPriorityBrief): HolderName => {
+    const name = (ledger.get(brief.seatCycleId)?.holderId === brief.bioguideId ? names.get(brief.seatCycleId) : undefined) ?? splitName(brief.incumbentName), namesakes = NAMESAKES[brief.bioguideId];
+    return namesakes ? { ...name, namesakes } : name;
+  };
+  const redrawnSince = (brief: PublicPriorityBrief): string | null => brief.chamber === "house" && HOUSE_LINES_CHANGED[brief.stateCode] ? `${HOUSE_LINES_CHANGED[brief.stateCode]} has redrawn its U.S. House districts since, so the next election here is on different lines.` : null;
+  const house2024 = new Map(clerk.filter((contest) => contest.office === "house").map((contest) => [`${contest.stateCode}-${contest.district}`, contest]));
   const federalGeneral = (brief: PublicPriorityBrief): Pick<SeatFacts, "general" | "generalReason"> => {
-    if (brief.chamber === "governor") return { general: null, generalReason: NO_GENERAL.governor };
     const contest = generalFor(brief);
-    if (!contest) return { general: null, generalReason: brief.chamber === "house" ? NO_GENERAL.house : NO_GENERAL.senate };
-    const lines = brief.chamber === "house" ? HOUSE_LINES_CHANGED[brief.stateCode] : undefined;
-    return { general: congressGeneral(contest, names.get(brief.seatCycleId), lines ? `${lines} has redrawn its U.S. House districts since, so the next election here is on different lines.` : null), generalReason: null };
+    if (!contest) return { general: null, generalReason: NO_GENERAL };
+    return { general: federalGeneralOf(contest, holderOf(brief), contest.date === CONGRESS_GENERAL_DATE ? redrawnSince(brief) : null), generalReason: null };
   };
   const statewide = new Map(readStatewidePresidential2024Pinned(root, lock).rows.map((row) => [row.stateCode, row]));
   const federal = briefs.filter((row) => row.chamber === "house" || row.chamber === "senate" || row.chamber === "governor").map((brief): SeatFacts => {
     const facts = { id: brief.seatCycleId, label: brief.districtLabel, stateCode: brief.stateCode, chamber: brief.chamber }, state = brief.chamber === "house" ? undefined : statewide.get(brief.stateCode), general = federalGeneral(brief), primary = federalPrimary(brief);
-    federalBallots.set(brief.seatCycleId, { holder: names.get(brief.seatCycleId) ?? null, primary: (primary.primary && contests.get(ledger.get(brief.seatCycleId)!.primary.contestId!)) || null, general: (general.general && generalFor(brief)) || null });
+    federalBallots.set(brief.seatCycleId, { holder: holderOf(brief), primary: (primary.primary && contests.get(ledger.get(brief.seatCycleId)!.primary.contestId!)) || null, general: (general.general && generalFor(brief)) || null, presidentialYear: (brief.chamber === "house" && general.general?.date !== CONGRESS_GENERAL_DATE && house2024.get(brief.districtLabel)) || null, lines: redrawnSince(brief) });
     return {
       ...facts, holder: brief.incumbentName, party: brief.incumbentParty, nextElection: nextRegularElectionYear(brief), ...standing(brief.seatCycleId), unscoredReason: null,
       ...general, ...primary,

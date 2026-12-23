@@ -14,6 +14,23 @@ export const presidentWords = (president: SeatPresident): string => president.ma
 /** The word for one person: "a Democrat", "a Republican". */
 export const partyNoun = (party: SeatFacts["party"]): string => party === "Democratic" ? "Democrat" : party;
 
+/** When the winner of the last general election takes over from the present holder; null once they have, or for a seat nobody new won. */
+export function takesOffice(seat: Pick<SeatFacts, "chamber" | "general">, now = new Date()): string | null {
+  const { general } = seat;
+  if (!general?.winner || general.winner.holds || general.year !== 2026) return null;
+  const governor = seat.chamber === "governor";
+  return now.toISOString() < (governor ? "2027-02" : "2027-01-04") ? (governor ? "in January 2027" : "January 3, 2027") : null;
+}
+/** Who won the last general election for Congress or governor, and what became of the holder. */
+export function electedWords(seat: Pick<SeatFacts, "chamber" | "general" | "holder">, now = new Date()): string | null {
+  const { general, holder } = seat, winner = general?.winner;
+  if (!general || !winner) return null;
+  const share = winner.share === null ? "" : ` with ${winner.share.toFixed(1)}%`, race = `the ${general.year} general election`;
+  if (winner.holds) return winner.share === null ? `${holder} was the only candidate in ${race}.` : `${holder} won ${race}${share}.`;
+  const next = takesOffice(seat, now), who = winner.party === "Other" ? winner.name : `${winner.name}, a ${partyNoun(winner.party)},`;
+  return `${who} won ${race}${share}${next ? ` and takes office ${next}` : ""}. ${holder} ${general.won === false ? `lost${general.share === null ? "" : ` with ${general.share.toFixed(1)}%`}` : "was not on that ballot"}.`;
+}
+
 /** "Jeff Tate resigned November 13, 2026." from a reason that starts with its verb. */
 export function holderSentence(holder: string, why: string): string {
   const verb = /^(?:\w+ing|Not)\b/.test(why) ? " is " : /^Declared\b/.test(why) ? " was " : " ";

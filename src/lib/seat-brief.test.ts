@@ -29,7 +29,7 @@ describe("sourceLink", () => {
 describe("briefBallots", () => {
   it("shows both parties' primaries and the general for a Republican-held House seat", () => {
     const ballots = briefBallots(seat("seat_house_pa_10_current"));
-    expect(ballots.map((ballot) => ballot.title).sort()).toEqual(["Democratic primary, 2026", "General election, 2024", "Republican primary, 2026"]);
+    expect(ballots.map((ballot) => ballot.title).sort()).toEqual(["Democratic primary, 2026", "General election, 2024", "General election, 2026", "Republican primary, 2026"]);
     expect(ballots.map((ballot) => ballot.date)).toEqual([...ballots.map((ballot) => ballot.date)].sort().reverse());
   });
   it("shares add up to no more than the whole, most votes first, for every seat", () => {
@@ -57,8 +57,17 @@ describe("votesToWin", () => {
 describe("briefFindings", () => {
   it("states what the retained record says and nothing it does not hold", () => {
     const findings = briefFindings(seat("seat_house_pa_10_current"));
-    expect(findings[0]).toMatch(/^Trump carried the district by \d+\.\d points in 2024\. A general election here is close enough to contest\.$/);
+    expect(findings[0]).toMatch(/^Janelle Stelson, a Democrat, won the 2026 general election with 55\.2%.* Scott Perry lost with 44\.8%\.$/);
+    expect(findings[1]).toMatch(/^Trump carried the district by \d+\.\d points in 2024\. Janelle Stelson will sit in a seat that voted for Trump, so the general election is the harder one\.$/);
     expect(briefFindings({ ...seat("seat_house_pa_10_current"), president: null }).join(" ")).not.toContain("carried the district");
+  });
+  it("leaves out the record of a member who lost, and frames the seat by the party that won it", () => {
+    const [pa, me] = [briefFindings(seat("seat_house_pa_10_current")).join(" "), briefFindings(seat("seat_house_me_02_current")).join(" ")];
+    expect(pa).toContain("Janelle Stelson will sit in a seat that voted for Trump");
+    expect(pa).not.toMatch(/Nobody ran against|voted the Republican line/);
+    expect(me).toContain("A general election here is close enough to contest.");
+    expect(me).not.toMatch(/has signed|against the left/);
+    expect(briefFindings(seat("seat_house_ny_13_current")).join(" ")).toContain("Adriano Espaillat lost the 2026 primary with 45.9%.");
   });
   it("is written for every seat without a hole in a sentence", () => {
     for (const one of seatFacts().filter((_, index) => index % 40 === 0)) for (const finding of briefFindings(one)) expect(finding, one.label).not.toMatch(/undefined|null|NaN|\s{2,}|\.\./);

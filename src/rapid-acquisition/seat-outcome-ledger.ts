@@ -95,7 +95,7 @@ const countPrimaryStages = (rows: readonly SeatOutcomeRow[]): PrimaryStageCounts
   for (const row of rows) counts[primaryStageOf(row)] += 1;
   return counts;
 };
-const splitName = (name: string): HolderName => { const tokens = name.trim().split(/\s+/); return { familyName: tokens.at(-1) ?? "", givenName: tokens.length > 1 ? tokens[0]! : "" }; };
+export const splitName = (name: string): HolderName => { const tokens = name.trim().split(/\s+/); return { familyName: tokens.at(-1) ?? "", givenName: tokens.length > 1 ? tokens[0]! : "" }; };
 
 /**
  * Family and given names for every frozen holder, from the rosters that name them: the election-day ones for state

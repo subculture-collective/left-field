@@ -18,6 +18,7 @@ import { loadRapidHousePrimaryCoverage } from "@/ui/rapid-house-primary-coverage
 import { loadRapidLocalContextCoverage } from "@/ui/rapid-local-context-coverage";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
 import { BALLOT_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
+import { GENERAL_RESULTS } from "@/rapid-acquisition/general-results";
 import { MEMBER_RECORD_ISSUES } from "@/rapid-acquisition/member-records";
 import { readStateDistrictPresidential2024 } from "@/rapid-acquisition/state-district-presidential-2024";
 
@@ -665,6 +666,12 @@ export default async function Sources() {
               coverage={`${fmtCount(membersMoney().length)} members`}
               source="Campaign, committee and PAC reports, Federal Election Commission; member and committee lists from congress-legislators"
               use="How much each member of Congress raised, from small donors, larger ones and PACs by industry, and what AIPAC’s PAC passed on. People who gave are a sum and are never listed."
+            />
+            <SourceInput
+              title="November 2026 general elections"
+              coverage={`${fmtCount(GENERAL_RESULTS.length)} contests`}
+              source="Wikipedia’s election pages, CC BY-SA 4.0; official canvasses from 16 states"
+              use="Who won each seat in Congress and each governorship, with every candidate’s votes. The counts were checked against the official files of the 16 states Left Field has them for, and five typing errors were corrected. The House Clerk’s volume will replace them when it is published."
             />
             <SourceInput
               title="Open seats"

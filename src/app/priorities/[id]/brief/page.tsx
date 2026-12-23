@@ -29,6 +29,7 @@ import { filingEntryFor } from "@/lib/filing-calendar";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { serviceSentence } from "@/lib/priority-index-view";
 import { seatAhead } from "@/lib/seat-ahead";
+import { takesOffice } from "@/lib/seat-words";
 import { BRIEF_NOTE_IDS, BRIEF_NOTES, briefBallots, briefFindings, sourceLink, votesToWin, type Ballot, type BriefNoteId } from "@/lib/seat-brief";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFacts, seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata, publicOrigin } from "@/lib/seo";
@@ -76,8 +77,8 @@ export default async function SeatBriefPage({ params }: Props) {
   if (!seat) notFound();
   const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), paid = moneyForSeat(seat), voted = votesForSeat(seat);
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
-  const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
-  const ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
+  const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...(ballot.page ? [{ url: ballot.page, host: "Wikipedia" }] : []), ...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
+  const leaves = takesOffice(seat), ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
   const printed = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date()), scored = seatFacts().filter((other) => other.rank !== null).length;
   return (
     <Shell>
@@ -88,7 +89,7 @@ export default async function SeatBriefPage({ params }: Props) {
           <header className="brief-head">
             <p className="eyebrow">SEAT BRIEF · LEFT FIELD</p>
             <h1>{seat.label}</h1>
-            <p className="lede">{CHAMBER_NAMES[seat.chamber]}. {ahead?.kind === "special" ? "Last won by" : "Held by"} {seat.holder}{seat.party === "Other" ? "" : `, ${seat.party}`}. {seat.nextElection === null ? "The next election is not recorded." : `Next election ${seat.nextElection}.`}</p>
+            <p className="lede">{CHAMBER_NAMES[seat.chamber]}. {ahead?.kind === "special" ? "Last won by" : "Held by"} {seat.holder}{seat.party === "Other" ? "" : `, ${seat.party}`}{leaves ? `, who leaves office ${leaves}` : ""}. {seat.nextElection === null ? "The next election is not recorded." : `Next election ${seat.nextElection}.`}</p>
             <BriefNames />
             <p className="brief-date">{printed}</p>
           </header>
@@ -100,7 +101,7 @@ export default async function SeatBriefPage({ params }: Props) {
               <h3>What the record shows</h3>
               <ul>
                 {ahead && <li>{ahead.label}: {ahead.text}</li>}
-                {[...findings, ...memberMoneyFindings(paid), ...moneyFindings(seat, row?.bioguideId)].map((finding) => <li key={finding}>{finding}</li>)}
+                {[...findings, ...(leaves ? [] : memberMoneyFindings(paid)), ...moneyFindings(seat, row?.bioguideId)].map((finding) => <li key={finding}>{finding}</li>)}
                 {seat.score !== null && seat.rank !== null && <li>Left Field scores it {seat.score.toFixed(1)}, number {fmtCount(seat.rank)} of {fmtCount(scored)} seats. The score ranks where to look first. It is not a forecast.</li>}
               </ul>
             </div>
@@ -130,7 +131,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {ballots.length > 0 ? <div className="brief-ballots">{ballots.map((ballot) => <BallotTable key={ballot.id} ballot={ballot} />)}</div> : <p className="seat-gap">No earlier contest for this seat is retained.</p>}
             {!seat.primary && seat.primaryReason && <p className="seat-gap">Primary: {seat.primaryReason}</p>}
             {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
-            {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} />}
+            {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} seat={seat} />}
             <RegisteredLine seat={seat} />
             {note("candidates")}
           </section>
