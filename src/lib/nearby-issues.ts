@@ -14,7 +14,7 @@ import { answersForSeat, seatFacts, type SeatAnswer, type SeatFacts } from "./se
 export const NEARBY_GROUPS = [
   { id: "abortion", name: "A constitutional right to abortion", questions: ["AZ-2024-139", "CA-2022-1", "CO-2024-79", "FL-2024-4", "KY-2022-2", "MO-2024-3", "MT-2024-128", "SD-2024-g"] },
   { id: "minimum-wage", name: "A higher minimum wage", questions: ["AK-2024-1", "CA-2024-32", "MO-2024-a", "NE-2022-433", "NV-2022-2"] },
-  { id: "marijuana", name: "Legal marijuana", questions: ["AR-2022-4", "FL-2024-3", "MO-2022-3", "ND-2024-5", "SD-2024-29"] },
+  { id: "marijuana", name: "Legal marijuana", questions: ["AR-2022-4", "FL-2024-3", "MA-2026-8", "MO-2022-3", "ND-2024-5", "SD-2024-29"] },
 ] as const satisfies readonly Readonly<{ id: string; name: string; questions: readonly string[] }>[];
 
 /** How close the presidential margin has to be, in points: the wider band only where the narrow one finds too few places. */

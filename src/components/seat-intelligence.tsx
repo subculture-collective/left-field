@@ -13,6 +13,7 @@ import { PrivateLink } from "@/components/private-page";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { advisoryFor, advisoryShare } from "@/lib/massachusetts-questions";
 import { closePrimaryFor } from "@/lib/close-primaries";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { standingAmongPeers, standingWords } from "@/lib/congress-record";
@@ -22,9 +23,9 @@ import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type Se
 import { districtCode } from "@/lib/district-areas";
 import { nearbyIssues } from "@/lib/nearby-issues";
 import { seatQuerySearch } from "@/lib/seat-finder";
-import { generalWords, presidentWords } from "@/lib/seat-words";
+import { generalWords, listed, presidentWords } from "@/lib/seat-words";
 import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
-import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
+import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles, type ShareKey } from "@/rapid-acquisition/district-profiles";
 import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF, memberRecordFor, type MemberRecordRow } from "@/rapid-acquisition/member-records";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
@@ -76,9 +77,34 @@ export function NearbyIssues({ seat }: { seat: SeatFacts }) {
   );
 }
 
+const QUESTION_STATES = new Set(BALLOT_QUESTIONS.map(({ stateCode }) => stateCode)).size, QUESTION_YEARS = listed([...new Set(BALLOT_QUESTIONS.map(({ year }) => String(year)))].sort());
+
+/** Massachusetts General Laws, chapter 53, sections 19 to 21: the signatures a question needs, and the first Wednesday of August 2028. */
+const INSTRUCTION_RULE = { page: "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVIII/Chapter53/Section19", due: "2028-08-02", signatures: { state_house: 200, state_senate: 1_200 } } as const;
+
+/** What the district's voters told their own representative to do, and how to ask them something in 2028. Only Massachusetts asks. */
+export function Instructions({ seat }: { seat: SeatFacts }) {
+  if (seat.stateCode !== "MA" || !(seat.chamber === "state_house" || seat.chamber === "state_senate")) return null;
+  const votes = advisoryFor(seat.id), member = seat.chamber === "state_house" ? "representative" : "senator";
+  return (
+    <div className="nearby-issues">
+      <h3>{votes.length > 0 ? `What the district told its ${member}` : `Ask this district to instruct its ${member}`}</h3>
+      {votes.length > 0 && <ul>
+        {votes.map((vote) => (
+          <li key={vote.page}>
+            <p><strong>{percent(advisoryShare(vote))}</strong> voted {vote.stand}.</p>
+            <small>{vote.year}, {fmtCount(vote.yes + vote.no)} votes. <a href={vote.page}>The state’s count</a></small>
+          </li>
+        ))}
+      </ul>}
+      <p className="seat-note">{votes.length > 0 ? "These answers do not bind the representative. " : ""}{fmtCount(INSTRUCTION_RULE.signatures[seat.chamber])} voters of the district can put a question on its ballot that tells the {member} how to vote. For November 2028 the signatures are due by {fmtDate(INSTRUCTION_RULE.due)}, and a question much like one asked in the last three years is not allowed. The answer is a count of the district’s own voters, and collecting the signatures is a first round of doors. <a href={INSTRUCTION_RULE.page}>The law</a></p>
+    </div>
+  );
+}
+
 export function Issues({ seat, answers }: { seat: SeatFacts; answers: readonly SeatAnswer[] }) {
   const statewide = seat.chamber === "senate" || seat.chamber === "governor";
-  if (answers.length === 0) return <p className="seat-gap">None of the statewide ballot questions Left Field retains can be placed in this district. The retained questions are from 2022 and 2024, in 23 states.</p>;
+  if (answers.length === 0) return <p className="seat-gap">None of the statewide ballot questions Left Field retains can be placed in this district. The retained questions are from {QUESTION_YEARS}, in {QUESTION_STATES} states.</p>;
   return (
     <>
       <ul className="issue-list">
@@ -181,6 +207,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <p className="eyebrow">ISSUES</p>
         <h2 id="issues-title">How the {place} voted on the issues</h2>
         <Issues seat={seat} answers={answers} />
+        <Instructions seat={seat} />
         <NearbyIssues seat={seat} />
       </section>
 

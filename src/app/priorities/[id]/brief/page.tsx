@@ -20,7 +20,7 @@ import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
-import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
+import { Instructions, Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
 import { districtCode } from "@/lib/district-areas";
 import { votesForSeat } from "@/lib/key-votes";
@@ -172,6 +172,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <h2 id="b-district"><span>7</span> The {place}</h2>
             <h3>How it voted on the issues</h3>
             <Issues seat={seat} answers={answers} />
+            <Instructions seat={seat} />
             <NearbyIssues seat={seat} />
             <h3>Who lives here</h3>
             <People seat={seat} profile={profileForSeat(seat)} />

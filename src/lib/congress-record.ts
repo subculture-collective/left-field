@@ -104,4 +104,4 @@ export function wageGaps(seats: readonly SeatFacts[] = seatFacts()): Gap[] {
   }).sort((left, right) => right.answer.share - left.answer.share || (left.seat.label < right.seat.label ? -1 : 1));
 }
 /** Ballot questions that set or defended a minimum wage. The others under "Wages and unions" are about unions. */
-export const WAGE_QUESTIONS: ReadonlySet<string> = new Set(["AK-2024-1", "AZ-2024-138", "CA-2024-32", "MO-2024-a", "NE-2022-433", "NV-2022-2"]);
+export const WAGE_QUESTIONS: ReadonlySet<string> = new Set(["AK-2024-1", "AZ-2024-138", "CA-2024-32", "MA-2024-5", "MO-2024-a", "NE-2022-433", "NV-2022-2"]);

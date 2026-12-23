@@ -28,5 +28,5 @@ describe("nearbyIssues", () => {
     const missouri = seatFactsFor("seat_state_mo_lower_102_1")!;
     expect(nearbyIssues(missouri).map((issue) => issue.id)).not.toContain("abortion");
   });
-  it("names only questions that are retained", () => { expect(NEARBY_GROUPS.flatMap((group) => group.questions)).toHaveLength(18); expect(() => nearbyIssues(base)).not.toThrow(); });
+  it("names only questions that are retained", () => { expect(NEARBY_GROUPS.flatMap((group) => group.questions)).toHaveLength(19); expect(() => nearbyIssues(base)).not.toThrow(); });
 });

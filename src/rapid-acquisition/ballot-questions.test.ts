@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { answerOf, ballotQuestion, BALLOT_QUESTIONS, questionFor, QUESTION_TOPICS } from "./ballot-questions";
+import { answerOf, ballotQuestion, BALLOT_QUESTIONS, MASSACHUSETTS_QUESTIONS, PRECINCT_FILE_QUESTIONS, questionFor, QUESTION_TOPICS } from "./ballot-questions";
 
 describe("BALLOT_QUESTIONS", () => {
-  it("has 55 questions with ids that are all different", () => {
-    expect(BALLOT_QUESTIONS).toHaveLength(55);
+  it("has 55 questions from the precinct files and 13 from Massachusetts, with ids that are all different", () => {
+    expect(PRECINCT_FILE_QUESTIONS).toHaveLength(55);
+    expect(MASSACHUSETTS_QUESTIONS).toHaveLength(13);
+    expect(BALLOT_QUESTIONS).toEqual([...PRECINCT_FILE_QUESTIONS, ...MASSACHUSETTS_QUESTIONS]);
     const ids = BALLOT_QUESTIONS.map((question) => question.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
@@ -75,7 +77,7 @@ describe("questionFor", () => {
   });
 
   it("finds each question from its own office text, and no other question from it", () => {
-    for (const question of BALLOT_QUESTIONS) {
+    for (const question of PRECINCT_FILE_QUESTIONS) {
       expect(questionFor(question.stateCode, question.year, question.office), question.id).toBe(question);
       expect(questionFor(question.stateCode, question.year, `${question.office} (YES/NO)`), question.id).toBe(question);
       expect(questionFor(question.stateCode, question.year, `${question.office}9`), question.id).toBeUndefined();

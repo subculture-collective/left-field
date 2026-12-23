@@ -34,7 +34,7 @@ describe("summariseIssues on hand-made seats", () => {
   const rows = summariseIssues(seats, (row) => shares[row.id] ?? []);
 
   it("returns every question once, in the order of the list, found or not", () => {
-    expect(rows).toHaveLength(55);
+    expect(rows).toHaveLength(68);
     expect(rows.map((row) => row.question.id)).toEqual(BALLOT_QUESTIONS.map((question) => question.id));
     expect(rows.filter((row) => row.placed !== null).map((row) => row.question.id).sort()).toEqual(["AZ-2024-139", "MO-2024-3", "MO-2024-a"]);
   });
@@ -93,9 +93,9 @@ describe("summariseIssues on hand-made seats", () => {
 describe("issueResults on the retained seats", () => {
   const rows = issueResults();
 
-  it("returns all 55 questions once", () => {
-    expect(rows).toHaveLength(55);
-    expect(new Set(rows.map((row) => row.question.id)).size).toBe(55);
+  it("returns all 68 questions once", () => {
+    expect(rows).toHaveLength(68);
+    expect(new Set(rows.map((row) => row.question.id)).size).toBe(68);
     expect(issueResults()).toBe(rows);
   });
 

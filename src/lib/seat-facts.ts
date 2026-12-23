@@ -14,6 +14,7 @@ import { readStatewidePresidential2024Pinned } from "@/rapid-acquisition/statewi
 
 import type { PriorityChamber, PublicPriorityBrief } from "./house-priority-index";
 import { legislativeYears, nextRegularElectionYear } from "./election-years";
+import { massachusettsCounts, massachusettsStatewide } from "./massachusetts-questions";
 import { loadOutcomeLedger } from "./outcome-ledger-view";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 import { priorityStandings } from "./priority-index-view";
@@ -318,8 +319,16 @@ export function districtOf(seat: Pick<SeatFacts, "id" | "chamber" | "label">): R
   const summary = summaries().get(seat.id);
   return summary ? { chamber: summary.chamber, district: districtKey(summary.district) } : null;
 }
+/** Massachusetts is in no national precinct file; its own count of each question is used instead. */
+function massachusettsAnswers(seat: Pick<SeatFacts, "id" | "chamber">): readonly SeatAnswer[] {
+  const percent = (question: BallotQuestion, { yes, no }: Readonly<{ yes: number; no: number }>): number => round((100 * (question.counted === "yes" ? yes : no)) / (yes + no))!;
+  return (seat.chamber === "senate" || seat.chamber === "governor" ? massachusettsStatewide() : massachusettsCounts(seat.id))
+    .map(({ question, yes, no, statewide }): SeatAnswer => ({ question, share: percent(question, { yes, no }), statewideShare: percent(question, statewide), votes: yes + no, quality: "measured" }))
+    .sort((left, right) => right.question.year - left.question.year);
+}
 /** The questions a seat's own voters answered, newest first. For a statewide office that is the whole state's answer. */
 export function answersForSeat(seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): readonly SeatAnswer[] {
+  if (seat.stateCode === "MA") return massachusettsAnswers(seat);
   if (seat.chamber === "senate" || seat.chamber === "governor") {
     return questionPackage().questions.map((result) => ({ result, question: ballotQuestion(result.id) })).filter(({ question }) => question.stateCode === seat.stateCode).sort((left, right) => right.question.year - left.question.year)
       .map(({ result: { statewide }, question }) => { const share = round((100 * statewide[question.counted]) / (statewide.yes + statewide.no))!; return { question, share, statewideShare: share, votes: statewide.yes + statewide.no, quality: "measured" as const }; });

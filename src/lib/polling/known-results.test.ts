@@ -90,8 +90,8 @@ describe("knownResults on hand-made seats", () => {
 describe("the question each ballot measure asks", () => {
   const rows = knownResults(seat(), BALLOT_QUESTIONS.map((entry) => answer(entry, 61.3)));
 
-  it("asks about all 55 measures", () => {
-    expect(rows).toHaveLength(55);
+  it("asks about all 68 measures", () => {
+    expect(rows).toHaveLength(68);
   });
 
   it("asks yes, no or did not vote, in the same words for every measure", () => {

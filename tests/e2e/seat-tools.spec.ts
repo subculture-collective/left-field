@@ -203,6 +203,16 @@ test("an issue question leads to the seats that voted on it", async ({ page }) =
   await expect(page.locator(".finder-table tbody tr").first()).toContainText("statewide");
 });
 
+test("what a Massachusetts district told its representative leads to that district", async ({ page }) => {
+  await navigate(page, "/issues");
+  const demand = page.locator("#instructions li").filter({ hasText: "For single-payer health care" }).first();
+  await expect(demand).toContainText("Won in all of 31 votes");
+  await demand.getByText("The districts").click();
+  await demand.getByRole("link", { name: "25th Middlesex" }).click();
+  await expect(page.getByRole("heading", { name: "What the district told its representative" })).toBeVisible();
+  await expect(page.locator(".nearby-issues").first()).toContainText("85.1% voted for single-payer health care");
+});
+
 test("a seat's page opens both tools with that seat filled in", async ({ page }) => {
   await navigate(page, `/priorities/${NY14}`);
   for (const heading of ["What it took to win", "Who lives here", "Where else to look"]) await expect(page.getByRole("heading", { name: heading })).toBeVisible();

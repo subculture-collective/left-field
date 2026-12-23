@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { fmtCount, Shell } from "@/components/presentational";
+import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { issueResults, type IssueResult } from "@/lib/issue-results";
+import { advisoryDemands, advisoryShare } from "@/lib/massachusetts-questions";
 import { seatQuerySearch } from "@/lib/seat-finder";
+import { listed } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 import { QUESTION_TOPICS, type QuestionTopic } from "@/rapid-acquisition/ballot-questions";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/issues", "Issues voters decided", "55 statewide ballot questions from 2022 and 2024 on wages, housing, health care, abortion and more, counted in each legislative seat beside the vote for president.");
+export const metadata: Metadata = pageMetadata("/issues", "Issues voters decided", "Statewide ballot questions from 2022 to 2026 on wages, housing, health care, abortion and more, counted in each legislative seat beside the vote for president.");
 
 const percent = (value: number): string => `${value.toFixed(1)}%`;
 const seatsLink = (row: IssueResult, more: Parameters<typeof seatQuerySearch>[0] = {}): string => `/find${seatQuerySearch({ state: row.question.stateCode, ...(row.placed ? { chamber: row.placed.chamber } : {}), issue: row.question.id, sort: "issue", ...more })}`;
@@ -40,7 +42,7 @@ function Question({ row }: { row: IssueResult }) {
 }
 
 export default function Issues() {
-  const rows = issueResults(), topics = Object.keys(QUESTION_TOPICS) as QuestionTopic[];
+  const rows = issueResults(), demands = advisoryDemands(), topics = Object.keys(QUESTION_TOPICS) as QuestionTopic[];
   const furthest = [...rows].filter((row) => row.placed?.aheadOfHarris != null && row.statewideShare > 50).sort((left, right) => right.placed!.aheadOfHarris! - left.placed!.aheadOfHarris!).slice(0, 6);
   return (
     <Shell>
@@ -71,12 +73,28 @@ export default function Issues() {
             </section>
           );
         })}
+        <section className="issue-topic" id="instructions" aria-labelledby="instructions-title">
+          <h2 id="instructions-title">What districts told their own representative</h2>
+          <p className="issue-intro">In Massachusetts, 200 voters of a house district can put a question on its ballot that tells their representative how to vote, and 1,200 can do it in a senate district. The answer does not bind the member, but it counts what their own voters want. For November 2028 the signatures are due by {fmtDate("2028-08-02")}. <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVIII/Chapter53/Section19">The law</a></p>
+          <ul>
+            {demands.map((demand) => (
+              <li key={demand.stand}>
+                <div className="issue-what"><p><strong>{listed(demand.years.map(String))}.</strong> {demand.stand.charAt(0).toUpperCase()}{demand.stand.slice(1)}.</p><small>{QUESTION_TOPICS[demand.topic]}</small></div>
+                <div className="issue-share"><p>{demand.votes.length === 1 ? <><strong>{percent(demand.high)}</strong> voted yes</> : <><strong>{percent(demand.low)}</strong> to <strong>{percent(demand.high)}</strong> voted yes</>}</p></div>
+                <div className="issue-seats">
+                  <p>{demand.votes.length === 1 ? (demand.won ? "Won in the one district asked." : "Lost in the one district asked.") : <>Won in <strong>{demand.won === demand.votes.length ? "all" : demand.won}</strong> of {fmtCount(demand.votes.length)} votes.</>}</p>
+                  <details><summary>{demand.votes.length === 1 ? "The district" : "The districts"}</summary><ul>{demand.votes.map((vote) => <li key={vote.page}>{vote.seat ? <Link prefetch={false} href={`/priorities/${vote.seat}`}>{vote.district}</Link> : vote.district}, {vote.year}: {percent(advisoryShare(vote))}</li>)}</ul></details>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section className="finder-reading" aria-labelledby="issues-reading">
           <h2 id="issues-reading">How to read this</h2>
           <ul>
             <li>These are counted votes, not a poll. The share is always for the left’s side of the question, whether that was yes or no.</li>
             <li>A vote for a measure is not a vote for a candidate who backs it. Wording, spending and who turned out all moved these results, so compare a district with its own state first.</li>
-            <li>Questions from 2022 were decided by a smaller electorate than the one that chose a president in 2024, so their gap with Harris mixes two different turnouts.</li>
+            <li>Questions from 2022 were decided by a smaller electorate than the one that chose a president in 2024, so their gap with Harris mixes two different turnouts. The same goes for Massachusetts in 2026.</li>
             <li>Seats are left out where too many precincts are shared between districts to place their votes. <Link prefetch={false} href="/methodology#district-votes">How votes are placed in districts</Link></li>
             <li>Left Field chose the questions and decided which side counts as the left’s. <Link prefetch={false} href="/corrections">Tell us if one is wrong or missing</Link>.</li>
           </ul>

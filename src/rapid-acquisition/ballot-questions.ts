@@ -25,10 +25,10 @@ export type QuestionTopic = keyof typeof QUESTION_TOPICS;
 export interface BallotQuestion {
   readonly id: string;
   readonly stateCode: string;
-  readonly year: 2022 | 2024;
+  readonly year: 2022 | 2024 | 2026;
   /** What the ballot called it. */
   readonly name: string;
-  /** How the precinct file names the contest: the start of its office field. */
+  /** How the precinct file names the contest: the start of its office field. For Massachusetts, whose own files hold one question each, the name again. */
   readonly office: string;
   readonly topic: QuestionTopic;
   /** What a yes vote did. */
@@ -39,7 +39,8 @@ export interface BallotQuestion {
   readonly statewideYes: number;
 }
 
-type Entry = readonly [stateCode: string, year: 2022 | 2024, number: string, name: string, office: string, topic: QuestionTopic, statewideYes: number, yesMeant: string, counted: "yes" | "no", stand: string];
+type Entry = readonly [stateCode: string, year: 2022 | 2024 | 2026, number: string, name: string, office: string, topic: QuestionTopic, statewideYes: number, yesMeant: string, counted: "yes" | "no", stand: string];
+/** The questions counted from the national precinct files of 2022 and 2024. */
 const ENTRIES: readonly Entry[] = [
   ["AK", 2024, "1", "Ballot Measure 1", "BALLOT MEASURE NO. 1", "wages", 58.0, "Raise the minimum wage to $15 by 2027 and require paid sick leave", "yes", "for a $15 minimum wage and paid sick leave"],
   ["AZ", 2024, "138", "Proposition 138", "PROPOSITION 138", "wages", 25.2, "Let employers pay tipped workers up to 25% less than the minimum wage", "no", "against a lower wage for tipped workers"],
@@ -109,14 +110,34 @@ const ENTRIES: readonly Entry[] = [
   ["FL", 2024, "6", "Amendment 6", "AMENDMENT NO 6", "democracy", 50.4, "End public funding of statewide campaigns", "no", "to keep public funding of campaigns"],
 ];
 
-export const BALLOT_QUESTIONS: readonly BallotQuestion[] = ENTRIES.map(([stateCode, year, number, name, office, topic, statewideYes, yesMeant, counted, stand]) => ({ id: `${stateCode}-${year}-${number}`, stateCode, year, name, office, topic, yesMeant, counted, stand, statewideYes }));
+/** Massachusetts, from the state's own count of each question by precinct; see scripts/build-massachusetts-question-votes.ts. */
+const MASSACHUSETTS: readonly (readonly [year: 2022 | 2024 | 2026, number: string, topic: QuestionTopic, statewideYes: number, yesMeant: string, counted: "yes" | "no", stand: string])[] = [
+  [2026, "2", "wages", 64.3, "Let the state's public defenders bargain collectively", "yes", "for letting public defenders bargain collectively"],
+  [2026, "5", "taxes", 47.6, "Tighten the cap on the revenue the state can collect in a year", "no", "against a tighter cap on state revenue"],
+  [2026, "6", "climate", 61.1, "Set aside the sales tax on sporting goods for a conservation fund", "yes", "for setting sales tax money aside for conservation"],
+  [2026, "8", "marijuana", 24.3, "Repeal the laws that allow marijuana to be sold", "no", "to keep marijuana sales legal"],
+  [2026, "1", "democracy", 85.9, "Open most records of the legislature and the governor's office to the public", "yes", "for opening the legislature's and governor's records"],
+  [2026, "4", "democracy", 56.7, "Let people register to vote on Election Day", "yes", "for Election Day voter registration"],
+  [2024, "3", "wages", 54.1, "Let rideshare drivers form unions and bargain across the industry", "yes", "for letting rideshare drivers unionize"],
+  [2024, "5", "wages", 35.9, "Raise the wage employers must pay tipped workers to the full minimum wage by 2029", "yes", "for the full minimum wage for tipped workers"],
+  [2024, "2", "schools", 59.1, "Stop requiring students to pass the state's tests to get a high school diploma", "yes", "for ending the test requirement for a diploma"],
+  [2024, "1", "democracy", 71.6, "Let the state auditor audit the legislature", "yes", "for auditing the legislature"],
+  [2022, "1", "taxes", 52.2, "Add a 4% tax on income over $1 million for schools and transport", "yes", "for a 4% tax on incomes over $1 million"],
+  [2022, "2", "health", 71.6, "Make dental insurers spend at least 83% of premiums on care", "yes", "for limiting what dental insurers keep"],
+  [2022, "4", "immigration", 53.9, "Keep a law that lets immigrants without legal status get a driver's license", "yes", "for driver's licenses whatever a person's immigration status"],
+];
+
+const question = ([stateCode, year, number, name, office, topic, statewideYes, yesMeant, counted, stand]: Entry): BallotQuestion => ({ id: `${stateCode}-${year}-${number}`, stateCode, year, name, office, topic, yesMeant, counted, stand, statewideYes });
+export const PRECINCT_FILE_QUESTIONS = ENTRIES.map(question) as readonly (BallotQuestion & { readonly year: 2022 | 2024 })[];
+export const MASSACHUSETTS_QUESTIONS: readonly BallotQuestion[] = MASSACHUSETTS.map(([year, number, topic, statewideYes, yesMeant, counted, stand]) => question(["MA", year, number, `Question ${number}`, `Question ${number}`, topic, statewideYes, yesMeant, counted, stand]));
+export const BALLOT_QUESTIONS: readonly BallotQuestion[] = [...PRECINCT_FILE_QUESTIONS, ...MASSACHUSETTS_QUESTIONS];
 
 const byId = new Map(BALLOT_QUESTIONS.map((question) => [question.id, question]));
 export const ballotQuestion = (id: string): BallotQuestion => byId.get(id) ?? (() => { throw new Error(`BALLOT_QUESTION_UNKNOWN:${id}`); })();
 
 /** "PROPOSITION 3" must not match "PROPOSITION 36". */
 export const questionFor = (stateCode: string, year: number, office: string): BallotQuestion | undefined =>
-  BALLOT_QUESTIONS.find((question) => question.stateCode === stateCode && question.year === year && office.startsWith(question.office) && !/[0-9A-Z]/.test(office[question.office.length] ?? ""));
+  PRECINCT_FILE_QUESTIONS.find((question) => question.stateCode === stateCode && question.year === year && office.startsWith(question.office) && !/[0-9A-Z]/.test(office[question.office.length] ?? ""));
 
 /** "YES", "FOR THE MEASURE" and "APPROVED" all mean yes; anything that is neither is not an answer. */
 export const answerOf = (candidate: string): "YES" | "NO" | null => /^(YES|FOR|APPROVED?)\b/i.test(candidate) ? "YES" : /^(NO|AGAINST|REJECT(ED)?)\b/i.test(candidate) ? "NO" : null;

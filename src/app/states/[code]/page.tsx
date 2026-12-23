@@ -228,7 +228,7 @@ export default async function StatePage({ params }: Props) {
               <p><strong>{statewideShare.toFixed(1)}%</strong> {question.stand}<small>{question.year}, {QUESTION_TOPICS[question.topic]}. {question.name}</small></p>
               {placed ? <p>It won in {fmtCount(placed.wonBy)} of {fmtCount(placed.seats)} districts. {placed.crossover > 0 ? `Trump carried ${fmtCount(placed.crossover)} of those.` : ""} <Link prefetch={false} href={`/find${seatQuerySearch({ state: state.code, chamber: placed.chamber, issue: question.id, sort: "issue" })}`}>The districts</Link></p> : <p className="seat-gap">The state’s precincts cannot be placed in its districts, so only the statewide count is kept.</p>}
             </li>
-          ))}</ul> : <p className="seat-gap">No statewide ballot question from 2022 or 2024 is retained for {name}. A seat’s page shows how similar districts elsewhere voted.</p>}
+          ))}</ul> : <p className="seat-gap">No statewide ballot question since 2022 is retained for {name}. A seat’s page shows how similar districts elsewhere voted.</p>}
         </section>}
 
         {!district && <section className="record-section" aria-labelledby="run-title">
