@@ -106,7 +106,8 @@ export default function About() {
             <dt>Who SUBCULT may work for</dt>
             <dd>
               Campaigns, party committees, unions, and advocacy groups can hire
-              SUBCULT to research seats. Nobody has done so yet.
+              SUBCULT to research seats. Nobody has done so yet.{" "}
+              <Link href="/research">What the work is</Link>.
             </dd>
             <dt>What a client cannot buy</dt>
             <dd>

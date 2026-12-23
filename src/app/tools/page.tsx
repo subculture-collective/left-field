@@ -44,7 +44,7 @@ export default function Tools() {
             <li>The poll kit and the brief keep your work in your browser. A campaign plan is kept in the page’s address, so anyone you send it to can read it. The site’s visit records are off on all three.</li>
             <li>A tool shows where its numbers come from and marks the ones that are guesses. Replace the guesses with your own.</li>
           </ul>
-          <p>Want someone to do this for a seat with you? <Link href="/about#paid-research">Who can pay for research</Link>.</p>
+          <p>Want someone to do this for a seat with you? <Link href="/research">Seat research</Link>.</p>
         </section>
       </main>
     </Shell>

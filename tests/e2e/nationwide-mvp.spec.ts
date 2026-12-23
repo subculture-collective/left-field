@@ -47,9 +47,11 @@ test("answers 404 for unknown seats and briefs, with share images and security h
   }
 });
 
-test("the footer leads to who can pay for research", async ({ page }) => {
+test("the footer leads to the research on offer and who can pay for it", async ({ page }) => {
   await navigate(page, "/methodology");
-  await page.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Who can pay for research" }).click();
+  await page.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Seat research" }).click();
+  await expect(page).toHaveURL(/\/research$/);
+  await page.getByRole("link", { name: "The full rules" }).click();
   await expect(page).toHaveURL(/\/about#paid-research$/);
   await expect(page.getByRole("heading", { name: "Who can pay for research" })).toBeInViewport();
 });
