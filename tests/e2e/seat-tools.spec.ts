@@ -7,7 +7,9 @@ import { strFromU8, unzipSync } from "fflate";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/", "/new", "/ballot-access", "/ballot-access?office=state_house&route=signatures&sort=signatures", "/new?state=NY&kind=signed", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/votes", "/votes?vote=h-israel-aid&side=against&seats=harris30", "/find?votes=third&party=D&president=harris30&sort=against_left", "/open-seats", "/open-seats?party=all&year=2028&state=CO", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/cities?state=PA&office=mayor&when=all&sort=harris", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/", "/new", "/ballot-access", "/ballot-access?office=state_house&route=signatures&sort=signatures", "/new?state=NY&kind=signed", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/new-members", "/new-members?kind=beat&sort=primary", "/endorsements", "/endorsements?by=dsa&kind=against&year=2026", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/votes", "/votes?vote=h-israel-aid&side=against&seats=harris30", "/find?votes=third&party=D&president=harris30&sort=against_left", "/open-seats", "/open-seats?party=all&year=2028&state=CO", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/cities?state=PA&office=mayor&when=all&sort=harris", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+/** A test has two minutes, so the sweeps go through the pages 15 at a time. */
+const PARTS = Array.from({ length: Math.ceil(PAGES.length / 15) }, (_, part) => PAGES.slice(part * 15, (part + 1) * 15));
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -115,6 +117,19 @@ test("a district's primary money leads to who paid for it", async ({ page }) => 
   await expect(row).toContainText(/Justice Democrats: \$[\d,.]+( million)? for Melat Kiros/);
 });
 
+test("a district's endorsements lead to their sources, and an endorser to its primaries", async ({ page }) => {
+  await navigate(page, "/priorities/seat_house_co_01_current");
+  await page.getByRole("link", { name: "Every endorsement here, with its source" }).click();
+  await expect(page).toHaveURL(/\/endorsements\?state=CO&year=2026#2026-CO01$/);
+  const row = page.locator("[id='2026-CO01']");
+  await row.getByText("Sources").click();
+  await expect(row.getByRole("link", { name: "SEIU" }).first()).toHaveAttribute("href", /^https?:/);
+  await navigate(page, "/endorsements");
+  await page.getByRole("region", { name: "Records: Groups on the left" }).getByRole("link", { name: "Democratic Socialists of America" }).click();
+  await expect(page).toHaveURL(/by=dsa#list$/);
+  await expect(page.getByRole("combobox", { name: "Endorser" })).toHaveValue("dsa");
+});
+
 test("challengers can be put in order and downloaded", async ({ page }) => {
   await navigate(page, "/challengers");
   await page.getByRole("combobox", { name: "Order" }).selectOption("raised");
@@ -129,6 +144,7 @@ for (const [path, controls, show] of [
   ["/member-money", { "PACs of": "energy", Party: "all" }, "Show members"],
   ["/open-seats", { "Held by": "all", State: "CO" }, "Show seats"],
   ["/votes", { Party: "R", Order: "crossed" }, "Show members"],
+  ["/new-members", { Who: "open", State: "TX" }, "Show members"],
 ] as const) test(`${path} keeps its choices in the address and downloads the same list`, async ({ page }) => {
   await navigate(page, path);
   for (const [name, value] of Object.entries(controls)) await page.getByRole("combobox", { name, exact: true }).selectOption(value);
@@ -342,16 +358,16 @@ test("serves the filing calendar as a calendar file", async ({ page, request }) 
   expect(await events(one)).toBeLessThan(5);
 });
 
-test("the seat pages and tools fit the viewport", async ({ page }) => {
-  for (const path of PAGES) {
+for (const [part, paths] of PARTS.entries()) test(`the seat pages and tools fit the viewport, part ${part + 1}`, async ({ page }) => {
+  for (const path of paths) {
     const response = await navigate(page, path);
     expect(response?.status(), path).toBe(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
   }
 });
 
-test("@a11y has no detectable WCAG A/AA violations on the seat pages and tools", async ({ page }) => {
-  for (const path of PAGES) {
+for (const [part, paths] of PARTS.entries()) test(`@a11y has no detectable WCAG A/AA violations on the seat pages and tools, part ${part + 1}`, async ({ page }) => {
+  for (const path of paths) {
     await navigate(page, path);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations.map(({ id, nodes }) => `${id}: ${nodes.slice(0, 3).map((node) => node.target.join(" ")).join(", ")} (${nodes.length})`), path).toEqual([]);

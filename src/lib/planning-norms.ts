@@ -3,7 +3,7 @@ import { PRIMARY_RUNOFF_THRESHOLDS } from "@/rapid-acquisition/seat-outcome-reso
 import { readStatePrimaryResults2026 } from "@/rapid-acquisition/state-primary-results-2026";
 
 import { type Evidence, type PlanSeat, type Race, type SharedRace, type TargetShare } from "./campaign-math";
-import { CHAMBER_NAMES, seatFacts, type SeatContest, type SeatFacts } from "./seat-facts";
+import { CHAMBER_NAMES, federalBallotsFor, seatFacts, type SeatContest, type SeatFacts } from "./seat-facts";
 
 /** Planning figures measured from the retained results, so the planner starts from evidence and not from a rule of thumb. */
 const at = (sorted: readonly number[], point: number): number => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * point))]!;
@@ -44,11 +44,11 @@ function ratioIndex(): ReadonlyMap<string, readonly number[]> {
   }
   return (ratios = new Map([...map].map(([key, values]) => [key, ascending(values)])));
 }
-/** Votes in a contested Democratic primary as a share of the district's Democratic votes in 2024: the state's own median from five contests, or the country's. */
+/** Votes in a contested Democratic primary as a share of the district's Democratic votes, Harris's in 2024 or the seat's own in its last general: the state's own median from five contests, or the country's. */
 export function primaryTurnoutNorm(seat: SeatFacts): TurnoutNorm | null {
   const state = ratioIndex().get(`${seat.stateCode}|${seat.chamber}`), local = state !== undefined && state.length >= 5, values = local ? state : ratioIndex().get(seat.chamber);
   if (!values || values.length < 5) return null;
-  return { ratio: at(values, 0.5), low: at(values, 0.1), high: at(values, 0.9), contests: values.length, where: local ? `${seat.stateCode} ${CHAMBER_NAMES[seat.chamber]} seats` : `${CHAMBER_NAMES[seat.chamber]} seats nationwide`, base: seat.chamber === "house" ? "the Democratic votes for the seat in 2024" : "Harris’s votes there in 2024" };
+  return { ratio: at(values, 0.5), low: at(values, 0.1), high: at(values, 0.9), contests: values.length, where: local ? `${seat.stateCode} ${CHAMBER_NAMES[seat.chamber]} seats` : `${CHAMBER_NAMES[seat.chamber]} seats nationwide`, base: seat.chamber === "house" ? `the Democratic votes for the seat in ${seat.general!.year}` : "Harris’s votes there in 2024" };
 }
 
 /** The races of a district that fills several places together, with the line between winning and missing where the retained count has one. */
@@ -72,9 +72,11 @@ export function planSeat(seat: SeatFacts): PlanSeat {
   if (typical) primary.push(typical);
   if (last && !primary.includes(last)) primary.push(last);
   const lastGeneral = seat.general?.totalVotes && seat.general.places === 1 ? { value: seat.general.totalVotes, label: `Last general election, ${seat.general.year}`, source: `${whole(seat.general.totalVotes)} votes.${seat.general.note ? ` ${seat.general.note}` : ""}` } : null;
+  // Far more people vote when the presidency is on the ballot too, so a House seat's 2024 count speaks for 2028 better than its 2026 one.
+  const federal = federalBallotsFor(seat.id), earlier = federal?.presidentialYear?.totalVotes ? { value: federal.presidentialYear.totalVotes, label: `${federal.presidentialYear.date.slice(0, 4)} general election, a presidential year`, source: `${whole(federal.presidentialYear.totalVotes)} votes.${federal.lines ? ` ${federal.lines}` : ""}` } : null;
   const presidential = president?.harrisVotes && president.trumpVotes ? { value: president.harrisVotes + president.trumpVotes, label: "Presidential election, 2024", source: `${whole(president.harrisVotes + president.trumpVotes)} votes for Harris or Trump in the district.` } : null;
   const inPresidentialYear = seat.nextElection !== null && seat.nextElection % 4 === 0;
-  for (const row of inPresidentialYear ? [presidential, lastGeneral] : [lastGeneral, presidential]) if (row) general.push(row);
+  for (const row of inPresidentialYear ? [presidential, earlier, lastGeneral] : [lastGeneral, presidential, earlier]) if (row) general.push(row);
   const bases: Evidence[] = [];
   if (president) { const share = president.harrisVotes && president.trumpVotes ? (100 * president.harrisVotes) / (president.harrisVotes + president.trumpVotes) : 50 + president.margin / 2; bases.push({ value: round(share), label: "Harris’s share in 2024", source: `Harris took ${round(share)}% of the votes for her or Trump.` }); }
   if (seat.general?.democraticVotes && seat.general.totalVotes && seat.general.democraticMargin !== null && seat.general.places === 1) { const share = (100 * seat.general.democraticVotes) / seat.general.totalVotes; bases.push({ value: round(share), label: `The Democrat’s share in ${seat.general.year}`, source: `The Democrat took ${round(share)}% of the votes for this seat in ${seat.general.year}.` }); }

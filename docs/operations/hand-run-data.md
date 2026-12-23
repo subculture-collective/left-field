@@ -1,0 +1,35 @@
+# Data that somebody has to refresh by hand
+
+The weekly workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) rereads the FEC candidate files, the rosters, union elections and the list of special elections. Everything in the table below stays as it was until somebody runs its script or edits its file. None of it feeds the score, so a refresh needs no new model version and no review note. Each page prints the date its data was read.
+
+Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. `DIR` is any folder outside the repository; delete it to read the sources afresh. The FEC's files hold home addresses, so never copy anything from `DIR` into the repository.
+
+| Pages | Data file in `src/rapid-acquisition/` | How to refresh it | When |
+|---|---|---|---|
+| `/member-money`, seat pages | `member-money.json` | `scripts/build-member-money.py fetch DIR`, then `build DIR` | After each FEC quarter: about Feb 5, Apr 20, Jul 20 and Oct 20. A PAC printed as unsorted goes into `scripts/pac-industries.json` |
+| `/votes`, seat pages | `key-votes.json` | Add the vote and its words to the list in `scripts/build-key-votes.py`, then `fetch DIR` and `build DIR` | When a vote splits the Democrats, and once the 120th Congress has voted enough for party-line shares to mean something (about June 2027) |
+| Seat pages | `general-results.json` | `scripts/build-general-results.py fetch DIR`, then `build DIR` | Once in February 2027 for late corrections. Drop the House and Senate rows when the House Clerk's 2026 volume is out |
+| `/new-members`, `/find?general=new`, state pages | `new-members-2027.json` | Written by `npx tsx scripts/build-new-members.ts` on 2026-12-23. **Do not run it again after January 3, 2027**: it needs the holders of 2026. Correct the file by hand | When a count or a name is wrong |
+| `/open-seats` | `open-seats.json` | The three commands at the top of `scripts/build-open-seats.py` | After the January rosters are in, and after each November |
+| `/open-seats` | `announced-departures.json` | Edit by hand; every row links what it rests on | When a member says they are leaving |
+| `/special-elections` | `special-elections-checked.json` | Edit by hand: the day to file, the primary and the state's own page. The workflow keeps the list itself | When the weekly pull request shows a new race |
+| `/challengers`, `/outside-money` | `house-primary-money.json`, `house-primary-outside.json`, `house-primary-donors.json` | The commands at the top of `scripts/build-house-primary-money.py` | After the 2028 primaries. Add 2028 to `YEARS` first |
+| `/endorsements`, seat pages | `house-endorsements.json`; `endorsers.json` is the list of whom we follow | `scripts/build-endorsements.py fetch DIR`, then `build DIR`, with the same `DIR` as the row above. `names DIR` prints frequent endorsers the list lacks | After the 2028 primaries. Rebuild after any edit to `endorsers.json` |
+| `/ballot-access` | `ballot-access.json` | `scripts/check-ballot-access.py DIR` lists quoted rules that are no longer on their page; correct those by hand | September 2027, when states publish their 2028 guides, and again in December 2027 |
+| `/cities` | `city-elections-2027.json` | Edit by hand | Through 2027 as clerks publish dates; a 2028 file is needed by October 2027 |
+| `/calendar` | `filing-deadlines.ts` | Edit by hand | Each time a state publishes its 2028 calendar |
+
+## January 2027
+
+About 170 seats in Congress and governorships change hands. In this order:
+
+1. Wait for the weekly refresh whose roster holds the new members (January 4 may still hold the old House; see the [post-election runbook](post-election-runbook.md)). Activate House v0.12.
+2. Run `build-member-money.py` and `build-open-seats.py`. New members have no votes yet, so leave `key-votes.json` alone. Their pages say so.
+3. Open one seat that changed hands, such as `/priorities/seat_house_pa_10_current`. It should name the new holder and no longer say "takes office". `/find?general=new` still lists the same seats, now with their new holders.
+4. Run `npm run data:licenses` if a pin changed, then `npm run typecheck`, `npm run lint` and `npm run test:fast`. Some tests name members who have left; correct those by hand.
+
+## If a source stops answering
+
+- The FEC's API allows a few requests an hour without a key. A free key from api.data.gov raises that a great deal.
+- Wikipedia answers "too many requests" to bursts. The scripts wait and try again.
+- Some state sites refuse servers. `check-ballot-access.py` lists those pages; open them in a browser.

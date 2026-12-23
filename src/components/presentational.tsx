@@ -161,6 +161,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/open-seats">
             Open seats
           </Link>
+          <Link prefetch={false} href="/new-members">
+            New members
+          </Link>
           <Link prefetch={false} href="/special-elections">
             Special elections
           </Link>
@@ -187,6 +190,9 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <Link prefetch={false} href="/outside-money">
             Outside money
+          </Link>
+          <Link prefetch={false} href="/endorsements">
+            Endorsements
           </Link>
           <Link prefetch={false} href="/corrections">
             Corrections

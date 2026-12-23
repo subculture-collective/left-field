@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/browse", destination: "/find", permanent: true },
+      // Seats without a vote in the House have no page of their own any more.
+      { source: "/seats/seat_house_:place(as|dc|gu|mp|pr|vi)_al_current", destination: "/find", permanent: true },
       { source: "/seats/:id", destination: "/priorities/:id", permanent: true },
       // The index was the home page until December 2026, so shared lists carry their filters there.
       ...["q", "state", "chamber", "cycle", "route", "evidence", "page"].map((key) => ({ source: "/", has: [{ type: "query" as const, key }], destination: "/priorities", permanent: true })),

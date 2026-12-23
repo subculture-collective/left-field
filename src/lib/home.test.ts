@@ -23,7 +23,7 @@ describe("closingNext", () => {
 describe("homeFindings", () => {
   it("gives one full sentence and a page for each number", () => {
     const findings = homeFindings();
-    expect(findings.map(({ href }) => href.split(/[?#]/)[0])).toEqual(["/challengers", "/outside-money", "/member-money", "/open-seats", "/congress", "/issues"]);
+    expect(findings.map(({ href }) => href.split(/[?#]/)[0])).toEqual(["/challengers", "/endorsements", "/outside-money", "/member-money", "/find", "/congress", "/open-seats", "/new-members", "/issues"]);
     for (const { figure, says } of findings) {
       expect(figure).toMatch(/\d/);
       expect(says).toMatch(/\.$/);

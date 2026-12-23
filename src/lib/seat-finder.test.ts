@@ -14,7 +14,7 @@ const query = (patch: Partial<SeatQuery>): SeatQuery => ({ ...NONE, ...patch });
 const params = (search: string): Record<string, string> => Object.fromEntries(new URLSearchParams(search));
 
 const contest = (patch: Partial<SeatContest> = {}): SeatContest => ({ kind: "party_primary", year: 2026, date: "2026-06-23", contested: true, share: 55, lead: 1_000, holderVotes: 5_500, totalVotes: 10_000, won: true, places: 1, holderReason: null, ...patch });
-const general = (patch: Partial<SeatGeneral> = {}): SeatGeneral => ({ ...contest({ kind: "general", date: "2024-11-05", year: 2024, share: 60 }), democraticMargin: 20, democrats: 1, republicans: 1, democraticVotes: 60_000, note: null, ...patch });
+const general = (patch: Partial<SeatGeneral> = {}): SeatGeneral => ({ ...contest({ kind: "general", date: "2024-11-05", year: 2024, share: 60 }), democraticMargin: 20, democrats: 1, republicans: 1, democraticVotes: 60_000, note: null, winner: null, page: null, ...patch });
 const people = (patch: Partial<SeatPeople> = {}): SeatPeople => ({ adultCitizens: 500_000, renters: 40, rentBurdened: 50, under30: 20, college: 40, poverty: 12, transit: 5, black: 10, hispanic: 20, asian: 5, white: 60, medianIncome: 70_000, ...patch });
 const seat = (id: string, patch: Partial<SeatFacts> = {}): SeatFacts => ({
   id, label: id, stateCode: "NY", chamber: "house", holder: `Holder of ${id}`, party: "Democratic", nextElection: 2028, score: null, rank: null, unscoredReason: "Not scored.", general: null, generalReason: "No general.", primary: null, primaryReason: "No primary.",

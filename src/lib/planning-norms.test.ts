@@ -48,7 +48,7 @@ describe("targetShares", () => {
 describe("primaryTurnoutNorm", () => {
   it("compares a contested Democratic primary with the seat's Democratic votes, from the state's own contests", () => {
     const norm = primaryTurnoutNorm(seatFactsFor("seat_house_ny_14_current")!)!;
-    expect(norm).toMatchObject({ contests: 8, where: "NY U.S. House seats", base: "the Democratic votes for the seat in 2024" });
+    expect(norm).toMatchObject({ contests: 8, where: "NY U.S. House seats", base: "the Democratic votes for the seat in 2026" });
     expect(norm.low).toBeLessThanOrEqual(norm.ratio);
     expect(norm.ratio).toBeLessThanOrEqual(norm.high);
   });
@@ -62,12 +62,13 @@ describe("planSeat", () => {
     expect(plan.turnout.primary.map((row) => row.label)).toEqual(["Last Democratic primary, 2026", "A typical contested primary here"]);
     expect(plan.turnout.primary[0]).toMatchObject({ value: 35_767, source: "35,767 votes." });
     expect(plan.turnout.primary[1]!.source).toContain("the median of 8 contested Democratic primaries for NY U.S. House seats");
-    expect(plan.turnout.general).toEqual([{ value: 192_551, label: "Last general election, 2024", source: "192,551 votes." }]);
+    // 2028 is a presidential year, so the count from the last one comes before the newer, smaller one.
+    expect(plan.turnout.general).toEqual([{ value: 192_551, label: "2024 general election, a presidential year", source: "192,551 votes." }, { value: 143_212, label: "Last general election, 2026", source: "143,212 votes." }]);
   });
 
   it("starts the general election from the lower of Harris's share and the Democrat's own", () => {
     expect(planned("seat_house_ny_14_current").generalBase).toEqual({ value: 65.9, label: "Harris’s share in 2024", source: "Harris took 65.9% of the votes for her or Trump." });
-    expect(planned("seat_house_ga_05_current").generalBase).toMatchObject({ label: "The Democrat’s share in 2024", value: 85.7 });
+    expect(planned("seat_governor_la_current").generalBase).toMatchObject({ label: "The Democrat’s share in 2023", value: 28.5 });
   });
 
   it("plans an all-party primary that sends two on", () => {
@@ -75,8 +76,9 @@ describe("planSeat", () => {
     expect(plan).toMatchObject({ race: "primary", advance: 2, runoffShare: null });
     // An all-party primary has no Democratic-only norm to set beside it.
     expect(plan.turnout.primary).toEqual([{ value: 181_562, label: "Last primary, 2026", source: "181,562 votes, with no more candidates than places." }]);
-    expect(plan.turnout.general[0]).toMatchObject({ value: 283_025, label: "Last general election, 2024" });
+    expect(plan.turnout.general[0]).toMatchObject({ value: 283_025, label: "2024 general election, a presidential year" });
     expect(plan.turnout.general[0]!.source).toContain("California has redrawn its U.S. House districts since");
+    expect(plan.turnout.general[1]).toEqual({ value: 257_852, label: "Last general election, 2026", source: "257,852 votes." });
   });
 
   it("carries a state's runoff line as a percent", () => {
@@ -88,8 +90,8 @@ describe("planSeat", () => {
   it("plans a Republican seat as a general election", () => {
     const plan = planned("seat_house_az_01_current");
     expect(plan).toMatchObject({ party: "Republican", race: "general", advance: 1 });
-    expect(plan.turnout.general[0]).toMatchObject({ label: "Last general election, 2024", value: 434_504 });
-    expect(plan.generalBase).toMatchObject({ label: "The Democrat’s share in 2024", value: 48.1 });
+    expect(plan.turnout.general[0]).toMatchObject({ label: "2024 general election, a presidential year", value: 434_504 });
+    expect(plan.generalBase).toMatchObject({ label: "Harris’s share in 2024" });
   });
 
   it("puts a typical contested primary ahead of an uncontested one", () => {

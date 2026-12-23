@@ -1,3 +1,4 @@
+import newcomers from "@/rapid-acquisition/new-members-2027.json";
 import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { MEMBER_RECORD_ISSUES } from "@/rapid-acquisition/member-records";
 import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
@@ -21,6 +22,7 @@ import { specialFor } from "./special-elections";
  */
 type Choice = Readonly<{ label: string; test: (seat: SeatFacts) => boolean }>;
 
+const NEW_SEATS: ReadonlySet<string> = new Set(newcomers.members.map(({ seat }) => seat));
 /** The holder's share where it can be read as a two-way test: one nominee, more than one candidate, one party. */
 export const partyPrimaryShare = (seat: SeatFacts): number | null =>
   seat.primary?.kind === "party_primary" && seat.primary.contested && seat.primary.places === 1 ? seat.primary.share : null;
@@ -51,6 +53,7 @@ export const PRIMARY_CHOICES: Readonly<Record<string, Choice>> = {
 export const GENERAL_CHOICES: Readonly<Record<string, Choice>> = {
   no_democrat: { label: "No Democrat ran", test: (seat) => seat.general !== null && seat.general.democrats === 0 },
   no_republican: { label: "No Republican ran", test: (seat) => seat.general !== null && seat.general.republicans === 0 },
+  new: { label: "Somebody new won in 2026", test: (seat) => NEW_SEATS.has(seat.id) },
   within5: { label: "Decided by 5 points or less", test: (seat) => close(seat, 5) },
   within10: { label: "Decided by 10 points or less", test: (seat) => close(seat, 10) },
   none: { label: "Not retained", test: (seat) => seat.general === null },
@@ -240,6 +243,7 @@ export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who have not signed Medicare for All", why: "Members of Congress in seats Harris carried by 30 or more.", query: { party: "D", bill: "medicare-for-all", signed: "no", president: "harris30", sort: "signed" } },
   { title: "Safe Democrats with the least from small donors", why: "Under 5% of their money came from people who gave $200 or less, in seats Harris carried by 30 or more.", query: { party: "D", money: "small5", president: "harris30", sort: "small_donors" } },
   { title: "Safe Democrats who vote against the left", why: "They were against it on a third or more of the votes that split the party, in seats Harris carried by 30 or more.", query: { party: "D", votes: "third", president: "harris30", sort: "against_left" } },
+  { title: "New since November 2026", why: "Seats in Congress and governorships that somebody other than the holder won in November 2026.", query: { general: "new" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },
@@ -255,7 +259,7 @@ const CSV_COLUMNS: readonly Column[] = [
   ["primary_date", ({ seat }) => seat.primary?.date ?? null], ["primary_type", ({ seat }) => seat.primary?.kind ?? null], ["primary_contested", ({ seat }) => seat.primary ? (seat.primary.contested ? "yes" : "no") : null], ["primary_places", ({ seat }) => seat.primary?.places ?? null],
   ["primary_holder_won", ({ seat }) => won(seat.primary)], ["primary_votes_cast", ({ seat }) => seat.primary?.totalVotes ?? null], ["primary_holder_votes", ({ seat }) => seat.primary?.holderVotes ?? null], ["primary_holder_share", ({ seat }) => seat.primary?.share ?? null], ["primary_holder_lead", ({ seat }) => seat.primary?.lead ?? null], ["primary_missing_because", ({ seat }) => seat.primaryReason ?? seat.primary?.holderReason ?? null],
   ["general_date", ({ seat }) => seat.general?.date ?? null], ["general_places", ({ seat }) => seat.general?.places ?? null], ["general_democrats", ({ seat }) => seat.general?.democrats ?? null], ["general_republicans", ({ seat }) => seat.general?.republicans ?? null],
-  ["general_holder_won", ({ seat }) => won(seat.general)], ["general_votes_cast", ({ seat }) => seat.general?.totalVotes ?? null], ["general_holder_share", ({ seat }) => seat.general?.share ?? null], ["general_holder_lead", ({ seat }) => seat.general?.lead ?? null], ["general_democratic_margin", ({ seat }) => seat.general?.democraticMargin ?? null], ["general_missing_because", ({ seat }) => seat.generalReason ?? seat.general?.holderReason ?? null],
+  ["general_winner", ({ seat }) => seat.general?.winner?.name ?? null], ["general_winner_party", ({ seat }) => seat.general?.winner?.party ?? null], ["general_holder_won", ({ seat }) => won(seat.general)], ["general_votes_cast", ({ seat }) => seat.general?.totalVotes ?? null], ["general_holder_share", ({ seat }) => seat.general?.share ?? null], ["general_holder_lead", ({ seat }) => seat.general?.lead ?? null], ["general_democratic_margin", ({ seat }) => seat.general?.democraticMargin ?? null], ["general_missing_because", ({ seat }) => seat.generalReason ?? seat.general?.holderReason ?? null],
   ["president_2024_harris_margin", ({ seat }) => seat.president?.margin ?? null], ["president_2024_basis", ({ seat }) => seat.president?.quality ?? null], ["president_2024_missing_because", ({ seat }) => seat.presidentReason],
   ["adult_citizens", ({ seat }) => seat.people?.adultCitizens ?? null], ["median_household_income", ({ seat }) => seat.people?.medianIncome ?? null],
   ...(Object.keys(PEOPLE_CHOICES) as PeopleKey[]).map((key): Column => [`percent_${key.replace(/[A-Z0-9]+/g, (match) => `_${match.toLowerCase()}`)}`, ({ seat }) => seat.people?.[key] ?? null]),

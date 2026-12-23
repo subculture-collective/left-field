@@ -16,9 +16,10 @@ import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elect
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
+import { fateWords, findNewMembers, newQuerySearch } from "@/lib/new-members";
 import { openQuerySearch, openSeats } from "@/lib/open-seats";
 import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
-import { presidentWords } from "@/lib/seat-words";
+import { partyNoun, presidentWords } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 import { stateOverview, type OfficeSummary } from "@/lib/state-overview";
 import { filingShut, specialElections } from "@/lib/special-elections";
@@ -107,6 +108,19 @@ function OpenAndSpecial({ code, name, now }: { code: string; name: string; now: 
         <ul className="state-open">{shown.map(({ seat, year }) => <li key={seat.id}><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link> <span>{seat.holder}, {year}{seat.president ? `, ${presidentWords(seat.president)}` : ""}</span></li>)}</ul>
         <p className="seat-note">{open.length > shown.length ? shown.every(({ seat }) => seat.president) ? `The ${shown.length} with Harris’s best results. ` : `${shown.length} of the ${open.length}. ` : ""}<Link prefetch={false} href={`/open-seats${openQuerySearch({ state: code, party: "all" })}#list`}>Why each one is open</Link>.</p>
       </>}
+    </section>
+  );
+}
+
+/** Who won a seat in Congress or the governorship in November 2026 that somebody else held. */
+function NewHere({ code, name }: { code: string; name: string }) {
+  const people = findNewMembers({ kind: "", office: "", state: code, sort: "seat" });
+  if (people.length === 0) return null;
+  return (
+    <section className="record-section" aria-labelledby="new-title">
+      <h2 id="new-title">New since November 2026</h2>
+      <ul className="state-open state-new">{people.map((one) => <li key={one.seat.id}><Link prefetch={false} href={`/priorities/${encodeURIComponent(one.seat.id)}`}>{one.name}</Link> <span>{one.seat.label}, {partyNoun(one.party)}. {one.from} {fateWords(one)}.</span></li>)}</ul>
+      <p className="seat-note"><Link prefetch={false} href={`/new-members${newQuerySearch({ state: code })}#list`}>How {people.length === 1 ? "they" : "each of them"} won in {name}</Link></p>
     </section>
   );
 }
@@ -200,6 +214,7 @@ export default async function StatePage({ params }: Props) {
         </section>
 
         <OpenAndSpecial code={state.code} name={name} now={now} />
+        <NewHere code={code} name={name} />
 
         {!district && <section className="record-section" aria-labelledby="state-cities-title">
           <h2 id="state-cities-title">City elections in 2027</h2>

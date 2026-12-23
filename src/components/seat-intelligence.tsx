@@ -5,6 +5,7 @@ import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
+import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
 import { DistrictPrecincts } from "@/components/seat-precincts";
@@ -142,7 +143,7 @@ export function MemberRecord({ record }: { record: MemberRecordRow }) {
 }
 
 export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
-  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), voted = votesForSeat(seat);
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), endorsed = endorsedRaceFor(seat), voted = votesForSeat(seat);
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
@@ -151,7 +152,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <h2 id="votes-title">What it took to win</h2>
         <div className="seat-contests">
           <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} />
-          <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general ? <>{seat.general.contested && <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p>}{seat.general.note && <p className="seat-gap">{seat.general.note}</p>}</> : undefined} />
+          <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general ? <>{seat.general.contested && <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p>}{seat.general.winner && !seat.general.winner.holds && <p className="seat-say">Won by {seat.general.winner.name}{seat.general.winner.party === "Other" ? "" : `, ${seat.general.winner.party}`}{seat.general.winner.share === null ? "" : `, with ${percent(seat.general.winner.share)}`}.</p>}{seat.general.note && <p className="seat-gap">{seat.general.note}</p>}{seat.general.page && <p className="seat-note">Count from <a href={seat.general.page}>Wikipedia’s state page</a>, until the House Clerk or the state’s own is retained.</p>}</> : undefined} />
           <article>
             <h3>President, 2024</h3>
             {president ? (
@@ -231,6 +232,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">MONEY IN THE PRIMARY</p>
           <h2 id="money-title">What a primary here costs</h2>
           <PrimaryMoney seat={seat} memberId={bioguideId} />
+        </section>
+      )}
+
+      {endorsed && (
+        <section className="record-section" aria-labelledby="endorsed-title">
+          <p className="eyebrow">ENDORSEMENTS</p>
+          <h2 id="endorsed-title">Who backed whom in the {endorsed.year} Democratic primary</h2>
+          <PrimaryEndorsements seat={seat} race={endorsed} />
         </section>
       )}
 

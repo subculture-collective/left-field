@@ -10,7 +10,7 @@ const seat = (patch: Partial<SeatFacts> = {}): SeatFacts => ({
   president: null, presidentReason: null, people: null, peopleReason: null, ...patch,
 });
 const general = (patch: Partial<SeatGeneral> = {}): SeatGeneral => ({
-  kind: "general", year: 2024, date: "2024-11-05", contested: true, share: 60, lead: 1_000, holderVotes: 6_000, totalVotes: 10_000, won: true, places: 1, holderReason: null, democraticMargin: 20, democrats: 1, republicans: 1, democraticVotes: 6_000, note: null, ...patch,
+  kind: "general", year: 2024, date: "2024-11-05", contested: true, share: 60, lead: 1_000, holderVotes: 6_000, totalVotes: 10_000, won: true, places: 1, holderReason: null, democraticMargin: 20, democrats: 1, republicans: 1, democraticVotes: 6_000, note: null, winner: null, page: null, ...patch,
 } satisfies SeatContest & Partial<SeatGeneral>);
 const answer = (question: SeatAnswer["question"], share = 60, quality: SeatAnswer["quality"] = "measured"): SeatAnswer => ({ question, share, statewideShare: 50, votes: 1_000, quality });
 const question = (id: string) => BALLOT_QUESTIONS.find((entry) => entry.id === id)!;
@@ -28,7 +28,7 @@ describe("knownResults on the retained seats", () => {
     const rows = knownResults(seatFactsFor("seat_house_ny_14_current")!);
     expect(rows.map((row) => row.id)).toEqual(["president-2024", "last-general", "NY-2024-1"]);
     expect(rows[0]).toMatchObject({ result: "Harris 65.9%, Trump 34.1%", from: "Of the votes for the two of them" });
-    expect(rows[1]).toEqual({ id: "last-general", ask: "In the 2024 election for this seat, did you vote for the Democrat, the Republican, someone else, or did you not vote?", result: "Democrat 68.9%", from: "Of 192,551 votes for the seat" });
+    expect(rows[1]).toEqual({ id: "last-general", ask: "In the 2026 election for this seat, did you vote for the Democrat, the Republican, someone else, or did you not vote?", result: "Democrat 78.4%", from: "Of 143,212 votes for the seat" });
   });
 
   it("has no doubled full stop in any seat's question, result or source", () => {

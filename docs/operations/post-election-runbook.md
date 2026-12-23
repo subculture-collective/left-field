@@ -4,6 +4,8 @@ The 2026 general election is on November 3, 2026. This runbook covers bringing t
 
 Written 2026-10-20. Commands and file paths refer to this repository.
 
+Data the pages show but the score does not use is listed in [hand-run data](hand-run-data.md), with when to refresh each file.
+
 ## What updates on its own
 
 The weekly GitHub Actions workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) retains the FEC candidate summary and master, the Congress roster (`legislators-current.json`), Open States legislator CSVs and executive files. It re-derives the derived artifacts, bumps the release and opens a draft pull request. Review the generated note under `docs/reviews/`, then mark the pull request ready; it merges once Mirror CI passes.
