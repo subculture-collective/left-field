@@ -1,3 +1,4 @@
+import { SOUTH_DAKOTA_LIST } from "../candidate-contacts";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import { parseCsv } from "../state-legislative-roster";
 import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
@@ -380,6 +381,7 @@ const SOURCES: readonly StateGeneralSource[] = [
   },
   {
     id: CANDIDATE_LIST,
+    withoutAddresses: SOUTH_DAKOTA_LIST.blank,
     url: "https://vip.sdsos.gov/candidatelist.aspx?eid=773",
     path: "data/source/rapid/state-primary/sd/2026-primary-candidate-list.csv",
     cycleYear: 2026,

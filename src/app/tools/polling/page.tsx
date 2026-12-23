@@ -7,6 +7,8 @@ import { ToolSeat } from "@/components/tool-seat";
 import { lookupSeat, lookupTargets, stateTargets } from "@/lib/polling/district-lookup";
 import { knownResults } from "@/lib/polling/known-results";
 import { parseDistrictQuery } from "@/lib/polling/targets";
+import { VoterList } from "@/components/voter-list";
+import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 import { CHAMBER_NAMES } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,13 +30,20 @@ export default async function PollingToolPage({ searchParams }: { searchParams: 
           <h1>Poll kit</h1>
           <p className="lede">Plan a district poll, write the questions, weight the responses to Census targets and write the methods statement. It runs in your browser. Respondent files are read on this page and are not sent anywhere or saved.</p>
         </header>
-        <ToolSeat seat={seat ? { ...seat, office: CHAMBER_NAMES[seat.chamber] } : null} missing={id !== null && !seat} start="Fill in a seat’s Census targets" help="Open the seat’s page and choose Plan a poll. You can also pick a state, or type targets by hand, under Weight and report." />
+        <ToolSeat seat={seat ? { ...seat, office: CHAMBER_NAMES[seat.chamber] } : null} missing={id !== null && !seat} start="Fill in a seat’s Census targets" help="You can also pick a state, or type targets by hand, under Weight and report." action="/tools/polling" q={typeof params.q === "string" ? params.q.trim().slice(0, 80) : ""} />
         <div className="disclosure poll-honest">
           <strong>What this does not do.</strong> It does not draw a sample, collect interviews or use a voter file. A margin shown here is the margin for a random sample of that size; a poll where people chose to take part, or where most people contacted did not respond, has no true margin of error.
         </div>
         {notice && (id === null || seat) ? <p className="notice" role="status">{notice}</p> : null}
         {targets ? <p className="muted">Targets filled in for {targets.label}, from the Census Bureau.</p> : null}
         <PollKit key={targets?.key ?? "none"} initial={targets} states={states} />
+        {seat && (
+          <section className="poll-known" aria-labelledby="sample-title">
+            <h2 id="sample-title">Where a sample comes from</h2>
+            <p>A fair sample of {seat.label} starts from the list of its registered voters. Get it yourself, or have a sample firm draw one: tell it the district, how many answers you want and how many people you expect to contact for each. These are {US_STATE_NAMES[seat.stateCode]}’s rules for the list.</p>
+            <VoterList stateCode={seat.stateCode} stateName={US_STATE_NAMES[seat.stateCode]!} />
+          </section>
+        )}
         {seat && (
           <section className="poll-known" aria-labelledby="known-title">
             <h2 id="known-title">Check your sample against real votes</h2>

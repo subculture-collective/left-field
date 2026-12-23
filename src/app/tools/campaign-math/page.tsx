@@ -28,7 +28,7 @@ export default async function CampaignMath({ searchParams }: Props) {
           <h1>Campaign math</h1>
           <p className="lede">How many votes a seat takes, how many you still have to find, and the hours and money that takes. Change any number. The page’s address keeps your changes, so you can save it or send it.</p>
         </header>
-        <ToolSeat seat={seat} missing={id !== null && !seat} start="Start from a seat’s own results" help="Open the seat’s page and choose Plan a campaign. You can also fill in the numbers below by hand." />
+        <ToolSeat seat={seat} missing={id !== null && !seat} start="Start from a seat’s own results" help="You can also fill in the numbers below by hand." action="/tools/campaign-math" q={typeof params.q === "string" ? params.q.trim().slice(0, 80) : ""} />
         {/* A new seat starts a new plan instead of keeping the last one's numbers. */}
         <CampaignPlanner key={seat?.id ?? "none"} seat={seat} targets={targetShares()} initial={{ race, candidates, overrides: parseOverrides(params) }} />
         <section className="finder-reading" aria-labelledby="plan-sources">

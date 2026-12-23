@@ -8,8 +8,8 @@
 Name                     Address                       Party        County       Slogan                                    Tally
 
 First Congressional District: BURLINGTON (part) - CAMDEN - GLOUCESTER (part) Counties
-DONALD NORCROSS (w) *    P.O. BOX 160                  Democratic
-                         COLLINGSWOOD, NJ 08108
+DONALD NORCROSS (w) *                                  Democratic
+
 
 
 
@@ -23,8 +23,8 @@ DONALD NORCROSS (w) *    P.O. BOX 160                  Democratic
 
                                                                                               Total                      61,308
 
-THEODORE "TEDDY" LIDDELL P.O. BOX 1513                 Republican
-(w)                      LAUREL SPRINGS, NJ 08021
+THEODORE "TEDDY" LIDDELL                               Republican
+(w)
 
 
 
@@ -37,8 +37,8 @@ THEODORE "TEDDY" LIDDELL P.O. BOX 1513                 Republican
 
                                                                                               Total                      10,843
 
-CLAIRE H. GUSTAFSON      P.O. BOX 8722                 Republican
-                         COLLINGSWOOD, NJ 08108
+CLAIRE H. GUSTAFSON                                    Republican
+
 
 
 
@@ -51,8 +51,8 @@ CLAIRE H. GUSTAFSON      P.O. BOX 8722                 Republican
 
                                                                                               Total                       8,687
 
-DAMON M. GALDO           1000 BUCKINGHAM DRIVE         Republican
-                         WEST DEPTFORD, NJ 08086
+DAMON M. GALDO                                         Republican
+
 
 
 
@@ -69,8 +69,8 @@ DAMON M. GALDO           1000 BUCKINGHAM DRIVE         Republican
                                                                                               Total                      84,248
 07/02/2024                                        Official List                                            Page 2 of 19
 
-                                  Candidates for House of Representatives
-                      For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -78,9 +78,9 @@ Name                       Address                    Party        County      S
 
 Second Congressional District: ATLANTIC - CAPE MAY - CUMBERLAND - GLOUCESTER (part) - OCEAN (part) -
 SALEM Counties
-JEFF VAN DREW (w) *        P.O. BOX 671               Republican
-                           CAPE MAY COURT HOUSE, NJ
-                           08210
+JEFF VAN DREW (w) *                                   Republican
+
+
 
 
                                                                    ATLANTIC   ATLANTIC COUNTY REGULAR                11,808
@@ -98,8 +98,8 @@ JEFF VAN DREW (w) *        P.O. BOX 671               Republican
 
                                                                                            Total                   41,749
 
-JOSEPH F. SALERNO (w)      P.O. BOX 702               Democratic
-                           LOWER TOWNSHIP, NJ 08204
+JOSEPH F. SALERNO (w)                                 Democratic
+
 
 
 
@@ -119,8 +119,8 @@ JOSEPH F. SALERNO (w)      P.O. BOX 702               Democratic
 
                                                                                            Total                   14,060
 
-TIM ALEXANDER              2 CLIPPER COURT            Democratic
-                           GALLOWAY, NJ 08205
+TIM ALEXANDER                                         Democratic
+
 
 
 
@@ -141,8 +141,8 @@ TIM ALEXANDER              2 CLIPPER COURT            Democratic
                                                                                            Total                   13,621
 07/02/2024                                          Official List                                            Page 3 of 19
 
-                                  Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -150,8 +150,8 @@ Name                      Address                      Party        County      
 
 Second Congressional District: ATLANTIC - CAPE MAY - CUMBERLAND - GLOUCESTER (part) - OCEAN (part) -
 SALEM Counties
-CAROLYN RUSH              P.O. BOX 578                 Democratic
-                          SEA ISLE CITY, NJ 08243
+CAROLYN RUSH                                           Democratic
+
 
 
 
@@ -171,8 +171,8 @@ CAROLYN RUSH              P.O. BOX 578                 Democratic
 
                                                                                              Total                    7,836
 
-RODNEY A. DEAN SR.        43B SOUTH SCHOOL STREET      Democratic
-                          GIBBSTOWN, NJ 08027
+RODNEY A. DEAN SR.                                     Democratic
+
 
 
 
@@ -195,8 +195,8 @@ RODNEY A. DEAN SR.        43B SOUTH SCHOOL STREET      Democratic
                                                                                              Total                   78,501
 07/02/2024                                         Official List                                              Page 4 of 19
 
-                                Candidates for House of Representatives
-                   For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -204,8 +204,8 @@ Name                    Address                        Party        County      
 
 Third Congressional District: BURLINGTON (part) - MERCER (part) - MONMOUTH (part) Counties
 
-HERB CONAWAY (w)        P.O. BOX 493                   Democratic
-                        WILLINGBORO, NJ 08046
+HERB CONAWAY (w)                                       Democratic
+
 
 
 
@@ -218,8 +218,8 @@ HERB CONAWAY (w)        P.O. BOX 493                   Democratic
 
                                                                                               Total                   27,528
 
-RAJESH MOHAN (w)        P.O. BOX 549                   Republican
-                        HOLMDEL, NJ 07733
+RAJESH MOHAN (w)                                       Republican
+
 
 
 
@@ -232,8 +232,8 @@ RAJESH MOHAN (w)        P.O. BOX 549                   Republican
 
                                                                                               Total                   13,011
 
-CAROL MURPHY            43 OVERLOOK DRIVE              Democratic
-                        MOUNT LAUREL, NJ 08054
+CAROL MURPHY                                           Democratic
+
 
 
 
@@ -246,9 +246,9 @@ CAROL MURPHY            43 OVERLOOK DRIVE              Democratic
 
                                                                                               Total                   14,049
 
-SHIRLEY MAIA-CUSICK     555 HIGH STREET Apt-Unit 9 NO. Republican
-                        1080
-                        MOUNT HOLLY, NJ 08060
+SHIRLEY MAIA-CUSICK                                    Republican
+
+
 
 
                                                                     BURLINGTON   AMERICA FIRST REPUBLICANS               7,332
@@ -260,8 +260,8 @@ SHIRLEY MAIA-CUSICK     555 HIGH STREET Apt-Unit 9 NO. Republican
 
                                                                                               Total                   10,507
 
-JOE COHN                61 FENIMORE ROAD               Democratic
-                        LUMBERTON, NJ 08048
+JOE COHN                                               Democratic
+
 
 
 
@@ -269,8 +269,8 @@ JOE COHN                61 FENIMORE ROAD               Democratic
                                                                                  FREEDOM, DEFENDING DEMOCRACY
 07/02/2024                                     Official List                                             Page 5 of 19
 
-                                Candidates for House of Representatives
-                   For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -278,8 +278,8 @@ Name                    Address                   Party        County       Slog
 
 Third Congressional District: BURLINGTON (part) - MERCER (part) - MONMOUTH (part) Counties
 
-JOE COHN                61 FENIMORE ROAD          Democratic
-                        LUMBERTON, NJ 08048
+JOE COHN                                          Democratic
+
 
 
 
@@ -290,8 +290,8 @@ JOE COHN                61 FENIMORE ROAD          Democratic
 
                                                                                          Total                    6,517
 
-MICHAEL FRANCIS FACCONE 18 DOGWOOD DRIVE          Republican
-                        FREEHOLD, NJ 07728
+MICHAEL FRANCIS FACCONE                           Republican
+
 
 
 
@@ -304,8 +304,8 @@ MICHAEL FRANCIS FACCONE 18 DOGWOOD DRIVE          Republican
 
                                                                                          Total                    5,812
 
-SARAH SCHOENGOOD        P.O. BOX 6913             Democratic
-                        FREEHOLD, NJ 07728
+SARAH SCHOENGOOD                                  Democratic
+
 
 
 
@@ -318,8 +318,8 @@ SARAH SCHOENGOOD        P.O. BOX 6913             Democratic
 
                                                                                          Total                    5,524
 
-GREGORY M. SOBOCINSKI   P.O. BOX 513              Republican
-                        BORDENTOWN, NJ 08505
+GREGORY M. SOBOCINSKI                             Republican
+
 
 
 
@@ -332,8 +332,8 @@ GREGORY M. SOBOCINSKI   P.O. BOX 513              Republican
 
                                                                                          Total                    4,947
 
-BRIAN SCHKEEPER         P.O. BOX 1323             Democratic
-                        MEDFORD, NJ 08055
+BRIAN SCHKEEPER                                   Democratic
+
 
 
 
@@ -342,8 +342,8 @@ BRIAN SCHKEEPER         P.O. BOX 1323             Democratic
                                                                MERCER       PARENT. TEACHER. NEW VOICE                  643
 07/02/2024                                  Official List                                           Page 6 of 19
 
-                              Candidates for House of Representatives
-                  For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -351,8 +351,8 @@ Name                   Address                 Party        County     Slogan   
 
 Third Congressional District: BURLINGTON (part) - MERCER (part) - MONMOUTH (part) Counties
 
-BRIAN SCHKEEPER        P.O. BOX 1323           Democratic
-                       MEDFORD, NJ 08055
+BRIAN SCHKEEPER                                Democratic
+
 
 
 
@@ -365,16 +365,16 @@ BRIAN SCHKEEPER        P.O. BOX 1323           Democratic
                                                                                    Total                    89,757
 07/02/2024                                             Official List                                         Page 7 of 19
 
-                                   Candidates for House of Representatives
-                   For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
 Name                       Address                        Party        County     Slogan                               Tally
 
 Fourth Congressional District: MONMOUTH (part) - OCEAN (part) Counties
-CHRISTOPHER H. SMITH (w) * P.O. BOX 1266                  Republican
-                           TOMS RIVER, NJ 08754
+CHRISTOPHER H. SMITH (w) *                                Republican
+
 
 
 
@@ -385,8 +385,8 @@ CHRISTOPHER H. SMITH (w) * P.O. BOX 1266                  Republican
 
                                                                                               Total                  36,897
 
-MATTHEW JENKINS (w)        P.O. BOX 484                   Democratic
-                           COLTS NECK, NJ 07722
+MATTHEW JENKINS (w)                                       Democratic
+
 
 
 
@@ -397,8 +397,8 @@ MATTHEW JENKINS (w)        P.O. BOX 484                   Democratic
 
                                                                                               Total                  25,389
 
-DAVID SCHMIDT              130 WEST WATER STREET          Republican
-                           TOMS RIVER, NJ 08753-9998
+DAVID SCHMIDT                                             Republican
+
 
 
 
@@ -413,16 +413,16 @@ DAVID SCHMIDT              130 WEST WATER STREET          Republican
                                                                                               Total                  68,824
 07/02/2024                                    Official List                                           Page 8 of 19
 
-                               Candidates for House of Representatives
-                   For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+                                                                       incumbent
 
 
 
 Name                    Address                  Party        County    Slogan                                  Tally
 
 Fifth Congressional District: BERGEN (part) - PASSAIC (part) - SUSSEX (part) Counties
-JOSH GOTTHEIMER (w) *   P.O. BOX 584             Democratic
-                        RIDGEWOOD, NJ 07451
+JOSH GOTTHEIMER (w) *                            Democratic
+
 
 
 
@@ -435,8 +435,8 @@ JOSH GOTTHEIMER (w) *   P.O. BOX 584             Democratic
 
                                                                                      Total                    42,819
 
-MARY JO GUINCHARD (w)   P.O. BOX 1542            Republican
-                        RIDGEWOOD, NJ 07451
+MARY JO GUINCHARD (w)                            Republican
+
 
 
 
@@ -449,8 +449,8 @@ MARY JO GUINCHARD (w)   P.O. BOX 1542            Republican
 
                                                                                      Total                    21,321
 
-GEORGE J. SONG          149 EMERALD COURT        Republican
-                        PARAMUS, NJ 07652
+GEORGE J. SONG                                   Republican
+
 
 
 
@@ -467,16 +467,16 @@ GEORGE J. SONG          149 EMERALD COURT        Republican
                                                                                      Total                    73,378
 07/02/2024                                          Official List                                            Page 9 of 19
 
-                                 Candidates for House of Representatives
-                    For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+                                                              * denotes incumbent
 
 
 
 Name                      Address                      Party        County      Slogan                                 Tally
 
 Sixth Congressional District: MIDDLESEX (part) - MONMOUTH (part) Counties
-FRANK PALLONE JR. (w) *   P.O. BOX 3176                Democratic
-                          LONG BRANCH, NJ 07740
+FRANK PALLONE JR. (w) *                                Democratic
+
 
 
 
@@ -487,8 +487,8 @@ FRANK PALLONE JR. (w) *   P.O. BOX 3176                Democratic
 
                                                                                              Total                   36,649
 
-SCOTT FEGLER (w)          170 BAY AVENUE               Republican
-                          HIGHLANDS, NJ 07732
+SCOTT FEGLER (w)                                       Republican
+
 
 
 
@@ -499,8 +499,8 @@ SCOTT FEGLER (w)          170 BAY AVENUE               Republican
 
                                                                                              Total                   15,215
 
-JOHN HSU                  219 WEST SHIRLEY AVENUE      Democratic
-                          EDISON, NJ 08820
+JOHN HSU                                               Democratic
+
 
 
 
@@ -511,9 +511,9 @@ JOHN HSU                  219 WEST SHIRLEY AVENUE      Democratic
 
                                                                                              Total                    6,992
 
-GREGG MELE                100 WALNUT AVENUE Apt-Unit   Republican
-                          210
-                          CLARK, NJ 07066
+GREGG MELE                                             Republican
+
+
 
 
                                                                     MIDDLESEX   TRUE AMERICA FIRST PATRIOT              1,576
@@ -527,8 +527,8 @@ GREGG MELE                100 WALNUT AVENUE Apt-Unit   Republican
                                                                                              Total                   62,296
 07/02/2024                                          Official List                                         Page 10 of 19
 
-                                   Candidates for House of Representatives
-                    For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -536,8 +536,8 @@ Name                       Address                     Party        County      
 
 Seventh Congressional District: HUNTERDON - MORRIS (part) - SOMERSET (part) - SUSSEX (part) - UNION
 (part) - WARREN Counties
-THOMAS H. KEAN JR. (w) *   P.O. BOX 999                Republican
-                           EDISON, NJ 08818
+THOMAS H. KEAN JR. (w) *                               Republican
+
 
 
 
@@ -556,8 +556,8 @@ THOMAS H. KEAN JR. (w) *   P.O. BOX 999                Republican
 
                                                                                             Total                   37,623
 
-SUE ALTMAN (w)             P.O. BOX 267                Democratic
-                           LAMBERTVILLE, NJ 08530
+SUE ALTMAN (w)                                         Democratic
+
 
 
 
@@ -576,8 +576,8 @@ SUE ALTMAN (w)             P.O. BOX 267                Democratic
 
                                                                                             Total                   38,030
 
-ROGER BACON                45 RIVERVIEW ROAD           Republican
-                           PHILLIPSBURG, NJ 08865
+ROGER BACON                                            Republican
+
 
 
 
@@ -597,8 +597,8 @@ ROGER BACON                45 RIVERVIEW ROAD           Republican
                                                                                             Total                   10,460
 07/02/2024                               Official List                                  Page 11 of 19
 
-                           Candidates for House of Representatives
-               For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -610,16 +610,16 @@ Seventh Congressional District: HUNTERDON - MORRIS (part) - SOMERSET (part) - SU
                                                                             Total                86,113
 07/02/2024                                          Official List                                       Page 12 of 19
 
-                                  Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
 Name                      Address                       Party        County   Slogan                               Tally
 
 Eighth Congressional District: ESSEX (part) - HUDSON (part) - UNION (part) Counties
-ROB MENENDEZ (w) *        23 MONITOR STREET             Democratic
-                          JERSEY CITY, NJ 07304
+ROB MENENDEZ (w) *                                      Democratic
+
 
 
 
@@ -632,8 +632,8 @@ ROB MENENDEZ (w) *        23 MONITOR STREET             Democratic
 
                                                                                           Total                  22,465
 
-ANTHONY VALDES (w)        6000 MONROE PLACE Apt-Unit 11 Republican
-                          WEST NEW YORK, NJ 07093
+ANTHONY VALDES (w)                                      Republican
+
 
 
 
@@ -646,8 +646,8 @@ ANTHONY VALDES (w)        6000 MONROE PLACE Apt-Unit 11 Republican
 
                                                                                           Total                   4,905
 
-RAVINDER S. BHALLA        P.O. BOX 267                  Democratic
-                          HOBOKEN, NJ 07030
+RAVINDER S. BHALLA                                      Democratic
+
 
 
 
@@ -660,8 +660,8 @@ RAVINDER S. BHALLA        P.O. BOX 267                  Democratic
 
                                                                                           Total                  16,218
 
-KYLE FORT JASEY           P.O. BOX 3900                 Democratic
-                          JERSEY CITY, NJ 07302
+KYLE FORT JASEY                                         Democratic
+
 
 
 
@@ -678,16 +678,16 @@ KYLE FORT JASEY           P.O. BOX 3900                 Democratic
                                                                                           Total                  48,116
 07/02/2024                                      Official List                                         Page 13 of 19
 
-                                  Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
 Name                      Address                  Party        County    Slogan                                 Tally
 
 Ninth Congressional District: BERGEN (part) - HUDSON (part) - PASSAIC (part) Counties
-BILL PASCRELL JR. (w) *   P.O. BOX 100             Democratic
-                          TEANECK, NJ 07666
+BILL PASCRELL JR. (w) *                            Democratic
+
 
 
 
@@ -700,8 +700,8 @@ BILL PASCRELL JR. (w) *   P.O. BOX 100             Democratic
 
                                                                                        Total                   26,514
 
-BILLY PREMPEH (w)         96 BUTLER STREET         Republican
-                          PATERSON, NJ 07524
+BILLY PREMPEH (w)                                  Republican
+
 
 
 
@@ -714,8 +714,8 @@ BILLY PREMPEH (w)         96 BUTLER STREET         Republican
 
                                                                                        Total                   11,504
 
-MOHAMED T. KHAIRULLAH     P.O. BOX 732             Democratic
-                          GARFIELD, NJ 07026
+MOHAMED T. KHAIRULLAH                              Democratic
+
 
 
 
@@ -728,8 +728,8 @@ MOHAMED T. KHAIRULLAH     P.O. BOX 732             Democratic
 
                                                                                        Total                    8,328
 
-HECTOR L. CASTILLO        371 21ST AVENUE          Republican
-                          PATERSON, NJ 07501
+HECTOR L. CASTILLO                                 Republican
+
 
 
 
@@ -746,16 +746,16 @@ HECTOR L. CASTILLO        371 21ST AVENUE          Republican
                                                                                        Total                   50,698
 07/02/2024                                          Official List                                     Page 14 of 19
 
-                                   Candidates for House of Representatives
-                    For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+                                                                denotes incumbent
 
 
 
 Name                        Address                    Party        County   Slogan                              Tally
 
 Tenth Congressional District: ESSEX (part) - HUDSON (part) - UNION (part) Counties
-DONALD M. PAYNE JR. (w) *   P.O. BOX 2406              Democratic
-                            NEWARK, NJ 07114
+DONALD M. PAYNE JR. (w) *                              Democratic
+
 
 
 
@@ -768,8 +768,8 @@ DONALD M. PAYNE JR. (w) *   P.O. BOX 2406              Democratic
 
                                                                                          Total                 30,180
 
-CARMEN BUCCO (w)            338 NORTH 18TH STREET      Republican
-                            KENILWORTH, NJ 07033
+CARMEN BUCCO (w)                                       Republican
+
 
 
 
@@ -786,16 +786,16 @@ CARMEN BUCCO (w)            338 NORTH 18TH STREET      Republican
                                                                                          Total                 35,444
 07/02/2024                                               Official List                                         Page 15 of 19
 
-                                    Candidates for House of Representatives
-                       For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
 Name                        Address                         Party        County    Slogan                                 Tally
 
 Eleventh Congressional District: ESSEX (part) - MORRIS (part) - PASSAIC (part) Counties
-MIKIE SHERRILL (w) *        P.O. BOX 43032                  Democratic
-                            MONTCLAIR, NJ 07043
+MIKIE SHERRILL (w) *                                        Democratic
+
 
 
 
@@ -808,8 +808,8 @@ MIKIE SHERRILL (w) *        P.O. BOX 43032                  Democratic
 
                                                                                                 Total                   48,539
 
-JOSEPH BELNOME (w)          839 MAIN STREET Apt-Unit A      Republican
-                            BELLEVILLE, NJ 07109
+JOSEPH BELNOME (w)                                          Republican
+
 
 
 
@@ -822,8 +822,8 @@ JOSEPH BELNOME (w)          839 MAIN STREET Apt-Unit A      Republican
 
                                                                                                 Total                   25,608
 
-MARK DELOTTO                270 HYDEWAY DRIVE               Democratic
-                            TOTOWA, NJ 07512
+MARK DELOTTO                                                Democratic
+
 
 
 
@@ -836,9 +836,9 @@ MARK DELOTTO                270 HYDEWAY DRIVE               Democratic
 
                                                                                                 Total                    3,309
 
-JOHN F. SAUERS              322 RICHARD MINE ROAD Apt-      Republican
-                            Unit K1
-                            WHARTON, NJ 07885
+JOHN F. SAUERS                                              Republican
+
+
 
 
                                                                          ESSEX     COMMON MAN FOR COMMON                       603
@@ -850,24 +850,24 @@ JOHN F. SAUERS              322 RICHARD MINE ROAD Apt-      Republican
 
                                                                                                 Total                    2,425
 
-RAAFAT BARSOOM              103 DEWITT AVENUE               Republican
-                            BELLEVILLE, NJ 07109
+RAAFAT BARSOOM                                              Republican
+
 
 
 
                                                                          ESSEX     TIME FOR CHANGE? YOU CHOOSE                 282
 07/02/2024                                   Official List                                      Page 16 of 19
 
-                              Candidates for House of Representatives
-                 For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
 Name                  Address                   Party        County    Slogan                              Tally
 
 Eleventh Congressional District: ESSEX (part) - MORRIS (part) - PASSAIC (part) Counties
-RAAFAT BARSOOM        103 DEWITT AVENUE         Republican
-                      BELLEVILLE, NJ 07109
+RAAFAT BARSOOM                                  Republican
+
 
 
 
@@ -882,8 +882,8 @@ RAAFAT BARSOOM        103 DEWITT AVENUE         Republican
                                                                                    Total                 81,345
 07/02/2024                                            Official List                                         Page 17 of 19
 
-                                   Candidates for House of Representatives
-                      For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -891,8 +891,8 @@ Name                       Address                        Party        County   
 
 Twelfth Congressional District: MERCER (part) - MIDDLESEX (part) - SOMERSET (part) - UNION (part) Counties
 
-BONNIE WATSON COLEMAN      P.O. BOX 7045                  Democratic
-(w) *                      EWING, NJ 08628
+BONNIE WATSON COLEMAN                                     Democratic
+(w) *
 
 
 
@@ -907,8 +907,8 @@ BONNIE WATSON COLEMAN      P.O. BOX 7045                  Democratic
 
                                                                                                 Total                43,510
 
-DARIUS MAYFIELD (w)        P.O. BOX 405                   Republican
-                           HELMETTA, NJ 08828
+DARIUS MAYFIELD (w)                                       Republican
+
 
 
 
@@ -923,8 +923,8 @@ DARIUS MAYFIELD (w)        P.O. BOX 405                   Republican
 
                                                                                                 Total                14,753
 
-DANIEL J. DART             259 NASSAU STREET Apt-Unit 621 Democratic
-                           PRINCETON, NJ 08542
+DANIEL J. DART                                            Democratic
+
 
 
 
@@ -939,8 +939,8 @@ DANIEL J. DART             259 NASSAU STREET Apt-Unit 621 Democratic
 
                                                                                                 Total                 6,623
 
-THOMAS E. JONES JR.        14 CLINTON AVENUE              Republican
-                           PLAINFIELD, NJ 07063
+THOMAS E. JONES JR.                                       Republican
+
 
 
 
@@ -954,8 +954,8 @@ THOMAS E. JONES JR.        14 CLINTON AVENUE              Republican
                                                                                    GENERATION
 07/02/2024                                        Official List                             Page 18 of 19
 
-                                   Candidates for House of Representatives
-                      For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 
@@ -963,8 +963,8 @@ Name                       Address                   Party        County   Sloga
 
 Twelfth Congressional District: MERCER (part) - MIDDLESEX (part) - SOMERSET (part) - UNION (part) Counties
 
-THOMAS E. JONES JR.        14 CLINTON AVENUE         Republican
-                           PLAINFIELD, NJ 07063
+THOMAS E. JONES JR.                                  Republican
+
 
 
 
@@ -975,14 +975,14 @@ THOMAS E. JONES JR.        14 CLINTON AVENUE         Republican
                                                                                     Total            67,618
 07/02/2024                                 Official List                        Page 19 of 19
 
-                             Candidates for House of Representatives
-                For PRIMARY ELECTION 06/04/2024 Election, * denotes incumbent
+
+
 
 
 Candidate Totals for Party
-Democratic                                         25
+Democratic
 
-Republican                                         25
+Republican
 
 
 Total Candidates                                   50

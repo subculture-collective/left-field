@@ -71,6 +71,11 @@ export interface GeneralMargin {
 export interface SeatScoreReasons {
   readonly score: number;
   readonly route: "democratic_incumbent_primary" | "republican_fringe_general";
+  /** The Democratic margin the score starts from: `generalMargin`, or the 2024 presidential vote where a major party sat that race out. */
+  readonly margin: number;
+  readonly marginSource: "own_race" | "presidential_2024";
+  /** That margin and where it comes from, in words. */
+  readonly marginStatement: string;
   /** The route's main component, before the missing ones lower the score. */
   readonly baseline: number;
   /** Share of the route's component weight that has evidence, 0 to 1. */
@@ -167,7 +172,8 @@ const UNSCORED: Readonly<Record<Exclude<StateLegislativeScoreV01Row["status"], "
   no_major_party_in_contest: "No Democrat or Republican ran in the seat's last general election, so it has no party margin to score.",
   holder_party_not_scored: "The holder is neither a Democrat nor a Republican, and the score has no route for other parties.",
   roster_predates_contest: "The holder did not win the seat's last general election, and the roster was taken before the winner could be seated.",
-  no_democrat_in_baseline: "No Democrat ran in the seat's last general election, so its margin says nothing about how the district leans.",
+  no_democrat_in_baseline: "No Democrat ran in the seat's last general election, so its margin says nothing about how the district leans, and the 2024 presidential vote could not be placed in this district to use instead.",
+  no_republican_in_baseline: "No Republican ran in the seat's last general election, so its margin says nothing about how the district leans, and the 2024 presidential vote could not be placed in this district to use instead.",
   holder_lost_primary: "The holder lost their 2026 primary and leaves at the end of the term.",
   other_party_won_baseline: "The other major party won the seat's last retained general election. The holder reached the seat since then, and no race of theirs is retained.",
 };
@@ -181,10 +187,19 @@ function marginStatement(row: StateLegislativeScoreV01Row, democraticMargin: num
     : `The official state returns record ${margin} in ${contest}.${multi}`;
 }
 
+const PRESIDENTIAL_QUALITY = { official: "by the state's own count", measured: "worked out from precinct returns", estimate: "an estimate from precinct returns" } as const;
+
+/** Where the scored margin comes from: the seat's own race, or the presidential vote and why it was needed. */
+function baselineStatement(row: StateLegislativeScoreV01Row, ownRace: string): string {
+  if (row.baselineMarginSource !== "presidential_2024") return ownRace;
+  const absent = row.ownRaceDemocraticMargin! > 0 ? "Republican" : "Democrat";
+  return `No ${absent} ran in the ${row.baselineCycleYear} general election for this seat, so the score starts from the 2024 presidential vote in the district: ${formatPartisanMargin(row.baselineMargin!)}, ${PRESIDENTIAL_QUALITY[row.baselinePresidentialQuality!]}.`;
+}
+
 function components(row: StateLegislativeScoreV01Row, baseline: string): SeatScoreComponent[] {
   const component = (key: string, label: string, value: number | null, explanation: string): SeatScoreComponent => ({ key, label, value: value === null ? missing(explanation) : known(value, SCORE_SOURCE), explanation });
   if (row.route === "democratic_incumbent_primary") {
-    const alone = "so the structural baseline is the own-race margin alone.";
+    const alone = `so the structural baseline is the ${row.baselineMarginSource === "own_race" ? "own-race" : "presidential"} margin alone.`;
     const feasibility = row.primaryFeasibility === null
       ? row.primaryEvidenceStatus === "no_catalog_for_state" ? `No retained Democratic primary covers this seat, ${alone}`
         : row.primaryEvidenceStatus === "no_contest_retained" ? `The retained primary catalog has no contest for this seat, ${alone}`
@@ -194,7 +209,7 @@ function components(row: StateLegislativeScoreV01Row, baseline: string): SeatSco
         : `The holder could not be matched to a named candidate in the latest retained Democratic primary, ${alone}`
       : `In the ${row.primaryEvidenceCycleYear ?? "latest retained"} Democratic primary the holder took ${(100 - row.primaryFeasibility).toFixed(1)}% of named-candidate votes; feasibility is 100 minus that share.`;
     return [
-      component("blue_baseline", "Blue baseline", row.blueBaseline, `${baseline} The baseline is 0 at a 5-point Democratic margin, 90 at 27.5 points and 100 at 100 points, an uncontested race.`),
+      component("blue_baseline", "Blue baseline", row.blueBaseline, `${baseline} The baseline is 0 at a 5-point Democratic margin, 90 at 27.5 points and 100 at 100 points.`),
       component("primary_feasibility", "Primary feasibility", row.primaryFeasibility, feasibility),
       component("incumbent_alignment_gap", "Incumbent alignment gap", null, "The retained alignment trackers cover Congress only, so the weight is omitted."),
       component("cash_vulnerability", "Cash vulnerability", null, "State campaign-finance filings are not retained, so the weight is omitted."),
@@ -218,7 +233,7 @@ export function seatSummaryOf(row: StateLegislativeScoreV01Row, rosterId: string
     generalMargin: statement === null
       ? missing(row.baselineContestId === null ? noGeneralReason(row) : "No Democrat or Republican ran in the seat's last general election.")
       : known({ democraticMargin: row.ownRaceDemocraticMargin!, electionDate: row.baselineElectionDate!, year: row.baselineCycleYear!, contested: row.baselineContested!, unofficial: row.baselineResultStatus === "unofficial", statement }, SCORE_SOURCE),
-    score: row.status !== "scored" ? missing(UNSCORED[row.status]) : known({ score: row.score!, route: row.route as SeatScoreReasons["route"], baseline: (row.structuralBaseline ?? row.competitiveness)!, availableWeight: row.availableWeight!, formula: row.formula!, components: components(row, statement!) }, SCORE_SOURCE),
+    score: row.status !== "scored" ? missing(UNSCORED[row.status]) : known({ score: row.score!, route: row.route as SeatScoreReasons["route"], margin: row.baselineMargin!, marginSource: row.baselineMarginSource!, marginStatement: baselineStatement(row, statement!), baseline: (row.structuralBaseline ?? row.competitiveness)!, availableWeight: row.availableWeight!, formula: row.formula!, components: components(row, baselineStatement(row, statement!)) }, SCORE_SOURCE),
   };
 }
 

@@ -45,7 +45,10 @@ export type PublicPriorityBrief = Readonly<{
   formula: string;
   qualifyingRoute: PriorityRoute;
   scoreDrivers: readonly PriorityDriver[];
+  /** The margin the score starts from. For state legislatures it can be the seat's own race: `marginSource` tells. */
   presidentialDemocraticMargin2024: number;
+  /** "own_race" on a state-legislative seat scored on its last general election; absent where the margin is the 2024 presidential vote. */
+  marginSource?: "own_race";
   incumbentCashOnHand: number | null;
   incumbentReceipts: number | null;
   incumbentDisbursements: number | null;

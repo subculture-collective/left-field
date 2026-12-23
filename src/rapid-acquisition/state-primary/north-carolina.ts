@@ -1,3 +1,4 @@
+import { NORTH_CAROLINA_LISTING } from "../candidate-contacts";
 import { unzipSync } from "fflate";
 
 import type { StateGeneralSource } from "../state-legislative-general-results";
@@ -22,7 +23,7 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
 const RESULTS = "nc-2026-primary-results-pct-zip", LISTING = "nc-2026-primary-candidate-listing-csv";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: RESULTS, url: "https://s3.amazonaws.com/dl.ncsbe.gov/ENRS/2026_03_03/results_pct_20260303.zip", path: "data/source/rapid/state-primary/nc/2026-primary-results-pct.zip", cycleYear: 2026, electionDate: "2026-03-03", note: "Precinct results of the March 3 primaries, as re-issued after the canvass (April 16)." },
-  { id: LISTING, url: "https://s3.amazonaws.com/dl.ncsbe.gov/Elections/2026/Candidate%20Filing/Candidate_Listing_2026.csv", path: "data/source/rapid/state-primary/nc/2026-candidate-listing.csv", cycleYear: 2026, electionDate: "2026-03-03", note: "State Board candidate listing: names the nominees whose primary was not held because unopposed." },
+  { id: LISTING, withoutAddresses: NORTH_CAROLINA_LISTING.blank, url: "https://s3.amazonaws.com/dl.ncsbe.gov/Elections/2026/Candidate%20Filing/Candidate_Listing_2026.csv", path: "data/source/rapid/state-primary/nc/2026-candidate-listing.csv", cycleYear: 2026, electionDate: "2026-03-03", note: "State Board candidate listing: names the nominees whose primary was not held because unopposed." },
 ];
 
 const fail = (code: string): never => { throw new Error(`NORTH_CAROLINA_PRIMARY_${code}`); };

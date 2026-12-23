@@ -2,8 +2,8 @@ import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { PRIMARY_RUNOFF_THRESHOLDS } from "@/rapid-acquisition/seat-outcome-resolver";
 import { readStatePrimaryResults2026 } from "@/rapid-acquisition/state-primary-results-2026";
 
-import { type Evidence, type PlanSeat, type TargetShare } from "./campaign-math";
-import { CHAMBER_NAMES, seatFacts, type SeatFacts } from "./seat-facts";
+import { type Evidence, type PlanSeat, type Race, type SharedRace, type TargetShare } from "./campaign-math";
+import { CHAMBER_NAMES, seatFacts, type SeatContest, type SeatFacts } from "./seat-facts";
 
 /** Planning figures measured from the retained results, so the planner starts from evidence and not from a rule of thumb. */
 const at = (sorted: readonly number[], point: number): number => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * point))]!;
@@ -51,6 +51,14 @@ export function primaryTurnoutNorm(seat: SeatFacts): TurnoutNorm | null {
   return { ratio: at(values, 0.5), low: at(values, 0.1), high: at(values, 0.9), contests: values.length, where: local ? `${seat.stateCode} ${CHAMBER_NAMES[seat.chamber]} seats` : `${CHAMBER_NAMES[seat.chamber]} seats nationwide`, base: seat.chamber === "house" ? "the Democratic votes for the seat in 2024" : "Harris’s votes there in 2024" };
 }
 
+/** The races of a district that fills several places together, with the line between winning and missing where the retained count has one. */
+function sharedRaces(seat: SeatFacts): SharedRace[] {
+  const { primary, general } = seat, places = Math.max(general?.places ?? 1, primary?.kind === "party_primary" ? primary.places : 1);
+  if (places === 1) return [];
+  const own = isDemocraticPrimary(seat) && primary!.places > 1 ? primary : null, race = (name: Race, contest: SeatContest | null): SharedRace => ({ race: name, places, year: contest?.line ? contest.year : null, lastIn: contest?.line?.lastIn ?? null, firstOut: contest?.line?.firstOut ?? null });
+  return [race("primary", own), race("general", general && general.places > 1 ? general : null)];
+}
+
 const whole = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
 
 export function planSeat(seat: SeatFacts): PlanSeat {
@@ -73,6 +81,6 @@ export function planSeat(seat: SeatFacts): PlanSeat {
   const lowest = bases.sort((left, right) => left.value - right.value)[0] ?? null;
   return {
     id: seat.id, label: seat.label, office: CHAMBER_NAMES[seat.chamber], holder: seat.holder, party: seat.party, nextElection: seat.nextElection, race: seat.party === "Republican" ? "general" : "primary",
-    turnout: { primary, general }, generalBase: lowest, runoffShare: runoff === undefined ? null : runoff * 100, advance: allPartyPrimary ? seat.primary!.places : 1,
+    turnout: { primary, general }, generalBase: lowest, runoffShare: runoff === undefined ? null : runoff * 100, advance: allPartyPrimary ? seat.primary!.places : 1, shared: sharedRaces(seat),
   };
 }

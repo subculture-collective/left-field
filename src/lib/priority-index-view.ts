@@ -38,6 +38,24 @@ export function priorityStandings(briefs: readonly PublicPriorityBrief[]): Reado
 export const holderPartyName = (row: Pick<PublicPriorityBrief, "incumbentParty" | "independent">): string =>
   row.independent ? `Independent (caucuses with ${row.incumbentParty === "Democratic" ? "Democrats" : "Republicans"})` : row.incumbentParty;
 
+const longDate = (date: string): string => new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+const A_BREAK = 60 * 86_400_000;
+/**
+ * How long a member of Congress has been in their chamber, and from which districts. Null for a state office, whose
+ * record has no terms. A new number is often only a new map, so the sentence names districts and claims no move.
+ */
+export function serviceSentence(row: Pick<PublicPriorityBrief, "chamber" | "officialHouseName" | "birthYear" | "serviceHistory">): string | null {
+  if (row.chamber !== "house" && row.chamber !== "senate") return null;
+  const terms = [...row.serviceHistory].sort((left, right) => left.start.localeCompare(right.start));
+  if (terms.length === 0) return null;
+  let first = terms.length - 1;
+  while (first > 0 && Date.parse(terms[first]!.start) - Date.parse(terms[first - 1]!.end) <= A_BREAK) first--;
+  const earlier = first === 0 ? "" : ` They also served from ${terms[0]!.start.slice(0, 4)} to ${terms[first - 1]!.end.slice(0, 4)}.`;
+  const seats = row.chamber === "senate" ? [] : terms.map(({ stateCode, district }) => `${stateCode}-${Number(district) === 0 ? "AL" : String(district).padStart(2, "0")}`).filter((label, index, all) => label !== all[index - 1]);
+  const elected = seats.length < 2 ? "" : ` Elected from ${seats.slice(0, -1).join(", then ")} and now ${seats[seats.length - 1]}.`;
+  return `${row.officialHouseName}${row.birthYear ? `, born in ${row.birthYear},` : ""} has been in the U.S. ${row.chamber === "senate" ? "Senate" : "House"} since ${longDate(terms[first]!.start)}.${earlier}${elected}`;
+}
+
 /** Only the values the Evidence control offers; anything else falls back to the default. */
 export function parseMinimumInputs(value: string): number {
   if (value === "any") return 1;

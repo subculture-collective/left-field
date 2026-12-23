@@ -1,3 +1,4 @@
+import { DELAWARE_CANDIDATES } from "../candidate-contacts";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import { parseCsv } from "../state-legislative-roster";
 import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
@@ -23,7 +24,7 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
 const RESULTS_ID = "de-2026-primary-results-csv", LIST_ID = "de-2026-general-filed-candidates-html";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: RESULTS_ID, url: "https://data.delaware.gov/resource/4hbv-7brf.csv?$limit=50000&electionname=2026%20Primary%20Election", path: "data/source/rapid/state-primary/de/2026-primary-results.csv", cycleYear: 2026, electionDate: "2026-09-15", note: "Official results of the September 15, 2026 primary (contested races only), from the state open data portal." },
-  { id: LIST_ID, url: "https://elections.delaware.gov/candidates/candidatelist/genl_fcddt_2026.html", path: "data/source/rapid/state-primary/de/2026-general-filed-candidates.html", cycleYear: 2026, electionDate: "2026-09-15", note: "Filed candidates for the November 3, 2026 general election (last updated October 30, 2026); names the nominees whose primaries were not held because they were unopposed." },
+  { id: LIST_ID, withoutAddresses: DELAWARE_CANDIDATES.blank, url: "https://elections.delaware.gov/candidates/candidatelist/genl_fcddt_2026.html", path: "data/source/rapid/state-primary/de/2026-general-filed-candidates.html", cycleYear: 2026, electionDate: "2026-09-15", note: "Filed candidates for the November 3, 2026 general election (last updated October 30, 2026); names the nominees whose primaries were not held because they were unopposed." },
 ];
 
 const PARTIES: Readonly<Record<string, string>> = { "Democratic Party": "Democratic", "Republican Party": "Republican", Democratic: "Democratic", Republican: "Republican" };

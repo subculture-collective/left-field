@@ -1,3 +1,4 @@
+import { VIRGINIA_FEDERAL_LIST } from "../candidate-contacts";
 import { readWorkbookSheet } from "../intake/workbook";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
@@ -36,7 +37,7 @@ const ballotItemsId = (party: Party): string => `va-2026-primary-${party.toLower
 const LIST_ID = "va-2026-general-federal-candidate-list-xlsx";
 const SOURCES: readonly StateGeneralSource[] = [
   ...PARTIES.map((party): StateGeneralSource => ({ id: ballotItemsId(party), url: `${ENR}/2026-August-${party}-Primary/ballot-items`, path: `data/source/rapid/state-primary/va/2026-primary-${party.toLowerCase()}-ballot-items.json`, cycleYear: 2026, electionDate: "2026-08-04", note: `${party} primary of August 4, 2026, official results (isOfficialResults true, updated August 17, 2026); U.S. Senate and House contests actually held.` })),
-  { id: LIST_ID, url: "https://www.elections.virginia.gov/media/castyourballot/candidatelist/2026/2026-November-Federal-Offices-Candidate-List-(rev-10-6-2026).xlsx", path: "data/source/rapid/state-primary/va/2026-general-federal-candidate-list.xlsx", cycleYear: 2026, electionDate: "2026-08-04", note: "Official November 3, 2026 federal candidate list (rev. October 6, 2026); names the Democratic and Republican nominees chosen without a primary (unopposed, convention or firehouse primary)." },
+  { id: LIST_ID, withoutAddresses: VIRGINIA_FEDERAL_LIST.blank, binary: true, url: "https://www.elections.virginia.gov/media/castyourballot/candidatelist/2026/2026-November-Federal-Offices-Candidate-List-(rev-10-6-2026).xlsx", path: "data/source/rapid/state-primary/va/2026-general-federal-candidate-list.xlsx", cycleYear: 2026, electionDate: "2026-08-04", note: "Official November 3, 2026 federal candidate list (rev. October 6, 2026); names the Democratic and Republican nominees chosen without a primary (unopposed, convention or firehouse primary)." },
 ];
 
 type LegislativeSource = StateGeneralSource & { readonly party: Party; readonly office: "state_upper" | "state_lower" };

@@ -55,12 +55,15 @@ export default function About() {
           </p>
           <p>
             Each seat also has a page with its past votes, the people who live
-            there, how it voted on ballot questions, and its filing deadline.{" "}
-            <Link href="/find">Find a seat</Link> filters every seat by those
-            facts, <Link href="/issues">Issues</Link> compares ballot questions
+            there, the counties and cities it covers, how it voted on ballot
+            questions, and its filing deadline.{" "}
+            <Link href="/find">Find a seat</Link> starts from a place or filters
+            every seat by those facts, <Link href="/issues">Issues</Link> compares ballot questions
             with the vote for president, and the{" "}
             <Link href="/tools">planning tools</Link> work out votes to win, a
-            budget, and a poll. None of those facts changes a score.
+            budget, and a poll. One of those facts can change a score: where a
+            party had no candidate for a legislative seat, the district’s vote
+            for president stands in for that race.
           </p>
         </section>
 
@@ -103,7 +106,8 @@ export default function About() {
             <dt>Who SUBCULT may work for</dt>
             <dd>
               Campaigns, party committees, unions, and advocacy groups can hire
-              SUBCULT to research seats. Nobody has done so yet.
+              SUBCULT to research seats. Nobody has done so yet.{" "}
+              <Link href="/research">What the work is</Link>.
             </dd>
             <dt>What a client cannot buy</dt>
             <dd>
@@ -141,8 +145,8 @@ export default function About() {
               approximate location, browser and device, clicks,
               copied text, and page speed and errors. It records visits even
               when a browser sends Do Not Track or Global Privacy Control, but
-              nothing on the address lookup, corrections, campaign math and poll
-              kit pages.
+              nothing on the address lookup, corrections, campaign math, poll kit
+              and seat brief pages.
             </dd>
             <dt>Address lookup</dt>
             <dd>

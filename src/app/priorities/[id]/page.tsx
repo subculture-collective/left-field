@@ -5,13 +5,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SeatFilingLine } from "@/components/filing-line";
 import { OutcomeLine } from "@/components/outcome-line";
+import { RegisteredLine } from "@/components/registered-line";
 import { SeatIntelligence } from "@/components/seat-intelligence";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { comingElectionYear, electionHeld, nextRegularElectionYear } from "@/lib/election-years";
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
-import { lacksPrimaryEvidence, measuredInputs, priorityStandings } from "@/lib/priority-index-view";
+import { lacksPrimaryEvidence, measuredInputs, priorityStandings, serviceSentence } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFactsFor, type SeatFacts } from "@/lib/seat-facts";
 
 type Props = { params: Promise<{ id: string }> };
@@ -38,6 +39,7 @@ function UnscoredSeat({ seat }: { seat: SeatFacts }) {
           <div className="unscored-why"><strong>Why there is no score</strong><p>{seat.unscoredReason}</p></div>
         </header>
         <SeatFilingLine seat={seat} />
+        <RegisteredLine seat={seat} />
         <SeatIntelligence seat={seat} />
       </main>
     </Shell>
@@ -79,7 +81,7 @@ export default async function PriorityBrief({ params }: Props) {
           <article>
             <p className="eyebrow">THE MEMBER</p>
             <h2>Record</h2>
-            <p>{row.personSummary}</p>
+            <p>{serviceSentence(row) ?? row.personSummary}</p>
             <dl className="brief-facts">
               <dt>{row.chamber === "governor" ? "Term start" : row.chamber === "state_house" || row.chamber === "state_senate" ? "Baseline election" : `First ${row.chamber === "senate" ? "Senate" : "House"} service`}</dt>
               <dd>{fmtDate(row.firstHouseServiceDate)}</dd>
@@ -102,8 +104,9 @@ export default async function PriorityBrief({ params }: Props) {
             )}
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
             <SeatFilingLine seat={seat ?? { stateCode: row.stateCode, chamber: row.chamber, nextElection: row.nextElectionYear }} />
+            {seat && <RegisteredLine seat={seat} />}
             <dl className="brief-facts">
-              <dt>{row.chamber === "state_house" || row.chamber === "state_senate" ? "Own-race margin" : "2024 presidential margin"}</dt>
+              <dt>{row.marginSource === "own_race" ? "Own-race margin" : "2024 presidential margin"}</dt>
               <dd>{formatPartisanMargin(row.presidentialDemocraticMargin2024)}</dd>
               <dt>Cash on hand</dt>
               <dd>

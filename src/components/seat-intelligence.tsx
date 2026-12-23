@@ -1,15 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { Gap, generalWords, GeneralCell, PresidentCell, presidentWords, PrimaryCell } from "@/components/seat-cells";
+import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
+import { districtCode } from "@/lib/district-areas";
+import { nearbyIssues } from "@/lib/nearby-issues";
 import { seatQuerySearch } from "@/lib/seat-finder";
 import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles, type ShareKey } from "@/rapid-acquisition/district-profiles";
 import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF, memberRecordFor, type MemberRecordRow } from "@/rapid-acquisition/member-records";
+import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 /** What a campaign needs to know about a seat beyond its score: votes, issues, people, the member's record and seats like it. */
 const percent = (value: number): string => `${value.toFixed(1)}%`;
@@ -38,7 +43,27 @@ function Contest({ title, contest, reason, extra }: { title: string; contest: Se
   );
 }
 
-function Issues({ seat, answers }: { seat: SeatFacts; answers: readonly SeatAnswer[] }) {
+/** Districts elsewhere that vote like this one, on the questions its own state has not asked. */
+export function NearbyIssues({ seat }: { seat: SeatFacts }) {
+  const nearby = nearbyIssues(seat);
+  if (nearby.length === 0) return null;
+  return (
+    <div className="nearby-issues">
+      <h3>Not asked here, but asked of districts like this one</h3>
+      <ul>
+        {nearby.map((issue) => (
+          <li key={issue.id}>
+            <p><strong>{issue.name}</strong> got a majority in {issue.won === issue.districts ? "all" : `${fmtCount(issue.won)} of`} {fmtCount(issue.districts)} districts.</p>
+            <small>Middle district by state: {issue.states.map((state) => `${state.question.stateCode} ${percent(state.median)}`).join(", ")}</small>
+          </li>
+        ))}
+      </ul>
+      <p className="seat-note">State-house districts within {Math.max(...nearby.map((issue) => issue.within))} points of this one in the 2024 presidential vote, in states that put the question on the ballot. The wording and the campaigns differed, so read this as a range and not as an estimate for this district.</p>
+    </div>
+  );
+}
+
+export function Issues({ seat, answers }: { seat: SeatFacts; answers: readonly SeatAnswer[] }) {
   const statewide = seat.chamber === "senate" || seat.chamber === "governor";
   if (answers.length === 0) return <p className="seat-gap">None of the statewide ballot questions Left Field retains can be placed in this district. The retained questions are from 2022 and 2024, in 23 states.</p>;
   return (
@@ -63,7 +88,7 @@ const PEOPLE: readonly (readonly [label: string, share: ShareKey])[] = [
   ["White, not Hispanic", "nonHispanicWhite"], ["Black, not Hispanic", "nonHispanicBlack"], ["Hispanic", "hispanic"], ["Asian, not Hispanic", "nonHispanicAsian"],
 ];
 let profiles: DistrictProfiles | undefined;
-function People({ seat, profile }: { seat: SeatFacts; profile: DistrictProfile | null }) {
+export function People({ seat, profile }: { seat: SeatFacts; profile: DistrictProfile | null }) {
   if (!profile) return <p className="seat-gap">{seat.peopleReason}</p>;
   const state = profile.level === "state" ? null : stateProfileFor((profiles ??= readDistrictProfiles()), seat.stateCode);
   const value = (from: DistrictProfile, key: ShareKey): ReactNode => { const share = sharePercent(from, key); return share === null ? <Gap reason="The Census Bureau publishes no estimate." /> : percent(share); };
@@ -87,7 +112,7 @@ function People({ seat, profile }: { seat: SeatFacts; profile: DistrictProfile |
   );
 }
 
-function MemberRecord({ record }: { record: MemberRecordRow }) {
+export function MemberRecord({ record }: { record: MemberRecordRow }) {
   const rows = MEMBER_RECORD_ISSUES.map((issue) => ({ issue, standing: record.issues.find((row) => row.issueId === issue.id)!.congresses }));
   const signed = rows.filter(({ standing }) => standing.some((row) => row.status === "sponsored" || row.status === "cosponsored"));
   const open = rows.filter(({ standing }) => !standing.some((row) => row.status === "sponsored" || row.status === "cosponsored") && standing.some((row) => row.status === "not_signed" || row.status === "withdrew"));
@@ -135,12 +160,21 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <p className="eyebrow">ISSUES</p>
         <h2 id="issues-title">How the {place} voted on the issues</h2>
         <Issues seat={seat} answers={answers} />
+        <NearbyIssues seat={seat} />
       </section>
 
       <section className="record-section" aria-labelledby="people-title">
         <p className="eyebrow">PEOPLE</p>
         <h2 id="people-title">Who lives here</h2>
         <People seat={seat} profile={profile} />
+      </section>
+
+      <section className="record-section" aria-labelledby="places-title">
+        <p className="eyebrow">PLACES</p>
+        <h2 id="places-title">Where they live</h2>
+        <DistrictPlaces seat={seat} />
+        {!statewide && districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} /></>}
+        <p><Link prefetch={false} href={`/states/${seat.stateCode}`}>{US_STATE_NAMES[seat.stateCode]} as a whole: its offices, filing dates and voter list</Link></p>
       </section>
 
       {record && (
@@ -168,11 +202,12 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
               </tbody>
             </table>
           </div>
-          <p className="seat-note">The nearest {place}s of the same office and a similar size, by {SIMILARITY_TRAITS.slice(0, -1).join(", ")} and {SIMILARITY_TRAITS.at(-1)}.</p>
+          <p className="seat-note">The nearest {place}s of the same office and a similar size, by {SIMILARITY_TRAITS.slice(0, -1).join(", ")} and {SIMILARITY_TRAITS.at(-1)}. <Link prefetch={false} href={compareHref([seat, ...near].slice(0, COMPARE_LIMIT).map(({ id }) => id))}>Compare the first {near.slice(0, COMPARE_LIMIT - 1).length} with this seat</Link>.</p>
         </section>
       )}
 
       <nav className="seat-next" aria-label="Work with this seat">
+        <PrivateLink className="button" href={`/priorities/${encodeURIComponent(seat.id)}/brief`}>Make a brief</PrivateLink>
         <PrivateLink className="button" href={`/tools/campaign-math?${seatQuery}`}>Plan the votes needed</PrivateLink>
         <PrivateLink className="button" href={`/tools/polling?${seatQuery}`}>Plan a poll here</PrivateLink>
         <Link prefetch={false} className="button" href={`/find${seatQuerySearch({ state: seat.stateCode, chamber: seat.chamber })}`}>All {seat.stateCode} seats of this office</Link>

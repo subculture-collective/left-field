@@ -4,7 +4,7 @@ import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidenc
 import { STATE_PRIMARY_ADAPTERS } from "./state-primary";
 import type { ContestEvidence } from "./seat-outcome-evidence";
 import { districtKey } from "./state-legislative-roster";
-import { parsedSourceId, pdfLayoutExtractId, transcriptionId, type StateGeneralSource } from "./state-legislative-general-results";
+import { parsedParentIds, parsedSourceId, type StateGeneralSource } from "./state-legislative-general-results";
 
 /**
  * Official 2026 primary returns, one state at a time, for every office the
@@ -127,7 +127,7 @@ export const STATE_PRIMARY_RESULTS_2026 = {
   id: "state-primary-results-2026-v1",
   path: "data/metadata/state-primary-results-2026-v1.json",
   url: "urn:dsa-seats:state-primary-results-2026:v1",
-  parentIds: (): string[] => STATE_PRIMARY_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap((source) => source.pdfLayoutExtract ? [source.id, pdfLayoutExtractId(source.id)] : source.transcription ? [source.id, transcriptionId(source.id)] : [source.id])),
+  parentIds: (): string[] => STATE_PRIMARY_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap(parsedParentIds)),
 } as const;
 
 const PACKAGE_DOMAIN = "dsa-seats:state-primary-results-2026-package:v1";
@@ -211,7 +211,7 @@ export function buildStatePrimaryResults2026(root = process.cwd(), lock: SourceL
       if (!findSourceLockEntry(lock, source.supersedes)) fail(`SUPERSEDED_NOT_RETAINED:${adapter.stateCode}:${source.supersedes}`);
       return [{ sourceId: source.id, supersedes: source.supersedes }];
     });
-    const stateContests = parseStatePrimaryAdapter(adapter, (source) => { readRetainedSource(lock, source.id, root); return readRetainedSource(lock, parsedSourceId(source), root).bytes; });
+    const stateContests = parseStatePrimaryAdapter(adapter, (source) => { if (!source.withoutAddresses) readRetainedSource(lock, source.id, root); return readRetainedSource(lock, parsedSourceId(source), root).bytes; });
     const byOffice = Object.fromEntries(Object.entries(countByOffice(stateContests)).filter(([, count]) => count > 0));
     const unofficial = adapter.sources.filter((source) => source.resultStatus === "unofficial").map((source) => source.id);
     states.push({ stateCode: adapter.stateCode, system: adapter.system, sourceIds: adapter.sources.map((source) => source.id), contests: stateContests.length, byOffice, ...(unofficial.length > 0 ? { unofficialSourceIds: unofficial } : {}), ...(supersessions.length > 0 ? { supersessions } : {}) });

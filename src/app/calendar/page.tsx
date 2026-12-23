@@ -45,6 +45,7 @@ export default function Calendar() {
           <h2 id="next-title">Next to close</h2>
           <ol>{next.map((entry) => <li key={entry.id}><a href={`#${entry.id}`}><strong>{daysUntil(entry.deadline.date!, now)}</strong> <span>days</span> {entry.stateName}</a><small>{fmtDate(entry.deadline.date)}. {entry.offices}, {entry.year}.</small></li>)}</ol>
           <p><a className="button" href="/calendar/filing-deadlines.ics">Add every date to your calendar</a> <small>An .ics file for Google, Apple or Outlook calendars. One state’s file is under Rule and sources.</small></p>
+          <p className="spaced-link">See <Link href="/registered">who has already registered to run for Congress</Link>.</p>
         </section>
         {years.map((year) => (
           <section key={year} className="calendar-year" aria-labelledby={`year-${year}`}>

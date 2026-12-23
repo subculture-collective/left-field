@@ -104,11 +104,12 @@ export type RapidExpansionStatus = Readonly<{
       seats: number;
       democraticSeats: number;
       republicanSeats: number;
-      uncontestedBaselines: number;
+      /** Ranked seats that start from the 2024 presidential vote, because a major party sat out their last general. */
+      presidentialBaselines: Readonly<{ democratic: number; republican: number }>;
       primaryFeasibilityValues: number;
       stateNotCovered: number;
-      /** Republican-held seats held back because their baseline had no Democratic candidate. */
-      noDemocratInBaseline: number;
+      /** Seats held back because a major party sat out their last general and no presidential vote is placed in the district. */
+      withoutTwoPartyBaseline: number;
       otherPartyWonBaseline: number;
       /** Democratic holders their 2026 primary settles as lost: outgoing, so not ranked. */
       holderLostPrimary: number;
@@ -210,10 +211,10 @@ async function readRapidExpansionStatus(root: string): Promise<RapidExpansionSta
           seats: stateScore.summary.scored,
           democraticSeats: stateScore.summary.democraticScored,
           republicanSeats: stateScore.summary.republicanScored,
-          uncontestedBaselines: stateScore.summary.uncontestedBaselines,
+          presidentialBaselines: stateScore.summary.presidentialBaselines,
           primaryFeasibilityValues: stateScore.summary.primaryFeasibilityValues,
           stateNotCovered: stateScore.summary.stateNotCovered,
-          noDemocratInBaseline: stateScore.summary.noDemocratInBaseline,
+          withoutTwoPartyBaseline: stateScore.summary.noDemocratInBaseline + stateScore.summary.noRepublicanInBaseline,
           otherPartyWonBaseline: stateScore.summary.otherPartyWonBaseline,
           holderLostPrimary: stateScore.summary.holderLostPrimary,
           noDemocratFiled: stateScore.summary.noDemocratFiled,

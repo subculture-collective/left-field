@@ -1,9 +1,11 @@
 import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 
+import { regionCodes, seatsInRegion, type RegionShare } from "./district-areas";
 import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
 import { answersForSeat, CHAMBER_NAMES, type SeatAnswer, type SeatContest, type SeatFacts, type SeatPeople } from "./seat-facts";
+import { searchWords, seatHasWords } from "./seat-search";
 
 /**
  * The finder's filters, sorts and spreadsheet. Every choice lives in the page's
@@ -89,10 +91,10 @@ const SORT_KEYS = {
   president_close: { label: "Closest for president", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : Math.abs(value); } },
   next: { label: "Next election, soonest first", value: (seat: SeatFacts) => seat.nextElection !== null && !electionHeld(seat.nextElection) ? seat.nextElection : null },
 } as const;
-export type SortKey = keyof typeof SORT_KEYS | "issue" | "people" | "name";
+export type SortKey = keyof typeof SORT_KEYS | "area" | "issue" | "people" | "name";
 export const SORT_CHOICES: Readonly<Record<SortKey, string>> = {
   ...(Object.fromEntries(Object.entries(SORT_KEYS).map(([key, { label }]) => [key, label])) as Record<keyof typeof SORT_KEYS, string>),
-  issue: "Support on the chosen issue", people: "Share of the chosen group", name: "State and district",
+  area: "Share of the chosen area", issue: "Support on the chosen issue", people: "Share of the chosen group", name: "State and district",
 };
 
 /** Every topic, then every question by itself. */
@@ -101,6 +103,8 @@ export const ISSUE_CHOICES: Readonly<Record<string, string>> = { ...QUESTION_TOP
 export interface SeatQuery {
   readonly q: string;
   readonly state: string;
+  /** Counties, cities, towns or districts, as comma-separated codes. A seat matches when its voters live in any of them. */
+  readonly area: string;
   readonly chamber: PriorityChamber | "";
   readonly party: string;
   readonly next: string;
@@ -115,7 +119,7 @@ export interface SeatQuery {
   readonly scored: string;
   readonly sort: SortKey;
 }
-const EMPTY: SeatQuery = { q: "", state: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, scored: "", sort: "rank" };
+const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, scored: "", sort: "rank" };
 
 type Params = Readonly<Record<string, string | readonly string[] | undefined>>;
 /** Anything a control does not offer is dropped, so an old or edited link shows more seats, never an error. */
@@ -123,12 +127,12 @@ export function parseSeatQuery(params: Params): SeatQuery {
   const text = (key: string): string => { const value = params[key]; return typeof value === "string" ? value.trim() : ""; };
   const one = <T extends string>(key: string, choices: Readonly<Record<T, unknown>>): T | "" => { const value = text(key); return Object.prototype.hasOwnProperty.call(choices, value) ? value as T : ""; };
   const step = (key: string, steps: readonly number[]): number | null => steps.find((value) => String(value) === text(key)) ?? null;
-  const issue = one("issue", ISSUE_CHOICES), people = one("people", PEOPLE_CHOICES), sort = one("sort", SORT_CHOICES) || "rank";
+  const issue = one("issue", ISSUE_CHOICES), people = one("people", PEOPLE_CHOICES), area = regionCodes(text("area")).join(","), sort = one("sort", SORT_CHOICES) || "rank";
   return {
-    q: text("q").slice(0, 80), state: /^[A-Z]{2}$/.test(text("state")) ? text("state") : "", chamber: one("chamber", CHAMBER_NAMES), party: one("party", PARTY_CHOICES), next: /^20\d\d$/.test(text("next")) ? text("next") : "",
+    q: text("q").slice(0, 80), state: /^[A-Z]{2}$/.test(text("state")) ? text("state") : "", area, chamber: one("chamber", CHAMBER_NAMES), party: one("party", PARTY_CHOICES), next: /^20\d\d$/.test(text("next")) ? text("next") : "",
     primary: one("primary", PRIMARY_CHOICES), general: one("general", GENERAL_CHOICES), president: one("president", PRESIDENT_CHOICES), scored: one("scored", SCORED_CHOICES),
     issue, support: issue ? step("support", SUPPORT_STEPS) : null, people, share: people ? step("share", SHARE_STEPS) : null,
-    sort: (sort === "issue" && !issue) || (sort === "people" && !people) ? "rank" : sort,
+    sort: (sort === "area" && !area) || (sort === "issue" && !issue) || (sort === "people" && !people) ? "rank" : sort,
   };
 }
 
@@ -148,22 +152,24 @@ export interface FoundSeat {
   readonly seat: SeatFacts;
   /** The district's strongest answer on the chosen issue, when one is chosen. */
   readonly answer: SeatAnswer | null;
+  /** How much of the chosen area is in the district, and of the district in the area, when one is chosen. */
+  readonly area: RegionShare | null;
 }
 
 const strongest = (answers: readonly SeatAnswer[]): SeatAnswer | null => answers.reduce<SeatAnswer | null>((best, answer) => best === null || answer.share > best.share ? answer : best, null);
 const pick = (choices: Readonly<Record<string, Choice>>, key: string, seat: SeatFacts): boolean => key === "" || choices[key]!.test(seat);
 
 export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answersFor: (seat: SeatFacts) => readonly SeatAnswer[] = answersForSeat): FoundSeat[] {
-  const needle = query.q.toLocaleLowerCase("en-US");
+  const needle = query.q.toLocaleLowerCase("en-US"), words = searchWords(query.q), region = query.area ? seatsInRegion(query.area.split(",")) : null;
   const found = seats.filter((seat) =>
-    (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle)) &&
-    (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
+    (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle) || (words.length > 1 && seatHasWords(seat, words))) &&
+    (!region || region.has(seat.id)) && (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
     pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))
-    .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null }))
+    .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null, area: region?.get(seat.id) ?? null }))
     .filter(({ answer }) => !query.issue || (answer !== null && answer.share >= (query.support ?? 0)));
-  const value = ({ seat, answer }: FoundSeat): number | null =>
-    query.sort === "name" ? 0 : query.sort === "issue" ? (answer ? -answer.share : null) : query.sort === "people" ? (query.people && seat.people?.[query.people] != null ? -seat.people[query.people]! : null) : SORT_KEYS[query.sort].value(seat);
+  const value = ({ seat, answer, area }: FoundSeat): number | null =>
+    query.sort === "name" ? 0 : query.sort === "area" ? (area ? -area.people : null) : query.sort === "issue" ? (answer ? -answer.share : null) : query.sort === "people" ? (query.people && seat.people?.[query.people] != null ? -seat.people[query.people]! : null) : SORT_KEYS[query.sort].value(seat);
   const names = new Intl.Collator("en-US", { numeric: true });
   return found.map((row) => ({ row, key: value(row) })).sort((left, right) =>
     (left.key === null ? 1 : 0) - (right.key === null ? 1 : 0) || (left.key ?? 0) - (right.key ?? 0) || names.compare(left.row.seat.label, right.row.seat.label)).map(({ row }) => row);
@@ -173,7 +179,7 @@ export interface SeatPreset { readonly title: string; readonly why: string; read
 export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who won a primary under 60%", why: "In districts Harris carried by 30 or more, where the primary decides the seat.", query: { party: "D", primary: "under60", president: "harris30", sort: "primary_share" } },
   { title: "Republicans in districts Harris carried", why: "The holder's party and the district's presidential vote disagree.", query: { party: "R", president: "harris", sort: "harris" } },
-  { title: "Harris districts where no Democrat ran", why: "Nobody has tested these seats in the last general election.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
+  { title: "Harris districts where no Democrat ran", why: "Republicans held 26 seats like these before the 2026 generals. A Democrat ran in 15 and won 9.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },
@@ -192,6 +198,7 @@ const CSV_COLUMNS: readonly Column[] = [
   ["president_2024_harris_margin", ({ seat }) => seat.president?.margin ?? null], ["president_2024_basis", ({ seat }) => seat.president?.quality ?? null], ["president_2024_missing_because", ({ seat }) => seat.presidentReason],
   ["adult_citizens", ({ seat }) => seat.people?.adultCitizens ?? null], ["median_household_income", ({ seat }) => seat.people?.medianIncome ?? null],
   ...(Object.keys(PEOPLE_CHOICES) as PeopleKey[]).map((key): Column => [`percent_${key.replace(/[A-Z0-9]+/g, (match) => `_${match.toLowerCase()}`)}`, ({ seat }) => seat.people?.[key] ?? null]),
+  ["percent_of_area_in_district", ({ area }) => area ? Math.round(area.ofRegion * 10) / 10 : null], ["percent_of_district_in_area", ({ area }) => area ? Math.round(area.ofDistrict * 10) / 10 : null],
   ["people_missing_because", ({ seat }) => seat.peopleReason],
   ["issue_question", ({ answer }) => answer ? `${answer.question.name} (${answer.question.year})` : null], ["issue_stand", ({ answer }) => answer?.question.stand ?? null], ["issue_share", ({ answer }) => answer?.share ?? null], ["issue_statewide_share", ({ answer }) => answer?.statewideShare ?? null],
 ];

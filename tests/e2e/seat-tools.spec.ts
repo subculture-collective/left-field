@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/issues", "/calendar", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -30,6 +30,39 @@ test("finds seats, keeps the choices in the address and downloads the same list"
   const lines = (await readFile(await download.path(), "utf8")).trim().split(/\r?\n/);
   expect(lines[0]).toContain("seat_id");
   expect(lines).toHaveLength(count + 1);
+});
+
+test("a state's counts open the seats behind them", async ({ page }) => {
+  await navigate(page, "/states");
+  await page.getByRole("rowheader", { name: "New York", exact: true }).getByRole("link").click();
+  await expect(page).toHaveURL(/\/states\/NY$/);
+  const row = page.getByRole("region", { name: "Seats by office" }).getByRole("row", { name: /State House/ }), link = row.getByRole("link").nth(3);
+  const count = Number((await link.innerText()).replace(/\D/g, ""));
+  await link.click();
+  await expect(page).toHaveURL(/state=NY&chamber=state_house&party=D&primary=contested/);
+  await expect(page.locator(".finder-count h2")).toHaveText(new RegExp(`^${count} `));
+  await navigate(page, "/states/ny");
+  await expect(page).toHaveURL(/\/states\/NY$/);
+});
+
+test("a county, city or town leads to the seats its residents vote for", async ({ page }) => {
+  await navigate(page, "/find");
+  await page.getByRole("textbox", { name: /Start from your area/ }).fill("Dane County, WI");
+  await page.getByRole("button", { name: "Show its seats" }).click();
+  await expect(page).toHaveURL(/\/find\?area=C55025$/);
+  await expect(page.locator(".finder-count h2")).toContainText("with voters in Dane County, WI");
+  await expect(page.getByRole("columnheader", { name: "Voters in the area" })).toBeVisible();
+
+  await page.getByRole("textbox", { name: /Add another place/ }).fill("Springfield");
+  await page.getByRole("button", { name: "Add it" }).click();
+  await page.locator("main").getByRole("link", { name: /Springfield, IL/ }).click();
+  await expect(page).toHaveURL(/area=C55025%2CP1772000|area=C55025,P1772000/);
+  await page.getByRole("list", { name: "Chosen places" }).getByRole("link", { name: /Remove/ }).first().click();
+  await expect(page).toHaveURL(/area=P1772000$/);
+
+  await navigate(page, `/priorities/${NY14}`);
+  await page.locator("section").filter({ has: page.getByRole("heading", { name: "Where they live" }) }).getByRole("link", { name: "Queens County" }).click();
+  await expect(page).toHaveURL(/\/find\?area=C36081$/);
 });
 
 test("filter forms follow links that change or clear the filters", async ({ page }) => {
@@ -62,6 +95,43 @@ test("a seat's page opens both tools with that seat filled in", async ({ page })
   await next.locator('a[href^="/tools/campaign-math"]').click();
   await expect(page.getByRole("heading", { name: /What this primary takes/ })).toBeVisible();
   await expect(page.locator("main")).toContainText("NY-14");
+});
+
+test("ticked seats open side by side, and a search adds another", async ({ page }) => {
+  await navigate(page, "/find?q=ny+14");
+  await page.getByRole("checkbox", { name: /^Compare NY-14,/ }).check();
+  await page.getByRole("checkbox", { name: /^Compare NY House 14,/ }).check();
+  await page.getByRole("button", { name: "Compare ticked seats" }).click();
+  await expect(page).toHaveURL(/\/compare\?seats=.+&seats=.+/);
+  await expect(page.locator(".compare-table thead th")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Where they differ most" })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Add a seat" }).fill("PA-10");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("link", { name: /^PA-10/ }).click();
+  await expect(page.locator(".compare-table thead th")).toHaveCount(3);
+  await page.getByRole("link", { name: "Remove PA-10" }).click();
+  await expect(page.locator(".compare-table thead th")).toHaveCount(2);
+});
+
+test("a brief keeps what is typed, saves it to a file and prints what is missing", async ({ page }) => {
+  await navigate(page, "/tools/brief");
+  await page.getByRole("searchbox", { name: "Which seat?" }).fill("NY-14");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("link", { name: /^NY-14/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "NY-14" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Should we run here?" }).fill("Not this time.");
+  await expect(page.locator(".brief-bar")).toContainText("1 of 5");
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByRole("textbox", { name: "Should we run here?" })).toHaveValue("Not this time.");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save notes to a file" }).click()]);
+  const saved = await readFile(await download.path(), "utf8");
+  expect(saved).toContain("Not this time.");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText("Not this time.", { exact: true }).last()).toBeVisible();
+  await expect(page.getByText("Not researched yet.").first()).toBeVisible();
+  await expect(page.locator(".brief-bar")).toBeHidden();
+  await expect(page.locator(".masthead")).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
 });
 
 test("campaign math recalculates, keeps the plan in the address and reopens it", async ({ page }) => {

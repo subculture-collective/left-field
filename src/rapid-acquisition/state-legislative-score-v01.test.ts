@@ -5,8 +5,8 @@ import { stateLegislativeRosterBeforeNewTerm } from "./roster-before-new-term";
 import { buildStateLegislativeScoreV01Projection, holderPrimaryShare, ownRaceBlueBaselineScore, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
 import type { StatePrimaryContest } from "./state-primary-results-2026";
 
-/** Seats matched to a baseline contest: ranked, or held back because that contest had no Democrat. */
-const matched = (row: { status: string }): boolean => row.status === "scored" || row.status === "no_democrat_in_baseline";
+/** Seats matched to a baseline contest: ranked, or held back because a major party sat it out and no presidential vote is placed in the district. */
+const matched = (row: { status: string }): boolean => ["scored", "no_democrat_in_baseline", "no_republican_in_baseline"].includes(row.status);
 
 describe("state-legislative score v0.1", () => {
   it("uses chamber term defaults", () => {
@@ -26,13 +26,13 @@ describe("state-legislative score v0.1", () => {
     const withStatus = (status: string) => value.rows.filter((row) => row.status === status).length;
     expect(value.summary).toMatchObject({
       seats: value.rows.length, coveredStates: 51, stateNotCovered: 0, noContestForDistrict: withStatus("no_contest_for_district"), noMajorPartyInContest: withStatus("no_major_party_in_contest"),
-      holderPartyNotScored: withStatus("holder_party_not_scored"), noDemocratInBaseline: withStatus("no_democrat_in_baseline"), holderLostPrimary: 0, otherPartyWonBaseline: withStatus("other_party_won_baseline"), partyMismatches: value.rows.filter((row) => row.partyMismatch).length,
+      holderPartyNotScored: withStatus("holder_party_not_scored"), noDemocratInBaseline: withStatus("no_democrat_in_baseline"), noRepublicanInBaseline: withStatus("no_republican_in_baseline"), holderLostPrimary: 0, otherPartyWonBaseline: withStatus("other_party_won_baseline"), partyMismatches: value.rows.filter((row) => row.partyMismatch).length,
     });
     expect(value.summary.rosterPredatesContest ?? 0).toBe(withStatus("roster_predates_contest"));
     expect(value.summary.noContestForDistrict).toBeLessThan(400);
     expect(value.summary.scored).toBeGreaterThan(4500);
     expect(value.summary.democraticScored + value.summary.republicanScored).toBe(value.summary.scored);
-    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.holderLostPrimary + value.summary.otherPartyWonBaseline).toBe(value.summary.seats);
+    expect(value.summary.stateNotCovered + value.summary.scored + value.summary.noContestForDistrict + value.summary.noMajorPartyInContest + value.summary.holderPartyNotScored + (value.summary.rosterPredatesContest ?? 0) + value.summary.noDemocratInBaseline + value.summary.noRepublicanInBaseline + value.summary.holderLostPrimary + value.summary.otherPartyWonBaseline).toBe(value.summary.seats);
     const ga = value.rows.filter((row) => row.stateCode === "GA");
     // Georgia's 2026 canvass is retained; holders who did not win it wait for the roster to seat their successors.
     expect(ga.every((row) => (matched(row) || row.status === "roster_predates_contest") && row.nextElectionYear === 2028 && row.baselineCycleYear === 2026)).toBe(true);
@@ -85,7 +85,7 @@ describe("state-legislative score v0.1", () => {
     expect(value.rows.filter((row) => row.status === "no_major_party_in_contest").every((row) => row.ownRaceDemocraticMargin === null)).toBe(true);
     // New Jersey Assembly districts elect two members from one contest; both holders share it.
     const njAssembly = value.rows.filter((row) => row.stateCode === "NJ" && row.chamber === "lower");
-    expect(njAssembly.every((row) => row.status === "scored" && row.baselineSeats === 2 && row.nextElectionYear === 2027)).toBe(true);
+    expect(njAssembly.every((row) => matched(row) && row.baselineSeats === 2 && row.nextElectionYear === 2027)).toBe(true);
     const other = value.rows.find((row) => row.stateCode === "NE" && row.status !== "roster_predates_contest");
     expect(other).toMatchObject({ status: "no_major_party_in_contest", score: null, route: null, drivers: [] });
   });
@@ -123,8 +123,8 @@ describe("state-legislative score v0.1", () => {
 
   it("scores holders whose primary prints their name differently on that primary", () => {
     const rows = buildStateLegislativeScoreV01Projection().rows, seat = (label: string) => rows.find((row) => row.seatLabel === label);
-    // All were unopposed. Without the match, the seat's blue baseline stood in for the primary and scored 78 to 86.
-    for (const [label, score] of [["IL House 5", 60.2], ["MA House 10th Suffolk", 59.3], ["PA House 49", 55.9], ["PA House 96", 54.9], ["PA House 127", 60.2], ["PA House 190", 60.2]] as const) {
+    // All were unopposed. Without the match, the seat's blue baseline stood in for the primary and scored far higher.
+    for (const [label, score] of [["IL House 5", 57.9], ["MA House 10th Suffolk", 55.8], ["PA House 49", 55.9], ["PA House 96", 54.9], ["PA House 127", 38], ["PA House 190", 59.2]] as const) {
       expect(seat(label), label).toMatchObject({ status: "scored", primaryEvidenceStatus: "matched", primaryFeasibility: 0, score });
     }
   });
@@ -208,7 +208,7 @@ describe("state-legislative score v0.1", () => {
   it("reads a retained 2026 race for a holder who is in none of the district's contests", () => {
     const rows = buildStateLegislativeScoreV01Projection(undefined, undefined, undefined, undefined, stateLegislativeRosterBeforeNewTerm()).rows, of = (label: string) => rows.filter((row) => row.seatLabel === label).map((row) => [row.holderName, row.status, row.baselineContestId]).sort();
     // Both seats were on North Dakota House 23's 2026 ballot. Dennis Nehring won one of them against no Democrat; Nico Rios did not win.
-    expect(of("ND House 23")).toEqual([["Dennis Nehring", "no_democrat_in_baseline", "nd:state-leg-general:2026:lower:23"], ["Nico Rios", "roster_predates_contest", "nd:state-leg-general:2026:lower:23"]]);
+    expect(of("ND House 23")).toEqual([["Dennis Nehring", "scored", "nd:state-leg-general:2026:lower:23"], ["Nico Rios", "roster_predates_contest", "nd:state-leg-general:2026:lower:23"]]);
     // Washington House 6 elected two positions and neither member ran for one, so which position each held is not known.
     expect(of("WA House 6")).toEqual([["Jenny Graham", "roster_predates_contest", null], ["Mike Volz", "roster_predates_contest", null]]);
     // Anita Bonds was elected at large in 2022 and is not in the 2026 race for the same seats.
@@ -220,39 +220,65 @@ describe("state-legislative score v0.1", () => {
     expect([30, 50, 75, 99, 100].map(ownRaceBlueBaselineScore)).toEqual([90.3, 93.1, 96.6, 99.9, 100]);
   });
 
-  it("applies the shared routes: uncontested Democratic seats top out at the blue-only ceiling", () => {
+  it("starts a seat from its own race where both parties ran, and from the 2024 presidential vote where one did not", async () => {
+    const { readStateDistrictPresidential2024 } = await import("./state-district-presidential-2024");
+    const { readStateLegislativeGeneralResults } = await import("./state-legislative-general-results");
+    const { readStateLegislativeRoster } = await import("./state-legislative-roster");
+    const value = buildStateLegislativeScoreV01Projection(), scored = value.rows.filter((row) => row.status === "scored");
+    const contests = new Map(readStateLegislativeGeneralResults().contests.map((contest) => [contest.contestId, contest])), districtKeys = new Map(readStateLegislativeRoster().rows.map((row) => [row.seatId, row.districtKey]));
+    const vote = new Map(readStateDistrictPresidential2024().rows.map((row) => [`${row.stateCode}|${row.chamber}|${row.districtKey}`, row]));
+    const onBallot = (contestId: string, party: string): boolean => contests.get(contestId)!.candidates.some((candidate) => candidate.party === party && !candidate.writeIn);
+    const faults = value.rows.filter((row) => {
+      if (row.status !== "scored") return row.baselineMargin !== null || row.baselineMarginSource !== null;
+      const placed = vote.get(`${row.stateCode}|${row.chamber}|${districtKeys.get(row.seatId)}`);
+      return onBallot(row.baselineContestId!, "Democratic") && onBallot(row.baselineContestId!, "Republican")
+        ? row.baselineMarginSource !== "own_race" || row.baselineMargin !== row.ownRaceDemocraticMargin
+        : row.baselineMarginSource !== "presidential_2024" || row.baselineMargin !== placed?.democraticMarginPercentagePoints || row.baselinePresidentialQuality !== placed.quality;
+    });
+    expect(faults.map((row) => row.seatId)).toEqual([]);
+    const presidential = scored.filter((row) => row.baselineMarginSource === "presidential_2024");
+    expect(value.summary.presidentialBaselines).toEqual({ democratic: presidential.filter((row) => row.caucus === "Democratic").length, republican: presidential.filter((row) => row.caucus === "Republican").length });
+    expect(value.summary.presidentialBaselines.republican).toBeGreaterThan(400);
+    // Robyn Frier had no Republican opponent in a district Trump carried, so her D+100 race is not evidence of a safe Democratic seat.
+    expect(value.rows.find((row) => row.seatLabel === "AK House 40")).toMatchObject({ holderName: "Robyn Frier", ownRaceDemocraticMargin: 100, baselineMargin: -9.4, baselineMarginSource: "presidential_2024", score: 0 });
+    // Harris carried the district and no Democrat ran, which left the seat out of the ranking before v1.32.
+    expect(value.rows.find((row) => row.seatLabel === "VT Senate Lamoille")).toMatchObject({ caucus: "Republican", ownRaceDemocraticMargin: expect.any(Number), baselineMarginSource: "presidential_2024", competitiveness: 100 });
+  });
+
+  it("applies the shared routes, with no tie at the ceiling among safe Democratic seats", () => {
     const value = buildStateLegislativeScoreV01Projection();
-    const uncontestedDemocrat = value.rows.find((row) => row.status === "scored" && row.caucus === "Democratic" && row.ownRaceDemocraticMargin === 100 && row.primaryFeasibility === null);
-    expect(uncontestedDemocrat).toMatchObject({ blueBaseline: 100, availableWeight: 0.65, score: 86, route: "democratic_incumbent_primary", baselineContested: false });
-    const safe = value.rows.filter((row) => row.status === "scored" && row.caucus === "Democratic" && row.primaryFeasibility === null && row.ownRaceDemocraticMargin! >= 30 && row.ownRaceDemocraticMargin! < 99);
+    const safe = value.rows.filter((row) => row.status === "scored" && row.caucus === "Democratic" && row.primaryFeasibility === null && row.baselineMargin! >= 30);
     expect(new Set(safe.map((row) => row.score)).size).toBeGreaterThan(50);
-    expect(safe.every((row) => row.score! < 86 && row.blueBaseline === ownRaceBlueBaselineScore(row.ownRaceDemocraticMargin!))).toBe(true);
-    const republican = value.rows.find((row) => row.status === "scored" && row.caucus === "Republican" && row.baselineContested);
+    expect(safe.every((row) => row.score! < 86 && row.availableWeight === 0.65 && row.route === "democratic_incumbent_primary" && row.blueBaseline === ownRaceBlueBaselineScore(row.baselineMargin!))).toBe(true);
+    const republican = value.rows.find((row) => row.status === "scored" && row.caucus === "Republican" && row.baselineMarginSource === "own_race");
     expect(republican?.route).toBe("republican_fringe_general");
     expect(republican?.competitiveness).toBeGreaterThanOrEqual(0);
     expect(republican?.drivers.map((driver) => driver.key)).toEqual(["general_election_competitiveness", "cash_vulnerability", "local_context", "state_primary_contestation"]);
   });
 
-  it("holds back Republican seats whose baseline had no Democrat, flags seats with no 2026 Democratic filer, and rescores under a swing", () => {
+  it("holds back seats with neither a two-party race nor a presidential vote, flags seats with no 2026 Democratic filer, and rescores under a swing", () => {
     const value = buildStateLegislativeScoreV01Projection();
     const noDemocrat = value.rows.filter((row) => row.status === "no_democrat_in_baseline");
     expect(noDemocrat.length).toBe(value.summary.noDemocratInBaseline);
     expect(noDemocrat.every((row) => row.caucus === "Republican" && row.baselineContestId !== null && row.score === null && row.route === null)).toBe(true);
+    const noRepublican = value.rows.filter((row) => row.status === "no_republican_in_baseline");
+    expect(noRepublican.length).toBe(value.summary.noRepublicanInBaseline);
+    expect(noRepublican.every((row) => row.caucus === "Democratic" && row.baselineContestId !== null && row.score === null && row.route === null)).toBe(true);
     const flagged = value.rows.filter((row) => row.noDemocratFiled);
     expect(flagged.length).toBe(value.summary.noDemocratFiled);
     expect(flagged.length).toBeGreaterThan(0);
     expect(flagged.every((row) => row.status === "scored" && row.caucus === "Republican" && row.nextElectionYear === 2026)).toBe(true);
-    // Kentucky printed only a Republican for House 88 in its 2026 primary. Its certified 2026 general is now the
-    // baseline, so the seat is held back instead of flagged.
+    // Kentucky printed only a Republican for House 88 in its 2026 primary. Its certified 2026 general had no Democrat
+    // either, so the score starts from the presidential vote, and the seat is next up in 2028 and not flagged.
     const ky88 = value.rows.find((row) => row.stateCode === "KY" && row.chamber === "lower" && row.district === "88");
-    expect(ky88).toMatchObject({ status: "no_democrat_in_baseline", baselineCycleYear: 2026 });
+    expect(ky88).toMatchObject({ status: "scored", baselineCycleYear: 2026, baselineMarginSource: "presidential_2024", nextElectionYear: 2028 });
     expect(ky88?.noDemocratFiled).toBeUndefined();
     const republicans = value.rows.filter((row) => row.status === "scored" && row.caucus === "Republican");
     expect(value.summary.swingScenarios.map((row) => row.shift)).toEqual([...SWING_SCENARIOS]);
     expect(value.summary.swingScenarios.find((row) => row.shift === 0)).toEqual({ shift: 0, atLeast50: republicans.filter((row) => row.score! >= 50).length, atLeast70: republicans.filter((row) => row.score! >= 70).length });
     const counts = value.summary.swingScenarios.map((row) => row.atLeast50);
     expect(counts.every((count, index) => index === 0 || count >= counts[index - 1]!)).toBe(true);
-    expect(Object.values(value.summary.republicanBaselineCycles).reduce((sum, count) => sum + count, 0)).toBe(republicans.length);
+    expect(Object.values(value.summary.republicanBaselineCycles).reduce((sum, count) => sum + count, 0)).toBe(republicans.length - value.summary.presidentialBaselines.republican);
   });
 
   it("matches the pinned artifact", () => {

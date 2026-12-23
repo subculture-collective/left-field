@@ -143,6 +143,8 @@ export interface StateGeneralSource {
    * hash but not kept in the repository; only the extract this returns is.
    */
   readonly withoutAddresses?: (extract: string) => string;
+  /** The list is not text (a workbook): `withoutAddresses` reads and returns its bytes as Latin-1, one character to a byte. */
+  readonly binary?: boolean;
   /**
    * For scanned PDFs with no text layer: parse a reviewed transcription retained beside the PDF instead, with id
    * `${id}-transcription`, pinned with the PDF as its parent. The transcription is made by hand or by OCR and
@@ -168,7 +170,7 @@ export const STATE_LEGISLATIVE_GENERAL_RESULTS = {
   id: "state-legislative-general-results-v1",
   path: "data/metadata/state-legislative-general-results-v1.json",
   url: "urn:dsa-seats:state-legislative-general-results:v1",
-  parentIds: (): string[] => STATE_GENERAL_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap((source) => source.pdfLayoutExtract ? [source.id, pdfLayoutExtractId(source.id)] : source.transcription ? [source.id, transcriptionId(source.id)] : [source.id])),
+  parentIds: (): string[] => STATE_GENERAL_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap(parsedParentIds)),
 } as const;
 
 const fail = (code: string): never => { throw new Error(`STATE_LEG_GENERAL_${code}`); };
@@ -176,8 +178,15 @@ export const pdfLayoutExtractId = (sourceId: string): string => `${sourceId}-pdf
 export const pdfLayoutExtractPath = (pdfPath: string): string => `${pdfPath.replace(/\.pdf$/i, "")}-layout.txt`;
 export const transcriptionId = (sourceId: string): string => `${sourceId}-transcription`;
 export const transcriptionPath = (pdfPath: string): string => `${pdfPath.replace(/\.pdf$/i, "")}-transcription.tsv`;
-/** The retained file an adapter parses: the source itself, its pdftotext extract, or its reviewed transcription. */
-export const parsedSourceId = (source: StateGeneralSource): string => source.pdfLayoutExtract ? pdfLayoutExtractId(source.id) : source.transcription ? transcriptionId(source.id) : source.id;
+/** A list that is not a PDF and prints people's addresses is kept only as this copy of it, filtered by `withoutAddresses`. */
+export const withoutAddressesId = (sourceId: string): string => `${sourceId}-without-addresses`;
+export const withoutAddressesPath = (path: string): string => path.replace(/(\.[A-Za-z0-9]+)$/, "-without-addresses$1");
+/** The retained file an adapter parses: the source itself, its pdftotext extract, its reviewed transcription, or its copy without addresses. */
+export const parsedSourceId = (source: StateGeneralSource): string => source.pdfLayoutExtract ? pdfLayoutExtractId(source.id) : source.transcription ? transcriptionId(source.id) : source.withoutAddresses ? withoutAddressesId(source.id) : source.id;
+/** Where `parsedSourceId`'s file sits in the tree. */
+export const parsedSourcePath = (source: StateGeneralSource): string => source.pdfLayoutExtract ? pdfLayoutExtractPath(source.path) : source.transcription ? transcriptionPath(source.path) : source.withoutAddresses ? withoutAddressesPath(source.path) : source.path;
+/** The lock entries a source's parsed file derives from: the source, and the extract, transcription or filtered copy made from it. */
+export const parsedParentIds = (source: StateGeneralSource): string[] => parsedSourceId(source) === source.id ? [source.id] : [source.id, parsedSourceId(source)];
 const one = (value: number): number => Math.round(value * 10) / 10;
 
 /** Party from a source label: national parties and their state affiliates, everything else Independent or Other. */
@@ -246,7 +255,7 @@ export function buildStateLegislativeGeneralResults(root = process.cwd(), lock: 
       return [{ sourceId: source.id, supersedes: source.supersedes }];
     });
     for (const source of adapter.sources) {
-      readRetainedSource(lock, source.id, root);
+      if (!source.withoutAddresses) readRetainedSource(lock, source.id, root);
       const { bytes } = readRetainedSource(lock, parsedSourceId(source), root);
       const readSource = (sourceId: string): Buffer => {
         const companion = adapter.sources.find((candidate) => candidate.id === sourceId) ?? fail(`COMPANION_UNKNOWN:${adapter.stateCode}:${sourceId}`);

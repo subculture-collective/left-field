@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { STATE_GENERAL_ADAPTERS } from "@/rapid-acquisition/state-general";
-import { generalPartyOf, parsedSourceId, pdfLayoutExtractPath, transcriptionPath, type StateGeneralSource } from "@/rapid-acquisition/state-legislative-general-results";
+import { generalPartyOf, parsedSourcePath, type StateGeneralSource } from "@/rapid-acquisition/state-legislative-general-results";
 import { districtKey } from "@/rapid-acquisition/state-legislative-roster";
 
 import { retainStateReturns } from "./state-returns";
@@ -29,7 +29,7 @@ const out = (line: string) => process.stdout.write(`${line}\n`);
 async function main(): Promise<void> {
   const adapter = STATE_GENERAL_ADAPTERS.find((candidate) => candidate.stateCode === state) ?? (() => { throw new Error(`CHECK_STATE_GENERAL_NO_ADAPTER:${state}`); })();
   if (args.includes("--download")) await retainStateReturns([adapter], { downloadOnly: true }, { log: out });
-  const pathOf = (source: StateGeneralSource): string => parsedSourceId(source) === source.id ? source.path : source.pdfLayoutExtract ? pdfLayoutExtractPath(source.path) : transcriptionPath(source.path);
+  const pathOf = parsedSourcePath;
   const read = (source: StateGeneralSource): Buffer => readFileSync(join(root, pathOf(source)));
   const readSource = (id: string): Buffer => read(adapter.sources.find((candidate) => candidate.id === id) ?? (() => { throw new Error(`CHECK_STATE_GENERAL_COMPANION:${id}`); })());
   const keys = new Map<string, string>();

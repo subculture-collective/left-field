@@ -1,3 +1,4 @@
+import { CONNECTICUT_LOOKUP } from "../candidate-contacts";
 import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from "../state-legislative-general-results";
 import { parseCsv } from "../state-legislative-roster";
 
@@ -46,7 +47,7 @@ const SOURCES: readonly StateGeneralSource[] = [
   { id: "ct-2024-general-state-senator-csv", url: searchUrl(48), path: "data/source/rapid/state-general/ct/2024-general-state-senator.csv", cycleYear: 2024, electionDate: "2024-11-05", note: "36 Senate contests." },
   { id: "ct-2024-general-state-representative-csv", url: searchUrl(49), path: "data/source/rapid/state-general/ct/2024-general-state-representative.csv", cycleYear: 2024, electionDate: "2024-11-05", note: "151 House contests." },
   { id: "ct-2026-general-ems-state-votes-json", url: `${EMS_2026}/stateVotes_Electiondata.json`, path: "data/source/rapid/state-general/ct/2026-general-ems-state-votes.json", cycleYear: 2026, electionDate: "2026-11-03", note: "36 Senate and 151 House contests; official results after the 2026-11-25 canvass, from the Secretary of the State's public reporting site." },
-  { id: EMS_LOOKUP_ID, url: `${EMS_2026}/Lookupdata.json`, path: "data/source/rapid/state-general/ct/2026-general-ems-lookup.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Companion: office, candidate and party names for the state-votes file; reports no contests." },
+  { id: EMS_LOOKUP_ID, withoutAddresses: CONNECTICUT_LOOKUP.blank, url: `${EMS_2026}/Lookupdata.json`, path: "data/source/rapid/state-general/ct/2026-general-ems-lookup.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Companion: office, candidate and party names for the state-votes file; reports no contests." },
   { id: EMS_STATUS_ID, url: `${EMS_2026}/reports_Electiondata.json`, path: "data/source/rapid/state-general/ct/2026-general-ems-report-status.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Companion: the site's official-results flag for the state-votes file; reports no contests." },
 ];
 

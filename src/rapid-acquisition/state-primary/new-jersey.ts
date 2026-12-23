@@ -1,6 +1,10 @@
 import { ordinalWord } from "../state-general/new-jersey";
+import { withoutAddresses } from "../new-jersey-addresses";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
+
+/** Kept here for the callers that import it from the adapter. */
+export { withoutAddresses };
 
 /**
  * New Jersey Division of Elections, official primary results: the "Official
@@ -26,8 +30,8 @@ import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../s
 type Spec = StateGeneralSource & { readonly office: PrimaryOffice; readonly seats: number; readonly special?: true };
 const RESULTS = "https://www.nj.gov/state/elections/assets/pdf/election-results";
 const FEDERAL: readonly Spec[] = [
-  { id: "nj-2026-primary-us-house-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-house.pdf", path: "data/source/rapid/state-primary/nj/2026-official-primary-results-us-house.pdf", cycleYear: 2026, electionDate: "2026-06-02", note: "Official list of U.S. House primary results, both parties, 12 districts.", pdfLayoutExtract: true, office: "us_house", seats: 1 },
-  { id: "nj-2026-primary-us-senate-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-senate.pdf", path: "data/source/rapid/state-primary/nj/2026-official-primary-results-us-senate.pdf", cycleYear: 2026, electionDate: "2026-06-02", note: "Official list of U.S. Senate primary results, both parties.", pdfLayoutExtract: true, office: "us_senate", seats: 1 },
+  { id: "nj-2026-primary-us-house-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-house.pdf", path: "data/source/rapid/state-primary/nj/2026-official-primary-results-us-house.pdf", cycleYear: 2026, electionDate: "2026-06-02", note: "Official list of U.S. House primary results, both parties, 12 districts.", pdfLayoutExtract: true, withoutAddresses, office: "us_house", seats: 1 },
+  { id: "nj-2026-primary-us-senate-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-senate.pdf", path: "data/source/rapid/state-primary/nj/2026-official-primary-results-us-senate.pdf", cycleYear: 2026, electionDate: "2026-06-02", note: "Official list of U.S. Senate primary results, both parties.", pdfLayoutExtract: true, withoutAddresses, office: "us_senate", seats: 1 },
 ];
 const LEGISLATIVE: readonly Spec[] = [
   { id: "nj-2023-primary-state-senate-pdf", url: `${RESULTS}/2023/2023-official-primary-results-state-senate.pdf`, path: "data/source/rapid/state-primary/nj/2023-official-primary-results-state-senate.pdf", cycleYear: 2023, electionDate: "2023-06-06", note: "Official list of State Senate primary results, both parties, 40 districts.", pdfLayoutExtract: true, withoutAddresses, office: "state_upper", seats: 1 },
@@ -40,28 +44,6 @@ const integer = (value: string): number => Number(value.replace(/,/g, ""));
 
 /** The name before its marks. A long one pushes the address out of its column, so the first number after it is cut too. */
 const nameOf = (label: string): string => label.replace(/\s*(?:\(w\)|\*|\s\d).*$/, "").replace(/\s+/g, " ").trim();
-
-/**
- * The layout extract without the Address column. A long name pushes the address right, to the first number after
- * it, and a long address runs into the Party column; its later lines sit alone between the name and the county.
- */
-export function withoutAddresses(extract: string): string {
-  let columns: { address: number; party: number; county: number } | null = null;
-  return extract.split("\n").map((raw) => {
-    const line = raw.replace(/^\f/, ""), feed = raw.slice(0, raw.length - line.length);
-    if (/^Name\s+Address\s+Party\s+County\s/.test(line)) { columns = { address: line.indexOf("Address"), party: line.indexOf("Party"), county: line.indexOf("County") }; return raw; }
-    if (!columns || line.trim() === "") return raw;
-    if (/^\s/.test(line)) {
-      if (line.search(/\S/) >= columns.county) return raw;
-      const rest = line.slice(columns.county);
-      return feed + (/\s$/.test(line.slice(0, columns.county)) && rest !== "" ? " ".repeat(columns.county) + rest : "");
-    }
-    if (/^\d{2}\/\d{2}\/\d{4}\s|^Candidate Totals|^Total Candidates|District:|\(part\)|Counties$/.test(line) || line.length <= columns.address) return raw;
-    const party = line.slice(columns.address).match(/(?:^|\s)([A-Z][a-z]+(?: [A-Z][a-z]+)*)$/)?.[1] ?? "";
-    const label = line.slice(0, columns.address).replace(/\s\d.*$/, "").trimEnd();
-    return feed + (party === "" ? label : label.padEnd(columns.party) + party);
-  }).join("\n");
-}
 
 type Candidate = { district: string | null; party: string; name: string; winner: boolean; tallies: number; total: number | null };
 

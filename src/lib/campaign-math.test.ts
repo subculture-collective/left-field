@@ -8,7 +8,7 @@ import {
 // Powers of two in the rates keep every division exact, so the numbers below are the ones worked out by hand.
 const values: PlanValues = { turnout: 10_000, share: 50, base: 20, field: 60, convert: 25, vote: 50, doors: 16, doorAnswer: 25, calls: 32, callAnswer: 12.5, byDoor: 50, weeks: 10, shift: 2, households: 5_000, pieces: 4, pieceCost: 0.5, staff: 2, staffCost: 5_000, months: 5, other: 10_000, gift: 50 };
 
-const seat = (patch: Partial<PlanSeat> = {}): PlanSeat => ({ id: "seat_test", label: "Test seat", office: "U.S. House", holder: "Holder", party: "Democratic", nextElection: 2028, race: "primary", turnout: { primary: [], general: [] }, generalBase: null, runoffShare: null, advance: 1, ...patch });
+const seat = (patch: Partial<PlanSeat> = {}): PlanSeat => ({ id: "seat_test", label: "Test seat", office: "U.S. House", holder: "Holder", party: "Democratic", nextElection: 2028, race: "primary", turnout: { primary: [], general: [] }, generalBase: null, runoffShare: null, advance: 1, shared: [], ...patch });
 const targets: readonly TargetShare[] = [{ advance: 1, candidates: 3, contests: 40, share: 38.4, medianLast: 52 }, { advance: 2, candidates: 4, contests: 12, share: 31.2, medianLast: 27 }];
 
 describe("planFor", () => {

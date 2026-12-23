@@ -11,7 +11,7 @@ afterEach(() => { cleanup(); window.history.replaceState(null, "", "/"); });
 const seat = (patch: Partial<PlanSeat> = {}): PlanSeat => ({
   id: "seat_test", label: "NY-99", office: "U.S. House", holder: "Holder", party: "Democratic", nextElection: 2028, race: "primary",
   turnout: { primary: [{ value: 10_000, label: "Last Democratic primary, 2026", source: "10,000 votes." }, { value: 16_000, label: "A typical contested primary here", source: "16,000 votes." }], general: [{ value: 40_000, label: "Last general election, 2024", source: "40,000 votes." }] },
-  generalBase: { value: 38, label: "Harris’s share in 2024", source: "Harris took 38% of the votes for her or Trump." }, runoffShare: null, advance: 1, ...patch,
+  generalBase: { value: 38, label: "Harris’s share in 2024", source: "Harris took 38% of the votes for her or Trump." }, runoffShare: null, advance: 1, shared: [], ...patch,
 });
 const targets: readonly TargetShare[] = [{ advance: 1, candidates: 3, contests: 40, share: 38.4, medianLast: 52 }, { advance: 2, candidates: 3, contests: 30, share: 24.9, medianLast: 30 }];
 const start = { race: "primary", candidates: 2, overrides: {} } as const;

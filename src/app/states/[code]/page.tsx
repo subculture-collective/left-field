@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+import type { ReactNode } from "react";
+
+import { MarginChart } from "@/components/margin-chart";
+import { fmtCount, fmtDate, Shell } from "@/components/presentational";
+import { listed } from "@/components/registered-line";
+import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { People } from "@/components/seat-intelligence";
+import { VoterList } from "@/components/voter-list";
+import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
+import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
+import { profileForSeat } from "@/lib/seat-facts";
+import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
+import { pageMetadata } from "@/lib/seo";
+import { stateOverview, type OfficeSummary } from "@/lib/state-overview";
+import { stateResearchFor } from "@/lib/state-research";
+import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
+
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ code: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const state = stateOverview((await params).code.toUpperCase());
+  return state ? pageMetadata(`/states/${state.code}`, `${state.name}: seats, filing dates and research`, `Every seat Left Field covers in ${state.name}: who holds it, how contested its primaries are, when to file, what voters decided on the issues and where to find the records.`) : { title: "State not found", robots: { index: false, follow: false } };
+}
+
+const PEOPLE_HOLDING: Readonly<Record<OfficeSummary["chamber"], readonly [string, string]>> = { senate: ["U.S. senator", "U.S. senators"], house: ["House member", "House members"], governor: ["governor", "governors"], state_senate: ["state senator", "state senators"], state_house: ["member of the lower house", "members of the lower house"] };
+const daysLeft = (date: string, now: Date): string => { const left = daysUntil(date, now); return left < 0 ? "closed" : left === 0 ? "today" : left === 1 ? "tomorrow" : `${fmtCount(left)} days`; };
+
+function Offices({ code, offices }: { code: string; offices: readonly OfficeSummary[] }) {
+  const link = (office: OfficeSummary, count: number, query: Partial<SeatQuery>): ReactNode => count === 0 ? "0" : <Link prefetch={false} href={`/find${seatQuerySearch({ state: code, chamber: office.chamber, ...query })}`}>{fmtCount(count)}</Link>;
+  const primary = (office: OfficeSummary, count: number, key: string): ReactNode => office.primaries === 0 ? <Gap reason={office.democratic === 0 ? "No Democrat holds one of these seats." : "No primary for these seats is retained."} /> : link(office, count, { party: "D", primary: key });
+  return (
+    <div className="table-wrap" tabIndex={0} role="region" aria-label="Seats by office">
+      <table className="area-table office-table">
+        <thead>
+          <tr><th scope="col">Office</th><th scope="col">Democrats</th><th scope="col">Republicans</th><th scope="col">Democrats with a primary opponent</th><th scope="col">Democrats who won one with under 60%</th><th scope="col">Republicans where Harris won</th><th scope="col">Votes to win a typical primary</th></tr>
+        </thead>
+        <tbody>
+          {offices.map((office) => (
+            <tr key={office.chamber}>
+              <th scope="row"><Link prefetch={false} href={`/find${seatQuerySearch({ state: code, chamber: office.chamber })}`}>{code === "DC" ? "Council" : office.name}</Link><small>{fmtCount(office.seats)} {office.seats === 1 ? "seat" : "seats"}{office.other > 0 ? `, ${fmtCount(office.other)} held by neither party` : ""}</small></th>
+              <td>{link(office, office.democratic, { party: "D" })}</td><td>{link(office, office.republican, { party: "R" })}</td>
+              <td>{primary(office, office.opposed, "contested")}{office.primaries > 0 && <small>of {fmtCount(office.primaries)}{office.under60 === null ? ", all parties on one ballot" : ""}</small>}</td><td>{office.under60 === null ? <Gap reason="Every party’s candidates share one primary ballot here, so a share of it is not a share of the party." /> : primary(office, office.under60, "under60")}</td>
+              <td>{link(office, office.crossed, { party: "R", president: "harris" })}</td>
+              <td>{office.votesToWin === null ? <Gap reason={office.contests === 0 ? "No contested Democratic primary with a vote count is retained." : `Only ${office.contests} contested Democratic ${office.contests === 1 ? "primary is" : "primaries are"} retained, too few to call one typical.`} /> : <strong>{fmtCount(office.votesToWin)}</strong>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Filing({ entry, now }: { entry: FilingEntry; now: Date }) {
+  return (
+    <li>
+      <p className="state-date">{entry.deadline.date ? <><strong>{fmtDate(entry.deadline.date)}</strong> <span>{daysLeft(entry.deadline.date, now)}</span></> : <strong>Not set</strong>}</p>
+      <p>To run for {entry.offices.replace(/^(State|Governor)/, (word) => word.toLowerCase())} in {entry.year}. {entry.primary.date ? `The primary is ${fmtDate(entry.primary.date)}.` : "The primary date is not set."}{entry.deadline.basis === "law" ? " Worked out from the state’s election law; the state has not published it." : ""} <Link href={`/calendar#${entry.id}`}>The rule</Link></p>
+    </li>
+  );
+}
+
+const Places = ({ title, places }: { title: string; places: readonly LargestPlace[] }) => (
+  <table className="area-table">
+    <thead><tr><th scope="col">{title}</th><th scope="col">Share of people</th><th scope="col">Seats</th></tr></thead>
+    <tbody>{places.map(({ area, ofState, seats }) => <tr key={area.code}><th scope="row"><Link prefetch={false} href={`/find${seatQuerySearch({ area: area.code })}`}>{areaName(area)}</Link></th><td>{ofState < 1 ? "under 1%" : `${Math.round(ofState)}%`}</td><td>{fmtCount(seats)}</td></tr>)}</tbody>
+  </table>
+);
+
+export default async function StatePage({ params }: Props) {
+  const { code } = await params, state = stateOverview(code.toUpperCase());
+  if (!state) notFound();
+  if (code !== state.code) permanentRedirect(`/states/${state.code}`);
+  const now = new Date(), { name, seats, offices } = state, district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
+  return (
+    <Shell>
+      <main id="content" className="page state-page">
+        <header className="tool-hero">
+          <Link prefetch={false} className="back-link" href="/states">← All states</Link>
+          <h1>{name}</h1>
+          <p className="lede">Left Field covers {fmtCount(seats.length)} {district ? "council seats here" : `seats here: ${listed(offices.map(({ chamber, seats: count }) => chamber === "governor" ? "the governor" : `${fmtCount(count)} ${PEOPLE_HOLDING[chamber][count === 1 ? 0 : 1]}`))}`}. Democrats hold {democratic === 0 ? "none" : fmtCount(democratic)}.{nonpartisan ? " The legislature is elected without party labels." : ""}</p>
+        </header>
+
+        <section className="record-section" aria-labelledby="offices-title">
+          <h2 id="offices-title">Office by office</h2>
+          <Offices code={state.code} offices={offices} />
+          <p className="seat-note">Each count opens the seats behind it. Primaries are the last one retained for each current holder. A typical primary is the middle one of those a Democratic holder had to contest, and the figure is one vote more than half of it.</p>
+        </section>
+
+        <section className="record-section" aria-labelledby="leads-title">
+          <h2 id="leads-title">Where to look first</h2>
+          {state.leads.length > 0 && (
+            <div className="table-wrap" tabIndex={0} role="region" aria-label={`The highest-ranked seats in ${name}`}>
+              <table className="browse-table finder-table">
+                <thead><tr><th scope="col">Seat</th><th scope="col">Last primary</th><th scope="col">Last general</th><th scope="col">President, 2024</th><th scope="col">Next</th><th scope="col">Priority</th></tr></thead>
+                <tbody>{state.leads.map((seat) => (
+                  <tr key={seat.id}>
+                    <th scope="row"><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link><small>{seat.holder} <span className={`party-letter holder-${seat.party[0]}`}>{seat.party === "Other" ? "Ind." : seat.party[0]}</span></small></th>
+                    <td><PrimaryCell seat={seat} /></td><td><GeneralCell seat={seat} /></td><td><PresidentCell seat={seat} /></td><td>{seat.nextElection ?? "—"}</td><td><strong>{seat.score!.toFixed(1)}</strong><small>#{fmtCount(seat.rank!)}</small></td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+          <p className="seat-note">{state.leads.length === 0 ? "No seat here scores in the upper half of the national list." : "The highest priority scores here, at most ten, from the upper half of the national list."} A score says where to look first and is not a forecast.{state.unranked > 0 ? ` ${fmtCount(state.unranked)} of these seats ${state.unranked === 1 ? "has" : "have"} no score, and each one’s page says why.` : ""} <Link prefetch={false} href={`/find${seatQuerySearch({ state: state.code })}`}>All {fmtCount(seats.length)} seats</Link>.</p>
+        </section>
+
+        {!district && <section className="record-section" aria-labelledby="margin-title">
+          <h2 id="margin-title">How its legislative districts voted for president</h2>
+          {state.legislature.placed > 0 ? <>
+            <MarginChart data={state.legislature} name={name} />
+            <p className="seat-note">{fmtCount(state.legislature.placed)} legislative seats by who carried the district in 2024{nonpartisan ? "" : " and who holds it now"}{state.legislature.missing > 0 ? `. ${fmtCount(state.legislature.missing)} more have no presidential figure for their district` : ""}.{nonpartisan ? "" : " Toward the right, the Democratic primary usually decides the seat. A seat held against the vote stands on the other party’s side of the middle."}</p>
+          </> : <p className="seat-gap">The 2024 vote for president is not retained by legislative district for {name}.</p>}
+        </section>}
+
+        <section className="record-section" aria-labelledby="filing-title">
+          <h2 id="filing-title">When to file</h2>
+          {state.filings.length > 0 ? <ul className="state-filings">{state.filings.map((entry) => <Filing key={entry.id} entry={entry} now={now} />)}</ul> : <p className="seat-gap">The filing calendar covers the 50 states’ 2027 and 2028 elections and not {district ? "the District of Columbia" : name}.</p>}
+          {state.filings.length > 0 && <p><a href={`/calendar/filing-deadlines.ics?state=${state.code}`}>Add {name}’s dates to your calendar</a></p>}
+        </section>
+
+        {!district && <section className="record-section" aria-labelledby="state-issues-title">
+          <h2 id="state-issues-title">What its voters decided</h2>
+          {state.issues.length > 0 ? <ul className="state-issues">{state.issues.map(({ question, statewideShare, placed }) => (
+            <li key={question.id}>
+              <p><strong>{statewideShare.toFixed(1)}%</strong> {question.stand}<small>{question.year}, {QUESTION_TOPICS[question.topic]}. {question.name}</small></p>
+              {placed ? <p>It won in {fmtCount(placed.wonBy)} of {fmtCount(placed.seats)} districts. {placed.crossover > 0 ? `Trump carried ${fmtCount(placed.crossover)} of those.` : ""} <Link prefetch={false} href={`/find${seatQuerySearch({ state: state.code, chamber: placed.chamber, issue: question.id, sort: "issue" })}`}>The districts</Link></p> : <p className="seat-gap">The state’s precincts cannot be placed in its districts, so only the statewide count is kept.</p>}
+            </li>
+          ))}</ul> : <p className="seat-gap">No statewide ballot question from 2022 or 2024 is retained for {name}. A seat’s page shows how similar districts elsewhere voted.</p>}
+        </section>}
+
+        {!district && <section className="record-section" aria-labelledby="run-title">
+          <h2 id="run-title">Who has registered to run for Congress</h2>
+          {state.registered.length > 0 ? <ul className="state-registered">{state.registered.map(({ seat, people }) => <li key={seat.id}><strong><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link></strong> {listed(people.map((row) => `${row.name} (${row.party}${row.active ? ", over $5,000" : ""})`))}</li>)}</ul> : <p className="seat-gap">Nobody but the holders has registered with the Federal Election Commission for these seats’ next elections.</p>}
+          {state.registered.length > 0 && <p className="seat-note">{active.length === 0 ? "None of them has passed $5,000 yet, the mark at which the law counts a candidate. " : ""}Anyone can register. <Link href="/registered">How to read this</Link>.</p>}
+        </section>}
+
+        <section className="record-section" aria-labelledby="state-places-title">
+          <h2 id="state-places-title">Its largest places</h2>
+          <div className="area-tables"><Places title={state.code === "LA" ? "Parish" : state.code === "AK" ? "Borough or census area" : "County"} places={state.counties} /><Places title="City or town" places={state.communities} /></div>
+          <p className="seat-note">Each name opens every seat its residents vote for. Seats counts House and legislative seats and leaves out the statewide ones. Residents of all ages in the 2020 census, on the district lines used in November 2026.</p>
+        </section>
+
+        {whole && <section className="record-section" aria-labelledby="state-people-title"><h2 id="state-people-title">Who lives here</h2><People seat={whole} profile={profileForSeat(whole)} /></section>}
+
+        <section className="record-section" aria-labelledby="research-title">
+          <h2 id="research-title">Where the records are</h2>
+          {research && <ul className="state-links">
+            <li><a href={research.campaignFinance.url}>Campaign finance reports</a><small>{research.campaignFinance.agency}</small></li>
+            <li><a href={research.bills}>Bills and votes</a><small>The legislature’s own site</small></li>
+            {research.ethics.url && <li><a href={research.ethics.url}>Officeholders’ financial disclosures</a><small>{research.ethics.agency}</small></li>}
+          </ul>}
+          <h3>Getting the voter list</h3>
+          <p>A campaign needs the list to know whose doors to knock on, and a poll needs it to draw a fair sample.</p>
+          <VoterList stateCode={state.code} stateName={district ? "The District of Columbia" : name} />
+        </section>
+      </main>
+    </Shell>
+  );
+}
