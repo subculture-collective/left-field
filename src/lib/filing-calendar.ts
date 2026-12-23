@@ -81,7 +81,9 @@ export const filingCalendar = (): readonly FilingEntry[] => (cache ??= build());
 export const filingEntryFor = (seat: Readonly<{ stateCode: string; chamber: PriorityChamber; nextElection: number | null }>): FilingEntry | null =>
   filingCalendar().find((entry) => entry.stateCode === seat.stateCode && entry.year === seat.nextElection && entry.chambers.includes(seat.chamber)) ?? null;
 
-export const daysUntil = (date: string, now: Date): number => Math.ceil((Date.parse(`${date}T00:00:00Z`) - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())) / 86_400_000);
+const easternDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+/** Whole days left, counted by the date in New York, so a US evening does not already read as the next day. */
+export const daysUntil = (date: string, now: Date): number => Math.round((Date.parse(date) - Date.parse(easternDay.format(now))) / 86_400_000);
 
 /* ---------- calendar file ---------- */
 const escape = (text: string): string => text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");

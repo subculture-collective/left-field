@@ -56,7 +56,9 @@ describe("planWarnings", () => {
   });
 
   it("warns when the starting votes alone reach the share, and says nothing about conversations then", () => {
-    expect(warn({ base: 50 })).toEqual([expect.stringMatching(/^You start with enough votes to win\./)]);
+    expect(warn({ base: 51 })).toEqual([expect.stringMatching(/^You start with enough votes to win\./)]);
+    // Exactly half of the votes is one short of winning.
+    expect(warn({ base: 50 })).toEqual([]);
     expect(warn({ base: 80, share: 50 })).toHaveLength(1);
   });
 

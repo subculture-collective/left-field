@@ -173,10 +173,32 @@ describe("findSeats", () => {
     expect(find({ general: "none" })).toEqual(["NE-3"]);
   });
 
-  it("does not call an election with one party missing close", () => {
-    const rows = [seat("A", { general: general({ democraticMargin: 1, democrats: 0 }) }), seat("B", { general: general({ democraticMargin: 1, republicans: 0 }) }), seat("C", { general: general({ democraticMargin: 1 }) }), seat("D", { general: general({ democraticMargin: -6 }) })];
+  it("needs a margin between the parties to call an election close", () => {
+    const rows = [seat("A", { general: general({ democraticMargin: null, democrats: 0 }) }), seat("C", { general: general({ democraticMargin: 1 }) }), seat("D", { general: general({ democraticMargin: -6 }) })];
     expect(ids(findSeats(rows, query({ general: "within5" }), () => []))).toEqual(["C"]);
     expect(ids(findSeats(rows, query({ general: "within10" }), () => [])).sort()).toEqual(["C", "D"]);
+    // No real seat carries a margin from a race only one party entered.
+    expect(seatFacts().filter((row) => row.general && row.general.democraticMargin !== null && !(row.general.democrats! > 0 && row.general.republicans! > 0)).map((row) => row.label)).toEqual([]);
+  });
+
+  it("finds holders who won a primary by few votes, and not one who led it and lost the runoff", () => {
+    const primary = (patch: Partial<SeatContest>) => ({ primary: contest(patch) });
+    const rows = [seat("Won by 35", primary({ lead: 35 })), seat("Won by 1,500", primary({ lead: 1_500 })), seat("Lost the runoff", primary({ lead: 3, won: false })), seat("Behind", primary({ lead: -40, won: false })), seat("Two places", primary({ lead: 20, places: 2 })), seat("Top two", primary({ lead: 20, kind: "all_party_primary" })), seat("None")];
+    expect(ids(findSeats(rows, query({ primary: "by500" }), () => []))).toEqual(["Won by 35"]);
+    expect(ids(findSeats(rows, query({ primary: "by2000", sort: "primary_lead" }), () => []))).toEqual(["Won by 35", "Won by 1,500"]);
+    expect(ids(findSeats(rows, query({ sort: "primary_lead" }), () => [])).slice(0, 2)).toEqual(["Won by 35", "Won by 1,500"]);
+  });
+
+  it("finds a state's seats by its name, from the start of the name", () => {
+    const rows = [seat("KS-01", { stateCode: "KS" }), seat("AR-01", { stateCode: "AR" }), seat("NY-14"), seat("NM-01", { stateCode: "NM" }), seat("OH-01", { stateCode: "OH", holder: "Kansas Smith" })];
+    const search = (q: string) => ids(findSeats(rows, query({ q }), () => [])).sort();
+    expect(search("kansas")).toEqual(["KS-01", "OH-01"]);
+    expect(search("New")).toEqual(["NM-01", "NY-14"]);
+  });
+
+  it("orders by the coming election and puts a year already held last", () => {
+    const rows = [seat("2030", { nextElection: 2030 }), seat("2020", { nextElection: 2020 }), seat("2028")];
+    expect(ids(findSeats(rows, query({ sort: "next" }), () => []))).toEqual(["2028", "2030", "2020"]);
   });
 
   it("filters by the 2024 presidential vote", () => {
@@ -301,6 +323,7 @@ describe("findSeats", () => {
 });
 
 describe("seatsCsv", () => {
+  const RELEASE = { version: "v9.9", publishedAt: "2026-12-23" };
   /** A minimal reader of the file the page writes, to check that every row has as many cells as the header. */
   function read(text: string): string[][] {
     const rows: string[][] = [[]];
@@ -318,25 +341,25 @@ describe("seatsCsv", () => {
     return rows.filter((row) => row.length > 0);
   }
   const row = (patch: Partial<SeatFacts>, answerFor: SeatAnswer | null = null): FoundSeat => ({ seat: seat("NY-14", { label: "NY-14", ...patch }), answer: answerFor });
-  const cells = (found: FoundSeat): Record<string, string> => { const [header, values] = read(seatsCsv([found])); return Object.fromEntries(header!.map((name, index) => [name, values![index]!])); };
+  const cells = (found: FoundSeat): Record<string, string> => { const [header, values] = read(seatsCsv([found], RELEASE)); return Object.fromEntries(header!.map((name, index) => [name, values![index]!])); };
 
   it("is a header and a row for each seat, with CRLF line ends", () => {
-    const file = seatsCsv([row({}), row({ id: "TX-01" })]);
+    const file = seatsCsv([row({}), row({ id: "TX-01" })], RELEASE);
     expect(file.endsWith("\r\n")).toBe(true);
     expect(file.split("\r\n")).toHaveLength(4);
     expect(file.startsWith("seat_id,seat,state,office,holder,holder_party,next_election,")).toBe(true);
-    expect(seatsCsv([])).toBe(`${seatsCsv([]).split("\r\n")[0]}\r\n`);
+    expect(seatsCsv([], RELEASE)).toBe(`${seatsCsv([], RELEASE).split("\r\n")[0]}\r\n`);
   });
 
   it("has a cell under every column in every row", () => {
-    const rows = read(seatsCsv([row({ holder: 'Q, "the" Third' }), row({ primary: contest(), general: general(), president: president(10), people: people() }, answer("MO-2024-3", 60))]));
+    const rows = read(seatsCsv([row({ holder: 'Q, "the" Third' }), row({ primary: contest(), general: general(), president: president(10), people: people() }, answer("MO-2024-3", 60))], RELEASE));
     expect(rows).toHaveLength(3);
     expect(new Set(rows.map((cellsOfRow) => cellsOfRow.length)).size).toBe(1);
     expect(new Set(rows[0]).size).toBe(rows[0]!.length);
   });
 
   it("names a group column after its key", () => {
-    const [header] = read(seatsCsv([]));
+    const [header] = read(seatsCsv([], RELEASE));
     expect(header).toEqual(expect.arrayContaining(["percent_renters", "percent_rent_burdened", "percent_under_30", "percent_college", "percent_white"]));
   });
 
@@ -351,7 +374,7 @@ describe("seatsCsv", () => {
   });
 
   it("quotes text that has a comma, a quote or a line break", () => {
-    const text = seatsCsv([row({ holder: 'Q, "the" Third\nof Ohio' })]);
+    const text = seatsCsv([row({ holder: 'Q, "the" Third\nof Ohio' })], RELEASE);
     expect(text).toContain('"Q, ""the"" Third\nof Ohio"');
     expect(cells(row({ holder: 'Q, "the" Third\nof Ohio' })).holder).toBe('Q, "the" Third\nof Ohio');
   });
@@ -360,13 +383,17 @@ describe("seatsCsv", () => {
     for (const text of ["=SUM(A1)", "+1", "-1", "@cmd", "\tx", "\rx"]) {
       expect(cells(row({ holder: text })).holder, JSON.stringify(text)).toBe(`'${text}`);
     }
-    expect(seatsCsv([row({ holder: "=HYPERLINK(\"http://x\",\"y\")" })])).toContain(`"'=HYPERLINK(""http://x"",""y"")"`);
+    expect(seatsCsv([row({ holder: "=HYPERLINK(\"http://x\",\"y\")" })], RELEASE)).toContain(`"'=HYPERLINK(""http://x"",""y"")"`);
     expect(cells(row({ holder: "Ocasio-Cortez" })).holder).toBe("Ocasio-Cortez");
     expect(cells(row({ holder: "A=B" })).holder).toBe("A=B");
   });
 
+  it("names the release its scores come from in every row", () => {
+    expect(cells(row({}))).toMatchObject({ priority_model: "v9.9", priority_published: "2026-12-23" });
+  });
+
   it("does not change a negative number into text", () => {
-    expect(seatsCsv([row({ president: president(-12.5) })])).toContain(",-12.5,");
+    expect(seatsCsv([row({ president: president(-12.5) })], RELEASE)).toContain(",-12.5,");
   });
 });
 

@@ -78,29 +78,25 @@ describe("filingEntryFor", () => {
 });
 
 describe("daysUntil", () => {
-  it("counts whole days, and is 0 all through the day itself", () => {
-    expect(daysUntil("2027-01-08", new Date("2027-01-07T00:00:00Z"))).toBe(1);
-    expect(daysUntil("2027-01-08", new Date("2027-01-07T23:59:59Z"))).toBe(1);
-    expect(daysUntil("2027-01-08", new Date("2027-01-08T00:00:00Z"))).toBe(0);
-    expect(daysUntil("2027-01-08", new Date("2027-01-08T23:59:59Z"))).toBe(0);
-    expect(daysUntil("2027-01-08", new Date("2027-01-09T00:00:00Z"))).toBe(-1);
+  it("counts whole days by the date in New York, and is 0 all through the day itself", () => {
+    expect(daysUntil("2027-01-08", new Date("2027-01-07T00:00:00-05:00"))).toBe(1);
+    expect(daysUntil("2027-01-08", new Date("2027-01-07T23:59:59-05:00"))).toBe(1);
+    expect(daysUntil("2027-01-08", new Date("2027-01-08T00:00:00-05:00"))).toBe(0);
+    expect(daysUntil("2027-01-08", new Date("2027-01-08T23:59:59-05:00"))).toBe(0);
+    expect(daysUntil("2027-01-08", new Date("2027-01-09T00:00:00-05:00"))).toBe(-1);
     expect(daysUntil("2027-01-08", new Date("2026-12-23T15:00:00Z"))).toBe(16);
   });
 
-  it("counts across a month, a year and a leap day", () => {
+  it("counts across a month, a year, a leap day and the change of the clocks", () => {
     expect(daysUntil("2027-03-01", new Date("2027-02-27T12:00:00Z"))).toBe(2);
     expect(daysUntil("2028-03-01", new Date("2028-02-27T12:00:00Z"))).toBe(3);
     expect(daysUntil("2028-01-01", new Date("2027-12-31T23:00:00Z"))).toBe(1);
+    expect(daysUntil("2027-03-15", new Date("2027-03-13T12:00:00Z"))).toBe(2);
   });
 
-  it("counts in UTC days, so the same instant gives the same answer in any time zone", () => {
-    // 8 p.m. in Honolulu on 7 January is 06:00 UTC on the 8th; a clock in Auckland already says the 8th too.
-    const instant = Date.parse("2027-01-08T06:00:00Z");
-    for (const stamp of ["2027-01-07T20:00:00-10:00", "2027-01-08T19:00:00+13:00", "2027-01-08T06:00:00Z"]) expect(Date.parse(stamp)).toBe(instant);
-    expect(daysUntil("2027-01-08", new Date("2027-01-07T20:00:00-10:00"))).toBe(0);
-    expect(daysUntil("2027-01-08", new Date("2027-01-08T19:00:00+13:00"))).toBe(0);
-    expect(daysUntil("2027-01-08", new Date("2027-01-07T23:00:00-05:00"))).toBe(0);
-    expect(daysUntil("2027-01-08", new Date("2027-01-07T18:00:00-05:00"))).toBe(1);
+  it("does not move to the next day in a US evening", () => {
+    // 8 p.m. in New York on the 7th is already the 8th in UTC.
+    expect(daysUntil("2027-01-08", new Date("2027-01-08T01:00:00Z"))).toBe(1);
   });
 });
 

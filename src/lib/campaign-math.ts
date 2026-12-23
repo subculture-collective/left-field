@@ -84,7 +84,7 @@ export function planWarnings(values: PlanValues, plan: Plan): string[] {
   const warnings: string[] = [];
   if (plan.conversations > values.turnout) warnings.push("This needs more conversations than there are expected voters. Field work cannot close this gap by itself: the campaign has to start with more support, win more of its votes another way, or bring in people who do not usually vote in this election.");
   else if (plan.conversations > values.turnout / 2) warnings.push("This needs a conversation with more than half of the expected voters. Few campaigns reach that many.");
-  if (values.base >= values.share) warnings.push("You start with enough votes to win. Check that figure before you rely on it.");
+  if (plan.votesToFind <= 0) warnings.push("You start with enough votes to win. Check that figure before you rely on it.");
   return warnings;
 }
 

@@ -101,6 +101,6 @@ describe("planSeat", () => {
     const plan = planned("seat_state_nm_lower_10_1");
     expect(plan.office).toBe("State House");
     expect(plan.advance).toBe(1);
-    if (plan.generalBase) expect(plan.generalBase.value).toBeGreaterThan(0);
+    expect(plan.generalBase!.value).toBeGreaterThan(0);
   });
 });
