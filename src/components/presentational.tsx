@@ -186,6 +186,9 @@ export function Shell({
           <Link prefetch={false} href="/registered">
             Registered to run
           </Link>
+          <Link prefetch={false} href="/congress">
+            Bills signed
+          </Link>
           <Link prefetch={false} href="/unions">
             Union elections
           </Link>

@@ -9,6 +9,7 @@ import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-
 import { votersToSwitch } from "@/components/seat-intelligence";
 import { SeatSearch } from "@/components/seat-search";
 import { comparedSeat, compareHref, COMPARE_LIMIT, parseSeatChoice, standouts, type ComparedSeat } from "@/lib/compare-seats";
+import { recordForSeat } from "@/lib/congress-record";
 import { areaName, placesOf } from "@/lib/district-areas";
 import type { Race } from "@/lib/campaign-math";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
@@ -82,6 +83,7 @@ export default async function Compare({ searchParams }: Props) {
                 {line("Last general", ({ seat }) => <GeneralCell seat={seat} />)}
                 {line("President, 2024", ({ seat }) => <PresidentCell seat={seat} />)}
                 {line("Votes to win a general", (row) => <VotesToWin row={row} race="general" />)}
+                {rows.some(({ seat }) => recordForSeat(seat)) && line("Bills the holder signed", ({ seat }) => { const found = recordForSeat(seat); return found ? <><strong>{found.signed} of {found.open}</strong><small>that Left Field follows in Congress</small></> : <Gap reason={seat.chamber === "house" || seat.chamber === "senate" ? "The holder has left Congress." : "Only members of Congress have a bill record here."} />; })}
               </tbody>
               {topics.length > 0 && <tbody>
                 {group("What its voters decided")}

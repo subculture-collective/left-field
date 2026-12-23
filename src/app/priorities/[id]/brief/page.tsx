@@ -7,7 +7,7 @@ import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/b
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
-import { OutcomeLine } from "@/components/outcome-line";
+import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
@@ -129,6 +129,7 @@ export default async function SeatBriefPage({ params }: Props) {
           <section aria-labelledby="b-holder">
             <h2 id="b-holder"><span>4</span> The holder</h2>
             {row && serviceSentence(row) && <p>{serviceSentence(row)}</p>}
+            <LeftCongress seat={seat} />
             {record && <MemberRecord record={record} />}
             {note("holder", <Look links={records.holder} />)}
           </section>

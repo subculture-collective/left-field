@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import { ballotQuestion } from "@/rapid-acquisition/ballot-questions";
 
+import { signedShare } from "./congress-record";
 import {
-  findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, seatsCsv, SHARE_STEPS, SORT_CHOICES, SUPPORT_STEPS,
+  BILL_CHOICES, findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, seatsCsv, SHARE_STEPS, SIGNED_CHOICES, SORT_CHOICES, SUPPORT_STEPS,
   type FoundSeat, type SeatQuery,
 } from "./seat-finder";
 import { seatFacts, type SeatAnswer, type SeatContest, type SeatFacts, type SeatGeneral, type SeatPeople } from "./seat-facts";
 
-const NONE: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, scored: "", sort: "rank" };
+const NONE: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, bill: "", signed: "", scored: "", sort: "rank" };
 const query = (patch: Partial<SeatQuery>): SeatQuery => ({ ...NONE, ...patch });
 const params = (search: string): Record<string, string> => Object.fromEntries(new URLSearchParams(search));
 
@@ -29,8 +30,8 @@ describe("parseSeatQuery", () => {
   });
 
   it("keeps every value a control offers", () => {
-    expect(parseSeatQuery({ q: "ocasio", state: "NY", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: "55", people: "renters", share: "30", scored: "yes", sort: "issue" })).toEqual(
-      { q: "ocasio", state: "NY", area: "", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, scored: "yes", sort: "issue" });
+    expect(parseSeatQuery({ q: "ocasio", state: "NY", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: "55", people: "renters", share: "30", bill: "medicare-for-all", signed: "no", scored: "yes", sort: "issue" })).toEqual(
+      { q: "ocasio", state: "NY", area: "", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, bill: "medicare-for-all", signed: "no", scored: "yes", sort: "issue" });
     for (const key of Object.keys(PARTY_CHOICES)) expect(parseSeatQuery({ party: key }).party).toBe(key);
     for (const key of Object.keys(PRIMARY_CHOICES)) expect(parseSeatQuery({ primary: key }).primary).toBe(key);
     for (const key of Object.keys(GENERAL_CHOICES)) expect(parseSeatQuery({ general: key }).general).toBe(key);
@@ -38,6 +39,8 @@ describe("parseSeatQuery", () => {
     for (const key of Object.keys(SCORED_CHOICES)) expect(parseSeatQuery({ scored: key }).scored).toBe(key);
     for (const key of Object.keys(ISSUE_CHOICES)) expect(parseSeatQuery({ issue: key }).issue).toBe(key);
     for (const key of Object.keys(PEOPLE_CHOICES)) expect(parseSeatQuery({ people: key }).people).toBe(key);
+    for (const key of Object.keys(BILL_CHOICES)) expect(parseSeatQuery({ bill: key }).bill).toBe(key);
+    for (const key of Object.keys(SIGNED_CHOICES)) expect(parseSeatQuery({ bill: "medicare-for-all", signed: key }).signed).toBe(key);
   });
 
   it("takes a single question as well as a topic for the issue", () => {
@@ -82,7 +85,7 @@ describe("parseSeatQuery", () => {
 });
 
 describe("seatQuerySearch", () => {
-  const full = query({ q: "ohio", state: "OH", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, scored: "yes", sort: "issue" });
+  const full = query({ q: "ohio", state: "OH", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, bill: "medicare-for-all", signed: "no", scored: "yes", sort: "issue" });
 
   it("is empty when every choice is at its default", () => {
     expect(seatQuerySearch({})).toBe("");
@@ -363,7 +366,7 @@ describe("seatsCsv", () => {
     if (cell || rows.at(-1)!.length) rows.at(-1)!.push(cell);
     return rows.filter((row) => row.length > 0);
   }
-  const row = (patch: Partial<SeatFacts>, answerFor: SeatAnswer | null = null): FoundSeat => ({ seat: seat("NY-14", { label: "NY-14", ...patch }), answer: answerFor, area: null });
+  const row = (patch: Partial<SeatFacts>, answerFor: SeatAnswer | null = null): FoundSeat => ({ seat: seat("NY-14", { label: "NY-14", ...patch }), answer: answerFor, area: null, bill: null });
   const cells = (found: FoundSeat): Record<string, string> => { const [header, values] = read(seatsCsv([found], RELEASE)); return Object.fromEntries(header!.map((name, index) => [name, values![index]!])); };
 
   it("is a header and a row for each seat, with CRLF line ends", () => {
@@ -438,5 +441,29 @@ describe("SEAT_PRESETS", () => {
   it("finds at least one real seat", () => {
     const seats = seatFacts();
     for (const preset of SEAT_PRESETS) expect(findSeats(seats, parseSeatQuery(params(seatQuerySearch(preset.query)))).length, preset.title).toBeGreaterThan(0);
+  });
+});
+
+describe("the bill filter", () => {
+  it("keeps a bill it knows, and a signature only with a bill", () => {
+    expect(parseSeatQuery(params("bill=medicare-for-all&signed=no"))).toMatchObject({ bill: "medicare-for-all", signed: "no" });
+    expect(parseSeatQuery(params("bill=nothing&signed=no"))).toMatchObject({ bill: "", signed: "" });
+    expect(parseSeatQuery(params("signed=yes"))).toMatchObject({ bill: "", signed: "" });
+  });
+
+  it("splits the members a bill was open to into those who signed and those who did not", () => {
+    const seats = seatFacts(), list = (signed: SeatQuery["signed"]) => findSeats(seats, query({ bill: "medicare-for-all", signed }));
+    const all = list(""), yes = list("yes"), no = list("no");
+    expect(all.length).toBe(yes.length + no.length);
+    expect(all.length).toBeGreaterThan(500);
+    expect(new Set(all.map(({ seat: { chamber } }) => chamber))).toEqual(new Set(["house", "senate"]));
+    expect(yes.every(({ bill }) => bill?.signed === "yes" && /^\d{4}-\d\d-\d\d$/.test(bill.since!))).toBe(true);
+    expect(no.every(({ bill }) => bill?.signed === "no" && bill.since === null)).toBe(true);
+  });
+
+  it("puts the members who signed the least first, and offices without a record last", () => {
+    const rows = findSeats(seatFacts(), query({ state: "NY", sort: "signed" })), marks = rows.map(({ seat: row }) => signedShare(row)), known = marks.filter((mark): mark is number => mark !== null);
+    expect(marks.slice(0, known.length)).toEqual([...known].sort((left, right) => left - right));
+    expect(marks.slice(known.length).every((mark) => mark === null)).toBe(true);
   });
 });

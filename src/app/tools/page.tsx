@@ -14,6 +14,7 @@ const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; g
   { href: "/find", title: "Find a seat", what: "Start from your county, city or town, or search every seat in Congress, the governorships and the state legislatures by how the holder won, how the district voted and who lives there.", gives: ["Every seat your area votes for", "Holders who won a primary with under 60%", "Seats nobody contested", "Any list as a spreadsheet"] },
   { href: "/issues", title: "See what its voters decided", what: "Ballot questions on wages, housing, health care and abortion, counted in each district beside the vote for president.", gives: ["Issues that ran ahead of the party", "Republican seats where the left’s side won"] },
   { href: "/unions", title: "Find who organizes there", what: "Union elections at private workplaces since October 2020, with the count at each. A union that just won one knows how to find people and turn them out.", gives: ["The unions winning in a district", "The largest workplaces that voted one in"] },
+  { href: "/congress", title: "Check what the member signed", what: "Twenty bills on health care, wages, housing, unions and climate, and which members of Congress put their names on them.", gives: ["Democrats in safe seats who signed the fewest", "Who has not signed Medicare for All"] },
   { href: "/compare", title: "Choose between seats", what: "Put up to four seats side by side: how each was won, what it takes to win, how it voted on the issues, who lives there and when filing closes.", gives: ["Where the seats differ most", "A page you can send or print"] },
   { href: "/tools/campaign-math", title: "Count the votes", what: "Start from the seat’s own turnout and work out the votes to win, the conversations and hours to find them, and the money to raise.", gives: ["A plan you can print or send as a link", "What changes if turnout or support is off"], isPrivate: true },
   { href: "/tools/precincts", title: "Knock where it counts", what: "Every precinct in a district with its 2024 votes, the ones with the most Harris votes first, and how far the seat’s own Democrat ran behind her in each.", gives: ["The precincts that hold half the votes", "Harris voters who skipped this race", "The whole list as a spreadsheet"] },
@@ -30,7 +31,7 @@ export default function Tools() {
         <header className="tool-hero">
           <p className="eyebrow">TOOLS</p>
           <h1>From a seat to a campaign</h1>
-          <p className="lede">Eleven free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+          <p className="lede">Twelve free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
         </header>
         <ol className="tool-steps">
           {STEPS.map((step) => (

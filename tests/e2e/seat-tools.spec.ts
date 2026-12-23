@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -89,6 +89,20 @@ test("a workplace that voted on a union leads to the seats its city votes for", 
   await page.getByRole("link", { name: "PA-10", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Where workers voted on a union" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Largest workplaces that voted a union in" })).toContainText("Dauphin County Library System");
+});
+
+test("a bill's count opens the members behind it", async ({ page }) => {
+  await navigate(page, "/congress");
+  const link = page.getByRole("region", { name: "Bills and how many members signed" }).getByRole("link", { name: /Democrats in safe seats did not sign, Medicare for All/ });
+  const count = Number((await link.innerText()).replace(/\D/g, ""));
+  await link.click();
+  await expect(page).toHaveURL(/bill=medicare-for-all&signed=no/);
+  await expect(page.locator(".finder-count h2")).toHaveText(new RegExp(`^${count} seats?$`));
+  await expect(page.locator(".finder-table tbody tr").first()).toContainText("Not signed");
+  await page.getByRole("combobox", { name: "The member" }).selectOption("yes");
+  await page.getByRole("button", { name: "Show seats" }).click();
+  await expect(page).toHaveURL(/signed=yes/);
+  await expect(page.locator(".finder-table tbody tr").first()).toContainText("Signed");
 });
 
 test("an issue question leads to the seats that voted on it", async ({ page }) => {
