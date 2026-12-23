@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { comingElectionYear, contestedClause, electionHeld, nextRegularElectionYear } from "./election-years";
+import { comingElectionYear, contestedClause, electionHeld, legislativeYears, nextRegularElectionYear, rolledYear } from "./election-years";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 
 const now = new Date("2026-12-22T00:00:00Z");
@@ -25,6 +25,29 @@ describe("election years", () => {
     expect(contestedClause("seat", 2028, true, now)).toBe("the seat is next regularly contested in 2028");
     const stale = getDefaultPriorityRepository().getBriefs().filter((row) => /next (regularly )?contested in 2026/.test(`${row.personSummary} ${row.districtSummary} ${row.scoreSummary}`));
     expect(stale.map((row) => row.seatCycleId)).toEqual([]);
+  });
+
+  it("rolls a held year on by whole terms", () => {
+    expect(rolledYear(2024, 2, now)).toBe(2028);
+    expect(rolledYear(2024, 4, now)).toBe(2028);
+    expect(rolledYear(2026, 4, now)).toBe(2030);
+    expect(rolledYear(2023, 4, now)).toBe(2027);
+  });
+
+  describe("legislativeYears", () => {
+    const seat = (id: string, district: string, year?: number, termYears = 4) => ({ id, chamberKey: "XX-upper", district, last: year ? { year, termYears } : null });
+    const years = (...seats: ReturnType<typeof seat>[]) => Object.fromEntries(legislativeYears(seats, now));
+
+    it("takes the chamber's one year for a seat with no election on record", () => {
+      expect(years(seat("a", "1", 2023), seat("b", "2"))).toEqual({ a: 2027, b: 2027 });
+    });
+    it("takes the year of the odd or even districts where half the chamber is elected at a time", () => {
+      expect(years(seat("a", "1", 2024), seat("b", "2", 2026), seat("c", "03"), seat("d", "4"))).toEqual({ a: 2028, b: 2030, c: 2028, d: 2030 });
+    });
+    it("gives no year where neither rule holds", () => {
+      expect(years(seat("a", "1", 2024), seat("b", "3", 2026), seat("c", "5"))).toEqual({ a: 2028, b: 2030, c: null });
+      expect(years(seat("a", "Ward A"))).toEqual({ a: null });
+    });
   });
 
   describe("nextRegularElectionYear", () => {

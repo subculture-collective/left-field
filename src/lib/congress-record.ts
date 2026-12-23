@@ -21,7 +21,8 @@ export interface SeatRecord {
 }
 
 const isFederal = (seat: Pick<SeatFacts, "chamber">): boolean => seat.chamber === "house" || seat.chamber === "senate";
-const holderId = (seat: SeatFacts): string | null => isFederal(seat) ? getDefaultPriorityRepository().getBrief(seat.id)?.bioguideId ?? null : null;
+/** Congress's own id for the member who holds the seat. */
+export const holderId = (seat: SeatFacts): string | null => isFederal(seat) ? getDefaultPriorityRepository().getBrief(seat.id)?.bioguideId ?? null : null;
 
 /** Null where the bill was never open to the member: another chamber's bill, or one from before they were sworn in. */
 export function signedOn(record: MemberRecordRow, issueId: string): Signed | null {

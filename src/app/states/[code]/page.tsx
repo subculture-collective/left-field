@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { MarginChart } from "@/components/margin-chart";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { listed } from "@/components/registered-line";
-import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { People } from "@/components/seat-intelligence";
 import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-elections";
 import { VoterList } from "@/components/voter-list";
@@ -14,9 +14,12 @@ import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elect
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
+import { openQuerySearch, openSeats } from "@/lib/open-seats";
 import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
+import { presidentWords } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 import { stateOverview, type OfficeSummary } from "@/lib/state-overview";
+import { filingShut, specialElections } from "@/lib/special-elections";
 import { stateResearchFor } from "@/lib/state-research";
 import { LATER_CITIES } from "@/rapid-acquisition/city-elections";
 import { tally, unionElections, unionQuerySearch } from "@/lib/union-elections";
@@ -63,6 +66,34 @@ function Filing({ entry, now }: { entry: FilingEntry; now: Date }) {
       <p className="state-date">{entry.deadline.date ? <><strong>{fmtDate(entry.deadline.date)}</strong> <span>{daysLeft(entry.deadline.date, now)}</span></> : <strong>Not set</strong>}</p>
       <p>To run for {entry.offices.replace(/^(State|Governor)/, (word) => word.toLowerCase())} in {entry.year}. {entry.primary.date ? `The primary is ${fmtDate(entry.primary.date)}.` : "The primary date is not set."}{entry.deadline.basis === "law" ? " Worked out from the state’s election law; the state has not published it." : ""} <Link href={`/calendar#${entry.id}`}>The rule</Link></p>
     </li>
+  );
+}
+
+/** Seats a special election fills this year, and those whose holder will not be on the next ballot. */
+function OpenAndSpecial({ code, name, now }: { code: string; name: string; now: Date }) {
+  const races = specialElections(now).filter(({ stateCode }) => stateCode === code), open = openSeats().filter(({ seat, year }) => seat.stateCode === code && year <= 2028);
+  if (races.length === 0 && open.length === 0) return null;
+  // Races on one day with one deadline share a line, as when a state fills six seats at once.
+  const days = [...races.reduce((byDay, race) => { const key = `${race.date}|${race.filingDeadline}`; return byDay.set(key, [...(byDay.get(key) ?? []), race]); }, new Map<string, (typeof races)[number][]>()).values()];
+  const lead = (margin: number | undefined): number => margin ?? -999, shown = [...open].sort((left, right) => lead(right.seat.president?.margin) - lead(left.seat.president?.margin) || Number(right.seat.party === "Democratic") - Number(left.seat.party === "Democratic")).slice(0, 8), democratic = open.filter(({ seat }) => seat.party === "Democratic").length, partisan = open.some(({ seat }) => seat.party !== "Other");
+  return (
+    <section className="record-section" aria-labelledby="open-title">
+      <h2 id="open-title">Seats with no incumbent</h2>
+      {days.length > 0 && <ul className="state-filings">{days.map((group) => {
+        const race = group[0]!;
+        return (
+          <li key={race.id}>
+            <p className="state-date"><strong>{race.date ? fmtDate(race.date) : "Not called yet"}</strong>{race.date && <> <span>{daysLeft(race.date, now)}</span></>}</p>
+            <p>Special {group.length === 1 ? "election" : "elections"} for {listed(group.map(({ office }) => office.replace(`${name} `, "")))}.{race.filingDeadline ? filingShut(race, now) ? " Filing has closed." : ` File by ${fmtDate(race.filingDeadline)}.` : ""} <Link prefetch={false} href={`/special-elections#${race.id}`}>Dates and candidates{group.length === 1 && <span className="sr-only"> for {race.office}</span>}</Link></p>
+          </li>
+        );
+      })}</ul>}
+      {open.length > 0 && <>
+        <p className="state-open-count">{open.length === 1 ? "One holder" : `${fmtCount(open.length)} holders`} cannot or will not run in {[...new Set(open.map(({ year }) => year))].sort().join(" or ")}{partisan ? `. Democrats hold ${democratic === 0 ? "none" : democratic === open.length ? (open.length === 1 ? "it" : "all") : fmtCount(democratic)} of ${open.length === 1 ? "it" : "them"}` : ""}.</p>
+        <ul className="state-open">{shown.map(({ seat, year }) => <li key={seat.id}><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link> <span>{seat.holder}, {year}{seat.president ? `, ${presidentWords(seat.president)}` : ""}</span></li>)}</ul>
+        <p className="seat-note">{open.length > shown.length ? shown.every(({ seat }) => seat.president) ? `The ${shown.length} with Harris’s best results. ` : `${shown.length} of the ${open.length}. ` : ""}<Link prefetch={false} href={`/open-seats${openQuerySearch({ state: code, party: "all" })}#list`}>Why each one is open</Link>.</p>
+      </>}
+    </section>
   );
 }
 
@@ -123,7 +154,7 @@ export default async function StatePage({ params }: Props) {
                 <tbody>{state.leads.map((seat) => (
                   <tr key={seat.id}>
                     <th scope="row"><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link><small>{seat.holder} <span className={`party-letter holder-${seat.party[0]}`}>{seat.party === "Other" ? "Ind." : seat.party[0]}</span></small></th>
-                    <td><PrimaryCell seat={seat} /></td><td><GeneralCell seat={seat} /></td><td><PresidentCell seat={seat} /></td><td>{seat.nextElection ?? "—"}</td><td><strong>{seat.score!.toFixed(1)}</strong><small>#{fmtCount(seat.rank!)}</small></td>
+                    <td><PrimaryCell seat={seat} /></td><td><GeneralCell seat={seat} /></td><td><PresidentCell seat={seat} /></td><td><NextCell seat={seat} /></td><td><strong>{seat.score!.toFixed(1)}</strong><small>#{fmtCount(seat.rank!)}</small></td>
                   </tr>
                 ))}</tbody>
               </table>
@@ -145,6 +176,8 @@ export default async function StatePage({ params }: Props) {
           {state.filings.length > 0 ? <ul className="state-filings">{state.filings.map((entry) => <Filing key={entry.id} entry={entry} now={now} />)}</ul> : <p className="seat-gap">The filing calendar covers the 50 states’ 2027 and 2028 elections and not {district ? "the District of Columbia" : name}.</p>}
           {state.filings.length > 0 && <p><a href={`/calendar/filing-deadlines.ics?state=${state.code}`}>Add {name}’s dates to your calendar</a></p>}
         </section>
+
+        <OpenAndSpecial code={state.code} name={name} now={now} />
 
         {!district && <section className="record-section" aria-labelledby="state-cities-title">
           <h2 id="state-cities-title">City elections in 2027</h2>

@@ -1,6 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { membersMoney } from "@/lib/member-money";
+import { openSeats } from "@/lib/open-seats";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import { loadSourceFiles } from "@/lib/source-files";
 import {
@@ -656,6 +658,24 @@ export default async function Sources() {
               coverage="2018–2026"
               source="Campaign finance reports and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
               use="Who ran against each sitting House Democrat, what they had raised before the vote and what share they got."
+            />
+            <SourceInput
+              title="Who pays for Congress"
+              coverage={`${fmtCount(membersMoney().length)} members`}
+              source="Campaign, committee and PAC reports, Federal Election Commission; member and committee lists from congress-legislators"
+              use="How much each member of Congress raised, from small donors, larger ones and PACs by industry, and what AIPAC’s PAC passed on. People who gave are a sum and are never listed."
+            />
+            <SourceInput
+              title="Open seats"
+              coverage={`${fmtCount(openSeats().length)} seats`}
+              source="State term-limit lists and laws, news reports, and Wikipedia’s member tables, CC BY-SA 4.0"
+              use="Whose term limit runs out before the seat’s next election, and who has said they are leaving. Each row links what it rests on."
+            />
+            <SourceInput
+              title="Special elections"
+              coverage="2027"
+              source="Wikipedia’s lists of special elections, CC BY-SA 4.0; state and county election offices for the dates"
+              use="Seats that voters fill early, the day to file and who is running. The list is reread each week and the dates were checked by hand."
             />
             <SourceInput
               title="Member records"

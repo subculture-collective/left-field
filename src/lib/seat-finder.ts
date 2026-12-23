@@ -6,8 +6,12 @@ import { recordForSeat, signedOn, signedShare, signedSince, type Signed } from "
 import { regionCodes, seatsInRegion, type RegionShare } from "./district-areas";
 import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
+import { AIPAC_COVERED, moneyForSeat, type MemberMoney } from "./member-money";
+import { openSeatFor, termLimitFor } from "./open-seats";
+import { toCsv } from "./polling/csv";
 import { answersForSeat, CHAMBER_NAMES, type SeatAnswer, type SeatContest, type SeatFacts, type SeatPeople } from "./seat-facts";
 import { searchWords, seatHasWords } from "./seat-search";
+import { specialFor } from "./special-elections";
 
 /**
  * The finder's filters, sorts and spreadsheet. Every choice lives in the page's
@@ -59,6 +63,24 @@ export const PRESIDENT_CHOICES: Readonly<Record<string, Choice>> = {
   crossed: { label: "Carried by the other party", test: (seat) => { const value = margin(seat); return value !== null && ((seat.party === "Republican" && value > 0) || (seat.party === "Democratic" && value < 0)); } },
   none: { label: "No figure", test: (seat) => seat.president === null },
 };
+/** Who will be on the ballot next. */
+export const BALLOT_CHOICES: Readonly<Record<string, Choice>> = {
+  open: { label: "No incumbent next time", test: (seat) => openSeatFor(seat.id) !== null },
+  special: { label: "Special election called or due", test: (seat) => specialFor(seat.id) !== null },
+};
+/** Who pays for a member of Congress. Seats with no such figure match none of these. */
+const money = (test: (row: MemberMoney) => boolean) => (seat: SeatFacts): boolean => { const row = moneyForSeat(seat); return row !== undefined && test(row); };
+const raised = (test: (row: MemberMoney & { raised: NonNullable<MemberMoney["raised"]> }) => boolean) => money((row) => row.raised !== null && test(row as MemberMoney & { raised: NonNullable<MemberMoney["raised"]> }));
+export const MONEY_CHOICES: Readonly<Record<string, Choice>> = {
+  small5: { label: "Under 5% from small donors", test: raised((row) => row.raised.share.small < 5) },
+  small30: { label: "30% or more from small donors", test: raised((row) => row.raised.share.small >= 30) },
+  pacs50: { label: "Half or more from PACs", test: raised((row) => row.raised.share.pacs >= 50) },
+  corporate: { label: "$500,000 or more from corporations’ PACs", test: raised((row) => row.corporate.dollars >= 500_000) },
+  no_corporate: { label: "Nothing from corporations’ PACs", test: raised((row) => row.corporate.dollars === 0) },
+  aipac: { label: `Money through AIPAC’s PAC since ${AIPAC_COVERED[0].slice(0, 4)}`, test: money((row) => row.aipac.since > 0) },
+  aipac_million: { label: "$1 million or more through AIPAC’s PAC", test: money((row) => row.aipac.since >= 1_000_000) },
+  no_aipac: { label: "Nothing through AIPAC’s PAC", test: money((row) => row.aipac.since === 0) },
+};
 export const SCORED_CHOICES: Readonly<Record<string, Choice>> = {
   yes: { label: "Scored", test: (seat) => seat.score !== null },
   no: { label: "Not scored", test: (seat) => seat.score === null },
@@ -92,6 +114,8 @@ const SORT_KEYS = {
   harris: { label: "Harris's largest leads", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : -value; } },
   president_close: { label: "Closest for president", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : Math.abs(value); } },
   signed: { label: "Fewest bills signed, Congress only", value: signedShare },
+  small_donors: { label: "Least from small donors, Congress only", value: (seat: SeatFacts) => moneyForSeat(seat)?.raised?.share.small ?? null },
+  aipac: { label: "Most through AIPAC’s PAC, Congress only", value: (seat: SeatFacts) => { const row = moneyForSeat(seat); return row ? -row.aipac.since : null; } },
   next: { label: "Next election, soonest first", value: (seat: SeatFacts) => seat.nextElection !== null && !electionHeld(seat.nextElection) ? seat.nextElection : null },
 } as const;
 export type SortKey = keyof typeof SORT_KEYS | "area" | "issue" | "people" | "name";
@@ -124,12 +148,16 @@ export interface SeatQuery {
   /** One bill in Congress. Only members it was open to are listed. */
   readonly bill: string;
   readonly signed: Signed | "";
+  /** Whether the holder will be on the next ballot. */
+  readonly ballot: string;
+  /** Where a member of Congress gets their campaign money. */
+  readonly money: string;
   readonly people: PeopleKey | "";
   readonly share: number | null;
   readonly scored: string;
   readonly sort: SortKey;
 }
-const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, bill: "", signed: "", people: "", share: null, scored: "", sort: "rank" };
+const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, bill: "", signed: "", ballot: "", money: "", people: "", share: null, scored: "", sort: "rank" };
 
 type Params = Readonly<Record<string, string | readonly string[] | undefined>>;
 /** Anything a control does not offer is dropped, so an old or edited link shows more seats, never an error. */
@@ -141,7 +169,7 @@ export function parseSeatQuery(params: Params): SeatQuery {
   return {
     q: text("q").slice(0, 80), state: /^[A-Z]{2}$/.test(text("state")) ? text("state") : "", area, chamber: one("chamber", CHAMBER_NAMES), party: one("party", PARTY_CHOICES), next: /^20\d\d$/.test(text("next")) ? text("next") : "",
     primary: one("primary", PRIMARY_CHOICES), general: one("general", GENERAL_CHOICES), president: one("president", PRESIDENT_CHOICES), scored: one("scored", SCORED_CHOICES),
-    issue, support: issue ? step("support", SUPPORT_STEPS) : null, bill, signed: bill ? one("signed", SIGNED_CHOICES) : "", people, share: people ? step("share", SHARE_STEPS) : null,
+    issue, support: issue ? step("support", SUPPORT_STEPS) : null, bill, signed: bill ? one("signed", SIGNED_CHOICES) : "", ballot: one("ballot", BALLOT_CHOICES), money: one("money", MONEY_CHOICES), people, share: people ? step("share", SHARE_STEPS) : null,
     sort: (sort === "area" && !area) || (sort === "issue" && !issue) || (sort === "people" && !people) ? "rank" : sort,
   };
 }
@@ -180,7 +208,7 @@ export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answers
   const found = seats.filter((seat) =>
     (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle) || (words.length > 1 && seatHasWords(seat, words))) &&
     (!region || region.has(seat.id)) && (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
-    pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) &&
+    pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) && pick(BALLOT_CHOICES, query.ballot, seat) && pick(MONEY_CHOICES, query.money, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))
     .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null, area: region?.get(seat.id) ?? null, bill: billMark(seat, query.bill) }))
     .filter(({ answer, bill }) => (!query.issue || (answer !== null && answer.share >= (query.support ?? 0))) && (!query.bill || (bill !== null && (query.signed === "" || bill.signed === query.signed))));
@@ -195,18 +223,21 @@ export interface SeatPreset { readonly title: string; readonly why: string; read
 export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who won a primary under 60%", why: "In districts Harris carried by 30 or more, where the primary decides the seat.", query: { party: "D", primary: "under60", president: "harris30", sort: "primary_share" } },
   { title: "Republicans in districts Harris carried", why: "The holder's party and the district's presidential vote disagree.", query: { party: "R", president: "harris", sort: "harris" } },
+  { title: "Democratic seats with no incumbent next time", why: "Term limits and announced departures, in districts Harris carried by 10 or more.", query: { party: "D", ballot: "open", president: "harris10", sort: "harris" } },
   { title: "Harris districts where no Democrat ran", why: "Republicans held 26 seats like these before the 2026 generals. A Democrat ran in 15 and won 9.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
   { title: "Democrats who have not signed Medicare for All", why: "Members of Congress in seats Harris carried by 30 or more.", query: { party: "D", bill: "medicare-for-all", signed: "no", president: "harris30", sort: "signed" } },
+  { title: "Safe Democrats with the least from small donors", why: "Under 5% of their money came from people who gave $200 or less, in seats Harris carried by 30 or more.", query: { party: "D", money: "small5", president: "harris30", sort: "small_donors" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },
 ];
 
 const won = (contest: SeatContest | null): string | null => contest?.won == null ? null : contest.won ? "yes" : "no";
+const tenth = (value: number | undefined): number | null => value === undefined ? null : Math.round(value * 10) / 10;
 type Column = readonly [header: string, value: (row: FoundSeat) => string | number | null];
 const CSV_COLUMNS: readonly Column[] = [
   ["seat_id", ({ seat }) => seat.id], ["seat", ({ seat }) => seat.label], ["state", ({ seat }) => seat.stateCode], ["office", ({ seat }) => CHAMBER_NAMES[seat.chamber]],
-  ["holder", ({ seat }) => seat.holder], ["holder_party", ({ seat }) => seat.party], ["next_election", ({ seat }) => seat.nextElection],
+  ["holder", ({ seat }) => seat.holder], ["holder_party", ({ seat }) => seat.party], ["next_election", ({ seat }) => seat.nextElection], ["no_incumbent_next_because", ({ seat }) => openSeatFor(seat.id)?.why ?? null], ["term_limited_from", ({ seat }) => termLimitFor(seat)?.barredFrom ?? null], ["special_election", ({ seat }) => { const race = specialFor(seat.id); return race ? race.date ?? "not called yet" : null; }],
   ["priority_score", ({ seat }) => seat.score], ["priority_rank", ({ seat }) => seat.rank], ["not_scored_because", ({ seat }) => seat.unscoredReason],
   ["primary_date", ({ seat }) => seat.primary?.date ?? null], ["primary_type", ({ seat }) => seat.primary?.kind ?? null], ["primary_contested", ({ seat }) => seat.primary ? (seat.primary.contested ? "yes" : "no") : null], ["primary_places", ({ seat }) => seat.primary?.places ?? null],
   ["primary_holder_won", ({ seat }) => won(seat.primary)], ["primary_votes_cast", ({ seat }) => seat.primary?.totalVotes ?? null], ["primary_holder_votes", ({ seat }) => seat.primary?.holderVotes ?? null], ["primary_holder_share", ({ seat }) => seat.primary?.share ?? null], ["primary_holder_lead", ({ seat }) => seat.primary?.lead ?? null], ["primary_missing_because", ({ seat }) => seat.primaryReason ?? seat.primary?.holderReason ?? null],
@@ -217,18 +248,12 @@ const CSV_COLUMNS: readonly Column[] = [
   ...(Object.keys(PEOPLE_CHOICES) as PeopleKey[]).map((key): Column => [`percent_${key.replace(/[A-Z0-9]+/g, (match) => `_${match.toLowerCase()}`)}`, ({ seat }) => seat.people?.[key] ?? null]),
   ["percent_of_area_in_district", ({ area }) => area ? Math.round(area.ofRegion * 10) / 10 : null], ["percent_of_district_in_area", ({ area }) => area ? Math.round(area.ofDistrict * 10) / 10 : null],
   ["bills_signed", ({ seat }) => recordForSeat(seat)?.signed ?? null], ["bills_open_to_member", ({ seat }) => recordForSeat(seat)?.open ?? null], ["chosen_bill_signed", ({ bill }) => bill?.signed ?? null], ["chosen_bill_signed_on", ({ bill }) => bill?.since ?? null],
+  ["raised_dollars", ({ seat }) => moneyForSeat(seat)?.raised?.total ?? null], ["small_donor_percent", ({ seat }) => tenth(moneyForSeat(seat)?.raised?.share.small)], ["pac_percent", ({ seat }) => tenth(moneyForSeat(seat)?.raised?.share.pacs)], ["corporation_pac_dollars", ({ seat }) => { const row = moneyForSeat(seat); return row?.raised ? row.corporate.dollars : null; }], ["aipac_pac_dollars_since_2021", ({ seat }) => moneyForSeat(seat)?.aipac.since ?? null],
   ["people_missing_because", ({ seat }) => seat.peopleReason],
   ["issue_question", ({ answer }) => answer ? `${answer.question.name} (${answer.question.year})` : null], ["issue_stand", ({ answer }) => answer?.question.stand ?? null], ["issue_share", ({ answer }) => answer?.share ?? null], ["issue_statewide_share", ({ answer }) => answer?.statewideShare ?? null],
 ];
-/** Quotes text that needs it, and keeps a spreadsheet from running text that starts like a formula. */
-export const csvCell = (value: string | number | null): string => {
-  if (value === null) return "";
-  if (typeof value === "number") return String(value);
-  const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-};
 /** The last two columns name the release the scores come from, so a saved file can be told from a newer one. */
 export const seatsCsv = (rows: readonly FoundSeat[], release: Readonly<{ version: string; publishedAt: string }>): string => {
   const columns: readonly Column[] = [...CSV_COLUMNS, ["priority_model", () => release.version], ["priority_published", () => release.publishedAt]];
-  return `${[columns.map(([header]) => header).join(","), ...rows.map((row) => columns.map(([, value]) => csvCell(value(row))).join(","))].join("\r\n")}\r\n`;
+  return toCsv([columns.map(([header]) => header), ...rows.map((row) => columns.map(([, value]) => value(row)))]);
 };

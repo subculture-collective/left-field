@@ -65,6 +65,11 @@ jobs:
         # retained stay good, so a week it cannot be read does not stop the rest.
         continue-on-error: true
         run: npm run acquire:union-elections
+      - name: Reread the list of special elections
+        # Wikipedia's running list. The dates checked by hand sit in a second
+        # file that this never writes. A week it cannot be read keeps the last list.
+        continue-on-error: true
+        run: python3 -I scripts/build-special-elections.py
       - name: Probe state returns against their pins
         # Re-fetches every declared state-returns URL and reports which files the
         # publisher has changed since they were pinned (a re-issued canvass, a
@@ -87,7 +92,7 @@ jobs:
         id: patch
         run: |
           set -euo pipefail
-          git add data docs/reviews
+          git add data docs/reviews src/rapid-acquisition/special-elections.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No source changed, so there is nothing to propose." >> "$GITHUB_STEP_SUMMARY"

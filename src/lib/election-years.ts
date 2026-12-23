@@ -26,6 +26,22 @@ export function comingElectionYear(row: Readonly<{ chamber: PriorityChamber; nex
 export const contestedClause = (subject: string, year: number, regularly = false, now = new Date()): string =>
   electionHeld(year, now) ? `the ${subject} was on the ${year} ballot` : `the ${subject} is next ${regularly ? "regularly " : ""}contested in ${year}`;
 
+/** Rolls a year past the elections already held, a term at a time. */
+export const rolledYear = (year: number, termYears: number, now = new Date()): number => { let next = year; while (electionHeld(next, now)) next += termYears; return next; };
+
+/**
+ * When each legislative seat is next elected. A seat with no election on record takes the year every other seat in
+ * its chamber has or, where half the chamber is elected at a time, the year its odd or even districts have. Where
+ * neither rule holds for every seat that is on record, the answer stays null.
+ */
+export function legislativeYears(seats: readonly Readonly<{ id: string; chamberKey: string; district: string; last: Readonly<{ year: number; termYears: number }> | null }>[], now = new Date()): ReadonlyMap<string, number | null> {
+  const own = new Map(seats.map(({ id, last }) => [id, last && rolledYear(last.year, last.termYears, now)])), known = new Map<string, Set<number>>();
+  const keysOf = ({ chamberKey, district }: Readonly<{ chamberKey: string; district: string }>): readonly string[] => { const number = /^\d+$/.exec(district.replace(/^0+(?=\d)/, "")); return [chamberKey, ...(number ? [`${chamberKey}|${Number(number[0]) % 2}`] : [])]; };
+  for (const seat of seats) { const year = own.get(seat.id); if (year) for (const key of keysOf(seat)) known.set(key, (known.get(key) ?? new Set()).add(year)); }
+  const only = (seat: Readonly<{ chamberKey: string; district: string }>): number | null => { for (const key of keysOf(seat)) { const years = known.get(key); if (years?.size === 1) return [...years][0]!; } return null; };
+  return new Map(seats.map((seat) => [seat.id, own.get(seat.id) ?? only(seat)]));
+}
+
 /** Both Florida's and Ohio's 2026 Senate races filled the rest of a term that ends with the 2028 election. */
 const SENATE_TERMS_ENDING_2028 = new Set(["FL", "OH"]);
 const TWO_YEAR_GOVERNORS = new Set(["NH", "VT"]);

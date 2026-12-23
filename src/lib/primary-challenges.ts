@@ -2,7 +2,7 @@ import file from "@/rapid-acquisition/house-primary-money.json";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { outsideRaces, seatLabel, type OutsideRace } from "./outside-money";
-import { csvCell } from "./seat-finder";
+import { toCsv } from "./polling/csv";
 
 /** Everyone who ran against a sitting House Democrat in a primary since 2018: what they had raised by three weeks out and what they got. */
 interface FileCandidate { readonly name: string; readonly person: string; readonly votes: number; readonly holder?: true; readonly member?: string; readonly won?: true; readonly runoff?: number; readonly raised?: number; readonly own?: number; readonly through?: string; readonly wholeCycle?: true }
@@ -122,7 +122,7 @@ export function challengesCsv(challenges: readonly Challenge[]): string {
     one.raised?.dollars ?? "", one.raised ? one.raised.through ?? "whole two years" : "no report", one.raised?.own ?? "", one.holderRaised?.dollars ?? "", one.holderRaised ? one.holderRaised.through ?? "whole two years" : "no report",
     one.outside?.forThem ?? 0, one.outside?.againstThem ?? 0, one.outside?.forHolder ?? 0, one.outside?.againstHolder ?? 0,
   ]);
-  return [["year", "state", "seat", "challenger", "sitting_member", "votes", "share_percent", "member_share_percent", "votes_cast", "challengers", "went_to_runoff", "challenger_won", "raised_dollars", "raised_through", "own_money_dollars", "member_raised_dollars", "member_raised_through", "outside_for_challenger", "outside_against_challenger", "outside_for_member", "outside_against_member"], ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+  return toCsv([["year", "state", "seat", "challenger", "sitting_member", "votes", "share_percent", "member_share_percent", "votes_cast", "challengers", "went_to_runoff", "challenger_won", "raised_dollars", "raised_through", "own_money_dollars", "member_raised_dollars", "member_raised_through", "outside_for_challenger", "outside_against_challenger", "outside_for_member", "outside_against_member"], ...rows]);
 }
 
 /** Primaries where two sitting members met after new maps. They are not counted as challenges. */

@@ -1,3 +1,4 @@
+import { fmtDay } from "./dates";
 import type { PublicPriorityBrief } from "./house-priority-index";
 
 /** Rows per index page. The full list is never rendered in one response. */
@@ -38,7 +39,6 @@ export function priorityStandings(briefs: readonly PublicPriorityBrief[]): Reado
 export const holderPartyName = (row: Pick<PublicPriorityBrief, "incumbentParty" | "independent">): string =>
   row.independent ? `Independent (caucuses with ${row.incumbentParty === "Democratic" ? "Democrats" : "Republicans"})` : row.incumbentParty;
 
-const longDate = (date: string): string => new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
 const A_BREAK = 60 * 86_400_000;
 /**
  * How long a member of Congress has been in their chamber, and from which districts. Null for a state office, whose
@@ -53,7 +53,7 @@ export function serviceSentence(row: Pick<PublicPriorityBrief, "chamber" | "offi
   const earlier = first === 0 ? "" : ` They also served from ${terms[0]!.start.slice(0, 4)} to ${terms[first - 1]!.end.slice(0, 4)}.`;
   const seats = row.chamber === "senate" ? [] : terms.map(({ stateCode, district }) => `${stateCode}-${Number(district) === 0 ? "AL" : String(district).padStart(2, "0")}`).filter((label, index, all) => label !== all[index - 1]);
   const elected = seats.length < 2 ? "" : ` Elected from ${seats.slice(0, -1).join(", then ")} and now ${seats[seats.length - 1]}.`;
-  return `${row.officialHouseName}${row.birthYear ? `, born in ${row.birthYear},` : ""} has been in the U.S. ${row.chamber === "senate" ? "Senate" : "House"} since ${longDate(terms[first]!.start)}.${earlier}${elected}`;
+  return `${row.officialHouseName}${row.birthYear ? `, born in ${row.birthYear},` : ""} has been in the U.S. ${row.chamber === "senate" ? "Senate" : "House"} since ${fmtDay(terms[first]!.start)}.${earlier}${elected}`;
 }
 
 /** Only the values the Evidence control offers; anything else falls back to the default. */

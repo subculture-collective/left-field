@@ -4,7 +4,7 @@ import described from "@/rapid-acquisition/spending-groups.json";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { HOUSE_LINES_CHANGED, seatFacts, type SeatFacts } from "./seat-facts";
-import { csvCell } from "./seat-finder";
+import { toCsv } from "./polling/csv";
 
 /** What groups outside the campaigns spent in every contested Democratic primary for the US House since 2018, from their own reports to the FEC. */
 type Side = "for" | "against";
@@ -141,8 +141,8 @@ export function findOutside({ state, year, group, sort }: OutsideQuery): readonl
   return outsideRaces().filter((race) => race.total > 0 && (state === "" || race.stateCode === state) && (year === "" || String(race.year) === year) && (group === "" || worth(race) > 0))
     .sort((left, right) => (sort === "year" ? right.year - left.year : 0) || worth(right) - worth(left) || left.id.localeCompare(right.id));
 }
-export const outsideCsv = (races: readonly OutsideRace[]): string => [
+export const outsideCsv = (races: readonly OutsideRace[]): string => toCsv([
   ["year", "state", "seat", "sitting_member_on_ballot", "group", "group_fec_id", "group_kind", "candidate", "for_or_against", "dollars", "candidate_share_percent", "candidate_won"],
   ...races.flatMap((race) => race.spent.map(({ group, candidate, side, dollars }) => { const person = race.candidates.find(({ name }) => name === candidate)!; return [race.year, race.stateCode, race.seat, race.held ? "yes" : "no", group.name, group.id, group.kind ?? "", candidate, side, dollars, person.share, person.won ? "yes" : "no"]; })),
-].map((row) => row.map((value) => csvCell(value)).join(",")).join("\r\n") + "\r\n";
+]);
 export const GROUPS_CHECKED_ON: string = described.checkedOn;

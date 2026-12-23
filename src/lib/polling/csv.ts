@@ -96,7 +96,7 @@ export function readTable(text: string): Table {
  */
 export function csvCell(value: string | number | null | undefined): string {
   let text = value == null ? "" : String(value);
-  if (/^[=+@\t\r]/.test(text) || /^-(?![\d.])/.test(text)) text = `'${text}`;
+  if (/^[=+\-@\t\r]/.test(text) && !/^-(?:\d+\.?\d*|\.\d+)$/.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
