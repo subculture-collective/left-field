@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KEY_VOTES } from "@/lib/key-votes";
 import { membersMoney } from "@/lib/member-money";
 import { openSeats } from "@/lib/open-seats";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
@@ -682,6 +683,12 @@ export default async function Sources() {
               coverage={`${MEMBER_RECORD_ISSUES.length} issues`}
               source="Bill status files from GovInfo and member lists from congress-legislators"
               use="Which bills each member of Congress sponsored, cosponsored or did not sign."
+            />
+            <SourceInput
+              title="Votes in Congress"
+              coverage={`${KEY_VOTES.length} votes`}
+              source="Roll calls of the House Clerk and the Senate, collected by Voteview at UCLA"
+              use="How each member of Congress voted where Democrats split, and how often they side with the other party. Left Field chose the votes."
             />
             <SourceInput
               title="Union elections"

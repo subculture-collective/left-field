@@ -9,6 +9,7 @@ import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-a
 import { candidateCounts, defaultCandidates, defaultsFor, planFor, sharedWords, targetShare, type Evidence, type Plan, type PlanSeat, type PlanValues, type Race, type SharedRace } from "./campaign-math";
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { harrisShare } from "./issue-results";
+import { voteFindings, votesForSeat } from "./key-votes";
 import { planSeat, targetShares } from "./planning-norms";
 import { answersForSeat, federalBallotsFor, type SeatFacts } from "./seat-facts";
 import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
@@ -169,6 +170,7 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   else if (seat.primaryReason) findings.push("Left Field has no result for the last primary here, so how the holder stands inside the party is unknown.");
   const peers = standingAmongPeers(seat);
   if (peers) findings.push(standingWords(peers, seat.holder));
+  findings.push(...voteFindings(votesForSeat(seat)));
   const winner = ballots.find((ballot) => ballot.id === "general")?.lines[0];
   if (general && !general.contested) findings.push(`The ${general.year} general election was uncontested.`);
   else if (general?.holderReason && general.places === 1 && winner && seat.chamber !== "house") findings.push(`${winner.name} won the ${general.year} general election. ${seat.holder} was not on that ballot.`);

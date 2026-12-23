@@ -99,7 +99,7 @@ export default function CongressPage() {
             <li>These bills end with the 119th Congress on January 3, 2027. Sponsors have to file them again and ask for the names again, so the first months of 2027 are when to ask.</li>
             <li>Each member’s page lists their bills with the date they signed.</li>
           </ul>
-          <p>See also <Link prefetch={false} href="/member-money">who pays for each member</Link>.</p>
+          <p>See also <Link prefetch={false} href="/votes">how each member voted</Link> and <Link prefetch={false} href="/member-money">who pays for each member</Link>.</p>
           <p>Source: <a href="https://www.govinfo.gov/bulkdata/BILLSTATUS">bill status files from the Government Publishing Office</a>, read {fmtDate(MEMBER_RECORDS_AS_OF)}.</p>
         </section>
       </main>

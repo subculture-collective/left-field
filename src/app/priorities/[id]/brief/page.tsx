@@ -9,6 +9,7 @@ import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
+import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail, memberMoneyFindings } from "@/components/money-mix";
 import { moneyFindings, PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
@@ -18,6 +19,7 @@ import { DistrictUnions } from "@/components/union-elections";
 import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
 import { districtCode } from "@/lib/district-areas";
+import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
@@ -70,7 +72,7 @@ function BallotTable({ ballot }: { ballot: Ballot }) {
 export default async function SeatBriefPage({ params }: Props) {
   const id = (await params).id, seat = seatFactsFor(id);
   if (!seat) notFound();
-  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), paid = moneyForSeat(seat);
+  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), paid = moneyForSeat(seat), voted = votesForSeat(seat);
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
@@ -135,7 +137,8 @@ export default async function SeatBriefPage({ params }: Props) {
             <h2 id="b-holder"><span>4</span> The holder</h2>
             {row && serviceSentence(row) && <p>{serviceSentence(row)}</p>}
             <LeftCongress seat={seat} />
-            {record && <MemberRecord record={record} />}
+            {record && <><h3>Bills</h3><MemberRecord record={record} /></>}
+            {voted && <><h3>Votes</h3><MemberVotesDetail row={voted} links={false} /></>}
             {note("holder", <Look links={records.holder} />)}
           </section>
 
@@ -187,6 +190,7 @@ export default async function SeatBriefPage({ params }: Props) {
               <li>Union elections: National Labor Relations Board election reports.</li>
               {seat.chamber === "house" && <li>Money in primaries: the reports outside groups and campaigns file with the Federal Election Commission. Vote shares: the Commission for 2018 to 2022, Wikipedia’s state pages for 2024 and NH-01 in 2026 (CC BY-SA 4.0), and the states for the rest of 2026.</li>}
               {record && <li>Bills: the official bill records on congress.gov.</li>}
+              {voted && <li>Votes in Congress: roll calls of the House Clerk and the Senate, collected by Voteview.</li>}
               <li>Every file, its publisher and its hash: <Link href="/sources">{new URL("/sources", publicOrigin).host}/sources</Link>. How each figure is worked out: <Link href="/methodology">{new URL("/methodology", publicOrigin).host}/methodology</Link>.</li>
             </ul>
             <p className="seat-note">This brief describes past results and public records. It does not predict who will win, and it is not legal advice on filing or campaign finance.</p>

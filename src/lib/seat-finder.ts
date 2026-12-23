@@ -6,6 +6,7 @@ import { recordForSeat, signedOn, signedShare, signedSince, type Signed } from "
 import { regionCodes, seatsInRegion, type RegionShare } from "./district-areas";
 import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
+import { enoughVotes, votesForSeat, type MemberVotes } from "./key-votes";
 import { AIPAC_COVERED, moneyForSeat, type MemberMoney } from "./member-money";
 import { openSeatFor, termLimitFor } from "./open-seats";
 import { toCsv } from "./polling/csv";
@@ -81,6 +82,14 @@ export const MONEY_CHOICES: Readonly<Record<string, Choice>> = {
   aipac_million: { label: "$1 million or more through AIPAC’s PAC", test: money((row) => row.aipac.since >= 1_000_000) },
   no_aipac: { label: "Nothing through AIPAC’s PAC", test: money((row) => row.aipac.since === 0) },
 };
+/** How a Democrat in Congress voted where the party split. Republicans were against the left on almost all of them, so they match none of these. */
+const voted = (test: (row: MemberVotes) => boolean) => (seat: SeatFacts): boolean => { const row = votesForSeat(seat); return row !== undefined && row.side === "D" && enoughVotes(row) && test(row); };
+export const VOTES_CHOICES: Readonly<Record<string, Choice>> = {
+  never: { label: "Democrats who never voted against the left", test: voted((row) => row.against === 0) },
+  third: { label: "Democrats, against the left a third of the time or more", test: voted((row) => row.against * 3 >= row.counted) },
+  half: { label: "Democrats, against the left half the time or more", test: voted((row) => row.against * 2 >= row.counted) },
+  crossed: { label: "Democrats, with most Republicans on 5% or more", test: voted((row) => (row.crossedShare ?? 0) >= 5) },
+};
 export const SCORED_CHOICES: Readonly<Record<string, Choice>> = {
   yes: { label: "Scored", test: (seat) => seat.score !== null },
   no: { label: "Not scored", test: (seat) => seat.score === null },
@@ -115,6 +124,7 @@ const SORT_KEYS = {
   president_close: { label: "Closest for president", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : Math.abs(value); } },
   signed: { label: "Fewest bills signed, Congress only", value: signedShare },
   small_donors: { label: "Least from small donors, Congress only", value: (seat: SeatFacts) => moneyForSeat(seat)?.raised?.share.small ?? null },
+  against_left: { label: "Democrats most often against the left, Congress only", value: (seat: SeatFacts) => { const row = votesForSeat(seat); return row && row.side === "D" && enoughVotes(row) ? -row.against / row.counted : null; } },
   aipac: { label: "Most through AIPAC’s PAC, Congress only", value: (seat: SeatFacts) => { const row = moneyForSeat(seat); return row ? -row.aipac.since : null; } },
   next: { label: "Next election, soonest first", value: (seat: SeatFacts) => seat.nextElection !== null && !electionHeld(seat.nextElection) ? seat.nextElection : null },
 } as const;
@@ -152,12 +162,14 @@ export interface SeatQuery {
   readonly ballot: string;
   /** Where a member of Congress gets their campaign money. */
   readonly money: string;
+  /** How a Democrat in Congress voted where the party split. */
+  readonly votes: string;
   readonly people: PeopleKey | "";
   readonly share: number | null;
   readonly scored: string;
   readonly sort: SortKey;
 }
-const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, bill: "", signed: "", ballot: "", money: "", people: "", share: null, scored: "", sort: "rank" };
+const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, bill: "", signed: "", ballot: "", money: "", votes: "", people: "", share: null, scored: "", sort: "rank" };
 
 type Params = Readonly<Record<string, string | readonly string[] | undefined>>;
 /** Anything a control does not offer is dropped, so an old or edited link shows more seats, never an error. */
@@ -169,7 +181,7 @@ export function parseSeatQuery(params: Params): SeatQuery {
   return {
     q: text("q").slice(0, 80), state: /^[A-Z]{2}$/.test(text("state")) ? text("state") : "", area, chamber: one("chamber", CHAMBER_NAMES), party: one("party", PARTY_CHOICES), next: /^20\d\d$/.test(text("next")) ? text("next") : "",
     primary: one("primary", PRIMARY_CHOICES), general: one("general", GENERAL_CHOICES), president: one("president", PRESIDENT_CHOICES), scored: one("scored", SCORED_CHOICES),
-    issue, support: issue ? step("support", SUPPORT_STEPS) : null, bill, signed: bill ? one("signed", SIGNED_CHOICES) : "", ballot: one("ballot", BALLOT_CHOICES), money: one("money", MONEY_CHOICES), people, share: people ? step("share", SHARE_STEPS) : null,
+    issue, support: issue ? step("support", SUPPORT_STEPS) : null, bill, signed: bill ? one("signed", SIGNED_CHOICES) : "", ballot: one("ballot", BALLOT_CHOICES), money: one("money", MONEY_CHOICES), votes: one("votes", VOTES_CHOICES), people, share: people ? step("share", SHARE_STEPS) : null,
     sort: (sort === "area" && !area) || (sort === "issue" && !issue) || (sort === "people" && !people) ? "rank" : sort,
   };
 }
@@ -208,7 +220,7 @@ export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answers
   const found = seats.filter((seat) =>
     (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle) || (words.length > 1 && seatHasWords(seat, words))) &&
     (!region || region.has(seat.id)) && (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
-    pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) && pick(BALLOT_CHOICES, query.ballot, seat) && pick(MONEY_CHOICES, query.money, seat) &&
+    pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) && pick(BALLOT_CHOICES, query.ballot, seat) && pick(MONEY_CHOICES, query.money, seat) && pick(VOTES_CHOICES, query.votes, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))
     .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null, area: region?.get(seat.id) ?? null, bill: billMark(seat, query.bill) }))
     .filter(({ answer, bill }) => (!query.issue || (answer !== null && answer.share >= (query.support ?? 0))) && (!query.bill || (bill !== null && (query.signed === "" || bill.signed === query.signed))));
@@ -227,6 +239,7 @@ export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Harris districts where no Democrat ran", why: "Republicans held 26 seats like these before the 2026 generals. A Democrat ran in 15 and won 9.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
   { title: "Democrats who have not signed Medicare for All", why: "Members of Congress in seats Harris carried by 30 or more.", query: { party: "D", bill: "medicare-for-all", signed: "no", president: "harris30", sort: "signed" } },
   { title: "Safe Democrats with the least from small donors", why: "Under 5% of their money came from people who gave $200 or less, in seats Harris carried by 30 or more.", query: { party: "D", money: "small5", president: "harris30", sort: "small_donors" } },
+  { title: "Safe Democrats who vote against the left", why: "They were against it on a third or more of the votes that split the party, in seats Harris carried by 30 or more.", query: { party: "D", votes: "third", president: "harris30", sort: "against_left" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },
@@ -249,6 +262,7 @@ const CSV_COLUMNS: readonly Column[] = [
   ["percent_of_area_in_district", ({ area }) => area ? Math.round(area.ofRegion * 10) / 10 : null], ["percent_of_district_in_area", ({ area }) => area ? Math.round(area.ofDistrict * 10) / 10 : null],
   ["bills_signed", ({ seat }) => recordForSeat(seat)?.signed ?? null], ["bills_open_to_member", ({ seat }) => recordForSeat(seat)?.open ?? null], ["chosen_bill_signed", ({ bill }) => bill?.signed ?? null], ["chosen_bill_signed_on", ({ bill }) => bill?.since ?? null],
   ["raised_dollars", ({ seat }) => moneyForSeat(seat)?.raised?.total ?? null], ["small_donor_percent", ({ seat }) => tenth(moneyForSeat(seat)?.raised?.share.small)], ["pac_percent", ({ seat }) => tenth(moneyForSeat(seat)?.raised?.share.pacs)], ["corporation_pac_dollars", ({ seat }) => { const row = moneyForSeat(seat); return row?.raised ? row.corporate.dollars : null; }], ["aipac_pac_dollars_since_2021", ({ seat }) => moneyForSeat(seat)?.aipac.since ?? null],
+  ["votes_against_the_left", ({ seat }) => { const row = votesForSeat(seat); return row && row.side === "D" ? row.against : null; }], ["votes_that_split_democrats", ({ seat }) => { const row = votesForSeat(seat); return row && row.side === "D" ? row.counted : null; }], ["party_votes_with_the_other_party_percent", ({ seat }) => tenth(votesForSeat(seat)?.crossedShare ?? undefined)],
   ["people_missing_because", ({ seat }) => seat.peopleReason],
   ["issue_question", ({ answer }) => answer ? `${answer.question.name} (${answer.question.year})` : null], ["issue_stand", ({ answer }) => answer?.question.stand ?? null], ["issue_share", ({ answer }) => answer?.share ?? null], ["issue_statewide_share", ({ answer }) => answer?.statewideShare ?? null],
 ];

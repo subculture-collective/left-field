@@ -27,6 +27,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
   ] },
   { title: "Know who holds it", tools: [
     { href: "/congress", name: "Bills they signed", what: "Twenty bills, member by member" },
+    { href: "/votes", name: "How they vote", what: "Israel, ICE, crypto and labor, member by member" },
     { href: "/member-money", name: "Who pays them", what: "Small donors, industries and AIPAC" },
     { href: "/outside-money", name: "Who else will spend", what: "Outside groups and the people behind them" },
     { href: "/issues", name: "What voters decided", what: "Ballot questions counted by district" },

@@ -125,7 +125,7 @@ export default async function WhoPays({ searchParams }: { searchParams: Promise<
             <li>“Everything else” is mostly money moved over from joint fundraising with a party or other candidates, which comes largely from big donors. It also holds loans and gifts from the candidate, and refunds.</li>
             <li>Gifts by industry come from the PACs’ own reports, so they can differ a little from the campaign’s total. Left Field sorted the largest PACs, more than a thousand of them; the rest are listed as not sorted. Only PACs are sorted. The employers of people who gave are not counted here.</li>
             <li>Money through AIPAC’s PAC is in “people who gave more” as well, because the campaign reports it as gifts from the donors. It is read from the PAC’s monthly reports through {fmtDate(AIPAC_COVERED[1])}.</li>
-            <li>A gift does not prove a vote was bought. It shows who wants the member in office. Compare it with <Link href="/congress">what they have signed</Link>.</li>
+            <li>A gift does not prove a vote was bought. It shows who wants the member in office. Compare it with <Link href="/votes">how they voted</Link> and <Link href="/congress">what they have signed</Link>.</li>
             <li>Committee seats are those of the Congress that ends on January 3, 2027. The new one names its committees that month.</li>
           </ul>
         </section>

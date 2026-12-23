@@ -170,6 +170,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/congress">
             Bills signed
           </Link>
+          <Link prefetch={false} href="/votes">
+            How they vote
+          </Link>
           <Link prefetch={false} href="/unions">
             Union elections
           </Link>

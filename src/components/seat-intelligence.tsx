@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
+import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
@@ -11,6 +12,7 @@ import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { standingAmongPeers, standingWords } from "@/lib/congress-record";
+import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { districtCode } from "@/lib/district-areas";
@@ -140,7 +142,7 @@ export function MemberRecord({ record }: { record: MemberRecordRow }) {
 }
 
 export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
-  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat);
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), voted = votesForSeat(seat);
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
@@ -205,6 +207,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           {peers && <p className="seat-say">{standingWords(peers, seat.holder)}</p>}
           <MemberRecord record={record} />
           <p><Link prefetch={false} href="/congress">Every bill and who has not signed it</Link></p>
+        </section>
+      )}
+
+      {voted && (
+        <section className="record-section" aria-labelledby="voted-title">
+          <p className="eyebrow">THE MEMBER’S VOTES</p>
+          <h2 id="voted-title">How {seat.holder} voted</h2>
+          <MemberVotesDetail row={voted} />
         </section>
       )}
 
