@@ -40,18 +40,33 @@ export function registeredEverywhere(rows: readonly FecCandidateMasterRow[]): Re
   return new Set([...states].filter(([, where]) => where.size > MOST_STATES).map(([key]) => key));
 }
 
-type Source = { readonly asOf: string; readonly rows: readonly FecCandidateMasterRow[] };
-let cache: Source | undefined;
-function current(): Source {
-  if (cache) return cache;
-  const lock = readSourceLock(), inputs = readRefreshInputs(process.cwd(), lock);
-  const rows = (inputs.fecCandidateMasterId ? readFecCandidateMaster(lock, inputs.fecCandidateMasterId) : []).filter((row) => row.office === "H" || row.office === "S"), everywhere = registeredEverywhere(rows);
-  return (cache = { asOf: inputs.snapshotDate, rows: rows.filter((row) => !everywhere.has(`${personOf(row)}|${row.electionYear}`)) });
+export interface RegistrationFile { readonly asOf: string; readonly rows: readonly FecCandidateMasterRow[] }
+const FILE_ID = /^fec-candidate-master-\d{4}-(\d{4})(\d{2})(\d{2})$/;
+const files = new Map<string, RegistrationFile>();
+/**
+ * The retained files from a day on, the oldest first, starting with the last
+ * one read by that day so the next can be held against it. The Commission keeps one file per
+ * two-year cycle, and people who register after New Year are only in the next
+ * cycle's, so files retained on one day are read together.
+ */
+export function registrationFiles(from = ""): readonly RegistrationFile[] {
+  const lock = readSourceLock(), days = new Map<string, string[]>(), last = readRefreshInputs(process.cwd(), lock).snapshotDate;
+  for (const { id } of lock.entries) { const day = FILE_ID.exec(id)?.slice(1).join("-"); if (day && day <= last) days.set(day, [...(days.get(day) ?? []), id]); }
+  const ordered = [...days].sort(([left], [right]) => left.localeCompare(right)), start = ordered.filter(([day]) => day <= from).length - 1;
+  return ordered.slice(Math.max(start, 0)).map(([asOf, ids]) => {
+    const known = files.get(asOf);
+    if (known) return known;
+    const rows = ids.flatMap((id) => readFecCandidateMaster(lock, id)).filter((row) => row.office === "H" || row.office === "S"), everywhere = registeredEverywhere(rows);
+    const file = { asOf, rows: rows.filter((row) => !everywhere.has(`${personOf(row)}|${row.electionYear}`)) };
+    files.set(asOf, file);
+    return file;
+  });
 }
+let newest: RegistrationFile | undefined;
+const current = (): RegistrationFile => (newest ??= registrationFiles(readRefreshInputs().snapshotDate).at(-1) ?? { asOf: readRefreshInputs().snapshotDate, rows: [] });
 
-/** Null for a state office, or for a seat whose next election is not recorded. */
-export function registeredFor(seat: Pick<SeatFacts, "chamber" | "stateCode" | "label" | "nextElection" | "holder">, source: Source = current()): Registered | null {
-  if ((seat.chamber !== "house" && seat.chamber !== "senate") || seat.nextElection === null) return null;
+/** The people registered for the seat, by a key that stays the same when one of them registers again. */
+function peopleFor(seat: RegisteredSeat, source: RegistrationFile): ReadonlyMap<string, RegisteredCandidate> {
   const people = new Map<string, RegisteredCandidate>();
   for (const row of source.rows) {
     if (row.electionYear !== seat.nextElection || !isFor(row, seat)) continue;
@@ -61,6 +76,23 @@ export function registeredFor(seat: Pick<SeatFacts, "chamber" | "stateCode" | "l
     const key = `${personOf(row)}|${party}`, seen = people.get(key);
     people.set(key, { name: seen?.name ?? displayName(row.candidateName), party, active: active || (seen?.active ?? false), standing: standing ?? seen?.standing ?? null });
   }
-  const candidates = [...people.values()].sort((left, right) => Number(right.active) - Number(left.active) || Number(right.standing === "holder") - Number(left.standing === "holder") || place(left.party) - place(right.party) || left.name.localeCompare(right.name));
+  return people;
+}
+type RegisteredSeat = Pick<SeatFacts, "chamber" | "stateCode" | "label" | "nextElection" | "holder">;
+/** Null for a state office, or for a seat whose next election is not recorded. */
+export function registeredFor(seat: RegisteredSeat, source: RegistrationFile = current()): Registered | null {
+  if ((seat.chamber !== "house" && seat.chamber !== "senate") || seat.nextElection === null) return null;
+  const candidates = [...peopleFor(seat, source).values()].sort((left, right) => Number(right.active) - Number(left.active) || Number(right.standing === "holder") - Number(left.standing === "holder") || place(left.party) - place(right.party) || left.name.localeCompare(right.name));
   return { year: seat.nextElection, asOf: source.asOf, candidates };
+}
+
+export interface RegistrationChange { readonly asOf: string; /** Not in the file before. */ readonly registered: readonly RegisteredCandidate[]; /** Registered before, and now past $5,000. */ readonly passed: readonly RegisteredCandidate[] }
+/** Who is new for the seat in each file, against the file before it. */
+export function registrationChanges(seat: RegisteredSeat, sources: readonly RegistrationFile[]): readonly RegistrationChange[] {
+  if (registeredFor(seat, { asOf: "", rows: [] }) === null) return [];
+  const person = (key: string): string => key.split("|").slice(0, 2).join("|"), read = sources.map((source) => ({ asOf: source.asOf, people: [...peopleFor(seat, source)] }));
+  return read.slice(1).flatMap(({ asOf, people }, index): RegistrationChange[] => {
+    const before = new Map(read[index]!.people.map(([key, one]) => [person(key), one])), registered = people.filter(([key]) => !before.has(person(key))).map(([, one]) => one), passed = people.filter(([key, one]) => one.active && before.get(person(key))?.active === false).map(([, one]) => one);
+    return registered.length + passed.length > 0 ? [{ asOf, registered, passed }] : [];
+  });
 }

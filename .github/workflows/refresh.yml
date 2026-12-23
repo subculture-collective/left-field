@@ -144,9 +144,9 @@ jobs:
           git config user.email "noreply@subcult.tv"
           git checkout -b "$branch"
           git apply --index --binary "$RUNNER_TEMP/proposal/refresh.patch"
-          outside="$(git diff --cached --name-only --no-renames | grep -Ev '^(data|docs/reviews)/' || true)"
+          outside="$(git diff --cached --name-only --no-renames | grep -Ev '^((data|docs/reviews)/|src/rapid-acquisition/special-elections\.json$)' || true)"
           if [ -n "$outside" ]; then
-            echo "::error::The refresh changed files outside data/ and docs/reviews/: ${outside//$'\n'/, }"
+            echo "::error::The refresh changed files outside data/, docs/reviews/ and the special elections list: ${outside//$'\n'/, }"
             exit 1
           fi
           # A path alone would let through a symlink, a submodule or a .gitattributes file.

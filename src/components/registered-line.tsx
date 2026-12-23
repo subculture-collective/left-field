@@ -1,9 +1,11 @@
 import { fmtDate } from "@/components/presentational";
 import { registeredFor, type RegisteredCandidate } from "@/lib/registered-candidates";
 import type { SeatFacts } from "@/lib/seat-facts";
+import { listed } from "@/lib/seat-words";
+
+export { listed };
 
 const named = ({ name, party, standing }: RegisteredCandidate): string => `${name} (${party}${standing === "holder" ? ", holds the seat" : standing === "former_holder" ? ", held the seat when registering" : ""})`;
-export const listed = (items: readonly string[]): string => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
 /** Who has registered with the FEC for the seat's next election. Nothing for a state office, whose filings are kept by the state. */
 export function RegisteredLine({ seat, registered = registeredFor(seat) }: { seat: SeatFacts; registered?: ReturnType<typeof registeredFor> }) {

@@ -28,6 +28,8 @@ export interface OpenSeat {
   readonly kind: "limit" | "leaving";
   readonly why: string;
   readonly source: Readonly<{ label: string; url: string }>;
+  /** The day of the report that the holder is leaving; null for a term limit worked out from the rules. */
+  readonly announced: string | null;
   /** True when the 2026 result for the seat is not in yet, so its holder may already be on the way out. */
   readonly resultPending: boolean;
 }
@@ -69,7 +71,7 @@ export function openSeats(): readonly OpenSeat[] {
     if (seat.nextElection === null || filling.has(seat.id)) return [];
     const left = said.get(seat.id), limit = termLimitFor(seat), barred = limit !== null && seat.nextElection >= limit.barredFrom;
     if (!left && !barred) return [];
-    const base = { seat, year: seat.nextElection, resultPending: outcomeFor(seat.id)?.outcome === "unknown" };
+    const base = { seat, year: seat.nextElection, announced: left?.source.date ?? null, resultPending: outcomeFor(seat.id)?.outcome === "unknown" };
     if (left) return [{ ...base, resultPending: false, kind: left.limit ? "limit" : "leaving", why: left.why, source: { label: left.source.publisher, url: left.source.url } }];
     return [{ ...base, kind: "limit", why: limitWords(seat, limit!), source: limitSource(seat, limit!.basis) }];
   }));

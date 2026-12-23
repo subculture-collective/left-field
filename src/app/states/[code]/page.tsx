@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { MarginChart } from "@/components/margin-chart";
+import { NewsList } from "@/components/news-list";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
@@ -23,6 +24,7 @@ import { filingShut, specialElections } from "@/lib/special-elections";
 import { stateResearchFor } from "@/lib/state-research";
 import { LATER_CITIES } from "@/rapid-acquisition/city-elections";
 import { tally, unionElections, unionQuerySearch } from "@/lib/union-elections";
+import { findNews, latest, NEWS_DAYS, newsQuerySearch } from "@/lib/whats-new";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 
 export const dynamic = "force-dynamic";
@@ -129,7 +131,7 @@ export default async function StatePage({ params }: Props) {
   const { code } = await params, state = stateOverview(code.toUpperCase());
   if (!state) notFound();
   if (code !== state.code) permanentRedirect(`/states/${state.code}`);
-  const now = new Date(), { name, seats, offices } = state, district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), unions = tally(unionElections().filter((row) => row.stateCode === state.code)), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
+  const now = new Date(), { name, seats, offices } = state, news = findNews({ state: state.code, kind: "" }, now), district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), unions = tally(unionElections().filter((row) => row.stateCode === state.code)), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
   return (
     <Shell>
       <main id="content" className="page state-page">
@@ -138,6 +140,12 @@ export default async function StatePage({ params }: Props) {
           <h1>{name}</h1>
           <p className="lede">Left Field covers {fmtCount(seats.length)} {district ? "council seats here" : `seats here: ${listed(offices.map(({ chamber, seats: count }) => chamber === "governor" ? "the governor" : `${fmtCount(count)} ${PEOPLE_HOLDING[chamber][count === 1 ? 0 : 1]}`))}`}. Democrats hold {democratic === 0 ? "none" : fmtCount(democratic)}.{nonpartisan ? " The legislature is elected without party labels." : ""}</p>
         </header>
+
+        {news.length > 0 && <section className="record-section" aria-labelledby="state-news-title">
+          <h2 id="state-news-title">New here</h2>
+          <NewsList items={latest(news, 5)} />
+          <p className="spaced-link"><Link prefetch={false} href={`/new${newsQuerySearch({ state: state.code })}`}>{news.length > 5 ? `All ${fmtCount(news.length)} from the last ${NEWS_DAYS} days` : `Follow ${name}’s news`}</Link></p>
+        </section>}
 
         <section className="record-section" aria-labelledby="offices-title">
           <h2 id="offices-title">Office by office</h2>

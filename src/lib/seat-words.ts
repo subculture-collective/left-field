@@ -19,3 +19,6 @@ export function holderSentence(holder: string, why: string): string {
   const verb = /^(?:\w+ing|Not)\b/.test(why) ? " is " : /^Declared\b/.test(why) ? " was " : " ";
   return `${holder}${verb}${why.charAt(0).toLowerCase()}${why.slice(1)}`;
 }
+
+/** "a, b and c". */
+export const listed = (items: readonly string[]): string => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;

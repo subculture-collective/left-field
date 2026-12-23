@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { NewsList } from "@/components/news-list";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { leavingCongress } from "@/lib/congress-record";
@@ -10,6 +11,7 @@ import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { holderPartyName, measuredInputs, DEFAULT_MINIMUM_INPUTS } from "@/lib/priority-index-view";
 import { seatFacts, seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
+import { findNews, latest } from "@/lib/whats-new";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/", "Election seat research", "Find a seat worth running for, see what it takes to win it and file on time. Congress, governorships and state legislatures, with the sources listed.");
@@ -40,7 +42,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
 ];
 
 export default function Home() {
-  const seats = seatFacts(), closing = closingNext(new Date()), top = getDefaultPriorityRepository().getBriefs().filter((row) => { const seat = seatFactsFor(row.seatCycleId); return measuredInputs(row) >= DEFAULT_MINIMUM_INPUTS && !(seat && leavingCongress(seat)); }).slice(0, 5);
+  const seats = seatFacts(), news = latest(findNews({ state: "", kind: "" }).filter(({ kind }) => kind !== "registered"), 5), closing = closingNext(new Date()), top = getDefaultPriorityRepository().getBriefs().filter((row) => { const seat = seatFactsFor(row.seatCycleId); return measuredInputs(row) >= DEFAULT_MINIMUM_INPUTS && !(seat && leavingCongress(seat)); }).slice(0, 5);
   return (
     <Shell>
       <main id="content" className="page home-page">
@@ -61,6 +63,12 @@ export default function Home() {
           <h2 id="closing-title">Next filing deadlines</h2>
           <ol>{closing.map(({ date, days, name, what, href }) => <li key={href}><Link prefetch={false} href={href}><strong>{days}</strong> <span>{days === 1 ? "day" : "days"}</span> {name}</Link><small>{what}. File by {fmtDate(date)}.</small></li>)}</ol>
           <p className="spaced-link">All of them: <Link href="/special-elections">special elections</Link>, <Link href="/cities">city elections</Link>, <Link href="/calendar">state and federal primaries</Link>.</p>
+        </section>}
+
+        {news.length > 0 && <section className="home-news" aria-labelledby="news-title">
+          <h2 id="news-title">Latest</h2>
+          <NewsList items={news} />
+          <p className="spaced-link"><Link href="/new">Everything new, state by state</Link></p>
         </section>}
 
         <section className="home-findings" aria-labelledby="findings-title">

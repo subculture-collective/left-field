@@ -4,7 +4,7 @@ import { seatFacts } from "@/lib/seat-facts";
 import { STATE_CODES } from "@/lib/state-overview";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["/", "/about", "/calendar", "/challengers", "/cities", "/compare", "/congress", "/corrections", "/find", "/issues", "/map", "/member-money", "/methodology", "/open-seats", "/outcomes", "/outside-money", "/priorities", "/registered", "/research", "/sources", "/special-elections", "/states", "/unions", ...STATE_CODES.map((code) => `/states/${code}`), "/tools", "/tools/brief", "/tools/precincts", "/tools/campaign-math", "/tools/my-seats", "/tools/polling"];
+  const routes = ["/", "/about", "/calendar", "/challengers", "/cities", "/compare", "/congress", "/corrections", "/find", "/issues", "/map", "/member-money", "/methodology", "/new", "/open-seats", "/outcomes", "/outside-money", "/priorities", "/registered", "/research", "/sources", "/special-elections", "/states", "/unions", ...STATE_CODES.map((code) => `/states/${code}`), "/tools", "/tools/brief", "/tools/precincts", "/tools/campaign-math", "/tools/my-seats", "/tools/polling"];
   const briefs = seatFacts().map(seat => `/priorities/${encodeURIComponent(seat.id)}`);
   return [...new Set([...routes, ...briefs])].map(path => ({ url: new URL(path, publicOrigin).href }));
 }

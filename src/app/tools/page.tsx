@@ -27,6 +27,7 @@ const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; g
   { href: "/tools/brief", title: "Write the brief", what: "Three or four printed pages on one seat for the people who have to decide. The record is filled in and the open questions are listed.", gives: ["Room for what your own research finds", "A Word copy you can edit and send"] },
   { href: "/cities", title: "Start at city hall", what: "Which cities elect a mayor or a council in 2027, how many seats are up and the last day to file. A council race takes fewer votes than any seat above it.", gives: ["The cities where filing closes next", "How each city voted for president, where it is known"] },
   { href: "/special-elections", title: "Catch the early ones", what: "Seats that voters fill in 2027 because someone died, resigned or won another office. Some states allow only days between the call and the filing deadline.", gives: ["What closes next, and who is running", "Every date in one calendar file"] },
+  { href: "/new", title: "Keep up with it", what: "What changed in the last 60 days in your state: seats that came open, people who registered to run, bills a member signed and workplaces that voted a union in.", gives: ["One state’s news in a feed reader"] },
   { href: "/calendar", title: "File on time", what: "The filing day and primary for every state’s 2027 and 2028 elections, with the rule behind each date.", gives: ["A calendar file for your phone"] },
 ];
 
