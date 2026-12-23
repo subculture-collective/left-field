@@ -143,6 +143,8 @@ export interface StateGeneralSource {
    * hash but not kept in the repository; only the extract this returns is.
    */
   readonly withoutAddresses?: (extract: string) => string;
+  /** The list is not text (a workbook): `withoutAddresses` reads and returns its bytes as Latin-1, one character to a byte. */
+  readonly binary?: boolean;
   /**
    * For scanned PDFs with no text layer: parse a reviewed transcription retained beside the PDF instead, with id
    * `${id}-transcription`, pinned with the PDF as its parent. The transcription is made by hand or by OCR and

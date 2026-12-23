@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import { decodeText } from "@/rapid-acquisition/candidate-contacts";
+import { listText } from "@/rapid-acquisition/candidate-contacts";
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { assertPdfHeader, extractPdfText, PDF_EXTRACT_TAG } from "@/rapid-acquisition/intake/pdf";
 import { sha } from "@/rapid-acquisition/shared";
@@ -42,7 +42,7 @@ const USER_AGENT = "left-field-intake (+https://git.subcult.tv/subculture-collec
 const pinnedUrl = (source: StateGeneralSource): string => source.postBody === undefined ? source.url : `${source.url}#post:${source.postBody}`;
 
 /** The URN a copy without addresses is pinned under: from a PDF's layout extract, or from the text file itself. */
-export const withoutAddressesUrl = (source: StateGeneralSource): string => `urn:dsa-seats:${source.pdfLayoutExtract ? PDF_EXTRACT_TAG.layout : "text"}-without-addresses:${source.id}`;
+export const withoutAddressesUrl = (source: StateGeneralSource): string => `urn:dsa-seats:${source.pdfLayoutExtract ? PDF_EXTRACT_TAG.layout : source.binary ? "binary" : "text"}-without-addresses:${source.id}`;
 
 async function request(source: StateGeneralSource, fetchImpl: typeof fetch): Promise<Response> {
   if (!source.url.startsWith("https://")) throw new Error(`STATE_RETURNS_URL_NOT_HTTPS:${source.url}`);
@@ -107,7 +107,7 @@ async function retainWithoutAddresses(lock: SourceLock, source: StateGeneralSour
       bytes = Buffer.from(source.withoutAddresses!(extractPdfText(join(directory, "source.pdf"), "layout").toString("utf8")));
     } finally { rmSync(directory, { recursive: true, force: true }); }
   } else {
-    const { text, encoding } = decodeText(original);
+    const { text, encoding } = listText(original, source.binary);
     bytes = Buffer.from(source.withoutAddresses!(text), encoding);
   }
   if (extract && (extract.sha256 !== sha(bytes) || extract.byteSize !== bytes.length)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${id}`);

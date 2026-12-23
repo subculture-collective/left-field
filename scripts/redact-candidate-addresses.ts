@@ -24,7 +24,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, decodeText, emailLeaks, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, phoneLeaks, SOUTH_DAKOTA_LIST, type ContactFilter, type ContactLeak } from "@/rapid-acquisition/candidate-contacts";
+import { CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, emailLeaks, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, listText, phoneLeaks, SOUTH_DAKOTA_LIST, VIRGINIA_FEDERAL_LIST, type ContactFilter, type ContactLeak } from "@/rapid-acquisition/candidate-contacts";
 import { addressLeaks, withoutAddresses } from "@/rapid-acquisition/new-jersey-addresses";
 import { STATE_GENERAL_ADAPTERS } from "@/rapid-acquisition/state-general";
 import { parsedSourceId, parsedSourcePath, type StateGeneralSource } from "@/rapid-acquisition/state-legislative-general-results";
@@ -153,6 +153,8 @@ export const CONTACT_LISTS: readonly { readonly id: string; readonly filter: Con
   { id: "ky-2026-primary-state-house-candidate-filings-html", filter: KENTUCKY_FILINGS, anywhere: ["email", "phone"] },
   { id: "ct-2026-general-ballot-candidates-json", filter: CONNECTICUT_LOOKUP, anywhere: ["email", "phone"] },
   { id: "ct-2026-general-ems-lookup-json", filter: CONNECTICUT_LOOKUP, anywhere: ["email", "phone"] },
+  // A workbook is compressed, so its filter looks for emails and phone numbers inside the archive itself.
+  { id: "va-2026-general-federal-candidate-list-xlsx", filter: VIRGINIA_FEDERAL_LIST, anywhere: [] },
 ];
 
 /** Every source an adapter declares with a `withoutAddresses` filter, here or in New Jersey's list. */
@@ -185,6 +187,12 @@ function tally(leaks: readonly ContactLeak[]): { records: number; values: Record
   return { records: new Set(leaks.map((leak) => leak.line)).size, values: Object.fromEntries(Object.entries(values).sort(([left], [right]) => left.localeCompare(right))) };
 }
 
+function merged(earlier: { records: number; values: Readonly<Record<string, number>> }, now: { records: number; values: Readonly<Record<string, number>> }): { records: number; values: Record<string, number> } {
+  const values: Record<string, number> = { ...earlier.values };
+  for (const [rule, count] of Object.entries(now.values)) values[rule] = (values[rule] ?? 0) + count;
+  return { records: Math.max(earlier.records, now.records), values: Object.fromEntries(Object.entries(values).sort(([left], [right]) => left.localeCompare(right))) };
+}
+
 /** Every value still in the text: the filter's own rules, then emails (and phones) anywhere in the file. */
 function allLeaks(list: (typeof CONTACT_LISTS)[number], text: string): ContactLeak[] {
   return [...list.filter.leaks(text), ...(list.anywhere.includes("email") ? emailLeaks(text) : []), ...(list.anywhere.includes("phone") ? phoneLeaks(text) : [])];
@@ -209,7 +217,7 @@ export function redactCandidateContacts(root: string, checkOnly: boolean, log: (
     const currentPath = isPdf || !sourceStillKept ? copyPath : sourceEntry.retainedPath ?? fail(`REDACT_PATH_MISSING:${source.id}`);
     if (!existsSync(join(root, currentPath))) { problems.push(`${source.id}: ${currentPath} is missing`); return null; }
     const original = readFileSync(join(root, currentPath));
-    const { text, encoding } = decodeText(original), blanked = list.filter.blank(text), bytes = Buffer.from(blanked, encoding);
+    const { text, encoding } = listText(original, source.binary), blanked = list.filter.blank(text), bytes = Buffer.from(blanked, encoding);
     const leaks = allLeaks(list, blanked);
     if (leaks.length > 0) problems.push(`${source.id}: ${leaks.length} values are still in the copy (${Object.entries(tally(leaks).values).map(([rule, count]) => `${rule} ${count}`).join(", ")})`);
     return { source, isPdf, copyId, copyPath, sourceEntry, copyEntry, sourceStillKept, original, bytes, changed: blanked !== text, removed: tally(list.filter.leaks(text)) };
@@ -220,14 +228,17 @@ export function redactCandidateContacts(root: string, checkOnly: boolean, log: (
     const { source, isPdf, copyId, copyPath, sourceEntry, copyEntry, sourceStillKept, original, bytes, changed, removed } = plan!;
     const kept = before?.lists.find((entry) => entry.sourceId === source.id);
     const url = withoutAddressesUrl(source);
+    // A copy filtered again because its filter grew keeps the record of the original text and adds what this run took out.
+    const refiltered = changed && !sourceStillKept && !isPdf;
     const lockCurrent = copyEntry !== undefined && copyEntry.sha256 === sha(bytes) && copyEntry.byteSize === bytes.length && copyEntry.url === url && copyEntry.retainedStatus === "retained" && copyEntry.retainedPath === copyPath && copyEntry.parentIds.join() === source.id;
     if (checkOnly) {
       if (changed) problems.push(`${source.id}: the copy still holds values the filter takes out`);
       if (!lockCurrent) problems.push(`${source.id}: the lock does not pin the copy as it is`);
       if (sourceStillKept || existsSync(join(root, source.path))) problems.push(`${source.id}: the ${isPdf ? "PDF" : "original"} is still kept`);
     } else {
-      if (changed && !isPdf && (original.length !== sourceEntry.byteSize || sha(original) !== sourceEntry.sha256)) fail(`REDACT_BYTES_MISMATCH:${source.id}`);
-      if (changed && isPdf && copyEntry && (original.length !== copyEntry.byteSize || sha(original) !== copyEntry.sha256)) fail(`REDACT_BYTES_MISMATCH:${copyId}`);
+      // What is on disk now must be what the lock pins: the list itself while it is kept, otherwise its filtered copy (a filter that grew).
+      const pin = isPdf || !sourceStillKept ? copyEntry : sourceEntry;
+      if (changed && pin && (original.length !== pin.byteSize || sha(original) !== pin.sha256)) fail(`REDACT_BYTES_MISMATCH:${copyId}`);
       if (changed || !existsSync(join(root, copyPath))) { mkdirSync(dirname(join(root, copyPath)), { recursive: true }); writeFileSync(join(root, copyPath), bytes); log(`${copyId}: ${removed.records} records, ${Object.values(removed.values).reduce((sum, count) => sum + count, 0)} values blanked`); }
       if (!lockCurrent) lock = upsertSourceLockEntry(lock, derivedArtifactEntry({ id: copyId, url, retainedPath: copyPath, bytes, kind: "derived_extract", parentIds: [source.id] }));
       if (sourceStillKept) {
@@ -245,8 +256,8 @@ export function redactCandidateContacts(root: string, checkOnly: boolean, log: (
       sourceByteSize: lockedSource.byteSize, sourceSha256: lockedSource.sha256,
       copyId, copyPath, copyByteSize: bytes.length, copySha256: sha(bytes),
       // What the text was: measured now when this run filters it, otherwise carried from the record made when it was.
-      before: changed ? { byteSize: original.length, sha256: sha(original) } : kept?.before ?? null,
-      removed: changed ? removed : kept?.removed ?? { records: 0, values: {} },
+      before: changed && !(refiltered && kept) ? { byteSize: original.length, sha256: sha(original) } : kept?.before ?? null,
+      removed: !changed ? kept?.removed ?? { records: 0, values: {} } : refiltered && kept ? merged(kept.removed, removed) : removed,
     });
   }
   if (!checkOnly && problems.length === 0) {

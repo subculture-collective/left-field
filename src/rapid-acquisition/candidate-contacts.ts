@@ -9,6 +9,8 @@
  * New Jersey's layout extracts have their own filter in `new-jersey-addresses.ts`; it predates this module.
  */
 
+import { unzipSync, zipSync } from "fflate";
+
 export interface ContactLeak {
   /** The line of the file, or for a JSON file the number of the candidate. */
   readonly line: number;
@@ -24,6 +26,14 @@ export interface ContactFilter {
 }
 
 const fail = (code: string): never => { throw new Error(`CANDIDATE_CONTACTS_${code}`); };
+
+/**
+ * A list's bytes as the text a filter reads. A workbook or other binary file goes in and out as Latin-1, one character
+ * to a byte, so a filter can return exactly the bytes it was given; a text list is decoded by `decodeText`.
+ */
+export function listText(bytes: Buffer, binary: boolean | undefined): { text: string; encoding: "utf8" | "latin1" } {
+  return binary ? { text: bytes.toString("latin1"), encoding: "latin1" } : decodeText(bytes);
+}
 
 /** A list's bytes as text and the encoding that gives the same bytes back: UTF-8, or Latin-1 for a file that is not UTF-8. */
 export function decodeText(bytes: Buffer): { text: string; encoding: "utf8" | "latin1" } {
@@ -250,5 +260,130 @@ export const SOUTH_DAKOTA_LIST = blankedColumns({ delimiter: ",", quotes: true, 
 /** Florida's candidate list: tab separated, with the candidate's address, county phone and email. A name may hold literal quote marks. */
 export const FLORIDA_LIST = blankedColumns({
   delimiter: "\t", quotes: false,
-  columns: { Addr1: "address", Addr2: "address", City: "address", State: "address", Zip: "address", Phone: "phone", Email: "email" },
+  columns: { VoterID: "voter id", Addr1: "address", Addr2: "address", City: "address", State: "address", Zip: "address", Phone: "phone", Email: "email" },
+});
+
+// --- Workbooks (.xlsx) ------------------------------------------------------------------------------------------------
+
+const WORKBOOK_SHEET = /^xl\/worksheets\/sheet\d+\.xml$/;
+const WORKBOOK_CELL = /<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+const WORKBOOK_STRING = /<si\b[^>]*?(?:\/>|>[\s\S]*?<\/si>)/g;
+const WORKBOOK_TEXT = /<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g;
+const cellAttribute = (attributes: string, name: string): string | undefined => attributes.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`))?.[1];
+const textOfXml = (xml: string): string => [...xml.matchAll(WORKBOOK_TEXT)].map((match) => match[1]!).join("");
+const columnOf = (reference: string): string => reference.replace(/\d+$/, "");
+const rowOf = (reference: string): number => Number(reference.replace(/^[A-Z]+/, ""));
+
+type WorkbookCell = { readonly sheet: string; readonly start: number; readonly end: number; readonly reference: string; readonly style: string | undefined; readonly rule: string; readonly filled: boolean };
+type WorkbookScan = {
+  readonly files: Record<string, Uint8Array>;
+  readonly sheets: ReadonlyMap<string, string>;
+  readonly strings: readonly string[];
+  readonly cells: readonly WorkbookCell[];
+  /** The shared strings with a value that no cell at all points at. */
+  readonly orphans: readonly number[];
+};
+
+/**
+ * A filter for an .xlsx workbook whose first row names the columns that hold contacts. Those cells are emptied (the
+ * cell stays, with its position and style), and so is every shared string that no remaining cell uses, so the values
+ * are not left in `sharedStrings.xml` either. Every other part of the archive is copied as it is, and the sheet's
+ * other cells are not touched, so the workbook reads exactly as before. A workbook with nothing to take out comes
+ * back as it was given, byte for byte.
+ */
+export function workbookColumns(options: Readonly<{ columns: Readonly<Record<string, string>> }>): ContactFilter {
+  const names = Object.keys(options.columns);
+  const scan = (text: string): WorkbookScan => {
+    let files: Record<string, Uint8Array>;
+    try { files = unzipSync(new Uint8Array(Buffer.from(text, "latin1"))); } catch { return fail("WORKBOOK_UNREADABLE"); }
+    const decoder = new TextDecoder("utf-8", { fatal: false });
+    const sharedXml = files["xl/sharedStrings.xml"] ? decoder.decode(files["xl/sharedStrings.xml"]) : "";
+    const strings = [...sharedXml.matchAll(WORKBOOK_STRING)].map((match) => textOfXml(match[0]));
+    const sheets = new Map(Object.keys(files).filter((name) => WORKBOOK_SHEET.test(name)).sort().map((name) => [name, decoder.decode(files[name]!)] as const));
+    const cells: WorkbookCell[] = [], used = new Set<number>();
+    let located = 0;
+    const valueOfCell = (attributes: string, body: string | undefined): string => {
+      if (body === undefined) return "";
+      const type = cellAttribute(attributes, "t");
+      if (type === "s") { const index = Number(body.match(/<v>(\d+)<\/v>/)?.[1]); return strings[index] ?? ""; }
+      return type === "inlineStr" ? textOfXml(body) : body.match(/<v>([\s\S]*?)<\/v>/)?.[1] ?? "";
+    };
+    for (const [sheet, xml] of sheets) {
+      const labels = new Map<string, string>();
+      for (const match of xml.matchAll(WORKBOOK_CELL)) {
+        const reference = cellAttribute(match[1]!, "r");
+        if (reference && rowOf(reference) === 1) labels.set(columnOf(reference), valueOfCell(match[1]!, match[2]).trim());
+      }
+      const targets = new Map([...labels].filter(([, label]) => names.includes(label)).map(([column, label]) => [column, options.columns[label]!] as const));
+      if (targets.size === 0) continue;
+      if (targets.size !== names.length) return fail("WORKBOOK_COLUMN_MISSING");
+      located++;
+      for (const match of xml.matchAll(WORKBOOK_CELL)) {
+        const reference = cellAttribute(match[1]!, "r");
+        const rule = reference ? targets.get(columnOf(reference)) : undefined;
+        if (!reference || rule === undefined || rowOf(reference) < 2) {
+          if (cellAttribute(match[1]!, "t") === "s") used.add(Number(match[2]?.match(/<v>(\d+)<\/v>/)?.[1]));
+          continue;
+        }
+        if (cellAttribute(match[1]!, "t") === "s") used.add(Number(match[2]?.match(/<v>(\d+)<\/v>/)?.[1]));
+        cells.push({ sheet, start: match.index!, end: match.index! + match[0].length, reference, style: cellAttribute(match[1]!, "s"), rule, filled: valueOfCell(match[1]!, match[2]).trim() !== "" });
+      }
+    }
+    if (located === 0) return fail("WORKBOOK_COLUMNS_MISSING");
+    for (const [sheet, xml] of sheets) {
+      if (cells.some((cell) => cell.sheet === sheet)) continue;
+      for (const match of xml.matchAll(WORKBOOK_CELL)) if (cellAttribute(match[1]!, "t") === "s") used.add(Number(match[2]?.match(/<v>(\d+)<\/v>/)?.[1]));
+    }
+    const orphans = strings.flatMap((value, index) => value.trim() !== "" && !used.has(index) ? [index] : []);
+    return { files, sheets, strings, cells, orphans };
+  };
+  const blank = (text: string): string => {
+      const found = scan(text), filled = found.cells.filter((cell) => cell.filled);
+      if (filled.length === 0 && found.orphans.length === 0) return text;
+      const files = { ...found.files }, encoder = new TextEncoder();
+      for (const [sheet, xml] of found.sheets) {
+        let out = "", cursor = 0;
+        for (const cell of found.cells.filter((candidate) => candidate.sheet === sheet && candidate.filled)) {
+          out += `${xml.slice(cursor, cell.start)}<c r="${cell.reference}"${cell.style === undefined ? "" : ` s="${cell.style}"`}/>`;
+          cursor = cell.end;
+        }
+        if (cursor > 0) files[sheet] = encoder.encode(out + xml.slice(cursor));
+      }
+      const sharedXml = files["xl/sharedStrings.xml"] ? new TextDecoder().decode(files["xl/sharedStrings.xml"]) : null;
+      if (sharedXml !== null) {
+        // What the sheets still point at once the blanked cells are gone: every other string with a value is emptied.
+        const remaining = new Set<number>();
+        let references = 0;
+        for (const [name, bytes] of Object.entries(files)) {
+          if (!WORKBOOK_SHEET.test(name)) continue;
+          for (const match of new TextDecoder().decode(bytes).matchAll(WORKBOOK_CELL)) {
+            if (cellAttribute(match[1]!, "t") !== "s") continue;
+            remaining.add(Number(match[2]?.match(/<v>(\d+)<\/v>/)?.[1]));
+            references++;
+          }
+        }
+        let index = 0;
+        files["xl/sharedStrings.xml"] = encoder.encode(sharedXml
+          .replace(WORKBOOK_STRING, (all) => { const own = index++; return found.strings[own]!.trim() !== "" && !remaining.has(own) ? "<si><t></t></si>" : all; })
+          .replace(/(<sst\b[^>]*?\bcount=")\d+(")/, `$1${references}$2`));
+      }
+      return Buffer.from(zipSync(files, { mtime: new Date(2026, 0, 1) })).toString("latin1");
+  };
+  return {
+    blank,
+    leaks(text) {
+      const found = scan(text), leaks: ContactLeak[] = [];
+      for (const cell of found.cells) if (cell.filled) leaks.push({ line: rowOf(cell.reference), rule: cell.rule });
+      for (const index of found.orphans) leaks.push({ line: index + 1, rule: "unused string" });
+      // What the filter would leave: an email or phone number there is in a cell or part it does not blank.
+      const left = scan(blank(text));
+      const xml = Object.entries(left.files).filter(([name]) => name.endsWith(".xml") || name.endsWith(".rels")).map(([, bytes]) => new TextDecoder().decode(bytes)).join("\n");
+      return [...leaks, ...emailLeaks(xml), ...phoneLeaks(xml)];
+    },
+  };
+}
+
+/** Virginia's federal candidate list: each campaign's email, phone and mailing address. The campaign website stays. */
+export const VIRGINIA_FEDERAL_LIST = workbookColumns({
+  columns: { "Campaign Email": "email", "Campaign Phone": "phone", "Campaign Address Line 1": "address", "Campaign Address Line 2": "address", "Campaign City": "address", "Campaign State": "address", "Campaign Zip": "address" },
 });

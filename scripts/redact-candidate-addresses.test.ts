@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { unzipSync, zipSync, strFromU8, strToU8 } from "fflate";
 import { describe, expect, it } from "vitest";
 
 import {
   CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, SOUTH_DAKOTA_LIST,
-  blankedColumns, decodeText, emailLeaks, phoneLeaks,
+  VIRGINIA_FEDERAL_LIST, blankedColumns, decodeText, emailLeaks, listText, phoneLeaks, workbookColumns,
 } from "@/rapid-acquisition/candidate-contacts";
 import { addressLeaks, withoutAddresses } from "@/rapid-acquisition/new-jersey-addresses";
 import { findSourceLockEntry, readSourceLock } from "@/rapid-acquisition/intake/source-lock";
@@ -130,8 +131,8 @@ describe("the filter for delimited lists", () => {
     const nc = "county,street_address,city,state,zip_code,phone,office_phone,business_phone,email,name\nWake,1 Sample Road,Sampleton,NC,27000,555-010-0100,,,a@example.test,Ana Example\n";
     expect(NORTH_CAROLINA_LISTING.blank(nc)).toBe("county,street_address,city,state,zip_code,phone,office_phone,business_phone,email,name\nWake,,,,,,,,,Ana Example\n");
     expect(SOUTH_DAKOTA_LIST.blank("Name,\"Mailing Address\"\nAna Example,\"1 Sample Road, Sampleton SD\"\n")).toBe("Name,\"Mailing Address\"\nAna Example,\"\"\n");
-    const fl = "Name\tAddr1\tAddr2\tCity\tState\tZip\tPhone\tEmail\tParty\nANA\t1 Sample Road\t\tSampleton\tFL\t32000\t555-010-0100\ta@example.test\tDEM\n";
-    expect(FLORIDA_LIST.blank(fl)).toBe("Name\tAddr1\tAddr2\tCity\tState\tZip\tPhone\tEmail\tParty\nANA\t\t\t\t\t\t\t\tDEM\n");
+    const fl = "Name\tVoterID\tAddr1\tAddr2\tCity\tState\tZip\tPhone\tEmail\tParty\nANA\t123456789\t1 Sample Road\t\tSampleton\tFL\t32000\t555-010-0100\ta@example.test\tDEM\n";
+    expect(FLORIDA_LIST.blank(fl)).toBe("Name\tVoterID\tAddr1\tAddr2\tCity\tState\tZip\tPhone\tEmail\tParty\nANA\t\t\t\t\t\t\t\t\tDEM\n");
     expect(FLORIDA_LIST.leaks(fl).length).toBeGreaterThan(0);
   });
 });
@@ -189,6 +190,60 @@ describe("the filters for the web pages, the book and the lookup file", () => {
   });
 });
 
+describe("the filter for workbooks", () => {
+  // A made-up workbook: columns Name, Email, Website, Phone, Street, with shared strings, one of them used twice.
+  const strings = ["Name", "Email", "Website", "Phone", "Street", "Ana Example", "ana@example.test", "https://example.test", "555-010-0100", "1 Sample Road", "Bob Sample", "Sampleton"];
+  const cell = (reference: string, index: number | null, style = 1) => index === null ? `<c r="${reference}" s="${style}"/>` : `<c r="${reference}" s="${style}" t="s"><v>${index}</v></c>`;
+  const sheet = `<?xml version="1.0"?><worksheet><sheetData><row r="1">${["A", "B", "C", "D", "E"].map((column, index) => cell(`${column}1`, index)).join("")}</row>`
+    + `<row r="2">${cell("A2", 5)}${cell("B2", 6)}${cell("C2", 7)}${cell("D2", 8)}${cell("E2", 9)}</row>`
+    + `<row r="3">${cell("A3", 10)}${cell("B3", null)}${cell("C3", 7)}${cell("D3", null)}${cell("E3", 11)}</row></sheetData></worksheet>`;
+  const shared = `<?xml version="1.0"?><sst count="17" uniqueCount="12">${strings.map((value) => `<si><t>${value}</t></si>`).join("")}</sst>`;
+  const build = (xml = sheet) => zipSync({ "xl/worksheets/sheet1.xml": strToU8(xml), "xl/sharedStrings.xml": strToU8(shared), "docProps/core.xml": strToU8("<core/>") }, { mtime: new Date(2026, 0, 1) });
+  const raw = Buffer.from(build()).toString("latin1");
+  const filter = workbookColumns({ columns: { Email: "email", Phone: "phone", Street: "address" } });
+
+  it("is flagged before, by row and kind, and clean after", () => {
+    expect(filter.leaks(raw)).toEqual([{ line: 2, rule: "email" }, { line: 2, rule: "phone" }, { line: 2, rule: "address" }, { line: 3, rule: "address" }]);
+    expect(filter.leaks(filter.blank(raw))).toEqual([]);
+  });
+
+  it("empties those cells and every string only they used, and leaves the other cells, parts and the website as they were", () => {
+    const files = unzipSync(new Uint8Array(Buffer.from(filter.blank(raw), "latin1")));
+    expect(Object.keys(files)).toEqual(["xl/worksheets/sheet1.xml", "xl/sharedStrings.xml", "docProps/core.xml"]);
+    const out = strFromU8(files["xl/worksheets/sheet1.xml"]!);
+    expect(out).toContain(cell("A2", 5)); expect(out).toContain(cell("C2", 7)); expect(out).toContain(cell("A3", 10));
+    expect(out).toContain('<c r="B2" s="1"/>'); expect(out).toContain('<c r="E2" s="1"/>'); expect(out).toContain('<c r="E3" s="1"/>');
+    const words = strFromU8(files["xl/sharedStrings.xml"]!);
+    expect(words).not.toMatch(/ana@|555|Sample Road/);
+    expect(words).toContain("<si><t>https://example.test</t></si>");
+    expect(words).not.toContain("Sampleton");
+    expect(words).toContain("<si><t>Bob Sample</t></si>");
+    expect(words.match(/<si>/g)).toHaveLength(12);
+    expect(words).toContain('count="');
+    expect(strFromU8(files["docProps/core.xml"]!)).toBe("<core/>");
+  });
+
+  it("returns a workbook that is already clean exactly as it was, so a second run changes nothing", () => {
+    const once = filter.blank(raw);
+    expect(filter.blank(once)).toBe(once);
+  });
+
+  it("notices a value in a part or a column it does not blank", () => {
+    const stray = Buffer.from(zipSync({ ...unzipSync(new Uint8Array(Buffer.from(filter.blank(raw), "latin1"))), "docProps/core.xml": strToU8("<core>ana@example.test</core>") })).toString("latin1");
+    expect(filter.leaks(stray).map((leak) => leak.rule)).toEqual(["email"]);
+  });
+
+  it("fails on a workbook without the columns, or that is not a workbook", () => {
+    expect(() => workbookColumns({ columns: { Missing: "email" } }).blank(raw)).toThrow(/CANDIDATE_CONTACTS_/);
+    expect(() => filter.blank("not a zip")).toThrow(/CANDIDATE_CONTACTS_/);
+    expect(listText(Buffer.from([0x50, 0x4b, 0xff]), true).text).toBe("PK\u00ff");
+  });
+
+  it("is set for Virginia's list with its own header labels", () => {
+    expect(() => VIRGINIA_FEDERAL_LIST.blank(raw)).toThrow(/CANDIDATE_CONTACTS_/);
+  });
+});
+
 describe("the other retained candidate lists", () => {
   const root = process.cwd();
   const lock = readSourceLock(root);
@@ -198,7 +253,7 @@ describe("the other retained candidate lists", () => {
     expect(redactCandidateContacts(root, true).problems).toEqual([]);
     for (const list of CONTACT_LISTS) {
       const entry = findSourceLockEntry(lock, copyId(list.id))!;
-      const text = decodeText(readFileSync(join(root, entry.retainedPath!))).text;
+      const text = listText(readFileSync(join(root, entry.retainedPath!)), filteredSources().find((source) => source.id === list.id)?.binary).text;
       expect(list.filter.leaks(text), list.id).toEqual([]);
       expect(list.filter.blank(text) === text, `${list.id} is already clean`).toBe(true);
     }

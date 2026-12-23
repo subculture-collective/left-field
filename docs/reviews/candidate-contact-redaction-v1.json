@@ -54,18 +54,19 @@
       "sourceSha256": "8a14f7c787bae1e913e69161b60ea790adef9adcaa5bfbebb338f2985ed0d123",
       "copyId": "fl-2026-general-candidate-list-txt-without-addresses",
       "copyPath": "data/source/rapid/state-primary/fl/2026-general-candidate-list-without-addresses.txt",
-      "copyByteSize": 170135,
-      "copySha256": "1eba43b3dc8b82557fb82ded7496a61842f32b2ee7184348cdee60d880298ee4",
+      "copyByteSize": 165449,
+      "copySha256": "51548dcab68db97920d63b292dd9856d8df5db0a1d46d64690f07734323d4e73",
       "before": {
         "byteSize": 235475,
         "sha256": "8a14f7c787bae1e913e69161b60ea790adef9adcaa5bfbebb338f2985ed0d123"
       },
       "removed": {
-        "records": 1095,
+        "records": 1145,
         "values": {
           "address": 4359,
           "email": 616,
-          "phone": 802
+          "phone": 802,
+          "voter id": 1145
         }
       }
     },
@@ -218,6 +219,29 @@
         "records": 878,
         "values": {
           "address": 878
+        }
+      }
+    },
+    {
+      "sourceId": "va-2026-general-federal-candidate-list-xlsx",
+      "sourceUrl": "https://www.elections.virginia.gov/media/castyourballot/candidatelist/2026/2026-November-Federal-Offices-Candidate-List-(rev-10-6-2026).xlsx",
+      "sourceKind": "file",
+      "sourceByteSize": 14294,
+      "sourceSha256": "e5a0ee87a35961198e5b501c4211474b07b025c8d8f8ef99d42f5476c3f60f68",
+      "copyId": "va-2026-general-federal-candidate-list-xlsx-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/va/2026-general-federal-candidate-list-without-addresses.xlsx",
+      "copyByteSize": 10208,
+      "copySha256": "fb4ee330c6b2b9b4e711a801b1b7468a1aec6dc90bb18424a72d8aa1b4627dac",
+      "before": {
+        "byteSize": 14294,
+        "sha256": "e5a0ee87a35961198e5b501c4211474b07b025c8d8f8ef99d42f5476c3f60f68"
+      },
+      "removed": {
+        "records": 38,
+        "values": {
+          "address": 152,
+          "email": 38,
+          "phone": 36
         }
       }
     }
