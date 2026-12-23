@@ -208,7 +208,9 @@
     "rapid:check-state-primary": "tsx scripts/rapid/check-state-primary.ts",
     "rapid:check-state-general": "tsx scripts/rapid/check-state-general.ts",
     "rapid:freeze-pre-election": "tsx scripts/rapid/freeze-pre-election-snapshot.ts",
-    "report:unreached": "tsx scripts/report-unreached-modules.ts"
+    "report:unreached": "tsx scripts/report-unreached-modules.ts",
+    "acquire:member-records": "tsx scripts/rapid/acquire-member-records.ts",
+    "generate:member-records": "tsx scripts/rapid/generate-member-records.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1017.0",
