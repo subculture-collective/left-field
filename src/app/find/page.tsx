@@ -52,7 +52,7 @@ export default async function FindSeat({ searchParams }: Props) {
             <h2 id="place-title"><label htmlFor="place">{chosen.length ? "Add another place" : "Start from your area"}</label></h2>
             {[...new URLSearchParams(search)].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
             <span><input id="place" name="place" defaultValue={place} placeholder="County, city or town" autoComplete="off" disabled={chosen.length >= MOST_REGIONS} /><button className="button">{chosen.length ? "Add it" : "Show its seats"}</button></span>
-            <small>{chosen.length >= MOST_REGIONS ? `${MOST_REGIONS} places is the most one list can hold.` : "Every seat its residents vote for, from the legislature to Congress. Add places to cover a chapter’s whole territory."}</small>
+            <small>{chosen.length >= MOST_REGIONS ? `${MOST_REGIONS} places is the most one list can hold.` : <>Every seat its residents vote for, from the legislature to Congress. Add places to cover a chapter’s whole territory, or <Link prefetch={false} href={query.state ? `/states/${query.state}` : "/states"}>read the whole state</Link>.</>}</small>
           </form>
           {place && (choices.length > 0
             ? <div role="status"><p>Which “{place}”?</p><ul className="seat-search-found">{choices.map((area) => <li key={area.code}><Link prefetch={false} href={`/find${withRegions([...regions, area.code])}`}><strong>{areaLabel(area)}</strong> <span>{fmtCount(area.people)} people</span></Link></li>)}</ul></div>

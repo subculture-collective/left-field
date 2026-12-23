@@ -6,10 +6,11 @@ import { Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata("/tools", "Tools", "From an idea to a filed candidate: find a seat, read its votes, compare it with others, count the votes needed, plan a poll, write the brief and know the filing day.");
+export const metadata: Metadata = pageMetadata("/tools", "Tools", "From an idea to a filed candidate: read a state, find a seat, read its votes, compare it with others, count the votes needed, plan a poll, write the brief and know the filing day.");
 
 /** In the order a campaign meets them, which is why they are numbered. */
 const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; gives: readonly string[]; isPrivate?: true }>[] = [
+  { href: "/states", title: "Read your state", what: "One page for each state: every office and who holds it, how contested its primaries are, when to file, how it voted on the issues and where its records are.", gives: ["The seats to look at first", "Who may get the voter list, and for what"] },
   { href: "/find", title: "Find a seat", what: "Start from your county, city or town, or search every seat in Congress, the governorships and the state legislatures by how the holder won, how the district voted and who lives there.", gives: ["Every seat your area votes for", "Holders who won a primary with under 60%", "Seats nobody contested", "Any list as a spreadsheet"] },
   { href: "/issues", title: "See what its voters decided", what: "Ballot questions on wages, housing, health care and abortion, counted in each district beside the vote for president.", gives: ["Issues that ran ahead of the party", "Republican seats where the left’s side won"] },
   { href: "/compare", title: "Choose between seats", what: "Put up to four seats side by side: how each was won, what it takes to win, how it voted on the issues, who lives there and when filing closes.", gives: ["Where the seats differ most", "A page you can send or print"] },
@@ -26,7 +27,7 @@ export default function Tools() {
         <header className="tool-hero">
           <p className="eyebrow">TOOLS</p>
           <h1>From a seat to a campaign</h1>
-          <p className="lede">Seven free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+          <p className="lede">Eight free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
         </header>
         <ol className="tool-steps">
           {STEPS.map((step) => (

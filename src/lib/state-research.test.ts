@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { SENATE_STATE_CODES } from "@/rapid-acquisition/us-states";
 
-import { NO_PARTY_REGISTRATION_STATES, STATE_RESEARCH, STATE_RESEARCH_CHECKED_ON, stateResearchFor, type StateResearch, type VoterListBuyer } from "./state-research";
+import { NO_PARTY_REGISTRATION_STATES, STATE_RESEARCH, STATE_RESEARCH_CHECKED_ON, stateResearchFor, voterListFacts, type StateResearch, type VoterListBuyer } from "./state-research";
 
 const BUYERS: readonly VoterListBuyer[] = ["anyone", "voters_or_residents_of_state", "candidates_parties_and_listed_groups", "restricted_other"];
 /** The states whose pages say they have no party registration; the list must match the data both ways. */
@@ -122,5 +122,23 @@ describe("STATE_RESEARCH", () => {
     expect(stateResearchFor("AR")?.voterList.cost).toBe("Free");
     expect(stateResearchFor("IL")?.voterList.whoMayGet?.kind).toBe("candidates_parties_and_listed_groups");
     expect(stateResearchFor("VA")?.voterList.whoMayGet?.kind).toBe("candidates_parties_and_listed_groups");
+  });
+});
+
+describe("voterListFacts", () => {
+  const facts = (code: string) => voterListFacts(stateResearchFor(code)!.voterList);
+
+  it("keeps what was read on a state page apart from what was only read about", () => {
+    expect(facts("CO").unconfirmed).toEqual([]);
+    expect(facts("CO").confirmed.map(({ label }) => label)).toEqual(["Who may get it", "What it may be used for", "What it costs", "What is on it"]);
+    expect(facts("MT").confirmed.map(({ label }) => label)).toContain("What it may be used for");
+    expect(facts("MT").unconfirmed.map(({ label }) => label)).toEqual(["What it costs"]);
+    for (const { voterList } of STATE_RESEARCH.filter((row) => row.voterList.confidence === "secondary")) expect(voterListFacts(voterList).confirmed).toEqual([]);
+  });
+
+  it("says what the list shows only where that is known", () => {
+    expect(facts("CO").confirmed[3]!.text).toBe("It shows each voter’s party, past elections voted in and phone number.");
+    expect(facts("DE").confirmed[3]!.text).toBe("It shows each voter’s party and past elections voted in. It leaves out phone number.");
+    expect(facts("RI")).toEqual({ confirmed: [], unconfirmed: [] });
   });
 });

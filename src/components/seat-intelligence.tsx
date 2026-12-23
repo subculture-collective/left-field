@@ -14,6 +14,7 @@ import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles, type ShareKey } from "@/rapid-acquisition/district-profiles";
 import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF, memberRecordFor, type MemberRecordRow } from "@/rapid-acquisition/member-records";
+import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 /** What a campaign needs to know about a seat beyond its score: votes, issues, people, the member's record and seats like it. */
 const percent = (value: number): string => `${value.toFixed(1)}%`;
@@ -173,6 +174,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <h2 id="places-title">Where they live</h2>
         <DistrictPlaces seat={seat} />
         {!statewide && districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} /></>}
+        <p><Link prefetch={false} href={`/states/${seat.stateCode}`}>{US_STATE_NAMES[seat.stateCode]} as a whole: its offices, filing dates and voter list</Link></p>
       </section>
 
       {record && (

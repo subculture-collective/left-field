@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { areaLabel, areaName, coversState, districtCode, MOST_REGIONS, onlyArea, placesOf, regionCodes, regionLabel, searchAreas, seatsInRegion, seatsSharingVoters } from "./district-areas";
+import { areaLabel, areaName, coversState, districtCode, largestPlaces, MOST_REGIONS, onlyArea, placesOf, regionCodes, regionLabel, searchAreas, seatsInRegion, seatsSharingVoters } from "./district-areas";
 import { seatFacts, type SeatFacts } from "./seat-facts";
 
 const all = seatFacts();
@@ -75,6 +75,19 @@ describe("seats in a region", () => {
     expect(back.share.people).toBe(shared[0]!.share.people);
     expect(seatsSharingVoters(all.find(({ chamber }) => chamber === "governor")!)).toEqual([]);
   });
+});
+
+describe("a state's largest places", () => {
+  it("orders them by people and counts the seats their residents vote for", () => {
+    const [first, second] = largestPlaces("NY", "community", 2), counties = largestPlaces("NY", "county", 100);
+    expect(areaName(first!.area)).toBe("New York");
+    expect(first!.ofState).toBeGreaterThan(40);
+    expect(first!.seats).toBe(seatsInRegion([first!.area.code]).size - seatFacts().filter((seat) => seat.stateCode === "NY" && coversState(seat)).length);
+    expect(second!.area.people).toBeLessThan(first!.area.people);
+    expect(counties).toHaveLength(62);
+    expect(counties.reduce((sum, { ofState }) => sum + ofState, 0)).toBeCloseTo(100, 5);
+  });
+  it("has none for a state it does not know", () => { expect(largestPlaces("ZZ", "county", 5)).toEqual([]); });
 });
 
 describe("names of places", () => {

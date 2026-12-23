@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -30,6 +30,19 @@ test("finds seats, keeps the choices in the address and downloads the same list"
   const lines = (await readFile(await download.path(), "utf8")).trim().split(/\r?\n/);
   expect(lines[0]).toContain("seat_id");
   expect(lines).toHaveLength(count + 1);
+});
+
+test("a state's counts open the seats behind them", async ({ page }) => {
+  await navigate(page, "/states");
+  await page.getByRole("rowheader", { name: "New York", exact: true }).getByRole("link").click();
+  await expect(page).toHaveURL(/\/states\/NY$/);
+  const row = page.getByRole("region", { name: "Seats by office" }).getByRole("row", { name: /State House/ }), link = row.getByRole("link").nth(3);
+  const count = Number((await link.innerText()).replace(/\D/g, ""));
+  await link.click();
+  await expect(page).toHaveURL(/state=NY&chamber=state_house&party=D&primary=contested/);
+  await expect(page.locator(".finder-count h2")).toHaveText(new RegExp(`^${count} `));
+  await navigate(page, "/states/ny");
+  await expect(page).toHaveURL(/\/states\/NY$/);
 });
 
 test("a county, city or town leads to the seats its residents vote for", async ({ page }) => {

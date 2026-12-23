@@ -71,6 +71,18 @@ export function placesOf(seat: SeatFacts): DistrictPlaces | null {
   return { people: total, counties: shares(counties), communities: shares(communities), elsewhere: communities.get("") ?? 0 };
 }
 
+/** A district that holds under 1% of the region, and has under 1% of its own people there, only touches it. */
+const belongs = (inside: number, region: number, district: number): boolean => (inside / region) * 100 >= 1 || (inside / district) * 100 >= 1;
+export interface LargestPlace { readonly area: Area; readonly ofState: number; /** Seats its residents vote for, statewide ones not counted. */ readonly seats: number }
+/** A state's counties, or its cities and towns, with the most people first. */
+export function largestPlaces(stateCode: string, kind: "county" | "community", limit: number): LargestPlace[] {
+  const { areas, parts, people: everyone, statePeople } = model(), total = statePeople.get(stateCode) ?? 0;
+  const found = [...areas.values()].filter((area) => area.stateCode === stateCode && (area.kind === "county") === (kind === "county")).sort((left, right) => right.people - left.people || left.name.localeCompare(right.name)).slice(0, limit);
+  const districts = new Map(found.map(({ code }) => [code, new Map<string, number>()]));
+  for (const part of parts) { const inside = districts.get(kind === "county" ? part.county : part.community); if (inside) for (const code of [part.house, part.senate, part.lowerHouse]) if (code) inside.set(code, (inside.get(code) ?? 0) + part.people); }
+  return found.map((area) => ({ area, ofState: (area.people / total) * 100, seats: [...districts.get(area.code)!].filter(([code, people]) => belongs(people, area.people, everyone.get(code)!)).reduce((sum, [code]) => sum + (seatsByCode().get(code)?.length ?? 0), 0) }));
+}
+
 export interface RegionShare { readonly people: number; /** Percent of the region's people who live in the seat's district. */ readonly ofRegion: number; /** Percent of the district's people who live in the region. */ readonly ofDistrict: number }
 export const MOST_REGIONS = 12;
 const REGION = /^(?:C\d{5}|P\d{7}|T\d{10}|[HUL]\d{2}[0-9A-Z]{2,3})$/;
@@ -81,8 +93,6 @@ export function regionLabel(code: string): string {
   return area ? areaLabel(area) : seatsByCode().get(code)?.[0]?.label.replace(/ \(Seat \w+\)$/, "") ?? code;
 }
 
-/** A district that holds under 1% of the region, and has under 1% of its own people there, only touches it. */
-const TOUCHES = 1;
 let latest: Readonly<{ key: string; seats: ReadonlyMap<string, RegionShare> }> | undefined;
 /** One page asks for the same region several times, so the last answer is kept. */
 export function seatsInRegion(wanted: readonly string[]): ReadonlyMap<string, RegionShare> {
@@ -100,8 +110,9 @@ function countRegion(wanted: readonly string[]): ReadonlyMap<string, RegionShare
   }
   if (region === 0) return out;
   for (const [code, count] of inside) {
+    if (!belongs(count, region, people.get(code)!)) continue;
     const share = { people: count, ofRegion: (count / region) * 100, ofDistrict: (count / people.get(code)!) * 100 };
-    if (share.ofRegion >= TOUCHES || share.ofDistrict >= TOUCHES) for (const seat of seatsByCode().get(code) ?? []) out.set(seat.id, share);
+    for (const seat of seatsByCode().get(code) ?? []) out.set(seat.id, share);
   }
   for (const seat of seatFacts()) if (states.has(seat.stateCode) && coversState(seat)) out.set(seat.id, { people: states.get(seat.stateCode)!, ofRegion: (states.get(seat.stateCode)! / region) * 100, ofDistrict: (states.get(seat.stateCode)! / statePeople.get(seat.stateCode)!) * 100 });
   return out;

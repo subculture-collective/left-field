@@ -168,6 +168,9 @@ export function Shell({
           <Link prefetch={false} href="/">
             Priority index
           </Link>
+          <Link prefetch={false} href="/states">
+            States
+          </Link>
           <Link prefetch={false} href="/methodology">
             Method
           </Link>

@@ -8,7 +8,7 @@ import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
  *
  * Every field the state's own pages did not confirm is null, and `gaps` says why.
  * "official" means the rules were read on a state page or in the statute; "secondary"
- * means at least part of them rests on a search summary or another site, and the gaps
+ * means at least part of them rests on a search engine's summary or another site, and the gaps
  * name which part.
  */
 export const STATE_RESEARCH_CHECKED_ON = "2026-12-23";
@@ -51,7 +51,11 @@ export interface StateResearch {
   readonly sources: readonly string[];
 }
 
-/** States with no party registration, so the list shows no party. The test pins this list. */
+/**
+ * States whose own pages, or the federal registration form, say the list shows no party.
+ * It is not every state without party registration: where nothing we read says what the
+ * list shows, `partyOnList` is null and `partyNote` says how voters choose a party.
+ */
 export const NO_PARTY_REGISTRATION_STATES: readonly string[] = ["AL", "GA", "MN", "MS", "MT", "ND", "SC", "VT"];
 
 const CHECKED_ON = STATE_RESEARCH_CHECKED_ON;
@@ -132,7 +136,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.azleg.gov/ars/16/00168.htm", authority: "A.R.S. § 16-168",
       confidence: "official",
     },
-    gaps: ["The statute covers precinct lists and the officers who prepare them. The Secretary of State's own request page refused automated reading, so the statewide request form was not read.", "The campaign finance and financial disclosure pages refused automated reading from a script or were not opened; their addresses come from the state's own site and a search of it."],
+    gaps: ["The statute covers precinct lists and the officers who prepare them. The Secretary of State's own request page refused automated reading, so the statewide request form was not read."],
     sources: ["https://www.azleg.gov/bills/", "https://www.azleg.gov/ars/16/00168.htm", "https://seethemoney.az.gov/"],
   },
   CA: {
@@ -150,7 +154,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://elections.cdn.sos.ca.gov/pdfs/voter-file-application.pdf", authority: "Cal. Elec. Code §§ 2188 and 2194; Cal. Gov. Code § 7924.000",
       confidence: "official",
     },
-    gaps: ["The state's application does not say whether phone numbers are on the file.", "The legislature's bill search refused automated reading; its address is the one the legislature publishes."],
+    gaps: ["The state's application does not say whether phone numbers are on the file."],
     sources: ["https://powersearch.sos.ca.gov/", "https://form700.fppc.ca.gov/", "https://elections.cdn.sos.ca.gov/pdfs/voter-file-application.pdf"],
   },
   CO: {
@@ -211,7 +215,7 @@ const STATE_RESEARCH_BY_CODE = build({
     stateCode: "FL",
     campaignFinance: { agency: "Florida Division of Elections, campaign finance database", url: "https://dos.elections.myflorida.com/campaign-finance/contributions/" },
     bills: "https://www.flsenate.gov/Session/Bills",
-    ethics: { agency: "Florida Commission on Ethics, Form 6 public search", url: "https://disclosure.floridaethics.gov/" },
+    ethics: { agency: "Florida Commission on Ethics, Form 6 public search", url: "https://disclosure.floridaethics.gov/PublicSearch/Filings" },
     voterList: {
       whoMayGet: null,
       uses: null,
@@ -240,7 +244,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://sos.ga.gov/page/order-voter-registration-lists-and-files", authority: "O.C.G.A. § 21-2-225",
       confidence: "secondary",
     },
-    gaps: ["The Secretary of State's order page refused automated reading. The price, the commercial-use ban and the missing phone numbers come from a search summary of that page, not from a page we read.", "The federal voter registration form says Georgians need not register with a party; no state page was read on this.", "Who may buy the list was not found."],
+    gaps: ["The Secretary of State's order page refused automated reading. The price, the commercial-use ban and the missing phone numbers come from a search engine's summary of that page, not from a page we read.", "The federal voter registration form says Georgians need not register with a party; no state page was read on this.", "Who may buy the list was not found."],
     sources: ["https://media.ethics.ga.gov/search/Campaign/Campaign_Name.aspx", "https://www.legis.ga.gov/legislation/all", "https://www.eac.gov/sites/default/files/eac_assets/1/6/Federal_Voter_Registration_ENG.pdf"],
   },
   HI: {
@@ -348,7 +352,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.ksrevisor.gov/statutes/chapters/ch25/025_023_0020.html", authority: "K.S.A. 25-2320",
       confidence: "official",
     },
-    gaps: ["The statute covers requests to county election officers. The Secretary of State's statewide list page refused automated reading.", "The commission was renamed the Kansas Public Disclosure Commission; its older address failed our certificate check."],
+    gaps: ["The statute covers requests to county election officers. The Secretary of State's statewide list page refused automated reading.", "The commission was renamed the Kansas Public Disclosure Commission."],
     sources: ["https://www.kslegislature.gov/b2025_26/measures/", "https://www.ksrevisor.gov/statutes/chapters/ch25/025_023_0020.html"],
   },
   KY: {
@@ -384,7 +388,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://legis.la.gov/legis/Law.aspx?d=81501", authority: "La. R.S. 18:175(C)",
       confidence: "official",
     },
-    gaps: ["The Secretary of State's price sheet and purchase page did not load for our reader, so the price, fields and any use limits were not read.", "A search summary of the Secretary of State's sheet gave one cent a name for text lists plus a $5 order fee; that was not read directly."],
+    gaps: ["The Secretary of State's price sheet and purchase page did not load for our reader, so the price, fields and any use limits were not read.", "A search engine's summary of the Secretary of State's sheet gave one cent a name for text lists plus a $5 order fee; that was not read directly."],
     sources: ["https://ethics.la.gov/CampaignFinanceSearch/", "https://legis.la.gov/legis/BillSearch.aspx", "https://legis.la.gov/legis/Law.aspx?d=81501"],
   },
   MA: {
@@ -402,7 +406,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.sec.state.ma.us/divisions/elections/voting-information/access-to-voter-information.htm", authority: "M.G.L. c. 51, § 47C",
       confidence: "secondary",
     },
-    gaps: ["The Secretary's access page and the statute page did not load as text, so the rules come from a search summary of them, not a page we read.", "The state's fee for the statewide file, its permitted uses and its fields were not found."],
+    gaps: ["The Secretary's access page and the statute page did not load as text, so the rules come from a search engine's summary of them, not a page we read.", "The state's fee for the statewide file, its permitted uses and its fields were not found."],
     sources: ["https://www.ocpf.us/Reports/SearchItems", "https://malegislature.gov/Bills/Search"],
   },
   MD: {
@@ -472,7 +476,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.sos.mn.gov/election-administration-campaigns/campaigning/registered-voter-list-requests/", authority: "Minn. Stat. § 201.091, subd. 4",
       confidence: "secondary",
     },
-    gaps: ["The Secretary of State's request page blocked automated reading, so the buyer rule comes from a search summary of it, and the price and form were not read.", "The statute says the public information list holds name, address, year of birth, voting history and phone number if the voter gave one.", "The ethics search was not found; legislators' economic interest statements were not confirmed online."],
+    gaps: ["The Secretary of State's request page blocked automated reading, so the buyer rule comes from a search engine's summary of it, and the price and form were not read.", "The statute says the public information list holds name, address, year of birth, voting history and phone number if the voter gave one.", "The ethics search was not found; legislators' economic interest statements were not confirmed online."],
     sources: ["https://www.revisor.mn.gov/statutes/cite/201.091", "https://www.revisor.mn.gov/bills/", "https://cfb.mn.gov/reports-and-data/viewers/"],
   },
   MO: {
@@ -483,13 +487,13 @@ const STATE_RESEARCH_BY_CODE = build({
     voterList: {
       whoMayGet: { kind: "candidates_parties_and_listed_groups", text: "The 2022 statute text says that in even-numbered years election authorities supply the voter list to candidates and party committees on request; other users are not named." },
       uses: "A county form says the data may not be used for commercial purposes; the statute text we saw states no other use limits.",
-      partyOnList: null, partyNote: "Missouri voters do not register by party.",
+      partyOnList: null, partyNote: "Since 2023 a Missouri voter may name a party when registering.",
       voteHistory: null, phone: null,
       cost: "A charge set under Missouri's open records law; a county form quotes $15 for a USB copy",
       url: "https://revisor.mo.gov/main/OneSection.aspx?section=115.157", authority: "RSMo § 115.157",
       confidence: "secondary",
     },
-    gaps: ["The statute page did not load as text, so the buyer rule comes from a search summary, and we did not find a state price for a statewide list.", "Whether the Secretary of State or each election authority sells the statewide list was not confirmed.", "The fields on the list, including vote history, party and phone, were not confirmed."],
+    gaps: ["The statute page did not load as text, so the buyer rule comes from a search engine's summary, and we did not find a state price for a statewide list.", "Whether the Secretary of State or each election authority sells the statewide list was not confirmed.", "The fields on the list, including vote history, party and phone, were not confirmed."],
     sources: ["https://mec.mo.gov/MEC/PFD/PFD_Search.aspx"],
   },
   MS: {
@@ -498,7 +502,7 @@ const STATE_RESEARCH_BY_CODE = build({
     bills: "https://billstatus.ls.state.ms.us/",
     ethics: { agency: "Mississippi Ethics Commission", url: null, reason: "No public search of statements of economic interest was confirmed." },
     voterList: {
-      whoMayGet: { kind: "anyone", text: "A search summary of the Secretary of State's rules says any person may request a redacted statewide file as a public record." },
+      whoMayGet: { kind: "anyone", text: "A search engine's summary of the Secretary of State's rules says any person may request a redacted statewide file as a public record." },
       uses: "The summary says the data may not be used to send solicitations for money, services or anything of value; campaign and survey use are not named.",
       partyOnList: false, partyNote: "The federal registration form instructions say Mississippi does not have party registration.",
       voteHistory: true,
@@ -507,12 +511,12 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.sos.ms.gov/content/documents/pol_res/PRR%20Form.pdf", authority: "Miss. Code Ann. § 23-15-165",
       confidence: "secondary",
     },
-    gaps: ["The statute and fee rule did not load as text, so the buyer rule, the use limit and the price come from a search summary, not a page we read.", "The state's weekly file program exists, but its page did not load, so who may join it is not confirmed.", "Whether phone numbers are on the file was not found."],
+    gaps: ["The statute and fee rule did not load as text, so the buyer rule, the use limit and the price come from a search engine's summary, not a page we read.", "The state's weekly file program exists, but its page did not load, so who may join it is not confirmed.", "Whether phone numbers are on the file was not found."],
     sources: ["https://billstatus.ls.state.ms.us/"],
   },
   MT: {
     stateCode: "MT",
-    campaignFinance: { agency: "Montana Commissioner of Political Practices", url: "https://politicalpractices.mt.gov/" },
+    campaignFinance: { agency: "Montana Commissioner of Political Practices", url: "https://cers-ext.mt.gov/CampaignTracker/public/search" },
     bills: "https://bills.legmt.gov/",
     ethics: { agency: "Montana Commissioner of Political Practices", url: null, reason: "No public search of legislators' financial disclosures was confirmed." },
     voterList: {
@@ -524,7 +528,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://mca.legmt.gov/bills/mca/title_0130/chapter_0020/part_0010/section_0220/0130-0020-0010-0220.html", authority: "Mont. Code Ann. § 13-2-122",
       confidence: "official",
     },
-    gaps: ["The Secretary of State's page blocked automated reading, so the $1,000 and $5,000 prices come from a search summary of it.", "The fields on the extract, including vote history and phone, were not confirmed.", "The campaign finance address did not resolve from our check; see the report."],
+    gaps: ["The Secretary of State's page blocked automated reading, so the $1,000 and $5,000 prices come from a search engine's summary of it.", "The fields on the extract, including vote history and phone, were not confirmed."],
     sources: ["https://mca.legmt.gov/bills/mca/title_0130/chapter_0020/part_0010/section_0220/0130-0020-0010-0220.html", "https://bills.legmt.gov/"],
   },
   NC: {
@@ -542,7 +546,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.ncsbe.gov/results-data/voter-registration-data", authority: null,
       confidence: "official",
     },
-    gaps: ["The State Board's page states no limits on use, so permitted and forbidden uses are not stated there.", "Vote history is a separate downloadable file that links to the registration file; it is not part of the registration file.", "The page leaves out birth date, Social Security number and driver's license number; it does not say whether phone numbers are in the file.", "The ethics search was not found, and the bill search address answered 404 in our check."],
+    gaps: ["The State Board's page states no limits on use, so permitted and forbidden uses are not stated there.", "Vote history is a separate downloadable file that links to the registration file; it is not part of the registration file.", "The page leaves out birth date, Social Security number and driver's license number; it does not say whether phone numbers are in the file.", "The ethics search was not found."],
     sources: ["https://www.ncsbe.gov/results-data/voter-registration-data", "https://cf.ncsbe.gov/CFOrgLkup/"],
   },
   ND: {
@@ -551,7 +555,7 @@ const STATE_RESEARCH_BY_CODE = build({
     bills: "https://ndlegis.gov/assembly",
     ethics: { agency: "North Dakota Secretary of State", url: null, reason: "No public search of legislators' financial disclosures was confirmed." },
     voterList: {
-      whoMayGet: { kind: "candidates_parties_and_listed_groups", text: "A 2026 compliance guide, read through a search summary, says the central voter file lists go to candidates, political parties and political committees; a 2025 bill to open them to any person was not confirmed as law." },
+      whoMayGet: { kind: "candidates_parties_and_listed_groups", text: "A 2026 compliance guide, read through a search engine's summary, says the central voter file lists go to candidates, political parties and political committees; a 2025 bill to open them to any person was not confirmed as law." },
       uses: "Recipients may not sell the list or use it for a purpose unrelated to elections, per the same summary.",
       partyOnList: false, partyNote: "North Dakota has no voter registration at all, so the central voter file carries no party.",
       voteHistory: null, phone: null,
@@ -559,7 +563,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://ndlegis.gov/cencode/t16-1c02.html", authority: "N.D.C.C. § 16.1-02-15",
       confidence: "secondary",
     },
-    gaps: ["The statute page did not load the section text, so the buyer rule and the use limit come from a search summary.", "The price was not confirmed: sources say $40 per county in a campaign manual and a $50 processing fee in older bill text.", "Whether the 2025 bill (HB 1616) that would open the lists to anyone passed was not confirmed.", "Vote history and phone fields were not confirmed."],
+    gaps: ["The statute page did not load the section text, so the buyer rule and the use limit come from a search engine's summary.", "The price was not confirmed: sources say $40 per county in a campaign manual and a $50 processing fee in older bill text.", "Whether the 2025 bill (HB 1616) that would open the lists to anyone passed was not confirmed.", "Vote history and phone fields were not confirmed."],
     sources: ["https://ndlegis.gov/cencode/t16-1c02.html", "https://cf.sos.nd.gov/search/", "https://ndlegis.gov/assembly"],
   },
   NE: {
@@ -577,7 +581,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://sos.nebraska.gov/sites/default/files/doc/elections/voter-file-affidavit.pdf", authority: "Neb. Rev. Stat. § 32-330",
       confidence: "official",
     },
-    gaps: ["The $500 price comes from a search summary of the Secretary of State's page, not a page we read.", "The Secretary of State's form is dated by the state; whether an affidavit is renewed each year comes from the same summary.", "The campaign finance address answered 404 in our check and needs replacing; the ethics search was not found."],
+    gaps: ["The $500 price comes from a search engine's summary of the Secretary of State's page, not a page we read.", "The Secretary of State's form is dated by the state; whether an affidavit is renewed each year comes from the same summary.", "The ethics search was not found."],
     sources: ["https://nebraskalegislature.gov/laws/statutes.php?statute=32-330", "https://sos.nebraska.gov/sites/default/files/doc/elections/voter-file-affidavit.pdf", "https://nebraskalegislature.gov/bills/"],
   },
   NH: {
@@ -621,7 +625,7 @@ const STATE_RESEARCH_BY_CODE = build({
     ethics: { agency: "New Mexico Secretary of State", url: null, reason: "No public search of legislators' financial disclosure statements was confirmed." },
     voterList: {
       whoMayGet: { kind: "anyone", text: "The Secretary of State says voter data may be purchased, and every buyer signs an authorization form." },
-      uses: "A search summary of the authorization form says buyers swear not to use the data for commercial or unlawful purposes; campaign and survey use are not named on the state page.",
+      uses: "A search engine's summary of the authorization form says buyers swear not to use the data for commercial or unlawful purposes; campaign and survey use are not named on the state page.",
       partyOnList: true,
       voteHistory: true,
       phone: true, 
@@ -629,7 +633,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.sos.nm.gov/voting-and-elections/data-and-maps/", authority: "NMSA § 1-4-5.5; 1.10.35.10 NMAC",
       confidence: "official",
     },
-    gaps: ["Phone numbers are on the file only with the voter's consent.", "The authorization form was not read; its use limit comes from a search summary.", "The ethics search was not found."],
+    gaps: ["Phone numbers are on the file only with the voter's consent.", "The authorization form was not read; its use limit comes from a search engine's summary.", "The ethics search was not found."],
     sources: ["https://www.sos.nm.gov/voting-and-elections/data-and-maps/", "https://www.cfis.state.nm.us/", "https://www.nmlegis.gov/Legislation/Legislation_List"],
   },
   NV: {
@@ -639,13 +643,13 @@ const STATE_RESEARCH_BY_CODE = build({
     ethics: { agency: "Nevada Secretary of State", url: null, reason: "No public search of legislators' financial disclosures was confirmed." },
     voterList: {
       whoMayGet: null,
-      uses: "A search summary of the Secretary of State's request form says the requester may not use the data for purposes unrelated to an election or sell it; surveys are not named.",
+      uses: "A search engine's summary of the Secretary of State's request form says the requester may not use the data for purposes unrelated to an election or sell it; surveys are not named.",
       partyOnList: true,
       voteHistory: null, phone: null, cost: null,
       url: "https://www.leg.state.nv.us/NRS/NRS-293.html", authority: "NRS 293.440",
       confidence: "secondary",
     },
-    gaps: ["Pages from the Secretary of State and the statute did not load as text, so the use limit comes from a search summary and the statute's current buyer rule, price and fields were not read.", "The state's request form was last revised in 2018 per the same summary.", "The statewide price, vote history and phone fields were not confirmed.", "The statute address is the legislature's chapter page and was not read for this entry."],
+    gaps: ["Pages from the Secretary of State and the statute did not load as text, so the use limit comes from a search engine's summary and the statute's current buyer rule, price and fields were not read.", "The state's request form was last revised in 2018 per the same summary.", "The statewide price, vote history and phone fields were not confirmed.", "The statute address is the legislature's chapter page and was not read for this entry."],
     sources: ["https://www.nvsos.gov/SOSCandidateServices/AnonymousAccess/CEFDSearchUU/Search.aspx", "https://www.leg.state.nv.us/App/NELIS/REL/83rd2025/"],
   },
   NY: {
@@ -661,7 +665,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://elections.ny.gov/node/86", authority: "N.Y. Election Law § 3-103(5)",
       confidence: "secondary",
     },
-    gaps: ["No page on this list was read; the rules above come from search summaries of the Board's pages and statute.", "The state's price for the statewide file was not found; a third-party summary lists only a 25 cent per paper page rate.", "Whether the Board sells the statewide file to campaigns, and which fields it holds, were not confirmed.", "The bill search address blocked our check with a 403."],
+    gaps: ["No page on this list was read; the rules above come from search engine summaries of the Board's pages and statute.", "The state's price for the statewide file was not found; a third-party summary lists only a 25 cent per paper page rate.", "Whether the Board sells the statewide file to campaigns, and which fields it holds, were not confirmed."],
     sources: [],
   },
   OH: {
@@ -677,13 +681,13 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://codes.ohio.gov/ohio-revised-code/section-3503.15", authority: "Ohio Rev. Code § 3503.15",
       confidence: "secondary",
     },
-    gaps: ["No Secretary of State page on buying or downloading the statewide file was read; the statute names only governmental uses for confidential data and sends the rest to rules we did not find.", "Who may get the file, its uses, its price and its fields, including vote history and phone, were not confirmed.", "The campaign finance address blocked our check with a 403, and the bill search address answered 404, so both need another look."],
+    gaps: ["No Secretary of State page on buying or downloading the statewide file was read; the statute names only governmental uses for confidential data and sends the rest to rules we did not find.", "Who may get the file, its uses, its price and its fields, including vote history and phone, were not confirmed."],
     sources: ["https://codes.ohio.gov/ohio-revised-code/section-3503.15"],
   },
   OK: {
     stateCode: "OK",
     campaignFinance: { agency: "Oklahoma Ethics Commission, campaign finance search", url: "https://guardian.ok.gov/" },
-    bills: "https://www.oklegislature.gov/BasicSearchPage.aspx",
+    bills: "https://www.oklegislature.gov/BasicSearchForm.aspx",
     ethics: { agency: "Oklahoma Ethics Commission", url: null, reason: "No public search of legislators' personal financial disclosures was confirmed." },
     voterList: {
       whoMayGet: { kind: "voters_or_residents_of_state", text: "Since November 1, 2025, the full list goes to Oklahoma residents who are U.S. citizens, official representatives of recognized parties, candidates and their representatives, and others state law allows." },
@@ -695,7 +699,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://oklahoma.gov/elections/candidates/voter-registration-list.html", authority: "26 O.S. § 7-103.2",
       confidence: "official",
     },
-    gaps: ["The state page says phone numbers and emails are not part of a voter's record and are not available.", "The free price comes from a search summary of the request form, not a page we read.", "The page does not list the file's fields, so party and vote history are not confirmed.", "The ethics search was not found; the bill search address redirected to an error page in our check."],
+    gaps: ["The state page says phone numbers and emails are not part of a voter's record and are not available.", "The free price comes from a search engine's summary of the request form, not a page we read.", "The page does not list the file's fields, so party and vote history are not confirmed.", "The ethics search was not found."],
     sources: ["https://oklahoma.gov/elections/candidates/voter-registration-list.html", "https://guardian.ok.gov/"],
   },
   OR: {
@@ -705,14 +709,14 @@ const STATE_RESEARCH_BY_CODE = build({
     ethics: { agency: "Oregon Government Ethics Commission", url: null, reason: "No public search of legislators' statements of economic interest was confirmed." },
     voterList: {
       whoMayGet: { kind: "anyone", text: "Any person may get an electronic copy of a statewide or smaller voter list from the Secretary of State's Elections Division." },
-      uses: "A search summary of the state rule and form says commercial use is forbidden and the requester agrees to that; campaign and survey use are not named.",
+      uses: "A search engine's summary of the state rule and form says commercial use is forbidden and the requester agrees to that; campaign and survey use are not named.",
       partyOnList: null,
       voteHistory: null, phone: null,
       cost: "$500 for a statewide list; $25 setup plus 2.5 cents per 100 records for a smaller list",
       url: "https://sos.oregon.gov/elections/Pages/request-for-voter-list.aspx", authority: "ORS 247.945; OAR 165-002-0020",
       confidence: "official",
     },
-    gaps: ["The use limit comes from a search summary of the rule and the request form, which we did not read.", "The state page does not list the file's fields, so party, vote history and phone are not confirmed.", "The campaign finance address did not resolve in our check and needs replacing."],
+    gaps: ["The use limit comes from a search engine's summary of the rule and the request form, which we did not read.", "The state page does not list the file's fields, so party, vote history and phone are not confirmed."],
     sources: ["https://sos.oregon.gov/elections/Pages/request-for-voter-list.aspx", "https://olis.oregonlegislature.gov/liz/"],
   },
   PA: {
@@ -730,7 +734,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://www.pavoterservices.pa.gov/pages/purchasepafullvoterexport.aspx", authority: "25 Pa.C.S. § 1404",
       confidence: "official",
     },
-    gaps: ["The purchase page does not list a phone number among its fields; a search summary says phone is included when the voter gave one.", "The use limit comes from a court decision about the form, not the current form.", "The ethics search was not found."],
+    gaps: ["The purchase page does not list a phone number among its fields; a search engine's summary says phone is included when the voter gave one.", "The use limit comes from a court decision about the form, not the current form.", "The ethics search was not found."],
     sources: ["https://www.pavoterservices.pa.gov/pages/purchasepafullvoterexport.aspx", "https://www.campaignfinanceonline.pa.gov/", "https://www.palegis.us/legislation/bills"],
   },
   RI: {
@@ -790,7 +794,7 @@ const STATE_RESEARCH_BY_CODE = build({
     bills: "https://www.capitol.tn.gov/legislation/",
     ethics: { agency: "Tennessee Ethics Commission", url: null, reason: "No public search of legislators' disclosure statements was confirmed." },
     voterList: {
-      whoMayGet: { kind: "anyone", text: "A search summary of the statute says any person who certifies on the state election commission's form that the list is for political purposes only may buy it." },
+      whoMayGet: { kind: "anyone", text: "A search engine's summary of the statute says any person who certifies on the state election commission's form that the list is for political purposes only may buy it." },
       uses: "Political purposes only, per the same summary; commercial use is outside that, and surveys are not named.",
       partyOnList: null, partyNote: "Tennessee voters do not register by party.",
       voteHistory: null, phone: null,
@@ -798,16 +802,16 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://sos.tn.gov/elections/faqs", authority: "Tenn. Code Ann. § 2-2-138",
       confidence: "secondary",
     },
-    gaps: ["The statute and the state's form did not load as text, so the buyer rule, use limit and price rule come from a search summary and county pages.", "The state's own price, the fields on the file, vote history and phone were not found.", "The campaign finance and bill search addresses answered 404 in our check and need replacing."],
+    gaps: ["The statute and the state's form did not load as text, so the buyer rule, use limit and price rule come from a search engine's summary and county pages.", "The state's own price, the fields on the file, vote history and phone were not found."],
     sources: ["https://apps.tn.gov/tncamp/public/cesearch.htm", "https://www.capitol.tn.gov/legislation/"],
   },
   TX: {
     stateCode: "TX",
-    campaignFinance: { agency: "Texas Ethics Commission, campaign finance search", url: "https://www.ethics.state.tx.us/search/cf/" },
+    campaignFinance: { agency: "Texas Ethics Commission, campaign finance search", url: "https://www.ethics.texas.gov/search/cf/" },
     bills: "https://capitol.texas.gov/",
-    ethics: { agency: "Texas Ethics Commission, personal financial statements search", url: "https://www.ethics.state.tx.us/search/pfs/" },
+    ethics: { agency: "Texas Ethics Commission, personal financial statements search", url: "https://www.ethics.texas.gov/search/pfs/" },
     voterList: {
-      whoMayGet: { kind: "anyone", text: "A search summary of Election Code § 18.066 says the Secretary of State must give statewide voter list information to any person who asks, within 15 days." },
+      whoMayGet: { kind: "anyone", text: "A search engine's summary of Election Code § 18.066 says the Secretary of State must give statewide voter list information to any person who asks, within 15 days." },
       uses: "The state's request form carries an affidavit tied to Election Code § 18.067, which bars unlawful use of the list; the wording of that limit was not read.",
       partyOnList: null, partyNote: "Texas voters do not register by party.",
       voteHistory: null, phone: null,
@@ -815,8 +819,8 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.18.htm", authority: "Tex. Elec. Code §§ 18.066 and 18.067",
       confidence: "secondary",
     },
-    gaps: ["The statute pages and the request form did not load as text, so the buyer rule, the fee rule and the affidavit come from search summaries.", "The state's current price, the fields on the file, vote history and phone were not found; an older form asked for a $75 deposit.", "The bill search address answered 404 in our check and needs replacing."],
-    sources: ["https://www.ethics.state.tx.us/search/cf/", "https://www.ethics.state.tx.us/search/pfs/"],
+    gaps: ["The statute pages and the request form did not load as text, so the buyer rule, the fee rule and the affidavit come from search engine summaries.", "The state's current price, the fields on the file, vote history and phone were not found; an older form asked for a $75 deposit."],
+    sources: ["https://www.ethics.texas.gov/search/cf/", "https://www.ethics.texas.gov/search/pfs/"],
   },
   UT: {
     stateCode: "UT",
@@ -833,7 +837,7 @@ const STATE_RESEARCH_BY_CODE = build({
       url: "https://vote.utah.gov/obtain-voter-registration-or-election-data/", authority: "Utah Code § 20A-2-104(4)",
       confidence: "official",
     },
-    gaps: ["The state page does not say who counts as a qualified person; the statute text did not load.", "A county form says buyers attest to political use only; the state's own use limits were not read.", "The file lists an age range, not a birth date, and no phone number.", "The ethics search was not found, and the bill search address answered 404 in our check."],
+    gaps: ["The state page does not say who counts as a qualified person; the statute text did not load.", "A county form says buyers attest to political use only; the state's own use limits were not read.", "The file lists an age range, not a birth date, and no phone number.", "The ethics search was not found."],
     sources: ["https://vote.utah.gov/obtain-voter-registration-or-election-data/", "https://disclosures.utah.gov/Search/PublicSearch"],
   },
   VA: {
@@ -898,11 +902,11 @@ const STATE_RESEARCH_BY_CODE = build({
       uses: null,
       partyOnList: null, partyNote: "Wisconsin voters do not register by party.",
       voteHistory: null, phone: null,
-      cost: "$25 plus $5 per 1,000 voter records, per a search summary of the Elections Commission's rule",
+      cost: "$25 plus $5 per 1,000 voter records, per a search engine's summary of the Elections Commission's rule",
       url: "https://docs.legis.wisconsin.gov/document/administrativecode/EL%203.50", authority: "Wis. Stat. § 6.36(6); Wis. Admin. Code EL 3.50",
       confidence: "secondary",
     },
-    gaps: ["The Elections Commission's records page blocked automated reading, so the price comes from a search summary of it.", "Who may buy the list, its uses, its fields, vote history and phone were not confirmed.", "A 2023 bill to change the fee was vetoed, per its folder name; the current rule was not read."],
+    gaps: ["The Elections Commission's records page blocked automated reading, so the price comes from a search engine's summary of it.", "Who may buy the list, its uses, its fields, vote history and phone were not confirmed.", "A 2023 bill to change the fee was vetoed, per its folder name; the current rule was not read."],
     sources: ["https://campaignfinance.wi.gov/", "https://docs.legis.wisconsin.gov/"],
   },
   WV: {
@@ -912,15 +916,15 @@ const STATE_RESEARCH_BY_CODE = build({
     ethics: { agency: "West Virginia Ethics Commission", url: null, reason: "No public search of legislators' financial disclosure statements was confirmed." },
     voterList: {
       whoMayGet: null,
-      uses: "The state's voter data request form says West Virginia law bars selling or using the list for commercial or charitable solicitations or advertising, per a search summary of it; campaign and survey use are not named.",
+      uses: "The state's voter data request form says West Virginia law bars selling or using the list for commercial or charitable solicitations or advertising, per a search engine's summary of it; campaign and survey use are not named.",
       partyOnList: true,
       voteHistory: true,
       phone: null,
-      cost: "$500 for the statewide voter registration list, or $1,000 for an election cycle subscription, per a search summary of the fee code",
+      cost: "$500 for the statewide voter registration list, or $1,000 for an election cycle subscription, per a search engine's summary of the fee code",
       url: "https://code.wvlegislature.gov/59-1-2B/", authority: "W. Va. Code § 3-2-30 and § 59-1-2b",
       confidence: "secondary",
     },
-    gaps: ["The fee code and the request form were seen only through search summaries, and the form's own address answered 404.", "Who may buy the statewide list was not confirmed; the text of the section that limits lists did not come through.", "The master voter history list is sold separately for $500, per the same summary; whether phone numbers are on the list was not found.", "The campaign finance address had a certificate error in our check."],
+    gaps: ["The fee code and the request form were seen only through search engine summaries.", "Who may buy the statewide list was not confirmed; the text of the section that limits lists did not come through.", "The master voter history list is sold separately for $500, per the same summary; whether phone numbers are on the list was not found."],
     sources: ["https://www.wvlegislature.gov/Bill_Status/bill_status.cfm"],
   },
   WY: {
@@ -930,13 +934,13 @@ const STATE_RESEARCH_BY_CODE = build({
     ethics: { agency: "Wyoming Secretary of State", url: null, reason: "No public search of legislators' financial disclosures was confirmed." },
     voterList: {
       whoMayGet: null,
-      uses: "The Secretary of State's request form, per a search summary, says the data may be used only for political purposes and not for commercial use.",
+      uses: "The Secretary of State's request form, per a search engine's summary, says the data may be used only for political purposes and not for commercial use.",
       partyOnList: true,
       voteHistory: null, phone: null, cost: null,
       url: "https://sos.wyo.gov/Forms/Elections/General/VoterProductOrderForm.pdf", authority: "W.S. 22-2-113",
       confidence: "secondary",
     },
-    gaps: ["The state's order form refused our connection, so the use limit comes from a search summary of it.", "Who may order the data, its price, its fields, vote history and phone were not confirmed.", "A county form lists county prices only; those do not apply statewide."],
+    gaps: ["The state's order form refused our connection, so the use limit comes from a search engine's summary of it.", "Who may order the data, its price, its fields, vote history and phone were not confirmed.", "A county form lists county prices only; those do not apply statewide."],
     sources: ["https://www.wycampaignfinance.gov/", "https://www.wyoleg.gov/Legislation"],
   },
 });
@@ -947,4 +951,21 @@ export const STATE_RESEARCH: readonly StateResearch[] = Object.keys(STATE_RESEAR
 export function stateResearchFor(code: string): StateResearch | null {
   const key = code.trim().toUpperCase();
   return Object.prototype.hasOwnProperty.call(STATE_RESEARCH_BY_CODE, key) && US_STATE_NAMES[key] ? STATE_RESEARCH_BY_CODE[key]! : null;
+}
+
+export interface VoterListFact { readonly label: string; readonly text: string }
+/** Wording the notes use for something read in a summary and not on the state's page. */
+const SECONDHAND = /\bsummar(?:y|ies|ized)\b/i;
+/**
+ * The rules as a reader should take them: what was read on a state page or in the
+ * statute, and apart from it what was only read about. Everything known about a
+ * "secondary" state is in the second list.
+ */
+export function voterListFacts({ whoMayGet, uses, cost, partyOnList, partyNote, voteHistory, phone, confidence }: VoterListRules): { readonly confirmed: readonly VoterListFact[]; readonly unconfirmed: readonly VoterListFact[] } {
+  const fields = ([["party", partyOnList], ["past elections voted in", voteHistory], ["phone number", phone]] as const).filter(([, on]) => on !== null);
+  const has = fields.filter(([, on]) => on).map(([name]) => name), lacks = fields.filter(([, on]) => !on).map(([name]) => name), words = (names: readonly string[], join: string) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} ${join} ${names[names.length - 1]}`;
+  const shows = [has.length ? `It shows each voter’s ${words(has, "and")}.` : "", lacks.length ? `It leaves out ${words(lacks, "and")}.` : "", partyNote ?? ""].filter(Boolean).join(" ");
+  const facts: VoterListFact[] = ([["Who may get it", whoMayGet?.text], ["What it may be used for", uses], ["What it costs", cost], ["What is on it", shows]] as const).flatMap(([label, text]) => text ? [{ label, text: /[.!?]$/.test(text) ? text : `${text}.` }] : []);
+  const secondhand = ({ text }: VoterListFact): boolean => confidence === "secondary" || SECONDHAND.test(text);
+  return { confirmed: facts.filter((fact) => !secondhand(fact)), unconfirmed: facts.filter(secondhand) };
 }
