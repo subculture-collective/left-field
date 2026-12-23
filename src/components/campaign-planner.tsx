@@ -38,9 +38,9 @@ function EvidencePicker({ evidence, value, pick }: { evidence: readonly Evidence
   );
 }
 
-interface Props { readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
+interface Props { readonly costs?: Readonly<{ words: string; link: string; href: string }> | null; readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
 
-export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
+export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props) {
   const [race, setRace] = useState<Race>(initial.race), [candidates, setCandidates] = useState(initial.candidates), [overrides, setOverrides] = useState<PlanOverrides>(initial.overrides), first = useRef(true);
   const defaults = useMemo(() => defaultsFor(race, candidates, targets, seat, overrides.turnout), [race, candidates, targets, seat, overrides.turnout]);
   const values: PlanValues = { ...defaults, ...overrides }, plan = planFor(values), warnings = planWarnings(values, plan), target = targetShare(race, candidates, targets, seat), evidence = seat?.turnout[race] ?? [], shared = seat?.shared.find((row) => row.race === race), statewide = seat?.office === "U.S. Senate" || seat?.office === "Governor";
@@ -121,6 +121,7 @@ export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
           <div className="plan-key"><dt>To raise</dt><dd>{money(plan.total)}</dd></div>
           <div><dt>Donations of {money(values.gift)}</dt><dd>{count(plan.donations)}</dd></div>
         </dl>
+        {costs && race === "primary" && <p className="seat-note">{costs.words} <a href={costs.href}>{costs.link}</a>.</p>}
         {warnings.map((warning) => <p key={warning} className="plan-warning">{warning}</p>)}
         {shared && <p className="plan-warning">{sharedWords(shared)} Set the share to aim for with that in mind: half of the votes is more than anyone needs.</p>}
         {statewide && <p className="plan-warning">A statewide race is won mostly on air and in the press. Read the field numbers as a check on scale, not as a plan.</p>}

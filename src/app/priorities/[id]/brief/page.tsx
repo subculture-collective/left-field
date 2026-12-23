@@ -13,6 +13,7 @@ import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational"
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail, memberMoneyFindings } from "@/components/money-mix";
 import { cameIn, RaceNotes } from "@/components/close-primary";
+import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/components/legislative-money";
 import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { moneyFindings, PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
@@ -153,7 +154,8 @@ export default async function SeatBriefPage({ params }: Props) {
             <h2 id="b-money"><span>5</span> Money</h2>
             {row && federal && row.incumbentCashOnHand !== null
               ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
-              : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field retains no campaign finance reports for state offices."}</p>}
+              : hasAccounts(seat) ? <LegislativeAccounts seat={seat} most={4} /> : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field has campaign totals only for legislative seats in Massachusetts. Your state’s campaign finance office will have the reports."}</p>}
+            {(seat.chamber === "state_house" || seat.chamber === "state_senate") && <LegislativeCostLine seat={seat} held={seat.party === "Democratic"} />}
             {paid && <><h3>Who pays for {seat.holder}</h3><MemberMoneyDetail row={paid} most={6} links={false} /></>}
             {seat.chamber === "house" && <><h3>What a primary here costs</h3><PrimaryMoney seat={seat} memberId={row?.bioguideId} most={5} links={false} /></>}
             {endorsed && <><h3>Who backed whom in the {endorsed.year} Democratic primary</h3><PrimaryEndorsements seat={seat} race={endorsed} most={5} links={false} /></>}

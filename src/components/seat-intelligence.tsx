@@ -6,6 +6,7 @@ import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
 import { cameIn, RaceNotes, votesApart } from "@/components/close-primary";
+import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/components/legislative-money";
 import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
@@ -234,6 +235,15 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">THE MEMBER’S MONEY</p>
           <h2 id="paid-title">Who pays for {seat.holder}</h2>
           <MemberMoneyDetail row={paid} />
+        </section>
+      )}
+
+      {(seat.chamber === "state_house" || seat.chamber === "state_senate") && hasAccounts(seat) && (
+        <section className="record-section" aria-labelledby="accounts-title">
+          <p className="eyebrow">MONEY</p>
+          <h2 id="accounts-title">What campaigns here spent</h2>
+          <LegislativeAccounts seat={seat} />
+          <div className="district-money"><LegislativeCostLine seat={seat} held={seat.party === "Democratic"} /></div>
         </section>
       )}
 

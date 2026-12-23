@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CampaignPlanner } from "@/components/campaign-planner";
-import { Shell } from "@/components/presentational";
+import { fmtDollars, Shell } from "@/components/presentational";
 import { PrivatePage } from "@/components/private-page";
 import { ToolSeat } from "@/components/tool-seat";
 import { ballotHref, ballotRuleFor, ballotWords, petitionGoal } from "@/lib/ballot-access";
 import { candidateCounts, defaultCandidates, parseOverrides, type Race } from "@/lib/campaign-math";
+import { costNorms } from "@/lib/legislative-costs";
+import { openSeatFor } from "@/lib/open-seats";
 import { planSeat, targetShares } from "@/lib/planning-norms";
 import { seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
@@ -20,6 +22,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function CampaignMath({ searchParams }: Props) {
   const params = await searchParams, id = typeof params.seat === "string" ? params.seat : null, facts = id ? seatFactsFor(id) : undefined, seat = facts ? planSeat(facts) : null;
   const race: Race = params.race === "primary" || params.race === "general" ? params.race : seat?.race ?? "primary", asked = Number(params.candidates), candidates = candidateCounts(seat).includes(asked) ? asked : defaultCandidates(seat);
+  const norm = facts ? costNorms().find((one) => one.chamber === facts.chamber && one.held === (facts.party === "Democratic" && !openSeatFor(facts.id))) : undefined;
+  const costs = norm ? { words: `For comparison: in Massachusetts since 2020, the middle winner of a contested primary for a ${norm.chamber === "state_house" ? "state house" : "state senate"} seat ${norm.held ? "with a member running" : "with no member running"} spent ${fmtDollars(norm.winner)}. Districts there are small.`, link: "What legislative primaries cost", href: "/legislative-costs" }
+    : facts?.chamber === "house" && facts.party === "Democratic" ? { words: "For comparison: nobody who raised under $250,000 has beaten a sitting House Democrat in a primary since 2018.", link: "What it takes to win", href: "/challengers" } : null;
   const rule = facts ? ballotRuleFor(facts) : null, ballot = rule && { words: ballotWords(rule), from: rule.from, goal: petitionGoal(rule), href: ballotHref(rule.stateCode, rule.chamber) };
   return (
     <Shell>
@@ -32,7 +37,7 @@ export default async function CampaignMath({ searchParams }: Props) {
         </header>
         <ToolSeat seat={seat} missing={id !== null && !seat} start="Start from a seat’s own results" help="You can also fill in the numbers below by hand." action="/tools/campaign-math" q={typeof params.q === "string" ? params.q.trim().slice(0, 80) : ""} />
         {/* A new seat starts a new plan instead of keeping the last one's numbers. */}
-        <CampaignPlanner key={seat?.id ?? "none"} seat={seat} ballot={ballot} targets={targetShares()} initial={{ race, candidates, overrides: parseOverrides(params) }} />
+        <CampaignPlanner key={seat?.id ?? "none"} seat={seat} ballot={ballot} costs={costs} targets={targetShares()} initial={{ race, candidates, overrides: parseOverrides(params) }} />
         <section className="finder-reading" aria-labelledby="plan-sources">
           <h2 id="plan-sources">Measured and guessed</h2>
           <ul>

@@ -670,6 +670,12 @@ export default async function Sources() {
               use="How each holder came to the seat, what the primary was about and who backed the runner-up. Each statement links the page it rests on."
             />
             <SourceInput
+              title="Legislative campaign totals"
+              coverage="Massachusetts"
+              source="Office of Campaign and Political Finance; Secretary of the Commonwealth’s election statistics"
+              use="What each candidate for a state legislature raised and spent, and what contested primaries cost. Only names, districts and totals are read."
+            />
+            <SourceInput
               title="Endorsements"
               coverage={`${fmtCount(ENDORSED_RACES.length)} primaries`}
               source="Wikipedia’s state and district election pages, CC BY-SA 4.0"

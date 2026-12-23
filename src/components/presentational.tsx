@@ -188,6 +188,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/challengers">
             Primary challengers
           </Link>
+          <Link prefetch={false} href="/legislative-costs">
+            Legislative costs
+          </Link>
           <Link prefetch={false} href="/member-money">
             Who pays for Congress
           </Link>
