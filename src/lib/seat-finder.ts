@@ -173,7 +173,7 @@ export interface SeatPreset { readonly title: string; readonly why: string; read
 export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who won a primary under 60%", why: "In districts Harris carried by 30 or more, where the primary decides the seat.", query: { party: "D", primary: "under60", president: "harris30", sort: "primary_share" } },
   { title: "Republicans in districts Harris carried", why: "The holder's party and the district's presidential vote disagree.", query: { party: "R", president: "harris", sort: "harris" } },
-  { title: "Harris districts where no Democrat ran", why: "Nobody has tested these seats in the last general election.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
+  { title: "Harris districts where no Democrat ran", why: "Republicans held 26 seats like these before the 2026 generals. A Democrat ran in 15 and won 9.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },

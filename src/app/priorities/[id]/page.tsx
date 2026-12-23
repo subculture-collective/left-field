@@ -103,7 +103,7 @@ export default async function PriorityBrief({ params }: Props) {
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
             <SeatFilingLine seat={seat ?? { stateCode: row.stateCode, chamber: row.chamber, nextElection: row.nextElectionYear }} />
             <dl className="brief-facts">
-              <dt>{row.chamber === "state_house" || row.chamber === "state_senate" ? "Own-race margin" : "2024 presidential margin"}</dt>
+              <dt>{row.marginSource === "own_race" ? "Own-race margin" : "2024 presidential margin"}</dt>
               <dd>{formatPartisanMargin(row.presidentialDemocraticMargin2024)}</dd>
               <dt>Cash on hand</dt>
               <dd>

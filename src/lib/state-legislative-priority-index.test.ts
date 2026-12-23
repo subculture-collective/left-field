@@ -17,6 +17,18 @@ describe("state-legislative priority briefs", () => {
     expect(va1?.districtSummary).toContain("own race");
   });
 
+  it("says when a seat is scored on the presidential vote because a party sat its race out", () => {
+    const briefs = stateLegislativePriorityBriefs(), of = (label: string) => briefs.find((brief) => brief.districtLabel === label)!;
+    const democrat = of("AK House 40"), republican = of("VT Senate Lamoille");
+    expect(democrat).toMatchObject({ provisionalTargetScore: 0, presidentialDemocraticMargin2024: -9.4 });
+    expect(democrat.marginSource).toBeUndefined();
+    expect(democrat.districtSummary).toContain("No Republican ran in the 2026 general election for this seat, so the score starts from the 2024 presidential vote in the district: R+9.4, worked out from precinct returns.");
+    expect(republican.scoreSummary).toContain("competitiveness in the 2024 presidential vote");
+    expect(republican.districtSummary).toContain("No Democrat ran in the");
+    expect(republican.limitations).toMatch(/^2024 presidential margin/);
+    expect(of("VA House 1")).toMatchObject({ marginSource: "own_race" });
+  });
+
   it("says when a baseline rests on unofficial returns", () => {
     const scored = readStateLegislativeScoreV01Projection().rows.find((row) => row.status === "scored" && row.baselineContested)!;
     const certified = stateLegislativePriorityBrief(seatSummaryOf(scored, "roster"));
@@ -38,7 +50,7 @@ describe("state-legislative priority briefs", () => {
   it("shows a two-nominee primary's votes and says when a party nominated without a primary", () => {
     const briefs = stateLegislativePriorityBriefs();
     const primary = (label: string) => briefs.find((brief) => brief.districtLabel === label)?.scoreDrivers.find((driver) => driver.key === "primary_feasibility");
-    expect(primary("NJ House 15")).toMatchObject({ score: null, explanation: "The 2025 Democratic primary chose nominees for 2 seats together: VERLINA REYNOLDS-JACKSON 20,755 votes, ANTHONY S. VERRELLI 17,851 votes. No single holder share applies, so the structural baseline is the own-race margin alone." });
+    expect(primary("NJ House 15")).toMatchObject({ score: null, explanation: "The 2025 Democratic primary chose nominees for 2 seats together: VERLINA REYNOLDS-JACKSON 20,755 votes, ANTHONY S. VERRELLI 17,851 votes. No single holder share applies, so the structural baseline is the presidential margin alone." });
     const uncounted = readStateLegislativeScoreV01Projection().rows.find((row) => row.status === "scored" && row.primaryEvidenceContest)!;
     expect(stateLegislativePriorityBrief(seatSummaryOf({ ...uncounted, primaryEvidenceContest: { seats: 2, candidates: [{ name: "A. Nominee", votes: null }] } }, "roster")).scoreDrivers.find((driver) => driver.key === "primary_feasibility")?.explanation).toContain("2 seats together: A. Nominee unopposed, no count printed.");
     expect(primary("VA Senate 34")).toMatchObject({ score: null, explanation: "Democrats chose their 2023 nominee for this seat without a state-run primary. There is no vote share to read, so the structural baseline is the own-race margin alone." });

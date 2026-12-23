@@ -220,7 +220,7 @@ export default async function Priorities({ searchParams }: Props) {
                       <Link href={`/priorities/${row.seatCycleId}`}>{row.officialHouseName}</Link>
                     </h2>
                     <p>
-                      {holderPartyName(row)} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}{isStateChamber(row.chamber) ? " own race" : ""} ·{" "}
+                      {holderPartyName(row)} · {formatPartisanMargin(row.presidentialDemocraticMargin2024)}{row.marginSource === "own_race" ? " own race" : ""} ·{" "}
                       {row.chamber === "governor" || isStateChamber(row.chamber) ? `${row.cumulativeHouseServiceYears.toFixed(1)}-year term` : `${row.cumulativeHouseServiceYears.toFixed(1)} years in ${row.chamber === "senate" ? "Senate" : "House"}`} · {electionHeld(row.nextElectionYear) ? heldResultLabel(outcomeFor(row.seatCycleId), row.nextElectionYear, row.bioguideId) : null}
                       {electionHeld(row.nextElectionYear) && comingElectionYear(row) !== null ? " · " : null}
                       {comingElectionYear(row) !== null ? `next election ${comingElectionYear(row)}` : null}
