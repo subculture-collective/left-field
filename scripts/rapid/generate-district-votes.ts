@@ -1,23 +1,25 @@
-import { execFileSync, spawn } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createInterface } from "node:readline";
+import { gzipSync } from "node:zlib";
 
-import { answerOf, BALLOT_QUESTIONS, questionFor } from "@/rapid-acquisition/ballot-questions";
+import { BALLOT_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
+import { COUNT_AT_LEAST, COUNT_TIMES_USUAL, countiesWithoutParties, DISTRICT_PRECINCTS, isCentralName, precinctsText, type PrecinctChamber, type PrecinctRecord, type PrecinctShare } from "@/rapid-acquisition/district-precincts";
 import { DISTRICT_QUESTION_VOTES, QUESTION_PACKAGE_DOMAIN, questionSetDigest, type DistrictQuestionRow, type DistrictQuestionVotes, type QuestionResult } from "@/rapid-acquisition/district-question-votes";
 import { parseDistrictSheet } from "@/rapid-acquisition/house-district-presidential-2026-lines";
 import { derivedArtifactEntry, findSourceLockEntry, readRetainedSource, readSourceLock, upsertSourceLockEntry, writeSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { parseOfficialDistrictPresidential } from "@/rapid-acquisition/official-district-presidential-2024";
-import { crossYearUnit, districtName, isCandidateRow, marginOf, placePrecincts, PrecinctCollector, sameFileUnit, sideTotal, tallyPresident, tallyQuestion, tallyTotal, type DistrictTally, type PlacedPrecincts, type PrecinctOffice, type PrecinctRow, type PrecinctUnit, type VoteSide } from "@/rapid-acquisition/precinct-vote-allocation";
+import { precinctRows } from "@/rapid-acquisition/precinct-returns";
+import { crossYearUnit, districtName, marginOf, placePrecincts, PrecinctCollector, sameFileUnit, sideTotal, tallyPresident, tallyQuestion, tallyTotal, type DistrictTally, type PlacedPrecincts, type PrecinctOffice, type PrecinctUnit, type SideVotes } from "@/rapid-acquisition/precinct-vote-allocation";
 import { hash } from "@/rapid-acquisition/shared";
 import { ESTIMATE_SPLIT, ESTIMATE_UNPLACED, LINES_CHANGED_AFTER_2024, MEASURED_SPLIT, MEASURED_UNPLACED, PACKAGE_DOMAIN, REDRAWN_BETWEEN_2022_AND_2024, rowSetDigest, SAME_LINES, STATE_DISTRICT_PRESIDENTIAL_2024, UPPER_FROM_LOWER, type DistrictPresidentialMethod, type MethodCheck, type StateDistrictPresidential2024, type StateDistrictPresidentialRow, type WithheldDistrict } from "@/rapid-acquisition/state-district-presidential-2024";
 import { readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type StateChamber } from "@/rapid-acquisition/state-legislative-roster";
 import { readStatewidePresidential2024Pinned, STATEWIDE_PRESIDENTIAL_2024 } from "@/rapid-acquisition/statewide-presidential-2024";
 
 /**
- * Builds two packages from the retained precinct returns: the 2024
- * presidential vote by state legislative district, and the vote on statewide
- * ballot questions by legislative and US House district. Takes about eight
+ * Builds three packages from the retained precinct returns: the 2024
+ * presidential vote by state legislative district, the vote on statewide
+ * ballot questions by legislative and US House district, and each district's
+ * list of precincts. Takes about eight
  * minutes; the files are read as streams because the largest state's is
  * several hundred megabytes unpacked.
  *
@@ -28,49 +30,7 @@ const only = process.argv.includes("--state") ? process.argv[process.argv.indexO
 const CD_SOURCE = "downballot-presidential-cd-2024-csv", COUNTY_BALLOTS = "rapid-county-election-context-projection-v1";
 const source2024 = (state: string): string => `medsl-2024-house-state-${state.toLowerCase()}`;
 const source2022 = (state: string): string => `medsl-2022-house-state-${state.toLowerCase()}`;
-const OFFICES: Readonly<Record<string, PrecinctOffice>> = { "US PRESIDENT": "president", "US HOUSE": "us_house", "STATE HOUSE": "lower", "STATE SENATE": "upper" };
 const fail = (code: string): never => { throw new Error(`STATE_DISTRICT_PRESIDENTIAL_${code}`); };
-
-function csvLine(line: string): string[] {
-  if (!line.includes('"')) return line.split(",");
-  const fields: string[] = []; let field = "", quoted = false;
-  for (let index = 0; index < line.length; index++) {
-    const character = line[index]!;
-    if (quoted) { if (character === '"' && line[index + 1] === '"') { field += '"'; index++; } else if (character === '"') quoted = false; else field += character; }
-    else if (character === '"') quoted = true;
-    else if (character === ",") { fields.push(field); field = ""; } else field += character;
-  }
-  fields.push(field);
-  return fields;
-}
-
-async function* precinctRows(id: string, stateCode: string, year: 2022 | 2024): AsyncGenerator<PrecinctRow> {
-  const { entry } = readRetainedSource(lock, id, root);
-  const path = join(root, entry.retainedPath!), files = execFileSync("unzip", ["-Z1", path]).toString("utf8").split("\n").filter((name) => /\.csv$/i.test(name) && !name.startsWith("__MACOSX"));
-  if (files.length !== 1) fail(`ARCHIVE_FILES:${id}:${files.length}`);
-  const child = spawn("unzip", ["-p", path, files[0]!], { stdio: ["ignore", "pipe", "inherit"] });
-  const closed = new Promise<number | null>((resolve, reject) => { child.once("error", reject); child.once("close", resolve); });
-  let column: Record<string, number> | null = null;
-  for await (const line of createInterface({ input: child.stdout, crlfDelay: Infinity })) {
-    const cells = csvLine(line);
-    if (!column) { column = Object.fromEntries(cells.map((name, index) => [name.trim(), index])); continue; }
-    const at = (name: string): string => cells[column![name] ?? fail(`COLUMN_MISSING:${id}:${name}`)] ?? "";
-    const contest = at("office"), office = OFFICES[contest], place = { county: at("county_fips").replace(/\.0$/, "").padStart(5, "0"), jurisdiction: at("jurisdiction_name"), precinct: at("precinct"), total: at("mode") === "TOTAL", votes: Number(at("votes")) };
-    const question = office ? undefined : questionFor(stateCode, year, contest), answer = question && answerOf(at("candidate"));
-    if (question && answer && Number.isFinite(place.votes)) { yield { ...place, office: "question", district: question.id, side: "other", candidate: answer }; continue; }
-    if (!office || (office === "president" && year !== 2024) || at("special") === "TRUE" || at("stage") !== "GEN") continue;
-    const candidate = at("candidate");
-    if (!isCandidateRow(candidate) || !Number.isFinite(place.votes)) continue;
-    const district = at("district");
-    if (office !== "president" && (district === "" || district === "STATEWIDE" && office !== "us_house")) continue;
-    const party = at("party_simplified");
-    const side: VoteSide = office === "president"
-      ? candidate.includes("HARRIS") ? "democratic" : candidate.includes("TRUMP") ? "republican" : "other"
-      : party === "DEMOCRAT" ? "democratic" : party === "REPUBLICAN" ? "republican" : "other";
-    yield { ...place, office, district: office === "president" ? "" : office === "us_house" ? district.replace(/^0+(?=\d)/, "") : districtName(district), side, candidate };
-  }
-  if (await closed !== 0) fail(`UNZIP:${id}`);
-}
 
 const roster = readStateLegislativeRoster(root, lock);
 const districts = new Map<string, { stateCode: string; chamber: StateChamber; districtKey: string; name: string }>();
@@ -92,7 +52,7 @@ const presidentMargin = (tally: DistrictTally<"democratic" | "republican" | "oth
 const add = <Choice extends string>(district: string, parts: readonly DistrictTally<Choice>[]): DistrictTally<Choice> => {
   const counties = new Map<string, number>(), votes = Object.fromEntries(Object.keys(parts[0]!.votes).map((choice) => [choice, parts.reduce((sum, part) => sum + part.votes[choice as Choice], 0)])) as Record<Choice, number>;
   for (const part of parts) for (const [county, count] of part.counties) counties.set(county, (counties.get(county) ?? 0) + count);
-  return { district, votes, splitVotes: parts.reduce((sum, part) => sum + part.splitVotes, 0), unplacedVotes: parts.reduce((sum, part) => sum + part.unplacedVotes, 0), counties };
+  return { district, votes, splitVotes: parts.reduce((sum, part) => sum + part.splitVotes, 0), unplacedVotes: parts.reduce((sum, part) => sum + part.unplacedVotes, 0), counties, precincts: parts.flatMap((part) => part.precincts) };
 };
 
 /** Places one year's precincts. The other year's file can help only if it covers the county and names precincts the same way. */
@@ -162,9 +122,42 @@ function solver<Choice extends string>(stateCode: string, year: PlacedYear, tall
   };
 }
 
+const precinctFiles = new Map<string, string>();
+/** Collects which precincts each district's figure was added up from, then writes the state's file. */
+class DistrictPrecincts {
+  private readonly shares = new Map<PrecinctUnit, Record<PrecinctChamber, PrecinctShare[]>>();
+  constructor(private readonly stateCode: string, private readonly units: readonly PrecinctUnit[]) {}
+  add(chamber: PrecinctChamber, district: string, tally: DistrictTally<keyof SideVotes>, raceOf: (unit: PrecinctUnit) => SideVotes | undefined): void {
+    const parts = new Map<PrecinctUnit, SideVotes>();
+    for (const { unit, votes } of tally.precincts) { const sum = parts.get(unit) ?? { democratic: 0, republican: 0, other: 0 }; for (const side of ["democratic", "republican", "other"] as const) sum[side] += votes[side]; parts.set(unit, sum); }
+    const races = [...parts.keys()].map(raceOf), cast = races.reduce((sum, race) => sum + (race ? sideTotal(race) : 0), 0);
+    // Voters choose two members in some districts, so the race then counts votes and not voters.
+    const single = cast > 0 && cast <= 1.15 * tallyTotal(tally), counties = [...parts.keys()].map((unit) => unit.county), partyMissing = countiesWithoutParties(counties, races);
+    [...parts].forEach(([unit, votes], index) => {
+      const whole = (["democratic", "republican", "other"] as const).every((side) => Math.abs(votes[side] - unit.president[side]) < 0.5), race = races[index];
+      if (sideTotal(votes) < 0.5) return;
+      let mine = this.shares.get(unit);
+      if (!mine) this.shares.set(unit, (mine = { lower: [], upper: [], house: [] }));
+      mine[chamber].push({ district, president: whole ? null : votes, race: single && race && !partyMissing.has(unit.county) ? race : null });
+    });
+  }
+  text(): string {
+    const byCounty = new Map<string, number[]>();
+    for (const unit of this.units) if (sideTotal(unit.president) > 0) byCounty.set(unit.county, [...(byCounty.get(unit.county) ?? []), sideTotal(unit.president)]);
+    const usual = new Map([...byCounty].map(([county, list]) => [county, list.sort((left, right) => left - right)[Math.floor(list.length / 2)]!]));
+    const records = [...this.shares].map(([unit, shares]): PrecinctRecord => {
+      const cast = sideTotal(unit.president), central = isCentralName(unit.precinct, this.stateCode) || cast >= COUNT_AT_LEAST && cast >= COUNT_TIMES_USUAL * usual.get(unit.county)!;
+      return { county: unit.county, place: unit.jurisdiction, precinct: unit.precinct, central, president: unit.president, shares };
+    });
+    const all = this.units.reduce((sum, unit) => sum + sideTotal(unit.president), 0), listed = records.reduce((sum, row) => sum + sideTotal(row.president), 0), central = records.filter((row) => row.central).reduce((sum, row) => sum + sideTotal(row.president), 0);
+    console.log(`  precincts: ${records.length} listed with ${round((100 * listed) / all, 1)}% of the file's votes, ${round((100 * central) / Math.max(listed, 1), 1)}% of them counted centrally; largest others ${records.filter((row) => !row.central).sort((left, right) => sideTotal(right.president) - sideTotal(left.president)).slice(0, 3).map((row) => `${row.place}/${row.precinct}=${sideTotal(row.president)}`).join(", ")}`);
+    return precinctsText(records);
+  }
+}
+
 async function state(stateCode: string): Promise<void> {
   const asked = BALLOT_QUESTIONS.filter((question) => question.stateCode === stateCode), asked2022 = asked.some((question) => question.year === 2022);
-  const collect = async (id: string, year: 2022 | 2024, collectors: readonly PrecinctCollector[]): Promise<void> => { for await (const row of precinctRows(id, stateCode, year)) for (const collector of collectors) collector.add(row); };
+  const collect = async (id: string, year: 2022 | 2024, collectors: readonly PrecinctCollector[]): Promise<void> => { for await (const row of precinctRows(root, lock, id, stateCode, year)) for (const collector of collectors) collector.add(row); };
   const own2024 = new PrecinctCollector(sameFileUnit), named2024 = new PrecinctCollector(crossYearUnit), own2022 = new PrecinctCollector(sameFileUnit), named2022 = new PrecinctCollector(crossYearUnit);
   await collect(source2024(stateCode), 2024, asked2022 ? [own2024, named2024] : [own2024]);
   await collect(source2022(stateCode), 2022, asked2022 ? [own2022, named2022] : [named2022]);
@@ -197,6 +190,11 @@ async function state(stateCode: string): Promise<void> {
     houseErrors.push({ label, share: splitOf(tally), error: presidentMargin(tally) - ((answer.harris - answer.trump) / answer.total) * 100 });
   }
 
+  const lists = new DistrictPrecincts(stateCode, [...units.values()]);
+  for (const [district, tally] of tallyPresident(year2024.now.us_house)) {
+    if (touchesBad(tally) || splitOf(tally) > ESTIMATE_SPLIT || unplacedOf(tally) > ESTIMATE_UNPLACED || !published.has(houseLabel(district))) continue;
+    lists.add("house", houseLabel(district), tally, (unit) => unit.races.get("us_house")?.get(district));
+  }
   const president = solver(stateCode, year2024, tallyPresident, touchesBad), matched = year2024.matchedShare;
   for (const office of ["lower", "upper"] as const) for (const [name, prior] of president.chambers[office].other) {
     const current = president.chambers[office].now.get(name);
@@ -214,12 +212,14 @@ async function state(stateCode: string): Promise<void> {
       lines.push(`${district.chamber[0]}${district.districtKey}:${withheld.at(-1)!.reason.slice(0, 22)}`);
       continue;
     }
+    lists.add(district.chamber === "lower" ? "lower" : "upper", district.districtKey, answer.tally, (unit) => answer.method === "precincts_2024" ? unit.races.get(district.chamber === "lower" ? "lower" : "upper")?.get(answer.tally.district) : undefined);
     const tally = answer.tally, votes = { harrisVotes: Math.round(tally.votes.democratic), trumpVotes: Math.round(tally.votes.republican), otherVotes: Math.round(tally.votes.other) };
     rows.push({ ...key, ...votes, democraticMarginPercentagePoints: round(presidentMargin(tally), 1), splitShare: round(splitOf(tally), 3), unplacedShare: round(unplacedOf(tally), 3), method: answer.method, quality: president.measured(answer) ? "measured" : "estimate", sourceIds: sourcesOf(2024, answer.borrowed) });
   }
   const done = rows.filter((row) => row.stateCode === stateCode);
   console.log(`${stateCode} ${done.filter((row) => row.quality === "measured").length} measured, ${done.filter((row) => row.quality === "estimate").length} estimated, ${withheld.filter((row) => row.stateCode === stateCode).length} withheld; vote vs Clerk ${round((sideTotal(total) / official.totalVotes - 1) * 100, 2)}%; 2022 names match ${round(matched * 100, 1)}%${year2024.usable ? "" : " (not used)"}${bad.size ? `; unreliable counties ${[...bad].join(",")}` : ""}`);
   if (only) console.log(lines.join(" "));
+  if (stateCode !== "DC") precinctFiles.set(stateCode, lists.text());
   if (asked.length === 0) return;
 
   const units2022 = asked2022 ? own2022.units() : new Map<string, PrecinctUnit>(), year2022 = asked2022 ? placeYear(stateCode, units2022, named2024.units(), "us_house", "president") : null;
@@ -311,8 +311,13 @@ async function main(): Promise<void> {
   };
   const questionValue: DistrictQuestionVotes = { ...unsignedQuestions, packageSha256: hash(QUESTION_PACKAGE_DOMAIN, unsignedQuestions) };
   console.log(value.summary, value.packageSha256, questionValue.summary, questionValue.packageSha256);
-  for (const [artifact, content, parents] of [[STATE_DISTRICT_PRESIDENTIAL_2024, value, parentIds], [DISTRICT_QUESTION_VOTES, questionValue, questionParents]] as const) {
-    const bytes = Buffer.from(`${JSON.stringify(content)}\n`), path = join(root, artifact.path);
+  const packed = [
+    ...([[STATE_DISTRICT_PRESIDENTIAL_2024, value, parentIds], [DISTRICT_QUESTION_VOTES, questionValue, questionParents]] as const).map(([artifact, content, parents]) => ({ artifact, bytes: Buffer.from(`${JSON.stringify(content)}\n`), parents })),
+    ...[...precinctFiles].map(([code, text]) => ({ artifact: { id: DISTRICT_PRECINCTS.id(code), path: DISTRICT_PRECINCTS.path(code), url: `urn:dsa-seats:district-precincts-2024:${code.toLowerCase()}` }, bytes: gzipSync(text, { level: 9 }), parents: [source2024(code), source2022(code), STATE_LEGISLATIVE_ROSTER.id] })),
+  ];
+  mkdirSync(join(root, DISTRICT_PRECINCTS.directory), { recursive: true });
+  for (const { artifact, bytes, parents } of packed) {
+    const path = join(root, artifact.path);
     if (process.argv.includes("--check")) { if (!bytes.equals(readFileSync(path))) fail(`CHECK_MISMATCH:${artifact.id}`); continue; }
     writeFileSync(path, bytes);
     // Read again: the run takes minutes, and another package may have been pinned meanwhile.

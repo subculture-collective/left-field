@@ -21,6 +21,13 @@ interface Store { readonly book: Workbook; readonly set: (next: (current: Workbo
 const Notes = createContext<Store>({ book: BLANK, set: () => undefined });
 const setNote = (id: BriefNoteId, patch: Partial<Note>) => (book: Workbook): Workbook => ({ ...book, notes: { ...book.notes, [id]: { ...book.notes[id], ...patch } } });
 const written = (note: Note): boolean => note.text.trim() !== "";
+const briefKey = (seatId: string): string => `left-field-brief:${seatId}`;
+
+/** How many of a brief's sections this browser holds text for. */
+export function useBriefProgress(seatId: string): Readonly<{ done: number; total: number }> {
+  const [book] = useStoredState<Workbook>(briefKey(seatId), BLANK), notes = Object.values(book.notes);
+  return { done: notes.filter(written).length, total: notes.length };
+}
 
 /** Reads a saved file; null when it is not one, or belongs to another seat. */
 export function parseNotesFile(text: string, seatId: string): Workbook | "other_seat" | null {
@@ -34,7 +41,7 @@ export function parseNotesFile(text: string, seatId: string): Workbook | "other_
 }
 
 export function BriefWorkbook({ seatId, fileName, children }: { seatId: string; fileName: string; children: ReactNode }) {
-  const [book, set] = useStoredState<Workbook>(`left-field-brief:${seatId}`, BLANK), store = useMemo(() => ({ book, set }), [book, set]);
+  const [book, set] = useStoredState<Workbook>(briefKey(seatId), BLANK), store = useMemo(() => ({ book, set }), [book, set]);
   const [message, setMessage] = useState(""), picker = useRef<HTMLInputElement>(null), done = Object.values(book.notes).filter(written).length, total = Object.keys(book.notes).length, anything = done > 0 || book.preparedFor !== "" || book.preparedBy !== "" || Object.values(book.notes).some((note) => note.hours !== "");
   async function open(file: File | undefined): Promise<void> {
     if (!file) return;

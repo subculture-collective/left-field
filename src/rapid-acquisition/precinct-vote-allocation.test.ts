@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { districtName, isCandidateRow, placePrecincts, PrecinctCollector, precinctName, tallyPresident, tallyQuestion, tallyTotal, type PrecinctOffice, type PrecinctRow, type PrecinctUnit, type SideVotes } from "./precinct-vote-allocation";
 
 const sides = (democratic: number, republican: number, other = 0): SideVotes => ({ democratic, republican, other });
-const unit = (precinct: string, president: SideVotes, lower: Record<string, SideVotes>, patch: Partial<PrecinctUnit> = {}): PrecinctUnit => ({ county: "A", precinct, president, offices: new Map([["lower" as PrecinctOffice, new Map(Object.entries(lower))]]), questions: new Map(), ...patch });
+const unit = (precinct: string, president: SideVotes, lower: Record<string, SideVotes>, patch: Partial<PrecinctUnit> = {}): PrecinctUnit => ({ county: "A", jurisdiction: "A", precinct, president, offices: new Map([["lower" as PrecinctOffice, new Map(Object.entries(lower))]]), races: new Map(), questions: new Map(), ...patch });
 const place = (units: readonly PrecinctUnit[]) => placePrecincts(units, { office: "lower", districtsFor: (own) => own, turnout: "president" });
 
 describe("districtName", () => {

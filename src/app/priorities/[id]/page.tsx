@@ -4,7 +4,9 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SeatFilingLine } from "@/components/filing-line";
+import { KeepSeat } from "@/components/keep-seat";
 import { OutcomeLine } from "@/components/outcome-line";
+import { PrivateLink } from "@/components/private-page";
 import { RegisteredLine } from "@/components/registered-line";
 import { SeatIntelligence } from "@/components/seat-intelligence";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
@@ -24,6 +26,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : { title: "Brief not found", robots: { index: false, follow: false } };
 }
 
+const SeatStart = ({ seat }: { seat: SeatFacts }) => (
+  <p className="seat-start"><KeepSeat id={seat.id} label={seat.label} link /><PrivateLink href={`/priorities/${encodeURIComponent(seat.id)}/brief`}>Make a brief</PrivateLink></p>
+);
+
 /** A seat the score cannot rank still has votes, issues and people worth reading. */
 function UnscoredSeat({ seat }: { seat: SeatFacts }) {
   return (
@@ -38,6 +44,7 @@ function UnscoredSeat({ seat }: { seat: SeatFacts }) {
           </div>
           <div className="unscored-why"><strong>Why there is no score</strong><p>{seat.unscoredReason}</p></div>
         </header>
+        <SeatStart seat={seat} />
         <SeatFilingLine seat={seat} />
         <RegisteredLine seat={seat} />
         <SeatIntelligence seat={seat} />
@@ -76,6 +83,7 @@ export default async function PriorityBrief({ params }: Props) {
             {standing.tiedWith > 1 && <small>Tie of {fmtCount(standing.tiedWith)}</small>}
           </div>
         </header>
+        {seat && <SeatStart seat={seat} />}
 
         <section className="brief-columns">
           <article>

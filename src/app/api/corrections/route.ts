@@ -4,11 +4,11 @@ import { CorrectionRepository, type SubmitCorrectionResult } from "@/corrections
 import { correctionAnonymousSubjectHash, generateCorrectionIdempotencyToken, isCorrectionIdempotencyToken, issueCorrectionCsrf, parseCorrectionCsrfCookie, parseCorrectionSecurityConfig, validateCorrectionRequestHeaders, verifyCorrectionCsrf, type CorrectionSecurityConfig, type VerifiedCorrectionGate } from "@/corrections/security";
 import { correctionPublicOutcomeSchema, parseCorrectionSubmission } from "@/domain/corrections";
 import { readFeatureGates, type FeatureGates } from "@/features/gates";
+import { readBoundedJson } from "@/lib/bounded-json";
 
 export const runtime = "nodejs";
 
 const MAX_BODY_BYTES = 32 * 1024;
-const BODY_READ_DEADLINE_MS = 5_000;
 const NO_STORE = { "Cache-Control": "no-store", "Content-Type": "application/json; charset=utf-8" };
 const JSON_CONTENT_TYPE = /^application\/json(?:\s*;\s*charset=utf-8)?$/i;
 type Repository = Pick<CorrectionRepository, "consumeAttempt" | "submit">;
@@ -21,37 +21,6 @@ export interface CorrectionHandlerDependencies {
 
 function response(status: number, body: object, headers?: HeadersInit): Response {
   return Response.json(body, { status, headers: { ...NO_STORE, ...headers } });
-}
-async function readBoundedJson(request: Request): Promise<unknown> {
-  const reader = request.body?.getReader();
-  if (!reader) throw new Error("malformed");
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  const deadline = new Promise<never>((_, reject) => {
-    timeout = setTimeout(() => {
-      void reader.cancel().catch(() => undefined);
-      reject(new Error("malformed"));
-    }, BODY_READ_DEADLINE_MS);
-  });
-  try {
-    while (true) {
-      const next = await Promise.race([reader.read(), deadline]);
-      if (next.done) break;
-      size += next.value.byteLength;
-      if (size > MAX_BODY_BYTES) {
-        // Cancellation is best-effort: a hostile stream must not hold this response open.
-        void reader.cancel().catch(() => undefined);
-        throw new RangeError("too_large");
-      }
-      chunks.push(next.value);
-    }
-  } finally { if (timeout) clearTimeout(timeout); reader.releaseLock(); }
-  const bytes = new Uint8Array(size);
-  let offset = 0;
-  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  try { return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); }
-  catch { throw new Error("malformed"); }
 }
 function hash(value: string): Buffer { return createHash("sha256").update(value).digest(); }
 function retryAfter(value: number | null): string { return String(Math.max(1, Math.min(3600, Math.floor(value ?? 1)))); }
@@ -92,7 +61,7 @@ export function createCorrectionHandler(dependencies: CorrectionHandlerDependenc
       const key = request.headers.get("idempotency-key");
       if (!isCorrectionIdempotencyToken(key)) return response(400, { status: "malformed" });
       let submission;
-      try { submission = parseCorrectionSubmission(await readBoundedJson(request)); }
+      try { submission = parseCorrectionSubmission(await readBoundedJson(request, MAX_BODY_BYTES)); }
       catch (error) { return error instanceof RangeError ? response(413, { status: "too_large" }) : response(400, { status: "malformed" }); }
       let result: SubmitCorrectionResult;
       try {

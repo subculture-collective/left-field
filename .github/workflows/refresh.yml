@@ -60,6 +60,11 @@ jobs:
           CYCLE: ${{ github.event.inputs.cycle }}
         run: |
           if [ -n "$CYCLE" ]; then npm run rapid:refresh -- --cycle "$CYCLE"; else npm run rapid:refresh; fi
+      - name: Retain the latest union elections
+        # The Labor Board's site drops some connections. The elections already
+        # retained stay good, so a week it cannot be read does not stop the rest.
+        continue-on-error: true
+        run: npm run acquire:union-elections
       - name: Probe state returns against their pins
         # Re-fetches every declared state-returns URL and reports which files the
         # publisher has changed since they were pinned (a re-issued canvass, a

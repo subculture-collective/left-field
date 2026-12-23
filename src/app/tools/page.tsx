@@ -13,9 +13,12 @@ const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; g
   { href: "/states", title: "Read your state", what: "One page for each state: every office and who holds it, how contested its primaries are, when to file, how it voted on the issues and where its records are.", gives: ["The seats to look at first", "Who may get the voter list, and for what"] },
   { href: "/find", title: "Find a seat", what: "Start from your county, city or town, or search every seat in Congress, the governorships and the state legislatures by how the holder won, how the district voted and who lives there.", gives: ["Every seat your area votes for", "Holders who won a primary with under 60%", "Seats nobody contested", "Any list as a spreadsheet"] },
   { href: "/issues", title: "See what its voters decided", what: "Ballot questions on wages, housing, health care and abortion, counted in each district beside the vote for president.", gives: ["Issues that ran ahead of the party", "Republican seats where the left’s side won"] },
+  { href: "/unions", title: "Find who organizes there", what: "Union elections at private workplaces since October 2020, with the count at each. A union that just won one knows how to find people and turn them out.", gives: ["The unions winning in a district", "The largest workplaces that voted one in"] },
   { href: "/compare", title: "Choose between seats", what: "Put up to four seats side by side: how each was won, what it takes to win, how it voted on the issues, who lives there and when filing closes.", gives: ["Where the seats differ most", "A page you can send or print"] },
   { href: "/tools/campaign-math", title: "Count the votes", what: "Start from the seat’s own turnout and work out the votes to win, the conversations and hours to find them, and the money to raise.", gives: ["A plan you can print or send as a link", "What changes if turnout or support is off"], isPrivate: true },
+  { href: "/tools/precincts", title: "Knock where it counts", what: "Every precinct in a district with its 2024 votes, the ones with the most Harris votes first, and how far the seat’s own Democrat ran behind her in each.", gives: ["The precincts that hold half the votes", "Harris voters who skipped this race", "The whole list as a spreadsheet"] },
   { href: "/tools/polling", title: "Ask the district", what: "Plan a poll one person can run, write the questions, weight the answers to the district’s Census figures and write the methods statement.", gives: ["A question checker for leading wording", "Themes and tone in open-ended answers", "Real votes to test the sample against"], isPrivate: true },
+  { href: "/tools/my-seats", title: "Keep your seats together", what: "A list of the seats you are working on, with where each one stands and the next step. Each visit shows what changed since the last.", gives: ["New candidates, holders, dates and scores", "Every filing day in one calendar file"], isPrivate: true },
   { href: "/tools/brief", title: "Write the brief", what: "Three or four printed pages on one seat for the people who have to decide. The record is filled in and the open questions are listed.", gives: ["Room for what your own research finds", "A file to carry on with elsewhere"] },
   { href: "/calendar", title: "File on time", what: "The filing day and primary for every state’s 2027 and 2028 elections, with the rule behind each date.", gives: ["A calendar file for your phone"] },
 ];
@@ -27,7 +30,7 @@ export default function Tools() {
         <header className="tool-hero">
           <p className="eyebrow">TOOLS</p>
           <h1>From a seat to a campaign</h1>
-          <p className="lede">Eight free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+          <p className="lede">Eleven free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
         </header>
         <ol className="tool-steps">
           {STEPS.map((step) => (
@@ -41,7 +44,7 @@ export default function Tools() {
           <h2 id="tools-limits">What they leave out</h2>
           <ul>
             <li>No voter files, no names of voters or donors, and no forecast of who will win.</li>
-            <li>The poll kit and the brief keep your work in your browser. A campaign plan is kept in the page’s address, so anyone you send it to can read it. The site’s visit records are off on all three.</li>
+            <li>The poll kit, your list of seats and the brief keep your work in your browser. A campaign plan is kept in the page’s address, so anyone you send it to can read it. The site’s visit records are off on all four.</li>
             <li>A tool shows where its numbers come from and marks the ones that are guesses. Replace the guesses with your own.</li>
           </ul>
           <p>Want someone to do this for a seat with you? <Link href="/research">Seat research</Link>.</p>

@@ -127,12 +127,12 @@ export function readWorkbookSheet(
     const raw = body.match(/<v(?:\s[^>]*)?>([\s\S]*?)<\/v>/)?.[1];
     cells.set(
       reference,
-      type === "s"
-        ? (shared[workbookInteger(raw)] ?? fail("SHARED_STRING_INVALID"))
-        : type === "inlineStr"
-          ? textNodes(body)
-          : raw === undefined
-            ? ""
+      type === "inlineStr"
+        ? textNodes(body)
+        : raw === undefined
+          ? ""
+          : type === "s"
+            ? (shared[workbookInteger(raw)] ?? fail("SHARED_STRING_INVALID"))
             : decode(raw),
     );
   }

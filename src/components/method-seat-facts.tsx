@@ -31,6 +31,8 @@ export function MethodSeatFacts() {
           <li>The same steps run on U.S. House districts, where the answer is known, miss it by {check(houseCheck)}. Against the ten states’ own counts they miss by {check(officialCheck)}.</li>
           <li>These votes are shown on seat pages and in the finder. A state-legislative score uses the seat’s own last general election. It uses these votes instead only where one of the two parties had no candidate.</li>
         </ul>
+        <h3>Votes by precinct</h3>
+        <p>A seat’s <Link prefetch={false} href="/tools/precincts">precinct list</Link> is the same sum taken apart, so it adds up to the figure worked out from the returns. Where the state’s own count differs from it by more than 2%, the page gives both. Early, mail and provisional votes that a county reports under one heading are listed separately, because they cannot be placed in a neighborhood. A candidate named by two parties, as in New York, is counted once under the party that brought most of the votes. Where a county’s returns leave out a race’s parties, that race is not shown for the county.</p>
         <h3>Ballot questions</h3>
         <p>{fmtCount(questions.questions)} statewide questions from 2022 and 2024 in {questions.states} states are placed the same way, in {fmtCount(questions.stateDistricts)} legislative and {fmtCount(questions.houseDistricts)} U.S. House districts. A question is used only when its precincts add up to the state’s published result. Left Field chose the questions and which answer counts as the left’s. <Link prefetch={false} href="/issues">All of them, with that choice shown</Link>.</p>
       </section>

@@ -8,6 +8,7 @@ import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { People } from "@/components/seat-intelligence";
+import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-elections";
 import { VoterList } from "@/components/voter-list";
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
@@ -16,6 +17,7 @@ import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
 import { pageMetadata } from "@/lib/seo";
 import { stateOverview, type OfficeSummary } from "@/lib/state-overview";
 import { stateResearchFor } from "@/lib/state-research";
+import { tally, unionElections, unionQuerySearch } from "@/lib/union-elections";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 
 export const dynamic = "force-dynamic";
@@ -73,7 +75,7 @@ export default async function StatePage({ params }: Props) {
   const { code } = await params, state = stateOverview(code.toUpperCase());
   if (!state) notFound();
   if (code !== state.code) permanentRedirect(`/states/${state.code}`);
-  const now = new Date(), { name, seats, offices } = state, district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
+  const now = new Date(), { name, seats, offices } = state, district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), unions = tally(unionElections().filter((row) => row.stateCode === state.code)), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
   return (
     <Shell>
       <main id="content" className="page state-page">
@@ -144,6 +146,16 @@ export default async function StatePage({ params }: Props) {
         </section>
 
         {whole && <section className="record-section" aria-labelledby="state-people-title"><h2 id="state-people-title">Who lives here</h2><People seat={whole} profile={profileForSeat(whole)} /></section>}
+
+        <section className="record-section" aria-labelledby="state-unions-title">
+          <h2 id="state-unions-title">Where workers voted on a union</h2>
+          {unions.elections > 0 ? <>
+            <p>Private workplaces here held <strong>{fmtCount(unions.elections)}</strong> union elections in cases that closed {unionSpanWords()}. The union won {fmtCount(unions.won)}, at workplaces where {fmtCount(unions.workers)} people could vote.</p>
+            <UnionWinners tally={unions} />
+            {unions.largest.length > 0 && <UnionTable rows={unions.largest} label={`Largest workplaces in ${name} that voted a union in`} state={false} />}
+            <p className="seat-note">The table shows the largest workplaces that voted a union in. The National Labor Relations Board covers most private employers and leaves out public workers, railroads and airlines. <Link prefetch={false} href={`/unions${unionQuerySearch({ state: state.code })}`}>All {fmtCount(unions.elections)} elections</Link>.</p>
+          </> : <p className="seat-gap">The National Labor Relations Board closed no union election here {unionSpanWords()}.</p>}
+        </section>
 
         <section className="record-section" aria-labelledby="research-title">
           <h2 id="research-title">Where the records are</h2>

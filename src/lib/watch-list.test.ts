@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+
+import { byFiling, change, changes, cleanList, drop, EMPTY_LIST, factsOf, keep, listFile, mergeLists, readListFile, WATCH_LIMIT, type WatchedFacts, type WatchedSeat } from "./watch-list";
+import { watchedSeat, watchReply } from "./watched-seats";
+import { seatFactsFor } from "./seat-facts";
+
+const day = (date: string): string => date;
+const facts: WatchedFacts = { holder: "Ann Lee", party: "Republican", nextElection: 2028, score: 40, filing: null, primary: "2028-05-16", lastPrimary: "unopposed, 2026", lastGeneral: "R+4.0, 2026", registered: [{ name: "Ann Lee Jr", party: "Democratic", active: false }], unionElections: 4, unionWins: 2 };
+
+describe("a list of kept seats", () => {
+  it("keeps each seat once, in the order they were added, up to the limit", () => {
+    const list = keep(keep(EMPTY_LIST, ["seat_house_pa_10_current"]), ["seat_house_ny_16_current", "seat_house_pa_10_current"]);
+    expect(list.seats.map(({ id }) => id)).toEqual(["seat_house_pa_10_current", "seat_house_ny_16_current"]);
+    expect(drop(list, "seat_house_pa_10_current").seats).toHaveLength(1);
+    expect(keep(EMPTY_LIST, Array.from({ length: WATCH_LIMIT + 5 }, (_, index) => `seat_house_xx_${index}_current`)).seats).toHaveLength(WATCH_LIMIT);
+  });
+  it("reads back its own file and refuses anything else", () => {
+    const list = change(keep(EMPTY_LIST, ["seat_house_pa_10_current"]), "seat_house_pa_10_current", { stage: "talking", next: "Call the county chair", seen: facts });
+    expect(readListFile(listFile(list))).toEqual(list);
+    for (const other of ["", "null", "[]", "{}", '{"schema":"left-field-brief-v1","seats":[]}']) expect(readListFile(other)).toBeNull();
+  });
+  it("drops what is not a seat and mends a stage it does not know", () => {
+    expect(cleanList({ seats: [null, 3, { id: "<script>" }, { id: "seat_house_pa_10_current", stage: "toString", next: 7, seen: "x" }] }).seats).toEqual([{ id: "seat_house_pa_10_current", stage: "watching", next: "", seen: null }]);
+  });
+  it("lets an opened file win for its own seats and keeps the others", () => {
+    const mine = change(keep(EMPTY_LIST, ["seat_a_1", "seat_b_1"]), "seat_a_1", { next: "old" }), file = change(keep(EMPTY_LIST, ["seat_a_1"]), "seat_a_1", { next: "new" });
+    expect(mergeLists(mine, file).seats.map(({ id, next }) => [id, next])).toEqual([["seat_a_1", "new"], ["seat_b_1", ""]]);
+  });
+});
+
+describe("what changed between two visits", () => {
+  it("says nothing when nothing moved", () => { expect(changes(facts, { ...facts }, day)).toEqual([]); });
+  it("names each change", () => {
+    const now: WatchedFacts = { ...facts, holder: "Bo Diaz", party: "Democratic", score: 61.25, filing: "2028-03-07", primary: "2028-05-23", registered: [{ name: "Ann Lee Jr", party: "Democratic", active: true }, { name: "Cy Roe", party: "Republican", active: false }], unionElections: 6, unionWins: 3, lastGeneral: "D+1.0, 2027" };
+    expect(changes(facts, now, day)).toEqual([
+      "New holder: Bo Diaz (Democratic). It was Ann Lee.", "Filing deadline set: 2028-03-07.", "Primary moved from 2028-05-16 to 2028-05-23.",
+      "Ann Lee Jr (Democratic) reported over $5,000.", "Cy Roe (Republican) registered to run.", "Last general election now reads: D+1.0, 2027.", "2 more union elections counted, 1 won.", "Priority score: 61.3, was 40.0.",
+    ]);
+  });
+  it("does not call last cycle's candidates withdrawn when the next election changes", () => {
+    expect(changes(facts, { ...facts, nextElection: 2030, registered: [] }, day)).toEqual(["Next election: 2030, was 2028."]);
+  });
+});
+
+describe("today's facts for kept seats", () => {
+  it("answers for known seats, names the unknown and gives their dates once each", () => {
+    const reply = watchReply(["seat_house_pa_10_current", "seat_house_ny_16_current", "seat_gone"]);
+    expect(reply.seats.map(({ label }) => label)).toEqual(["PA-10", "NY-16"]);
+    expect(reply.unknown).toEqual(["seat_gone"]);
+    expect(reply.calendar).toContain("BEGIN:VEVENT");
+    expect(new Set(reply.calendar.match(/UID:.*/g))).toHaveProperty("size", reply.calendar.match(/UID:.*/g)!.length);
+  });
+  it("leaves the holder out of the people registered against them, and tracks no one for a state office", () => {
+    const house = watchedSeat(seatFactsFor("seat_house_ny_16_current")!), state = watchedSeat(seatFactsFor("seat_state_ny_lower_57_1")!);
+    expect(house.registered?.some(({ name }) => name === house.holder)).toBe(false);
+    expect(state.registered).toBeNull();
+    expect(Object.keys(factsOf(state))).not.toContain("label");
+  });
+  it("sorts by filing day and puts seats passed on at the end", () => {
+    const row = (label: string, filing: string | null, stage: "watching" | "passed" = "watching") => ({ kept: { id: label, stage, next: "", seen: null }, now: { ...facts, id: label, label, office: "", stateCode: "", rank: null, unscoredReason: null, filingTime: null, filingNote: null, president: null, filing } satisfies WatchedSeat });
+    expect([row("Later", "2028-03-01"), row("Passed", "2027-01-05", "passed"), row("Unset", null), row("First", "2027-02-01")].sort(byFiling).map(({ now }) => now.label)).toEqual(["First", "Later", "Unset", "Passed"]);
+  });
+});

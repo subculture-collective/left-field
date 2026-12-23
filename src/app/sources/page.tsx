@@ -637,6 +637,12 @@ export default async function Sources() {
               use="The 2024 vote for president in each state-legislative district. A district without a figure shows the reason."
             />
             <SourceInput
+              title="Votes by precinct"
+              coverage="2024"
+              source="Precinct returns from the MIT Election Data and Science Lab; precinct names from the Minnesota Secretary of State and, for Pennsylvania, OpenElections"
+              use="Which precincts each district’s votes came from, and how its own candidates did there. A district without a list shows the reason."
+            />
+            <SourceInput
               title="Ballot questions"
               coverage={`${BALLOT_QUESTIONS.length} questions`}
               source="Precinct returns for 2022 and 2024, MIT Election Data and Science Lab, checked against each state's published result"
