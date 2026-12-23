@@ -211,6 +211,7 @@
     "rapid:freeze-pre-election": "tsx scripts/rapid/freeze-pre-election-snapshot.ts",
     "report:unreached": "tsx scripts/report-unreached-modules.ts",
     "acquire:union-elections": "tsx scripts/rapid/acquire-union-elections.ts",
+    "acquire:precinct-names": "tsx scripts/rapid/acquire-precinct-names.ts",
     "acquire:member-records": "tsx scripts/rapid/acquire-member-records.ts",
     "generate:member-records": "tsx scripts/rapid/generate-member-records.ts"
   },

@@ -69,13 +69,17 @@ export function precinctName(value: string): string {
 
 export interface PrecinctUnit {
   readonly county: string;
+  readonly jurisdiction: string;
   readonly precinct: string;
   readonly president: SideVotes;
   /** Legislative votes by office, then district. */
   readonly offices: Map<PrecinctOffice, Map<string, SideVotes>>;
+  /** The same votes with all of a candidate's lines counted for the candidate's main party, as where the Working Families Party names the Democrat too. */
+  readonly races: Map<PrecinctOffice, Map<string, SideVotes>>;
   readonly questions: Map<string, QuestionVotes>;
 }
 
+const candidateKey = (row: Pick<PrecinctRow, "office" | "district" | "candidate">): string => `${row.office}\u0001${row.district}\u0001${row.candidate.trim().toUpperCase()}`;
 /**
  * Collects one state's rows. Some files list each voting mode, some list a
  * total, and a few list both; the larger of the two is the candidate's count.
@@ -93,12 +97,24 @@ export class PrecinctCollector {
     if (row.total) entry.total += row.votes; else entry.modes += row.votes;
   }
 
+  /** The party line that brought each candidate the most votes. */
+  private mainSides(): ReadonlyMap<string, VoteSide> {
+    const sums = new Map<string, SideVotes>();
+    for (const { row, total, modes } of this.counts.values()) {
+      if (row.office === "president" || row.office === "question") continue;
+      const key = candidateKey(row); let sum = sums.get(key);
+      if (!sum) sums.set(key, (sum = empty()));
+      sum[row.side] += Math.max(total, modes);
+    }
+    return new Map([...sums].map(([key, sum]) => [key, SIDES.reduce((most, side) => sum[side] > sum[most] ? side : most)]));
+  }
+
   units(): Map<string, PrecinctUnit> {
-    const units = new Map<string, PrecinctUnit>();
+    const units = new Map<string, PrecinctUnit>(), mainSides = this.mainSides();
     for (const [, { row, total, modes }] of this.counts) {
       const key = this.unitKey(row), votes = Math.max(total, modes);
       let unit = units.get(key);
-      if (!unit) units.set(key, (unit = { county: row.county, precinct: row.precinct, president: empty(), offices: new Map(), questions: new Map() }));
+      if (!unit) units.set(key, (unit = { county: row.county, jurisdiction: row.jurisdiction, precinct: row.precinct, president: empty(), offices: new Map(), races: new Map(), questions: new Map() }));
       if (row.office === "president") { unit.president[row.side] += votes; continue; }
       if (row.office === "question") {
         let answers = unit.questions.get(row.district);
@@ -106,11 +122,13 @@ export class PrecinctCollector {
         answers[row.candidate === "YES" ? "yes" : "no"] += votes;
         continue;
       }
-      let districts = unit.offices.get(row.office);
-      if (!districts) unit.offices.set(row.office, (districts = new Map()));
-      let side = districts.get(row.district);
-      if (!side) districts.set(row.district, (side = empty()));
-      side[row.side] += votes;
+      for (const [offices, side] of [[unit.offices, row.side], [unit.races, mainSides.get(candidateKey(row))!]] as const) {
+        let districts = offices.get(row.office);
+        if (!districts) offices.set(row.office, (districts = new Map()));
+        let sum = districts.get(row.district);
+        if (!sum) districts.set(row.district, (sum = empty()));
+        sum[side] += votes;
+      }
     }
     return units;
   }
@@ -187,6 +205,7 @@ export function placePrecincts(units: Iterable<PrecinctUnit>, options: Allocatio
   return { placements, unplaced };
 }
 
+export interface PrecinctPart<Choice extends string> { readonly unit: PrecinctUnit; readonly votes: Readonly<Record<Choice, number>> }
 export interface DistrictTally<Choice extends string> {
   readonly district: string;
   readonly votes: Record<Choice, number>;
@@ -196,19 +215,23 @@ export interface DistrictTally<Choice extends string> {
   unplacedVotes: number;
   /** Assigned votes by county, for the county quality gate. */
   readonly counties: Map<string, number>;
+  /** The precincts the votes came from, each with its own part. */
+  readonly precincts: readonly PrecinctPart<Choice>[];
 }
 const sumOf = (votes: Readonly<Record<string, number>>): number => Object.values(votes).reduce((sum, value) => sum + value, 0);
 export const tallyTotal = (tally: Pick<DistrictTally<string>, "votes">): number => sumOf(tally.votes);
 
 function tallyVotes<Choice extends string>(placed: PlacedPrecincts, votesOf: (unit: PrecinctUnit) => Readonly<Record<Choice, number>> | undefined, shareOf: (placement: Placement, choice: Choice) => number): Map<string, DistrictTally<Choice>> {
-  const tallies = new Map<string, DistrictTally<Choice>>(), unplaced = new Map<string, number>(), placedByCounty = new Map<string, number>();
+  const tallies = new Map<string, DistrictTally<Choice> & { precincts: PrecinctPart<Choice>[] }>(), unplaced = new Map<string, number>(), placedByCounty = new Map<string, number>();
   for (const placement of placed.placements) {
     const votes = votesOf(placement.unit), county = placement.unit.county;
     if (!votes || sumOf(votes) === 0) continue;
     const choices = Object.keys(votes) as Choice[];
     let entry = tallies.get(placement.district), given = 0;
-    if (!entry) tallies.set(placement.district, (entry = { district: placement.district, votes: Object.fromEntries(choices.map((choice) => [choice, 0])) as Record<Choice, number>, splitVotes: 0, unplacedVotes: 0, counties: new Map() }));
-    for (const choice of choices) { const part = votes[choice] * shareOf(placement, choice); entry.votes[choice] += part; given += part; }
+    if (!entry) tallies.set(placement.district, (entry = { district: placement.district, votes: Object.fromEntries(choices.map((choice) => [choice, 0])) as Record<Choice, number>, splitVotes: 0, unplacedVotes: 0, counties: new Map(), precincts: [] }));
+    const parts = {} as Record<Choice, number>;
+    for (const choice of choices) { const part = votes[choice] * shareOf(placement, choice); entry.votes[choice] += part; given += part; parts[choice] = part; }
+    entry.precincts.push({ unit: placement.unit, votes: parts });
     if (placement.split) entry.splitVotes += given;
     entry.counties.set(county, (entry.counties.get(county) ?? 0) + given);
   }

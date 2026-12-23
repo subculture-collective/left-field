@@ -288,13 +288,18 @@ function answerIndex(): ReadonlyMap<string, readonly SeatAnswer[]> {
   }
   return (answers = map);
 }
+/** How the precinct packages name a seat's district; null for a statewide office. */
+export function districtOf(seat: Pick<SeatFacts, "id" | "chamber" | "label">): Readonly<{ chamber: string; district: string }> | null {
+  if (seat.chamber === "house") return { chamber: "house", district: seat.label };
+  const summary = summaries().get(seat.id);
+  return summary ? { chamber: summary.chamber, district: districtKey(summary.district) } : null;
+}
 /** The questions a seat's own voters answered, newest first. For a statewide office that is the whole state's answer. */
 export function answersForSeat(seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): readonly SeatAnswer[] {
   if (seat.chamber === "senate" || seat.chamber === "governor") {
     return questionPackage().questions.map((result) => ({ result, question: ballotQuestion(result.id) })).filter(({ question }) => question.stateCode === seat.stateCode).sort((left, right) => right.question.year - left.question.year)
       .map(({ result: { statewide }, question }) => { const share = round((100 * statewide[question.counted]) / (statewide.yes + statewide.no))!; return { question, share, statewideShare: share, votes: statewide.yes + statewide.no, quality: "measured" as const }; });
   }
-  const summary = summaries().get(seat.id);
-  const key = seat.chamber === "house" ? `${seat.stateCode}|house|${seat.label}` : summary ? `${summary.stateCode}|${summary.chamber}|${districtKey(summary.district)}` : null;
-  return key === null ? [] : [...(answerIndex().get(key) ?? [])].sort((left, right) => right.question.year - left.question.year);
+  const own = districtOf(seat);
+  return own === null ? [] : [...(answerIndex().get(`${seat.stateCode}|${own.chamber}|${own.district}`) ?? [])].sort((left, right) => right.question.year - left.question.year);
 }

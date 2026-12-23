@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -108,6 +108,27 @@ test("a seat's page opens both tools with that seat filled in", async ({ page })
   await expect(page.locator("main")).toContainText("NY-14");
 });
 
+test("a district's precincts can be searched, put in another order and downloaded", async ({ page }) => {
+  await navigate(page, "/tools/precincts?q=pa-10");
+  await page.getByRole("link", { name: /PA-10/ }).click();
+  await expect(page).toHaveURL(/\/priorities\/seat_house_pa_10_current\/precincts$/);
+  const table = page.getByRole("region", { name: "The district’s precincts" }), rows = table.locator("tbody tr"), heading = page.locator(".finder-count h2");
+  await expect(table.getByRole("columnheader", { name: "Running total" })).toBeVisible();
+  await expect(rows).toHaveCount(50);
+  const count = Number((await heading.innerText()).replace(/\D/g, "")), votes = async (cell: number): Promise<number> => Number((await rows.first().locator("td").nth(cell).innerText()).replace(/\D/g, ""));
+  const most = await votes(0);
+  await page.getByRole("combobox", { name: "Order" }).selectOption("behind");
+  await page.getByRole("button", { name: "Show precincts" }).click();
+  await expect(page).toHaveURL(/sort=behind/);
+  await expect(table.getByRole("columnheader", { name: "Running total" })).toHaveCount(0);
+  expect(await votes(0)).toBeLessThanOrEqual(most);
+  await page.getByRole("textbox", { name: "Search" }).fill("no such place");
+  await page.getByRole("button", { name: "Show precincts" }).click();
+  await expect(page.getByRole("heading", { name: /No precinct matches/ })).toBeVisible();
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download all as CSV" }).click()]);
+  expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/).length).toBeGreaterThan(count);
+});
+
 test("ticked seats open side by side, and a search adds another", async ({ page }) => {
   await navigate(page, "/find?q=ny+14");
   await page.getByRole("checkbox", { name: /^Choose NY-14,/ }).check();
@@ -147,8 +168,8 @@ test("a brief keeps what is typed, saves it to a file and prints what is missing
 
 test("kept seats stay in this browser, take notes, and say what changed", async ({ page }) => {
   await navigate(page, `/priorities/${NY14}`);
-  await page.getByRole("button", { name: "Keep NY-14" }).click();
-  await expect(page.getByRole("button", { name: "Stop keeping NY-14" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Keep this seat NY-14" }).click();
+  await expect(page.getByRole("button", { name: "Kept NY-14" })).toHaveAttribute("aria-pressed", "true");
 
   await navigate(page, "/find?q=pa+10");
   await page.getByRole("checkbox", { name: /^Choose PA-10,/ }).check();

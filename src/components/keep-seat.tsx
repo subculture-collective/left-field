@@ -15,7 +15,7 @@ export function KeepSeat({ id, label, link = false }: { id: string; label: strin
   const [list, set] = useWatchList(), kept = list.seats.some((seat) => seat.id === id), full = !kept && list.seats.length >= WATCH_LIMIT;
   return (
     <span className="keep-seat">
-      <button type="button" aria-pressed={kept} aria-label={kept ? `Stop keeping ${label}` : `Keep ${label}`} disabled={full} onClick={() => set((current) => kept ? drop(current, id) : keep(current, [id]))}>{kept ? "✓ Kept" : "Keep this seat"}</button>
+      <button type="button" aria-pressed={kept} disabled={full} onClick={() => set((current) => kept ? drop(current, id) : keep(current, [id]))}>{kept ? <><span aria-hidden="true">✓ </span>Kept</> : "Keep this seat"}<span className="sr-only"> {label}</span></button>
       {full && <small>Your list holds {WATCH_LIMIT} seats, the most it can.</small>}
       {link && kept && <YourSeats />}
     </span>

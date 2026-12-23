@@ -11,6 +11,7 @@ import { OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
+import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
@@ -154,6 +155,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <People seat={seat} profile={profileForSeat(seat)} />
             <h3>Where they live</h3>
             <DistrictPlaces seat={seat} limit={5} links={false} />
+            {place === "district" && <><h3>Where to knock first</h3><DistrictPrecincts seat={seat} most={10} links={false} /></>}
             {districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} limit={5} links={false} /></>}
           </section>
 
@@ -170,6 +172,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <ul className="brief-sources">
               {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s retained returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
               <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : "an estimate from precinct returns" : "none for this seat"}.</li>
+              {place === "district" && <li>Votes by precinct: 2024 precinct returns collected by the MIT Election Data and Science Lab.</li>}
               <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>
               <li>Counties, cities and shared voters: Census Bureau, 2020 census blocks and its block lists for the 2026 district lines.</li>
               {answers.length > 0 && <li>Ballot questions: the precincts’ own counts.</li>}

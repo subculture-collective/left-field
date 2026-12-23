@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
+import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
@@ -178,6 +179,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         {!statewide && districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} /></>}
         <p><Link prefetch={false} href={`/states/${seat.stateCode}`}>{US_STATE_NAMES[seat.stateCode]} as a whole: its offices, filing dates and voter list</Link></p>
       </section>
+
+      {!statewide && (
+        <section className="record-section" aria-labelledby="precincts-title">
+          <p className="eyebrow">PRECINCTS</p>
+          <h2 id="precincts-title">Where to knock first</h2>
+          <DistrictPrecincts seat={seat} />
+        </section>
+      )}
 
       <section className="record-section" aria-labelledby="unions-title">
         <p className="eyebrow">WORK</p>
