@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/brief-notes";
 import { SeatFilingLine } from "@/components/filing-line";
+import { RegisteredLine } from "@/components/registered-line";
 import { OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
@@ -114,6 +115,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {!seat.primary && seat.primaryReason && <p className="seat-gap">Primary: {seat.primaryReason}</p>}
             {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
             {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} />}
+            <RegisteredLine seat={seat} />
             {note("candidates")}
           </section>
 

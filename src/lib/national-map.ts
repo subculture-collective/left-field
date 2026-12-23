@@ -101,8 +101,8 @@ export function mapCandidates(master: readonly FecCandidateMasterRow[], summary:
 
 /** "OCASIO-CORTEZ, ALEXANDRIA MS." → "Alexandria Ocasio-Cortez". */
 export function displayName(fecName: string): string {
-  const [last = "", rest = ""] = fecName.split(",").map((part) => part.trim());
-  const given = rest.split(/\s+/).filter((token) => token && !/^(MR|MRS|MS|DR|HON|REV)\.?$/i.test(token));
+  const [last = "", rest = ""] = fecName.replace(/- /g, "-").split(",").map((part) => part.trim());
+  const given = rest.split(/\s+/).filter((token) => token && !/^(MR|MRS|MS|DR|HON|REV|PASTOR|PHD|MD|ESQ|YN2)\.?$/i.test(token));
   const suffix = given.length > 1 && /^(JR|SR|II|III|IV)\.?$/i.test(given[given.length - 1]!) ? given.pop()! : "";
   const title = (value: string) => value.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, lead: string, letter: string) => lead + letter.toUpperCase()).replace(/\bMc(\p{L})/gu, (_, letter: string) => `Mc${letter.toUpperCase()}`);
   const tail = /^(JR|SR)\.?$/i.test(suffix) ? `${title(suffix.replace(/\.$/, ""))}.` : suffix.toUpperCase();

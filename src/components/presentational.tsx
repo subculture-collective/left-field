@@ -180,6 +180,9 @@ export function Shell({
           <Link prefetch={false} href="/outcomes">
             2026 outcomes
           </Link>
+          <Link prefetch={false} href="/registered">
+            Registered to run
+          </Link>
           <Link prefetch={false} href="/corrections">
             Corrections
           </Link>

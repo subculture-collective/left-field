@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SeatFilingLine } from "@/components/filing-line";
 import { OutcomeLine } from "@/components/outcome-line";
+import { RegisteredLine } from "@/components/registered-line";
 import { SeatIntelligence } from "@/components/seat-intelligence";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { comingElectionYear, electionHeld, nextRegularElectionYear } from "@/lib/election-years";
@@ -38,6 +39,7 @@ function UnscoredSeat({ seat }: { seat: SeatFacts }) {
           <div className="unscored-why"><strong>Why there is no score</strong><p>{seat.unscoredReason}</p></div>
         </header>
         <SeatFilingLine seat={seat} />
+        <RegisteredLine seat={seat} />
         <SeatIntelligence seat={seat} />
       </main>
     </Shell>
@@ -102,6 +104,7 @@ export default async function PriorityBrief({ params }: Props) {
             )}
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
             <SeatFilingLine seat={seat ?? { stateCode: row.stateCode, chamber: row.chamber, nextElection: row.nextElectionYear }} />
+            {seat && <RegisteredLine seat={seat} />}
             <dl className="brief-facts">
               <dt>{row.marginSource === "own_race" ? "Own-race margin" : "2024 presidential margin"}</dt>
               <dd>{formatPartisanMargin(row.presidentialDemocraticMargin2024)}</dd>

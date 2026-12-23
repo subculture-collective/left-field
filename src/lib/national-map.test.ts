@@ -45,6 +45,7 @@ describe("map candidates", () => {
   it("writes FEC names in reading order", () => {
     expect(displayName("OCASIO-CORTEZ, ALEXANDRIA MS.")).toBe("Alexandria Ocasio-Cortez");
     expect(displayName("MCGOVERN, JAMES P JR.")).toBe("James P McGovern Jr.");
+    expect(displayName("MORENO- PEREZ, KATRINA PHD")).toBe("Katrina Moreno-Perez");
     expect(displayName("BEGICH, NICHOLAS III")).toBe("Nicholas Begich III");
   });
 });
