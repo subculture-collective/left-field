@@ -93,6 +93,8 @@
     "generate:rapid-county-demographics": "tsx scripts/rapid/generate-county-demographics.ts",
     "acquire:rapid-county-cvap": "tsx scripts/rapid/acquire-county-cvap.ts",
     "generate:rapid-county-cvap": "tsx scripts/rapid/generate-county-cvap.ts",
+    "acquire:district-profiles": "tsx scripts/rapid/acquire-district-profiles.ts",
+    "generate:district-profiles": "tsx scripts/rapid/generate-district-profiles.ts",
     "generate:house-score-v04-shadow": "tsx scripts/rapid/generate-house-score-v04-shadow.ts",
     "generate:house-score-v04-active": "tsx scripts/rapid/generate-house-score-v04-active.ts",
     "generate:house-score-v05-active": "tsx scripts/rapid/generate-house-score-v05-active.ts",
