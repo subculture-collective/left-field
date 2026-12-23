@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Fragment } from "react";
 
-import { Shell, fmtCount } from "@/components/presentational";
+import { Shell, fmtCount, fmtDate } from "@/components/presentational";
 import { KeepTicked } from "@/components/keep-seat";
+import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { cityHref, cityOfArea, filingClosed } from "@/lib/city-elections";
 import { areaLabel, MOST_REGIONS, onlyArea, regionLabel, searchAreas } from "@/lib/district-areas";
 import { paginate } from "@/lib/priority-index-view";
-import { CHAMBER_NAMES, seatFacts } from "@/lib/seat-facts";
-import { findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, SHARE_STEPS, SORT_CHOICES, SUPPORT_STEPS } from "@/lib/seat-finder";
+import { CHAMBER_NAMES, seatFacts, type SeatFacts } from "@/lib/seat-facts";
+import { recordForSeat } from "@/lib/congress-record";
+import { BILL_CHOICES, findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, SHARE_STEPS, SIGNED_CHOICES, SORT_CHOICES, SUPPORT_STEPS } from "@/lib/seat-finder";
 import { pageMetadata } from "@/lib/seo";
 import { electionHeld } from "@/lib/election-years";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
@@ -24,19 +28,22 @@ const options = (choices: Readonly<Record<string, string | Readonly<{ label: str
 const share = (value: number): string => value < 1 ? "under 1%" : value > 99 && value < 99.95 ? "over 99%" : `${Math.round(value)}%`;
 const questions = Object.fromEntries(Object.entries(ISSUE_CHOICES).filter(([key]) => !(key in QUESTION_TOPICS)));
 
+const BillsSigned = ({ seat }: { seat: SeatFacts }) => { const found = recordForSeat(seat); return found ? <>{found.signed} of {found.open}</> : <Gap reason={seat.chamber === "house" || seat.chamber === "senate" ? "The holder has left Congress." : "Only members of Congress have a bill record here."} />; };
+
 export default async function FindSeat({ searchParams }: Props) {
   const params = await searchParams, query = parseSeatQuery(params), regions = query.area ? query.area.split(",") : [];
   const withRegions = (codes: readonly string[]): string => seatQuerySearch({ ...query, area: codes.join(","), sort: query.sort === "area" && codes.length === 0 ? "rank" : query.sort });
   // A name that can mean only one place goes straight to its seats, so the address always holds the place itself.
   const place = typeof params.place === "string" ? params.place.trim().slice(0, 80) : "", only = place ? onlyArea(place) : null;
   if (only) redirect(`/find${withRegions([...regions, only.code])}`);
+  const now = new Date(), cities = regions.flatMap((code) => cityOfArea(code) ?? []);
   const choices = place ? searchAreas(place) : [], chosen = regions.map((code) => ({ code, label: regionLabel(code) }));
   const seats = seatFacts(), found = findSeats(seats, query);
   const view = paginate(found, typeof params.page === "string" ? params.page : ""), search = seatQuerySearch(query);
   const states = [...new Set(seats.map((seat) => seat.stateCode))].sort();
   const years = [...new Set(seats.map((seat) => seat.nextElection).filter((year): year is number => year !== null && !electionHeld(year)))].sort();
   const presets = SEAT_PRESETS.map((preset) => { const target = parseSeatQuery(Object.fromEntries(new URLSearchParams(seatQuerySearch({ ...preset.query, area: query.area })))); return { preset, href: seatQuerySearch(target), count: findSeats(seats, target).length }; }).filter(({ count }) => count > 0);
-  const extras = [query.people, query.issue, query.scored, query.share, query.support].some(Boolean);
+  const extras = [query.people, query.issue, query.bill, query.scored, query.share, query.support].some(Boolean);
   return (
     <Shell>
       <main id="content" className="page finder-page">
@@ -91,10 +98,12 @@ export default async function FindSeat({ searchParams }: Props) {
           <label>President, 2024<select name="president" defaultValue={query.president}><option value="">Any result</option>{options(PRESIDENT_CHOICES)}</select></label>
           <label>Order<select name="sort" defaultValue={query.sort}>{options(SORT_CHOICES)}</select></label>
           <details className="wide" open={extras}>
-            <summary>Issues, people and score</summary>
+            <summary>Issues, bills, people and score</summary>
             <div>
               <label>Voted on<select name="issue" defaultValue={query.issue}><option value="">Any issue</option>{options(QUESTION_TOPICS)}<optgroup label="One question">{options(questions)}</optgroup></select></label>
               <label>With at least<select name="support" defaultValue={query.support ?? ""}><option value="">Any share</option>{SUPPORT_STEPS.map((step) => <option key={step} value={step}>{step}% on the left’s side</option>)}</select></label>
+              <label>Bill in Congress<select name="bill" defaultValue={query.bill}><option value="">Any bill</option>{options(BILL_CHOICES)}</select></label>
+              <label>The member<select name="signed" defaultValue={query.signed}><option value="">Signed or not</option>{options(SIGNED_CHOICES)}</select></label>
               <label>Who lives there<select name="people" defaultValue={query.people}><option value="">Anyone</option>{options(PEOPLE_CHOICES)}</select></label>
               <label>At least<select name="share" defaultValue={query.share ?? ""}><option value="">Any share</option>{SHARE_STEPS.map((step) => <option key={step} value={step}>{step}%</option>)}</select></label>
               <label>Priority score<select name="scored" defaultValue={query.scored}><option value="">Scored or not</option>{options(SCORED_CHOICES)}</select></label>
@@ -111,6 +120,8 @@ export default async function FindSeat({ searchParams }: Props) {
           {/* A download must not be fetched ahead of the click, so this is a plain link. */}
           {found.length > 0 && <div><button className="button" form="compare-seats">Compare ticked seats</button><KeepTicked form="compare-seats" /><a className="button" href={`/find/seats.csv${search}`} download>Download as CSV</a></div>}
         </div>
+        {cities.length > 0 && <p className="finder-note">{cities.map((city, index) => <Fragment key={city.id}>{index > 0 && " "}{city.city} votes for {listed(city.offices.map(({ name }) => name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())))} in 2027. <Link prefetch={false} href={cityHref(city, now)}>{city.deadline.date === null ? "What is known about filing" : filingClosed(city, now) ? `Filing closed ${fmtDate(city.deadline.date)}` : `File by ${fmtDate(city.deadline.date)}`}<span className="sr-only"> in {city.city}</span></Link>.</Fragment>)}</p>}
+        {(query.bill || query.sort === "signed") && <p className="finder-note">{query.bill ? `Only members of Congress who could have signed ${BILL_CHOICES[query.bill]} are listed. ` : ""}A member who has not signed a bill has not voted against it. <Link prefetch={false} href="/congress">Every bill, and what each would do</Link>.</p>}
         {query.issue && <p className="finder-note">Only districts whose own precincts voted on {query.issue in questions ? `${questions[query.issue]},` : ISSUE_CHOICES[query.issue]!.toLocaleLowerCase("en-US")} are listed. <Link prefetch={false} href="/issues">Every question and its result</Link>. Questions differ between states, so compare a district with its statewide result before comparing two states.</p>}
 
         {found.length > 0 ? (
@@ -123,12 +134,14 @@ export default async function FindSeat({ searchParams }: Props) {
                     <th scope="col">Seat</th><th scope="col">Last primary</th><th scope="col">Last general</th><th scope="col">President, 2024</th>
                     {query.area && <th scope="col">Voters in the area</th>}
                     {query.issue && <th scope="col">{ISSUE_CHOICES[query.issue]}</th>}
+                    {query.bill && <th scope="col">{BILL_CHOICES[query.bill]}</th>}
+                    {(query.bill || query.sort === "signed") && <th scope="col">Bills signed</th>}
                     {query.people && <th scope="col">{PEOPLE_CHOICES[query.people]}</th>}
                     <th scope="col">Next</th><th scope="col">Priority</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {view.rows.map(({ seat, answer, area }) => (
+                  {view.rows.map(({ seat, answer, area, bill }) => (
                     <tr key={seat.id}>
                       <th scope="row">
                         <input className="finder-pick" type="checkbox" name="seats" value={seat.id} form="compare-seats" aria-label={`Choose ${seat.label}, ${seat.holder}`} />
@@ -140,6 +153,8 @@ export default async function FindSeat({ searchParams }: Props) {
                       <td><PresidentCell seat={seat} /></td>
                       {query.area && <td>{area && <><strong>{share(area.ofRegion)}</strong> of the area<small>{share(area.ofDistrict)} of the {seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district"}</small></>}</td>}
                       {query.issue && <td>{answer && <><strong>{answer.share.toFixed(1)}%</strong> {answer.question.stand}<small>{answer.statewideShare.toFixed(1)}% statewide, {answer.question.year}{answer.quality === "estimate" ? ", estimate" : ""}</small></>}</td>}
+                      {query.bill && <td>{bill && (bill.signed === "yes" ? <><strong>Signed</strong>{bill.since && <small>{fmtDate(bill.since)}</small>}</> : "Not signed")}</td>}
+                      {(query.bill || query.sort === "signed") && <td><BillsSigned seat={seat} /></td>}
                       {query.people && <td>{seat.people?.[query.people] == null ? <Gap reason={seat.peopleReason ?? "The Census Bureau publishes no estimate."} /> : `${seat.people[query.people]!.toFixed(1)}%`}</td>}
                       <td>{seat.nextElection === null ? <Gap reason="The seat's next election is not recorded." /> : electionHeld(seat.nextElection) ? <Gap reason={`The seat was on the ${seat.nextElection} ballot and its result is not retained.`}>{seat.nextElection}, no result yet</Gap> : seat.nextElection}</td>
                       <td>{seat.score === null ? <Gap reason={seat.unscoredReason ?? "The seat is not scored."}>Not scored</Gap> : <><strong>{seat.score.toFixed(1)}</strong><small>#{fmtCount(seat.rank!)}</small></>}</td>

@@ -1,6 +1,8 @@
 import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
+import { MEMBER_RECORD_ISSUES } from "@/rapid-acquisition/member-records";
 import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 
+import { recordForSeat, signedOn, signedShare, signedSince, type Signed } from "./congress-record";
 import { regionCodes, seatsInRegion, type RegionShare } from "./district-areas";
 import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
@@ -89,6 +91,7 @@ const SORT_KEYS = {
   general_lead: { label: "Lead in the general, fewest votes first", value: (seat: SeatFacts) => winningLead(seat.general) },
   harris: { label: "Harris's largest leads", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : -value; } },
   president_close: { label: "Closest for president", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : Math.abs(value); } },
+  signed: { label: "Fewest bills signed, Congress only", value: signedShare },
   next: { label: "Next election, soonest first", value: (seat: SeatFacts) => seat.nextElection !== null && !electionHeld(seat.nextElection) ? seat.nextElection : null },
 } as const;
 export type SortKey = keyof typeof SORT_KEYS | "area" | "issue" | "people" | "name";
@@ -99,6 +102,10 @@ export const SORT_CHOICES: Readonly<Record<SortKey, string>> = {
 
 /** Every topic, then every question by itself. */
 export const ISSUE_CHOICES: Readonly<Record<string, string>> = { ...QUESTION_TOPICS, ...Object.fromEntries(BALLOT_QUESTIONS.map((question) => [question.id, `${question.stateCode} ${question.year}, ${question.name}`])) };
+
+/** Bills in Congress, and whether the member's name is on them. */
+export const BILL_CHOICES: Readonly<Record<string, string>> = Object.fromEntries(MEMBER_RECORD_ISSUES.map(({ id, name }) => [id, name]));
+export const SIGNED_CHOICES = { no: "Has not signed", yes: "Has signed" } as const satisfies Readonly<Record<Signed, string>>;
 
 export interface SeatQuery {
   readonly q: string;
@@ -114,12 +121,15 @@ export interface SeatQuery {
   /** A topic, or one question's id. */
   readonly issue: string;
   readonly support: number | null;
+  /** One bill in Congress. Only members it was open to are listed. */
+  readonly bill: string;
+  readonly signed: Signed | "";
   readonly people: PeopleKey | "";
   readonly share: number | null;
   readonly scored: string;
   readonly sort: SortKey;
 }
-const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, scored: "", sort: "rank" };
+const EMPTY: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, bill: "", signed: "", people: "", share: null, scored: "", sort: "rank" };
 
 type Params = Readonly<Record<string, string | readonly string[] | undefined>>;
 /** Anything a control does not offer is dropped, so an old or edited link shows more seats, never an error. */
@@ -127,11 +137,11 @@ export function parseSeatQuery(params: Params): SeatQuery {
   const text = (key: string): string => { const value = params[key]; return typeof value === "string" ? value.trim() : ""; };
   const one = <T extends string>(key: string, choices: Readonly<Record<T, unknown>>): T | "" => { const value = text(key); return Object.prototype.hasOwnProperty.call(choices, value) ? value as T : ""; };
   const step = (key: string, steps: readonly number[]): number | null => steps.find((value) => String(value) === text(key)) ?? null;
-  const issue = one("issue", ISSUE_CHOICES), people = one("people", PEOPLE_CHOICES), area = regionCodes(text("area")).join(","), sort = one("sort", SORT_CHOICES) || "rank";
+  const issue = one("issue", ISSUE_CHOICES), people = one("people", PEOPLE_CHOICES), bill = one("bill", BILL_CHOICES), area = regionCodes(text("area")).join(","), sort = one("sort", SORT_CHOICES) || "rank";
   return {
     q: text("q").slice(0, 80), state: /^[A-Z]{2}$/.test(text("state")) ? text("state") : "", area, chamber: one("chamber", CHAMBER_NAMES), party: one("party", PARTY_CHOICES), next: /^20\d\d$/.test(text("next")) ? text("next") : "",
     primary: one("primary", PRIMARY_CHOICES), general: one("general", GENERAL_CHOICES), president: one("president", PRESIDENT_CHOICES), scored: one("scored", SCORED_CHOICES),
-    issue, support: issue ? step("support", SUPPORT_STEPS) : null, people, share: people ? step("share", SHARE_STEPS) : null,
+    issue, support: issue ? step("support", SUPPORT_STEPS) : null, bill, signed: bill ? one("signed", SIGNED_CHOICES) : "", people, share: people ? step("share", SHARE_STEPS) : null,
     sort: (sort === "area" && !area) || (sort === "issue" && !issue) || (sort === "people" && !people) ? "rank" : sort,
   };
 }
@@ -154,6 +164,12 @@ export interface FoundSeat {
   readonly answer: SeatAnswer | null;
   /** How much of the chosen area is in the district, and of the district in the area, when one is chosen. */
   readonly area: RegionShare | null;
+  /** Whether the member signed the chosen bill, when one is chosen, and since when. */
+  readonly bill: Readonly<{ signed: Signed; since: string | null }> | null;
+}
+function billMark(seat: SeatFacts, bill: string): FoundSeat["bill"] {
+  const record = bill ? recordForSeat(seat)?.record : undefined, signed = record ? signedOn(record, bill) : null;
+  return record && signed ? { signed, since: signed === "yes" ? signedSince(record, bill) : null } : null;
 }
 
 const strongest = (answers: readonly SeatAnswer[]): SeatAnswer | null => answers.reduce<SeatAnswer | null>((best, answer) => best === null || answer.share > best.share ? answer : best, null);
@@ -166,8 +182,8 @@ export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answers
     (!region || region.has(seat.id)) && (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
     pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))
-    .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null, area: region?.get(seat.id) ?? null }))
-    .filter(({ answer }) => !query.issue || (answer !== null && answer.share >= (query.support ?? 0)));
+    .map((seat): FoundSeat => ({ seat, answer: query.issue ? strongest(answersFor(seat).filter(({ question }) => question.topic === query.issue || question.id === query.issue)) : null, area: region?.get(seat.id) ?? null, bill: billMark(seat, query.bill) }))
+    .filter(({ answer, bill }) => (!query.issue || (answer !== null && answer.share >= (query.support ?? 0))) && (!query.bill || (bill !== null && (query.signed === "" || bill.signed === query.signed))));
   const value = ({ seat, answer, area }: FoundSeat): number | null =>
     query.sort === "name" ? 0 : query.sort === "area" ? (area ? -area.people : null) : query.sort === "issue" ? (answer ? -answer.share : null) : query.sort === "people" ? (query.people && seat.people?.[query.people] != null ? -seat.people[query.people]! : null) : SORT_KEYS[query.sort].value(seat);
   const names = new Intl.Collator("en-US", { numeric: true });
@@ -180,6 +196,7 @@ export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who won a primary under 60%", why: "In districts Harris carried by 30 or more, where the primary decides the seat.", query: { party: "D", primary: "under60", president: "harris30", sort: "primary_share" } },
   { title: "Republicans in districts Harris carried", why: "The holder's party and the district's presidential vote disagree.", query: { party: "R", president: "harris", sort: "harris" } },
   { title: "Harris districts where no Democrat ran", why: "Republicans held 26 seats like these before the 2026 generals. A Democrat ran in 15 and won 9.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
+  { title: "Democrats who have not signed Medicare for All", why: "Members of Congress in seats Harris carried by 30 or more.", query: { party: "D", bill: "medicare-for-all", signed: "no", president: "harris30", sort: "signed" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },
@@ -199,11 +216,12 @@ const CSV_COLUMNS: readonly Column[] = [
   ["adult_citizens", ({ seat }) => seat.people?.adultCitizens ?? null], ["median_household_income", ({ seat }) => seat.people?.medianIncome ?? null],
   ...(Object.keys(PEOPLE_CHOICES) as PeopleKey[]).map((key): Column => [`percent_${key.replace(/[A-Z0-9]+/g, (match) => `_${match.toLowerCase()}`)}`, ({ seat }) => seat.people?.[key] ?? null]),
   ["percent_of_area_in_district", ({ area }) => area ? Math.round(area.ofRegion * 10) / 10 : null], ["percent_of_district_in_area", ({ area }) => area ? Math.round(area.ofDistrict * 10) / 10 : null],
+  ["bills_signed", ({ seat }) => recordForSeat(seat)?.signed ?? null], ["bills_open_to_member", ({ seat }) => recordForSeat(seat)?.open ?? null], ["chosen_bill_signed", ({ bill }) => bill?.signed ?? null], ["chosen_bill_signed_on", ({ bill }) => bill?.since ?? null],
   ["people_missing_because", ({ seat }) => seat.peopleReason],
   ["issue_question", ({ answer }) => answer ? `${answer.question.name} (${answer.question.year})` : null], ["issue_stand", ({ answer }) => answer?.question.stand ?? null], ["issue_share", ({ answer }) => answer?.share ?? null], ["issue_statewide_share", ({ answer }) => answer?.statewideShare ?? null],
 ];
 /** Quotes text that needs it, and keeps a spreadsheet from running text that starts like a formula. */
-const cell = (value: string | number | null): string => {
+export const csvCell = (value: string | number | null): string => {
   if (value === null) return "";
   if (typeof value === "number") return String(value);
   const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
@@ -212,5 +230,5 @@ const cell = (value: string | number | null): string => {
 /** The last two columns name the release the scores come from, so a saved file can be told from a newer one. */
 export const seatsCsv = (rows: readonly FoundSeat[], release: Readonly<{ version: string; publishedAt: string }>): string => {
   const columns: readonly Column[] = [...CSV_COLUMNS, ["priority_model", () => release.version], ["priority_published", () => release.publishedAt]];
-  return `${[columns.map(([header]) => header).join(","), ...rows.map((row) => columns.map(([, value]) => cell(value(row))).join(","))].join("\r\n")}\r\n`;
+  return `${[columns.map(([header]) => header).join(","), ...rows.map((row) => columns.map(([, value]) => csvCell(value(row))).join(","))].join("\r\n")}\r\n`;
 };

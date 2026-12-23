@@ -101,24 +101,33 @@ export function foldLine(line: string): string {
 const compact = (date: string): string => date.replace(/-/g, "");
 const BASIS_WORDS = { printed: "The state has published this date.", law: "Worked out from the state’s election law; the state has not published it yet.", open: "" } as const;
 
+/** One all-day event. Two with the same `uid` are one day in a calendar, and only the first is written. */
+export interface CalendarEvent { readonly uid: string; readonly date: string; readonly summary: string; readonly description: string; readonly url: string }
+export function calendarFile(name: string, checkedOn: string, events: readonly CalendarEvent[]): string {
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SUBCULT//Left Field filing calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${escape(name)}`], seen = new Set<string>();
+  for (const { uid, date, summary, description, url } of events) {
+    if (seen.has(uid)) continue;
+    seen.add(uid);
+    const next = new Date(Date.parse(`${date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    lines.push("BEGIN:VEVENT", `UID:${uid}@left-field.subcult.tv`, `DTSTAMP:${compact(checkedOn)}T000000Z`, `DTSTART;VALUE=DATE:${compact(date)}`, `DTEND;VALUE=DATE:${compact(next)}`, `SUMMARY:${escape(summary)}`, `DESCRIPTION:${escape(description)}`, `URL:${url}`, "TRANSP:TRANSPARENT", "END:VEVENT");
+  }
+  return `${[...lines, "END:VCALENDAR"].map(foldLine).join("\r\n")}\r\n`;
+}
+
 /** Every dated deadline, primary and runoff as all-day events. */
 export function filingCalendarFile(entries: readonly FilingEntry[], page: string): string {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SUBCULT//Left Field filing calendar//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Left Field filing calendar"];
-  const seen = new Set<string>();
+  const events: CalendarEvent[] = [];
   const event = (entry: FilingEntry, kind: string, title: string, on: FilingDay): void => {
-    if (!on.date) return;
-    // Two entries of one state share a primary; it is one day in a calendar.
-    const uid = `${kind === "deadline" ? entry.id : `${entry.stateCode.toLowerCase()}-${entry.year}`}-${kind}@left-field.subcult.tv`;
-    if (seen.has(uid)) return;
-    seen.add(uid);
-    const next = new Date(Date.parse(`${on.date}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
-    lines.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${compact(FILING_CALENDAR_CHECKED_ON)}T000000Z`, `DTSTART;VALUE=DATE:${compact(on.date)}`, `DTEND;VALUE=DATE:${compact(next)}`, `SUMMARY:${escape(`${entry.stateName}: ${title}`)}`,
-      `DESCRIPTION:${escape([on.time ? `Due ${/^before/.test(on.time) ? "" : "by "}${on.time.replace(/\.$/, "")}.` : "", on.text, BASIS_WORDS[on.basis], `Checked ${FILING_CALENDAR_CHECKED_ON}. Confirm with the state before you rely on it.`].filter(Boolean).join(" "))}`, `URL:${page}#${entry.id}`, "TRANSP:TRANSPARENT", "END:VEVENT");
+    // Two entries of one state share a primary, so its id leaves out the office.
+    if (on.date) events.push({
+      uid: `${kind === "deadline" ? entry.id : `${entry.stateCode.toLowerCase()}-${entry.year}`}-${kind}`, date: on.date, summary: `${entry.stateName}: ${title}`, url: `${page}#${entry.id}`,
+      description: [on.time ? `Due ${/^before/.test(on.time) ? "" : "by "}${on.time.replace(/\.$/, "")}.` : "", on.text, BASIS_WORDS[on.basis], `Checked ${FILING_CALENDAR_CHECKED_ON}. Confirm with the state before you rely on it.`].filter(Boolean).join(" "),
+    });
   };
   for (const entry of entries) {
     event(entry, "deadline", `filing deadline, ${entry.offices.charAt(0).toLowerCase() === "s" || entry.offices.startsWith("Governor") ? entry.offices.charAt(0).toLowerCase() + entry.offices.slice(1) : entry.offices}`, entry.deadline);
     event(entry, "primary", "primary", entry.primary);
     if (entry.runoff) event(entry, "runoff", "primary runoff", entry.runoff);
   }
-  return `${[...lines, "END:VCALENDAR"].map(foldLine).join("\r\n")}\r\n`;
+  return calendarFile("Left Field filing calendar", FILING_CALENDAR_CHECKED_ON, events);
 }

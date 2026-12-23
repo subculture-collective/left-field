@@ -8,6 +8,7 @@ import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
+import { standingAmongPeers, standingWords } from "@/lib/congress-record";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { districtCode } from "@/lib/district-areas";
 import { nearbyIssues } from "@/lib/nearby-issues";
@@ -136,7 +137,7 @@ export function MemberRecord({ record }: { record: MemberRecordRow }) {
 }
 
 export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
-  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined;
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null;
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
@@ -198,7 +199,9 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <section className="record-section" aria-labelledby="record-title">
           <p className="eyebrow">THE MEMBER’S RECORD</p>
           <h2 id="record-title">Bills they have and have not signed</h2>
+          {peers && <p className="seat-say">{standingWords(peers, seat.holder)}</p>}
           <MemberRecord record={record} />
+          <p><Link prefetch={false} href="/congress">Every bill and who has not signed it</Link></p>
         </section>
       )}
 

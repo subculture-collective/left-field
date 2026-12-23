@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SeatFilingLine } from "@/components/filing-line";
 import { KeepSeat } from "@/components/keep-seat";
-import { OutcomeLine } from "@/components/outcome-line";
+import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { PrivateLink } from "@/components/private-page";
 import { RegisteredLine } from "@/components/registered-line";
 import { SeatIntelligence } from "@/components/seat-intelligence";
@@ -110,6 +110,7 @@ export default async function PriorityBrief({ params }: Props) {
             {row.chamber === "house" && electionHeld(row.nextElectionYear) && (
               <p className="outcome-line">This record is frozen on the member and district lines of the 119th Congress. The seat is next elected in {comingElectionYear(row)}.</p>
             )}
+            {seat && <LeftCongress seat={seat} />}
             <OutcomeLine row={outcomeFor(row.seatCycleId)} currentHolderId={row.bioguideId} />
             <SeatFilingLine seat={seat ?? { stateCode: row.stateCode, chamber: row.chamber, nextElection: row.nextElectionYear }} />
             {seat && <RegisteredLine seat={seat} />}

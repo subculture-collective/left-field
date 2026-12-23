@@ -1,6 +1,9 @@
 import Link from "next/link";
 
+import { fmtDate } from "@/components/presentational";
+import { leftCongress } from "@/lib/congress-record";
 import { candidacyLabel, contestStatusLabel, evidenceLabel, outcomeLabel } from "@/lib/outcome-ledger-view";
+import type { SeatFacts } from "@/lib/seat-facts";
 import type { SeatOutcomeRow } from "@/rapid-acquisition/seat-outcome-ledger";
 
 /**
@@ -32,4 +35,10 @@ export function OutcomeLine({ row, currentHolderId }: { row: SeatOutcomeRow | un
       {` · as of ${row.observedAt}`}. <Link className="screen-links" href="/outcomes">How the index did</Link>
     </p>
   );
+}
+
+/** Congress no longer lists the holder, so the seat is empty until the next member is seated. */
+export function LeftCongress({ seat }: { seat: SeatFacts }) {
+  const asOf = leftCongress(seat);
+  return asOf ? <p className="outcome-line"><strong>Vacant:</strong> the list of members of Congress read on {fmtDate(asOf)} no longer includes {seat.holder}. This page keeps their record until the next member is sworn in.</p> : null;
 }

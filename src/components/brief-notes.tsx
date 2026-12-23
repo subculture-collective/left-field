@@ -4,6 +4,7 @@ import { createContext, useContext, useMemo, useRef, useState, type ReactNode } 
 
 import { downloadText } from "@/components/polling/download";
 import { useStoredState } from "@/components/polling/stored";
+import { WordButton } from "@/components/word-button";
 import type { BriefNoteId } from "@/lib/seat-brief";
 
 /**
@@ -40,7 +41,7 @@ export function parseNotesFile(text: string, seatId: string): Workbook | "other_
   } catch { return null; }
 }
 
-export function BriefWorkbook({ seatId, fileName, children }: { seatId: string; fileName: string; children: ReactNode }) {
+export function BriefWorkbook({ seatId, seat, fileName, children }: { seatId: string; seat: string; fileName: string; children: ReactNode }) {
   const [book, set] = useStoredState<Workbook>(briefKey(seatId), BLANK), store = useMemo(() => ({ book, set }), [book, set]);
   const [message, setMessage] = useState(""), picker = useRef<HTMLInputElement>(null), done = Object.values(book.notes).filter(written).length, total = Object.keys(book.notes).length, anything = done > 0 || book.preparedFor !== "" || book.preparedBy !== "" || Object.values(book.notes).some((note) => note.hours !== "");
   async function open(file: File | undefined): Promise<void> {
@@ -56,6 +57,7 @@ export function BriefWorkbook({ seatId, fileName, children }: { seatId: string; 
         <p><strong>{done} of {total}</strong> research sections written. What you type stays in this browser.</p>
         <div>
           <button type="button" className="button" onClick={() => window.print()}>Print or save as PDF</button>
+          <WordButton fileName={fileName} title={`Seat brief: ${seat}`} footer={`Seat brief: ${seat}`} />
           <button type="button" disabled={!anything} onClick={() => { downloadText(`${fileName}.json`, JSON.stringify({ schema: NOTES_FILE, seat: seatId, book }, null, 2), "application/json"); setMessage("Saved to your downloads."); }}>Save notes to a file</button>
           <button type="button" onClick={() => picker.current?.click()}>Load a file</button>
           <button type="button" disabled={!anything} onClick={() => { if (window.confirm("Clear everything you wrote on this brief? This cannot be undone.")) { set(() => BLANK); setMessage("Cleared."); } }}>Clear</button>

@@ -45,7 +45,7 @@ export default function Calendar() {
           <h2 id="next-title">Next to close</h2>
           <ol>{next.map((entry) => <li key={entry.id}><a href={`#${entry.id}`}><strong>{daysUntil(entry.deadline.date!, now)}</strong> <span>days</span> {entry.stateName}</a><small>{fmtDate(entry.deadline.date)}. {entry.offices}, {entry.year}.</small></li>)}</ol>
           <p><a className="button" href="/calendar/filing-deadlines.ics">Add every date to your calendar</a> <small>An .ics file for Google, Apple or Outlook calendars. One state’s file is under Rule and sources.</small></p>
-          <p className="spaced-link">See <Link href="/registered">who has already registered to run for Congress</Link>.</p>
+          <p className="spaced-link">See <Link href="/registered">who has already registered to run for Congress</Link>. For mayor or council, see <Link href="/cities">city elections in 2027</Link>.</p>
         </section>
         {years.map((year) => (
           <section key={year} className="calendar-year" aria-labelledby={`year-${year}`}>
@@ -64,7 +64,7 @@ export default function Calendar() {
             <li><strong>Published</strong> means the state has printed the date. <strong>From the law</strong> means it was worked out from the state’s election law, with a rule that gives the right answer for a past election. The state can still print something else, and a legislature can change the law.</li>
             <li><strong>Open</strong> means no date can be given yet. Open the row to see what the law says so far.</li>
             <li>These are the days for the major parties’ primaries. Independent and minor-party candidates, party conventions and signature gathering often run on other days, and signatures usually have to be collected well before the deadline.</li>
-            <li>Special elections and offices below the legislature are not here.</li>
+            <li>Special elections and offices below the legislature are not here. <Link href="/cities">City elections in 2027</Link> have a page of their own.</li>
             <li>Every date was checked on {fmtDate(FILING_CALENDAR_CHECKED_ON)}. Confirm it with the state before you rely on it, and <Link href="/corrections">tell us if one is wrong</Link>.</li>
           </ul>
         </section>

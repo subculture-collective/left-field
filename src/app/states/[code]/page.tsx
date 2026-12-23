@@ -10,6 +10,7 @@ import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-
 import { People } from "@/components/seat-intelligence";
 import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-elections";
 import { VoterList } from "@/components/voter-list";
+import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elections";
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
@@ -17,6 +18,7 @@ import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
 import { pageMetadata } from "@/lib/seo";
 import { stateOverview, type OfficeSummary } from "@/lib/state-overview";
 import { stateResearchFor } from "@/lib/state-research";
+import { LATER_CITIES } from "@/rapid-acquisition/city-elections";
 import { tally, unionElections, unionQuerySearch } from "@/lib/union-elections";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 
@@ -61,6 +63,27 @@ function Filing({ entry, now }: { entry: FilingEntry; now: Date }) {
       <p className="state-date">{entry.deadline.date ? <><strong>{fmtDate(entry.deadline.date)}</strong> <span>{daysLeft(entry.deadline.date, now)}</span></> : <strong>Not set</strong>}</p>
       <p>To run for {entry.offices.replace(/^(State|Governor)/, (word) => word.toLowerCase())} in {entry.year}. {entry.primary.date ? `The primary is ${fmtDate(entry.primary.date)}.` : "The primary date is not set."}{entry.deadline.basis === "law" ? " Worked out from the state’s election law; the state has not published it." : ""} <Link href={`/calendar#${entry.id}`}>The rule</Link></p>
     </li>
+  );
+}
+
+function Cities({ code, name, now }: { code: string; name: string; now: Date }) {
+  const cities = citiesInState(code), later = LATER_CITIES.filter(({ stateCode }) => stateCode === code);
+  const years = [...new Set(later.map(({ next }) => next))].sort(), waiting = years.map((year) => `Next in ${year}: ${listed(later.filter(({ next }) => next === year).map(({ city }) => city))}.`).join(" ");
+  if (cities.length === 0) return <p className="seat-gap">{later.length === 0 ? `We have not checked any city in ${name} yet.` : `${later.length === 1 ? `The one city we checked in ${name} does not vote` : `None of the ${later.length} cities we checked in ${name} votes`} for mayor or council in 2027. ${waiting}`}</p>;
+  return (
+    <>
+      <ul className="state-cities">{cities.map((city) => {
+        const { date } = city.deadline, time = deadlineTime(city), left = date ? daysLeft(date, now) : "";
+        return (
+          <li key={city.id}>
+            <Link prefetch={false} href={cityHref(city, now)}>{city.city}</Link>
+            <span>{city.offices.map((office) => seatsUp(office) ? `${office.name} (${seatsUp(office)})` : office.name).join(", ")}</span>
+            <span>{date === null ? "Filing date not confirmed" : left === "closed" ? `Filing closed ${fmtDate(date)}` : `File by ${[time, fmtDate(date)].filter(Boolean).join(" on ")}`}{date && city.deadline.basis === "law" ? ", worked out from the law" : date && city.deadline.basis === "reported" ? ", from a news report" : ""}</span>
+          </li>
+        );
+      })}</ul>
+      <p className="seat-note">These are the cities we checked and not every one. Confirm a date with the city clerk.{waiting && ` ${waiting}`} <Link prefetch={false} href={`/cities?state=${code}&when=all`}>Rules and sources</Link>.</p>
+    </>
   );
 }
 
@@ -122,6 +145,11 @@ export default async function StatePage({ params }: Props) {
           {state.filings.length > 0 ? <ul className="state-filings">{state.filings.map((entry) => <Filing key={entry.id} entry={entry} now={now} />)}</ul> : <p className="seat-gap">The filing calendar covers the 50 states’ 2027 and 2028 elections and not {district ? "the District of Columbia" : name}.</p>}
           {state.filings.length > 0 && <p><a href={`/calendar/filing-deadlines.ics?state=${state.code}`}>Add {name}’s dates to your calendar</a></p>}
         </section>
+
+        {!district && <section className="record-section" aria-labelledby="state-cities-title">
+          <h2 id="state-cities-title">City elections in 2027</h2>
+          <Cities code={state.code} name={name} now={now} />
+        </section>}
 
         {!district && <section className="record-section" aria-labelledby="state-issues-title">
           <h2 id="state-issues-title">What its voters decided</h2>
