@@ -5,12 +5,14 @@ import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
+import { cameIn, RaceNotes, votesApart } from "@/components/close-primary";
 import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { closePrimaryFor } from "@/lib/close-primaries";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { standingAmongPeers, standingWords } from "@/lib/congress-record";
 import { votesForSeat } from "@/lib/key-votes";
@@ -143,7 +145,7 @@ export function MemberRecord({ record }: { record: MemberRecordRow }) {
 }
 
 export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; bioguideId?: string }) {
-  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), endorsed = endorsedRaceFor(seat), voted = votesForSeat(seat);
+  const answers = answersForSeat(seat), profile = profileForSeat(seat), near = similarSeats(seat, seatFacts()), record = bioguideId ? memberRecordFor(bioguideId) : undefined, peers = record ? standingAmongPeers(seat) : null, paid = moneyForSeat(seat), endorsed = endorsedRaceFor(seat), close = closePrimaryFor(seat.id), voted = votesForSeat(seat);
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
@@ -165,6 +167,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           </article>
         </div>
       </section>
+
+      {close?.checked && (
+        <section className="record-section" aria-labelledby="close-title">
+          <p className="eyebrow">THE LAST PRIMARY</p>
+          <h2 id="close-title">{close.next.name} came within {votesApart(close)}</h2>
+          <div className="district-money close-notes"><p><b>{seat.holder}.</b> {cameIn(close.checked)}</p><RaceNotes one={close} /><p><Link prefetch={false} href="/close-primaries">Other safe seats that were this close</Link></p></div>
+        </section>
+      )}
 
       <section className="record-section" aria-labelledby="issues-title">
         <p className="eyebrow">ISSUES</p>

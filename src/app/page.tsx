@@ -22,6 +22,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
     { href: "/find", name: "Find a seat", what: "Filter every seat by its results, voters and holder" },
     { href: "/states", name: "Read a state", what: "Offices, primaries, issues and rules on one page" },
     { href: "/open-seats", name: "Open seats", what: "Term limits and people who are leaving" },
+    { href: "/close-primaries", name: "Close primaries", what: "Safe legislative seats won by a few votes" },
     { href: "/new-members", name: "New members", what: "How each one won, and on whose money" },
     { href: "/map", name: "Map", what: "House, Senate and legislative districts" },
     { href: "/compare", name: "Compare seats", what: "Up to four, side by side" },

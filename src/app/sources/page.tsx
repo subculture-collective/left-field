@@ -1,3 +1,4 @@
+import { closePrimaries } from "@/lib/close-primaries";
 import { ENDORSED_RACES } from "@/lib/endorsements";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -661,6 +662,12 @@ export default async function Sources() {
               coverage="2018–2026"
               source="Campaign finance reports and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
               use="Who ran against each sitting House Democrat, what they had raised before the vote and what share they got."
+            />
+            <SourceInput
+              title="Close primaries in safe seats"
+              coverage={`${fmtCount(closePrimaries().length)} seats`}
+              source="Official 2026 primary counts; news reports, legislatures’ pages and endorsing groups’ own sites, read by hand"
+              use="How each holder came to the seat, what the primary was about and who backed the runner-up. Each statement links the page it rests on."
             />
             <SourceInput
               title="Endorsements"
