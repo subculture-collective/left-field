@@ -2,6 +2,8 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
+import type { TargetSet } from "@/lib/polling/targets";
+
 import { PollKit } from "./PollKit";
 
 afterEach(() => { cleanup(); window.localStorage.clear(); });
@@ -16,6 +18,12 @@ function syntheticCsv(): string {
   }
   return `\uFEFF${lines.join("\r\n")}\r\n`;
 }
+
+/** A district whose Census counts give only sex, so the targets are the shares of these two counts. */
+const targetSet = (male: number, female: number): TargetSet => ({
+  key: "test-district", label: "Test district", scope: "house", adults: male + female, citizenSharePercent: null, redrawn: false,
+  dimensions: [{ id: "sex", label: "Sex", universe: "Adults", unavailable: null, categories: [{ id: "male", label: "Male", count: male }, { id: "female", label: "Female", count: female }] }],
+});
 
 describe("PollKit", () => {
   it("renders with no query and no targets", () => {
@@ -59,5 +67,25 @@ describe("PollKit", () => {
     for (const [label, value] of [["18 to 29", "30"], ["30 to 44", "30"], ["45 to 64", "20"]]) fireEvent.change(screen.getByLabelText(`${label} (%)`), { target: { value } });
     expect(screen.getAllByText(/nobody answered/i).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("button", { name: /^Merge/ }).length).toBeGreaterThan(0);
+  });
+
+  it("shows a subgroup's share of the sample on the Plan step as a percentage, not a fraction", () => {
+    render(<PollKit initial={targetSet(500, 500)} states={[]} />);
+    const table = screen.getByRole("table", { name: "Margin inside each group" });
+    expect(within(table).getByRole("row", { name: /Sex: Male/ })).toHaveTextContent(/Sex: Male50\.0%/);
+    expect(within(table).getByRole("row", { name: /Sex: Female/ })).toHaveTextContent(/Sex: Female50\.0%/);
+    expect(table).not.toHaveTextContent(/\b0\.5%/);
+  });
+
+  it("scales the subgroup shares of an uneven target to add up to 100%", () => {
+    render(<PollKit initial={targetSet(600, 400)} states={[]} />);
+    const table = screen.getByRole("table", { name: "Margin inside each group" });
+    expect(within(table).getByRole("row", { name: /Sex: Male/ })).toHaveTextContent(/Sex: Male60\.0%/);
+    expect(within(table).getByRole("row", { name: /Sex: Female/ })).toHaveTextContent(/Sex: Female40\.0%/);
+  });
+
+  it("says no targets are set on the Plan step until there are some", () => {
+    render(<PollKit initial={null} states={[]} />);
+    expect(screen.getByText(/no targets are set yet, so there are no subgroup shares/)).toBeTruthy();
   });
 });
