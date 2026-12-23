@@ -47,6 +47,13 @@ test("answers 404 for unknown seats and briefs, with share images and security h
   }
 });
 
+test("the footer leads to who can pay for research", async ({ page }) => {
+  await navigate(page, "/methodology");
+  await page.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Who can pay for research" }).click();
+  await expect(page).toHaveURL(/\/about#paid-research$/);
+  await expect(page.getByRole("heading", { name: "Who can pay for research" })).toBeInViewport();
+});
+
 test("pages the browse table both ways and says which rows are shown", async ({ page }) => {
   await navigate(page, "/browse?sort=district");
   const caption = page.locator(".browse-table caption");

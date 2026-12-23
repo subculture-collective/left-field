@@ -85,6 +85,40 @@ export default function About() {
           </p>
         </section>
 
+        <section className="record-section" id="paid-research">
+          <h2>Who can pay for research</h2>
+          <dl>
+            <dt>The index is free</dt>
+            <dd>
+              Anyone can read it. Nobody pays to be in it, to be left out of
+              it, or to be ranked higher or lower.
+            </dd>
+            <dt>Who SUBCULT may work for</dt>
+            <dd>
+              Campaigns, party committees, unions, and advocacy groups can hire
+              SUBCULT to research seats. Nobody has done so yet.
+            </dd>
+            <dt>What a client cannot buy</dt>
+            <dd>
+              A score, a rank, a change to the method, or the removal of a seat
+              or a fact. Every seat on the same route is scored with the same
+              published formula.
+            </dd>
+            <dt>How clients are named</dt>
+            <dd>
+              This page will name every paying client, the seats or states
+              researched, and the dates of the work. SUBCULT does not take a
+              client who will not be named here.
+            </dd>
+            <dt>No endorsement</dt>
+            <dd>
+              Doing research for a client does not endorse it. Nothing on this
+              site is an endorsement by the Democratic Socialists of America or
+              by any other organization.
+            </dd>
+          </dl>
+        </section>
+
         <section className="record-section">
           <h2>What the site collects</h2>
           <dl>
