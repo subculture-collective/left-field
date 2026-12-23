@@ -19,6 +19,12 @@ export function fmtCount(value: number) {
     value,
   );
 }
+/** $41.2 million, $360,000, $4,200: enough figures to compare, no more. */
+export function fmtDollars(value: number) {
+  if (value >= 999_500) return `$${(value / 1e6).toFixed(value >= 99_950_000 ? 0 : 1)} million`;
+  const step = value >= 100_000 ? 10_000 : value >= 10_000 ? 1_000 : 100;
+  return `$${fmtCount(Math.round(value / step) * step)}`;
+}
 export function fmtMoney(value: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -194,6 +200,12 @@ export function Shell({
           </Link>
           <Link prefetch={false} href="/unions">
             Union elections
+          </Link>
+          <Link prefetch={false} href="/challengers">
+            Primary challengers
+          </Link>
+          <Link prefetch={false} href="/outside-money">
+            Outside money
           </Link>
           <Link prefetch={false} href="/corrections">
             Corrections
