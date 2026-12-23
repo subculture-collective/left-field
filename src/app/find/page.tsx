@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 import { Shell, fmtCount } from "@/components/presentational";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { areaLabel, MOST_REGIONS, onlyArea, regionLabel, searchAreas } from "@/lib/district-areas";
 import { paginate } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFacts } from "@/lib/seat-facts";
 import { findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, SHARE_STEPS, SORT_CHOICES, SUPPORT_STEPS } from "@/lib/seat-finder";
@@ -17,13 +19,22 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 const options = (choices: Readonly<Record<string, string | Readonly<{ label: string }>>>) =>
   Object.entries(choices).map(([value, choice]) => <option key={value} value={value}>{typeof choice === "string" ? choice : choice.label}</option>);
 
+/** Whole percents, but a district that only touches the area never reads as none or all of it. */
+const share = (value: number): string => value < 1 ? "under 1%" : value > 99 && value < 99.95 ? "over 99%" : `${Math.round(value)}%`;
 const questions = Object.fromEntries(Object.entries(ISSUE_CHOICES).filter(([key]) => !(key in QUESTION_TOPICS)));
 
 export default async function FindSeat({ searchParams }: Props) {
-  const params = await searchParams, seats = seatFacts(), query = parseSeatQuery(params), found = findSeats(seats, query);
+  const params = await searchParams, query = parseSeatQuery(params), regions = query.area ? query.area.split(",") : [];
+  const withRegions = (codes: readonly string[]): string => seatQuerySearch({ ...query, area: codes.join(","), sort: query.sort === "area" && codes.length === 0 ? "rank" : query.sort });
+  // A name that can mean only one place goes straight to its seats, so the address always holds the place itself.
+  const place = typeof params.place === "string" ? params.place.trim().slice(0, 80) : "", only = place ? onlyArea(place) : null;
+  if (only) redirect(`/find${withRegions([...regions, only.code])}`);
+  const choices = place ? searchAreas(place) : [], chosen = regions.map((code) => ({ code, label: regionLabel(code) }));
+  const seats = seatFacts(), found = findSeats(seats, query);
   const view = paginate(found, typeof params.page === "string" ? params.page : ""), search = seatQuerySearch(query);
   const states = [...new Set(seats.map((seat) => seat.stateCode))].sort();
   const years = [...new Set(seats.map((seat) => seat.nextElection).filter((year): year is number => year !== null && !electionHeld(year)))].sort();
+  const presets = SEAT_PRESETS.map((preset) => { const target = parseSeatQuery(Object.fromEntries(new URLSearchParams(seatQuerySearch({ ...preset.query, area: query.area })))); return { preset, href: seatQuerySearch(target), count: findSeats(seats, target).length }; }).filter(({ count }) => count > 0);
   const extras = [query.people, query.issue, query.scored, query.share, query.support].some(Boolean);
   return (
     <Shell>
@@ -32,19 +43,31 @@ export default async function FindSeat({ searchParams }: Props) {
           <p className="eyebrow">SEAT FINDER · {fmtCount(seats.length)} SEATS</p>
           <h1>Find a seat</h1>
           <p className="lede">
-            Every seat Left Field covers, scored or not. Filter by how the holder won, how the district voted for president and on ballot questions, and who lives there. The address of this page keeps your choices, so a list can be shared.
+            Every seat Left Field covers, scored or not. Start from a county, city or town, or filter by how the holder won, how the district voted for president and on ballot questions, and who lives there. The address of this page keeps your choices, so a list can be shared.
           </p>
         </header>
 
-        <section aria-labelledby="presets-title" className="finder-presets">
-          <h2 id="presets-title">Start from a question</h2>
+        <section className="finder-place" aria-labelledby="place-title">
+          <form className="tool-start" method="get">
+            <h2 id="place-title"><label htmlFor="place">{chosen.length ? "Add another place" : "Start from your area"}</label></h2>
+            {[...new URLSearchParams(search)].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
+            <span><input id="place" name="place" defaultValue={place} placeholder="County, city or town" autoComplete="off" disabled={chosen.length >= MOST_REGIONS} /><button className="button">{chosen.length ? "Add it" : "Show its seats"}</button></span>
+            <small>{chosen.length >= MOST_REGIONS ? `${MOST_REGIONS} places is the most one list can hold.` : "Every seat its residents vote for, from the legislature to Congress. Add places to cover a chapter’s whole territory."}</small>
+          </form>
+          {place && (choices.length > 0
+            ? <div role="status"><p>Which “{place}”?</p><ul className="seat-search-found">{choices.map((area) => <li key={area.code}><Link prefetch={false} href={`/find${withRegions([...regions, area.code])}`}><strong>{areaLabel(area)}</strong> <span>{fmtCount(area.people)} people</span></Link></li>)}</ul></div>
+            : <p className="seat-gap" role="status">No county, city or town matches “{place}”. Try the county, or add the state: “Springfield, IL”.</p>)}
+          {chosen.length > 0 && <ul className="finder-regions" aria-label="Chosen places">{chosen.map(({ code, label }) => <li key={code}>{label} <Link prefetch={false} href={`/find${withRegions(regions.filter((other) => other !== code))}`} aria-label={`Remove ${label}`}>Remove</Link></li>)}</ul>}
+        </section>
+
+        {presets.length > 0 && <section aria-labelledby="presets-title" className="finder-presets">
+          <h2 id="presets-title">{query.area ? "Questions about this area" : "Start from a question"}</h2>
           <ul>
-            {SEAT_PRESETS.map((preset) => {
-              const target = parseSeatQuery(Object.fromEntries(new URLSearchParams(seatQuerySearch(preset.query))));
+            {presets.map(({ preset, href, count }) => {
               return (
                 <li key={preset.title}>
-                  <Link prefetch={false} href={`/find${seatQuerySearch(preset.query)}`} aria-current={seatQuerySearch(target) === search ? "true" : undefined}>
-                    <strong>{fmtCount(findSeats(seats, target).length)}</strong>
+                  <Link prefetch={false} href={`/find${href}`} aria-current={href === search ? "true" : undefined}>
+                    <strong>{fmtCount(count)}</strong>
                     <span>{preset.title}</span>
                   </Link>
                   <p>{preset.why}</p>
@@ -52,10 +75,11 @@ export default async function FindSeat({ searchParams }: Props) {
               );
             })}
           </ul>
-        </section>
+        </section>}
 
         {/* Keyed, so the choices follow a link that changes them without a new document. */}
         <form key={search} className="finder-filters" method="get">
+          {query.area && <input type="hidden" name="area" value={query.area} />}
           <label className="wide">Search<input name="q" defaultValue={query.q} placeholder="State, district or holder" /></label>
           <label>State<select name="state" defaultValue={query.state}><option value="">All states</option>{states.map((code) => <option key={code}>{code}</option>)}</select></label>
           <label>Office<select name="chamber" defaultValue={query.chamber}><option value="">All offices</option>{options(CHAMBER_NAMES)}</select></label>
@@ -82,7 +106,7 @@ export default async function FindSeat({ searchParams }: Props) {
         </form>
 
         <div className="finder-count">
-          <h2>{fmtCount(found.length)} {found.length === 1 ? "seat" : "seats"}</h2>
+          <h2>{fmtCount(found.length)} {found.length === 1 ? "seat" : "seats"}{chosen.length > 0 && <small> with voters in {chosen.length > 3 ? `${chosen.length} places` : chosen.map(({ label }) => label).join(" or ")}</small>}</h2>
           {/* A download must not be fetched ahead of the click, so this is a plain link. */}
           {found.length > 0 && <div><button className="button" form="compare-seats">Compare ticked seats</button><a className="button" href={`/find/seats.csv${search}`} download>Download as CSV</a></div>}
         </div>
@@ -96,13 +120,14 @@ export default async function FindSeat({ searchParams }: Props) {
                 <thead>
                   <tr>
                     <th scope="col">Seat</th><th scope="col">Last primary</th><th scope="col">Last general</th><th scope="col">President, 2024</th>
+                    {query.area && <th scope="col">Voters in the area</th>}
                     {query.issue && <th scope="col">{ISSUE_CHOICES[query.issue]}</th>}
                     {query.people && <th scope="col">{PEOPLE_CHOICES[query.people]}</th>}
                     <th scope="col">Next</th><th scope="col">Priority</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {view.rows.map(({ seat, answer }) => (
+                  {view.rows.map(({ seat, answer, area }) => (
                     <tr key={seat.id}>
                       <th scope="row">
                         <input className="finder-pick" type="checkbox" name="seats" value={seat.id} form="compare-seats" aria-label={`Compare ${seat.label}, ${seat.holder}`} />
@@ -112,6 +137,7 @@ export default async function FindSeat({ searchParams }: Props) {
                       <td><PrimaryCell seat={seat} /></td>
                       <td><GeneralCell seat={seat} /></td>
                       <td><PresidentCell seat={seat} /></td>
+                      {query.area && <td>{area && <><strong>{share(area.ofRegion)}</strong> of the area<small>{share(area.ofDistrict)} of the {seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district"}</small></>}</td>}
                       {query.issue && <td>{answer && <><strong>{answer.share.toFixed(1)}%</strong> {answer.question.stand}<small>{answer.statewideShare.toFixed(1)}% statewide, {answer.question.year}{answer.quality === "estimate" ? ", estimate" : ""}</small></>}</td>}
                       {query.people && <td>{seat.people?.[query.people] == null ? <Gap reason={seat.peopleReason ?? "The Census Bureau publishes no estimate."} /> : `${seat.people[query.people]!.toFixed(1)}%`}</td>}
                       <td>{seat.nextElection === null ? <Gap reason="The seat's next election is not recorded." /> : electionHeld(seat.nextElection) ? <Gap reason={`The seat was on the ${seat.nextElection} ballot and its result is not retained.`}>{seat.nextElection}, no result yet</Gap> : seat.nextElection}</td>
@@ -136,6 +162,7 @@ export default async function FindSeat({ searchParams }: Props) {
           <ul>
             <li>The holder is whoever holds the seat now. Winners of the 2026 elections take office in January 2027, so a holder who lost is still listed until then.</li>
             <li>“Won with under 60%” counts only primaries of one party for one nominee with more than one candidate. A share in a top-two or multi-member race means something else.</li>
+            <li>“Voters in the area” compares where people lived in the 2020 census with the district lines used in November 2026. Districts that hold under 1% of the area, and have under 1% of their own people in it, are left out.</li>
             <li>A low primary share is a reason to look closer, not a forecast. Most holders who win with under 60% keep their seat, and most are not close to losing the next time.</li>
             <li>The 2024 presidential vote in state-legislative districts is placed from precinct returns. “Estimate” marks districts where shared precincts make it less certain. <Link prefetch={false} href="/methodology#district-votes">How that works</Link></li>
           </ul>

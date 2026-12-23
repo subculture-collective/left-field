@@ -3,8 +3,8 @@
   "version": 1,
   "interpretation": "Recorded terms are evidence for review, not legal approval. Unknown terms remain unknown; derived licenses do not remove upstream terms. Published roots come from the byte-verified active release descriptor, not its empty parentIds.",
   "summary": {
-    "entries": 3613,
-    "unknownLicenses": 3196,
+    "entries": 3616,
+    "unknownLicenses": 3199,
     "unknownMedslLicenses": 103,
     "publishedOutputs": 4,
     "publishedOutputsWithUnknownTerms": 4,
@@ -289,6 +289,9 @@
     {"id":"census-cd119-plan-change-authority-20260805","url":"https://www.census.gov/geographies/mapping-files/2025/dec/rdo/119-congressional-district-bef.html","sha256":"66a0551a6c3c6432bff0a6a6db23f221fbe02ead1d15221d7050633898914670","byteSize":324827,"kind":"source","medsl":false},
     {"id":"census-cd119-texas-block-equivalency-extract-20260806","url":"urn:dsa-seats:census-cd119-bef:NationalCD119.txt:state-fips-48","sha256":"4eec50a54cf0dca2e6126a12f84a619bbeadbe68b5b23005030a82c78f5069df","byteSize":13375152,"kind":"derived_extract","medsl":false},
     {"id":"census-county-changes-2010s-20260809","url":"https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.2010.html","sha256":"edbee4c6ab07c5c544e5161bf5b5b0afe06829aa23ce2b8b91f9931e81cf992c","byteSize":329445,"kind":"source","medsl":false},
+    {"id":"census-district-areas-2026-names","url":"https://www2.census.gov/programs-surveys/decennial/","sha256":"c93ec964baf53637420c204dbe34e6a93a6ab1d825ae283b67aebccffc50140e","byteSize":551085,"kind":"derived_extract","medsl":false},
+    {"id":"census-district-areas-2026-parts","url":"https://www2.census.gov/programs-surveys/decennial/","sha256":"c73a0db5862830e6555cf09a31da32a9271f510cd46be7e258d419d75f1b4468","byteSize":415334,"kind":"derived_extract","medsl":false},
+    {"id":"census-district-areas-2026-upstream-manifest","url":"urn:dsa-seats:census-district-areas-2026-upstream-manifest","sha256":"c64bca51851fecb17f6d1145385ea8fcb01fc29610813823bfe04e543f6f3981","byteSize":12116,"kind":"source_manifest","medsl":false},
     {"id":"census-geocoder-contract-v1","url":"https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress","sha256":"262deaca1859fa20616684ace0388ced37bed927d3588648bfb4888ef4ba36cb","byteSize":574,"kind":"api_contract","medsl":false},
     {"id":"census-geocoder-contract-v2","url":"https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress","sha256":"8428472a70404954ee57d9ac62bb52a952b860dff70a79d77c53ca32e247de56","byteSize":574,"kind":"api_contract","medsl":false},
     {"id":"census-new-york-county-codes-20260806","url":"https://tigerweb.geo.census.gov/tigerwebmain/Files/bas26/tigerweb_bas26_county_ny.html","sha256":"954a0769119995337c524336cfd021e1bac8166489b5940ea7411e78f2cf03fa","byteSize":44499,"kind":"official_county_code_reference","medsl":false},
@@ -3307,7 +3310,7 @@
     {"id":"wy-statutes-title-22-pdf","url":"https://wyoleg.gov/statutes/compress/title22.pdf","sha256":"a7d73bc40f51c3f285d0de2477a441730c08662fc842c3fde720d4baa7eb48a9","byteSize":806795,"kind":"official_filing_rules","medsl":false},
     {"id":"wy-statutes-title-22-pdf-pdftotext-layout","url":"urn:dsa-seats:pdftotext_layout-without-addresses:wy-statutes-title-22-pdf","sha256":"c7d14822bc935626a7f67799a2156c1a4090da96a8d3b1cc4010e86a3e95dbcd","byteSize":3745,"kind":"derived_extract","medsl":false}
   ],
-  "sourceLockSha256": "484d6cce5f30eaf7ac1609284dff76cda63902fbc72b7e22ba2609c29c53c22a",
+  "sourceLockSha256": "698ba7d35b74e0d8139c437a59a569ea4cee9f006237399af29e6525a91d01e4",
   "activeRelease": {
     "id": "priority-index-release-v1",
     "modelVersion": "v1.32",

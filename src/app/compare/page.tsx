@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { wholePercent } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { votersToSwitch } from "@/components/seat-intelligence";
 import { SeatSearch } from "@/components/seat-search";
 import { comparedSeat, compareHref, COMPARE_LIMIT, parseSeatChoice, standouts, type ComparedSeat } from "@/lib/compare-seats";
+import { areaName, placesOf } from "@/lib/district-areas";
 import type { Race } from "@/lib/campaign-math";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
@@ -26,9 +28,15 @@ function VotesToWin({ row, race }: { row: ComparedSeat; race: Race }) {
   return <>{votes.rows.slice(0, 2).map(({ evidence, votesToWin }) => <span key={evidence.label} className="compare-pair"><strong>{fmtCount(votesToWin)}</strong><small>{evidence.label}</small></span>)}</>;
 }
 
+/** The three places with the most of a district's people. */
+function Largest({ places, pick, reason }: { places: ReturnType<typeof placesOf>; pick: "counties" | "communities"; reason: string | null }) {
+  if (!places || places[pick].length === 0) return <Gap reason={places ? "Its people live outside any city, town or named place." : reason ?? "The Census Bureau publishes no district for this seat."} />;
+  return <>{places[pick].slice(0, 3).map(({ area, ofDistrict }) => <span key={area.code} className="compare-place">{areaName(area)} <b>{wholePercent(ofDistrict)}</b></span>)}</>;
+}
+
 export default async function Compare({ searchParams }: Props) {
   const params = await searchParams, choice = parseSeatChoice(params.seats), q = typeof params.q === "string" ? params.q.trim().slice(0, 80) : "";
-  const rows = choice.ids.map((id) => comparedSeat(seatFactsFor(id)!)), answers = rows.map(({ seat }) => answersForSeat(seat)), profiles = rows.map(({ seat }) => profileForSeat(seat));
+  const rows = choice.ids.map((id) => comparedSeat(seatFactsFor(id)!)), answers = rows.map(({ seat }) => answersForSeat(seat)), profiles = rows.map(({ seat }) => profileForSeat(seat)), places = rows.map(({ seat }) => ({ places: placesOf(seat), reason: seat.peopleReason }));
   const lines = standouts(rows, fmtDate), room = rows.length < COMPARE_LIMIT;
   const best = (list: readonly SeatAnswer[], topic: string): SeatAnswer | undefined => [...list].filter(({ question }) => question.topic === topic).sort((left, right) => right.share - left.share)[0];
   const topics = Object.entries(QUESTION_TOPICS).filter(([topic]) => answers.some((list) => best(list, topic)));
@@ -81,6 +89,8 @@ export default async function Compare({ searchParams }: Props) {
               </tbody>}
               <tbody>
                 {group("Who lives there")}
+                {line("Largest counties", (_, index) => <Largest places={places[index]!.places} pick="counties" reason={places[index]!.reason} />)}
+                {line("Largest cities and towns", (_, index) => <Largest places={places[index]!.places} pick="communities" reason={places[index]!.reason} />)}
                 {line("People", (_, index) => people(profiles[index]!, index, (profile) => profile.measures.totalPopulation.estimate === null ? null : fmtCount(profile.measures.totalPopulation.estimate)))}
                 {line("Citizens aged 18 or over", (_, index) => people(profiles[index]!, index, (profile) => profile.measures.citizenVotingAgePopulation.estimate === null ? null : fmtCount(profile.measures.citizenVotingAgePopulation.estimate)))}
                 {line("Median household income", (_, index) => people(profiles[index]!, index, (profile) => profile.measures.medianHouseholdIncome.estimate === null ? null : fmtMoney(profile.measures.medianHouseholdIncome.estimate)))}

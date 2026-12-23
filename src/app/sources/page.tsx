@@ -655,6 +655,18 @@ export default async function Sources() {
               use="Who lives in each district, and the targets a poll is weighted to. Estimates of residents, not a list of voters."
             />
             <SourceInput
+              title="Counties, cities and shared voters"
+              coverage="50 states and DC"
+              source="2020 census blocks and the block lists for the 2026 district lines, U.S. Census Bureau"
+              use="Which places each district covers, which seats a county or city votes for, and how far two districts overlap. Counts of residents in 2020."
+            />
+            <SourceInput
+              title="People registered to run"
+              coverage="Congress"
+              source="Candidate master files, Federal Election Commission"
+              use="Who has told the Commission they are running in 2028 or 2030, and whether they have passed $5,000. Registering is not filing for the ballot."
+            />
+            <SourceInput
               title="Member records"
               coverage={`${MEMBER_RECORD_ISSUES.length} issues`}
               source="Bill status files from GovInfo and member lists from congress-legislators"

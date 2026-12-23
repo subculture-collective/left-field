@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/brief-notes";
+import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { OutcomeLine } from "@/components/outcome-line";
@@ -12,6 +13,7 @@ import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
 import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
+import { districtCode } from "@/lib/district-areas";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
 import { filingEntryFor } from "@/lib/filing-calendar";
@@ -146,6 +148,9 @@ export default async function SeatBriefPage({ params }: Props) {
             <NearbyIssues seat={seat} />
             <h3>Who lives here</h3>
             <People seat={seat} profile={profileForSeat(seat)} />
+            <h3>Where they live</h3>
+            <DistrictPlaces seat={seat} limit={5} links={false} />
+            {districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} limit={5} links={false} /></>}
           </section>
 
           <section aria-labelledby="b-organizers">
@@ -161,6 +166,7 @@ export default async function SeatBriefPage({ params }: Props) {
               {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s retained returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
               <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : "an estimate from precinct returns" : "none for this seat"}.</li>
               <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>
+              <li>Counties, cities and shared voters: Census Bureau, 2020 census blocks and its block lists for the 2026 district lines.</li>
               {answers.length > 0 && <li>Ballot questions: the precincts’ own counts.</li>}
               {record && <li>Bills: the official bill records on congress.gov.</li>}
               <li>Every file, its publisher and its hash: <Link href="/sources">{new URL("/sources", publicOrigin).host}/sources</Link>. How each figure is worked out: <Link href="/methodology">{new URL("/methodology", publicOrigin).host}/methodology</Link>.</li>

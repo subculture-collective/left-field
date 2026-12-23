@@ -1,11 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { Gap, generalWords, GeneralCell, PresidentCell, presidentWords, PrimaryCell } from "@/components/seat-cells";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
+import { districtCode } from "@/lib/district-areas";
 import { nearbyIssues } from "@/lib/nearby-issues";
 import { seatQuerySearch } from "@/lib/seat-finder";
 import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
@@ -164,6 +166,13 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <p className="eyebrow">PEOPLE</p>
         <h2 id="people-title">Who lives here</h2>
         <People seat={seat} profile={profile} />
+      </section>
+
+      <section className="record-section" aria-labelledby="places-title">
+        <p className="eyebrow">PLACES</p>
+        <h2 id="places-title">Where they live</h2>
+        <DistrictPlaces seat={seat} />
+        {!statewide && districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} /></>}
       </section>
 
       {record && (

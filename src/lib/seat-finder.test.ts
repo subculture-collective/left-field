@@ -8,7 +8,7 @@ import {
 } from "./seat-finder";
 import { seatFacts, type SeatAnswer, type SeatContest, type SeatFacts, type SeatGeneral, type SeatPeople } from "./seat-facts";
 
-const NONE: SeatQuery = { q: "", state: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, scored: "", sort: "rank" };
+const NONE: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, scored: "", sort: "rank" };
 const query = (patch: Partial<SeatQuery>): SeatQuery => ({ ...NONE, ...patch });
 const params = (search: string): Record<string, string> => Object.fromEntries(new URLSearchParams(search));
 
@@ -30,7 +30,7 @@ describe("parseSeatQuery", () => {
 
   it("keeps every value a control offers", () => {
     expect(parseSeatQuery({ q: "ocasio", state: "NY", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: "55", people: "renters", share: "30", scored: "yes", sort: "issue" })).toEqual(
-      { q: "ocasio", state: "NY", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, scored: "yes", sort: "issue" });
+      { q: "ocasio", state: "NY", area: "", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, scored: "yes", sort: "issue" });
     for (const key of Object.keys(PARTY_CHOICES)) expect(parseSeatQuery({ party: key }).party).toBe(key);
     for (const key of Object.keys(PRIMARY_CHOICES)) expect(parseSeatQuery({ primary: key }).primary).toBe(key);
     for (const key of Object.keys(GENERAL_CHOICES)) expect(parseSeatQuery({ general: key }).general).toBe(key);
@@ -71,7 +71,7 @@ describe("parseSeatQuery", () => {
     expect(parseSeatQuery({ sort: "people" }).sort).toBe("rank");
     expect(parseSeatQuery({ sort: "people", people: "college" }).sort).toBe("people");
     expect(parseSeatQuery({ sort: "name" }).sort).toBe("name");
-    for (const key of Object.keys(SORT_CHOICES).filter((name) => name !== "issue" && name !== "people")) expect(parseSeatQuery({ sort: key }).sort).toBe(key);
+    for (const key of Object.keys(SORT_CHOICES).filter((name) => !["area", "issue", "people"].includes(name))) expect(parseSeatQuery({ sort: key }).sort).toBe(key);
   });
 
   it("trims the search text, cuts it at 80 characters and ignores a repeated parameter", () => {
@@ -105,6 +105,12 @@ describe("seatQuerySearch", () => {
     expect(parseSeatQuery(params(seatQuerySearch(full)))).toEqual(full);
     expect(seatQuerySearch(parseSeatQuery(params(seatQuerySearch(full))))).toBe(seatQuerySearch(full));
     expect(parseSeatQuery(params(seatQuerySearch({ q: "O'Neil & Sons, 50%" })))).toMatchObject({ q: "O'Neil & Sons, 50%" });
+  });
+
+  it("keeps the chosen places, and sorts by them only when there are some", () => {
+    expect(parseSeatQuery({ area: "C36047,C36081,C00000", sort: "area" })).toEqual(query({ area: "C36047,C36081", sort: "area" }));
+    expect(parseSeatQuery({ area: "nowhere", sort: "area" })).toEqual(NONE);
+    expect(parseSeatQuery(params(seatQuerySearch({ area: "C36047,H3614", party: "D" })))).toEqual(query({ area: "C36047,H3614", party: "D" }));
   });
 
   it("round-trips every choice of every control", () => {
@@ -322,6 +328,23 @@ describe("findSeats", () => {
   });
 });
 
+describe("seats with voters in a place", () => {
+  const found = findSeats(seatFacts(), query({ area: "C36047", party: "D", chamber: "state_senate", sort: "area" }));
+
+  it("keeps only districts that reach it, most people first", () => {
+    expect(found.length).toBeGreaterThan(5);
+    expect(found.every(({ seat: { label }, area }) => label.startsWith("NY Senate") && area !== null)).toBe(true);
+    expect(found.map(({ area }) => area!.people)).toEqual(found.map(({ area }) => area!.people).sort((left, right) => right - left));
+  });
+
+  it("writes both shares to the file", () => {
+    const [header, first] = seatsCsv(found.slice(0, 1), { version: "v9.9", publishedAt: "2026-12-23" }).split("\r\n").map((line) => line.split(","));
+    const cell = (name: string): number => Number(first![header!.indexOf(name)]);
+    expect(cell("percent_of_area_in_district")).toBeCloseTo(found[0]!.area!.ofRegion, 0);
+    expect(cell("percent_of_district_in_area")).toBeCloseTo(found[0]!.area!.ofDistrict, 0);
+  });
+});
+
 describe("seatsCsv", () => {
   const RELEASE = { version: "v9.9", publishedAt: "2026-12-23" };
   /** A minimal reader of the file the page writes, to check that every row has as many cells as the header. */
@@ -340,7 +363,7 @@ describe("seatsCsv", () => {
     if (cell || rows.at(-1)!.length) rows.at(-1)!.push(cell);
     return rows.filter((row) => row.length > 0);
   }
-  const row = (patch: Partial<SeatFacts>, answerFor: SeatAnswer | null = null): FoundSeat => ({ seat: seat("NY-14", { label: "NY-14", ...patch }), answer: answerFor });
+  const row = (patch: Partial<SeatFacts>, answerFor: SeatAnswer | null = null): FoundSeat => ({ seat: seat("NY-14", { label: "NY-14", ...patch }), answer: answerFor, area: null });
   const cells = (found: FoundSeat): Record<string, string> => { const [header, values] = read(seatsCsv([found], RELEASE)); return Object.fromEntries(header!.map((name, index) => [name, values![index]!])); };
 
   it("is a header and a row for each seat, with CRLF line ends", () => {

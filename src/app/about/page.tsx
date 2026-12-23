@@ -55,9 +55,10 @@ export default function About() {
           </p>
           <p>
             Each seat also has a page with its past votes, the people who live
-            there, how it voted on ballot questions, and its filing deadline.{" "}
-            <Link href="/find">Find a seat</Link> filters every seat by those
-            facts, <Link href="/issues">Issues</Link> compares ballot questions
+            there, the counties and cities it covers, how it voted on ballot
+            questions, and its filing deadline.{" "}
+            <Link href="/find">Find a seat</Link> starts from a place or filters
+            every seat by those facts, <Link href="/issues">Issues</Link> compares ballot questions
             with the vote for president, and the{" "}
             <Link href="/tools">planning tools</Link> work out votes to win, a
             budget, and a poll. One of those facts can change a score: where a
