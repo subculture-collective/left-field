@@ -1,8 +1,8 @@
 "use client";
 
-/** Saves text as a file from this page. Nothing is sent anywhere. */
-export function downloadText(filename: string, text: string, type = "text/plain"): void {
-  const url = URL.createObjectURL(new Blob([text], { type: `${type};charset=utf-8` }));
+/** Saves a file from this page. Nothing is sent anywhere. */
+export function saveFile(filename: string, content: Blob): void {
+  const url = URL.createObjectURL(content);
   const link = document.createElement("a");
   link.href = url;
   link.download = filename;
@@ -11,6 +11,7 @@ export function downloadText(filename: string, text: string, type = "text/plain"
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+export const downloadText = (filename: string, text: string, type = "text/plain"): void => saveFile(filename, new Blob([text], { type: `${type};charset=utf-8` }));
 
 export async function copyText(text: string): Promise<boolean> {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }

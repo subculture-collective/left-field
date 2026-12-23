@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Fragment } from "react";
 
 import { Shell, fmtCount, fmtDate } from "@/components/presentational";
 import { KeepTicked } from "@/components/keep-seat";
+import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { cityHref, cityOfArea, filingClosed } from "@/lib/city-elections";
 import { areaLabel, MOST_REGIONS, onlyArea, regionLabel, searchAreas } from "@/lib/district-areas";
 import { paginate } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFacts, type SeatFacts } from "@/lib/seat-facts";
@@ -33,6 +36,7 @@ export default async function FindSeat({ searchParams }: Props) {
   // A name that can mean only one place goes straight to its seats, so the address always holds the place itself.
   const place = typeof params.place === "string" ? params.place.trim().slice(0, 80) : "", only = place ? onlyArea(place) : null;
   if (only) redirect(`/find${withRegions([...regions, only.code])}`);
+  const now = new Date(), cities = regions.flatMap((code) => cityOfArea(code) ?? []);
   const choices = place ? searchAreas(place) : [], chosen = regions.map((code) => ({ code, label: regionLabel(code) }));
   const seats = seatFacts(), found = findSeats(seats, query);
   const view = paginate(found, typeof params.page === "string" ? params.page : ""), search = seatQuerySearch(query);
@@ -116,6 +120,7 @@ export default async function FindSeat({ searchParams }: Props) {
           {/* A download must not be fetched ahead of the click, so this is a plain link. */}
           {found.length > 0 && <div><button className="button" form="compare-seats">Compare ticked seats</button><KeepTicked form="compare-seats" /><a className="button" href={`/find/seats.csv${search}`} download>Download as CSV</a></div>}
         </div>
+        {cities.length > 0 && <p className="finder-note">{cities.map((city, index) => <Fragment key={city.id}>{index > 0 && " "}{city.city} votes for {listed(city.offices.map(({ name }) => name.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())))} in 2027. <Link prefetch={false} href={cityHref(city, now)}>{city.deadline.date === null ? "What is known about filing" : filingClosed(city, now) ? `Filing closed ${fmtDate(city.deadline.date)}` : `File by ${fmtDate(city.deadline.date)}`}<span className="sr-only"> in {city.city}</span></Link>.</Fragment>)}</p>}
         {(query.bill || query.sort === "signed") && <p className="finder-note">{query.bill ? `Only members of Congress who could have signed ${BILL_CHOICES[query.bill]} are listed. ` : ""}A member who has not signed a bill has not voted against it. <Link prefetch={false} href="/congress">Every bill, and what each would do</Link>.</p>}
         {query.issue && <p className="finder-note">Only districts whose own precincts voted on {query.issue in questions ? `${questions[query.issue]},` : ISSUE_CHOICES[query.issue]!.toLocaleLowerCase("en-US")} are listed. <Link prefetch={false} href="/issues">Every question and its result</Link>. Questions differ between states, so compare a district with its statewide result before comparing two states.</p>}
 

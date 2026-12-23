@@ -221,7 +221,7 @@ const CSV_COLUMNS: readonly Column[] = [
   ["issue_question", ({ answer }) => answer ? `${answer.question.name} (${answer.question.year})` : null], ["issue_stand", ({ answer }) => answer?.question.stand ?? null], ["issue_share", ({ answer }) => answer?.share ?? null], ["issue_statewide_share", ({ answer }) => answer?.statewideShare ?? null],
 ];
 /** Quotes text that needs it, and keeps a spreadsheet from running text that starts like a formula. */
-const cell = (value: string | number | null): string => {
+export const csvCell = (value: string | number | null): string => {
   if (value === null) return "";
   if (typeof value === "number") return String(value);
   const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
@@ -230,5 +230,5 @@ const cell = (value: string | number | null): string => {
 /** The last two columns name the release the scores come from, so a saved file can be told from a newer one. */
 export const seatsCsv = (rows: readonly FoundSeat[], release: Readonly<{ version: string; publishedAt: string }>): string => {
   const columns: readonly Column[] = [...CSV_COLUMNS, ["priority_model", () => release.version], ["priority_published", () => release.publishedAt]];
-  return `${[columns.map(([header]) => header).join(","), ...rows.map((row) => columns.map(([, value]) => cell(value(row))).join(","))].join("\r\n")}\r\n`;
+  return `${[columns.map(([header]) => header).join(","), ...rows.map((row) => columns.map(([, value]) => csvCell(value(row))).join(","))].join("\r\n")}\r\n`;
 };

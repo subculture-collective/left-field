@@ -8,7 +8,7 @@ import { BriefHours, BriefNames, BriefNote, BriefWorkbook, NOTES_FILE, parseNote
 
 afterEach(() => { cleanup(); window.localStorage.clear(); vi.restoreAllMocks(); });
 const brief = (seatId = "seat_test") => render(
-  <BriefWorkbook seatId={seatId} fileName="seat-brief-test">
+  <BriefWorkbook seatId={seatId} seat="Test seat" fileName="seat-brief-test">
     <BriefNames />
     {BRIEF_NOTE_IDS.map((id) => <BriefNote key={id} id={id} {...BRIEF_NOTES[id]} />)}
     <BriefHours rows={BRIEF_NOTE_IDS.map((id) => ({ id, title: BRIEF_NOTES[id].title }))} />

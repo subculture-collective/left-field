@@ -20,7 +20,8 @@ const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; g
   { href: "/tools/precincts", title: "Knock where it counts", what: "Every precinct in a district with its 2024 votes, the ones with the most Harris votes first, and how far the seat’s own Democrat ran behind her in each.", gives: ["The precincts that hold half the votes", "Harris voters who skipped this race", "The whole list as a spreadsheet"] },
   { href: "/tools/polling", title: "Ask the district", what: "Plan a poll one person can run, write the questions, weight the answers to the district’s Census figures and write the methods statement.", gives: ["A question checker for leading wording", "Themes and tone in open-ended answers", "Real votes to test the sample against"], isPrivate: true },
   { href: "/tools/my-seats", title: "Keep your seats together", what: "A list of the seats you are working on, with where each one stands and the next step. Each visit shows what changed since the last.", gives: ["New candidates, holders, dates and scores", "Every filing day in one calendar file"], isPrivate: true },
-  { href: "/tools/brief", title: "Write the brief", what: "Three or four printed pages on one seat for the people who have to decide. The record is filled in and the open questions are listed.", gives: ["Room for what your own research finds", "A file to carry on with elsewhere"] },
+  { href: "/tools/brief", title: "Write the brief", what: "Three or four printed pages on one seat for the people who have to decide. The record is filled in and the open questions are listed.", gives: ["Room for what your own research finds", "A Word copy you can edit and send"] },
+  { href: "/cities", title: "Start at city hall", what: "Which cities elect a mayor or a council in 2027, how many seats are up and the last day to file. A council race takes fewer votes than any seat above it.", gives: ["The cities where filing closes next", "How each city voted for president, where it is known"] },
   { href: "/calendar", title: "File on time", what: "The filing day and primary for every state’s 2027 and 2028 elections, with the rule behind each date.", gives: ["A calendar file for your phone"] },
 ];
 
@@ -31,7 +32,7 @@ export default function Tools() {
         <header className="tool-hero">
           <p className="eyebrow">TOOLS</p>
           <h1>From a seat to a campaign</h1>
-          <p className="lede">Twelve free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+          <p className="lede">Thirteen free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
         </header>
         <ol className="tool-steps">
           {STEPS.map((step) => (

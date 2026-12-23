@@ -76,7 +76,7 @@ export default async function SeatBriefPage({ params }: Props) {
       <PrivatePage />
       <main id="content" className="page brief-page">
         <PrivateLink className="back-link" href={`/priorities/${encodeURIComponent(seat.id)}`}>← {seat.label}</PrivateLink>
-        <BriefWorkbook seatId={seat.id} fileName={`seat-brief-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+        <BriefWorkbook seatId={seat.id} seat={seat.label} fileName={`seat-brief-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
           <header className="brief-head">
             <p className="eyebrow">SEAT BRIEF · LEFT FIELD</p>
             <h1>{seat.label}</h1>

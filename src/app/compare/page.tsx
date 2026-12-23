@@ -6,6 +6,7 @@ import { wholePercent } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { WordButton } from "@/components/word-button";
 import { votersToSwitch } from "@/components/seat-intelligence";
 import { SeatSearch } from "@/components/seat-search";
 import { comparedSeat, compareHref, COMPARE_LIMIT, parseSeatChoice, standouts, type ComparedSeat } from "@/lib/compare-seats";
@@ -58,6 +59,7 @@ export default async function Compare({ searchParams }: Props) {
 
         {rows.length === 1 && <p className="seat-gap">One seat is here. Add another to compare it with.</p>}
         {lines.length > 0 && <section className="compare-lines" aria-labelledby="compare-differ"><h2 id="compare-differ">Where they differ most</h2><ul>{lines.map((text) => <li key={text}>{text}</li>)}</ul></section>}
+        {rows.length > 1 && <p><WordButton className="button" fileName="seats-compared" title={`Seats compared: ${rows.map(({ seat }) => seat.label).join(", ")}`} footer={`Seats compared: ${rows.map(({ seat }) => seat.label).join(", ")}`} /></p>}
         {rows.length > 0 && (
           <div className="table-wrap" tabIndex={0} role="region" aria-label="The seats compared">
             <table className={`compare-table compare-${rows.length}`}>
