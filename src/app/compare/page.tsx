@@ -9,10 +9,14 @@ import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-
 import { WordButton } from "@/components/word-button";
 import { votersToSwitch } from "@/components/seat-intelligence";
 import { SeatSearch } from "@/components/seat-search";
+import { ballotRuleFor, ballotWords } from "@/lib/ballot-access";
 import { comparedSeat, compareHref, COMPARE_LIMIT, parseSeatChoice, standouts, type ComparedSeat } from "@/lib/compare-seats";
 import { recordForSeat } from "@/lib/congress-record";
 import { areaName, placesOf } from "@/lib/district-areas";
 import type { Race } from "@/lib/campaign-math";
+import { roundShare } from "@/components/money-mix";
+import { votesForSeat } from "@/lib/key-votes";
+import { moneyForSeat } from "@/lib/member-money";
 import { raceForSeat } from "@/lib/outside-money";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
@@ -76,6 +80,7 @@ export default async function Compare({ searchParams }: Props) {
                 {line("Office", ({ seat }) => CHAMBER_NAMES[seat.chamber])}
                 {line("Next election", ({ seat }) => seat.nextElection ?? <Gap reason="The next election is not recorded." />)}
                 {line("Filing closes", ({ seat, filing }) => filing ? fmtDate(filing) : <Gap reason={seat.nextElection === null ? "The next election is not recorded." : `The date for ${seat.nextElection} is not set or not in the calendar yet.`} />)}
+                {line("To get on the primary ballot", ({ seat }) => { const rule = ballotRuleFor(seat); return rule ? <>{ballotWords(rule)}<small>From {rule.from}</small></> : <Gap reason="No rule for this office is recorded." />; })}
                 {line("Priority score", ({ seat }) => seat.score === null || seat.rank === null ? <Gap reason={seat.unscoredReason ?? "The seat is not scored."}>Not scored</Gap> : <><strong>{seat.score.toFixed(1)}</strong><small>#{fmtCount(seat.rank)}. A place to look first, not a forecast</small></>)}
               </tbody>
               <tbody>
@@ -87,6 +92,9 @@ export default async function Compare({ searchParams }: Props) {
                 {line("President, 2024", ({ seat }) => <PresidentCell seat={seat} />)}
                 {line("Votes to win a general", (row) => <VotesToWin row={row} race="general" />)}
                 {rows.some(({ seat }) => raceForSeat(seat)) && line("Outside money in the 2026 Democratic primary", ({ seat }) => { const race = raceForSeat(seat); return race ? race.total > 0 ? <><strong>{fmtDollars(race.total)}</strong><small>{race.held ? "with a sitting member running" : "with no sitting member running"}</small></> : "None reported" : <Gap reason={seat.chamber === "house" ? "No contested Democratic primary in 2026." : "Left Field follows this for the U.S. House only."} />; })}
+                {rows.some(({ seat }) => moneyForSeat(seat)) && line("Holder’s money from small donors", ({ seat }) => { const found = moneyForSeat(seat); return found?.raised ? <><strong>{roundShare(found.raised.share.small)}</strong><small>and {roundShare(found.raised.share.pacs)} from PACs</small></> : <Gap reason={found ? "The holder did not run in 2026, so there is no total." : "Only sitting members of Congress have this figure."} />; })}
+                {rows.some(({ seat }) => moneyForSeat(seat)) && line("Sent to the holder through AIPAC’s PAC", ({ seat }) => { const found = moneyForSeat(seat); return found ? found.aipac.since > 0 ? <><strong>{fmtDollars(found.aipac.since)}</strong><small>since December 2021</small></> : "None" : <Gap reason="Only sitting members of Congress have this figure." />; })}
+                {rows.some(({ seat }) => votesForSeat(seat)?.side === "D") && line("Holder’s votes against the left", ({ seat }) => { const found = votesForSeat(seat); return found?.side === "D" ? <><strong>{found.against} of {found.counted}</strong><small>that split Democrats in Congress</small></> : <Gap reason={found ? "These votes split Democrats, and the holder is a Republican." : "Only sitting members of Congress have roll-call votes here."} />; })}
                 {rows.some(({ seat }) => recordForSeat(seat)) && line("Bills the holder signed", ({ seat }) => { const found = recordForSeat(seat); return found ? <><strong>{found.signed} of {found.open}</strong><small>that Left Field follows in Congress</small></> : <Gap reason={seat.chamber === "house" || seat.chamber === "senate" ? "The holder has left Congress." : "Only members of Congress have a bill record here."} />; })}
               </tbody>
               {topics.length > 0 && <tbody>

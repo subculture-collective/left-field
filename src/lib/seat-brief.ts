@@ -9,6 +9,7 @@ import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-a
 import { candidateCounts, defaultCandidates, defaultsFor, planFor, sharedWords, targetShare, type Evidence, type Plan, type PlanSeat, type PlanValues, type Race, type SharedRace } from "./campaign-math";
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { harrisShare } from "./issue-results";
+import { voteFindings, votesForSeat } from "./key-votes";
 import { planSeat, targetShares } from "./planning-norms";
 import { answersForSeat, federalBallotsFor, type SeatFacts } from "./seat-facts";
 import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
@@ -162,13 +163,14 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
     if (seat.party === "Republican") findings.push(`${carried} ${president.margin > 0 ? "A Republican holds a seat that voted for Harris." : lead < 10 ? "A general election here is close enough to contest." : "A Democrat would have to run well ahead of the party to win a general election here."}`);
     else findings.push(`${carried} ${president.margin >= 20 ? "The primary usually decides this seat." : president.margin >= 0 ? "A nominee has to win the primary and then a real general election." : "The holder sits in a seat that voted for Trump, so the general election is the harder one."}`);
   }
-  const peers = standingAmongPeers(seat);
-  if (peers) findings.push(standingWords(peers, seat.holder));
   if (primary) findings.push(!primary.contested ? `Nobody ran against ${seat.holder} in the ${primary.year} primary, so their support inside the party has not been tested since.`
     : primary.share === null ? `The ${primary.year} primary was contested, but ${seat.holder} was not on that ballot.`
     : primary.won === false ? `${seat.holder} lost the ${primary.year} primary with ${primary.share.toFixed(1)}%.`
     : `${seat.holder} won the ${primary.year} primary with ${primary.share.toFixed(1)}%${primary.lead ? `, ${whole(primary.lead)} votes ahead${primary.places > 1 ? " of the first candidate to miss" : ""}` : ""}.`);
-  else if (seat.primaryReason) findings.push(`The last primary is unknown here: ${seat.primaryReason.charAt(0).toLowerCase()}${seat.primaryReason.slice(1)}`);
+  else if (seat.primaryReason) findings.push("Left Field has no result for the last primary here, so how the holder stands inside the party is unknown.");
+  const peers = standingAmongPeers(seat);
+  if (peers) findings.push(standingWords(peers, seat.holder));
+  findings.push(...voteFindings(votesForSeat(seat)));
   const winner = ballots.find((ballot) => ballot.id === "general")?.lines[0];
   if (general && !general.contested) findings.push(`The ${general.year} general election was uncontested.`);
   else if (general?.holderReason && general.places === 1 && winner && seat.chamber !== "house") findings.push(`${winner.name} won the ${general.year} general election. ${seat.holder} was not on that ballot.`);

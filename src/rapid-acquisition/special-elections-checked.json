@@ -1,0 +1,567 @@
+{
+ "tx-lower-93": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-02-02",
+  "filingDeadline": "2026-12-30",
+  "filingNote": "Applications go to the Secretary of State by 5 p.m. There is no primary: all candidates run together.",
+  "official": "https://gov.texas.gov/uploads/files/press/PROC_calling_HD_93_Special_Election_Proc_IMAGE_12-21-2026.pdf",
+  "sources": [
+   "https://www.texastribune.org/2026/12/21/texas-house-house-district-93-special-election-lomick/",
+   "https://thetexan.news/elections/2027/abbott-sets-february-2-special-election-for-texas-house-seat-after-winning-democrat-ruled-ineligible/article_6125593f-66eb-4efc-bf42-edc398e1055d.html"
+  ]
+ },
+ "la-lower-103": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-13",
+  "primary": "2027-02-06",
+  "filingDeadline": "2027-01-07",
+  "dateNote": "All candidates run together on February 6. If nobody passes half, the top two run again on March 13.",
+  "filingNote": "Candidates file from January 5 to 7.",
+  "official": "https://www.sos.la.gov/elections-voting/election-dates",
+  "sources": [
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
+   "https://www.thestbernardvoice.com/news/mike-fernandez-announces-candidacy-state-representative-house-district-103"
+  ],
+  "candidates": [
+   {
+    "name": "Mike Fernandez"
+   }
+  ]
+ },
+ "la-lower-61": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-13",
+  "primary": "2027-02-06",
+  "filingDeadline": "2027-01-07",
+  "dateNote": "All candidates run together on February 6. If nobody passes half, the top two run again on March 13.",
+  "filingNote": "Candidates file from January 5 to 7.",
+  "why": "Resigning January 4, 2027, after winning a justice of the peace race in East Baton Rouge Parish.",
+  "official": "https://www.sos.la.gov/elections-voting/election-dates",
+  "sources": [
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
+   "https://www.wbrz.com/news/special-election-to-be-held-for-61st-district-state-representative-after-c-denise-marcelle-resigns",
+   "https://www.yahoo.com/news/politics/articles/special-elections-called-louisiana-state-200222427.html"
+  ]
+ },
+ "la-lower-77": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-13",
+  "primary": "2027-02-06",
+  "filingDeadline": "2027-01-07",
+  "dateNote": "All candidates run together on February 6. If nobody passes half, the top two run again on March 13.",
+  "filingNote": "Candidates file from January 5 to 7.",
+  "official": "https://www.sos.la.gov/elections-voting/election-dates",
+  "sources": [
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf"
+  ]
+ },
+ "la-lower-99": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-13",
+  "primary": "2027-02-06",
+  "filingDeadline": "2027-01-07",
+  "dateNote": "All candidates run together on February 6. If nobody passes half, the top two run again on March 13.",
+  "filingNote": "Candidates file from January 5 to 7.",
+  "official": "https://www.sos.la.gov/elections-voting/election-dates",
+  "sources": [
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
+   "https://louisianapublicnotice.com/notices/670524"
+  ]
+ },
+ "fl-lower-111": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "primary": "2027-01-26",
+  "filingDeadline": "2026-12-05",
+  "filingNote": "Closed, according to local news.",
+  "official": "https://www.flgov.com/eog/sites/default/files/executive-orders/2026/EO%2026-257.pdf",
+  "sources": [
+   "https://doralfamilyjournal.com/doral-prepares-for-special-elections-that-will-shape-its-representation-in-tallahassee/",
+   "https://floridapolitics.com/archives/838950-roberto-alonso-builds-big-cash-lead-in-hd-111-special-election/"
+  ]
+ },
+ "fl-lower-112": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "primary": "2027-01-26",
+  "filingDeadline": "2026-12-05",
+  "filingNote": "Closed, according to local news.",
+  "official": "https://www.flgov.com/eog/sites/default/files/executive-orders/2026/EO%2026-258.pdf",
+  "sources": [
+   "https://doralfamilyjournal.com/doral-prepares-for-special-elections-that-will-shape-its-representation-in-tallahassee/"
+  ]
+ },
+ "fl-upper-39": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "primary": "2027-01-26",
+  "filingDeadline": "2026-12-01",
+  "filingNote": "Closed, according to local news.",
+  "official": "https://www.flgov.com/eog/sites/default/files/executive-orders/2026/EO%2026-234.pdf",
+  "sources": [
+   "https://doralfamilyjournal.com/doral-prepares-for-special-elections-that-will-shape-its-representation-in-tallahassee/",
+   "https://wflanews.iheart.com/featured/florida-news/content/2026-11-23-desantis-sets-florida-senate-district-39-special-election-dates/"
+  ]
+ },
+ "ms-upper-33": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "runoff": "2027-05-04",
+  "filingDeadline": "2027-01-21",
+  "dateNote": "If nobody passes half, the top two run again on May 4.",
+  "filingNote": "Candidates file with the Secretary of State, not with a party. There is no primary.",
+  "official": "https://www.lauderdalecounty.org/special-election-set-for-senate-district-33/",
+  "sources": [
+   "https://meridianstar.com/2026/12/22/special-election-set-for-senate-district-33/",
+   "https://www.wtok.com/2026/11/05/billy-adam-calvert-announces-candidacy-mississippi-senate-district-33/"
+  ],
+  "candidates": [
+   {
+    "name": "Billy Adam Calvert",
+    "party": "Republican"
+   }
+  ]
+ },
+ "sc-upper-10": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "primary": "2027-02-02",
+  "runoff": "2027-02-16",
+  "filingDeadline": "2026-12-18",
+  "filingNote": "Closed at noon.",
+  "official": "https://scvotes.gov/senate-district-10-special-election/",
+  "sources": [
+   "https://www.southcarolinapublicradio.org/sc-news/2026-12-20/two-sc-senate-special-elections-set-for-april-who-is-on-the-ballot",
+   "https://www.heregreenwood.com/2026/12/02/greenwood-mccravy-runs-senate-district-10-special-election/"
+  ]
+ },
+ "sc-upper-31": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "primary": "2027-01-26",
+  "runoff": "2027-02-09",
+  "filingDeadline": "2026-12-11",
+  "filingNote": "Closed at noon.",
+  "official": "https://scvotes.gov/senate-district-31-special-election/",
+  "sources": [
+   "https://www.southcarolinapublicradio.org/sc-news/2026-12-20/two-sc-senate-special-elections-set-for-april-who-is-on-the-ballot",
+   "https://scdailygazette.com/2026/12/15/here-are-the-6-candidates-running-to-represent-florence-county-in-the-sc-senate/"
+  ],
+  "out": [
+   "Richard Skinner"
+  ]
+ },
+ "fl-lower-14": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor has not called it. Local news expects party primaries on March 9 and the election on May 18, with Duval County’s local elections.",
+  "sources": [
+   "https://www.yahoo.com/news/politics/articles/just-elected-state-rep-daniels-161527157.html",
+   "https://focalnews.org/jacksonville-fl/politics/daniels-tax-collector-bid-triggers-special-election-for-jacksonville-house-seat"
+  ]
+ },
+ "ga-lower-161": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "In dispute. A judge ruled that Bill Hitchens wins without an election, because no other candidate from November is left. David Dillie is appealing.",
+  "filingNote": "The ruling limits any new election to candidates who qualified for November.",
+  "open": true,
+  "sources": [
+   "https://georgiarecorder.com/2026/12/22/democratic-victory-in-savannah-area-house-seat-overturned-by-effingham-county-judge/"
+  ]
+ },
+ "la-lower-22": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-13",
+  "primary": "2027-02-06",
+  "filingDeadline": "2027-01-07",
+  "dateNote": "All candidates run together on February 6. If nobody passes half, the top two run again on March 13.",
+  "filingNote": "Candidates file from January 5 to 7.",
+  "why": "Resigned December 22, 2026, after winning a seat in Congress.",
+  "official": "https://www.sos.la.gov/elections-voting/election-dates",
+  "sources": [
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
+   "https://www.kalb.com/2026/12/22/pollock-attorney-morgan-briggs-seeks-house-district-22-seat/",
+   "https://www.yahoo.com/news/politics/articles/special-elections-called-louisiana-state-200222427.html"
+  ],
+  "candidates": [
+   {
+    "name": "Jay Braxton",
+    "party": "Democratic"
+   },
+   {
+    "name": "Morgan Briggs",
+    "party": "Republican"
+   }
+  ]
+ },
+ "la-lower-94": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-13",
+  "primary": "2027-02-06",
+  "filingDeadline": "2027-01-07",
+  "dateNote": "All candidates run together on February 6. If nobody passes half, the top two run again on March 13.",
+  "filingNote": "Candidates file from January 5 to 7.",
+  "official": "https://www.sos.la.gov/elections-voting/election-dates",
+  "sources": [
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
+   "https://www.wdsu.com/article/martin-landrieu-running-house-district-94-seat/74635662",
+   "https://patricksens.com/news/patrick-sens-announces-candidacy-house-district-94",
+   "https://www.colby4rep.com/",
+   "https://www.the-downballot.com/p/morning-digest-democrats-land-a-famous"
+  ],
+  "candidates": [
+   {
+    "name": "Martin Landrieu",
+    "party": "Democratic"
+   },
+   {
+    "name": "Patrick Sens",
+    "party": "Republican"
+   },
+   {
+    "name": "Colby Wenck"
+   }
+  ]
+ },
+ "la-upper-22": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "Not set. The state’s 2027 calendar, revised in December, does not list this seat.",
+  "sources": [
+   "https://www.sos.la.gov/elections-voting/election-dates",
+   "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
+   "https://www.yahoo.com/news/politics/articles/beau-beaullieu-announces-run-state-164007147.html"
+  ],
+  "candidates": [
+   {
+    "name": "Beau Beaullieu",
+    "party": "Republican"
+   }
+  ]
+ },
+ "ms-upper-45": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "Not called yet. The senator won another district on December 22 and has to leave this one.",
+  "sources": [
+   "https://www.hubcityspokes.com/dupree-wins-election-mississippi-senate-district-34",
+   "https://magnoliatribune.com/2026/10/12/callais-decision-causing-headaches-in-mississippi-as-special-election-and-2027-loom-large/"
+  ]
+ },
+ "ny-upper-35": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor has not called it. City & State expects that in early January.",
+  "filingNote": "Party committees choose the nominees. There is no primary.",
+  "sources": [
+   "https://www.cityandstateny.com/politics/2026/12/will-ascs-state-senate-seat-stay-black/417582/",
+   "https://yonkerstimes.com/democrat-maryjane-shimsky-launches-campaign-for-state-senate-district-35/",
+   "https://yonkerstimes.com/former-rep-mondaire-jones-endorses-democrat-maryjane-shimsky-for-state-senate/"
+  ]
+ },
+ "tn-upper-31": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "Not set. Tennessee Lookout expects it in early 2027, after a senator is appointed for the meantime.",
+  "sources": [
+   "https://tennesseelookout.com/2026/11/18/open-tennessee-senate-seat-draws-competition-in-memphis/",
+   "https://wpln.org/post/jerri-green-pivots-to-tennessee-senate-bid-aims-to-flip-the-seat-blue/",
+   "https://fox17.com/news/local/jerri-green-announces-run-for-senate"
+  ]
+ },
+ "tx-upper-14": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor had not set the date by December 21. Because the seat emptied just before the session, it must be a Tuesday or Saturday 21 to 45 days after the governor’s order.",
+  "filingNote": "The governor’s order will set the deadline. There is no primary: all candidates run together.",
+  "sources": [
+   "https://www.texastribune.org/2026/12/21/texas-house-house-district-93-special-election-lomick/",
+   "https://gov.texas.gov/uploads/files/press/PROC_calling_HD_93_Special_Election_Proc_IMAGE_12-21-2026.pdf",
+   "https://thetexan.news/elections/2026/race-to-replace-comptroller-elect-eckhardt-in-austin-senate-district-takes-shape/article_a14fb4e7-64e2-456c-8444-c75d6a008934.html",
+   "https://www.fox7austin.com/news/special-elections-texas-senate-austin-city-council"
+  ]
+ },
+ "tx-upper-16": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor had not set the date by December 21. Because the seat emptied just before the session, it must be a Tuesday or Saturday 21 to 45 days after the governor’s order.",
+  "filingNote": "The governor’s order will set the deadline. There is no primary: all candidates run together.",
+  "sources": [
+   "https://www.texastribune.org/2026/12/21/texas-house-house-district-93-special-election-lomick/",
+   "https://gov.texas.gov/uploads/files/press/PROC_calling_HD_93_Special_Election_Proc_IMAGE_12-21-2026.pdf",
+   "https://www.dmagazine.com/micropost/three-familiar-faces-running-for-texas-senate-district-16/"
+  ]
+ },
+ "me-upper-29": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-03-09",
+  "filingDeadline": "2027-01-08",
+  "filingNote": "Parties choose nominees at caucuses, and independents petition. Both are due January 8. Write-in candidates have until January 15.",
+  "official": "https://www.maine.gov/sos/news/special-election-set-march-9-fill-senate-district-29-seat",
+  "sources": [
+   "https://www.maine.gov/sos/news/cape-elizabeth-south-portland-and-scarborough-part-voters-may-now-request-absentee-ballots",
+   "https://www.maine.gov/sos/elections-voting/upcoming-elections",
+   "https://www.bangordailynews.com/2026/12/16/politics/elections/maine-senate-district-29-special-election-march-2027/"
+  ]
+ },
+ "dc-council-4": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "filingDeadline": "2027-01-06",
+  "filingNote": "Petitions with 500 signatures are due by 5 p.m. There is no primary.",
+  "official": "https://dcboe.org/getContentAsset/9159d5c1-1703-4bb4-a278-1f4efbff9969/5ebbd046-860b-4ee1-81c8-43d0e3bc446e/2027-APR-6-AL-CM-Special-Election-Calendar-11092026.pdf?language=en",
+  "sources": [
+   "https://www.dcboe.org/getContentAsset/08776fc6-332e-4d36-9b26-69b783d9ec2d/5ebbd046-860b-4ee1-81c8-43d0e3bc446e/2027-At-Large-Ward-4-Special-Election-CANDIDATE-LIST_12142026.pdf?language=en",
+   "https://www.dcboe.org/elections/at-large_member_of_the_council_special_election",
+   "https://www.dcboe.org/Candidates/Candidate-Ballot-Access-Information"
+  ],
+  "candidates": [
+   {
+    "name": "Silvia Martinez",
+    "party": "Democratic"
+   },
+   {
+    "name": "Jason Ramsey",
+    "party": "Democratic"
+   },
+   {
+    "name": "Maka K. Taylor",
+    "party": "Democratic"
+   }
+  ]
+ },
+ "dc-council-at-large": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-04-06",
+  "filingDeadline": "2027-01-06",
+  "filingNote": "Petitions with 3,000 signatures are due by 5 p.m. There is no primary.",
+  "official": "https://dcboe.org/getContentAsset/9159d5c1-1703-4bb4-a278-1f4efbff9969/5ebbd046-860b-4ee1-81c8-43d0e3bc446e/2027-APR-6-AL-CM-Special-Election-Calendar-11092026.pdf?language=en",
+  "sources": [
+   "https://www.dcboe.org/getContentAsset/08776fc6-332e-4d36-9b26-69b783d9ec2d/5ebbd046-860b-4ee1-81c8-43d0e3bc446e/2027-At-Large-Ward-4-Special-Election-CANDIDATE-LIST_12142026.pdf?language=en",
+   "https://www.dcboe.org/elections/at-large_member_of_the_council_special_election",
+   "https://www.dcboe.org/Candidates/Candidate-Ballot-Access-Information",
+   "https://www.metroweekly.com/2026/12/zachary-parker-dc-council-at-large-race/"
+  ],
+  "candidates": [
+   {
+    "name": "Marquis D. Cotton",
+    "party": "Independent"
+   },
+   {
+    "name": "Joe Jackson",
+    "party": "Democratic"
+   },
+   {
+    "name": "Talib Karim Muhammad",
+    "party": "Democratic"
+   },
+   {
+    "name": "Marcus Robinson",
+    "party": "Independent"
+   },
+   {
+    "name": "Melodie Shuler",
+    "party": "Democratic"
+   }
+  ]
+ },
+ "co-upper-10": {
+  "on": "2026-12-23",
+  "confidence": "news",
+  "date": "2027-11-02",
+  "filingDeadline": "2027-08-24",
+  "dateNote": "Colorado fills these seats at the November 2 vacancy election. The state’s calendar gives the date without naming the seat; news reports name it.",
+  "filingNote": "Under a new law only people in the departing member’s party may run, and there is no primary. They need backing from 30% of the party’s vacancy committee by August 24, or 200 signatures by August 9. The committee can keep its own pick in the seat with a 75% vote.",
+  "official": "https://www.coloradosos.gov/pubs/elections/calendars/2027ElectionCalendar.pdf",
+  "sources": [
+   "https://leg.colorado.gov/bills/hb25-1315",
+   "https://www.coloradopols.com/diary/230587/new-vacancy-rules-get-first-real-test-in-2027",
+   "https://coloradosun.com/2026/12/04/larry-liston-colorado-senate-resignation/"
+  ]
+ },
+ "co-upper-26": {
+  "on": "2026-12-23",
+  "confidence": "news",
+  "date": "2027-11-02",
+  "filingDeadline": "2027-08-24",
+  "dateNote": "Colorado fills these seats at the November 2 vacancy election. The state’s calendar gives the date without naming the seat; news reports name it.",
+  "filingNote": "Under a new law only people in the departing member’s party may run, and there is no primary. They need backing from 30% of the party’s vacancy committee by August 24, or 200 signatures by August 9. The committee can keep its own pick in the seat with a 75% vote. On December 15 it picked Melissa Garland, who holds the seat until then.",
+  "why": "Resigning in January 2027 to become state treasurer.",
+  "official": "https://www.coloradosos.gov/pubs/elections/calendars/2027ElectionCalendar.pdf",
+  "sources": [
+   "https://leg.colorado.gov/bills/hb25-1315",
+   "https://www.coloradopols.com/diary/230587/new-vacancy-rules-get-first-real-test-in-2027",
+   "https://coloradosun.com/2026/12/04/larry-liston-colorado-senate-resignation/",
+   "https://www.coloradodems.org/press/melissa-garland-wins-senate-district-26-vacancy-election",
+   "https://www.denvergazette.com/2026/12/16/vacancy-committee-picks-replacement-for-outgoing-democratic-senator/"
+  ]
+ },
+ "wa-lower-15": {
+  "on": "2026-12-23",
+  "confidence": "news",
+  "date": "2027-11-02",
+  "primary": "2027-08-03",
+  "filingDeadline": "2027-05-07",
+  "dateNote": "An appointee holds the seat until the November 2 election. The state’s calendar gives the date without naming the seat.",
+  "filingNote": "The regular filing week, May 3 to 7.",
+  "official": "https://www.sos.wa.gov/elections/calendar",
+  "sources": [
+   "https://seattlered.com/legislature/chris-corry-resigns-biaw-after-reelection",
+   "https://www.applevalleynewsnow.com/news/representative-chris-corry-resigning-from-washington-state-house-of-representatives/article_592ad5c5-550e-4769-9dd2-3037aeeb1396.html"
+  ]
+ },
+ "wa-lower-16": {
+  "on": "2026-12-23",
+  "confidence": "news",
+  "date": "2027-11-02",
+  "primary": "2027-08-03",
+  "filingDeadline": "2027-05-07",
+  "dateNote": "An appointee holds the seat until the November 2 election. The state’s calendar gives the date without naming the seat.",
+  "filingNote": "The regular filing week, May 3 to 7.",
+  "official": "https://www.sos.wa.gov/elections/calendar",
+  "sources": [
+   "https://washingtonstatestandard.com/2026/09/29/wa-state-lawmaker-to-resign-3-days-before-the-election/",
+   "https://www.nbcrightnow.com/tricities/commissioners-appoint-colin-hastings-to-washingtons-16th-district-seat/article_0040cc45-0698-42cc-a48e-69d57e89efad.html"
+  ]
+ },
+ "ca-upper-11": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor must call it within 14 days of the resignation, for a day 126 to 140 days later, or up to 200 to share a day with another election. The primary comes nine or ten weeks before, and a candidate who passes half in it wins.",
+  "filingNote": "At least 53 days before the primary, once that is set.",
+  "sources": [
+   "https://california.public.law/codes/ca_elec_code_section_10700",
+   "https://california.public.law/codes/ca_elec_code_section_10703",
+   "https://california.public.law/codes/ca_elec_code_section_10704",
+   "https://california.public.law/codes/ca_elec_code_section_10705",
+   "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf",
+   "https://missionlocal.org/2026/10/matt-haney-state-senate-bid/",
+   "https://www.sfexaminer.com/news/politics/christine-pelosi-and-matt-haney-head-for-a-special-election/article_54961173-44cd-4fd3-bd23-e30ef2c89237.html",
+   "https://growsf.org/news/2026-11-06-scott-wiener-backs-matt-haney-for-state-senate/"
+  ],
+  "endorsed": [
+   {
+    "who": "Matt Haney",
+    "group": "Teamsters Joint Council 7",
+    "url": "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf"
+   },
+   {
+    "who": "Matt Haney",
+    "group": "California Faculty Association",
+    "url": "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf"
+   },
+   {
+    "who": "Matt Haney",
+    "group": "Northern California District Council of Laborers",
+    "url": "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf"
+   },
+   {
+    "who": "Matt Haney",
+    "group": "Sheet Metal Workers' Local Union No. 104",
+    "url": "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf"
+   },
+   {
+    "who": "Matt Haney",
+    "group": "United Food and Commercial Workers Local 5",
+    "url": "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf"
+   },
+   {
+    "who": "Matt Haney",
+    "group": "United Nurses Associations of California",
+    "url": "https://missionlocal.org/wp-content/uploads/2026/10/Haney-endorsers.pdf"
+   }
+  ]
+ },
+ "ia-lower-20": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The seat empties on January 11. The governor then has five days to call the election, with at least 18 days’ notice.",
+  "filingNote": "Parties choose nominees at conventions. There is no primary.",
+  "sources": [
+   "https://www.legis.iowa.gov/docs/code/69.14.pdf",
+   "https://www.kmaland.com/news/candidates-emerging-for-iowa-house-district-20-special-election/article_aa5b331b-cb2b-400e-8b7f-9fcd7289d529.html",
+   "https://www.bleedingheartland.com/2026/11/27/unlikely-winner-wont-serve-in-the-iowa-house/",
+   "https://iowawriterscollaborative.substack.com/p/iowa-down-ballot-121226"
+  ],
+  "candidates": [
+   {
+    "name": "Keith Jones",
+    "party": "Republican"
+   },
+   {
+    "name": "Jermaine Decker",
+    "party": "Independent"
+   }
+  ]
+ },
+ "ia-upper-14": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "Once the seat is empty, by January 3, the governor has five days to call the election, with at least 18 days’ notice.",
+  "filingNote": "Parties choose nominees at conventions. There is no primary.",
+  "sources": [
+   "https://www.legis.iowa.gov/docs/code/69.14.pdf",
+   "https://iowasenatedemocrats.com/sd-14/",
+   "https://iowacapitaldispatch.com/2026/11/19/mike-sherzan-announces-independent-run-for-iowa-senate-district-14/",
+   "https://www.bleedingheartland.com/2026/11/16/previewing-the-special-election-in-iowa-senate-district-14/",
+   "https://iowawriterscollaborative.substack.com/p/iowa-down-ballot-121226"
+  ]
+ },
+ "mn-congress-3": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor must call it within three days of the resignation, for a day 20 to 24 weeks later, with a primary 11 weeks before.",
+  "filingNote": "The governor’s order will set the filing days.",
+  "sources": [
+   "https://www.revisor.mn.gov/statutes/cite/204D.29",
+   "https://kstp.com/kstp-news/top-news/2027-will-be-a-rare-minnesota-election-year-for-u-s-senate-congressional-seat/",
+   "https://www.yahoo.com/news/politics/articles/running-rep-kelly-morrison-cd-225846205.html"
+  ]
+ },
+ "mn-lower-51a": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "The governor must call it within five days of the resignation, for a day no more than 35 days later.",
+  "filingNote": "The governor’s order will set the filing days, at least three of them.",
+  "why": "Resigning January 3, 2027, to run the Minnesota Housing Finance Agency.",
+  "sources": [
+   "https://www.revisor.mn.gov/statutes/cite/204D.19",
+   "https://www.yahoo.com/news/politics/articles/klobuchar-names-5-more-minnesota-195005036.html"
+  ]
+ },
+ "wi-lower-15": {
+  "on": "2026-12-23",
+  "confidence": "none",
+  "dateNote": "Not called yet. Neylon has 60 days from the county’s official result to resign. The election is usually 62 to 77 days after the governor’s order, or on the April 6 spring ballot.",
+  "filingNote": "The governor’s order will set the deadline.",
+  "sources": [
+   "https://docs.legis.wisconsin.gov/statutes/statutes/8/50",
+   "https://www.wisconsinrightnow.com/mike-roberts-15th-assembly-district/",
+   "https://urbanmilwaukee.com/2026/12/16/rep-adam-neylon-wins-election-for-waukesha-county-executive/",
+   "https://focalnews.org/milwaukee-wi/politics/neylon-wins-waukesha-county-executive-race-vows-to-resign-assembly-seat"
+  ],
+  "candidates": [
+   {
+    "name": "Stephen Tryon",
+    "party": "Democratic"
+   }
+  ]
+ }
+}

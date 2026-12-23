@@ -12,9 +12,12 @@ export const metadata: Metadata = pageMetadata("/tools", "Tools", "From an idea 
 const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; gives: readonly string[]; isPrivate?: true }>[] = [
   { href: "/states", title: "Read your state", what: "One page for each state: every office and who holds it, how contested its primaries are, when to file, how it voted on the issues and where its records are.", gives: ["The seats to look at first", "Who may get the voter list, and for what"] },
   { href: "/find", title: "Find a seat", what: "Start from your county, city or town, or search every seat in Congress, the governorships and the state legislatures by how the holder won, how the district voted and who lives there.", gives: ["Every seat your area votes for", "Holders who won a primary with under 60%", "Seats nobody contested", "Any list as a spreadsheet"] },
+  { href: "/open-seats", title: "Look where nobody is defending", what: "Seats whose holder has reached a term limit or said they are leaving, through 2030. Nobody in these starts with an incumbent’s name and money.", gives: ["Open Democratic seats in safe districts", "Each state’s term limit, with the law"] },
   { href: "/issues", title: "See what its voters decided", what: "Ballot questions on wages, housing, health care and abortion, counted in each district beside the vote for president.", gives: ["Issues that ran ahead of the party", "Republican seats where the left’s side won"] },
   { href: "/unions", title: "Find who organizes there", what: "Union elections at private workplaces since October 2020, with the count at each. A union that just won one knows how to find people and turn them out.", gives: ["The unions winning in a district", "The largest workplaces that voted one in"] },
   { href: "/congress", title: "Check what the member signed", what: "Twenty bills on health care, wages, housing, unions and climate, and which members of Congress put their names on them.", gives: ["Democrats in safe seats who signed the fewest", "Who has not signed Medicare for All"] },
+  { href: "/votes", title: "Check how the member voted", what: "Forty votes on Israel, immigration, crypto, work and budgets, where Democrats split or Republicans can be told apart, and how each member voted.", gives: ["Safe Democrats who vote against the left", "What each vote would have done"] },
+  { href: "/member-money", title: "See who pays the member", what: "Where every member of Congress gets their campaign money: small donors, large donors, PACs by industry, and what AIPAC’s PAC has sent.", gives: ["Members with the least from small donors", "Which industries give to your member"] },
   { href: "/challengers", title: "See what it takes to win", what: "Everyone who ran against a sitting House Democrat in a primary since 2018: what they had raised by three weeks out, how many votes they got and who won.", gives: ["The least anyone has won on", "What a second try is worth"] },
   { href: "/outside-money", title: "Know who else will spend", what: "Which groups spent money in each House Democratic primary, for and against whom, who is behind them and how late it came.", gives: ["What a seat like yours drew in 2026", "Which groups to expect, and on which side"] },
   { href: "/compare", title: "Choose between seats", what: "Put up to four seats side by side: how each was won, what it takes to win, how it voted on the issues, who lives there and when filing closes.", gives: ["Where the seats differ most", "A page you can send or print"] },
@@ -24,6 +27,9 @@ const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; g
   { href: "/tools/my-seats", title: "Keep your seats together", what: "A list of the seats you are working on, with where each one stands and the next step. Each visit shows what changed since the last.", gives: ["New candidates, holders, dates and scores", "Every filing day in one calendar file"], isPrivate: true },
   { href: "/tools/brief", title: "Write the brief", what: "Three or four printed pages on one seat for the people who have to decide. The record is filled in and the open questions are listed.", gives: ["Room for what your own research finds", "A Word copy you can edit and send"] },
   { href: "/cities", title: "Start at city hall", what: "Which cities elect a mayor or a council in 2027, how many seats are up and the last day to file. A council race takes fewer votes than any seat above it.", gives: ["The cities where filing closes next", "How each city voted for president, where it is known"] },
+  { href: "/special-elections", title: "Catch the early ones", what: "Seats that voters fill in 2027 because someone died, resigned or won another office. Some states allow only days between the call and the filing deadline.", gives: ["What closes next, and who is running", "Every date in one calendar file"] },
+  { href: "/new", title: "Keep up with it", what: "What changed in the last 60 days in your state: seats that came open, people who registered to run, bills a member signed and workplaces that voted a union in.", gives: ["One state’s news in a feed reader"] },
+  { href: "/ballot-access", title: "Get on the ballot", what: "What a candidate has to hand in for each office in every state: the fee, how many signatures, who may sign, the first day to collect and who can run.", gives: ["Where a fee is enough", "How many signatures to plan for", "Every state and office as a spreadsheet"] },
   { href: "/calendar", title: "File on time", what: "The filing day and primary for every state’s 2027 and 2028 elections, with the rule behind each date.", gives: ["A calendar file for your phone"] },
 ];
 
@@ -34,7 +40,7 @@ export default function Tools() {
         <header className="tool-hero">
           <p className="eyebrow">TOOLS</p>
           <h1>From a seat to a campaign</h1>
-          <p className="lede">Fifteen free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+          <p className="lede">These tools are free and follow the order a campaign needs them in. Each one works by itself, and a seat’s page opens them with that seat filled in.</p>
         </header>
         <ol className="tool-steps">
           {STEPS.map((step) => (

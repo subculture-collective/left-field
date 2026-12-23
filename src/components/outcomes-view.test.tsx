@@ -106,7 +106,7 @@ describe("OutcomeLine", () => {
     render(<OutcomeLine row={rowOf({ outcome: "incumbent_lost_primary", evidence: "primary_vote_order_certified", primary: { status: "lost", contestId: "ky:x", countStatus: "certified", evidence: "primary_vote_order_certified" } })} />);
     expect(screen.getByText(/Lost the primary/)).toBeTruthy();
     expect(screen.getByText(/certified primary count/)).toBeTruthy();
-    expect(screen.getByText(/as of 2026-11-03/)).toBeTruthy();
+    expect(screen.getByText(/as of Nov 3, 2026/)).toBeTruthy();
   });
 
   it("names the pre-election holder when the brief now belongs to someone else", () => {
@@ -124,7 +124,7 @@ describe("OutcomeLine", () => {
     render(<OutcomeLine row={rowOf({ stage: "not_up_in_2026", nextElectionYear: 2028, outcome: "not_up_in_2026" })} />);
     expect(screen.getByText(/Not on the 2026 ballot/)).toBeTruthy();
     render(<OutcomeLine row={rowOf({ primary: { status: "pending", contestId: "x", countStatus: "unofficial", evidence: "none" } })} />);
-    expect(screen.getByText(/Result not retained/)).toBeTruthy();
+    expect(screen.getByText(/No November result recorded yet/)).toBeTruthy();
     expect(screen.getByText(/primary pending/)).toBeTruthy();
     render(<OutcomeLine row={undefined} />);
     expect(screen.getByText(/not in the 2026 outcome ledger/)).toBeTruthy();

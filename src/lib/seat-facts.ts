@@ -12,7 +12,7 @@ import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-a
 import { readStatewidePresidential2024Pinned } from "@/rapid-acquisition/statewide-presidential-2024";
 
 import type { PriorityChamber, PublicPriorityBrief } from "./house-priority-index";
-import { nextRegularElectionYear } from "./election-years";
+import { legislativeYears, nextRegularElectionYear } from "./election-years";
 import { loadOutcomeLedger } from "./outcome-ledger-view";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 import { priorityStandings } from "./priority-index-view";
@@ -186,37 +186,47 @@ export function profileForSeat(seat: Pick<SeatFacts, "id" | "chamber" | "stateCo
 let summaryIndex: ReadonlyMap<string, StateLegislativeSeatSummary> | undefined;
 const summaries = (): ReadonlyMap<string, StateLegislativeSeatSummary> => (summaryIndex ??= new Map(stateLegislativeSeatSummaries().map((seat) => [seat.seatId, seat])));
 
+type DistrictPresident = Pick<SeatFacts, "president" | "presidentReason">;
+let presidents: ReadonlyMap<string, DistrictPresident> | undefined;
+/** How a legislative district voted for president, whether or not anyone holds its seat now. */
+export function districtPresident(stateCode: string, chamber: StateChamber, district: string): DistrictPresident {
+  if (!presidents) {
+    const { rows, withheld } = readStateDistrictPresidential2024(), keyOf = (row: Readonly<{ stateCode: string; chamber: string; districtKey: string }>): string => `${row.stateCode}|${row.chamber}|${row.districtKey}`;
+    presidents = new Map<string, DistrictPresident>([
+      ...withheld.map((row) => [keyOf(row), { president: null, presidentReason: WITHHELD[row.reason] }] as const),
+      ...rows.map((row) => [keyOf(row), { president: { margin: row.democraticMarginPercentagePoints, quality: row.quality, harrisVotes: row.harrisVotes, trumpVotes: row.trumpVotes }, presidentReason: null }] as const),
+    ]);
+  }
+  return presidents.get(`${stateCode}|${chamber}|${districtKey(district)}`) ?? { president: null, presidentReason: "No presidential figure is retained for this district." };
+}
+/** Whoever holds the seat now, by the id their own records use: Congress's for its members, Open States' for the rest. */
+export const holderPersonId = (seatId: string): string | null => summaries().get(seatId)?.holder.value?.personId ?? getDefaultPriorityRepository().getBrief(seatId)?.bioguideId ?? null;
+
 /** The contests a federal seat's row was read from, for pages that list every candidate. */
 export interface FederalBallots { readonly holder: HolderName | null; readonly primary: StatePrimaryContest | null; readonly general: CongressGeneral | null }
 const federalBallots = new Map<string, FederalBallots>();
 
 function build(): SeatFacts[] {
   const lock = readSourceLock(), root = process.cwd(), briefs = getDefaultPriorityRepository().getBriefs(), standings = priorityStandings(briefs), byId = new Map(briefs.map((row) => [row.seatCycleId, row]));
-  const president = readStateDistrictPresidential2024(root, lock), presidentRows = new Map(president.rows.map((row) => [`${row.stateCode}|${row.chamber}|${row.districtKey}`, row])), presidentGaps = new Map(president.withheld.map((row) => [`${row.stateCode}|${row.chamber}|${row.districtKey}`, row.reason]));
-  const districtPresident = (key: string): Pick<SeatFacts, "president" | "presidentReason"> => {
-    const row = presidentRows.get(key), gap = presidentGaps.get(key);
-    return row
-      ? { president: { margin: row.democraticMarginPercentagePoints, quality: row.quality, harrisVotes: row.harrisVotes, trumpVotes: row.trumpVotes }, presidentReason: null }
-      : { president: null, presidentReason: gap ? WITHHELD[gap] : "No presidential figure is retained for this district." };
-  };
   const standing = (id: string): Pick<SeatFacts, "score" | "rank"> => ({ score: byId.get(id)?.provisionalTargetScore ?? null, rank: standings.get(id)?.rank ?? null });
   const people = (seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): Pick<SeatFacts, "people" | "peopleReason"> => {
     const profile = profileForSeat(seat);
     return profile ? { people: peopleOf(profile), peopleReason: null } : { people: null, peopleReason: "The Census Bureau publishes no figures for this district." };
   };
 
+  const years = legislativeYears(stateLegislativeSeatSummaries().map((seat) => ({ id: seat.seatId, chamberKey: `${seat.stateCode}|${seat.chamber}`, district: seat.district, last: seat.nextElection.value })));
   const states = stateLegislativeSeatSummaries().map((seat): SeatFacts => {
-    const record = stateLegislativeSeatRecord(seat.seatId)!, key = `${seat.stateCode}|${seat.chamber}|${districtKey(seat.district)}`;
+    const record = stateLegislativeSeatRecord(seat.seatId)!;
     const facts = { id: seat.seatId, label: seat.seatLabel, stateCode: seat.stateCode, chamber: chamberOf(seat.chamber) };
     const general = record.lastGeneral, primary = record.lastPrimary;
     // A margin between the parties means nothing where only one of them ran.
     const bothRan = general.value !== null && (named(general.value, "Democratic") ?? 0) > 0 && (named(general.value, "Republican") ?? 0) > 0;
     return {
-      ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: seat.nextElection.value?.year ?? null,
+      ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: years.get(seat.seatId) ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
       general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
-      ...districtPresident(key),
+      ...districtPresident(seat.stateCode, seat.chamber, seat.district),
       ...people(facts),
     };
   });

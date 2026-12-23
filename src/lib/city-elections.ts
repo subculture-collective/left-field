@@ -2,7 +2,7 @@ import { CITY_ELECTIONS_2027, CITY_ELECTIONS_CHECKED_ON, CITY_FILING_RULES, type
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { calendarFile, daysUntil, type CalendarEvent } from "./filing-calendar";
-import { csvCell } from "./seat-finder";
+import { toCsv } from "./polling/csv";
 
 export const CITY_OFFICE_CHOICES = { mayor: "Mayor", council: "City council" } as const;
 export const CITY_SORT_CHOICES = { filing: "Filing date", harris: "Harris margin, highest first", city: "State and city" } as const;
@@ -90,4 +90,4 @@ const COLUMNS: readonly Column[] = [
   ["primary", ({ primary }) => primary?.date ?? null], ["primary_type", ({ primary }) => primary?.kind ?? null], ["election", ({ general }) => general], ["runoff", ({ runoff }) => runoff], ["ballot", ({ ballot }) => ballot],
   ["president_2024_harris_margin", ({ president }) => president?.margin ?? null], ["president_2024_basis", ({ president }) => president?.from ?? null], ["census_area", ({ area }) => area], ["note", ({ note }) => note], ["sources", ({ sources }) => sources.map(({ url }) => url).join(" ")], ["checked_on", () => CITY_ELECTIONS_CHECKED_ON],
 ];
-export const citiesCsv = (cities: readonly CityElection[]): string => `${[COLUMNS.map(([header]) => header).join(","), ...cities.map((city) => COLUMNS.map(([, value]) => csvCell(value(city))).join(","))].join("\r\n")}\r\n`;
+export const citiesCsv = (cities: readonly CityElection[]): string => toCsv([COLUMNS.map(([header]) => header), ...cities.map((city) => COLUMNS.map(([, value]) => value(city)))]);

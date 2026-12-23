@@ -82,7 +82,7 @@ def main(image, revision):
         for name, expected in files.items():
             response = fetch('/' + name)
             assert response['status'] == 200 and response['sha256'] == expected, name
-        for path in ['/browse', '/seats/seat_0', '/sources', '/methodology', '/outcomes', '/about', '/lookup', '/corrections']:
+        for path in ['/browse', '/seats/seat_house_ny_14_current', '/find', '/sources', '/methodology', '/outcomes', '/about', '/lookup', '/corrections']:
             response = fetch(path)
             assert response['status'] == 200 and b'Left Field' in base64.b64decode(response['body']), path
             if path in ['/lookup', '/corrections']:

@@ -4,12 +4,12 @@ import { ballotQuestion } from "@/rapid-acquisition/ballot-questions";
 
 import { signedShare } from "./congress-record";
 import {
-  BILL_CHOICES, findSeats, GENERAL_CHOICES, ISSUE_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, seatsCsv, SHARE_STEPS, SIGNED_CHOICES, SORT_CHOICES, SUPPORT_STEPS,
+  BALLOT_CHOICES, BILL_CHOICES, findSeats, GENERAL_CHOICES, ISSUE_CHOICES, MONEY_CHOICES, parseSeatQuery, PARTY_CHOICES, PEOPLE_CHOICES, PRESIDENT_CHOICES, PRIMARY_CHOICES, SCORED_CHOICES, SEAT_PRESETS, seatQuerySearch, seatsCsv, SHARE_STEPS, SIGNED_CHOICES, SORT_CHOICES, SUPPORT_STEPS, VOTES_CHOICES,
   type FoundSeat, type SeatQuery,
 } from "./seat-finder";
 import { seatFacts, type SeatAnswer, type SeatContest, type SeatFacts, type SeatGeneral, type SeatPeople } from "./seat-facts";
 
-const NONE: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, bill: "", signed: "", scored: "", sort: "rank" };
+const NONE: SeatQuery = { q: "", state: "", area: "", chamber: "", party: "", next: "", primary: "", general: "", president: "", issue: "", support: null, people: "", share: null, bill: "", signed: "", ballot: "", money: "", votes: "", scored: "", sort: "rank" };
 const query = (patch: Partial<SeatQuery>): SeatQuery => ({ ...NONE, ...patch });
 const params = (search: string): Record<string, string> => Object.fromEntries(new URLSearchParams(search));
 
@@ -30,13 +30,16 @@ describe("parseSeatQuery", () => {
   });
 
   it("keeps every value a control offers", () => {
-    expect(parseSeatQuery({ q: "ocasio", state: "NY", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: "55", people: "renters", share: "30", bill: "medicare-for-all", signed: "no", scored: "yes", sort: "issue" })).toEqual(
-      { q: "ocasio", state: "NY", area: "", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, bill: "medicare-for-all", signed: "no", scored: "yes", sort: "issue" });
+    expect(parseSeatQuery({ q: "ocasio", state: "NY", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: "55", people: "renters", share: "30", bill: "medicare-for-all", signed: "no", ballot: "open", money: "small5", votes: "third", scored: "yes", sort: "issue" })).toEqual(
+      { q: "ocasio", state: "NY", area: "", chamber: "state_house", party: "D", next: "2028", primary: "under50", general: "within5", president: "harris30", issue: "MO-2024-a", support: 55, people: "renters", share: 30, bill: "medicare-for-all", signed: "no", ballot: "open", money: "small5", votes: "third", scored: "yes", sort: "issue" });
     for (const key of Object.keys(PARTY_CHOICES)) expect(parseSeatQuery({ party: key }).party).toBe(key);
     for (const key of Object.keys(PRIMARY_CHOICES)) expect(parseSeatQuery({ primary: key }).primary).toBe(key);
     for (const key of Object.keys(GENERAL_CHOICES)) expect(parseSeatQuery({ general: key }).general).toBe(key);
     for (const key of Object.keys(PRESIDENT_CHOICES)) expect(parseSeatQuery({ president: key }).president).toBe(key);
     for (const key of Object.keys(SCORED_CHOICES)) expect(parseSeatQuery({ scored: key }).scored).toBe(key);
+    for (const key of Object.keys(BALLOT_CHOICES)) expect(parseSeatQuery({ ballot: key }).ballot).toBe(key);
+    for (const key of Object.keys(MONEY_CHOICES)) expect(parseSeatQuery({ money: key }).money).toBe(key);
+    for (const key of Object.keys(VOTES_CHOICES)) expect(parseSeatQuery({ votes: key }).votes).toBe(key);
     for (const key of Object.keys(ISSUE_CHOICES)) expect(parseSeatQuery({ issue: key }).issue).toBe(key);
     for (const key of Object.keys(PEOPLE_CHOICES)) expect(parseSeatQuery({ people: key }).people).toBe(key);
     for (const key of Object.keys(BILL_CHOICES)) expect(parseSeatQuery({ bill: key }).bill).toBe(key);
@@ -406,7 +409,7 @@ describe("seatsCsv", () => {
   });
 
   it("keeps a spreadsheet from running text that starts like a formula", () => {
-    for (const text of ["=SUM(A1)", "+1", "-1", "@cmd", "\tx", "\rx"]) {
+    for (const text of ["=SUM(A1)", "+1", "-1+1", "@cmd", "\tx", "\rx"]) {
       expect(cells(row({ holder: text })).holder, JSON.stringify(text)).toBe(`'${text}`);
     }
     expect(seatsCsv([row({ holder: "=HYPERLINK(\"http://x\",\"y\")" })], RELEASE)).toContain(`"'=HYPERLINK(""http://x"",""y"")"`);
@@ -441,6 +444,35 @@ describe("SEAT_PRESETS", () => {
   it("finds at least one real seat", () => {
     const seats = seatFacts();
     for (const preset of SEAT_PRESETS) expect(findSeats(seats, parseSeatQuery(params(seatQuerySearch(preset.query)))).length, preset.title).toBeGreaterThan(0);
+  });
+});
+
+describe("the filters for who is on the ballot and who pays the member", () => {
+  const found = (patch: Partial<SeatQuery>) => findSeats(seatFacts(), query(patch)).map((row) => row.seat);
+
+  it("keeps an open seat apart from one a special election fills", () => {
+    const open = new Set(found({ ballot: "open" }).map(({ id }) => id)), special = found({ ballot: "special" });
+    expect(open.size).toBeGreaterThan(100);
+    expect(special.length).toBeGreaterThan(0);
+    expect(special.filter(({ id }) => open.has(id))).toEqual([]);
+  });
+
+  it("matches only members of Congress by their money, and no one twice across opposite choices", () => {
+    for (const key of Object.keys(MONEY_CHOICES)) expect(found({ money: key }).every(({ chamber }) => chamber === "house" || chamber === "senate"), key).toBe(true);
+    const some = new Set(found({ money: "aipac" }).map(({ id }) => id));
+    expect(found({ money: "no_aipac" }).filter(({ id }) => some.has(id))).toEqual([]);
+    expect(found({ money: "aipac_million" }).every(({ id }) => some.has(id))).toBe(true);
+  });
+
+  it("matches only Democrats in Congress by how they voted where the party split", () => {
+    for (const key of Object.keys(VOTES_CHOICES)) {
+      const seats = found({ votes: key });
+      expect(seats.length, key).toBeGreaterThan(0);
+      expect(seats.every(({ chamber, party }) => (chamber === "house" || chamber === "senate") && party !== "Republican"), key).toBe(true);
+    }
+    const third = new Set(found({ votes: "third" }).map(({ id }) => id));
+    expect(found({ votes: "half" }).every(({ id }) => third.has(id))).toBe(true);
+    expect(found({ votes: "never" }).filter(({ id }) => third.has(id))).toEqual([]);
   });
 });
 

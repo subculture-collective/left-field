@@ -9,7 +9,10 @@
  * The FEC cycle stays on the one the current pointer names until --cycle moves
  * it. It does not follow the calendar: the 2028 bulk files can lag January 1,
  * and the House and Senate layers filter on the 2026 election year, so moving
- * cycles is a model change, not a weekly refresh.
+ * cycles is a model change, not a weekly refresh. The next cycle's candidate
+ * master is retained beside it from the day the FEC publishes one, because
+ * someone who registers after New Year is only in that file; the pages that
+ * list who has registered read both, and no score does.
  *
  * Downloads are HTTPS only, written under data/source/rapid/, and pinned with
  * their public URL. Nothing is overwritten: a snapshot that already exists for
@@ -42,6 +45,14 @@ async function download(url: string): Promise<Buffer> {
   const response = await fetch(url, { redirect: "follow" });
   if (!response.ok) throw new Error(`REFRESH_DOWNLOAD_FAILED:${response.status}:${url}`);
   return Buffer.from(await response.arrayBuffer());
+}
+
+/** Whether the publisher has the file yet. Anything but a plain yes or no stops the refresh. */
+async function published(url: string): Promise<boolean> {
+  const response = await fetch(url, { method: "HEAD", redirect: "follow" });
+  if (response.status === 404) return false;
+  if (!response.ok) throw new Error(`REFRESH_CHECK_FAILED:${response.status}:${url}`);
+  return true;
 }
 
 async function retain(lock: SourceLock, id: string, path: string, url: string): Promise<SourceLock> {
@@ -81,6 +92,9 @@ async function main(): Promise<void> {
   lock = await retain(lock, fecId, `data/source/rapid/fec/candidate-summary-${cycle}-${stamp}.zip`, `https://www.fec.gov/files/bulk-downloads/${cycle}/weball${yy}.zip`);
   const masterId = `fec-candidate-master-${cycle}-${stamp}`;
   lock = await retain(lock, masterId, `data/source/rapid/fec/candidate-master-${cycle}-${stamp}.zip`, `https://www.fec.gov/files/bulk-downloads/${cycle}/cn${yy}.zip`);
+  const next = cycle + 2, nextPath = `data/source/rapid/fec/candidate-master-${next}-${stamp}.zip`, nextUrl = `https://www.fec.gov/files/bulk-downloads/${next}/cn${String(next).slice(2)}.zip`;
+  if (existsSync(nextPath) || (!flag("skip-download") && await published(nextUrl))) lock = await retain(lock, `fec-candidate-master-${next}-${stamp}`, nextPath, nextUrl);
+  else out(`fec-candidate-master-${next}: not published yet`);
   // Congress roster (CC0): the Senate layer reads members, terms and FEC ids from it.
   const congressId = `congress-legislators-current-${stamp}`;
   lock = await retain(lock, congressId, `data/source/rapid/congress/legislators-current-${stamp}.json`, "https://unitedstates.github.io/congress-legislators/legislators-current.json");

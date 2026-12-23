@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 
-import { fmtCount } from "@/components/presentational";
+import { fmtCount, fmtDate } from "@/components/presentational";
+import { openSeatFor } from "@/lib/open-seats";
 import type { SeatContest, SeatFacts } from "@/lib/seat-facts";
 import { generalWords, presidentWords } from "@/lib/seat-words";
+import { specialFor } from "@/lib/special-elections";
 
 /** Short table cells for one seat's elections. A gap prints a dash with its reason for readers who ask, never a zero. */
 export function Gap({ reason, children = "—" }: { reason: string; children?: ReactNode }) {
@@ -29,4 +31,10 @@ export function GeneralCell({ seat }: { seat: Pick<SeatFacts, "general" | "gener
 export function PresidentCell({ seat }: { seat: Pick<SeatFacts, "president" | "presidentReason"> }) {
   if (!seat.president) return <Gap reason={seat.presidentReason ?? "No figure is retained."} />;
   return <><span>{presidentWords(seat.president)}</span>{seat.president.quality === "estimate" && <small>Estimate</small>}</>;
+}
+
+/** The seat's next regular election, and what is already known about its ballot. */
+export function NextCell({ seat }: { seat: Pick<SeatFacts, "id" | "nextElection"> }) {
+  const race = specialFor(seat.id), open = openSeatFor(seat.id);
+  return <>{seat.nextElection ?? <Gap reason="The seat’s next election is not recorded." />}{race ? <small>Special {race.date ? fmtDate(race.date) : "election due"}</small> : open && <small>No incumbent</small>}</>;
 }

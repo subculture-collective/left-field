@@ -49,7 +49,7 @@ export default function About() {
           <h2>What it is</h2>
           <p>
             Research on seats in Congress, governorships, and state
-            legislatures. The <Link href="/">Priority index</Link> scores each
+            legislatures. The <Link href="/priorities">Priority index</Link> scores each
             seat from public election, geography, and campaign-finance records,
             and every score shows the inputs behind it.
           </p>

@@ -61,6 +61,7 @@ describe("csv output", () => {
     expect(csvCell("-cmd")).toBe("'-cmd");
     expect(csvCell("-5")).toBe("-5");
     expect(csvCell("-.5")).toBe("-.5");
+    expect(csvCell("-1+cmd|x")).toBe("'-1+cmd|x");
     expect(csvCell(null)).toBe("");
   });
   it("round-trips through the reader", () => {

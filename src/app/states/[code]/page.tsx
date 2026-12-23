@@ -4,22 +4,28 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { MarginChart } from "@/components/margin-chart";
+import { NewsList } from "@/components/news-list";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { listed } from "@/components/registered-line";
-import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { People } from "@/components/seat-intelligence";
 import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-elections";
 import { VoterList } from "@/components/voter-list";
+import { ballotHref, ballotRule, ballotWords } from "@/lib/ballot-access";
 import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elections";
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
+import { openQuerySearch, openSeats } from "@/lib/open-seats";
 import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
+import { presidentWords } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 import { stateOverview, type OfficeSummary } from "@/lib/state-overview";
+import { filingShut, specialElections } from "@/lib/special-elections";
 import { stateResearchFor } from "@/lib/state-research";
 import { LATER_CITIES } from "@/rapid-acquisition/city-elections";
 import { tally, unionElections, unionQuerySearch } from "@/lib/union-elections";
+import { findNews, latest, NEWS_DAYS, newsQuerySearch } from "@/lib/whats-new";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 
 export const dynamic = "force-dynamic";
@@ -66,6 +72,45 @@ function Filing({ entry, now }: { entry: FilingEntry; now: Date }) {
   );
 }
 
+/** The fee and signatures for each office here, then how long a candidate has to have been a Democrat. */
+function HandIn({ code, offices }: { code: string; offices: readonly OfficeSummary[] }) {
+  const rules = offices.flatMap(({ chamber, name }) => { const rule = ballotRule(code, chamber); return rule ? [{ rule, name: code === "DC" ? "Council" : name }] : []; }), party = rules[0]?.rule.party;
+  return (
+    <>
+      <dl className="ballot-detail">{rules.map(({ rule, name }) => <div key={rule.chamber}><dt><Link prefetch={false} href={ballotHref(code, rule.chamber)}>{name}<span className="sr-only">: the rule and its sources</span></Link></dt><dd>{ballotWords(rule)}</dd></div>)}</dl>
+      <p className="seat-note">{party ? `${party} ` : ""}Each office opens the rest of its rule: when to start collecting, who can run and where it comes from.</p>
+    </>
+  );
+}
+
+/** Seats a special election fills this year, and those whose holder will not be on the next ballot. */
+function OpenAndSpecial({ code, name, now }: { code: string; name: string; now: Date }) {
+  const races = specialElections(now).filter(({ stateCode }) => stateCode === code), open = openSeats().filter(({ seat, year }) => seat.stateCode === code && year <= 2028);
+  if (races.length === 0 && open.length === 0) return null;
+  // Races on one day with one deadline share a line, as when a state fills six seats at once.
+  const days = [...races.reduce((byDay, race) => { const key = `${race.date}|${race.filingDeadline}`; return byDay.set(key, [...(byDay.get(key) ?? []), race]); }, new Map<string, (typeof races)[number][]>()).values()];
+  const lead = (margin: number | undefined): number => margin ?? -999, shown = [...open].sort((left, right) => lead(right.seat.president?.margin) - lead(left.seat.president?.margin) || Number(right.seat.party === "Democratic") - Number(left.seat.party === "Democratic")).slice(0, 8), democratic = open.filter(({ seat }) => seat.party === "Democratic").length, partisan = open.some(({ seat }) => seat.party !== "Other");
+  return (
+    <section className="record-section" aria-labelledby="open-title">
+      <h2 id="open-title">Seats with no incumbent</h2>
+      {days.length > 0 && <ul className="state-filings">{days.map((group) => {
+        const race = group[0]!;
+        return (
+          <li key={race.id}>
+            <p className="state-date"><strong>{race.date ? fmtDate(race.date) : "Not called yet"}</strong>{race.date && <> <span>{daysLeft(race.date, now)}</span></>}</p>
+            <p>Special {group.length === 1 ? "election" : "elections"} for {listed(group.map(({ office }) => office.replace(`${name} `, "")))}.{race.filingDeadline ? filingShut(race, now) ? " Filing has closed." : ` File by ${fmtDate(race.filingDeadline)}.` : ""} <Link prefetch={false} href={`/special-elections#${race.id}`}>Dates and candidates{group.length === 1 && <span className="sr-only"> for {race.office}</span>}</Link></p>
+          </li>
+        );
+      })}</ul>}
+      {open.length > 0 && <>
+        <p className="state-open-count">{open.length === 1 ? "One holder" : `${fmtCount(open.length)} holders`} cannot or will not run in {[...new Set(open.map(({ year }) => year))].sort().join(" or ")}{partisan ? `. Democrats hold ${democratic === 0 ? "none" : democratic === open.length ? (open.length === 1 ? "it" : "all") : fmtCount(democratic)} of ${open.length === 1 ? "it" : "them"}` : ""}.</p>
+        <ul className="state-open">{shown.map(({ seat, year }) => <li key={seat.id}><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link> <span>{seat.holder}, {year}{seat.president ? `, ${presidentWords(seat.president)}` : ""}</span></li>)}</ul>
+        <p className="seat-note">{open.length > shown.length ? shown.every(({ seat }) => seat.president) ? `The ${shown.length} with Harris’s best results. ` : `${shown.length} of the ${open.length}. ` : ""}<Link prefetch={false} href={`/open-seats${openQuerySearch({ state: code, party: "all" })}#list`}>Why each one is open</Link>.</p>
+      </>}
+    </section>
+  );
+}
+
 function Cities({ code, name, now }: { code: string; name: string; now: Date }) {
   const cities = citiesInState(code), later = LATER_CITIES.filter(({ stateCode }) => stateCode === code);
   const years = [...new Set(later.map(({ next }) => next))].sort(), waiting = years.map((year) => `Next in ${year}: ${listed(later.filter(({ next }) => next === year).map(({ city }) => city))}.`).join(" ");
@@ -98,7 +143,7 @@ export default async function StatePage({ params }: Props) {
   const { code } = await params, state = stateOverview(code.toUpperCase());
   if (!state) notFound();
   if (code !== state.code) permanentRedirect(`/states/${state.code}`);
-  const now = new Date(), { name, seats, offices } = state, district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), unions = tally(unionElections().filter((row) => row.stateCode === state.code)), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
+  const now = new Date(), { name, seats, offices } = state, news = findNews({ state: state.code, kind: "" }, now), district = state.code === "DC", nonpartisan = offices.some(({ chamber, seats: all, other }) => chamber === "state_senate" && other === all), research = stateResearchFor(state.code), unions = tally(unionElections().filter((row) => row.stateCode === state.code)), whole = seats.find(coversState), democratic = offices.reduce((sum, office) => sum + office.democratic, 0), active = state.registered.filter(({ people }) => people.some((row) => row.active));
   return (
     <Shell>
       <main id="content" className="page state-page">
@@ -107,6 +152,12 @@ export default async function StatePage({ params }: Props) {
           <h1>{name}</h1>
           <p className="lede">Left Field covers {fmtCount(seats.length)} {district ? "council seats here" : `seats here: ${listed(offices.map(({ chamber, seats: count }) => chamber === "governor" ? "the governor" : `${fmtCount(count)} ${PEOPLE_HOLDING[chamber][count === 1 ? 0 : 1]}`))}`}. Democrats hold {democratic === 0 ? "none" : fmtCount(democratic)}.{nonpartisan ? " The legislature is elected without party labels." : ""}</p>
         </header>
+
+        {news.length > 0 && <section className="record-section" aria-labelledby="state-news-title">
+          <h2 id="state-news-title">New here</h2>
+          <NewsList items={latest(news, 5)} />
+          <p className="spaced-link"><Link prefetch={false} href={`/new${newsQuerySearch({ state: state.code })}`}>{news.length > 5 ? `All ${fmtCount(news.length)} from the last ${NEWS_DAYS} days` : `Follow ${name}’s news`}</Link></p>
+        </section>}
 
         <section className="record-section" aria-labelledby="offices-title">
           <h2 id="offices-title">Office by office</h2>
@@ -123,7 +174,7 @@ export default async function StatePage({ params }: Props) {
                 <tbody>{state.leads.map((seat) => (
                   <tr key={seat.id}>
                     <th scope="row"><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link><small>{seat.holder} <span className={`party-letter holder-${seat.party[0]}`}>{seat.party === "Other" ? "Ind." : seat.party[0]}</span></small></th>
-                    <td><PrimaryCell seat={seat} /></td><td><GeneralCell seat={seat} /></td><td><PresidentCell seat={seat} /></td><td>{seat.nextElection ?? "—"}</td><td><strong>{seat.score!.toFixed(1)}</strong><small>#{fmtCount(seat.rank!)}</small></td>
+                    <td><PrimaryCell seat={seat} /></td><td><GeneralCell seat={seat} /></td><td><PresidentCell seat={seat} /></td><td><NextCell seat={seat} /></td><td><strong>{seat.score!.toFixed(1)}</strong><small>#{fmtCount(seat.rank!)}</small></td>
                   </tr>
                 ))}</tbody>
               </table>
@@ -144,7 +195,11 @@ export default async function StatePage({ params }: Props) {
           <h2 id="filing-title">When to file</h2>
           {state.filings.length > 0 ? <ul className="state-filings">{state.filings.map((entry) => <Filing key={entry.id} entry={entry} now={now} />)}</ul> : <p className="seat-gap">The filing calendar covers the 50 states’ 2027 and 2028 elections and not {district ? "the District of Columbia" : name}.</p>}
           {state.filings.length > 0 && <p><a href={`/calendar/filing-deadlines.ics?state=${state.code}`}>Add {name}’s dates to your calendar</a></p>}
+          <h3>What to hand in for the Democratic primary</h3>
+          <HandIn code={state.code} offices={offices} />
         </section>
+
+        <OpenAndSpecial code={state.code} name={name} now={now} />
 
         {!district && <section className="record-section" aria-labelledby="state-cities-title">
           <h2 id="state-cities-title">City elections in 2027</h2>

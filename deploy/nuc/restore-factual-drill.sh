@@ -458,14 +458,14 @@ main() {
     -v "$map_volume:/var/lib/dsa-seats/maps:ro" \
     "$app_image" npm run start -- -H 0.0.0.0 >/dev/null
   for attempt in $(seq 1 60); do
-    if docker exec "$app_container" node -e "fetch('http://127.0.0.1:3000/sources').then(async r=>{const b=await r.text();if(!r.ok||b.length<10000||b.includes('Synthetic')||!b.includes(process.env.EXPECTED_RELEASE_LABEL))process.exit(1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
+    if docker exec "$app_container" node -e "fetch('http://127.0.0.1:3000/methodology').then(async r=>{const b=await r.text();if(!r.ok||b.length<10000||b.includes('Synthetic')||!b.includes(process.env.EXPECTED_RELEASE_LABEL))process.exit(1)}).catch(()=>process.exit(1))" >/dev/null 2>&1; then
       break
     fi
     [[ "$attempt" == 60 ]] && { docker logs --tail 80 "$app_container" >&2; fatal "restored application did not satisfy its factual body contract"; }
     sleep 2
   done
   docker exec "$app_container" node -e "
-    const paths=['/','/seats/seat_house_ak_al_current','/sources','/methodology'];
+    const paths=['/','/priorities/seat_house_ak_al_current','/sources','/methodology'];
     Promise.all(paths.map(async path=>{const r=await fetch('http://127.0.0.1:3000'+path);const b=await r.text();if(!r.ok||b.length<500||b.includes('Synthetic'))throw new Error(path)}))
       .then(async()=>{const r=await fetch('http://127.0.0.1:3000/maps/'+process.env.PUBLISHED_RELEASE_ID+'/geo_house_ak_al');if(r.status!==404)throw new Error('map missing-state contract')})
       .catch(()=>process.exit(1));

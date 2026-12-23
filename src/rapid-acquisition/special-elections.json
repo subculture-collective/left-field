@@ -1,0 +1,873 @@
+{
+ "read": "2026-12-23",
+ "pages": [
+  {
+   "title": "2027 United States House of Representatives elections",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392999800"
+  },
+  {
+   "title": "2027 United States state legislative elections",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392958505"
+  }
+ ],
+ "races": [
+  {
+   "state": "TX",
+   "chamber": "lower",
+   "district": "93",
+   "holder": "Ericka Lomick",
+   "party": "Democratic",
+   "why": "Representative-elect declared ineligible to serve due to a prior felony conviction.",
+   "source": {
+    "title": "Democrat who won North Texas House seat declared ineligible by secretary of state",
+    "publisher": "The Texas Tribune",
+    "date": "2026-12-04",
+    "url": "https://www.texastribune.org/2026/12/04/texas-house-district-93-ericka-lomick-felony-ineligible-secretary-of-state/"
+   },
+   "date": "2027-02-02",
+   "candidates": [
+    {
+     "name": "Gwenn Burud",
+     "party": "Democratic"
+    },
+    {
+     "name": "Alan Blaylock",
+     "party": "Republican"
+    }
+   ]
+  },
+  {
+   "state": "ME",
+   "chamber": "upper",
+   "district": "29",
+   "holder": "Anne Carney",
+   "party": "Democratic",
+   "why": "Incumbent resigned in December 2026 to become the Maine Attorney General.",
+   "source": {
+    "title": "Democrats nominate attorney and state Sen. Anne Carney to become Maine's attorney general",
+    "publisher": "Maine Public Broadcasting Network",
+    "date": "2026-12-01",
+    "url": "https://www.mainepublic.org/politics/2026-12-01/democrats-nominate-attorney-and-state-sen-anne-carney-to-become-maines-attorney-general"
+   },
+   "date": "2027-03-09",
+   "candidates": [
+    {
+     "name": "Deqa Dhalac",
+     "party": "Democratic"
+    },
+    {
+     "name": "Christopher Kessler",
+     "party": "Independent"
+    }
+   ]
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "103",
+   "holder": "Michael Bayham",
+   "party": "Republican",
+   "why": "Incumbent died November 12, 2026.",
+   "source": {
+    "title": "Louisiana State Representative Mike Bayham has passed away at age 52",
+    "publisher": "WDSU",
+    "date": "2026-11-12",
+    "url": "https://www.wdsu.com/article/mike-bayham-gravely-ill-louisiana-representative/74401311"
+   },
+   "date": "2027-03-13",
+   "candidates": []
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "61",
+   "holder": "C. Denise Marcelle",
+   "party": "Democratic",
+   "why": "Incumbent resigning December 31, 2026, after being elected to the East Baton Rouge Parish Justice of the Peace.",
+   "source": null,
+   "date": "2027-03-13",
+   "candidates": []
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "77",
+   "holder": "Mark Wright",
+   "party": "Republican",
+   "why": "Incumbent resigned September 7, 2026, after being appointed to a position with the Louisiana Department of Transportation and Development.",
+   "source": {
+    "title": "Gov. Landry appoints state lawmaker to DOTD leadership position",
+    "publisher": "WNTZ-TV",
+    "date": "2026-08-31",
+    "url": "https://www.cenlanow.com/news/state-news/gov-landry-appoints-state-lawmaker-to-dotd-leadership-position/"
+   },
+   "date": "2027-03-13",
+   "candidates": []
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "99",
+   "holder": "Candace Newell",
+   "party": "Democratic",
+   "why": "Incumbent resigning December 31, 2026, after being elected to the Orleans Parish Civil District Court Division L.",
+   "source": {
+    "title": "State of Louisiana House of Representatives Proclamation - Public Notice December 14, 2026",
+    "publisher": "louisianapublicnotice.com",
+    "date": null,
+    "url": "https://louisianapublicnotice.com/notices/670524"
+   },
+   "date": "2027-03-13",
+   "candidates": []
+  },
+  {
+   "state": "DC",
+   "chamber": "council",
+   "district": "4",
+   "holder": "Janeese Lewis George",
+   "party": "Democratic",
+   "why": "Incumbent resigning January 2, 2027, to become the Mayor of the District of Columbia.",
+   "source": {
+    "title": "What's next for DC? Mayor-elect Janeese Lewis George begins transition",
+    "publisher": "ABC7",
+    "date": "2026-11-05",
+    "url": "https://wjla.com/news/local/dc-janeese-lewis-george-mayor-elect-transition-team-obama-admin-affordable-child-care-housing-budget-gap-police-chief-white-house-trump-council-vacancies-whats-next"
+   },
+   "date": "2027-04-06",
+   "candidates": [
+    {
+     "name": "T. Michelle Colson",
+     "party": "Democratic"
+    },
+    {
+     "name": "Marcus Goodwin",
+     "party": "Democratic"
+    },
+    {
+     "name": "Karim Marshall",
+     "party": "Democratic"
+    },
+    {
+     "name": "Erin Palmer",
+     "party": "Democratic"
+    },
+    {
+     "name": "Kim Patterson",
+     "party": "Democratic"
+    },
+    {
+     "name": "Doug Sloan",
+     "party": "Democratic"
+    },
+    {
+     "name": "Derrick Thompson",
+     "party": "Democratic"
+    },
+    {
+     "name": "Petrona Xemi Tapepechul",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "DC",
+   "chamber": "council",
+   "district": "at-large",
+   "holder": "Robert White",
+   "party": "Democratic",
+   "why": "Incumbent resigned November 2, 2026, to become D.C.'s non-voting delegate to Congress.",
+   "source": {
+    "title": "Robert White to resign from DC Council to be eligible for congressional seat",
+    "publisher": "NBC4 Washington",
+    "date": "2026-10-30",
+    "url": "https://www.nbcwashington.com/news/politics/democratic-nominee-for-congress-will-resign-from-council-on-monday/4174272/"
+   },
+   "date": "2027-04-06",
+   "note": "Jamal Holtz appointed as interim member on November 9, 2026; Holtz previously declined to run in special election, before reversing decision.",
+   "candidates": [
+    {
+     "name": "Robert Vinson Brannum",
+     "party": "Democratic"
+    },
+    {
+     "name": "Jack Evans",
+     "party": "Democratic"
+    },
+    {
+     "name": "Jamal Holtz",
+     "party": "Democratic"
+    },
+    {
+     "name": "Greg Jackson",
+     "party": "Democratic"
+    },
+    {
+     "name": "Ankit Jain",
+     "party": "Democratic"
+    },
+    {
+     "name": "Leniqua’dominique Jenkins",
+     "party": "Democratic"
+    },
+    {
+     "name": "Ayodele Okeowo",
+     "party": "Democratic"
+    },
+    {
+     "name": "Zachary Parker",
+     "party": "Democratic"
+    },
+    {
+     "name": "Lisa Raymond",
+     "party": "Democratic"
+    },
+    {
+     "name": "Ashley Ruff",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "FL",
+   "chamber": "lower",
+   "district": "111",
+   "holder": "David Borrero",
+   "party": "Republican",
+   "why": "Incumbent resigning April 5, 2027, to run for State Senate.",
+   "source": {
+    "title": "2 Hialeah House Republicans announce bids for Bryan Avila's vacant Florida Senate seat amid lieutenant governor run",
+    "publisher": "CBS News",
+    "date": "2026-09-01",
+    "url": "https://www.cbsnews.com/miami/news/hialeah-florida-senate-seat-avila-special-election/"
+   },
+   "date": "2027-04-06",
+   "candidates": [
+    {
+     "name": "Roberto Alonso",
+     "party": "Republican"
+    },
+    {
+     "name": "Digna Cabral",
+     "party": "Republican"
+    },
+    {
+     "name": "Marco Insua",
+     "party": "Republican"
+    },
+    {
+     "name": "Ian Vallecillo",
+     "party": "Republican"
+    },
+    {
+     "name": "Patricio Moreno",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "FL",
+   "chamber": "lower",
+   "district": "112",
+   "holder": "Alex Rizo",
+   "party": "Republican",
+   "why": "Incumbent resigning April 5, 2027, to run for State Senate.",
+   "source": {
+    "title": "2 Hialeah House Republicans announce bids for Bryan Avila's vacant Florida Senate seat amid lieutenant governor run",
+    "publisher": "CBS News",
+    "date": "2026-09-01",
+    "url": "https://www.cbsnews.com/miami/news/hialeah-florida-senate-seat-avila-special-election/"
+   },
+   "date": "2027-04-06",
+   "candidates": [
+    {
+     "name": "Abdel Jimenez",
+     "party": "Republican"
+    },
+    {
+     "name": "Mery Lopez-Palma",
+     "party": "Republican"
+    },
+    {
+     "name": "Melissa Saldana Ocasio",
+     "party": "Republican"
+    },
+    {
+     "name": "Jesus Tundidor",
+     "party": "Republican"
+    },
+    {
+     "name": "Angela Maria Wynter",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "FL",
+   "chamber": "upper",
+   "district": "39",
+   "holder": "Bryan Avila",
+   "party": "Republican",
+   "why": "Incumbent resigned August 25, 2026, to run for Lieutenant Governor of Florida.",
+   "source": {
+    "title": "Byron Donalds taps Bryan Ávila as running mate, frames race as freedom vs. socialism",
+    "publisher": "Florida Politics",
+    "date": "2026-08-25",
+    "url": "https://floridapolitics.com/archives/816595-avila-donalds/"
+   },
+   "date": "2027-04-06",
+   "candidates": [
+    {
+     "name": "David Borrero",
+     "party": "Republican"
+    },
+    {
+     "name": "Alex Rizo",
+     "party": "Republican"
+    },
+    {
+     "name": "John Rodriguez",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "MS",
+   "chamber": "upper",
+   "district": "33",
+   "holder": "Jeff Tate",
+   "party": "Republican",
+   "why": "Incumbent resigned November 13, 2026, after being elected as Lauderdale County Circuit Clerk.",
+   "source": {
+    "title": "Special election set for Senate District 33",
+    "publisher": "Lauderdale County",
+    "date": "2026-12-02",
+    "url": "https://www.lauderdalecounty.org/special-election-set-for-senate-district-33/"
+   },
+   "date": "2027-04-06",
+   "candidates": []
+  },
+  {
+   "state": "SC",
+   "chamber": "upper",
+   "district": "10",
+   "holder": "Billy Garrett",
+   "party": "Republican",
+   "why": "Incumbent resigning April 6, 2027, due to health concerns.",
+   "source": {
+    "title": "Greenwood SC state Sen. Billy Garrett resigns amid public health struggles, absences",
+    "publisher": "The Post and Courier",
+    "date": "2026-11-20",
+    "url": "https://www.postandcourier.com/politics/billy-garrett-greenwood-senate-republican-health/article_36c7da22-dc1f-468f-8672-b33cb9e2688d.html"
+   },
+   "date": "2027-04-06",
+   "candidates": [
+    {
+     "name": "Paula Rawl Calhoon",
+     "party": "Republican"
+    },
+    {
+     "name": "John McCravy III",
+     "party": "Republican"
+    },
+    {
+     "name": "Brandon Best",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "SC",
+   "chamber": "upper",
+   "district": "31",
+   "holder": "Mike Reichenbach",
+   "party": "Republican",
+   "why": "Incumbent resigning January 13, 2027, to become the Lieutenant Governor of South Carolina.",
+   "source": {
+    "title": "South Carolina Pee Dee Readies for Special Senate Election",
+    "publisher": "FITSNews",
+    "date": "2026-11-06",
+    "url": "https://www.fitsnews.com/2026/11/06/south-carolina-pee-dee-readies-for-special-senate-election/"
+   },
+   "date": "2027-04-06",
+   "candidates": [
+    {
+     "name": "Daryl Corbin",
+     "party": "Republican"
+    },
+    {
+     "name": "John Holt",
+     "party": "Republican"
+    },
+    {
+     "name": "Mark Lawhon",
+     "party": "Republican"
+    },
+    {
+     "name": "William Schofield",
+     "party": "Republican"
+    },
+    {
+     "name": "Richard Skinner",
+     "party": "Republican"
+    },
+    {
+     "name": "Hood Temple",
+     "party": "Republican"
+    },
+    {
+     "name": "Adrian Carter",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "CO",
+   "chamber": "upper",
+   "district": "10",
+   "holder": "Larry Liston",
+   "party": "Republican",
+   "why": "Incumbent resigning January 7, 2027.",
+   "source": {
+    "title": "Republican state senator to resign from Colorado legislature",
+    "publisher": "The Colorado Sun",
+    "date": "2026-12-04",
+    "url": "https://coloradosun.com/2026/12/04/larry-liston-colorado-senate-resignation/"
+   },
+   "date": "2027-11-02",
+   "candidates": []
+  },
+  {
+   "state": "CO",
+   "chamber": "upper",
+   "district": "26",
+   "holder": "Jeff Bridges",
+   "party": "Democratic",
+   "why": "Incumbent resigning January 11, 2027, to become the Colorado State Treasurer.",
+   "source": {
+    "title": "Democrat Jeff Bridges beats Republican Kevin Grantham to become Colorado’s next treasurer",
+    "publisher": "The Colorado Sun",
+    "date": "2026-11-03",
+    "url": "https://coloradosun.com/2026/11/03/colorado-treasurer-election-results-jeff-bridges/"
+   },
+   "date": "2027-11-02",
+   "candidates": []
+  },
+  {
+   "state": "WA",
+   "chamber": "lower",
+   "district": "15",
+   "holder": "Chris Corry",
+   "party": "Republican",
+   "why": "Incumbent resigning December 31, 2026, to become Vice President of External Affairs of the Building Industry Association of Washington.",
+   "source": {
+    "title": "Representative Chris Corry resigning from Washington State House of Representatives",
+    "publisher": "KAPP",
+    "date": "2026-12-04",
+    "url": "https://www.applevalleynewsnow.com/news/representative-chris-corry-resigning-from-washington-state-house-of-representatives/article_592ad5c5-550e-4769-9dd2-3037aeeb1396.html"
+   },
+   "date": "2027-11-02",
+   "candidates": []
+  },
+  {
+   "state": "WA",
+   "chamber": "lower",
+   "district": "16",
+   "holder": "Skyler Rude",
+   "party": "Republican",
+   "why": "Incumbent resigned October 31, 2026, to become the legislative director for the office of the Secretary of State of Washington.",
+   "source": {
+    "title": "WA state lawmaker to resign 3 days before the election",
+    "publisher": "Washington State Standard",
+    "date": "2026-09-29",
+    "url": "https://washingtonstatestandard.com/2026/09/29/wa-state-lawmaker-to-resign-3-days-before-the-election/"
+   },
+   "date": "2027-11-02",
+   "note": "Colin Hastings was appointed as interim representative by county commissioners on December 1, 2026.",
+   "candidates": []
+  },
+  {
+   "state": "CA",
+   "chamber": "upper",
+   "district": "11",
+   "holder": "Scott Wiener",
+   "party": "Democratic",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Scott Wiener wins: Connie Chan concedes congressional race to succeed Nancy Pelosi",
+    "publisher": "The San Francisco Standard",
+    "date": "2026-11-04",
+    "url": "https://sfstandard.com/2026/11/04/wiener-wins-connie-chan-concedes-congressional-race-succeed-pelosi/"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Matt Haney",
+     "party": "Democratic"
+    },
+    {
+     "name": "Christine Pelosi",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "FL",
+   "chamber": "lower",
+   "district": "14",
+   "holder": "Kimberly Daniels",
+   "party": "Democratic",
+   "why": "Incumbent resigning TBD to run for Duval County tax collector.",
+   "source": {
+    "title": "Newly reelected State Rep. Kimberly Daniels to run for Duval County tax collector",
+    "publisher": "First Coast News",
+    "date": "2026-12-09",
+    "url": "https://www.firstcoastnews.com/article/news/politics/kimberly-daniels-duval-county-tax-collector-election/77-9359b2fe-0031-45ea-a9af-2615629c0b79"
+   },
+   "date": null,
+   "candidates": []
+  },
+  {
+   "state": "GA",
+   "chamber": "lower",
+   "district": "161",
+   "holder": "David Dillie",
+   "party": "Democratic",
+   "why": "Representative-elect declared ineligible to serve due to residency requirements.",
+   "source": {
+    "title": "Judge's ruling flips Georgia midterm House election to Republican incumbent, narrows Democratic majority",
+    "publisher": "CBS News",
+    "date": "2026-12-22",
+    "url": "https://www.cbsnews.com/atlanta/news/judges-ruling-flips-georgia-midterm-house-election-to-republican-incumbent-narrows-democratic-majority/"
+   },
+   "date": null,
+   "settled": true,
+   "note": "Under Georgia state law, the special election will be held with only the qualified candidates from the previous election. As Hitchens was the only candidate to qualify, he was declared the winner by default.",
+   "candidates": [
+    {
+     "name": "Bill Hitchens",
+     "party": "Republican"
+    }
+   ]
+  },
+  {
+   "state": "IA",
+   "chamber": "lower",
+   "district": "20",
+   "holder": "Eric Armstrong",
+   "party": "Democratic",
+   "why": "Representative-elect resigning January 11, 2027, due to health concerns.",
+   "source": {
+    "title": "Iowa Democrat who won race despite suspending campaign announces resignation",
+    "publisher": "KCCI",
+    "date": "2026-11-27",
+    "url": "https://www.kcci.com/article/eric-armstrong-iowa-house-election-results-resigns-special-election-district-20/74552205"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Charlie McConkey",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "IA",
+   "chamber": "upper",
+   "district": "14",
+   "holder": "Sarah Trone Garriott",
+   "party": "Democratic",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Democrat Sarah Trone Garriott defeats incumbent Zach Nunn in Iowa’s 3rd District",
+    "publisher": "Iowa Capital Dispatch",
+    "date": "2026-11-03",
+    "url": "https://iowacapitaldispatch.com/2026/11/03/democrat-sarah-trone-garriott-defeats-incumbent-zach-nunn-in-iowas-3rd-district/"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Wendy Marsh",
+     "party": "Democratic"
+    },
+    {
+     "name": "Dave Roszak",
+     "party": "Republican"
+    },
+    {
+     "name": "Nate Hawkins",
+     "party": "Independent"
+    },
+    {
+     "name": "Mike Sherzan",
+     "party": "Independent"
+    }
+   ]
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "22",
+   "holder": "Gabe Firment",
+   "party": "Republican",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
+    "publisher": "Associated Press",
+    "date": "2026-12-12",
+    "url": "https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830"
+   },
+   "date": null,
+   "candidates": []
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "94",
+   "holder": "Stephanie Hilferty",
+   "party": "Republican",
+   "why": "Incumbent resigning January 1, 2027, after being elected to the Public Service Commission.",
+   "source": {
+    "title": "Louisiana PSC election results: Hilferty wins District 1 seat; Atkins wins in District 5",
+    "publisher": "WWNO",
+    "date": "2026-11-03",
+    "url": "https://www.wwno.org/politics/2026-11-03/louisiana-psc-election-results-hilferty-wins-district-1-seat-atkins-wins-in-district-5"
+   },
+   "date": null,
+   "candidates": []
+  },
+  {
+   "state": "LA",
+   "chamber": "upper",
+   "district": "22",
+   "holder": "Blake Miguez",
+   "party": "Republican",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
+    "publisher": "Associated Press",
+    "date": "2026-12-12",
+    "url": "https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830"
+   },
+   "date": null,
+   "candidates": []
+  },
+  {
+   "state": "MN",
+   "chamber": "congress",
+   "district": "3",
+   "holder": "Kelly Morrison",
+   "party": "Democratic",
+   "why": "Incumbent resigning January 2027 to be appointed U.S. senator.",
+   "source": {
+    "title": "Amy Klobuchar names Kelly Morrison to U.S. Senate seat",
+    "publisher": "Axios",
+    "date": "2026-12-21",
+    "url": "https://www.axios.com/local/twin-cities/2026/12/21/kelly-morrison-us-senate-appointment-amy-klobuchar"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Tyler Bass",
+     "party": "Republican"
+    },
+    {
+     "name": "Heather Edelson",
+     "party": "Democratic"
+    },
+    {
+     "name": "Alex Falconer",
+     "party": "Democratic"
+    },
+    {
+     "name": "Huldah Hiltsley",
+     "party": "Democratic"
+    },
+    {
+     "name": "Melisa López Franzen",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "MN",
+   "chamber": "lower",
+   "district": "51A",
+   "holder": "Michael Howard",
+   "party": "Democratic",
+   "why": "Incumbent resigning January 3, 2026 to become director of the Minnesota Housing Finance Agency.",
+   "source": {
+    "title": "Klobuchar names 5 more Minnesota commissioners, triggering special election for House seat",
+    "publisher": "Bring Me The News",
+    "date": "2026-12-16",
+    "url": "https://bringmethenews.com/minnesota-news/klobuchar-names-5-more-minnesota-commissioners-triggering-special-election-for-house-seat"
+   },
+   "date": null,
+   "candidates": []
+  },
+  {
+   "state": "MS",
+   "chamber": "upper",
+   "district": "45",
+   "holder": "Johnny DuPree",
+   "party": "Democratic",
+   "why": "Incumbent resigning TBD, after being elected to a different State Senate district.",
+   "source": {
+    "title": "DuPree wins election for Mississippi Senate District 34",
+    "publisher": "www.hubcityspokes.com",
+    "date": "2026-12-22",
+    "url": "https://www.hubcityspokes.com/dupree-wins-election-mississippi-senate-district-34"
+   },
+   "date": null,
+   "candidates": []
+  },
+  {
+   "state": "NY",
+   "chamber": "upper",
+   "district": "35",
+   "holder": "Andrea Stewart-Cousins",
+   "party": "Democratic",
+   "why": "Incumbent died November 26, 2026.",
+   "source": {
+    "title": "Andrea Stewart-Cousins dies at 76",
+    "publisher": "City & State",
+    "date": "2026-11-27",
+    "url": "https://www.cityandstateny.com/personality/2026/11/andrea-stewart-cousins-dies-76/417444/"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "MaryJane Shimsky",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "TN",
+   "chamber": "upper",
+   "district": "31",
+   "holder": "Brent Taylor",
+   "party": "Republican",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Brent Taylor won two races. Here’s what may happen now",
+    "publisher": "WREG-TV",
+    "date": "2026-11-04",
+    "url": "https://wreg.com/news/your-local-election-headquarters/brent-taylor-won-two-races-heres-what-may-happen-now/"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Kemp Conrad",
+     "party": "Republican"
+    },
+    {
+     "name": "Jerri Green",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "TX",
+   "chamber": "upper",
+   "district": "14",
+   "holder": "Sarah Eckhardt",
+   "party": "Democratic",
+   "why": "Incumbent resigned December 7, 2026, to become the Texas Comptroller of Public Accounts.",
+   "source": {
+    "title": "Sarah Eckhardt unseats GOP Comptroller Don Huffines in historic victory for Democrats",
+    "publisher": "The Texas Tribune",
+    "date": "2026-11-03",
+    "url": "https://www.texastribune.org/2026/11/03/texas-sarah-eckhardt-don-huffines-comptroller-elections-2026/"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Stephanie Gharakhanian",
+     "party": "Democratic"
+    },
+    {
+     "name": "Rudy Metayer",
+     "party": "Democratic"
+    },
+    {
+     "name": "Katie Naranjo",
+     "party": "Democratic"
+    },
+    {
+     "name": "Molly Quirk",
+     "party": "Democratic"
+    },
+    {
+     "name": "Jocelyn Tau",
+     "party": "Democratic"
+    },
+    {
+     "name": "Chito Vela",
+     "party": "Democratic"
+    },
+    {
+     "name": "Nakeenya Wilson",
+     "party": "Democratic"
+    },
+    {
+     "name": "Lauren Peña",
+     "party": "Republican"
+    }
+   ]
+  },
+  {
+   "state": "TX",
+   "chamber": "upper",
+   "district": "16",
+   "holder": "Nathan Johnson",
+   "party": "Democratic",
+   "why": "Incumbent resigned December 7, 2026, to become the Texas Attorney General.",
+   "source": {
+    "title": "Democrat Nathan Johnson flips Texas attorney general’s office",
+    "publisher": "The Hill",
+    "date": "2026-11-04",
+    "url": "https://thehill.com/homenews/6197088-democrat-nathan-johnson-wins-texas-ag/"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Paula Blackmon",
+     "party": "Democratic"
+    },
+    {
+     "name": "Ana-Maria Ramos",
+     "party": "Democratic"
+    },
+    {
+     "name": "John Turner",
+     "party": "Democratic"
+    },
+    {
+     "name": "Sholdon Daniels",
+     "party": "Republican"
+    }
+   ]
+  },
+  {
+   "state": "WI",
+   "chamber": "lower",
+   "district": "15",
+   "holder": "Adam Neylon",
+   "party": "Republican",
+   "why": "Incumbent resigning TBD, to become the Waukesha County Executive.",
+   "source": {
+    "title": "Adam Neylon elected Waukesha County executive",
+    "publisher": "WISN",
+    "date": null,
+    "url": "https://www.wisn.com/article/waukesha-county-executive-adam-nylon-chris-kapenga/74714736"
+   },
+   "date": null,
+   "candidates": [
+    {
+     "name": "Mike Roberts",
+     "party": "Republican"
+    }
+   ]
+  }
+ ]
+}
