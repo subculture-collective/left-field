@@ -6,11 +6,11 @@ Corrects one House seat. No other score changes.
 
 | Seat | Holder | v1.30 | v1.31 |
 |---|---|---|---|
-| SC-07 | Russell Fry (R) | open seat, score 0.0, rank 4,618 | held seat, score 19.8, rank 3,929 |
+| SC-07 | Russell Fry (R) | open seat, score 0.0, rank 4,618 | held seat, score 19.8, rank 3,928 |
 
 - **What went wrong.** The House score called a seat open when the FEC file listed its member as a 2026 Senate candidate. Fry has such a filing, but South Carolina's nominee list has him as the Republican nominee for his own House seat. The outcome ledger already read it that way, so his brief said "open seat" and "primary won" at once.
 - **The rule now.** A Senate filing opens a seat unless the member's own 2026 House primary nominated them for it. No retained primary nominated any of the other 15 members who filed for the Senate, so their seats stay open.
-- **Ranks.** The 689 seats between Fry's new rank and his old one each move down one place.
+- **Ranks.** Fry now ties one other seat at rank 3,928. The 689 seats that score between 0 and 19.8, and the 803 that score 0, each move down one place.
 
 Cash, rosters and the outcome ledger are the ones in the [v1.29](priority-index-release-v1.29-2026-12-22.md) and [v1.30](priority-index-release-v1.30-2026-12-22.md) notes.
 
