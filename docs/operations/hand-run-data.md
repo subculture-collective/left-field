@@ -8,7 +8,8 @@ Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. 
 |---|---|---|---|
 | `/member-money`, seat pages | `member-money.json` | `scripts/build-member-money.py fetch DIR`, then `build DIR` | After each FEC quarter: about Feb 5, Apr 20, Jul 20 and Oct 20. A PAC printed as unsorted goes into `scripts/pac-industries.json` |
 | `/votes`, seat pages | `key-votes.json` | Add the vote and its words to the list in `scripts/build-key-votes.py`, then `fetch DIR` and `build DIR` | When a vote splits the Democrats, and once the 120th Congress has voted enough for party-line shares to mean something (about June 2027) |
-| Seat pages, `/find?general=new` | `general-results.json` | `scripts/build-general-results.py fetch DIR`, then `build DIR` | Once in February 2027 for late corrections. Drop the House and Senate rows when the House Clerk's 2026 volume is out |
+| Seat pages | `general-results.json` | `scripts/build-general-results.py fetch DIR`, then `build DIR` | Once in February 2027 for late corrections. Drop the House and Senate rows when the House Clerk's 2026 volume is out |
+| `/new-members`, `/find?general=new`, state pages | `new-members-2027.json` | Written by `npx tsx scripts/build-new-members.ts` on 2026-12-23. **Do not run it again after January 3, 2027**: it needs the holders of 2026. Correct the file by hand | When a count or a name is wrong |
 | `/open-seats` | `open-seats.json` | The three commands at the top of `scripts/build-open-seats.py` | After the January rosters are in, and after each November |
 | `/open-seats` | `announced-departures.json` | Edit by hand; every row links what it rests on | When a member says they are leaving |
 | `/special-elections` | `special-elections-checked.json` | Edit by hand: the day to file, the primary and the state's own page. The workflow keeps the list itself | When the weekly pull request shows a new race |
@@ -24,7 +25,7 @@ About 170 seats in Congress and governorships change hands. In this order:
 
 1. Wait for the weekly refresh whose roster holds the new members (January 4 may still hold the old House; see the [post-election runbook](post-election-runbook.md)). Activate House v0.12.
 2. Run `build-member-money.py` and `build-open-seats.py`. New members have no votes yet, so leave `key-votes.json` alone. Their pages say so.
-3. Open one seat that changed hands, such as `/priorities/seat_house_pa_10_current`. It should name the new holder and no longer say "takes office". `/find?general=new` should be empty; the front of the finder hides a question that finds nothing.
+3. Open one seat that changed hands, such as `/priorities/seat_house_pa_10_current`. It should name the new holder and no longer say "takes office". `/find?general=new` still lists the same seats, now with their new holders.
 4. Run `npm run data:licenses` if a pin changed, then `npm run typecheck`, `npm run lint` and `npm run test:fast`. Some tests name members who have left; correct those by hand.
 
 ## If a source stops answering
