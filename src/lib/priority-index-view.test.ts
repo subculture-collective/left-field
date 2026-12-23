@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PublicPriorityBrief } from "./house-priority-index";
-import { lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "./priority-index-view";
+import { lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings, serviceSentence } from "./priority-index-view";
 
 const brief = (seatCycleId: string, score: number, drivers: readonly (number | null)[] = [score]): PublicPriorityBrief => ({
   seatCycleId,
@@ -47,5 +47,23 @@ describe("priority index view", () => {
     expect(paginate(rows, "3")).toMatchObject({ page: 3, first: 101, last: 120 });
     expect(paginate(rows, "99").page).toBe(3);
     expect(paginate([], "2")).toMatchObject({ page: 1, pageCount: 1, first: 0, last: 0 });
+  });
+});
+
+describe("how long a member of Congress has served", () => {
+  const term = (start: string, end: string, district: number | string = 7, stateCode = "NY") => ({ start, end, district, stateCode, currentAtCutoff: false });
+  const row = (over: object) => ({ chamber: "house" as const, officialHouseName: "Pat Doe", birthYear: 1970, serviceHistory: [term("2021-01-03", "2023-01-03"), term("2023-01-03", "2025-01-03"), term("2025-01-03", "2027-01-03")], ...over });
+  it("counts from the start of the unbroken run", () => {
+    expect(serviceSentence(row({}))).toBe("Pat Doe, born in 1970, has been in the U.S. House since January 3, 2021.");
+    expect(serviceSentence(row({ serviceHistory: [term("2025-01-03", "2027-01-03"), term("2011-01-03", "2013-01-03")] }))).toBe("Pat Doe, born in 1970, has been in the U.S. House since January 3, 2025. They also served from 2011 to 2013.");
+  });
+  it("names each district once, in order", () => {
+    expect(serviceSentence(row({ serviceHistory: [term("2019-01-03", "2021-01-03", 17), term("2021-01-03", "2023-01-03", 17), term("2023-01-03", "2025-01-03", 8), term("2025-01-03", "2027-01-03", 12)] }))).toContain("Elected from NY-17, then NY-08 and now NY-12.");
+    expect(serviceSentence(row({ serviceHistory: [term("2023-01-03", "2025-01-03", 0, "MT"), term("2025-01-03", "2027-01-03", 1, "MT")] }))).toContain("Elected from MT-AL and now MT-01.");
+  });
+  it("leaves a senator's class and a state office alone", () => {
+    expect(serviceSentence(row({ chamber: "senate", serviceHistory: [term("2019-01-03", "2025-01-03", "Class 1"), term("2025-01-03", "2031-01-03", "Class 1")] }))).toBe("Pat Doe, born in 1970, has been in the U.S. Senate since January 3, 2019.");
+    expect(serviceSentence(row({ chamber: "state_house" }))).toBeNull();
+    expect(serviceSentence(row({ serviceHistory: [] }))).toBeNull();
   });
 });

@@ -12,7 +12,7 @@ import { comingElectionYear, electionHeld, nextRegularElectionYear } from "@/lib
 import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
-import { lacksPrimaryEvidence, measuredInputs, priorityStandings } from "@/lib/priority-index-view";
+import { lacksPrimaryEvidence, measuredInputs, priorityStandings, serviceSentence } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFactsFor, type SeatFacts } from "@/lib/seat-facts";
 
 type Props = { params: Promise<{ id: string }> };
@@ -81,7 +81,7 @@ export default async function PriorityBrief({ params }: Props) {
           <article>
             <p className="eyebrow">THE MEMBER</p>
             <h2>Record</h2>
-            <p>{row.personSummary}</p>
+            <p>{serviceSentence(row) ?? row.personSummary}</p>
             <dl className="brief-facts">
               <dt>{row.chamber === "governor" ? "Term start" : row.chamber === "state_house" || row.chamber === "state_senate" ? "Baseline election" : `First ${row.chamber === "senate" ? "Senate" : "House"} service`}</dt>
               <dd>{fmtDate(row.firstHouseServiceDate)}</dd>

@@ -18,9 +18,11 @@ import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
 import { filingEntryFor } from "@/lib/filing-calendar";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import { serviceSentence } from "@/lib/priority-index-view";
 import { BRIEF_NOTE_IDS, BRIEF_NOTES, briefBallots, briefFindings, sourceLink, votesToWin, type Ballot, type BriefNoteId } from "@/lib/seat-brief";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFacts, seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata, publicOrigin } from "@/lib/seo";
+import { recordsFor, type RecordLink } from "@/lib/where-to-look";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { filingFor } from "@/rapid-acquisition/filing-deadlines";
 import { memberRecordFor } from "@/rapid-acquisition/member-records";
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return seat ? { ...pageMetadata(`/priorities/${encodeURIComponent(seat.id)}`, `Seat brief: ${seat.label}`), robots: { index: false, follow: true } } : { title: "Brief not found", robots: { index: false, follow: false } };
 }
 
+const Look = ({ links }: { links: readonly RecordLink[] }) => links.length > 0 ? <div className="brief-look"><p>Where to look:</p><ul>{links.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}</ul></div> : null;
 const note = (id: BriefNoteId, look?: ReactNode) => <BriefNote id={id} {...BRIEF_NOTES[id]} look={look} />;
 
 function BallotTable({ ballot }: { ballot: Ballot }) {
@@ -62,7 +65,7 @@ export default async function SeatBriefPage({ params }: Props) {
   const id = (await params).id, seat = seatFactsFor(id);
   if (!seat) notFound();
   const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), findings = briefFindings(seat, races, ballots, planned.shared);
-  const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
+  const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
   const printed = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date()), scored = seatFacts().filter((other) => other.rank !== null).length;
@@ -123,9 +126,9 @@ export default async function SeatBriefPage({ params }: Props) {
 
           <section aria-labelledby="b-holder">
             <h2 id="b-holder"><span>4</span> The holder</h2>
-            {row && federal && <p>{row.personSummary}</p>}
+            {row && serviceSentence(row) && <p>{serviceSentence(row)}</p>}
             {record && <MemberRecord record={record} />}
-            {note("holder")}
+            {note("holder", <Look links={records.holder} />)}
           </section>
 
           <section aria-labelledby="b-money">
@@ -133,7 +136,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {row && federal && row.incumbentCashOnHand !== null
               ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
               : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field retains no campaign finance reports for state offices."}</p>}
-            {note("money")}
+            {note("money", <Look links={records.money} />)}
           </section>
 
           <section aria-labelledby="b-filing">

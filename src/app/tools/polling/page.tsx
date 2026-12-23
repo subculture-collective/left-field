@@ -7,6 +7,8 @@ import { ToolSeat } from "@/components/tool-seat";
 import { lookupSeat, lookupTargets, stateTargets } from "@/lib/polling/district-lookup";
 import { knownResults } from "@/lib/polling/known-results";
 import { parseDistrictQuery } from "@/lib/polling/targets";
+import { VoterList } from "@/components/voter-list";
+import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 import { CHAMBER_NAMES } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -35,6 +37,13 @@ export default async function PollingToolPage({ searchParams }: { searchParams: 
         {notice && (id === null || seat) ? <p className="notice" role="status">{notice}</p> : null}
         {targets ? <p className="muted">Targets filled in for {targets.label}, from the Census Bureau.</p> : null}
         <PollKit key={targets?.key ?? "none"} initial={targets} states={states} />
+        {seat && (
+          <section className="poll-known" aria-labelledby="sample-title">
+            <h2 id="sample-title">Where a sample comes from</h2>
+            <p>A fair sample of {seat.label} starts from the list of its registered voters. Get it yourself, or have a sample firm draw one: tell it the district, how many answers you want and how many people you expect to contact for each. These are {US_STATE_NAMES[seat.stateCode]}’s rules for the list.</p>
+            <VoterList stateCode={seat.stateCode} stateName={US_STATE_NAMES[seat.stateCode]!} />
+          </section>
+        )}
         {seat && (
           <section className="poll-known" aria-labelledby="known-title">
             <h2 id="known-title">Check your sample against real votes</h2>
