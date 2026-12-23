@@ -4,7 +4,7 @@ import { holderPartyOf, type HolderParty, type PreElectionSeatRow, type PreElect
 import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-inputs";
 import { familyMatches, holderMatches, type HolderName } from "./holder-name-match";
 import { byteCompare } from "./shared";
-import { STATE_PRIMARY_RESULTS_2026, type PrimaryOffice, type StatePrimaryResults2026 } from "./state-primary-results-2026";
+import { primaryContestEvidence, type PrimaryOffice, type StatePrimaryResults2026 } from "./state-primary-results-2026";
 import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidence-party";
 
 export { evidencePartyOf, type CountStatus, type EvidenceParty };
@@ -211,12 +211,7 @@ export function buildPrimaryEvidenceIndex(entries: Iterable<PrimaryEvidenceEntry
 /** The statewide layer's contests as index entries. A third party's primary never decides a major-party holder's nomination, so it is left out. */
 export function statePrimaryEntries(results: Pick<StatePrimaryResults2026, "contests">): PrimaryEvidenceEntry[] {
   return results.contests.filter((contest) => contest.system !== "partisan" || contest.party !== null).map((contest) => ({
-    stateCode: contest.stateCode, office: contest.office, district: contest.district,
-    evidence: {
-      contestId: contest.contestId, sourceIds: [STATE_PRIMARY_RESULTS_2026.id, contest.sourceId, ...(contest.settledBySourceId ? [contest.settledBySourceId] : [])], party: contest.party, electionDate: contest.electionDate, seats: contest.seats, advance: contest.advance,
-      candidates: contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => ({ name: candidate.name, votes: candidate.votes })),
-      sourceMarkedWinners: contest.sourceMarkedWinners, countStatus: contest.countStatus,
-    },
+    stateCode: contest.stateCode, office: contest.office, district: contest.district, evidence: primaryContestEvidence(contest),
   }));
 }
 

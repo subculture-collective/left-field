@@ -2,6 +2,7 @@ import { findSourceLockEntry, readPinnedPackage, readRetainedSource, readSourceL
 import { byteCompare, hash } from "./shared";
 import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidence-party";
 import { STATE_PRIMARY_ADAPTERS } from "./state-primary";
+import type { ContestEvidence } from "./seat-outcome-evidence";
 import { districtKey } from "./state-legislative-roster";
 import { parsedSourceId, pdfLayoutExtractId, transcriptionId, type StateGeneralSource } from "./state-legislative-general-results";
 
@@ -226,6 +227,13 @@ export function buildStatePrimaryResults2026(root = process.cwd(), lock: SourceL
   };
   return { ...unsigned, packageSha256: hash(PACKAGE_DOMAIN, unsigned) };
 }
+
+/** A contest as the outcome resolver reads it, without unnamed write-in lines. */
+export const primaryContestEvidence = (contest: StatePrimaryContest): ContestEvidence => ({
+  contestId: contest.contestId, sourceIds: [STATE_PRIMARY_RESULTS_2026.id, contest.sourceId, ...(contest.settledBySourceId ? [contest.settledBySourceId] : [])], party: contest.party, electionDate: contest.electionDate, seats: contest.seats, advance: contest.advance,
+  candidates: contest.candidates.filter((candidate) => !candidate.writeIn).map((candidate) => ({ name: candidate.name, votes: candidate.votes })),
+  sourceMarkedWinners: contest.sourceMarkedWinners, countStatus: contest.countStatus,
+});
 
 export function readStatePrimaryResults2026(root = process.cwd(), lock: SourceLock = readSourceLock(root)): StatePrimaryResults2026 {
   const { value } = readPinnedPackage<StatePrimaryResults2026>(lock, STATE_PRIMARY_RESULTS_2026.id, PACKAGE_DOMAIN, root);

@@ -64,7 +64,7 @@ export default async function Methodology() {
 
     <section className="record-section"><p className="eyebrow">HOUSE LAYERS V0.10 AND V0.11</p><h2>Finance refresh and open seats</h2>
       <p>House scores are built in layers. V0.10 replaces the incumbent&apos;s cash, receipts and disbursements with the FEC candidate summary snapshot and recalculates cash vulnerability. Where the snapshot has no principal-campaign row for an incumbent, the release figures stay.</p>
-      <p>V0.11 treats a seat as open when the FEC candidate master records the incumbent as a 2026 Senate candidate. The departing incumbent&apos;s components are left out, so they are not read as weakness:</p>
+      <p>V0.11 treats a seat as open when the FEC candidate master records the incumbent as a 2026 Senate candidate, unless the incumbent&apos;s own 2026 House primary nominated them for the seat they hold. The departing incumbent&apos;s components are left out, so they are not read as weakness:</p>
       <div className="method-grid"><article><h3>Democratic-held open seat</h3><code>structural baseline</code><p>Incumbent alignment and cash are omitted.</p></article><article><h3>Republican-held open seat</h3><code>competitiveness, local context and state contestation</code><p>Cash is omitted. The rest are renormalized and scaled by the coverage multiplier above.</p></article></div>
       <p>{openSeats.length} seats are open under this rule: {democraticOpenSeats} Democratic-held and {openSeats.length - democraticOpenSeats} Republican-held. The rule does not see retirements or runs for state office.</p>
     </section>
