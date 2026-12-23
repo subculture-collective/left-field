@@ -3,7 +3,7 @@ import Task13PlaywrightReporter from "./task13-playwright-reporter";
 import { assertTask13Environment, task13BrowserEnvironment, task13PlaywrightArgs } from "./test-e2e-task13";
 
 describe("Task13 E2E harness safety", () => {
-  const safe = { DATABASE_URL: "postgres://localhost/seats_task13_test", MAP_ARTIFACT_ROOT: "/tmp/task13/browser/task10-maps", E2E_MAP_PROFILE_PATH: "/seats/seat_0" };
+  const safe = { DATABASE_URL: "postgres://localhost/seats_task13_test", MAP_ARTIFACT_ROOT: "/tmp/task13/browser/task10-maps", E2E_MAP_PROFILE_PATH: "/maps/rel_task10_e2e_maps/geo_house_0" };
   it("requires a disposable database and a dedicated local fixture root", () => {
     expect(() => assertTask13Environment({ ...safe, DATABASE_URL: "postgres://localhost/seats" })).toThrow("ending in _test");
     expect(() => assertTask13Environment({ ...safe, DATABASE_URL: "postgres://localhost/seats_test_copy" })).toThrow("ending in _test");

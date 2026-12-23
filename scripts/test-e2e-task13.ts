@@ -46,7 +46,7 @@ export function assertTask13Environment(env: Readonly<Record<string, string | un
   if (!underTemporary && !testPath) throw new Error("MAP_ARTIFACT_ROOT must be under a local temp/test path");
   if (!/task13/i.test(mapRoot) || !/^task10(?:[-_][a-z0-9]+)*$/i.test(basename(mapRoot))) throw new Error("MAP_ARTIFACT_ROOT must be a dedicated Task10 directory inside a Task13 test root");
   const profilePath = env.E2E_MAP_PROFILE_PATH;
-  if (!profilePath || !/^\/seats\/[^/?#]+$/.test(profilePath)) throw new Error("E2E_MAP_PROFILE_PATH must name the seeded profile route");
+  if (!profilePath || !/^\/maps\/[^/?#]+\/[^/?#]+$/.test(profilePath)) throw new Error("E2E_MAP_PROFILE_PATH must name the seeded map route");
   return { databaseUrl, mapRoot, profilePath };
 }
 

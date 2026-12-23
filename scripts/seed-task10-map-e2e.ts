@@ -20,7 +20,7 @@ import { nationwideSkeleton } from "@/test/fixtures/nationwide-skeleton";
 
 const SOURCE_RELEASE = "rel_task10_e2e_source";
 const MAP_RELEASE = "rel_task10_e2e_maps";
-const PROFILE_PATH = "/seats/seat_0";
+const MAP_PATH = `/maps/${MAP_RELEASE}/geo_house_0`;
 
 export function assertTask10E2eSeedEnvironment(env: Readonly<Record<string, string | undefined>>): { databaseUrl: string; mapRoot: string } {
   const databaseUrl = env.DATABASE_URL;
@@ -116,11 +116,10 @@ async function main(): Promise<void> {
     const layer = await simplifyNationalTigerDistrictLayer(districtBytes, { expectedSourceSha256: manifest.geometryArtifacts[0]!.checksumSha256 });
     await finalizeCandidateMaps({ pool, store: new LocalMapArtifactStore(mapRoot), candidateReleaseId: MAP_RELEASE, sourceReleaseId: SOURCE_RELEASE, layer });
     await publishForBrowserOnly(pool);
-    // Fresh rows have no planner statistics: as the web role, /sources then takes 40 times longer and can pass
-    // the 15 s statement timeout on a busy machine.
+    // Fresh rows have no planner statistics, which makes the first reads slow enough to time out on a busy machine.
     await pool.query("ANALYZE");
     console.log("SYNTHETIC UI EVIDENCE ONLY — not production data or lifecycle proof.");
-    console.log(`Profile path: ${PROFILE_PATH}`);
+    console.log(`Map path: ${MAP_PATH}`);
     console.log(`Map release ID: ${MAP_RELEASE}`);
     console.log(`Map root: ${mapRoot}`);
   } finally { await pool.end(); }

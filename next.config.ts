@@ -9,6 +9,13 @@ const noStore = [{ key: "Cache-Control", value: "no-store" }];
 const nextConfig: NextConfig = {
   ...(process.env.CI === "true" ? { experimental: { cpus: 2 } } : {}),
   poweredByHeader: false,
+  // The seat records of August 2026 moved into the seat pages in December 2026.
+  async redirects() {
+    return [
+      { source: "/browse", destination: "/find", permanent: true },
+      { source: "/seats/:id", destination: "/priorities/:id", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

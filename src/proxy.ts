@@ -5,14 +5,13 @@ import { PostgresSeatResearchRepository } from "@/repositories/postgres";
 import { reportPageFailure, UNAVAILABLE_COPY } from "@/ui/page-failure";
 
 /**
- * Answers 503 for the pages that read the database when it cannot be read.
+ * Answers 503 for the Method page, the one page that reads the database, when it cannot be read.
  *
  * A page cannot do this itself: the App Router has no way to set a page's
  * status, and `loading.tsx` commits 200 before the read finishes. So the read
- * every one of these pages starts with, the published release, runs here first.
+ * the page starts with, the published release, runs here first.
  * Monitors, caches and search engines then see the outage. A read that fails
- * later in a page throws, which answers 500. The Priority Index and its briefs
- * need no database and are not in the matcher.
+ * later in the page throws, which answers 500. Every other page needs no database.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   // Without a database, development serves the in-memory release.
@@ -21,7 +20,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     await new PostgresSeatResearchRepository(getPool()).getActiveRelease();
     return NextResponse.next();
   } catch (error) {
-    reportPageFailure(request.nextUrl.pathname.replace(/^\/seats\/.+/, "/seats/[id]"), error);
+    reportPageFailure(request.nextUrl.pathname, error);
     return new NextResponse(unavailablePage, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "120" } });
   }
 }
@@ -29,10 +28,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 // A prefetch does not render the page, so it needs no check. Next reads this at build time: write every value out.
 export const config = {
   matcher: [
-    { source: "/browse", missing: [{ type: "header", key: "next-router-prefetch" }] },
     { source: "/methodology", missing: [{ type: "header", key: "next-router-prefetch" }] },
-    { source: "/seats/:id", missing: [{ type: "header", key: "next-router-prefetch" }] },
-    { source: "/sources", missing: [{ type: "header", key: "next-router-prefetch" }] },
   ],
 };
 
@@ -57,7 +53,7 @@ a { color: inherit; }
 <main id="content">
 <h1>${UNAVAILABLE_COPY.heading}</h1>
 <p>${UNAVAILABLE_COPY.body}</p>
-<p>The <a href="/">Priority Index</a> and its seat briefs still work.</p>
+<p>The <a href="/">Priority Index</a>, the seat pages and the tools still work.</p>
 </main>
 </body>
 </html>

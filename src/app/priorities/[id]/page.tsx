@@ -8,6 +8,7 @@ import { KeepSeat } from "@/components/keep-seat";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { PrivateLink } from "@/components/private-page";
 import { RegisteredLine } from "@/components/registered-line";
+import { ReportByEmail } from "@/components/report-error";
 import { SeatIntelligence } from "@/components/seat-intelligence";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { comingElectionYear, electionHeld, nextRegularElectionYear } from "@/lib/election-years";
@@ -199,14 +200,10 @@ export default async function PriorityBrief({ params }: Props) {
             Source cutoff {fmtDate(model.cutoffDate)} ·{" "}
             <Link href="/methodology">How the score is built</Link> ·{" "}
             <Link href="/sources">Source ledger</Link>
-            {(row.chamber === "house" || row.chamber === "senate") && (
-              <>
-                {" "}·{" "}
-                <Link prefetch={false} href={`/seats/${row.seatCycleId}`}>
-                  Factual seat record
-                </Link>
-              </>
-            )}
+          </p>
+          <p>
+            See something wrong? Write to <ReportByEmail seat={`${row.districtLabel} (${row.seatCycleId})`} /> and say
+            where you saw the right figure.
           </p>
         </section>
       </main>

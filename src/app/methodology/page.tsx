@@ -1,9 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { loadMethodologyPage } from "@/ui/server-data";
+import { loadPublishedRelease } from "@/ui/server-data";
 import { PageUnavailableError } from "@/ui/page-failure";
-import { Shell, fmtDate } from "@/components/presentational";
+import { Shell } from "@/components/presentational";
 import { MethodSeatFacts } from "@/components/method-seat-facts";
 import { housePriorityBriefsV11 } from "@/lib/house-priority-index";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
@@ -14,10 +14,10 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/methodology", "Method", "How the Priority Index score is built: routes, weights, formulas, missing-data rules, and limits.");
 
 export default async function Methodology() {
-  const [result, expansionStatus] = await Promise.all([loadMethodologyPage(), loadRapidExpansionStatus()]);
+  const [result, expansionStatus] = await Promise.all([loadPublishedRelease("/methodology"), loadRapidExpansionStatus()]);
   const outcomes = loadOutcomeLedger();
   if (!result.ok) throw new PageUnavailableError();
-  const { value: page } = result;
+  const { value: release } = result;
   const rows = housePriorityBriefsV11();
   const openSeats = rows.filter((row) => row.openSeatSignal !== null);
   const democraticOpenSeats = openSeats.filter((row) => row.incumbentParty === "Democratic").length;
@@ -29,9 +29,9 @@ export default async function Methodology() {
   const noDemocratFiledSentence = (count: number) => count === 0 ? "" : ` ${count} ranked Republican-held ${count === 1 ? "seat" : "seats"} on the 2026 ballot ${count === 1 ? "has" : "have"} no Democratic filer in the retained 2026 primaries, and ${count === 1 ? "its brief says" : "their briefs say"} so. A Democrat could still reach such a seat's general ballot by winning the primary as a write-in or through a nomination made after it. The flag applies only where the 2026 general is not retained yet.`;
   const swingLabel = (shift: number) => shift === 0 ? "None (the published score)" : `${Math.abs(shift)} points toward ${shift > 0 ? "Democrats" : "Republicans"}`;
 
-  return <Shell release={page.release}><main id="content" className="page method-page">
-    <p className="eyebrow">METHOD · INDEX MODEL {model.version} · FACTUAL RELEASE {page.release.label}</p><h1>How the Priority Index works</h1>
-    <p className="lede">The score is a comparative research index from 0–100. It helps order where investigation may be most useful; it is not a win probability, polling estimate, endorsement, or prediction. Source cutoff: {fmtDate(page.release.sourceCutoff)}.</p>
+  return <Shell><main id="content" className="page method-page">
+    <p className="eyebrow">METHOD · INDEX MODEL {model.version} · DATABASE RELEASE {release.label}</p><h1>How the Priority Index works</h1>
+    <p className="lede">The score is a comparative research index from 0–100. It helps order where investigation may be most useful; it is not a win probability, polling estimate, endorsement, or prediction.</p>
 
     <dl className="method-principles">
       <div><dt>Higher means</dt><dd>More structural or political reason to investigate the seat as an organizing opportunity.</dd></div>

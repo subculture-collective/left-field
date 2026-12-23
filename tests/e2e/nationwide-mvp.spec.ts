@@ -2,7 +2,6 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
-const profilePath = process.env.E2E_MAP_PROFILE_PATH;
 test.beforeEach(async ({ page }) => {
   installBrowserGuards(page);
 });
@@ -11,31 +10,24 @@ test.afterEach(async ({ page }, testInfo) => {
   await assertBrowserGuards(page, testInfo);
 });
 
-test.beforeEach(() => {
-  if (!profilePath) throw new Error("E2E_MAP_PROFILE_PATH is required for the mandatory Task13 gate");
-});
-
-test("browses the seeded nationwide record and public ledger routes", async ({ page }) => {
-  for (const [path, heading] of [["/", "Where the field bends."], ["/browse", "Browse the active record"], [profilePath!, "Synthetic 0"], ["/sources", "What we have, and what we do not."], ["/methodology", "How the Priority Index works"], ["/outcomes", "How the index did in 2026"], ["/about", "Who publishes this"]] as const) {
+test("opens the public pages", async ({ page }) => {
+  for (const [path, heading] of [["/", "Where the field bends."], ["/find", "Find a seat"], ["/sources", "What we have, and what we do not."], ["/methodology", "How the Priority Index works"], ["/outcomes", "How the index did in 2026"], ["/about", "Who publishes this"]] as const) {
     const response = await navigate(page, path);
     expect(response?.status(), path).toBeLessThan(500);
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
-    if (path === "/browse") await expect(page.getByRole("region", { name: /Scroll horizontally to view all columns/ }).first()).toBeVisible();
   }
 });
 
-test("shows empty, invalid, and missing-record states without server failures", async ({ page }) => {
-  await navigate(page, "/browse?stateCode=ZZ");
-  await expect(page.getByRole("heading", { name: "No records match these factual filters." })).toBeVisible();
-  await navigate(page, "/browse?stateCode=not-a-state");
-  await expect(page.getByRole("status")).toContainText("every record is shown");
-  await expect(page.locator(".browse-table caption")).toContainText("Showing 1–50 of");
-});
-
-test("answers 404 for unknown seats and briefs, with share images and security headers", async ({ page, request }) => {
-  for (const path of ["/seats/seat_missing", "/seats/nope", "/priorities/nope"]) expect((await request.get(path)).status(), path).toBe(404);
+test("sends the old seat records to the seat pages, answers 404 for unknown seats, and has share images and security headers", async ({ page, request }) => {
+  for (const path of ["/seats/seat_missing", "/priorities/nope"]) expect((await request.get(path)).status(), path).toBe(404);
+  for (const [from, to] of [["/browse?stateCode=AL", /\/find/], ["/seats/seat_house_ny_14_current", /\/priorities\/seat_house_ny_14_current$/]] as const) {
+    const moved = await request.get(from, { maxRedirects: 0 });
+    expect(moved.status(), from).toBe(308);
+    expect(moved.headers().location, from).toMatch(to);
+    expect((await request.get(from)).status(), from).toBe(200);
+  }
   await navigate(page, "/about");
-  for (const path of ["/", "/browse", "/priorities", "/map", "/about", "/methodology", "/sources", "/outcomes", profilePath!]) {
+  for (const path of ["/", "/priorities", "/map", "/about", "/methodology", "/sources", "/outcomes"]) {
     const response = await request.get(path);
     const headers = response.headers();
     expect(headers["content-security-policy"], path).toContain("frame-ancestors 'none'");
@@ -54,24 +46,6 @@ test("the footer leads to the research on offer and who can pay for it", async (
   await page.getByRole("link", { name: "The full rules" }).click();
   await expect(page).toHaveURL(/\/about#paid-research$/);
   await expect(page.getByRole("heading", { name: "Who can pay for research" })).toBeInViewport();
-});
-
-test("pages the browse table both ways and says which rows are shown", async ({ page }) => {
-  await navigate(page, "/browse?sort=district");
-  const caption = page.locator(".browse-table caption");
-  await expect(caption).toContainText(/^Showing 1–50 of \d+/);
-  const links = page.getByRole("navigation", { name: "Browse records" });
-  await expect(links.getByRole("link", { name: /Previous/ })).toHaveCount(0);
-  const firstRow = await page.locator(".browse-table tbody tr").first().innerText();
-  await links.getByRole("link", { name: /Next 50/ }).click();
-  await expect(caption).toContainText(/^Showing 51–100 of/);
-  await links.getByRole("link", { name: /Next 50/ }).click();
-  await expect(caption).toContainText(/^Showing 101–150 of/);
-  await links.getByRole("link", { name: /Previous 50/ }).click();
-  await expect(caption).toContainText(/^Showing 51–100 of/);
-  await links.getByRole("link", { name: /Previous 50/ }).click();
-  await expect(caption).toContainText(/^Showing 1–50 of/);
-  await expect(page.locator(".browse-table tbody tr").first()).toHaveText(firstRow, { useInnerText: true });
 });
 
 test("offers only coming elections and never calls 2026 the next one", async ({ page }) => {
@@ -153,28 +127,15 @@ test("keeps default address lookup disabled and exposes the correction entry poi
   await expect(page.getByRole("heading", { name: "Corrections are not enabled here" })).toBeVisible();
 });
 
-test("renders the seeded map and keyboard-accessible profile tables", async ({ page }) => {
-  await navigate(page, profilePath!);
-  const map = page.getByRole("region", { name: "District boundary" });
-  await expect(map.locator("svg")).toBeVisible();
-  await expect(map.locator("path")).toHaveAttribute("d", /^M/);
-  const tables = page.locator(".record-section .table-wrap");
-  expect(await tables.count()).toBeGreaterThan(0);
-  for (let index = 0; index < await tables.count(); index++) {
-    await expect(tables.nth(index)).toHaveAttribute("tabindex", "0");
-    await expect(tables.nth(index)).toHaveAttribute("aria-label", /Scroll horizontally to view all columns\.$/);
-  }
-});
-
 test("no page is wider than the screen", async ({ page }) => {
-  for (const path of ["/", "/browse", "/priorities", "/map", "/sources", "/methodology", "/about", "/outcomes", profilePath!]) {
+  for (const path of ["/", "/priorities", "/map", "/sources", "/methodology", "/about", "/outcomes"]) {
     await navigate(page, path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
   }
 });
 
 test("@a11y has no detectable WCAG A/AA violations across nationwide routes", async ({ page }) => {
-  for (const path of ["/", "/browse", "/map", "/map?state=NY&seat=NY-14", "/sources", "/methodology", "/about", "/lookup", profilePath!]) {
+  for (const path of ["/", "/map", "/map?state=NY&seat=NY-14", "/sources", "/methodology", "/about", "/lookup"]) {
     await navigate(page, path);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
     expect(results.violations, path).toEqual([]);

@@ -94,40 +94,7 @@ export function LeftFieldMark({ size = 28 }: { size?: number }) {
     </svg>
   );
 }
-export function ReleaseStrip({
-  release,
-}: {
-  release: {
-    label: string;
-    status: string;
-    sourceCutoff: string;
-    publishedAt: string | null;
-  };
-}) {
-  return (
-    <div className="release-strip">
-      <span>
-        <b>FACTUAL FEDERAL RECORD</b> · nationwide release scope
-      </span>
-      <span>
-        {release.label} · <Status>{release.status}</Status> · source cutoff{" "}
-        {fmtDate(release.sourceCutoff)}
-      </span>
-    </div>
-  );
-}
-export function Shell({
-  children,
-  release,
-}: {
-  children: ReactNode;
-  release?: {
-    label: string;
-    status: string;
-    sourceCutoff: string;
-    publishedAt: string | null;
-  };
-}) {
+export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#content">
@@ -162,7 +129,6 @@ export function Shell({
           </Link>
         </nav>
       </header>
-      {release && <ReleaseStrip release={release} />}
       {children}
       <footer>
         <span>
@@ -182,9 +148,6 @@ export function Shell({
           </Link>
           <Link prefetch={false} href="/sources">
             Source ledger
-          </Link>
-          <Link prefetch={false} href="/browse">
-            Browse records
           </Link>
           <Link prefetch={false} href="/outcomes">
             2026 outcomes

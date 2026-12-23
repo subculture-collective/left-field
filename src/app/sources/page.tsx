@@ -1,15 +1,12 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageUnavailableError } from "@/ui/page-failure";
-import { loadSourcesPage } from "@/ui/server-data";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
-import type { SourcesPageViewModel } from "@/ui/view-models";
+import { loadSourceFiles } from "@/lib/source-files";
 import {
   Shell,
   Status,
   fmtCount,
-  fmtDate,
   words,
 } from "@/components/presentational";
 import { housePriorityBriefsV11 } from "@/lib/house-priority-index";
@@ -23,20 +20,17 @@ import { readStateDistrictPresidential2024 } from "@/rapid-acquisition/state-dis
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/sources", "Source ledger", "Which inputs feed the Priority Index, how many seats each one covers, and the retained snapshots behind them.");
-type Coverage = SourcesPageViewModel["coverage"][number];
 
 let districtSummary: ReturnType<typeof readStateDistrictPresidential2024>["summary"] | undefined;
 
 export default async function Sources() {
-  const [result, rapidCoverage, localContextCoverage, expansionStatus] =
+  const [rapidCoverage, localContextCoverage, expansionStatus] =
     await Promise.all([
-      loadSourcesPage(),
       loadRapidHousePrimaryCoverage(),
       loadRapidLocalContextCoverage(),
       loadRapidExpansionStatus(),
     ]);
-  if (!result.ok) throw new PageUnavailableError();
-  const { value: page } = result;
+  const sourceFiles = loadSourceFiles();
   const indexRows = housePriorityBriefsV11();
   const outcomeLedger = loadOutcomeLedger();
   const districtVotes = (districtSummary ??= readStateDistrictPresidential2024().summary);
@@ -58,21 +52,15 @@ export default async function Sources() {
   const republicanSeats = indexRows.filter(
     (row) => row.incumbentParty === "Republican",
   ).length;
-  const groups = [...new Set(page.coverage.map((row) => row.domain))]
-    .sort()
-    .map((domain) => ({
-      domain,
-      rows: page.coverage.filter((row) => row.domain === domain),
-    }));
   return (
-    <Shell release={page.release}>
+    <Shell>
       <main id="content" className="page sources-page">
         <p className="eyebrow">SOURCE LEDGER</p>
         <h1>What we have, and what we do not.</h1>
         <p className="lede">
-          Start with the seven inputs that affect the public ranking. The broader
-          release ledger and exact retained snapshots remain available below for
-          audit.
+          Start with the seven inputs that affect the public ranking. Below them
+          are the facts the seat pages and tools use, and everyone who published a
+          file this site is built from.
         </p>
         <section
           className="source-scorecard"
@@ -98,9 +86,12 @@ export default async function Sources() {
             </p>
           </article>
           <article>
-            <span>Source cutoff</span>
-            <strong>{fmtDate(page.release.sourceCutoff)}</strong>
-            <p>Published release facts, not live feeds</p>
+            <span>Files from other publishers</span>
+            <strong>{fmtCount(sourceFiles.files)}</strong>
+            <p>
+              From {fmtCount(sourceFiles.publishers.length)} publishers, each with its
+              address, size and hash. <a href="#publishers">See them all</a>
+            </p>
           </article>
         </section>
         <section className="record-section">
@@ -198,24 +189,6 @@ export default async function Sources() {
               <b>a908273c32fe…</b> retained file
             </span>
           </div>
-        </section>
-        <section className="record-section">
-          <div className="section-heading-pair">
-            <div>
-              <p className="eyebrow">RELEASE COVERAGE</p>
-              <h2>Open a domain for exact scopes</h2>
-            </div>
-            <p>
-              These are factual-release coverage records, not score weights.
-              Counts inside different scopes should not be added together as if
-              they shared one denominator.
-            </p>
-          </div>
-          <section className="coverage-overview" aria-label="Coverage overview">
-            {groups.map(({ domain, rows }) => (
-              <CoverageGroup key={domain} domain={domain} rows={rows} />
-            ))}
-          </section>
         </section>
         <section className="record-section">
           <div className="section-heading-pair">
@@ -710,84 +683,42 @@ export default async function Sources() {
             />
           </div>
         </section>
-        <section className="record-section">
-          <p className="eyebrow">SOURCE INVENTORY</p>
-          <h2>Publishers and retained snapshots</h2>
-          <p className="muted">{page.snapshotScope}</p>
-          <div className="source-disclosures">
-            {page.sources.map(({ source, snapshots }) => (
-              <details className="ledger-disclosure" key={String(source.id)}>
-                <summary>
-                  <span>
-                    <strong>{source.name}</strong>
-                    <small>{source.id}</small>
-                  </span>
-                  <span>
-                    <Status>{source.authority}</Status>
-                    <b>
-                      {snapshots.length}{" "}
-                      {snapshots.length === 1 ? "snapshot" : "snapshots"}
-                    </b>
-                  </span>
-                </summary>
-                <div className="ledger-body">
-                  <p>
-                    <a href={source.homepageUrl}>Open publisher homepage ↗</a>
-                  </p>
-                  {snapshots.length === 0 ? (
-                    <p className="empty-copy">
-                      This source has no snapshots in the active release.
-                    </p>
-                  ) : (
-                    <div
-                      className="table-wrap"
-                      role="region"
-                      tabIndex={0}
-                      aria-label={`${source.name} snapshots`}
-                    >
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Snapshot</th>
-                            <th>Dates</th>
-                            <th>License / usage</th>
-                            <th>Checksum / parser</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {snapshots.map((snapshot) => (
-                            <tr key={String(snapshot.id)}>
-                              <td>
-                                <a href={snapshot.sourceUrl}>{snapshot.id}</a>
-                              </td>
-                              <td>
-                                Published: {fmtDate(snapshot.publishedAt)}
-                                <small>
-                                  Retrieved: {fmtDate(snapshot.retrievedAt)}
-                                </small>
-                              </td>
-                              <td>
-                                {snapshot.license}
-                                <small>
-                                  <Status>{snapshot.usageStatus}</Status>
-                                </small>
-                              </td>
-                              <td>
-                                <code>
-                                  {snapshot.checksumSha256.slice(0, 12)}…
-                                </code>
-                                <small>{snapshot.parserVersion}</small>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </div>
-              </details>
-            ))}
-          </div>
+        <section className="record-section" id="publishers">
+          <p className="eyebrow">EVERY FILE</p>
+          <h2>Who published what this site is built from</h2>
+          <p>
+            {fmtCount(sourceFiles.files)} files, {fmtSize(sourceFiles.bytes)} in all. The site keeps a copy of
+            {" "}{fmtCount(sourceFiles.files - sourceFiles.notKept)}. For the other {fmtCount(sourceFiles.notKept)} it keeps
+            the address, size and hash, because some hold candidates’ home addresses and others can only be read at their
+            source. Another {fmtCount(sourceFiles.derived)} files were made here from these.
+          </p>
+          <p>
+            <a href="https://github.com/subculture-collective/left-field/blob/main/data/source-lock.json">
+              The full list, with every address and hash
+            </a>
+          </p>
+          <details className="ledger-disclosure">
+            <summary>
+              <span><strong>{fmtCount(sourceFiles.publishers.length)} publishers</strong></span>
+              <span><b>Most files first</b></span>
+            </summary>
+            <div className="ledger-body">
+              <div className="table-wrap" role="region" tabIndex={0} aria-label="Publishers and how many of their files are used">
+                <table className="publisher-table">
+                  <thead><tr><th>Publisher</th><th>Files</th><th>Size</th></tr></thead>
+                  <tbody>
+                    {sourceFiles.publishers.map((publisher) => (
+                      <tr key={publisher.name}>
+                        <td><a href={publisher.url}>{publisher.name}</a></td>
+                        <td>{fmtCount(publisher.files)}</td>
+                        <td>{fmtSize(publisher.bytes)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </section>
       </main>
     </Shell>
@@ -817,132 +748,9 @@ function SourceInput({
   );
 }
 
-function CoverageGroup({
-  domain,
-  rows,
-}: {
-  domain: string;
-  rows: readonly Coverage[];
-}) {
-  const incomplete = rows.filter(
-    (row) => row.observedCount < row.expectedCount || row.status !== "complete",
-  ).length;
-  return (
-    <details className="coverage-group">
-      <summary>
-        <span>
-          <strong>{coverageTitle(domain)}</strong>
-          <small>{coverageDescription(domain)}</small>
-        </span>
-        <span>
-          <b>
-            {rows.length} {rows.length === 1 ? "scope" : "scopes"}
-          </b>
-          <small>
-            {incomplete
-              ? `${incomplete} need attention`
-              : "all listed scopes complete"}
-          </small>
-        </span>
-      </summary>
-      <div className="ledger-body">
-        <div
-          className="table-wrap"
-          role="region"
-          tabIndex={0}
-          aria-label={`${domain} coverage details`}
-        >
-          <table>
-            <thead>
-              <tr>
-                <th>Scope</th>
-                <th>Status</th>
-                <th>Observed / expected</th>
-                <th>Unavailable or incompatible</th>
-                <th>Evidence</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={`${row.domain}-${scopeKey(row.scope)}-${row.status}`}>
-                  <td>
-                    <strong>{scopeLabel(row.scope)}</strong>
-                    <small>
-                      {row.recordCount} ledger{" "}
-                      {row.recordCount === 1 ? "record" : "records"}
-                    </small>
-                  </td>
-                  <td>
-                    <Status>{row.status}</Status>
-                  </td>
-                  <td>
-                    {row.observedCount} / {row.expectedCount}
-                  </td>
-                  <td>
-                    {row.missingByReason.length
-                      ? row.missingByReason
-                          .map((item) => `${words(item.reason)}: ${item.count}`)
-                          .join("; ")
-                      : "None recorded"}
-                    <small>
-                      Quarantined {row.quarantinedCount} · incompatible{" "}
-                      {row.incompatibleCount}
-                    </small>
-                  </td>
-                  <td>
-                    {row.inputSnapshotCount} input{" "}
-                    {row.inputSnapshotCount === 1 ? "snapshot" : "snapshots"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </details>
-  );
-}
-
-const coverageTitle = (domain: string) =>
-  (
-    ({
-      acs: "District demographics",
-      election: "Election results",
-      finance: "Campaign finance",
-      geography: "District geography",
-      identity: "Member identity",
-      maps: "District maps",
-      member: "Member records",
-    }) as Record<string, string>
-  )[domain] ?? words(domain);
-const coverageDescription = (domain: string) =>
-  (
-    ({
-      acs: "Census estimates and margins of error",
-      election: "Cycle-by-cycle reported result coverage",
-      finance: "FEC and categorized funding records",
-      geography: "Seat-to-district geographic closure",
-      identity: "Current officeholder links",
-      maps: "Renderable district boundaries",
-      member: "Biographical and service facts",
-    }) as Record<string, string>
-  )[domain] ?? "Published release coverage";
-type CoverageScope = Coverage["scope"];
-function scopeLabel(scope: CoverageScope) {
-  if (scope.kind === "release") return "Release-wide";
-  if (scope.kind === "jurisdiction") return "Jurisdiction-wide";
-  if (scope.kind === "seat_cycle") return "Seat-cycle-wide";
-  if (scope.kind === "acs_indicator")
-    return `${scope.variable} · ${scope.surveyPeriod}`;
-  if (scope.kind === "election") return `${scope.electionYear} election`;
-  return `${words(scope.fundingKind)} funding`;
-}
-function scopeKey(scope: CoverageScope) {
-  return scope.kind === "acs_indicator"
-    ? `${scope.kind}:${scope.variable}:${scope.surveyPeriod}`
-    : scope.kind === "election"
-      ? `${scope.kind}:${scope.electionYear}`
-      : scope.kind === "funding"
-        ? `${scope.kind}:${scope.fundingKind}`
-        : scope.kind;
+/** 238 MB, 2.9 MB, 12 KB. */
+function fmtSize(bytes: number) {
+  if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(1)} GB`;
+  if (bytes >= 1e6) return `${(bytes / 1e6).toFixed(bytes >= 1e7 ? 0 : 1)} MB`;
+  return `${fmtCount(Math.max(1, Math.round(bytes / 1e3)))} KB`;
 }

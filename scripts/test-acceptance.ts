@@ -47,7 +47,7 @@ export function assertAcceptanceEnvironment(env: Readonly<Record<string, string 
   const underTemporary = fromTemporary.length > 0 && fromTemporary !== ".." && !fromTemporary.startsWith(`..${sep}`) && !isAbsolute(fromTemporary);
   if (!underTemporary || !/task13/i.test(mapRoot) || !/^task10(?:[-_][a-z0-9]+)*$/i.test(basename(mapRoot))) throw new Error("ACCEPTANCE_MAP_ARTIFACT_ROOT must be a dedicated Task13 Task10 root under the system temp directory");
   const profilePath = env.E2E_MAP_PROFILE_PATH;
-  if (!profilePath || !/^\/seats\/[^/?#]+$/.test(profilePath)) throw new Error("E2E_MAP_PROFILE_PATH must name the seeded profile route");
+  if (!profilePath || !/^\/maps\/[^/?#]+\/[^/?#]+$/.test(profilePath)) throw new Error("E2E_MAP_PROFILE_PATH must name the seeded map route");
   return { integrationDatabaseUrl: parsed[0]!.value, queryDatabaseUrl: parsed[2]!.value, e2eDatabaseUrl: parsed[3]!.value, webDatabaseUrl: parsed[4]!.value, mapRoot, profilePath };
 }
 
