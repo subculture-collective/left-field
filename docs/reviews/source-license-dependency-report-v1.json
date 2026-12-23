@@ -3,8 +3,8 @@
   "version": 1,
   "interpretation": "Recorded terms are evidence for review, not legal approval. Unknown terms remain unknown; derived licenses do not remove upstream terms. Published roots come from the byte-verified active release descriptor, not its empty parentIds.",
   "summary": {
-    "entries": 3617,
-    "unknownLicenses": 3200,
+    "entries": 3619,
+    "unknownLicenses": 3202,
     "unknownMedslLicenses": 103,
     "publishedOutputs": 4,
     "publishedOutputsWithUnknownTerms": 4,
@@ -1372,6 +1372,8 @@
     {"id":"nj-pl-2025-c20-petition-signatures-pdf-pdftotext-layout","url":"urn:dsa-seats:pdftotext_layout:nj-pl-2025-c20-petition-signatures-pdf","sha256":"8b8383a4ef04f528504d940ef1f2481a3917dbb014c009f8f126c21efad83957","byteSize":14606,"kind":"derived_extract","medsl":false},
     {"id":"nj-primary-post-canvass-certification-statute-20260805","url":"https://www.nj.gov/state/dos-statutes-elections-19-20-29.shtml","sha256":"1750d1b98e082d43f24f7c5378179d03e4c80d60fb3232f3be5042af836a6bae","byteSize":299631,"kind":"source","medsl":false},
     {"id":"nj-s4445-2026-html","url":"https://pub.njleg.state.nj.us/Bills/2026/S4500/4445_I1.HTM","sha256":"73439bbf58e1b8f0d14b4d1fd483d478fd645fc28857bc419707618d1f714243","byteSize":9269,"kind":"official_filing_rules","medsl":false},
+    {"id":"nlrb-union-elections","url":"https://www.nlrb.gov/reports/agency-performance/election-reports","sha256":"c0b92c8c7ba03c4f0aae95bd1f30049ee971a886f1cf01b04c227d19c006d2ff","byteSize":368104,"kind":"derived_extract","medsl":false},
+    {"id":"nlrb-union-elections-upstream-manifest","url":"urn:dsa-seats:nlrb-union-elections-upstream-manifest","sha256":"b20f8243a9394a225c51064ea30d6ca42d9156216e8c6ecaa1320076fa2c8059","byteSize":6854,"kind":"source_manifest","medsl":false},
     {"id":"nm-2022-election-results-archive","url":"https://www.sos.nm.gov/sos-archive/election-results-archive/2022-election-results/","sha256":"8b2198173eeeb6faf26586e68b37795e054c7b6cc20c18c07c87e14e7d510e50","byteSize":121679,"kind":"official_election_results_archive","medsl":false},
     {"id":"nm-2022-primary-county-results-csv","url":"https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=CTY&map=CTY&eid=2827","sha256":"b624b7021f74775fd1d098c2d4d0285695cd6bb77f51b5d309f2b07c07650f28","byteSize":41053,"kind":"source","medsl":false},
     {"id":"nm-2022-primary-federal-results-csv","url":"https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=FED&map=CTY&eid=2827","sha256":"84f5087d62a523f35905bf63c9de2c136e311ed1bdf54eec9ff70ffd297235c9","byteSize":1101,"kind":"official_federal_primary_results_export","medsl":false},
@@ -3311,7 +3313,7 @@
     {"id":"wy-statutes-title-22-pdf","url":"https://wyoleg.gov/statutes/compress/title22.pdf","sha256":"a7d73bc40f51c3f285d0de2477a441730c08662fc842c3fde720d4baa7eb48a9","byteSize":806795,"kind":"official_filing_rules","medsl":false},
     {"id":"wy-statutes-title-22-pdf-pdftotext-layout","url":"urn:dsa-seats:pdftotext_layout-without-addresses:wy-statutes-title-22-pdf","sha256":"c7d14822bc935626a7f67799a2156c1a4090da96a8d3b1cc4010e86a3e95dbcd","byteSize":3745,"kind":"derived_extract","medsl":false}
   ],
-  "sourceLockSha256": "9d6a468c2c52fd9595fd10664628eafa8cfb597c2880dc8e650d195952390df2",
+  "sourceLockSha256": "183d0a08cdbf60a0ecabf692eae88bbbab6a665d0506e3bedef59d28b9451c8f",
   "activeRelease": {
     "id": "priority-index-release-v1",
     "modelVersion": "v1.32",

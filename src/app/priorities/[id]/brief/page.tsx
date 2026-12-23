@@ -11,6 +11,7 @@ import { OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
+import { DistrictUnions } from "@/components/union-elections";
 import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
 import { districtCode } from "@/lib/district-areas";
@@ -158,6 +159,7 @@ export default async function SeatBriefPage({ params }: Props) {
 
           <section aria-labelledby="b-organizers">
             <h2 id="b-organizers"><span>8</span> Who organizes here</h2>
+            <DistrictUnions seat={seat} most={5} links={false} />
             {note("organizers")}
           </section>
 
@@ -171,6 +173,7 @@ export default async function SeatBriefPage({ params }: Props) {
               <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>
               <li>Counties, cities and shared voters: Census Bureau, 2020 census blocks and its block lists for the 2026 district lines.</li>
               {answers.length > 0 && <li>Ballot questions: the precincts’ own counts.</li>}
+              <li>Union elections: National Labor Relations Board election reports.</li>
               {record && <li>Bills: the official bill records on congress.gov.</li>}
               <li>Every file, its publisher and its hash: <Link href="/sources">{new URL("/sources", publicOrigin).host}/sources</Link>. How each figure is worked out: <Link href="/methodology">{new URL("/methodology", publicOrigin).host}/methodology</Link>.</li>
             </ul>

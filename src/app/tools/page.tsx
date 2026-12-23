@@ -13,6 +13,7 @@ const STEPS: readonly Readonly<{ href: string; title: string; what: ReactNode; g
   { href: "/states", title: "Read your state", what: "One page for each state: every office and who holds it, how contested its primaries are, when to file, how it voted on the issues and where its records are.", gives: ["The seats to look at first", "Who may get the voter list, and for what"] },
   { href: "/find", title: "Find a seat", what: "Start from your county, city or town, or search every seat in Congress, the governorships and the state legislatures by how the holder won, how the district voted and who lives there.", gives: ["Every seat your area votes for", "Holders who won a primary with under 60%", "Seats nobody contested", "Any list as a spreadsheet"] },
   { href: "/issues", title: "See what its voters decided", what: "Ballot questions on wages, housing, health care and abortion, counted in each district beside the vote for president.", gives: ["Issues that ran ahead of the party", "Republican seats where the left’s side won"] },
+  { href: "/unions", title: "Find who organizes there", what: "Union elections at private workplaces since October 2020, with the count at each. A union that just won one knows how to find people and turn them out.", gives: ["The unions winning in a district", "The largest workplaces that voted one in"] },
   { href: "/compare", title: "Choose between seats", what: "Put up to four seats side by side: how each was won, what it takes to win, how it voted on the issues, who lives there and when filing closes.", gives: ["Where the seats differ most", "A page you can send or print"] },
   { href: "/tools/campaign-math", title: "Count the votes", what: "Start from the seat’s own turnout and work out the votes to win, the conversations and hours to find them, and the money to raise.", gives: ["A plan you can print or send as a link", "What changes if turnout or support is off"], isPrivate: true },
   { href: "/tools/polling", title: "Ask the district", what: "Plan a poll one person can run, write the questions, weight the answers to the district’s Census figures and write the methods statement.", gives: ["A question checker for leading wording", "Themes and tone in open-ended answers", "Real votes to test the sample against"], isPrivate: true },
@@ -27,7 +28,7 @@ export default function Tools() {
         <header className="tool-hero">
           <p className="eyebrow">TOOLS</p>
           <h1>From a seat to a campaign</h1>
-          <p className="lede">Eight free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
+          <p className="lede">Nine free tools, in the order a campaign needs them. Each one works by itself, and each seat’s page opens them with that seat filled in.</p>
         </header>
         <ol className="tool-steps">
           {STEPS.map((step) => (

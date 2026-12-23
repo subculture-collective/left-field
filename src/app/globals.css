@@ -341,3 +341,11 @@ footer nav { gap:1.1rem; font-size:.72rem; }
 .margin-col em { font-style:normal; }@media (max-width:760px) { .margin-col em { display:none; } }
 .state-page .area-table a,.states-page .area-table a,.state-registered a,.state-links a { text-decoration-line:underline; text-decoration-color:var(--rule); }.state-page .seat-say+.table-wrap { max-width:48rem; margin-top:.9rem; }.state-registered { max-width:72rem; line-height:1.5; }
 .spaced-link { margin-top:.6rem; }.spaced-link a { display:inline-block; min-height:24px; }
+
+/* Union elections. */
+.union-winners { display:flex; flex-wrap:wrap; gap:.35rem 1.5rem; margin:.7rem 0 1.1rem; padding:0; list-style:none; }.union-winners li { font:400 .92rem Arial,sans-serif; }.union-winners strong { font:700 1.15rem Georgia,serif; font-variant-numeric:tabular-nums; }
+.union-table { min-width:46rem; }.union-table th:nth-child(2),.union-table td:nth-child(2) { text-align:left; white-space:normal; }.union-table tbody td:nth-child(2) { max-width:24rem; font-size:.92rem; line-height:1.35; }.union-table tbody th small { display:block; color:var(--muted); font:400 .82rem Arial,sans-serif; letter-spacing:0; text-transform:none; }
+.union-table tbody th small a { display:inline-block; min-height:24px; text-decoration-color:var(--rule); }
+.district-unions h4 { margin:1.2rem 0 .3rem; font:700 1rem Georgia,serif; }.district-unions>p { max-width:46rem; }
+.union-table td strong { font-size:inherit; }
+@media print { .union-table tbody th small { display:inline; margin-left:.5rem; font-size:8pt; }.union-winners { gap:.1rem 1rem; margin:.3rem 0; }.union-winners li,.union-winners strong { font-size:9.5pt; }.union-table { min-width:0; }.union-table tbody td:nth-child(2) { font-size:8.5pt; }.district-unions h4 { margin:.4rem 0 0; font-size:10pt; } }
