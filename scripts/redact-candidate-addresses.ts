@@ -1,5 +1,5 @@
 /**
- * Takes candidates' postal addresses out of the retained New Jersey lists.
+ * Takes candidates' addresses, phone numbers and emails out of the retained candidate lists.
  *
  * New Jersey's official candidate and result lists print each candidate's address, sometimes a home address, beside
  * the name. For each list this blanks the Address column of the retained `pdftotext -layout` extract (every other
@@ -8,16 +8,28 @@
  * from the state's public address and checked. `docs/reviews/new-jersey-candidate-address-redaction-v1.json` keeps
  * what each extract was before.
  *
- * Safe to run twice: a clean extract and a dropped PDF are left as they are. `--check` changes nothing and fails when
- * an extract is not clean, a lock entry is out of step, or a PDF is still in the tree. Output has counts and file
- * names only, never a line of the lists.
+ * The lists in CONTACT_LISTS (North Carolina, South Dakota, Florida, Oklahoma, Delaware, Kentucky, Connecticut) get the
+ * same treatment through the filters in `src/rapid-acquisition/candidate-contacts.ts`, each of which keeps the file's own
+ * format. A list that is not a PDF is kept only as a filtered copy under the without-addresses id and path
+ * (`parsedSourceId`, `parsedSourcePath`); its original becomes a `nonretained` entry and leaves the tree.
+ * `docs/reviews/candidate-contact-redaction-v1.json` keeps the sizes and hashes before and after, and how many records
+ * and values each list had.
+ *
+ * Safe to run twice: a clean file and a dropped original are left as they are. `--check` changes nothing and fails when
+ * a list is not clean (an address, phone or email is back), a lock entry is out of step, or an original is still in the
+ * tree. Output has counts and file names only, never a line of the lists.
  *
  *   npx tsx scripts/redact-candidate-addresses.ts [--check]
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, decodeText, emailLeaks, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, phoneLeaks, SOUTH_DAKOTA_LIST, type ContactFilter, type ContactLeak } from "@/rapid-acquisition/candidate-contacts";
 import { addressLeaks, withoutAddresses } from "@/rapid-acquisition/new-jersey-addresses";
+import { STATE_GENERAL_ADAPTERS } from "@/rapid-acquisition/state-general";
+import { parsedSourceId, parsedSourcePath, type StateGeneralSource } from "@/rapid-acquisition/state-legislative-general-results";
+import { STATE_PRIMARY_ADAPTERS } from "@/rapid-acquisition/state-primary";
+import { withoutAddressesUrl } from "./rapid/state-returns";
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock, type SourceLockEntry } from "@/rapid-acquisition/intake/source-lock";
 
 /** Each list: its PDF's lock id and its layout extract's. */
@@ -126,10 +138,134 @@ export function redactCandidateAddresses(root: string, checkOnly: boolean, log: 
   return { problems };
 }
 
+// --- The other lists --------------------------------------------------------------------------------------------------
+
+/** What a list's filter is checked with, beyond its own rules: emails (and phone numbers) are looked for anywhere in the file. */
+export const CONTACT_LISTS: readonly { readonly id: string; readonly filter: ContactFilter; readonly anywhere: readonly ("email" | "phone")[] }[] = [
+  { id: "nc-2026-primary-candidate-listing-csv", filter: NORTH_CAROLINA_LISTING, anywhere: ["email", "phone"] },
+  { id: "sd-2026-primary-candidate-list-csv", filter: SOUTH_DAKOTA_LIST, anywhere: ["email", "phone"] },
+  { id: "fl-2026-general-candidate-list-txt", filter: FLORIDA_LIST, anywhere: ["email", "phone"] },
+  // The book also prints the State Election Board's own address and phone number, which stay.
+  { id: "ok-2026-candidate-list-book-pdf", filter: OKLAHOMA_BOOK, anywhere: ["email"] },
+  { id: "de-2026-general-filed-candidates-html", filter: DELAWARE_CANDIDATES, anywhere: ["email", "phone"] },
+  { id: "ky-2026-primary-us-house-candidate-filings-html", filter: KENTUCKY_FILINGS, anywhere: ["email", "phone"] },
+  { id: "ky-2026-primary-state-senate-candidate-filings-html", filter: KENTUCKY_FILINGS, anywhere: ["email", "phone"] },
+  { id: "ky-2026-primary-state-house-candidate-filings-html", filter: KENTUCKY_FILINGS, anywhere: ["email", "phone"] },
+  { id: "ct-2026-general-ballot-candidates-json", filter: CONNECTICUT_LOOKUP, anywhere: ["email", "phone"] },
+  { id: "ct-2026-general-ems-lookup-json", filter: CONNECTICUT_LOOKUP, anywhere: ["email", "phone"] },
+];
+
+/** Every source an adapter declares with a `withoutAddresses` filter, here or in New Jersey's list. */
+export function filteredSources(): readonly StateGeneralSource[] {
+  return [...STATE_PRIMARY_ADAPTERS, ...STATE_GENERAL_ADAPTERS].flatMap((adapter) => adapter.sources).filter((source) => source.withoutAddresses);
+}
+
+export const CONTACT_RECORD_PATH = "docs/reviews/candidate-contact-redaction-v1.json";
+
+type ContactRecordEntry = {
+  readonly sourceId: string; readonly sourceUrl: string; readonly sourceKind: "pdf" | "file";
+  /** The list as the publisher serves it: still pinned in the lock by size and hash, no longer in the tree. */
+  readonly sourceByteSize: number; readonly sourceSha256: string;
+  readonly copyId: string; readonly copyPath: string; readonly copyByteSize: number; readonly copySha256: string;
+  /** The text that was in the tree before the filter ran: the PDF's `pdftotext -layout` extract, or the list itself. */
+  readonly before: { readonly byteSize: number; readonly sha256: string } | null;
+  /** What the filter took out: the records that held a value, and the values by kind. */
+  readonly removed: { readonly records: number; readonly values: Readonly<Record<string, number>> };
+};
+type ContactRecord = { readonly schema: "candidate-contact-redaction-v1"; readonly note: string; readonly lists: readonly ContactRecordEntry[] };
+
+export function readContactRecord(root: string): ContactRecord | null {
+  const path = join(root, CONTACT_RECORD_PATH);
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) as ContactRecord : null;
+}
+
+function tally(leaks: readonly ContactLeak[]): { records: number; values: Record<string, number> } {
+  const values: Record<string, number> = {};
+  for (const leak of leaks) values[leak.rule] = (values[leak.rule] ?? 0) + 1;
+  return { records: new Set(leaks.map((leak) => leak.line)).size, values: Object.fromEntries(Object.entries(values).sort(([left], [right]) => left.localeCompare(right))) };
+}
+
+/** Every value still in the text: the filter's own rules, then emails (and phones) anywhere in the file. */
+function allLeaks(list: (typeof CONTACT_LISTS)[number], text: string): ContactLeak[] {
+  return [...list.filter.leaks(text), ...(list.anywhere.includes("email") ? emailLeaks(text) : []), ...(list.anywhere.includes("phone") ? phoneLeaks(text) : [])];
+}
+
+export function redactCandidateContacts(root: string, checkOnly: boolean, log: (line: string) => void = () => {}): { problems: string[] } {
+  let lock = readSourceLock(root);
+  const problems: string[] = [];
+  const before = readContactRecord(root);
+  const sources = filteredSources();
+  for (const source of sources) {
+    const njList = NEW_JERSEY_ADDRESS_LISTS.some((list) => list.pdf === source.id);
+    if (!njList && !CONTACT_LISTS.some((list) => list.id === source.id)) problems.push(`${source.id}: declares withoutAddresses but no list here checks it`);
+  }
+  // First read and clean every list; nothing is written unless all of them come out free of values.
+  const plans = CONTACT_LISTS.map((list) => {
+    const source = sources.find((candidate) => candidate.id === list.id) ?? fail(`REDACT_SOURCE_NOT_FILTERED:${list.id}`);
+    const isPdf = source.pdfLayoutExtract === true, copyId = parsedSourceId(source), copyPath = parsedSourcePath(source);
+    const sourceEntry = need(lock, source.id), copyEntry = findSourceLockEntry(lock, copyId);
+    // Where the text is now: a PDF's extract always sits at the copy path; another list is its own file until it is dropped.
+    const sourceStillKept = sourceEntry.retainedStatus === "retained";
+    const currentPath = isPdf || !sourceStillKept ? copyPath : sourceEntry.retainedPath ?? fail(`REDACT_PATH_MISSING:${source.id}`);
+    if (!existsSync(join(root, currentPath))) { problems.push(`${source.id}: ${currentPath} is missing`); return null; }
+    const original = readFileSync(join(root, currentPath));
+    const { text, encoding } = decodeText(original), blanked = list.filter.blank(text), bytes = Buffer.from(blanked, encoding);
+    const leaks = allLeaks(list, blanked);
+    if (leaks.length > 0) problems.push(`${source.id}: ${leaks.length} values are still in the copy (${Object.entries(tally(leaks).values).map(([rule, count]) => `${rule} ${count}`).join(", ")})`);
+    return { source, isPdf, copyId, copyPath, sourceEntry, copyEntry, sourceStillKept, original, bytes, changed: blanked !== text, removed: tally(list.filter.leaks(text)) };
+  });
+  if (problems.length > 0 || plans.some((plan) => plan === null)) return { problems };
+  const entries: ContactRecordEntry[] = [];
+  for (const plan of plans) {
+    const { source, isPdf, copyId, copyPath, sourceEntry, copyEntry, sourceStillKept, original, bytes, changed, removed } = plan!;
+    const kept = before?.lists.find((entry) => entry.sourceId === source.id);
+    const url = withoutAddressesUrl(source);
+    const lockCurrent = copyEntry !== undefined && copyEntry.sha256 === sha(bytes) && copyEntry.byteSize === bytes.length && copyEntry.url === url && copyEntry.retainedStatus === "retained" && copyEntry.retainedPath === copyPath && copyEntry.parentIds.join() === source.id;
+    if (checkOnly) {
+      if (changed) problems.push(`${source.id}: the copy still holds values the filter takes out`);
+      if (!lockCurrent) problems.push(`${source.id}: the lock does not pin the copy as it is`);
+      if (sourceStillKept || existsSync(join(root, source.path))) problems.push(`${source.id}: the ${isPdf ? "PDF" : "original"} is still kept`);
+    } else {
+      if (changed && !isPdf && (original.length !== sourceEntry.byteSize || sha(original) !== sourceEntry.sha256)) fail(`REDACT_BYTES_MISMATCH:${source.id}`);
+      if (changed && isPdf && copyEntry && (original.length !== copyEntry.byteSize || sha(original) !== copyEntry.sha256)) fail(`REDACT_BYTES_MISMATCH:${copyId}`);
+      if (changed || !existsSync(join(root, copyPath))) { mkdirSync(dirname(join(root, copyPath)), { recursive: true }); writeFileSync(join(root, copyPath), bytes); log(`${copyId}: ${removed.records} records, ${Object.values(removed.values).reduce((sum, count) => sum + count, 0)} values blanked`); }
+      if (!lockCurrent) lock = upsertSourceLockEntry(lock, derivedArtifactEntry({ id: copyId, url, retainedPath: copyPath, bytes, kind: "derived_extract", parentIds: [source.id] }));
+      if (sourceStillKept) {
+        const path = sourceEntry.retainedPath ?? fail(`REDACT_PATH_MISSING:${source.id}`);
+        const kept = readFileSync(join(root, path));
+        if (kept.length !== sourceEntry.byteSize || sha(kept) !== sourceEntry.sha256) fail(`REDACT_BYTES_MISMATCH:${source.id}`);
+        lock = upsertSourceLockEntry(lock, { ...sourceEntry, retainedPath: null, retainedStatus: "nonretained" });
+        if (path !== copyPath) rmSync(join(root, path));
+        log(`${source.id}: pinned by URL, size and hash, ${isPdf ? "PDF" : "file"} removed from the tree`);
+      }
+    }
+    const lockedSource = need(lock, source.id);
+    entries.push({
+      sourceId: source.id, sourceUrl: lockedSource.url.replace(/#post:[\s\S]*$/, ""), sourceKind: isPdf ? "pdf" : "file",
+      sourceByteSize: lockedSource.byteSize, sourceSha256: lockedSource.sha256,
+      copyId, copyPath, copyByteSize: bytes.length, copySha256: sha(bytes),
+      // What the text was: measured now when this run filters it, otherwise carried from the record made when it was.
+      before: changed ? { byteSize: original.length, sha256: sha(original) } : kept?.before ?? null,
+      removed: changed ? removed : kept?.removed ?? { records: 0, values: {} },
+    });
+  }
+  if (!checkOnly && problems.length === 0) {
+    writeSourceLock(lock, root);
+    const record: ContactRecord = {
+      schema: "candidate-contact-redaction-v1",
+      note: "These official candidate lists print each candidate's address, phone number or email. The repository keeps each list only as a copy with those values blanked and the format left as it was; the original is pinned in the source lock by URL, size and SHA-256, so the publisher's file can be fetched again and compared. `before` is the text that was in the tree before the filter ran, which is what the lock pinned until then. `removed` counts the records that held a value and the values by kind.",
+      lists: entries,
+    };
+    writeFileSync(join(root, CONTACT_RECORD_PATH), `${JSON.stringify(record, null, 2)}\n`);
+  }
+  return { problems };
+}
+
 if (require.main === module) {
   const checkOnly = process.argv.includes("--check");
-  const { problems } = redactCandidateAddresses(process.cwd(), checkOnly, (line) => process.stdout.write(`${line}\n`));
+  const log = (line: string) => process.stdout.write(`${line}\n`);
+  const problems = [...redactCandidateAddresses(process.cwd(), checkOnly, log).problems, ...redactCandidateContacts(process.cwd(), checkOnly, log).problems];
   for (const problem of problems) process.stderr.write(`${problem}\n`);
   if (problems.length > 0) process.exitCode = 1;
-  else process.stdout.write(checkOnly ? "New Jersey candidate lists are free of addresses.\n" : "Done.\n");
+  else process.stdout.write(checkOnly ? "Candidate lists are free of addresses, phone numbers and emails.\n" : "Done.\n");
 }

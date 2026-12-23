@@ -18,8 +18,7 @@ import { buildPrimaryEvidenceIndex, primaryEvidenceForSeat, statePrimaryEntries 
 import { holderNames } from "@/rapid-acquisition/seat-outcome-ledger";
 import { resolveOutcome } from "@/rapid-acquisition/seat-outcome-resolver";
 import { STATE_PRIMARY_ADAPTERS } from "@/rapid-acquisition/state-primary";
-import { parsedSourceId } from "@/rapid-acquisition/state-legislative-general-results";
-import { pdfLayoutExtractPath, transcriptionPath } from "@/rapid-acquisition/state-legislative-general-results";
+import { parsedSourcePath } from "@/rapid-acquisition/state-legislative-general-results";
 import { normalizePrimaryContest, PRIMARY_OFFICES, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
 
 const args = process.argv.slice(2);
@@ -30,7 +29,7 @@ const root = process.cwd();
 const out = (line: string) => process.stdout.write(`${line}\n`);
 
 const adapter = STATE_PRIMARY_ADAPTERS.find((candidate) => candidate.stateCode === state) ?? (() => { throw new Error(`CHECK_STATE_PRIMARY_NO_ADAPTER:${state}`); })();
-const pathOf = (source: (typeof adapter.sources)[number]): string => parsedSourceId(source) === source.id ? source.path : source.pdfLayoutExtract ? pdfLayoutExtractPath(source.path) : transcriptionPath(source.path);
+const pathOf = parsedSourcePath;
 const read = (source: (typeof adapter.sources)[number]): Buffer => readFileSync(join(root, pathOf(source)));
 
 const contests: StatePrimaryContest[] = [];

@@ -4,7 +4,7 @@ import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidenc
 import { STATE_PRIMARY_ADAPTERS } from "./state-primary";
 import type { ContestEvidence } from "./seat-outcome-evidence";
 import { districtKey } from "./state-legislative-roster";
-import { parsedSourceId, pdfLayoutExtractId, transcriptionId, type StateGeneralSource } from "./state-legislative-general-results";
+import { parsedParentIds, parsedSourceId, type StateGeneralSource } from "./state-legislative-general-results";
 
 /**
  * Official 2026 primary returns, one state at a time, for every office the
@@ -127,7 +127,7 @@ export const STATE_PRIMARY_RESULTS_2026 = {
   id: "state-primary-results-2026-v1",
   path: "data/metadata/state-primary-results-2026-v1.json",
   url: "urn:dsa-seats:state-primary-results-2026:v1",
-  parentIds: (): string[] => STATE_PRIMARY_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap((source) => source.pdfLayoutExtract ? [source.id, pdfLayoutExtractId(source.id)] : source.transcription ? [source.id, transcriptionId(source.id)] : [source.id])),
+  parentIds: (): string[] => STATE_PRIMARY_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap(parsedParentIds)),
 } as const;
 
 const PACKAGE_DOMAIN = "dsa-seats:state-primary-results-2026-package:v1";

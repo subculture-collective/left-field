@@ -1,3 +1,4 @@
+import { FLORIDA_LIST } from "../candidate-contacts";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
 
@@ -20,7 +21,7 @@ import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../s
 const RESULTS_ID = "fl-2026-primary-results-extract-txt", LIST_ID = "fl-2026-general-candidate-list-txt";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: RESULTS_ID, url: "https://results.elections.myflorida.com/ResultsExtract.Asp", postBody: "ElectionDate=8/18/2026&OfficialResults=Y&PartyRaces=Y&DataMode=&FormsButton2=Download", path: "data/source/rapid/state-primary/fl/2026-primary-results-extract.txt", cycleYear: 2026, electionDate: "2026-08-18", note: "Official results extract of the August 18, 2026 primary, every party race." },
-  { id: LIST_ID, url: "https://dos.elections.myflorida.com/candidates/extractCanList.asp", postBody: "elecID=20261103-GEN&office=All&status=All&cantype=STA&FormSubmit=Download+Candidate+List", path: "data/source/rapid/state-primary/fl/2026-general-candidate-list.txt", cycleYear: 2026, electionDate: "2026-08-18", note: "Division of Elections state candidate list for the 2026 election, every status, retained November 4, 2026; names the nominees who had no primary." },
+  { id: LIST_ID, withoutAddresses: FLORIDA_LIST.blank, url: "https://dos.elections.myflorida.com/candidates/extractCanList.asp", postBody: "elecID=20261103-GEN&office=All&status=All&cantype=STA&FormSubmit=Download+Candidate+List", path: "data/source/rapid/state-primary/fl/2026-general-candidate-list.txt", cycleYear: 2026, electionDate: "2026-08-18", note: "Division of Elections state candidate list for the 2026 election, every status, retained November 4, 2026; names the nominees who had no primary." },
 ];
 
 const OFFICES: Readonly<Record<string, PrimaryOffice>> = { USS: "us_senate", USR: "us_house", GOV: "governor", STS: "state_upper", STR: "state_lower" };

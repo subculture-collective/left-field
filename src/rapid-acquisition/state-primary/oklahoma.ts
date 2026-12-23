@@ -1,3 +1,4 @@
+import { OKLAHOMA_BOOK } from "../candidate-contacts";
 import { parseCsv } from "../state-legislative-roster";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
@@ -20,7 +21,7 @@ const BOOK_ID = "ok-2026-candidate-list-book-pdf";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "ok-2026-primary-state-results-csv", url: "https://results.okelections.gov/OKER/?elecDate=20260616#export-race-level-csv", path: "data/source/rapid/state-primary/ok/2026-primary-state-results.csv", cycleYear: 2026, electionDate: "2026-06-16", note: "Official results site export, race level; contested primaries only." },
   { id: "ok-2026-primary-runoff-state-results-csv", url: "https://results.okelections.gov/OKER/?elecDate=20260825#export-race-level-csv", path: "data/source/rapid/state-primary/ok/2026-primary-runoff-state-results.csv", cycleYear: 2026, electionDate: "2026-08-25", note: "Official results site export, race level, runoff primary." },
-  { id: BOOK_ID, url: "https://oklahoma.gov/content/dam/ok/en/elections/candidate-filing-archives/2026-candidate-filing-archives/2026-candidate-list-book.pdf", path: "data/source/rapid/state-primary/ok/2026-candidate-list-book.pdf", cycleYear: 2026, electionDate: "2026-06-16", note: "Candidate list book, filings April 1-3, 2026; read for parties with a single filer, whose primary is not on the ballot.", pdfLayoutExtract: true },
+  { id: BOOK_ID, withoutAddresses: OKLAHOMA_BOOK.blank, url: "https://oklahoma.gov/content/dam/ok/en/elections/candidate-filing-archives/2026-candidate-filing-archives/2026-candidate-list-book.pdf", path: "data/source/rapid/state-primary/ok/2026-candidate-list-book.pdf", cycleYear: 2026, electionDate: "2026-06-16", note: "Candidate list book, filings April 1-3, 2026; read for parties with a single filer, whose primary is not on the ballot.", pdfLayoutExtract: true },
 ];
 
 const fail = (code: string): never => { throw new Error(`OKLAHOMA_PRIMARY_${code}`); };
@@ -60,7 +61,7 @@ function parseReturns(bytes: Buffer, source: StateGeneralSource): RawPrimaryCont
   return [...contests.values()];
 }
 
-/** Candidate list book, pdftotext layout: office heading, "DISTRICT n - counties", party line, "00123 NAME   City, OK". */
+/** Candidate list book, pdftotext layout: office heading, "DISTRICT n - counties", party line, "00123 NAME". The book also prints each filer's city ("00123 NAME   City, OK"); the retained copy has it taken off. */
 type Filers = { base: NonNullable<ReturnType<typeof officeOf>>; party: string; names: string[] };
 const DISTRICTED = /^(UNITED STATES REPRESENTATIVE|STATE SENATOR|STATE REPRESENTATIVE)$/;
 
@@ -79,7 +80,8 @@ function bookFilers(text: string): Map<string, Filers> {
     if (partyLine) { party = partyLine[1] === "Democrat" ? "Democratic" : partyLine[1]!; last = null; continue; }
     // Ballot names are upper case and may hold runs of spaces ("JADAN   A. TERRAZAS"); the city that follows, at
     // times after a single space ("BARRY DWAINE CHRISTIAN Sayre"), is title case, every word with a lower-case letter.
-    const filer = line.match(/^\d{5}\s+(\S.*?)\s+(?:[A-Z][a-z]+(?:[A-Z][a-z]+)*\.? )*[A-Z][a-z]+(?:[A-Z][a-z]+)*, OK\s*$/);
+    // The retained copy has the city taken off (the book prints no street address, only that), so it may be missing.
+    const filer = line.match(/^\d{5}\s+(\S.*?)(?:\s+(?:[A-Z][a-z]+(?:[A-Z][a-z]+)*\.? )*[A-Z][a-z]+(?:[A-Z][a-z]+)*, OK)?\s*$/);
     if (filer && office && party) {
       const key = contestKey(office.office, office.district, office.special, party);
       const entry = filers.get(key) ?? { base: office, party, names: [] };

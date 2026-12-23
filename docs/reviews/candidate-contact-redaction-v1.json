@@ -1,0 +1,225 @@
+{
+  "schema": "candidate-contact-redaction-v1",
+  "note": "These official candidate lists print each candidate's address, phone number or email. The repository keeps each list only as a copy with those values blanked and the format left as it was; the original is pinned in the source lock by URL, size and SHA-256, so the publisher's file can be fetched again and compared. `before` is the text that was in the tree before the filter ran, which is what the lock pinned until then. `removed` counts the records that held a value and the values by kind.",
+  "lists": [
+    {
+      "sourceId": "nc-2026-primary-candidate-listing-csv",
+      "sourceUrl": "https://s3.amazonaws.com/dl.ncsbe.gov/Elections/2026/Candidate%20Filing/Candidate_Listing_2026.csv",
+      "sourceKind": "file",
+      "sourceByteSize": 2079875,
+      "sourceSha256": "2f1c1b932dff920bc690c3e5fc1813ff4389cb5a28ef0b99d4bb06c9fef09cbe",
+      "copyId": "nc-2026-primary-candidate-listing-csv-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/nc/2026-candidate-listing-without-addresses.csv",
+      "copyByteSize": 1559406,
+      "copySha256": "6131b35d52f384a1cedec23fdc99c28f12e96e618437f86594fd192bcdc3192e",
+      "before": {
+        "byteSize": 2079875,
+        "sha256": "2f1c1b932dff920bc690c3e5fc1813ff4389cb5a28ef0b99d4bb06c9fef09cbe"
+      },
+      "removed": {
+        "records": 8284,
+        "values": {
+          "address": 33114,
+          "email": 7084,
+          "phone": 9524
+        }
+      }
+    },
+    {
+      "sourceId": "sd-2026-primary-candidate-list-csv",
+      "sourceUrl": "https://vip.sdsos.gov/candidatelist.aspx?eid=773",
+      "sourceKind": "file",
+      "sourceByteSize": 296773,
+      "sourceSha256": "ed079c6205d294037c60a3f2734284f1f859df3f6109f21fa0556dc4fbc96155",
+      "copyId": "sd-2026-primary-candidate-list-csv-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/sd/2026-primary-candidate-list-without-addresses.csv",
+      "copyByteSize": 218078,
+      "copySha256": "ea7b7726885953808244ce9a244b510ca3961ae236036cdc5e0fbfd15573e72d",
+      "before": {
+        "byteSize": 296773,
+        "sha256": "ed079c6205d294037c60a3f2734284f1f859df3f6109f21fa0556dc4fbc96155"
+      },
+      "removed": {
+        "records": 2232,
+        "values": {
+          "address": 2232
+        }
+      }
+    },
+    {
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "sourceUrl": "https://dos.elections.myflorida.com/candidates/extractCanList.asp",
+      "sourceKind": "file",
+      "sourceByteSize": 235475,
+      "sourceSha256": "8a14f7c787bae1e913e69161b60ea790adef9adcaa5bfbebb338f2985ed0d123",
+      "copyId": "fl-2026-general-candidate-list-txt-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/fl/2026-general-candidate-list-without-addresses.txt",
+      "copyByteSize": 170135,
+      "copySha256": "1eba43b3dc8b82557fb82ded7496a61842f32b2ee7184348cdee60d880298ee4",
+      "before": {
+        "byteSize": 235475,
+        "sha256": "8a14f7c787bae1e913e69161b60ea790adef9adcaa5bfbebb338f2985ed0d123"
+      },
+      "removed": {
+        "records": 1095,
+        "values": {
+          "address": 4359,
+          "email": 616,
+          "phone": 802
+        }
+      }
+    },
+    {
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/elections/candidate-filing-archives/2026-candidate-filing-archives/2026-candidate-list-book.pdf",
+      "sourceKind": "pdf",
+      "sourceByteSize": 4297847,
+      "sourceSha256": "c5e56857e341527dba9535d13be7c109ccadebe575f5f71f2000d3467c8ff5fe",
+      "copyId": "ok-2026-candidate-list-book-pdf-pdftotext-layout",
+      "copyPath": "data/source/rapid/state-primary/ok/2026-candidate-list-book-layout.txt",
+      "copyByteSize": 30447,
+      "copySha256": "a34b2bb6de7b305684b97ec2baecea1a66ad25046eb04cd52cd32dc166928917",
+      "before": {
+        "byteSize": 44001,
+        "sha256": "bd84fb1d90aa6bf649218e32ec801427eb0316747a2df55fb5b1027a634ebdbf"
+      },
+      "removed": {
+        "records": 611,
+        "values": {
+          "city": 611
+        }
+      }
+    },
+    {
+      "sourceId": "de-2026-general-filed-candidates-html",
+      "sourceUrl": "https://elections.delaware.gov/candidates/candidatelist/genl_fcddt_2026.html",
+      "sourceKind": "file",
+      "sourceByteSize": 139561,
+      "sourceSha256": "56d146bdeff72e0203dcbd0431c133533416833e1070ee074928350d89ab0924",
+      "copyId": "de-2026-general-filed-candidates-html-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/de/2026-general-filed-candidates-without-addresses.html",
+      "copyByteSize": 119565,
+      "copySha256": "239c8e91c8f5dbd124640a744b51a4c8edc18d56f6d544372714f5a38baec2df",
+      "before": {
+        "byteSize": 139561,
+        "sha256": "56d146bdeff72e0203dcbd0431c133533416833e1070ee074928350d89ab0924"
+      },
+      "removed": {
+        "records": 320,
+        "values": {
+          "address": 136,
+          "email": 111,
+          "phone": 73
+        }
+      }
+    },
+    {
+      "sourceId": "ky-2026-primary-us-house-candidate-filings-html",
+      "sourceUrl": "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=4",
+      "sourceKind": "file",
+      "sourceByteSize": 47939,
+      "sourceSha256": "6e7f2e6781192d3f716119005b3915ef7273cea856410229601ca8fe41373f51",
+      "copyId": "ky-2026-primary-us-house-candidate-filings-html-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/ky/2026-general-us-house-candidate-filings-without-addresses.html",
+      "copyByteSize": 44801,
+      "copySha256": "c7b6498754a1684939b93ab7303853f1cf60cea443c80342dd45aadf690c0a70",
+      "before": {
+        "byteSize": 47939,
+        "sha256": "6e7f2e6781192d3f716119005b3915ef7273cea856410229601ca8fe41373f51"
+      },
+      "removed": {
+        "records": 36,
+        "values": {
+          "contact": 22,
+          "email": 14
+        }
+      }
+    },
+    {
+      "sourceId": "ky-2026-primary-state-senate-candidate-filings-html",
+      "sourceUrl": "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=11",
+      "sourceKind": "file",
+      "sourceByteSize": 60582,
+      "sourceSha256": "0705822a1ae1e222e7a75e51710f69e935141e33cfeb8106fc0fd0090990c815",
+      "copyId": "ky-2026-primary-state-senate-candidate-filings-html-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/ky/2026-general-state-senate-candidate-filings-without-addresses.html",
+      "copyByteSize": 55833,
+      "copySha256": "af30a51abebbbe155794ca678848b53db475dbdeb83a4bbb745d030d9b0e5f4b",
+      "before": {
+        "byteSize": 60582,
+        "sha256": "0705822a1ae1e222e7a75e51710f69e935141e33cfeb8106fc0fd0090990c815"
+      },
+      "removed": {
+        "records": 57,
+        "values": {
+          "contact": 31,
+          "email": 26
+        }
+      }
+    },
+    {
+      "sourceId": "ky-2026-primary-state-house-candidate-filings-html",
+      "sourceUrl": "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=12",
+      "sourceKind": "file",
+      "sourceByteSize": 226955,
+      "sourceSha256": "4f47b71678129c992ea4920fbf5a82a4bafefde11db7d25192f102d18c837228",
+      "copyId": "ky-2026-primary-state-house-candidate-filings-html-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/ky/2026-general-state-house-candidate-filings-without-addresses.html",
+      "copyByteSize": 204039,
+      "copySha256": "52ccdb5f781afac2ce214576e225cc3e975f24bebdecd510cc7ef16c9b83a46e",
+      "before": {
+        "byteSize": 226955,
+        "sha256": "4f47b71678129c992ea4920fbf5a82a4bafefde11db7d25192f102d18c837228"
+      },
+      "removed": {
+        "records": 275,
+        "values": {
+          "contact": 150,
+          "email": 125
+        }
+      }
+    },
+    {
+      "sourceId": "ct-2026-general-ballot-candidates-json",
+      "sourceUrl": "https://ctemspublic.tgstg.net/ng-app/data/election/108/52260/Lookupdata.json",
+      "sourceKind": "file",
+      "sourceByteSize": 213356,
+      "sourceSha256": "4c66a0633683f571128842a5521c138a4cd4c5ff1b24aed56bb86fdf5b0211ad",
+      "copyId": "ct-2026-general-ballot-candidates-json-without-addresses",
+      "copyPath": "data/source/rapid/state-primary/ct/2026-general-ballot-candidates-without-addresses.json",
+      "copyByteSize": 181226,
+      "copySha256": "625d70eb93e4ce9e20b6bbce0f55bd849407678572b276d2521a6c8b2984ca36",
+      "before": {
+        "byteSize": 213356,
+        "sha256": "4c66a0633683f571128842a5521c138a4cd4c5ff1b24aed56bb86fdf5b0211ad"
+      },
+      "removed": {
+        "records": 874,
+        "values": {
+          "address": 874
+        }
+      }
+    },
+    {
+      "sourceId": "ct-2026-general-ems-lookup-json",
+      "sourceUrl": "https://ctemspublic.tgstg.net/ng-app/data/election/108/58186/Lookupdata.json",
+      "sourceKind": "file",
+      "sourceByteSize": 213573,
+      "sourceSha256": "1166e746d9c2391e246d0dbf7c969924ed6d095dd54e5411e5bdcc7113f2987c",
+      "copyId": "ct-2026-general-ems-lookup-json-without-addresses",
+      "copyPath": "data/source/rapid/state-general/ct/2026-general-ems-lookup-without-addresses.json",
+      "copyByteSize": 181329,
+      "copySha256": "dee18817809f79d4fed70803c7546012f50236cb0166dfe067dae19d7ece180a",
+      "before": {
+        "byteSize": 213573,
+        "sha256": "1166e746d9c2391e246d0dbf7c969924ed6d095dd54e5411e5bdcc7113f2987c"
+      },
+      "removed": {
+        "records": 878,
+        "values": {
+          "address": 878
+        }
+      }
+    }
+  ]
+}

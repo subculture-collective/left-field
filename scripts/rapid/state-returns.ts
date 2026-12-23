@@ -19,10 +19,11 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
+import { decodeText } from "@/rapid-acquisition/candidate-contacts";
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { assertPdfHeader, extractPdfText, PDF_EXTRACT_TAG } from "@/rapid-acquisition/intake/pdf";
 import { sha } from "@/rapid-acquisition/shared";
-import { pdfLayoutExtractId, pdfLayoutExtractPath, transcriptionId, transcriptionPath, type StateGeneralAdapter, type StateGeneralSource, type StateReturnsStatus } from "@/rapid-acquisition/state-legislative-general-results";
+import { parsedSourceId, parsedSourcePath, pdfLayoutExtractId, pdfLayoutExtractPath, transcriptionId, transcriptionPath, type StateGeneralAdapter, type StateGeneralSource, type StateReturnsStatus } from "@/rapid-acquisition/state-legislative-general-results";
 
 export type StateReturnsRuntime = Readonly<{ workingDirectory?: string; fetch?: typeof fetch; log?: (line: string) => void }>;
 export type ProbeStatus = "unchanged" | "changed" | "unreachable" | "unpinned";
@@ -39,6 +40,9 @@ export interface ProbeResult {
 const USER_AGENT = "left-field-intake (+https://git.subcult.tv/subculture-collective/left-field)";
 /** A POST-served file is pinned under a URL that records its form body, so the lock says exactly what was requested. */
 const pinnedUrl = (source: StateGeneralSource): string => source.postBody === undefined ? source.url : `${source.url}#post:${source.postBody}`;
+
+/** The URN a copy without addresses is pinned under: from a PDF's layout extract, or from the text file itself. */
+export const withoutAddressesUrl = (source: StateGeneralSource): string => `urn:dsa-seats:${source.pdfLayoutExtract ? PDF_EXTRACT_TAG.layout : "text"}-without-addresses:${source.id}`;
 
 async function request(source: StateGeneralSource, fetchImpl: typeof fetch): Promise<Response> {
   if (!source.url.startsWith("https://")) throw new Error(`STATE_RETURNS_URL_NOT_HTTPS:${source.url}`);
@@ -77,34 +81,41 @@ async function retain(lock: SourceLock, source: StateGeneralSource, root: string
 }
 
 /**
- * A PDF that prints addresses: pinned by URL, size and hash, read from a temporary file, never written to the
- * repository. Only its extract without the addresses is retained.
+ * A list that prints people's addresses, phone numbers or emails: pinned by URL, size and hash, read in memory or from
+ * a temporary file, never written to the repository as it came. Only its copy through `withoutAddresses` is retained:
+ * for a PDF the `pdftotext -layout` extract, for any other file the file itself, filtered. The copy is a derived
+ * entry (`parsedSourceId`) and the original stays in the lock as a `nonretained` entry.
  */
 async function retainWithoutAddresses(lock: SourceLock, source: StateGeneralSource, root: string, fetchImpl: typeof fetch, checkOnly: boolean, log: (line: string) => void, kind: string): Promise<SourceLock> {
-  const path = join(root, pdfLayoutExtractPath(source.path)), id = pdfLayoutExtractId(source.id);
+  const path = join(root, parsedSourcePath(source)), id = parsedSourceId(source), isPdf = source.pdfLayoutExtract === true;
   const pinned = findSourceLockEntry(lock, source.id), extract = findSourceLockEntry(lock, id);
   if (existsSync(path) && pinned && extract) {
     const bytes = readFileSync(path);
     if (extract.sha256 !== sha(bytes) || extract.byteSize !== bytes.length) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${id}`);
-    log(`${id}: retained extract without addresses`);
+    log(`${id}: retained copy without addresses`);
     return lock;
   }
   if (checkOnly) throw new Error(`STATE_RETURNS_MISSING:${id}`);
-  const pdf = await download(source, fetchImpl);
-  assertPdfHeader(pdf);
-  if (pinned && (pinned.sha256 !== sha(pdf) || pinned.byteSize !== pdf.length)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${source.id}`);
-  const directory = mkdtempSync(join(tmpdir(), "state-returns-"));
+  const original = await download(source, fetchImpl);
+  if (isPdf) assertPdfHeader(original);
+  if (pinned && (pinned.sha256 !== sha(original) || pinned.byteSize !== original.length)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${source.id}`);
   let bytes: Buffer;
-  try {
-    writeFileSync(join(directory, "source.pdf"), pdf);
-    bytes = Buffer.from(source.withoutAddresses!(extractPdfText(join(directory, "source.pdf"), "layout").toString("utf8")));
-  } finally { rmSync(directory, { recursive: true, force: true }); }
+  if (isPdf) {
+    const directory = mkdtempSync(join(tmpdir(), "state-returns-"));
+    try {
+      writeFileSync(join(directory, "source.pdf"), original);
+      bytes = Buffer.from(source.withoutAddresses!(extractPdfText(join(directory, "source.pdf"), "layout").toString("utf8")));
+    } finally { rmSync(directory, { recursive: true, force: true }); }
+  } else {
+    const { text, encoding } = decodeText(original);
+    bytes = Buffer.from(source.withoutAddresses!(text), encoding);
+  }
   if (extract && (extract.sha256 !== sha(bytes) || extract.byteSize !== bytes.length)) throw new Error(`STATE_RETURNS_EXISTING_MISMATCH:${id}`);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, bytes);
-  log(`${id}: extracted ${bytes.length} bytes without addresses; ${source.id} pinned, not kept`);
-  if (!pinned) lock = upsertSourceLockEntry(lock, { ...derivedArtifactEntry({ id: source.id, url: pinnedUrl(source), retainedPath: source.path, bytes: pdf, kind, parentIds: [] }), retainedPath: null, retainedStatus: "nonretained" });
-  return extract ? lock : upsertSourceLockEntry(lock, derivedArtifactEntry({ id, url: `urn:dsa-seats:${PDF_EXTRACT_TAG.layout}-without-addresses:${source.id}`, retainedPath: pdfLayoutExtractPath(source.path), bytes, kind: "derived_extract", parentIds: [source.id] }));
+  log(`${id}: ${bytes.length} bytes without addresses; ${source.id} pinned, not kept`);
+  if (!pinned) lock = upsertSourceLockEntry(lock, { ...derivedArtifactEntry({ id: source.id, url: pinnedUrl(source), retainedPath: source.path, bytes: original, kind, parentIds: [] }), retainedPath: null, retainedStatus: "nonretained" });
+  return extract ? lock : upsertSourceLockEntry(lock, derivedArtifactEntry({ id, url: withoutAddressesUrl(source), retainedPath: parsedSourcePath(source), bytes, kind: "derived_extract", parentIds: [source.id] }));
 }
 
 /** What retention and probing read from an adapter: general-election and primary adapters both qualify. */

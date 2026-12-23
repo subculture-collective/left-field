@@ -1,3 +1,4 @@
+import { CONNECTICUT_LOOKUP } from "../candidate-contacts";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import { parseCsv } from "../state-legislative-roster";
 import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
@@ -44,7 +45,7 @@ const BALLOT_OFFICES = "ct-2026-general-ballot-offices-json";
 const ENR = "https://ctemspublic.tgstg.net/ng-app/data/election/108/52260";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: PRIMARY, url: `https://electionhistory.ct.gov/api/download_search.csv?search=${encodeURIComponent(JSON.stringify(SEARCH))}`, path: "data/source/rapid/state-primary/ct/2026-primary-contests.csv", cycleYear: 2026, electionDate: "2026-08-11", note: "Governor, U.S. House, State Senate and State Representative contests for 2026: the August 11 primary and the September 1 House 58 Democratic primary; contested primaries only." },
-  { id: BALLOT, url: `${ENR}/Lookupdata.json`, path: "data/source/rapid/state-primary/ct/2026-general-ballot-candidates.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Secretary of the State's ballot listing for the November 3, 2026 state election (SEMS public reporting, election 108, data version 52260): offices and every candidate line with its party, read for nominations with no printed primary." },
+  { id: BALLOT, withoutAddresses: CONNECTICUT_LOOKUP.blank, url: `${ENR}/Lookupdata.json`, path: "data/source/rapid/state-primary/ct/2026-general-ballot-candidates.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Secretary of the State's ballot listing for the November 3, 2026 state election (SEMS public reporting, election 108, data version 52260): offices and every candidate line with its party, read for nominations with no printed primary." },
   { id: BALLOT_OFFICES, url: `${ENR}/stateVotes_Electiondata.json`, path: "data/source/rapid/state-primary/ct/2026-general-ballot-offices.json", cycleYear: 2026, electionDate: "2026-11-03", note: "Same election and version: the statewide file that assigns each candidate line to its office. Its election night vote counts (unofficial) are not read." },
 ];
 

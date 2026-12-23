@@ -1,3 +1,4 @@
+import { KENTUCKY_FILINGS } from "../candidate-contacts";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
 import { assignWords, cells, count } from "../state-general/layout-columns";
@@ -25,7 +26,7 @@ import { assignWords, cells, count } from "../state-general/layout-columns";
 const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const CERTIFICATION = "ky-2026-primary-certification-pdf";
 const filings = (id: string, office: number, file: string, label: string): StateGeneralSource =>
-  ({ id, url: `https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=${office}`, path: `data/source/rapid/state-primary/ky/${file}`, cycleYear: 2026, electionDate: "2026-05-19", note: `Secretary of State candidate filings for the 2026 general election, ${label}: names the nominees of primaries not held because unopposed.`, userAgent: BROWSER });
+  ({ id, withoutAddresses: KENTUCKY_FILINGS.blank, url: `https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=${office}`, path: `data/source/rapid/state-primary/ky/${file}`, cycleYear: 2026, electionDate: "2026-05-19", note: `Secretary of State candidate filings for the 2026 general election, ${label}: names the nominees of primaries not held because unopposed.`, userAgent: BROWSER });
 const HOUSE_FILINGS = "ky-2026-primary-us-house-candidate-filings-html", SENATE_FILINGS = "ky-2026-primary-state-senate-candidate-filings-html", STATE_HOUSE_FILINGS = "ky-2026-primary-state-house-candidate-filings-html";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: CERTIFICATION, url: "https://elect.ky.gov/Documents/2026%20Primary%20Certification%20of%20Vote%20Totals%20Final.pdf", path: "data/source/rapid/state-primary/ky/2026-primary-certification.pdf", cycleYear: 2026, electionDate: "2026-05-19", note: "State Board of Elections certification of the May 19 primary vote totals; contested races only.", userAgent: BROWSER, pdfLayoutExtract: true },
