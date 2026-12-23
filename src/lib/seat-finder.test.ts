@@ -130,10 +130,10 @@ describe("findSeats", () => {
   it("searches the seat's label and holder, ignoring case", () => {
     expect(find({ q: "ocasio" })).toEqual(["NY-14"]);
     expect(find({ q: "TX-" })).toEqual(["TX-01"]);
-    // The label and the holder are searched as one line of text.
+    // Words can come in any order.
     expect(find({ q: "oh-5 dana" })).toEqual(["OH-5"]);
     expect(find({ q: "GREEN" })).toEqual(["OH-5"]);
-    expect(find({ q: "dana oh-5" })).toEqual([]);
+    expect(find({ q: "dana oh-5" })).toEqual(["OH-5"]);
     expect(find({ q: "nobody" })).toEqual([]);
   });
 

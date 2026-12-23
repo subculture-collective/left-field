@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/issues", "/calendar", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/issues", "/calendar", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -62,6 +62,43 @@ test("a seat's page opens both tools with that seat filled in", async ({ page })
   await next.locator('a[href^="/tools/campaign-math"]').click();
   await expect(page.getByRole("heading", { name: /What this primary takes/ })).toBeVisible();
   await expect(page.locator("main")).toContainText("NY-14");
+});
+
+test("ticked seats open side by side, and a search adds another", async ({ page }) => {
+  await navigate(page, "/find?q=ny+14");
+  await page.getByRole("checkbox", { name: /^Compare NY-14,/ }).check();
+  await page.getByRole("checkbox", { name: /^Compare NY House 14,/ }).check();
+  await page.getByRole("button", { name: "Compare ticked seats" }).click();
+  await expect(page).toHaveURL(/\/compare\?seats=.+&seats=.+/);
+  await expect(page.locator(".compare-table thead th")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Where they differ most" })).toBeVisible();
+  await page.getByRole("searchbox", { name: "Add a seat" }).fill("PA-10");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("link", { name: /^PA-10/ }).click();
+  await expect(page.locator(".compare-table thead th")).toHaveCount(3);
+  await page.getByRole("link", { name: "Remove PA-10" }).click();
+  await expect(page.locator(".compare-table thead th")).toHaveCount(2);
+});
+
+test("a brief keeps what is typed, saves it to a file and prints what is missing", async ({ page }) => {
+  await navigate(page, "/tools/brief");
+  await page.getByRole("searchbox", { name: "Which seat?" }).fill("NY-14");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("link", { name: /^NY-14/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "NY-14" })).toBeVisible();
+  await page.getByRole("textbox", { name: "Should we run here?" }).fill("Not this time.");
+  await expect(page.locator(".brief-bar")).toContainText("1 of 5");
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(page.getByRole("textbox", { name: "Should we run here?" })).toHaveValue("Not this time.");
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Save notes to a file" }).click()]);
+  const saved = await readFile(await download.path(), "utf8");
+  expect(saved).toContain("Not this time.");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText("Not this time.", { exact: true }).last()).toBeVisible();
+  await expect(page.getByText("Not researched yet.").first()).toBeVisible();
+  await expect(page.locator(".brief-bar")).toBeHidden();
+  await expect(page.locator(".masthead")).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
 });
 
 test("campaign math recalculates, keeps the plan in the address and reopens it", async ({ page }) => {

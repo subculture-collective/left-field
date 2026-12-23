@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
+import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, sharedWords, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
 
 const count = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 const money = (value: number): string => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
@@ -41,7 +41,7 @@ interface Props { readonly seat: PlanSeat | null; readonly targets: readonly Tar
 export function CampaignPlanner({ seat, targets, initial }: Props) {
   const [race, setRace] = useState<Race>(initial.race), [candidates, setCandidates] = useState(initial.candidates), [overrides, setOverrides] = useState<PlanOverrides>(initial.overrides), first = useRef(true);
   const defaults = useMemo(() => defaultsFor(race, candidates, targets, seat, overrides.turnout), [race, candidates, targets, seat, overrides.turnout]);
-  const values: PlanValues = { ...defaults, ...overrides }, plan = planFor(values), warnings = planWarnings(values, plan), target = targetShare(race, candidates, targets, seat), evidence = seat?.turnout[race] ?? [], statewide = seat?.office === "U.S. Senate" || seat?.office === "Governor";
+  const values: PlanValues = { ...defaults, ...overrides }, plan = planFor(values), warnings = planWarnings(values, plan), target = targetShare(race, candidates, targets, seat), evidence = seat?.turnout[race] ?? [], shared = seat?.shared.find((row) => row.race === race), statewide = seat?.office === "U.S. Senate" || seat?.office === "Governor";
   const drop = (fields: readonly PlanField[], from: PlanOverrides): PlanOverrides => Object.fromEntries(Object.entries(from).filter(([field]) => !fields.includes(field as PlanField)));
   const set = (field: PlanField, value: number | undefined): void => setOverrides((current) => value === undefined ? drop([field], current) : { ...current, [field]: value });
   const field = (name: PlanField, note?: string) => <Field key={name} field={name} values={values} overrides={overrides} set={set} note={note} />;
@@ -112,6 +112,7 @@ export function CampaignPlanner({ seat, targets, initial }: Props) {
           <div><dt>Donations of {money(values.gift)}</dt><dd>{count(plan.donations)}</dd></div>
         </dl>
         {warnings.map((warning) => <p key={warning} className="plan-warning">{warning}</p>)}
+        {shared && <p className="plan-warning">{sharedWords(shared)} Set the share to aim for with that in mind: half of the votes is more than anyone needs.</p>}
         {statewide && <p className="plan-warning">A statewide race is won mostly on air and in the press. Read the field numbers as a check on scale, not as a plan.</p>}
         <p className="plan-actions"><button type="button" className="button" onClick={() => window.print()}>Print this plan</button>{Object.keys(overrides).length > 0 && <button type="button" className="plan-reset" onClick={() => setOverrides({})}>Undo all changes</button>}</p>
       </section>

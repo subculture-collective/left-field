@@ -4,6 +4,7 @@ import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
 import { answersForSeat, CHAMBER_NAMES, type SeatAnswer, type SeatContest, type SeatFacts, type SeatPeople } from "./seat-facts";
+import { searchWords, seatHasWords } from "./seat-search";
 
 /**
  * The finder's filters, sorts and spreadsheet. Every choice lives in the page's
@@ -154,9 +155,9 @@ const strongest = (answers: readonly SeatAnswer[]): SeatAnswer | null => answers
 const pick = (choices: Readonly<Record<string, Choice>>, key: string, seat: SeatFacts): boolean => key === "" || choices[key]!.test(seat);
 
 export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answersFor: (seat: SeatFacts) => readonly SeatAnswer[] = answersForSeat): FoundSeat[] {
-  const needle = query.q.toLocaleLowerCase("en-US");
+  const needle = query.q.toLocaleLowerCase("en-US"), words = searchWords(query.q);
   const found = seats.filter((seat) =>
-    (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle)) &&
+    (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle) || (words.length > 1 && seatHasWords(seat, words))) &&
     (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
     pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))

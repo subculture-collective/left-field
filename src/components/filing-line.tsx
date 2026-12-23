@@ -45,7 +45,7 @@ export function SeatFilingLine({ seat }: { seat: Readonly<{ stateCode: string; c
   return (
     <p className="outcome-line">
       <strong>Filing deadline:</strong> {deadline.date ? `${ended(`${said(deadline)}${primary.date ? `, for the ${fmtDate(primary.date)} primary` : ""}`)} ` : `not set for ${entry.year}.${primary.date ? ` Primary: ${fmtDate(primary.date)}.` : ""} `}{deadline.text}{!primary.date && primary.text ? ` ${primary.text}` : ""}{runoff?.date ? ` Runoff, if needed: ${fmtDate(runoff.date)}.` : ""}
-      {deadline.basis === "law" ? " Worked out from the state’s election law; the state has not published the date yet." : ""} Checked {fmtDate(FILING_CALENDAR_CHECKED_ON)}. <a href={`/calendar#${entry.id}`}>Sources and notes</a>; <a href={`/calendar/filing-deadlines.ics?state=${entry.stateCode}`}>add {entry.stateCode} dates to your calendar</a>.
+      {deadline.basis === "law" ? " Worked out from the state’s election law; the state has not published the date yet." : ""} Checked {fmtDate(FILING_CALENDAR_CHECKED_ON)}. <span className="screen-links"><a href={`/calendar#${entry.id}`}>Sources and notes</a>; <a href={`/calendar/filing-deadlines.ics?state=${entry.stateCode}`}>add {entry.stateCode} dates to your calendar</a>.</span>
     </p>
   );
 }

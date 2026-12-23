@@ -84,12 +84,13 @@ export default async function FindSeat({ searchParams }: Props) {
         <div className="finder-count">
           <h2>{fmtCount(found.length)} {found.length === 1 ? "seat" : "seats"}</h2>
           {/* A download must not be fetched ahead of the click, so this is a plain link. */}
-          {found.length > 0 && <a className="button" href={`/find/seats.csv${search}`} download>Download as CSV</a>}
+          {found.length > 0 && <div><button className="button" form="compare-seats">Compare ticked seats</button><a className="button" href={`/find/seats.csv${search}`} download>Download as CSV</a></div>}
         </div>
         {query.issue && <p className="finder-note">Only districts whose own precincts voted on {query.issue in questions ? `${questions[query.issue]},` : ISSUE_CHOICES[query.issue]!.toLocaleLowerCase("en-US")} are listed. <Link prefetch={false} href="/issues">Every question and its result</Link>. Questions differ between states, so compare a district with its statewide result before comparing two states.</p>}
 
         {found.length > 0 ? (
           <>
+            <form id="compare-seats" action="/compare" />
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Seats that match">
               <table className="browse-table finder-table">
                 <thead>
@@ -104,6 +105,7 @@ export default async function FindSeat({ searchParams }: Props) {
                   {view.rows.map(({ seat, answer }) => (
                     <tr key={seat.id}>
                       <th scope="row">
+                        <input className="finder-pick" type="checkbox" name="seats" value={seat.id} form="compare-seats" aria-label={`Compare ${seat.label}, ${seat.holder}`} />
                         <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link>
                         <small>{seat.holder} <span className={`party-letter holder-${seat.party[0]}`}>{seat.party === "Other" ? "Ind." : seat.party[0]}</span></small>
                       </th>

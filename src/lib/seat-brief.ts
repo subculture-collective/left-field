@@ -1,0 +1,190 @@
+import { candidateParty, CONGRESS_GENERAL_DATE } from "@/rapid-acquisition/congress-general-2024";
+import { uniqueHolderMatch, type HolderName } from "@/rapid-acquisition/holder-name-match";
+import { findSourceLockEntry, readSourceLock, type SourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { districtKey } from "@/rapid-acquisition/state-legislative-roster";
+import { statePrimaryKey } from "@/rapid-acquisition/state-legislative-score-v01";
+import { readEarlierStatePrimaryResults } from "@/rapid-acquisition/state-primary-results-earlier";
+import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
+
+import { candidateCounts, defaultCandidates, defaultsFor, planFor, sharedWords, targetShare, type Evidence, type Plan, type PlanSeat, type PlanValues, type Race, type SharedRace } from "./campaign-math";
+import { harrisShare } from "./issue-results";
+import { planSeat, targetShares } from "./planning-norms";
+import { answersForSeat, federalBallotsFor, type SeatFacts } from "./seat-facts";
+import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
+
+/**
+ * The parts of a seat brief that retained data can fill in. A brief also needs an
+ * answer, a record and a picture of who organizes locally; a person writes those,
+ * and `BRIEF_NOTES` names what to look for.
+ */
+export interface BallotLine { readonly name: string; readonly party: string | null; readonly votes: number | null; readonly share: number | null; readonly holder: boolean }
+export interface Ballot {
+  readonly id: string;
+  readonly title: string;
+  readonly date: string;
+  readonly places: number;
+  /** Most votes first, without write-ins. */
+  readonly lines: readonly BallotLine[];
+  readonly totalVotes: number | null;
+  readonly notes: readonly string[];
+  readonly sourceIds: readonly string[];
+}
+
+const one = (value: number): number => Math.round(value * 10) / 10;
+const shareOf = (votes: number | null, total: number | null): number | null => votes === null || !total ? null : one((100 * votes) / total);
+const byVotes = (left: BallotLine, right: BallotLine): number => (right.votes ?? 0) - (left.votes ?? 0);
+const same = (left: string, right: string): boolean => left.trim().toLowerCase() === right.trim().toLowerCase();
+/** A primary's shares are of the named candidates' votes, as the score and the seat pages read them; a general's are of every vote. */
+const namedVotes = (candidates: readonly Readonly<{ votes: number | null; writeIn: boolean }>[]): number => candidates.reduce((sum, { votes, writeIn }) => sum + (writeIn ? 0 : votes ?? 0), 0);
+
+const PARTY_CODES: Readonly<Record<string, string>> = { DEM: "Democratic", REP: "Republican", LIB: "Libertarian", GRE: "Green", GRN: "Green", CON: "Constitution", IND: "Independent", UNA: "Unaffiliated", NON: "Nonpartisan", NPA: "No party" };
+const partyName = (party: string | null): string | null => party === null ? null : PARTY_CODES[party.trim().toUpperCase()] ?? party;
+/** Some states print names in capitals. */
+export const readableName = (name: string): string => /[a-z]/.test(name) ? name : name.toLowerCase().replace(/(^|[\s.\-('"“])([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase()).replace(/\b(Mc|O['’])([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase()).replace(/\b(Ii|Iii|Iv)\b/g, (numeral) => numeral.toUpperCase());
+
+function ballotsOf(id: string, title: string, election: SeatElection): Ballot[] {
+  const sources = new Set<string>(), total = election.totalVotes.value, holder = election.holder.value?.ballotName, counted = total === null ? null : election.kind === "general" ? total : namedVotes(election.candidates.map(({ votes, writeIn }) => ({ votes: votes.value, writeIn })));
+  for (const fact of [election.totalVotes, election.holder, ...election.candidates.map((candidate) => candidate.votes)]) if (fact.value !== null) for (const source of fact.sourceIds) sources.add(source);
+  const lines = election.candidates.filter((candidate) => !candidate.writeIn).map(({ name, party, votes }): BallotLine => ({ name: readableName(name), party: partyName(party.value), votes: votes.value, share: shareOf(votes.value, counted), holder: holder !== undefined && same(name, holder) })).sort(byVotes);
+  const notes = [
+    ...(election.special ? ["A special election."] : []),
+    ...(election.places > 1 ? [election.kind === "all_party_primary" ? `The top ${election.places} go on to the general election.` : `${election.places} seats were filled together, and each voter could choose that many candidates.`] : []),
+    ...(election.certified ? [] : ["The retained count is not certified."]),
+    ...(election.settledBy?.value ? [election.settledBy.value] : []),
+    ...(total === null ? ["The state named its unopposed candidates without printing a count."] : []),
+    ...(election.runoff ? ["Nobody passed the share the state requires, so a runoff followed."] : []),
+  ];
+  return [{ id, title, date: election.electionDate, places: election.places, lines, totalVotes: total, notes, sourceIds: [...sources] }, ...(election.runoff ? ballotsOf(`${id}-runoff`, title.replace("primary", "primary runoff"), election.runoff) : [])];
+}
+
+function primaryBallot(id: string, title: string, contest: StatePrimaryContest): Ballot {
+  const named = contest.candidates.filter((candidate) => !candidate.writeIn), total = contest.unopposedWithoutCount ? null : contest.totalVotes, counted = namedVotes(named);
+  return {
+    id, title, date: contest.electionDate, places: contest.advance, totalVotes: total, sourceIds: [contest.sourceId, ...(contest.settledBySourceId ? [contest.settledBySourceId] : [])],
+    lines: named.map((candidate): BallotLine => ({ name: readableName(candidate.name), party: contest.party, votes: total === null ? null : candidate.votes, share: shareOf(total === null ? null : candidate.votes, counted), holder: false })).sort(byVotes),
+    notes: [
+      ...(contest.special ? ["A special election."] : []),
+      ...(contest.system !== "partisan" ? [`Every party shared this ballot. The top ${contest.advance} go on to the general election.`] : []),
+      ...(contest.countStatus === "certified" ? [] : ["The retained count is not certified."]),
+      ...(total === null ? ["The state named its unopposed candidate without printing a count."] : []),
+    ],
+  };
+}
+
+let democratic: ReadonlyMap<string, readonly StatePrimaryContest[]> | undefined;
+/** Regular Democratic primaries by state, office and district, the newest year first. */
+function democraticPrimaries(): ReadonlyMap<string, readonly StatePrimaryContest[]> {
+  if (democratic) return democratic;
+  const lock = readSourceLock(), root = process.cwd(), map = new Map<string, StatePrimaryContest[]>();
+  for (const contest of [...readStatePrimaryResults2026(root, lock).contests, ...readEarlierStatePrimaryResults(root, lock).contests]) {
+    if (contest.system !== "partisan" || contest.party !== "Democratic" || contest.special) continue;
+    const key = `${contest.stateCode}|${contest.office}|${contest.district ?? ""}`;
+    map.set(key, [...(map.get(key) ?? []), contest]);
+  }
+  return (democratic = map);
+}
+/** For a seat a Democrat does not hold, who ran for the Democratic nomination. */
+function democraticBallots(seat: SeatFacts): Ballot[] {
+  if (seat.party === "Democratic") return [];
+  const record = seat.chamber === "state_house" || seat.chamber === "state_senate" ? stateLegislativeSeatRecord(seat.id) : undefined;
+  const key = record ? statePrimaryKey({ stateCode: record.stateCode, chamber: record.chamber, districtKey: districtKey(record.district) }) : `${seat.stateCode}|${seat.chamber === "house" ? "us_house" : seat.chamber === "senate" ? "us_senate" : "governor"}|${seat.chamber === "house" ? seat.label.slice(3) : ""}`;
+  const contests = democraticPrimaries().get(key) ?? [], year = contests[0]?.electionDate.slice(0, 4);
+  return contests.filter((contest) => contest.electionDate.slice(0, 4) === year).map((contest, index) => primaryBallot(`democratic-${index}`, `Democratic primary${contest.stage === "runoff" ? " runoff" : ""}, ${year}${contest.position ? `, position ${contest.position}` : ""}`, contest));
+}
+
+const partyOf = (printed: string): string => { const party = candidateParty(printed); return party === "Democratic" || party === "Republican" ? party : printed; };
+const primaryTitle = (kind: SeatElection["kind"], party: string | null | undefined, year: string): string => kind === "all_party_primary" ? `All-party primary, ${year}` : `${party ?? "Party"} primary, ${year}`;
+
+/** Every retained contest that says who has run here, newest first. */
+export function briefBallots(seat: SeatFacts): Ballot[] {
+  const ballots: Ballot[] = [], federal = federalBallotsFor(seat.id);
+  if (federal) {
+    const { primary, general } = federal;
+    if (primary) ballots.push(primaryBallot("primary", primaryTitle(primary.system === "partisan" ? "party_primary" : "all_party_primary", primary.party, primary.electionDate.slice(0, 4)), primary));
+    if (general) ballots.push({
+      id: "general", title: "General election, 2024", date: CONGRESS_GENERAL_DATE, places: 1, totalVotes: general.totalVotes, sourceIds: ["clerk-text"],
+      lines: general.unopposed ? [{ name: general.unopposed.name, party: partyOf(general.unopposed.party), votes: null, share: null, holder: false }] : general.candidates.map((candidate) => ({ name: candidate.name, party: partyOf(candidate.party), votes: candidate.votes, share: shareOf(candidate.votes, general.totalVotes), holder: false })),
+      notes: [...(general.unopposed ? ["The only candidate, and the state printed no count."] : []), ...(seat.general?.note ? [seat.general.note] : [])],
+    });
+  } else {
+    const record = stateLegislativeSeatRecord(seat.id), primary = record?.lastPrimary.value, general = record?.lastGeneral.value;
+    if (primary) ballots.push(...ballotsOf("primary", primaryTitle(primary.kind, primary.party, primary.electionDate.slice(0, 4)), primary));
+    if (general) ballots.push(...ballotsOf("general", `General election, ${general.electionDate.slice(0, 4)}`, general));
+  }
+  const named = federal ? ballots.map((ballot) => ({ ...ballot, lines: markHolder(ballot.lines, federal.holder) })) : ballots, shown = new Set(named.map((ballot) => ballot.title));
+  return [...named, ...democraticBallots(seat).filter((ballot) => !shown.has(ballot.title))].sort((left, right) => right.date.localeCompare(left.date));
+}
+
+/** Ballots print names their own way, so only a single clear match is marked as the holder. */
+function markHolder(lines: readonly BallotLine[], holder: HolderName | null): BallotLine[] {
+  const match = holder ? uniqueHolderMatch(holder, lines) : null;
+  return lines.map((line) => ({ ...line, holder: line === match }));
+}
+
+/** The publisher's own page for a retained source; a derived file leads back to the file it was made from. */
+export function sourceLink(id: string, lock: SourceLock = readSourceLock()): Readonly<{ url: string; host: string }> | null {
+  for (let entry = findSourceLockEntry(lock, id), steps = 0; entry && steps < 6; steps += 1) {
+    if (/^https?:/.test(entry.url)) {
+      // An archived copy is named by the site it is a copy of.
+      const archived = /^https?:\/\/web\.archive\.org\/web\/[^/]+\/(https?:\/\/.+)$/.exec(entry.url)?.[1];
+      return { url: entry.url, host: `${new URL(archived ?? entry.url).host.replace(/^www\./, "")}${archived ? ", archived copy" : ""}` };
+    }
+    entry = entry.parentIds[0] ? findSourceLockEntry(lock, entry.parentIds[0]) : undefined;
+  }
+  return null;
+}
+
+export interface RaceVotes { readonly race: Race; readonly rows: readonly Readonly<{ evidence: Evidence; votesToWin: number }>[]; readonly aim: Evidence; readonly crowded: readonly Readonly<{ candidates: number; share: number }>[]; readonly values: PlanValues; readonly plan: Plan }
+/** The votes each of the seat's elections takes, from every turnout the retained results give. A race that fills several places together has no such number; `planned.shared` says what it took. */
+export function votesToWin(seat: SeatFacts, planned: PlanSeat = planSeat(seat)): RaceVotes[] {
+  const targets = targetShares();
+  return ([planned.race, planned.race === "primary" ? "general" : "primary"] as const).flatMap((race): RaceVotes[] => {
+    const turnout = planned.turnout[race];
+    if (turnout.length === 0 || planned.shared.some((row) => row.race === race)) return [];
+    const candidates = defaultCandidates(planned), aim = targetShare(race, candidates, targets, planned), values = defaultsFor(race, candidates, targets, planned);
+    return [{
+      race, aim, values, plan: planFor(values),
+      rows: turnout.map((evidence) => ({ evidence, votesToWin: Math.floor((evidence.value * aim.value) / 100) + 1 })),
+      crowded: race === "primary" && !planned.runoffShare ? candidateCounts(planned).slice(1, 3).map((count) => ({ candidates: count, share: targetShare(race, count, targets, planned).value })) : [],
+    }];
+  });
+}
+
+const whole = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
+const points = (value: number): string => { const rounded = Math.round(value); return `${rounded} ${rounded === 1 ? "point" : "points"}`; };
+
+/** What the record says about the seat, in sentences. None of them is a recommendation. */
+export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = votesToWin(seat), ballots: readonly Ballot[] = briefBallots(seat), shared: readonly SharedRace[] = planSeat(seat).shared): string[] {
+  const { president, primary, general } = seat, findings: string[] = [], place = seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
+  if (president) {
+    const lead = Math.abs(president.margin), who = president.margin >= 0 ? "Harris" : "Trump", carried = lead === 0 ? `Harris and Trump tied in the ${place} in 2024.` : `${who} carried the ${place} by ${lead.toFixed(1)} points in 2024.`;
+    if (seat.party === "Republican") findings.push(`${carried} ${president.margin > 0 ? "A Republican holds a seat that voted for Harris." : lead < 10 ? "A general election here is close enough to contest." : "A Democrat would have to run well ahead of the party to win a general election here."}`);
+    else findings.push(`${carried} ${president.margin >= 20 ? "The primary usually decides this seat." : president.margin >= 0 ? "A nominee has to win the primary and then a real general election." : "The holder sits in a seat that voted for Trump, so the general election is the harder one."}`);
+  }
+  if (primary) findings.push(!primary.contested ? `Nobody ran against ${seat.holder} in the ${primary.year} primary, so their support inside the party has not been tested since.`
+    : primary.share === null ? `The ${primary.year} primary was contested, but ${seat.holder} was not on that ballot.`
+    : primary.won === false ? `${seat.holder} lost the ${primary.year} primary with ${primary.share.toFixed(1)}%.`
+    : `${seat.holder} won the ${primary.year} primary with ${primary.share.toFixed(1)}%${primary.lead ? `, ${whole(primary.lead)} votes ahead${primary.places > 1 ? " of the first candidate to miss" : ""}` : ""}.`);
+  else if (seat.primaryReason) findings.push(`The last primary is unknown here: ${seat.primaryReason.charAt(0).toLowerCase()}${seat.primaryReason.slice(1)}`);
+  const winner = ballots.find((ballot) => ballot.id === "general")?.lines[0];
+  if (general && !general.contested) findings.push(`The ${general.year} general election was uncontested.`);
+  else if (general?.holderReason && general.places === 1 && winner && seat.chamber !== "house") findings.push(`${winner.name} won the ${general.year} general election. ${seat.holder} was not on that ballot.`);
+  const first = races[0], main = shared.find((row) => row.race === (seat.party === "Republican" ? "general" : "primary"));
+  if (main) findings.push(sharedWords(main));
+  else if (first?.rows[0]) findings.push(`At the turnout of ${first.rows[0].evidence.label.startsWith("A ") ? "a" : "the"} ${first.rows[0].evidence.label.replace(/^A /, "").replace(/^./, (letter) => letter.toLowerCase())} (${whole(first.rows[0].evidence.value)} votes), ${whole(first.rows[0].votesToWin)} votes win ${first.race === "general" ? "a two-way general election" : first.aim.value < 50 ? "a place in the general election" : "a two-way primary"}.`);
+  if (president && place === "district") {
+    const harris = harrisShare(president), best = [...answersForSeat(seat)].map((answer) => ({ answer, ahead: answer.share - harris })).sort((left, right) => right.ahead - left.ahead)[0];
+    if (best && best.ahead >= 3) findings.push(`${best.answer.share.toFixed(1)}% voted ${best.answer.question.stand}, ${points(best.ahead)} more than voted for Harris.`);
+  }
+  return findings;
+}
+
+export const BRIEF_NOTES = {
+  answer: { title: "Should we run here?", ask: "Yes, no or not yet, and the main reason. One paragraph.", find: ["The answer in one sentence", "The strongest reason for it", "What would change it"] },
+  candidates: { title: "What earlier candidates can tell us", ask: "Who ran before, how they ran and whether they would talk.", find: ["What the runner-up spent and who backed them", "Whether they will run again", "What they would do differently"] },
+  holder: { title: "The holder’s record", ask: "Votes, public positions and backers that a voter here would care about.", find: ["Votes and bills on wages, housing, health care and unions", "Who endorsed them last time", "Committee posts, outside work and property", "Any sign that they will retire or seek another office"] },
+  money: { title: "Who pays for the holder", ask: "What the holder has raised and from whom, and what the last serious challenger spent.", find: ["Cash on hand in the latest report", "The largest kinds of donor: people, PACs, corporations or the party", "What the last contested race here cost"] },
+  organizers: { title: "Groups to talk to", ask: "Groups with members in the district who could knock doors. Public sources only.", find: ["Unions with large workplaces here", "Tenant, faith and neighborhood groups", "The nearest DSA chapter or allied group and its last campaign", "Local officials who might endorse"] },
+} as const satisfies Readonly<Record<string, Readonly<{ title: string; ask: string; find: readonly string[] }>>>;
+export type BriefNoteId = keyof typeof BRIEF_NOTES;
+export const BRIEF_NOTE_IDS = Object.keys(BRIEF_NOTES) as readonly BriefNoteId[];

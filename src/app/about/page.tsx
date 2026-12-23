@@ -60,7 +60,9 @@ export default function About() {
             facts, <Link href="/issues">Issues</Link> compares ballot questions
             with the vote for president, and the{" "}
             <Link href="/tools">planning tools</Link> work out votes to win, a
-            budget, and a poll. None of those facts changes a score.
+            budget, and a poll. One of those facts can change a score: where a
+            party had no candidate for a legislative seat, the district’s vote
+            for president stands in for that race.
           </p>
         </section>
 
@@ -141,8 +143,8 @@ export default function About() {
               approximate location, browser and device, clicks,
               copied text, and page speed and errors. It records visits even
               when a browser sends Do Not Track or Global Privacy Control, but
-              nothing on the address lookup, corrections, campaign math and poll
-              kit pages.
+              nothing on the address lookup, corrections, campaign math, poll kit
+              and seat brief pages.
             </dd>
             <dt>Address lookup</dt>
             <dd>

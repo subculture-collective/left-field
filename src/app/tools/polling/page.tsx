@@ -28,7 +28,7 @@ export default async function PollingToolPage({ searchParams }: { searchParams: 
           <h1>Poll kit</h1>
           <p className="lede">Plan a district poll, write the questions, weight the responses to Census targets and write the methods statement. It runs in your browser. Respondent files are read on this page and are not sent anywhere or saved.</p>
         </header>
-        <ToolSeat seat={seat ? { ...seat, office: CHAMBER_NAMES[seat.chamber] } : null} missing={id !== null && !seat} start="Fill in a seat’s Census targets" help="Open the seat’s page and choose Plan a poll. You can also pick a state, or type targets by hand, under Weight and report." />
+        <ToolSeat seat={seat ? { ...seat, office: CHAMBER_NAMES[seat.chamber] } : null} missing={id !== null && !seat} start="Fill in a seat’s Census targets" help="You can also pick a state, or type targets by hand, under Weight and report." action="/tools/polling" q={typeof params.q === "string" ? params.q.trim().slice(0, 80) : ""} />
         <div className="disclosure poll-honest">
           <strong>What this does not do.</strong> It does not draw a sample, collect interviews or use a voter file. A margin shown here is the margin for a random sample of that size; a poll where people chose to take part, or where most people contacted did not respond, has no true margin of error.
         </div>

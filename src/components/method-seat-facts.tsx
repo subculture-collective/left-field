@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { fmtCount, fmtDate } from "@/components/presentational";
+import { NEARBY_BANDS, NEARBY_MIN_STATES } from "@/lib/nearby-issues";
 import { PrivateLink } from "@/components/private-page";
 import { targetShares } from "@/lib/planning-norms";
 import { readDistrictQuestionVotes } from "@/rapid-acquisition/district-question-votes";
@@ -28,7 +29,7 @@ export function MethodSeatFacts() {
           <li>{fmtCount(summary.districts)} districts: {fmtCount(summary.official)} from the state’s own count, {fmtCount(summary.measured)} measured, {fmtCount(summary.estimates)} estimates and {fmtCount(summary.withheld)} without a figure.</li>
           <li>A district is “measured” when at most {percent(methodology.measuredSplitShareAtMost)} of its vote came from shared precincts, and an “estimate” up to {percent(methodology.estimateSplitShareAtMost)}. Above that no figure is published, and the seat’s page says why.</li>
           <li>The same steps run on U.S. House districts, where the answer is known, miss it by {check(houseCheck)}. Against the ten states’ own counts they miss by {check(officialCheck)}.</li>
-          <li>These votes are shown on seat pages and in the finder. They do not change a state-legislative score, which still uses the seat’s own last general election.</li>
+          <li>These votes are shown on seat pages and in the finder. A state-legislative score uses the seat’s own last general election. It uses these votes instead only where one of the two parties had no candidate.</li>
         </ul>
         <h3>Ballot questions</h3>
         <p>{fmtCount(questions.questions)} statewide questions from 2022 and 2024 in {questions.states} states are placed the same way, in {fmtCount(questions.stateDistricts)} legislative and {fmtCount(questions.houseDistricts)} U.S. House districts. A question is used only when its precincts add up to the state’s published result. Left Field chose the questions and which answer counts as the left’s. <Link prefetch={false} href="/issues">All of them, with that choice shown</Link>.</p>
@@ -40,6 +41,7 @@ export function MethodSeatFacts() {
           <li>People come from the Census Bureau’s American Community Survey for 2020 to 2024, for the district as a whole. They are survey estimates of residents, not of voters. Left Field does not describe or list individual voters.</li>
           <li>“Seats like this one” ranks seats of the same office by how close they are on the presidential vote, renters, college graduates, household income, adults under 30, and Black, Hispanic and Asian residents. It says nothing about politics beyond those figures.</li>
           <li>A member’s record covers {MEMBER_RECORD_ISSUES.length} issues chosen by Left Field, read from Congress’s own bill records on {fmtDate(MEMBER_RECORDS_AS_OF)}. Not signing a bill is not the same as opposing it.</li>
+          <li>“Districts like this one” on a seat’s page and brief shows how state-house districts within {NEARBY_BANDS[0]} points of it in the 2024 presidential vote, or {NEARBY_BANDS[1]} where few are that close, voted on abortion, the minimum wage and marijuana in at least {NEARBY_MIN_STATES} other states. It is not an estimate for the district. Left Field tested one: with a state left out, the best model missed a district’s abortion vote by 4.5 points on average and its minimum-wage vote by 9, and adding income, education, age or race did not help.</li>
         </ul>
       </section>
 

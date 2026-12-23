@@ -29,7 +29,7 @@ export function OutcomeLine({ row, currentHolderId }: { row: SeatOutcomeRow | un
       <strong>2026:</strong>{whose} {row.outcome === "unknown" ? "Result not retained" : outcomeLabel(row.outcome)}
       {row.outcome !== "unknown" ? ` (${evidenceLabel(row.evidence)})` : ""}
       {notes.length > 0 ? ` · ${notes.join(" · ")}` : ""}
-      {` · as of ${row.observedAt}`}. <Link href="/outcomes">How the index did</Link>
+      {` · as of ${row.observedAt}`}. <Link className="screen-links" href="/outcomes">How the index did</Link>
     </p>
   );
 }

@@ -1,0 +1,172 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+
+import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/brief-notes";
+import { SeatFilingLine } from "@/components/filing-line";
+import { OutcomeLine } from "@/components/outcome-line";
+import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
+import { PrivateLink, PrivatePage } from "@/components/private-page";
+import { Gap } from "@/components/seat-cells";
+import { Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
+import { sharedWords } from "@/lib/campaign-math";
+import { outcomeFor } from "@/lib/outcome-ledger-view";
+import { planSeat } from "@/lib/planning-norms";
+import { filingEntryFor } from "@/lib/filing-calendar";
+import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import { BRIEF_NOTE_IDS, BRIEF_NOTES, briefBallots, briefFindings, sourceLink, votesToWin, type Ballot, type BriefNoteId } from "@/lib/seat-brief";
+import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFacts, seatFactsFor } from "@/lib/seat-facts";
+import { pageMetadata, publicOrigin } from "@/lib/seo";
+import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { filingFor } from "@/rapid-acquisition/filing-deadlines";
+import { memberRecordFor } from "@/rapid-acquisition/member-records";
+
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ id: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const seat = seatFactsFor((await params).id);
+  // One page per seat that repeats the seat's own page, so search engines are pointed at that one.
+  return seat ? { ...pageMetadata(`/priorities/${encodeURIComponent(seat.id)}`, `Seat brief: ${seat.label}`), robots: { index: false, follow: true } } : { title: "Brief not found", robots: { index: false, follow: false } };
+}
+
+const note = (id: BriefNoteId, look?: ReactNode) => <BriefNote id={id} {...BRIEF_NOTES[id]} look={look} />;
+
+function BallotTable({ ballot }: { ballot: Ballot }) {
+  const parties = new Set(ballot.lines.map((line) => line.party)), showParty = parties.size > 1;
+  return (
+    <div className="brief-ballot">
+      <table>
+        <caption>{ballot.title}<small> {fmtDate(ballot.date)}{ballot.totalVotes === null ? "" : `, ${fmtCount(ballot.totalVotes)} votes`}</small></caption>
+        <thead><tr><th scope="col">Candidate</th>{showParty && <th scope="col">Party</th>}<th scope="col">Votes</th><th scope="col">Share</th></tr></thead>
+        <tbody>
+          {ballot.lines.map((line, index) => (
+            <tr key={`${line.name}-${index}`}>
+              <th scope="row">{line.name}{line.holder && <small> holds the seat</small>}</th>
+              {showParty && <td>{line.party ?? <Gap reason="The returns print no party for this candidate." />}</td>}
+              <td>{line.votes === null ? <Gap reason="The state printed no count." /> : fmtCount(line.votes)}</td>
+              <td>{line.share === null ? <Gap reason="No share without a count." /> : `${line.share.toFixed(1)}%`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {ballot.notes.length > 0 && <p className="seat-note">{ballot.notes.join(" ")}</p>}
+    </div>
+  );
+}
+
+export default async function SeatBriefPage({ params }: Props) {
+  const id = (await params).id, seat = seatFactsFor(id);
+  if (!seat) notFound();
+  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), findings = briefFindings(seat, races, ballots, planned.shared);
+  const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
+  const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
+  const filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
+  const printed = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date()), scored = seatFacts().filter((other) => other.rank !== null).length;
+  return (
+    <Shell>
+      <PrivatePage />
+      <main id="content" className="page brief-page">
+        <PrivateLink className="back-link" href={`/priorities/${encodeURIComponent(seat.id)}`}>← {seat.label}</PrivateLink>
+        <BriefWorkbook seatId={seat.id} fileName={`seat-brief-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>
+          <header className="brief-head">
+            <p className="eyebrow">SEAT BRIEF · LEFT FIELD</p>
+            <h1>{seat.label}</h1>
+            <p className="lede">{CHAMBER_NAMES[seat.chamber]}. Held by {seat.holder}{seat.party === "Other" ? "" : `, ${seat.party}`}. {seat.nextElection === null ? "The next election is not recorded." : `Next election ${seat.nextElection}.`}</p>
+            <BriefNames />
+            <p className="brief-date">{printed}</p>
+          </header>
+
+          <section aria-labelledby="b-answer">
+            <h2 id="b-answer"><span>1</span> The answer</h2>
+            {note("answer")}
+            <div className="brief-findings">
+              <h3>What the record shows</h3>
+              <ul>
+                {findings.map((finding) => <li key={finding}>{finding}</li>)}
+                {seat.score !== null && seat.rank !== null && <li>Left Field scores it {seat.score.toFixed(1)}, number {fmtCount(seat.rank)} of {fmtCount(scored)} seats. The score ranks where to look first. It is not a forecast.</li>}
+              </ul>
+            </div>
+          </section>
+
+          <section aria-labelledby="b-votes">
+            <h2 id="b-votes"><span>2</span> Votes to win</h2>
+            {planned.shared.map((shared) => <p key={shared.race} className="seat-say">{sharedWords(shared)}</p>)}
+            {races.length > 0 && (
+              <table className="brief-votes">
+                <thead><tr><th scope="col">If this many people vote</th><th scope="col">Votes cast</th><th scope="col">Votes to win</th></tr></thead>
+                {races.map((race) => (
+                  <tbody key={race.race}>
+                    <tr><th scope="rowgroup" colSpan={3}>{race.race === "general" ? "General election" : planned.advance > 1 ? "All-party primary" : "Democratic primary"}<small> {race.aim.value === 50 ? "against one opponent" : race.aim.source}</small></th></tr>
+                    {race.rows.map(({ evidence, votesToWin: needed }) => <tr key={evidence.label}><th scope="row">{evidence.label}{evidence.source !== `${fmtCount(evidence.value)} votes.` && <small>{evidence.source}</small>}</th><td>{fmtCount(evidence.value)}</td><td><strong>{fmtCount(needed)}</strong></td></tr>)}
+                  </tbody>
+                ))}
+              </table>
+            )}
+            {races.length === 0 && planned.shared.length === 0 && <p className="seat-gap">No vote count or presidential figure is retained for this seat, so there is no number to work from.</p>}
+            {races.map((race) => race.crowded.length > 0 && <p key={race.race} className="seat-note">With more opponents a lower share can win. In nine of ten 2026 Democratic primaries, {race.crowded.map(({ candidates, share }) => `${share}% beat every rival in a field of ${["three", "four", "five", "six"][candidates - 3]}`).join(", and ")}.</p>)}
+            {races[0] && <p>As a check on scale: starting with {races[0].values.base}% support, winning at the first figure means about {fmtCount(races[0].plan.conversations)} conversations, or {fmtCount(races[0].plan.shiftsPerWeek)} volunteer shifts a week for {races[0].values.weeks} weeks. The contact rates behind that are starting guesses. <PrivateLink href={`/tools/campaign-math?seat=${encodeURIComponent(seat.id)}`}>Change them</PrivateLink>.</p>}
+          </section>
+
+          <section aria-labelledby="b-ran">
+            <h2 id="b-ran"><span>3</span> Who has run here</h2>
+            {ballots.length > 0 ? <div className="brief-ballots">{ballots.map((ballot) => <BallotTable key={ballot.id} ballot={ballot} />)}</div> : <p className="seat-gap">No earlier contest for this seat is retained.</p>}
+            {!seat.primary && seat.primaryReason && <p className="seat-gap">Primary: {seat.primaryReason}</p>}
+            {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
+            {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} />}
+            {note("candidates")}
+          </section>
+
+          <section aria-labelledby="b-holder">
+            <h2 id="b-holder"><span>4</span> The holder</h2>
+            {row && federal && <p>{row.personSummary}</p>}
+            {record && <MemberRecord record={record} />}
+            {note("holder")}
+          </section>
+
+          <section aria-labelledby="b-money">
+            <h2 id="b-money"><span>5</span> Money</h2>
+            {row && federal && row.incumbentCashOnHand !== null
+              ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
+              : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field retains no campaign finance reports for state offices."}</p>}
+            {note("money")}
+          </section>
+
+          <section aria-labelledby="b-filing">
+            <h2 id="b-filing"><span>6</span> Getting on the ballot</h2>
+            {seat.nextElection === null ? <p className="seat-gap">The seat’s next election is not recorded, so no filing date is given.</p> : filed ? <SeatFilingLine seat={seat} /> : <p className="seat-gap">The filing calendar does not reach {seat.nextElection} yet. The state’s election law or its elections office will have the rule.</p>}
+          </section>
+
+          <section aria-labelledby="b-district">
+            <h2 id="b-district"><span>7</span> The {place}</h2>
+            <h3>How it voted on the issues</h3>
+            <Issues seat={seat} answers={answers} />
+            <NearbyIssues seat={seat} />
+            <h3>Who lives here</h3>
+            <People seat={seat} profile={profileForSeat(seat)} />
+          </section>
+
+          <section aria-labelledby="b-organizers">
+            <h2 id="b-organizers"><span>8</span> Who organizes here</h2>
+            {note("organizers")}
+          </section>
+
+          <section aria-labelledby="b-sources">
+            <h2 id="b-sources"><span>9</span> Where this comes from</h2>
+            <BriefHours rows={BRIEF_NOTE_IDS.map((noteId) => ({ id: noteId, title: BRIEF_NOTES[noteId].title }))} />
+            <h3>From Left Field’s retained records</h3>
+            <ul className="brief-sources">
+              {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s retained returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
+              <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : "an estimate from precinct returns" : "none for this seat"}.</li>
+              <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>
+              {answers.length > 0 && <li>Ballot questions: the precincts’ own counts.</li>}
+              {record && <li>Bills: the official bill records on congress.gov.</li>}
+              <li>Every file, its publisher and its hash: <Link href="/sources">{new URL("/sources", publicOrigin).host}/sources</Link>. How each figure is worked out: <Link href="/methodology">{new URL("/methodology", publicOrigin).host}/methodology</Link>.</li>
+            </ul>
+            <p className="seat-note">This brief describes past results and public records. It does not predict who will win, and it is not legal advice on filing or campaign finance.</p>
+          </section>
+        </BriefWorkbook>
+      </main>
+    </Shell>
+  );
+}

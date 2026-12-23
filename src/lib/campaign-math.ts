@@ -128,6 +128,18 @@ export interface PlanSeat {
   readonly runoffShare: number | null;
   /** Candidates who go on from the primary: more than one where every party shares the ballot. */
   readonly advance: number;
+  /** Races where the district fills several places together and each voter can choose that many candidates. */
+  readonly shared: readonly SharedRace[];
+}
+/** The line between winning and missing in the last race that filled several places. `year` is null where no such count is retained; the votes are null where nobody missed. */
+export interface SharedRace { readonly race: Race; readonly places: number; readonly year: number | null; readonly lastIn: number | null; readonly firstOut: number | null }
+const votesText = (value: number): string => new Intl.NumberFormat("en-US").format(value);
+export function sharedWords({ race, places, year, lastIn, firstOut }: SharedRace): string {
+  const name = race === "general" ? "general election" : "Democratic primary", rule = `This district fills ${places} seats together, and each voter can choose ${places} candidates.`;
+  if (year === null) return `${rule} No count of a ${name} is retained here, so there is no line to beat yet.`;
+  return lastIn !== null && firstOut !== null
+    ? `${rule} In the ${year} ${name} the last candidate to win a ${race === "general" ? "seat" : "nomination"} had ${votesText(lastIn)} votes and the first to miss had ${votesText(firstOut)}.`
+    : `${rule} Nobody missed out in the ${year} ${name}, so it shows no line to beat.`;
 }
 /** By number of named candidates in 2026: the share that beat the first candidate to miss out in nine of ten primaries. */
 export interface TargetShare {
