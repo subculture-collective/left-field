@@ -32,7 +32,7 @@ npm run release:health -- --release <rel_release_id>
 
 The JSON report is deliberately sanitized to counts/statuses/durations. It checks the 541/441/100 universe, 497 valid geometries, source/snapshot status, coverage/quarantine count, unresolved current ingestion runs, seven-domain gate, and bounded repository reads. A local repository gate is clean only when `repositoryStatus` is `pass`. Overall production readiness remains non-pass because production telemetry is explicitly `not_observed`; this is not launch approval.
 
-Production telemetry comes from the monitor and the job check on NUC; see
+Production telemetry comes from the monitor and the job check on the production server; see
 [Alarms](#alarms).
 
 Run the lifecycle drill only on one loopback `*_test` database, with six distinct LOGIN users, nonproduction `NODE_ENV`, and `RELEASE_DRILL_OPT_IN=RUN_SYNTHETIC_RELEASE_DRILL` already supplied by the disposable test environment:
@@ -133,7 +133,7 @@ Only the root-owned, latched `/run/dsa-seats/feature-gates.json` signed v2 activ
 
 ### Alarms
 
-The NUC runs `/usr/local/sbin/dsa-seats-factual-monitor.sh` through
+The production server runs `/usr/local/sbin/dsa-seats-factual-monitor.sh` through
 `dsa-seats-factual-monitor.timer`. Inspect the latest result and its
 low-cardinality textfile metrics with:
 
@@ -144,14 +144,14 @@ sudo journalctl -u dsa-seats-factual-monitor.service --since today
 sudo sed -n '1,240p' /srv/server/monitoring/data/node-exporter-textfile/dsa_seats_factual.prom
 ```
 
-The monitor checks public HTTPS, the reverse-proxy hop, the NUC origin,
+The monitor checks public HTTPS, the reverse-proxy hop, the production server origin,
 container health, restricted database access, the published release pointer,
 the seven-domain gate, unresolved ingestion, and the exact map receipt/route
 contract. It emits no release, run, source, URL, address, or receipt identifiers
 as metric labels. When a check fails four times over about two minutes, the unit
 exits non-zero and its journal names the check.
 
-NUC's `homelab-job-metrics.timer` reads the result of every unit listed in
+The production server's `homelab-job-metrics.timer` reads the result of every unit listed in
 `/etc/homelab-job-metrics.json` every five minutes and reports to the Uptime
 Kuma monitor "Backups: nuc", which alerts on the ntfy topic `homelab`. It
 replaced Prometheus on 2026-12-11. Three Left Field units are listed there:
@@ -164,7 +164,7 @@ replaced Prometheus on 2026-12-11. Three Left Field units are listed there:
 
 A failed last run alerts at once. The age covers a timer that stopped: 360 hours
 lets one weekly drill be missed. To read the current state without alerting
-anyone, run `sudo /usr/local/sbin/homelab-job-check --dry-run` on NUC.
+anyone, run `sudo /usr/local/sbin/homelab-job-check --dry-run` on the production server.
 
 The encrypted factual backup runs through
 `dsa-seats-factual-backup.timer`. A successful backup includes the database,

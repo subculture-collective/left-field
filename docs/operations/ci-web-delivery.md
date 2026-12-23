@@ -14,17 +14,17 @@ credentials.
 
 The upload goes through a Tailscale relay and takes most of the Deploy run, so
 a Deploy run stops, without failing, once GitHub's main has moved past its
-commit: NUC would refuse to deploy it, and the newer run is queued behind it.
-A rerun of a Deploy run reuses the image NUC already received for that commit.
-NUC's gate refuses a commit until Gitea's static and acceptance jobs have passed
-on it, so before it asks NUC to deploy, the run waits up to 60 minutes for those
+commit: the production server would refuse to deploy it, and the newer run is queued behind it.
+A rerun of a Deploy run reuses the image the production server already received for that commit.
+The production server's gate refuses a commit until Gitea's static and acceptance jobs have passed
+on it, so before it asks the production server to deploy, the run waits up to 60 minutes for those
 statuses (read from Gitea's public API) and fails at once if either failed. If
-that API stays unreadable for about two minutes, the run leaves the check to NUC's
+that API stays unreadable for about two minutes, the run leaves the check to the production server's
 gate, as before.
 
 ## Web and data boundaries
 
-The fixed receiver selects only `app` in project `dsa-seats-r1` on NUC. It retains
+The fixed receiver selects only `app` in project `dsa-seats-r1` on the production server. It retains
 the secret-loading entrypoint, web-only password mount, read-only map volume,
 network, ports, health check and runtime settings. Migration, role-grant,
 release/operator, corrections, database and object-store services are excluded

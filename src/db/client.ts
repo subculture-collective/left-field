@@ -25,7 +25,7 @@ const nationwideFinalizerPoolOptions = (connectionString: string) => ({
   ...boundedPoolOptions(connectionString),
   // Nationwide cloning and digest recomputation are offline, serialized jobs.
   // Keep them bounded, but do not apply the 15-second request-path budget: a
-  // production member baseline takes roughly three minutes on the NUC.
+  // production member baseline takes roughly three minutes on the production server.
   query_timeout: 310_000,
   statement_timeout: 300_000,
   max: 2,

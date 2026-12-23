@@ -17,7 +17,7 @@ assets, entrypoint and command from the original image. It does not update npm,
 the operating-system packages or independent trust stores. Confirm Node's module
 ABI is unchanged and that the original filesystem layers precede the patch layer.
 
-Build on Kvant's host Docker daemon with the existing application image and the
+Build on the development host's host Docker daemon with the existing application image and the
 pinned official Node image available. Run an isolated canary using the effective
 production command, environment and read-only data mounts, with a temporary
 loopback listener. Verify public-page contracts and native dependencies before

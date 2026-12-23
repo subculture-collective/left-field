@@ -2,7 +2,7 @@
 
 Status: 2026-11-04. `state-primary-results-2026-v1` holds 9,550 contests from 49 jurisdictions' official 2026 primary returns (135 sources). Of the 6,271 seats on the 2026 ballot, the ledger settles the holder's primary for 5,551 (won, lost, pending, or not on the ballot) and records 169 incumbent primary losses. The rest are unsettled: 669 seats have no contest and 51 have a contest whose candidates the holder cannot be matched to.
 
-Update 2026-12-18: Arizona and Michigan are retained, both from Internet Archive captures read through Kvant's ISP exit. The layer now holds 10,025 contests from all 50 states and D.C. (137 sources). The ledger records 182 incumbent primary losses. The other rows below still carry their November 4 counts.
+Update 2026-12-18: Arizona and Michigan are retained, both from Internet Archive captures read through the development host's ISP exit. The layer now holds 10,025 contests from all 50 states and D.C. (137 sources). The ledger records 182 incumbent primary losses. The other rows below still carry their November 4 counts.
 
 Primaries held before 2026 are in a package of their own, `state-primary-results-2023-2025-v1` (New Jersey and Virginia, whose legislatures are elected in odd years). Only the state-legislative score reads it; the ledger never does. `src/rapid-acquisition/state-primary-results-earlier.ts` lists its adapters. New Jersey's lists print candidates' addresses, so their PDFs are pinned but not kept and the extracts have the addresses removed.
 
@@ -18,7 +18,7 @@ How the layer works, and how to add a state, is in `docs/data/outcome-ledger.md`
 | LA | 6 of 7 | The May 16 House party primaries were suspended for a redraw; those races moved to the November open primary, so no primary exists. |
 | others | 57 in total | Name matches the matcher leaves open on purpose (a different candidate with the holder's family name, as in TX-22 and AK-S2), nicknames outside the table (Bud, Arnie, Misha, Gus), roster names that differ from the ballot (TX House 87 "Caroline Fairly", NY Assembly 3 "De Stefano"), primaries in which the only line was a write-in, and independents who have no primary. |
 
-The runbook's residential network route for refusing publishers (a network namespace on Kvant) no longer exists. Arizona and Michigan came through the archive instead. Retaining the rest of NH and OH needs that route restored or another network path; the adapters and contract are ready for the files.
+The runbook's residential network route for refusing publishers (a network namespace on the development host) no longer exists. Arizona and Michigan came through the archive instead. Retaining the rest of NH and OH needs that route restored or another network path; the adapters and contract are ready for the files.
 
 ## Source caveats
 

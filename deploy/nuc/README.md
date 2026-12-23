@@ -1,4 +1,4 @@
-# NUC deployments
+# Production server deployments
 
 `compose.yml` is the disposable synthetic Task 10 preview. It is not a factual
 data deployment and its `seed` profile must never initialize a public factual
@@ -6,7 +6,7 @@ release.
 
 `factual.compose.yml` is the isolated factual R1 stack. It uses a different
 Compose project, database, raw-object volume, map volume, credentials, image
-tag, and NUC port (`3045`). The existing synthetic preview on `3044` is retained
+tag, and production server port (`3045`). The existing synthetic preview on `3044` is retained
 only for isolated forensic comparison. It must never be restored to the public
 route.
 
@@ -66,16 +66,16 @@ route.
    release/source label containing `Synthetic`, 541 seats, 497 valid
    geometries, 537 memberships, four explicit vacancies, seven current content
    digests, and no unresolved ingestion run. Verify the web login cannot write.
-7. Verify `http://10.0.0.56:3045/` and a browser render from Almaz. Only then
-   change the Almaz Caddy upstream from `3044` to `3045`, validate Caddy, reload
+7. Verify `http://192.0.2.56:3045/` and a browser render from the edge server. Only then
+   change the edge server Caddy upstream from `3044` to `3045`, validate Caddy, reload
    gracefully, and verify public HTTP and HTTPS bodies plus application assets.
 
-8. Register the backup, monitor and restore-drill units with NUC's job check:
+8. Register the backup, monitor and restore-drill units with the production server's job check:
    see "Alarms" in `docs/operations/release-runbook.md`.
 
 If factual R1 becomes unavailable and cannot be recovered in place, switch the
 public route to `seats-maintenance.Caddyfile` and return an explicit HTTP 503.
-Do not point public traffic at `10.0.0.56:3044`: serving synthetic records under
+Do not point public traffic at `192.0.2.56:3044`: serving synthetic records under
 the factual hostname is not an acceptable rollback. A future data rollback must
 target a separately verified prior factual release.
 

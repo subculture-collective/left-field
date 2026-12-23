@@ -1,6 +1,6 @@
 # Recover the backed-up published release
 
-Run the maintained factual restore script on NUC as root:
+Run the maintained factual restore script on the production server as root:
 
 ```sh
 /usr/local/sbin/dsa-seats-factual-restore-drill.sh --snapshot-only
@@ -12,11 +12,11 @@ The snapshot contract checks the backed-up release identity, seven stored conten
 
 The snapshot result uses a separate `dsa_seats_snapshot_restore.prom` file and `dsa_seats_snapshot_restore_*` metrics. It never updates `dsa_seats_restore_drill_*`, which continues to represent the original restore-plus-publication-lifecycle contract. Failure to parse the health report, a failed repository gate, or a changed published pointer fails the snapshot drill.
 
-`dsa-seats-snapshot-restore-drill.timer` runs the snapshot drill every Wednesday at 11:05 (NUC local time), outside the restic window. `DsaSeatsSnapshotRestoreFailed` fires when the latest run failed, and `DsaSeatsSnapshotRestoreStale` when no run has passed for fifteen days. Install both units in `/etc/systemd/system`. The script's defaults name another restic repository user and SSH key than NUC's backup uses, so give the drill the backup service's host drop-in: copy `/etc/systemd/system/dsa-seats-factual-backup.service.d/patrick-kvant.conf` (it sets `RESTIC_REPOSITORY` and `ROUTER_BACKUP_SSH_KEY`) to `/etc/systemd/system/dsa-seats-snapshot-restore-drill.service.d/patrick-kvant.conf`, root-owned, mode 0644. Then run `systemctl daemon-reload` and `systemctl enable --now dsa-seats-snapshot-restore-drill.timer`, and check the result with `systemctl show -p Environment dsa-seats-snapshot-restore-drill.service`. Copy the drop-in again whenever the backup's copy changes. The drill restores the exact application image recorded in the newest backup, so that image must stay on NUC until a newer backup replaces it.
+`dsa-seats-snapshot-restore-drill.timer` runs the snapshot drill every Wednesday at 11:05 (production server local time), outside the restic window. `DsaSeatsSnapshotRestoreFailed` fires when the latest run failed, and `DsaSeatsSnapshotRestoreStale` when no run has passed for fifteen days. Install both units in `/etc/systemd/system`. The script's defaults name another restic repository user and SSH key than the production server's backup uses, so give the drill the backup service's host drop-in: copy `/etc/systemd/system/dsa-seats-factual-backup.service.d/patrick-kvant.conf` (it sets `RESTIC_REPOSITORY` and `ROUTER_BACKUP_SSH_KEY`) to `/etc/systemd/system/dsa-seats-snapshot-restore-drill.service.d/patrick-kvant.conf`, root-owned, mode 0644. Then run `systemctl daemon-reload` and `systemctl enable --now dsa-seats-snapshot-restore-drill.timer`, and check the result with `systemctl show -p Environment dsa-seats-snapshot-restore-drill.service`. Copy the drop-in again whenever the backup's copy changes. The drill restores the exact application image recorded in the newest backup, so that image must stay on the production server until a newer backup replaces it.
 
 Without arguments the script still runs the original rollback/roll-forward exercise. That exercise currently rejects the August full release: it selects the legacy publication path, but the required predecessor proofs and unchanged-content inheritance do not exist. A successful snapshot drill does not qualify release promotion, rollback followed by roll-forward, production telemetry, or a production cutover. Do not invent proof records or weaken those publication checks to make that exercise pass.
 
-Prerequisites include the current restic password file, trusted SSH host key, NUC backup key, exact application/PostGIS/MinIO server images, the pinned MinIO client, and retained FEC TLS material. The client archive is on Dozor at `/srv/recovery/images/minio-mc-a7fe349ef4bd.tar.zst`; verify SHA256 `682a8948ad1dd6c69496573f68592add9ec3a87fd18caed72ef5b2291690f8f2` before loading it. Verify loaded client image ID `sha256:a7fe349ef4bd8521fb8497f55c6042871b2ae640607cf99d9bede5e9bdf11727`. This drill does not prove reconstruction on a blank host without those prerequisites.
+Prerequisites include the current restic password file, trusted SSH host key, production server backup key, exact application/PostGIS/MinIO server images, the pinned MinIO client, and retained FEC TLS material. The client archive is on the monitoring host at `/srv/recovery/images/minio-mc-a7fe349ef4bd.tar.zst`; verify SHA256 `682a8948ad1dd6c69496573f68592add9ec3a87fd18caed72ef5b2291690f8f2` before loading it. Verify loaded client image ID `sha256:a7fe349ef4bd8521fb8497f55c6042871b2ae640607cf99d9bede5e9bdf11727`. This drill does not prove reconstruction on a blank host without those prerequisites.
 
 Environment overrides for repository, key, evidence directory, metrics destination and restore subnet remain available. Keep snapshot and lifecycle metric destinations separate. Unknown or extra command-line arguments are rejected before any restore work begins.
 
@@ -47,7 +47,7 @@ Run `backup-factual.sh --check-source-only` to verify identity without taking a
 backup, changing metrics or pausing stores. A deployment that omits both valid
 source labels and a matching retained receipt remains a backup failure.
 
-The NUC deployment retains its existing Kvant data2 Restic repository, SSH key
+The production server deployment retains its existing backup host Restic repository, SSH key
 path, two local staging generations and LAN-bound ntfy destination. Long-term Restic retention remains fourteen daily,
 eight weekly and twelve monthly snapshots. Backup success and an isolated
 restore remain separate acceptance checks.
