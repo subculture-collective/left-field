@@ -4,7 +4,7 @@ Status: 2026-11-04. `state-primary-results-2026-v1` holds 9,550 contests from 49
 
 Update 2026-12-18: Arizona and Michigan are retained, both from Internet Archive captures read through the development host's ISP exit. The layer now holds 10,025 contests from all 50 states and D.C. (137 sources). The ledger records 182 incumbent primary losses. The other rows below still carry their November 4 counts.
 
-Primaries held before 2026 are in a package of their own, `state-primary-results-2023-2025-v1` (New Jersey and Virginia, whose legislatures are elected in odd years). Only the state-legislative score reads it; the ledger never does. `src/rapid-acquisition/state-primary-results-earlier.ts` lists its adapters. New Jersey's lists print candidates' addresses, so their PDFs are pinned but not kept and the extracts have the addresses removed.
+Primaries held before 2026 are in a package of their own, `state-primary-results-2023-2025-v1` (New Jersey and Virginia, whose legislatures are elected in odd years). Only the state-legislative score reads it; the ledger never does. `src/rapid-acquisition/state-primary-results-earlier.ts` lists its adapters. New Jersey's lists print candidates' addresses, so their PDFs are pinned but not kept and the extracts have the addresses removed. That holds for every New Jersey list kept here, the 2022 to 2026 House and 2026 Senate primaries and the 2023 and 2025 general elections too (`scripts/redact-candidate-addresses.ts --check`).
 
 How the layer works, and how to add a state, is in `docs/data/outcome-ledger.md`.
 

@@ -34,6 +34,8 @@ The additive certification-availability assessment now retains N.J.S.A. 19:23-57
 
 The official PDFs include candidate mailing or street addresses. Those bytes are retained only as part of the original public source documents; the derived receipt excludes every address field and retains only candidate name, votes, `(w)` marker, and `*` incumbent marker.
 
+Update, 2026-12-23: the repository no longer keeps those PDFs or the addresses in them. The three PDFs are pinned in the source lock as `nonretained` entries that keep their URL, byte size and SHA-256, so the state's public files can be fetched again and compared. The three text extracts now have the Address column blanked and every other column in place; the lock pins them as they are now. This receipt is unchanged: `sourceFileSha256` is still the original PDF's hash, and `derivedTextSha256` is the hash of the extract as `pdftotext -layout` wrote it, before the column was blanked. Those earlier extract hashes, with the lines blanked per list, are in [`new-jersey-candidate-address-redaction-v1.json`](./new-jersey-candidate-address-redaction-v1.json). The contests, names, votes and markers parse the same from the cleaned extracts. `scripts/redact-candidate-addresses.ts` does the cleaning and, with `--check`, verifies it.
+
 Official sources:
 
 - [New Jersey 2022 election information](https://www.nj.gov/state/elections/election-information-2022.shtml)

@@ -246,7 +246,7 @@ export function buildStateLegislativeGeneralResults(root = process.cwd(), lock: 
       return [{ sourceId: source.id, supersedes: source.supersedes }];
     });
     for (const source of adapter.sources) {
-      readRetainedSource(lock, source.id, root);
+      if (!source.withoutAddresses) readRetainedSource(lock, source.id, root);
       const { bytes } = readRetainedSource(lock, parsedSourceId(source), root);
       const readSource = (sourceId: string): Buffer => {
         const companion = adapter.sources.find((candidate) => candidate.id === sourceId) ?? fail(`COMPANION_UNKNOWN:${adapter.stateCode}:${sourceId}`);

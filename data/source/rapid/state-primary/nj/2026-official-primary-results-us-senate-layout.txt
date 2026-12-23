@@ -6,9 +6,9 @@
 
 
 Name                     Address                 Party        County      Slogan                               Tally
-CORY BOOKER (w) *        8 LOMBARDY STREET       Democratic
-                         P.O. BOX 346
-                         NEWARK, NJ 07102
+CORY BOOKER (w) *                                Democratic
+
+
 
                                                               ATLANTIC   ATLANTIC COUNTY DEMOCRATIC            14,950
                                                                          COMMITTEE
@@ -59,14 +59,14 @@ CORY BOOKER (w) *        8 LOMBARDY STREET       Democratic
                                                                                             Total            587,980
 07/27/2026                                      Official List                                         Page 2 of 6
 
-                                         Candidates for US Senate
-                    For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                              * denotes incumbent
 
 
 
 Name                     Address                    Party        County      Slogan                             Tally
-JUSTIN MURPHY (w)        20 WORRELL ROAD            Republican
-                         TABERNACLE, NJ 08088
+JUSTIN MURPHY (w)                                   Republican
+
 
 
 
@@ -116,14 +116,14 @@ JUSTIN MURPHY (w)        20 WORRELL ROAD            Republican
                                                                                               Total           82,272
 07/27/2026                                    Official List                                             Page 3 of 6
 
-                                     Candidates for US Senate
-                For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                 Address                      Party        County       Slogan                                Tally
-RICHARD TABOR        P.O. BOX 1216                Republican
-                     MOUNTAINSIDE, NJ 07092
+RICHARD TABOR                                     Republican
+
 
 
 
@@ -174,14 +174,14 @@ RICHARD TABOR        P.O. BOX 1216                Republican
                                                                                                Total            71,915
 07/27/2026                              Official List                                             Page 4 of 6
 
-                                  Candidates for US Senate
-             For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name              Address                   Party        County       Slogan                                Tally
-ALEX ZDAN         P.O. BOX 8053             Republican
-                  TRENTON, NJ 08650
+ALEX ZDAN                                   Republican
+
 
 
 
@@ -231,14 +231,14 @@ ALEX ZDAN         P.O. BOX 8053             Republican
                                                                                          Total            66,183
 07/27/2026                                      Official List                                           Page 5 of 6
 
-                                         Candidates for US Senate
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                      Address                   Party        County       Slogan                              Tally
-ROBERT S. LEBOVICS        P.O. BOX 206              Republican
-                          ENGLEWOOD, NJ 07631
+ROBERT S. LEBOVICS                                  Republican
+
 
 
 
@@ -287,14 +287,14 @@ ROBERT S. LEBOVICS        P.O. BOX 206              Republican
 
                                                                                                 Total           26,280
 07/27/2026                               Official List                          Page 6 of 6
-                                  Candidates for US Senate
-                For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 Candidate Totals for Party
-Democratic                                       1
+Democratic
 
-Republican                                       4
+Republican
 
 
 Total Candidates                                 5

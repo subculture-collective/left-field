@@ -1,0 +1,147 @@
+{
+  "schema": "new-jersey-candidate-address-redaction-v1",
+  "note": "New Jersey's candidate lists print each candidate's postal address. The retained extracts have that column blanked and the PDFs are not kept; each PDF is locked by URL, size and SHA-256, so the state's public file can be fetched again and compared. `extractBefore` is the extract as pdftotext wrote it, which is what the older receipts hash.",
+  "lists": [
+    {
+      "pdfId": "nj-2022-official-primary-results-us-house-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2022/2022-official-primary-results-us-house.pdf",
+      "pdfByteSize": 36191,
+      "pdfSha256": "b45986dd93c57e67c2ce31e5e0d7acd6378ddb9becd7d60befc38601b2a807a8",
+      "extractId": "nj-2022-official-primary-results-us-house-text",
+      "extractPath": "data/source/elections/primary-results/new-jersey/2022/official-primary-results-us-house.txt",
+      "extractBefore": {
+        "byteSize": 61052,
+        "sha256": "4825bfe55e409f3b8ea73a6f84b74ab4686845e7341d39ab407211ad281cc9fd"
+      },
+      "extractByteSize": 55446,
+      "extractSha256": "86615d4e044b27925381f3b0b6cba402a70e345ac8df0d4f031b1a50b4072993",
+      "addressLines": 124
+    },
+    {
+      "pdfId": "nj-2024-official-primary-results-us-house-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2024/2024-official-primary-results-us-house.pdf",
+      "pdfByteSize": 117625,
+      "pdfSha256": "90f8090d6138db048e3dc43b35a03a4936683e191e7fbe90d52ee26bf11cf485",
+      "extractId": "nj-2024-official-primary-results-us-house-text",
+      "extractPath": "data/source/elections/primary-results/new-jersey/2024/official-primary-results-us-house.txt",
+      "extractBefore": {
+        "byteSize": 54561,
+        "sha256": "c2b739d30c430e1e5aea8ac06dc0ce7998f6b3edef6a541741913254a4970910"
+      },
+      "extractByteSize": 49409,
+      "extractSha256": "40e2a3afdbccd597b1f5037d4a9181e551fa7ac268336299482375406218bb2a",
+      "addressLines": 112
+    },
+    {
+      "pdfId": "nj-2026-official-primary-results-us-house-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-house.pdf",
+      "pdfByteSize": 151010,
+      "pdfSha256": "63f7a09bf07e463f1967994c4fe8d10a971cce479ef6275cce9852d2a8566a42",
+      "extractId": "nj-2026-official-primary-results-us-house-text",
+      "extractPath": "data/source/elections/primary-results/new-jersey/2026/official-primary-results-us-house.txt",
+      "extractBefore": {
+        "byteSize": 60756,
+        "sha256": "65b240fc094c93530f4a4eafbed2dc995a393ae1649cfb80e6b18720eed7c94a"
+      },
+      "extractByteSize": 55628,
+      "extractSha256": "507dd132629fc302cd9bf822a67d8605e5cd4ffc23465da83e0eec5fd8859bbc",
+      "addressLines": 118
+    },
+    {
+      "pdfId": "nj-2026-primary-us-house-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-house.pdf",
+      "pdfByteSize": 151010,
+      "pdfSha256": "63f7a09bf07e463f1967994c4fe8d10a971cce479ef6275cce9852d2a8566a42",
+      "extractId": "nj-2026-primary-us-house-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-primary/nj/2026-official-primary-results-us-house-layout.txt",
+      "extractBefore": {
+        "byteSize": 60756,
+        "sha256": "65b240fc094c93530f4a4eafbed2dc995a393ae1649cfb80e6b18720eed7c94a"
+      },
+      "extractByteSize": 55628,
+      "extractSha256": "507dd132629fc302cd9bf822a67d8605e5cd4ffc23465da83e0eec5fd8859bbc",
+      "addressLines": 118
+    },
+    {
+      "pdfId": "nj-2026-primary-us-senate-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-primary-results-us-senate.pdf",
+      "pdfByteSize": 63485,
+      "pdfSha256": "45efbfd56b856f60fbc1568ab1845cbe8bb0b71cab95de943c50a30d5820ebfe",
+      "extractId": "nj-2026-primary-us-senate-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-primary/nj/2026-official-primary-results-us-senate-layout.txt",
+      "extractBefore": {
+        "byteSize": 21892,
+        "sha256": "0691cc631a60bfa392076d10c0111a2d72e1ac78cab419ee9fd711b7e7961b8f"
+      },
+      "extractByteSize": 20949,
+      "extractSha256": "29aa637997340e20e491101dae5820cad43d5b6c53c285d7381fbf59dd2a40a1",
+      "addressLines": 11
+    },
+    {
+      "pdfId": "nj-2023-general-state-senate-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2023/2023-official-general-results-state-senate.pdf",
+      "pdfByteSize": 123611,
+      "pdfSha256": "cdd339ba234c0374edbf73233a1d790a0918536909a24c94b9cb59c71e6a957c",
+      "extractId": "nj-2023-general-state-senate-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-general/nj/2023-general-state-senate-layout.txt",
+      "extractBefore": {
+        "byteSize": 64162,
+        "sha256": "3b0b730dc5271ef1f1127d92e5e527ad61ce6040b4fd743350b84ca71a42c2fa"
+      },
+      "extractByteSize": 54201,
+      "extractSha256": "844982d0d0b6df568d7a4f48d84a8d4eed54b770c510dc03f7d9d4681894480a",
+      "addressLines": 178
+    },
+    {
+      "pdfId": "nj-2025-general-assembly-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2025/2025-official-general-results-general-assembly.pdf",
+      "pdfByteSize": 217678,
+      "pdfSha256": "a6c0c46c050135efa9700c4ec73126684169d9b29c516c84579c9312f93df49a",
+      "extractId": "nj-2025-general-assembly-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-general/nj/2025-general-assembly-layout.txt",
+      "extractBefore": {
+        "byteSize": 102770,
+        "sha256": "e38da0d3b419e9be31ad2986ab5f1f8be7d3bf2cdf38857ececaaa158b5a506e"
+      },
+      "extractByteSize": 90901,
+      "extractSha256": "3fbfefd2e527cafabb891e04310b2400a16888d56f50647ab3c2405db4fb392f",
+      "addressLines": 333
+    },
+    {
+      "pdfId": "nj-2023-primary-state-senate-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2023/2023-official-primary-results-state-senate.pdf",
+      "pdfByteSize": 96267,
+      "pdfSha256": "20fff2cf57a1e70449b04c17f9b16a09c1bea729611f918e36894cd7f375192a",
+      "extractId": "nj-2023-primary-state-senate-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-primary/nj/2023-official-primary-results-state-senate-layout.txt",
+      "extractBefore": null,
+      "extractByteSize": 68956,
+      "extractSha256": "5217e202a27f987f4ff223f645cb017ab98a2a0b766bebc66338bf1aea3b34d2",
+      "addressLines": 0
+    },
+    {
+      "pdfId": "nj-2025-primary-general-assembly-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2025/2025-official-primary-results-general-assembly.pdf",
+      "pdfByteSize": 140983,
+      "pdfSha256": "7fa60ffefbd9c1ab66fd2111c01479a4086e2f9a880ccbd8e9d6d4845311126b",
+      "extractId": "nj-2025-primary-general-assembly-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-primary/nj/2025-official-primary-results-general-assembly-layout.txt",
+      "extractBefore": null,
+      "extractByteSize": 141653,
+      "extractSha256": "526e1652605a462f201d240c3fd0f377fa05a426f1e5037438cde0bca9dc6319",
+      "addressLines": 0
+    },
+    {
+      "pdfId": "nj-2025-primary-state-senate-pdf",
+      "pdfUrl": "https://www.nj.gov/state/elections/assets/pdf/election-results/2025/2025-official-primary-results-state-senate.pdf",
+      "pdfByteSize": 33271,
+      "pdfSha256": "5bbb7df88353a5525748fa78a6436e9c1cf04233b6f003ed03609f087cc0c086",
+      "extractId": "nj-2025-primary-state-senate-pdf-pdftotext-layout",
+      "extractPath": "data/source/rapid/state-primary/nj/2025-official-primary-results-state-senate-layout.txt",
+      "extractBefore": null,
+      "extractByteSize": 2068,
+      "extractSha256": "217fec6a7dfca9c563c6749c2a107993ef33286a3629a8f8332c582bfaa6a329",
+      "addressLines": 0
+    }
+  ]
+}

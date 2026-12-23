@@ -1,3 +1,4 @@
+import { withoutAddresses } from "../new-jersey-addresses";
 import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from "../state-legislative-general-results";
 
 /**
@@ -16,8 +17,8 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * elected in 2023. There are no write-in lines.
  */
 const SOURCES: readonly (StateGeneralSource & { chamber: "upper" | "lower"; seats: number })[] = [
-  { id: "nj-2025-general-assembly-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2025/2025-official-general-results-general-assembly.pdf", path: "data/source/rapid/state-general/nj/2025-general-assembly.pdf", cycleYear: 2025, electionDate: "2025-11-04", note: "40 Assembly districts, two seats each.", pdfLayoutExtract: true, chamber: "lower", seats: 2 },
-  { id: "nj-2023-general-state-senate-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2023/2023-official-general-results-state-senate.pdf", path: "data/source/rapid/state-general/nj/2023-general-state-senate.pdf", cycleYear: 2023, electionDate: "2023-11-07", note: "40 Senate districts.", pdfLayoutExtract: true, chamber: "upper", seats: 1 },
+  { id: "nj-2025-general-assembly-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2025/2025-official-general-results-general-assembly.pdf", path: "data/source/rapid/state-general/nj/2025-general-assembly.pdf", cycleYear: 2025, electionDate: "2025-11-04", note: "40 Assembly districts, two seats each.", pdfLayoutExtract: true, withoutAddresses, chamber: "lower", seats: 2 },
+  { id: "nj-2023-general-state-senate-pdf", url: "https://www.nj.gov/state/elections/assets/pdf/election-results/2023/2023-official-general-results-state-senate.pdf", path: "data/source/rapid/state-general/nj/2023-general-state-senate.pdf", cycleYear: 2023, electionDate: "2023-11-07", note: "40 Senate districts.", pdfLayoutExtract: true, withoutAddresses, chamber: "upper", seats: 1 },
 ];
 
 const UNITS = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"];
@@ -82,7 +83,7 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
 export const NEW_JERSEY_GENERAL: StateGeneralAdapter = {
   stateCode: "NJ",
   authority: "New Jersey Division of Elections, official general election results",
-  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note, pdfLayoutExtract }) => ({ id, url, path, cycleYear, electionDate, note, pdfLayoutExtract })),
+  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note, pdfLayoutExtract, withoutAddresses: filter }) => ({ id, url, path, cycleYear, electionDate, note, pdfLayoutExtract, withoutAddresses: filter })),
   expectedContests: { "nj-2025-general-assembly-pdf": 40, "nj-2023-general-state-senate-pdf": 40 },
   parse,
 };

@@ -8,8 +8,8 @@
 Name                    Address                      Party        County       Slogan                            Tally
 
 First Congressional District: BURLINGTON (part) - CAMDEN - GLOUCESTER (part) Counties
-DONALD NORCROSS (w) *   P.O. BOX 160                 Democratic
-                        COLLINGSWOOD, NJ 08108
+DONALD NORCROSS (w) *                                Democratic
+
 
 
 
@@ -23,8 +23,8 @@ DONALD NORCROSS (w) *   P.O. BOX 160                 Democratic
 
                                                                                          Total                 66,059
 
-DAMON GALDO (w)         1000 BUCKINGHAM DRIVE        Republican
-                        WEST DEPTFORD, NJ 08086
+DAMON GALDO (w)                                      Republican
+
 
 
 
@@ -41,8 +41,8 @@ DAMON GALDO (w)         1000 BUCKINGHAM DRIVE        Republican
                                                                                          Total                 82,324
 07/27/2026                                        Official List                                          Page 2 of 19
 
-                                  Candidates for House of Representatives
-                      For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                                  denotes incumbent
 
 
 
@@ -50,9 +50,9 @@ Name                       Address                    Party        County      S
 
 Second Congressional District: ATLANTIC - CAPE MAY - CUMBERLAND - GLOUCESTER (part) - OCEAN (part) -
 SALEM Counties
-JEFF VAN DREW (w) *        P.O. BOX 671               Republican
-                           CAPE MAY COURT HOUSE, NJ
-                           08210
+JEFF VAN DREW (w) *                                   Republican
+
+
 
 
                                                                    ATLANTIC   OFFICIAL ENDORSED CANDIDATE          10,532
@@ -70,8 +70,8 @@ JEFF VAN DREW (w) *        P.O. BOX 671               Republican
 
                                                                                            Total                 35,602
 
-ZACK MULLOCK (w)           P.O. BOX 553               Democratic
-                           CAPE MAY, NJ 08204
+ZACK MULLOCK (w)                                      Democratic
+
 
 
 
@@ -90,8 +90,8 @@ ZACK MULLOCK (w)           P.O. BOX 553               Democratic
 
                                                                                            Total                 17,698
 
-TIM ALEXANDER              P.O. BOX 818               Democratic
-                           OCEANVILLE, NJ 08231
+TIM ALEXANDER                                         Democratic
+
 
 
 
@@ -111,8 +111,8 @@ TIM ALEXANDER              P.O. BOX 818               Democratic
                                                                                            Total                 12,168
 07/27/2026                                  Official List                                          Page 3 of 19
 
-                           Candidates for House of Representatives
-               For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                                   incumbent
 
 
 
@@ -120,8 +120,8 @@ Name                Address                    Party        County      Slogan  
 
 Second Congressional District: ATLANTIC - CAPE MAY - CUMBERLAND - GLOUCESTER (part) - OCEAN (part) -
 SALEM Counties
-BAYLY WINDER        302 NORTH HIGH STREET      Democratic
-                    MILLVILLE, NJ 08332
+BAYLY WINDER                                   Democratic
+
 
 
 
@@ -140,8 +140,8 @@ BAYLY WINDER        302 NORTH HIGH STREET      Democratic
 
                                                                                     Total                   9,846
 
-TERRI REESE         400 DOLPHIN AVENUE         Democratic
-                    NORTHFIELD, NJ 08225
+TERRI REESE                                    Democratic
+
 
 
 
@@ -164,8 +164,8 @@ TERRI REESE         400 DOLPHIN AVENUE         Democratic
                                                                                     Total                  80,047
 07/27/2026                                        Official List                                            Page 4 of 19
 
-                                 Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
@@ -173,8 +173,8 @@ Name                      Address                    Party        County       S
 
 Third Congressional District: BURLINGTON (part) - MERCER (part) - MONMOUTH (part) Counties
 
-HERB CONAWAY (w) *        P.O. BOX 493               Democratic
-                          WILLINGBORO, NJ 08046
+HERB CONAWAY (w) *                                   Democratic
+
 
 
 
@@ -187,8 +187,8 @@ HERB CONAWAY (w) *        P.O. BOX 493               Democratic
 
                                                                                            Total                   50,437
 
-MICHAEL P. MCGUIRE (w)    60 RUSTIC WAY              Republican
-                          FREEHOLD, NJ 07728
+MICHAEL P. MCGUIRE (w)                               Republican
+
 
 
 
@@ -201,8 +201,8 @@ MICHAEL P. MCGUIRE (w)    60 RUSTIC WAY              Republican
 
                                                                                            Total                   14,810
 
-JASON CULLEN              P.O. BOX 186               Republican
-                          MANALAPAN, NJ 07726
+JASON CULLEN                                         Republican
+
 
 
 
@@ -215,8 +215,8 @@ JASON CULLEN              P.O. BOX 186               Republican
 
                                                                                            Total                    6,238
 
-JUSTIN BARBERA            1601 ROUTE 70              Republican
-                          SOUTHAMPTON, NJ 08088
+JUSTIN BARBERA                                       Republican
+
 
 
 
@@ -233,16 +233,16 @@ JUSTIN BARBERA            1601 ROUTE 70              Republican
                                                                                            Total                   76,004
 07/27/2026                                           Official List                                          Page 5 of 19
 
-                                   Candidates for House of Representatives
-                    For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                       Address                      Party        County     Slogan                                Tally
 
 Fourth Congressional District: MONMOUTH (part) - OCEAN (part) Counties
-CHRISTOPHER H. SMITH (w) * P.O. BOX 1266                Republican
-                           TOMS RIVER, NJ 08754
+CHRISTOPHER H. SMITH (w) *                              Republican
+
 
 
 
@@ -253,9 +253,9 @@ CHRISTOPHER H. SMITH (w) * P.O. BOX 1266                Republican
 
                                                                                              Total                  34,110
 
-RACHEL PEACE (w)           P.O. BOX 1124                Democratic
-                           915 BENNETTS MILLS ROAD
-                           JACKSON, NJ 08527
+RACHEL PEACE (w)                                        Democratic
+
+
 
 
                                                                      MONMOUTH   OFFICIAL MONMOUTH COUNTY               8,577
@@ -265,8 +265,8 @@ RACHEL PEACE (w)           P.O. BOX 1124                Democratic
 
                                                                                              Total                  20,782
 
-JOHN BLAKE                 P.O. BOX 4001                Democratic
-                           BRICK, NJ 08723
+JOHN BLAKE                                              Democratic
+
 
 
 
@@ -281,16 +281,16 @@ JOHN BLAKE                 P.O. BOX 4001                Democratic
                                                                                              Total                  62,653
 07/27/2026                                     Official List                                        Page 6 of 19
 
-                                Candidates for House of Representatives
-                   For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                    Address                   Party        County    Slogan                               Tally
 
 Fifth Congressional District: BERGEN (part) - PASSAIC (part) - SUSSEX (part) Counties
-JOSH GOTTHEIMER (w) *   P.O. BOX 584              Democratic
-                        RIDGEWOOD, NJ 07451
+JOSH GOTTHEIMER (w) *                             Democratic
+
 
 
 
@@ -304,8 +304,8 @@ JOSH GOTTHEIMER (w) *   P.O. BOX 584              Democratic
 
                                                                                      Total                  38,077
 
-SEAN KIRRANE (w)        395 FALETTI CIRCLE        Republican
-                        RIVER VALE, NJ 07675
+SEAN KIRRANE (w)                                  Republican
+
 
 
 
@@ -322,16 +322,16 @@ SEAN KIRRANE (w)        395 FALETTI CIRCLE        Republican
                                                                                      Total                  57,606
 07/27/2026                                          Official List                                           Page 7 of 19
 
-                                 Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                               * denotes incumbent
 
 
 
 Name                      Address                      Party        County      Slogan                                Tally
 
 Sixth Congressional District: MIDDLESEX (part) - MONMOUTH (part) Counties
-FRANK PALLONE JR. (w) *   P.O. BOX 3176                Democratic
-                          LONG BRANCH, NJ 07740
+FRANK PALLONE JR. (w) *                                Democratic
+
 
 
 
@@ -342,8 +342,8 @@ FRANK PALLONE JR. (w) *   P.O. BOX 3176                Democratic
 
                                                                                              Total                   32,761
 
-HILLARY HERZIG (w)        P.O. BOX 7                   Republican
-                          OCEANPORT, NJ 07757
+HILLARY HERZIG (w)                                     Republican
+
 
 
 
@@ -354,8 +354,8 @@ HILLARY HERZIG (w)        P.O. BOX 7                   Republican
 
                                                                                              Total                   13,055
 
-JOHN HSU                  219 WEST SHIRLEY AVENUE      Democratic
-                          EDISON, NJ 08820
+JOHN HSU                                               Democratic
+
 
 
 
@@ -366,8 +366,8 @@ JOHN HSU                  219 WEST SHIRLEY AVENUE      Democratic
 
                                                                                              Total                   13,304
 
-KATIE BANSIL              507 ALBERMARLE STREET        Democratic
-                          RAHWAY, NJ 07065
+KATIE BANSIL                                           Democratic
+
 
 
 
@@ -382,8 +382,8 @@ KATIE BANSIL              507 ALBERMARLE STREET        Democratic
                                                                                              Total                   62,957
 07/27/2026                                          Official List                                            Page 8 of 19
 
-                                   Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
@@ -391,8 +391,8 @@ Name                       Address                       Party        County    
 
 Seventh Congressional District: HUNTERDON - MORRIS (part) - SOMERSET (part) - SUSSEX (part) - UNION
 (part) - WARREN Counties
-THOMAS H. KEAN JR. (w) *   P.O. BOX 999                  Republican
-                           EDISON, NJ 08818
+THOMAS H. KEAN JR. (w) *                                 Republican
+
 
 
 
@@ -412,8 +412,8 @@ THOMAS H. KEAN JR. (w) *   P.O. BOX 999                  Republican
 
                                                                                               Total                  35,080
 
-REBECCA BENNETT (w)        P.O. BOX 139                  Democratic
-                           SOMERVILLE, NJ 08876
+REBECCA BENNETT (w)                                      Democratic
+
 
 
 
@@ -433,9 +433,9 @@ REBECCA BENNETT (w)        P.O. BOX 139                  Democratic
 
                                                                                               Total                  27,525
 
-TINA SHAH                  153 CENTRAL AVENUE Apt-Unit   Democratic
-                           53
-                           WESTFIELD, NJ 07090
+TINA SHAH                                                Democratic
+
+
 
 
                                                                       HUNTERDON   ICU DOCTOR PROTECTING                 1,487
@@ -454,8 +454,8 @@ TINA SHAH                  153 CENTRAL AVENUE Apt-Unit   Democratic
                                                                                               Total                  12,146
 07/27/2026                                    Official List                                          Page 9 of 19
 
-                            Candidates for House of Representatives
-               For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
@@ -463,8 +463,8 @@ Name                 Address                     Party        County      Slogan
 
 Seventh Congressional District: HUNTERDON - MORRIS (part) - SOMERSET (part) - SUSSEX (part) - UNION
 (part) - WARREN Counties
-BRIAN VARELA         P.O. BOX 381                Democratic
-                     LONG VALLEY, NJ 07853
+BRIAN VARELA                                     Democratic
+
 
 
 
@@ -483,8 +483,8 @@ BRIAN VARELA         P.O. BOX 381                Democratic
 
                                                                                       Total                  11,614
 
-MICHAEL ROTH         P.O. BOX 1096               Democratic
-                     MOUNTAINSIDE, NJ 07092
+MICHAEL ROTH                                     Democratic
+
 
 
 
@@ -507,17 +507,17 @@ MICHAEL ROTH         P.O. BOX 1096               Democratic
                                                                                       Total                  95,817
 07/27/2026                                        Official List                                      Page 10 of 19
 
-                                  Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                      Address                      Party        County   Slogan                             Tally
 
 Eighth Congressional District: ESSEX (part) - HUDSON (part) - UNION (part) Counties
-ROB MENENDEZ (w) *        123 TOWN SQUARE PLACE Apt-   Democratic
-                          Unit 515
-                          JERSEY CITY, NJ 07310
+ROB MENENDEZ (w) *                                     Democratic
+
+
 
 
                                                                     ESSEX    ESSEX COUNTY DEMOCRATIC             1,952
@@ -529,8 +529,8 @@ ROB MENENDEZ (w) *        123 TOWN SQUARE PLACE Apt-   Democratic
 
                                                                                          Total                 28,509
 
-MUSSAB ALI                P.O. BOX 8327                Democratic
-                          JERSEY CITY, NJ 07306
+MUSSAB ALI                                             Democratic
+
 
 
 
@@ -547,16 +547,16 @@ MUSSAB ALI                P.O. BOX 8327                Democratic
                                                                                          Total                 41,439
 07/27/2026                                    Official List                                         Page 11 of 19
 
-                                Candidates for House of Representatives
-                   For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                    Address                  Party        County    Slogan                                 Tally
 
 Ninth Congressional District: BERGEN (part) - HUDSON (part) - PASSAIC (part) Counties
-NELIDA POU (w) *        P.O. BOX 2696            Democratic
-                        PATERSON, NJ 07509
+NELIDA POU (w) *                                 Democratic
+
 
 
 
@@ -570,8 +570,8 @@ NELIDA POU (w) *        P.O. BOX 2696            Democratic
 
                                                                                      Total                   27,790
 
-ROSIE PINO (w)          P.O. BOX 25              Republican
-                        CLIFTON, NJ 07015
+ROSIE PINO (w)                                   Republican
+
 
 
 
@@ -584,8 +584,8 @@ ROSIE PINO (w)          P.O. BOX 25              Republican
 
                                                                                      Total                    6,711
 
-TIFFANY BURRESS         P.O. BOX 999             Republican
-                        EDISON, NJ 08818
+TIFFANY BURRESS                                  Republican
+
 
 
 
@@ -602,16 +602,16 @@ TIFFANY BURRESS         P.O. BOX 999             Republican
                                                                                      Total                   40,867
 07/27/2026                                         Official List                                       Page 12 of 19
 
-                                  Candidates for House of Representatives
-                    For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                              * denotes incumbent
 
 
 
 Name                       Address                    Party        County   Slogan                                Tally
 
 Tenth Congressional District: ESSEX (part) - HUDSON (part) - UNION (part) Counties
-LAMONICA R. MCIVER (w) *   P.O. BOX 25585             Democratic
-                           NEWARK, NJ 07101
+LAMONICA R. MCIVER (w) *                              Democratic
+
 
 
 
@@ -624,8 +624,8 @@ LAMONICA R. MCIVER (w) *   P.O. BOX 25585             Democratic
 
                                                                                         Total                   38,769
 
-CARMEN BUCCO (w)           338 NORTH 18TH STREET      Republican
-                           KENILWORTH, NJ 07033
+CARMEN BUCCO (w)                                      Republican
+
 
 
 
@@ -639,9 +639,9 @@ CARMEN BUCCO (w)           338 NORTH 18TH STREET      Republican
 
                                                                                         Total                    4,359
 
-LAWRENCE D. POSTER         P.O. BOX 304               Democratic
-                           634 EAGLE ROCK AVENUE
-                           WEST ORANGE, NJ 07052
+LAWRENCE D. POSTER                                    Democratic
+
+
 
 
                                                                    ESSEX    DEMOCRAT FOR THE MIDDLE CLASS          2,653
@@ -657,17 +657,17 @@ LAWRENCE D. POSTER         P.O. BOX 304               Democratic
                                                                                         Total                   50,063
 07/27/2026                                         Official List                                          Page 13 of 19
 
-                                    Candidates for House of Representatives
-                       For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                                   denotes incumbent
 
 
 
 Name                        Address                     Party        County    Slogan                                Tally
 
 Eleventh Congressional District: ESSEX (part) - MORRIS (part) - PASSAIC (part) Counties
-ANALILIA MEJIA (w) *        13 MUNICIPAL PLAZA          Democratic
-                            P.O. BOX 41
-                            BLOOMFIELD, NJ 07003
+ANALILIA MEJIA (w) *                                    Democratic
+
+
 
 
                                                                      ESSEX     ESSEX COUNTY DEMOCRATIC               26,512
@@ -680,8 +680,8 @@ ANALILIA MEJIA (w) *        13 MUNICIPAL PLAZA          Democratic
 
                                                                                             Total                   52,908
 
-JOE HATHAWAY (w)            P.O. BOX 999                Republican
-                            EDISON, NJ 08818
+JOE HATHAWAY (w)                                        Republican
+
 
 
 
@@ -694,8 +694,8 @@ JOE HATHAWAY (w)            P.O. BOX 999                Republican
 
                                                                                             Total                   23,961
 
-DONALD CRESITELLO           9 ATNO AVENUE               Democratic
-                            MORRISTOWN, NJ 07960
+DONALD CRESITELLO                                       Democratic
+
 
 
 
@@ -708,8 +708,8 @@ DONALD CRESITELLO           9 ATNO AVENUE               Democratic
 
                                                                                             Total                    4,443
 
-JUSTIN STRICKLAND           P.O. BOX 6                  Democratic
-                            CHATHAM BOROUGH, NJ 07928
+JUSTIN STRICKLAND                                       Democratic
+
 
 
 
@@ -722,20 +722,20 @@ JUSTIN STRICKLAND           P.O. BOX 6                  Democratic
 
                                                                                             Total                    3,929
 
-JOSEPH B. LEWIS II          P.O. BOX 114                Democratic
-                            MONTVILLE, NJ 07045
+JOSEPH B. LEWIS II                                      Democratic
+
 07/27/2026                                      Official List                                       Page 14 of 19
 
-                                  Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Name                      Address                  Party        County    Slogan                               Tally
 
 Eleventh Congressional District: ESSEX (part) - MORRIS (part) - PASSAIC (part) Counties
-JOSEPH B. LEWIS II        P.O. BOX 114             Democratic
-                          MONTVILLE, NJ 07045
+JOSEPH B. LEWIS II                                 Democratic
+
 
 
 
@@ -752,8 +752,8 @@ JOSEPH B. LEWIS II        P.O. BOX 114             Democratic
                                                                                       Total                  88,748
 07/27/2026                                        Official List                                          Page 15 of 19
 
-                               Candidates for House of Representatives
-                  For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
@@ -761,8 +761,8 @@ Name                   Address                       Party        County      Sl
 
 Twelfth Congressional District: MERCER (part) - MIDDLESEX (part) - SOMERSET (part) - UNION (part) Counties
 
-ADAM HAMAWY (w)        P.O. BOX 2050                 Democratic
-                       PRINCETON, NJ 08540
+ADAM HAMAWY (w)                                      Democratic
+
 
 
 
@@ -777,9 +777,9 @@ ADAM HAMAWY (w)        P.O. BOX 2050                 Democratic
 
                                                                                            Total                  22,265
 
-GREGG MELE (w)         108 WATCHUNG AVENUE Apt-Unit Republican
-                       1020
-                       PLAINFIELD, NJ 07060
+GREGG MELE (w)                                       Republican
+
+
 
 
                                                                   MERCER      ENDORSED MERCER COUNTY                 2,031
@@ -794,8 +794,8 @@ GREGG MELE (w)         108 WATCHUNG AVENUE Apt-Unit Republican
 
                                                                                            Total                  13,298
 
-BRAD COHEN             P.O. BOX 24                   Democratic
-                       EAST BRUNSWICK, NJ 08816
+BRAD COHEN                                           Democratic
+
 
 
 
@@ -810,8 +810,8 @@ BRAD COHEN             P.O. BOX 24                   Democratic
 
                                                                                            Total                  11,353
 
-SAM WANG               P.O. BOX 1284                 Democratic
-                       PRINCETON, NJ 08542
+SAM WANG                                             Democratic
+
 
 
 
@@ -825,8 +825,8 @@ SAM WANG               P.O. BOX 1284                 Democratic
                                                                               ESTAMOS CONTIGO SIEMPRE
 07/27/2026                                         Official List                                             Page 16 of 19
 
-                                  Candidates for House of Representatives
-                     For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
@@ -834,17 +834,17 @@ Name                      Address                        Party        County    
 
 Twelfth Congressional District: MERCER (part) - MIDDLESEX (part) - SOMERSET (part) - UNION (part) Counties
 
-SAM WANG                  P.O. BOX 1284                  Democratic
-                          PRINCETON, NJ 08542
+SAM WANG                                                 Democratic
+
 
 
 
 
                                                                                                Total                   7,286
 
-SHANEL Y. ROBINSON        873 HAMILTON STREET Apt-Unit   Democratic
-                          250
-                          SOMERSET, NJ 08873
+SHANEL Y. ROBINSON                                       Democratic
+
+
 
 
                                                                       MERCER      VETERAN. TRAILBLAZER. LEADER               894
@@ -858,8 +858,8 @@ SHANEL Y. ROBINSON        873 HAMILTON STREET Apt-Unit   Democratic
 
                                                                                                Total                   6,905
 
-VERLINA REYNOLDS-         P.O. BOX 140                   Democratic
-JACKSON                   TRENTON, NJ 08609
+VERLINA REYNOLDS-                                        Democratic
+JACKSON
 
 
 
@@ -874,8 +874,8 @@ JACKSON                   TRENTON, NJ 08609
 
                                                                                                Total                   6,858
 
-SUE ALTMAN                P.O. BOX 1274                  Democratic
-                          PRINCETON, NJ 08542
+SUE ALTMAN                                               Democratic
+
 
 
 
@@ -890,8 +890,8 @@ SUE ALTMAN                P.O. BOX 1274                  Democratic
 
                                                                                                Total                   6,595
 
-SQUIRE SERVANCE           P.O. BOX 142                   Democratic
-                          PENNINGTON, NJ 08534
+SQUIRE SERVANCE                                          Democratic
+
 
 
 
@@ -899,8 +899,8 @@ SQUIRE SERVANCE           P.O. BOX 142                   Democratic
                                                                                   CHANGE
 07/27/2026                                      Official List                                          Page 17 of 19
 
-                               Candidates for House of Representatives
-                  For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+                                                                      incumbent
 
 
 
@@ -908,8 +908,8 @@ Name                   Address                      Party        County      Slo
 
 Twelfth Congressional District: MERCER (part) - MIDDLESEX (part) - SOMERSET (part) - UNION (part) Counties
 
-SQUIRE SERVANCE        P.O. BOX 142                 Democratic
-                       PENNINGTON, NJ 08534
+SQUIRE SERVANCE                                     Democratic
+
 
 
 
@@ -922,8 +922,8 @@ SQUIRE SERVANCE        P.O. BOX 142                 Democratic
 
                                                                                          Total                   4,273
 
-ADRIAN O. MAPP         535 WEST 8TH STREET          Democratic
-                       PLAINFIELD, NJ 07060
+ADRIAN O. MAPP                                      Democratic
+
 
 
 
@@ -938,8 +938,8 @@ ADRIAN O. MAPP         535 WEST 8TH STREET          Democratic
 
                                                                                          Total                   3,389
 
-SUJIT SINGH            9 WALNUT COURT               Democratic
-                       PRINCETON JUNCTION, NJ 08550
+SUJIT SINGH                                         Democratic
+
 
 
 
@@ -954,8 +954,8 @@ SUJIT SINGH            9 WALNUT COURT               Democratic
 
                                                                                          Total                   3,045
 
-JAY VAINGANKAR         P.O. BOX 125                 Democratic
-                       PRINCETON JUNCTION, NJ 08550
+JAY VAINGANKAR                                      Democratic
+
 
 
 
@@ -971,8 +971,8 @@ JAY VAINGANKAR         P.O. BOX 125                 Democratic
                                                                                          Total                   2,348
 07/27/2026                                   Official List                                            Page 18 of 19
 
-                            Candidates for House of Representatives
-                For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
@@ -980,8 +980,8 @@ Name                 Address                     Party        County      Slogan
 
 Twelfth Congressional District: MERCER (part) - MIDDLESEX (part) - SOMERSET (part) - UNION (part) Counties
 
-MATT ADAMS           P.O. BOX 91                 Democratic
-                     MIDDLESEX, NJ 08846
+MATT ADAMS                                       Democratic
+
 
 
 
@@ -996,8 +996,8 @@ MATT ADAMS           P.O. BOX 91                 Democratic
 
                                                                                        Total                    1,613
 
-ELIJAH DIXON         643 WEST STATE STREET       Democratic
-                     TRENTON, NJ 08618
+ELIJAH DIXON                                     Democratic
+
 
 
 
@@ -1012,8 +1012,8 @@ ELIJAH DIXON         643 WEST STATE STREET       Democratic
 
                                                                                        Total                    1,150
 
-KYLE LITTLE          4311 BIRCHWOOD COURT        Democratic
-                     NORTH BRUNSWICK, NJ 08902
+KYLE LITTLE                                      Democratic
+
 
 
 
@@ -1030,17 +1030,17 @@ KYLE LITTLE          4311 BIRCHWOOD COURT        Democratic
 
 
                                                                                        Total                   91,052
-                                           Official List
+
 07/27/2026                                                                      Page 19 of 19
-                             Candidates for House of Representatives
-                For PRIMARY ELECTION 06/02/2026 Election, * denotes incumbent
+
+
 
 
 
 Candidate Totals for Party
-Democratic                                         38
+Democratic
 
-Republican                                         14
+Republican
 
 
 Total Candidates                                   52

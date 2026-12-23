@@ -211,7 +211,7 @@ export function buildStatePrimaryResults2026(root = process.cwd(), lock: SourceL
       if (!findSourceLockEntry(lock, source.supersedes)) fail(`SUPERSEDED_NOT_RETAINED:${adapter.stateCode}:${source.supersedes}`);
       return [{ sourceId: source.id, supersedes: source.supersedes }];
     });
-    const stateContests = parseStatePrimaryAdapter(adapter, (source) => { readRetainedSource(lock, source.id, root); return readRetainedSource(lock, parsedSourceId(source), root).bytes; });
+    const stateContests = parseStatePrimaryAdapter(adapter, (source) => { if (!source.withoutAddresses) readRetainedSource(lock, source.id, root); return readRetainedSource(lock, parsedSourceId(source), root).bytes; });
     const byOffice = Object.fromEntries(Object.entries(countByOffice(stateContests)).filter(([, count]) => count > 0));
     const unofficial = adapter.sources.filter((source) => source.resultStatus === "unofficial").map((source) => source.id);
     states.push({ stateCode: adapter.stateCode, system: adapter.system, sourceIds: adapter.sources.map((source) => source.id), contests: stateContests.length, byOffice, ...(unofficial.length > 0 ? { unofficialSourceIds: unofficial } : {}), ...(supersessions.length > 0 ? { supersessions } : {}) });
