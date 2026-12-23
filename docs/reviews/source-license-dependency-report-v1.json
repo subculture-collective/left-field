@@ -2877,7 +2877,7 @@
     {"id":"senate-score-v01-projection-v1","url":"urn:dsa-seats:senate-score-v01-projection:v1","sha256":"6f59b1aeaac1b56ea261201ad49bea6cd2260864b54f3804ee0a59b6a0436ae1","byteSize":208949,"kind":"derived_artifact","medsl":false},
     {"id":"senate-service-starts","url":"urn:dsa-seats:senate-service-starts:v1","sha256":"5046be52d31cc0b335c23aa3cd46871a03ebc0c2c1c4f6cbecd730474d6b50b8","byteSize":25734,"kind":"derived_artifact","medsl":false},
     {"id":"senate-xml","url":"https://www.senate.gov/general/contact_information/senators_cfm.xml","sha256":"00f0bd82509392b70d90b2a53f173b62718287cf2ba6ec97bd60215737acfe94","byteSize":52541,"kind":"source","medsl":false},
-    {"id":"state-district-presidential-2024-v1","url":"urn:dsa-seats:state-district-presidential-2024:v1","sha256":"9781bff2e1bbb36aaf8059db2d3f3ef57fd8b06454b52f1352a8538ead1890c6","byteSize":1617480,"kind":"derived_artifact","medsl":false},
+    {"id":"state-district-presidential-2024-v1","url":"urn:dsa-seats:state-district-presidential-2024:v1","sha256":"da2343952f62d2b31e25fe768db03608a26ff16b78c6c1e8c68deb84151f8280","byteSize":1660520,"kind":"derived_artifact","medsl":false},
     {"id":"state-legislative-general-results-v1","url":"urn:dsa-seats:state-legislative-general-results:v1","sha256":"f71f80bf943adfd348e260d80390bd0106999dac913f93ac4ba059e4a6ac1dce","byteSize":14088989,"kind":"derived_artifact","medsl":false},
     {"id":"state-legislative-map-ak-v1","url":"urn:dsa-seats:state-legislative-map-ak:v1","sha256":"ab8e62abe1bf7a9a4fac8a9ee5e6fb56346d57a0a46916dea8f195166d36d155","byteSize":256293,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-map-al-v1","url":"urn:dsa-seats:state-legislative-map-al:v1","sha256":"0dc8086482e3ec32e51c03070bb0191d93e3ae9a0c5e3024474e08df17ca334c","byteSize":242647,"kind":"derived_map","medsl":false},
@@ -3144,7 +3144,7 @@
     {"id":"wy-2026-general-results-zip","url":"https://sos.wyo.gov/Elections/Docs/2026/Results/General/2026_Wyoming_General_Results.zip","sha256":"c378306bd8df97437a3d11fac7792e23a8297a7e3eded8129a9cd61e3e654ff1","byteSize":647239,"kind":"official_state_returns","medsl":false},
     {"id":"wy-2026-primary-results-zip","url":"https://sos.wyo.gov/Elections/Docs/2026/Results/Primary/2026_Wyoming_Primary_Results.zip","sha256":"f17a674877d0e069198c4c914c1deb104deb8849d7de3624ad105c14c4cb6416","byteSize":1110807,"kind":"official_state_returns","medsl":false}
   ],
-  "sourceLockSha256": "5a84b062f6190e52ce808a3bf8f35d534e4f07218e2a5677aaa136ad0a5cd084",
+  "sourceLockSha256": "bf70b6e5379ce5c22be1492d3ca455a16081506fffaf60976680ac221a66ce13",
   "activeRelease": {
     "id": "priority-index-release-v1",
     "modelVersion": "v1.31",

@@ -94,6 +94,7 @@
     "acquire:rapid-county-cvap": "tsx scripts/rapid/acquire-county-cvap.ts",
     "generate:rapid-county-cvap": "tsx scripts/rapid/generate-county-cvap.ts",
     "acquire:district-profiles": "tsx scripts/rapid/acquire-district-profiles.ts",
+    "generate:state-district-presidential-2024": "tsx scripts/rapid/generate-state-district-presidential-2024.ts",
     "generate:district-profiles": "tsx scripts/rapid/generate-district-profiles.ts",
     "generate:house-score-v04-shadow": "tsx scripts/rapid/generate-house-score-v04-shadow.ts",
     "generate:house-score-v04-active": "tsx scripts/rapid/generate-house-score-v04-active.ts",
