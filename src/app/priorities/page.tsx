@@ -7,6 +7,7 @@ import { formatPartisanMargin } from "@/lib/house-priority-index";
 import { heldResultLabel, outcomeFor } from "@/lib/outcome-ledger-view";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { DEFAULT_MINIMUM_INPUTS, holderPartyName, lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings } from "@/lib/priority-index-view";
+import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/", "Election seat research", "Ranked research profiles for U.S. House and Senate seats, governorships, and state-legislative seats, with the evidence behind each score.");
@@ -41,7 +42,8 @@ export default async function Priorities({ searchParams }: Props) {
       (!query ||
         `${row.districtLabel} ${row.incumbentName} ${row.officialHouseName}`
           .toLocaleLowerCase("en-US")
-          .includes(query)) &&
+          .includes(query) ||
+        stateNameStartsWith(row.stateCode, query)) &&
       (!state || row.stateCode === state) &&
       (!route || row.qualifyingRoute === route) &&
       (!chamber || row.chamber === chamber) &&
@@ -120,7 +122,7 @@ export default async function Priorities({ searchParams }: Props) {
             <input
               name="q"
               defaultValue={value(params.q)}
-              placeholder="District or incumbent"
+              placeholder="State, district or incumbent"
             />
           </label>
           <label>

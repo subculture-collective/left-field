@@ -196,10 +196,12 @@ function build(): SeatFacts[] {
     const record = stateLegislativeSeatRecord(seat.seatId)!, key = `${seat.stateCode}|${seat.chamber}|${districtKey(seat.district)}`;
     const facts = { id: seat.seatId, label: seat.seatLabel, stateCode: seat.stateCode, chamber: chamberOf(seat.chamber) };
     const general = record.lastGeneral, primary = record.lastPrimary;
+    // A margin between the parties means nothing where only one of them ran.
+    const bothRan = general.value !== null && (named(general.value, "Democratic") ?? 0) > 0 && (named(general.value, "Republican") ?? 0) > 0;
     return {
       ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: seat.nextElection.value?.year ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
-      general: general.value ? { ...contestOf(general.value), democraticMargin: seat.generalMargin.value?.democraticMargin ?? null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null } : null, generalReason: general.value ? null : general.reason,
+      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
       ...districtPresident(key),
       ...people(facts),

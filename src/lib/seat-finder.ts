@@ -1,5 +1,7 @@
 import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
+import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 
+import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
 import { answersForSeat, CHAMBER_NAMES, type SeatAnswer, type SeatContest, type SeatFacts, type SeatPeople } from "./seat-facts";
 
@@ -14,6 +16,10 @@ type Choice = Readonly<{ label: string; test: (seat: SeatFacts) => boolean }>;
 export const partyPrimaryShare = (seat: SeatFacts): number | null =>
   seat.primary?.kind === "party_primary" && seat.primary.contested && seat.primary.places === 1 ? seat.primary.share : null;
 const wonUnder = (limit: number) => (seat: SeatFacts): boolean => { const share = partyPrimaryShare(seat); return share !== null && share < limit && seat.primary!.won !== false; };
+/** Only where one seat was filled and the holder won it. Leading a first round and losing the runoff is not winning. */
+const winningLead = (contest: SeatContest | null): number | null => contest?.places === 1 && contest.won === true && contest.lead !== null && contest.lead > 0 ? contest.lead : null;
+const primaryLead = (seat: SeatFacts): number | null => seat.primary?.kind === "party_primary" ? winningLead(seat.primary) : null;
+const wonBy = (votes: number) => (seat: SeatFacts): boolean => (primaryLead(seat) ?? Infinity) < votes;
 const margin = (seat: SeatFacts): number | null => seat.president?.margin ?? null;
 
 export const PARTY_CHOICES: Readonly<Record<string, Choice>> = {
@@ -26,6 +32,8 @@ export const PRIMARY_CHOICES: Readonly<Record<string, Choice>> = {
   under55: { label: "Holder won with under 55%", test: wonUnder(55) },
   under60: { label: "Holder won with under 60%", test: wonUnder(60) },
   under70: { label: "Holder won with under 70%", test: wonUnder(70) },
+  by500: { label: "Holder won by under 500 votes", test: wonBy(500) },
+  by2000: { label: "Holder won by under 2,000 votes", test: wonBy(2000) },
   lost: { label: "Holder lost", test: (seat) => seat.primary?.won === false },
   contested: { label: "Contested", test: (seat) => seat.primary?.contested === true },
   unopposed: { label: "Unopposed", test: (seat) => seat.primary?.contested === false },
@@ -67,16 +75,19 @@ export type PeopleKey = keyof typeof PEOPLE_CHOICES;
 export const SHARE_STEPS = [5, 10, 20, 30, 40, 50, 60, 70, 80] as const;
 export const SUPPORT_STEPS = [40, 50, 55, 60, 65, 70, 75, 80] as const;
 
-const close = (seat: SeatFacts, points: number): boolean => seat.general?.democraticMargin != null && (seat.general.democrats ?? 0) > 0 && (seat.general.republicans ?? 0) > 0 && Math.abs(seat.general.democraticMargin) <= points;
+const close = (seat: SeatFacts, points: number): boolean => seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= points;
 
 /** Smallest first; a seat with no value goes last whichever way the list runs. */
 const SORT_KEYS = {
   rank: { label: "Priority rank", value: (seat: SeatFacts) => seat.rank },
   primary_share: { label: "Holder's primary share, lowest first", value: partyPrimaryShare },
   primary_votes: { label: "Votes cast in the primary, fewest first", value: (seat: SeatFacts) => seat.primary?.totalVotes ?? null },
+  primary_lead: { label: "Lead in the primary, fewest votes first", value: primaryLead },
   general_close: { label: "Closest general election", value: (seat: SeatFacts) => seat.general?.democraticMargin == null ? null : Math.abs(seat.general.democraticMargin) },
+  general_lead: { label: "Lead in the general, fewest votes first", value: (seat: SeatFacts) => winningLead(seat.general) },
   harris: { label: "Harris's largest leads", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : -value; } },
   president_close: { label: "Closest for president", value: (seat: SeatFacts) => { const value = margin(seat); return value === null ? null : Math.abs(value); } },
+  next: { label: "Next election, soonest first", value: (seat: SeatFacts) => seat.nextElection !== null && !electionHeld(seat.nextElection) ? seat.nextElection : null },
 } as const;
 export type SortKey = keyof typeof SORT_KEYS | "issue" | "people" | "name";
 export const SORT_CHOICES: Readonly<Record<SortKey, string>> = {
@@ -145,7 +156,7 @@ const pick = (choices: Readonly<Record<string, Choice>>, key: string, seat: Seat
 export function findSeats(seats: readonly SeatFacts[], query: SeatQuery, answersFor: (seat: SeatFacts) => readonly SeatAnswer[] = answersForSeat): FoundSeat[] {
   const needle = query.q.toLocaleLowerCase("en-US");
   const found = seats.filter((seat) =>
-    (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle)) &&
+    (!needle || `${seat.label} ${seat.holder}`.toLocaleLowerCase("en-US").includes(needle) || stateNameStartsWith(seat.stateCode, needle)) &&
     (!query.state || seat.stateCode === query.state) && (!query.chamber || seat.chamber === query.chamber) && (!query.next || String(seat.nextElection) === query.next) &&
     pick(PARTY_CHOICES, query.party, seat) && pick(PRIMARY_CHOICES, query.primary, seat) && pick(GENERAL_CHOICES, query.general, seat) && pick(PRESIDENT_CHOICES, query.president, seat) && pick(SCORED_CHOICES, query.scored, seat) &&
     (!query.people || (seat.people?.[query.people] ?? -1) >= (query.share ?? 0)))
@@ -163,7 +174,7 @@ export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who won a primary under 60%", why: "In districts Harris carried by 30 or more, where the primary decides the seat.", query: { party: "D", primary: "under60", president: "harris30", sort: "primary_share" } },
   { title: "Republicans in districts Harris carried", why: "The holder's party and the district's presidential vote disagree.", query: { party: "R", president: "harris", sort: "harris" } },
   { title: "Harris districts where no Democrat ran", why: "Nobody has tested these seats in the last general election.", query: { general: "no_democrat", president: "harris", sort: "harris" } },
-  { title: "Small Democratic primaries", why: "Contested primaries, fewest votes first: where a few hundred conversations count most.", query: { party: "D", primary: "contested", president: "harris10", sort: "primary_votes" } },
+  { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
   { title: "Renter-majority districts held by Democrats", why: "At least half of households rent.", query: { party: "D", people: "renters", share: 50, sort: "people" } },
 ];
@@ -191,5 +202,8 @@ const cell = (value: string | number | null): string => {
   const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 };
-export const seatsCsv = (rows: readonly FoundSeat[]): string =>
-  `${[CSV_COLUMNS.map(([header]) => header).join(","), ...rows.map((row) => CSV_COLUMNS.map(([, value]) => cell(value(row))).join(","))].join("\r\n")}\r\n`;
+/** The last two columns name the release the scores come from, so a saved file can be told from a newer one. */
+export const seatsCsv = (rows: readonly FoundSeat[], release: Readonly<{ version: string; publishedAt: string }>): string => {
+  const columns: readonly Column[] = [...CSV_COLUMNS, ["priority_model", () => release.version], ["priority_published", () => release.publishedAt]];
+  return `${[columns.map(([header]) => header).join(","), ...rows.map((row) => columns.map(([, value]) => cell(value(row))).join(","))].join("\r\n")}\r\n`;
+};

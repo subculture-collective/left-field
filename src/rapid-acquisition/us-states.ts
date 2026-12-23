@@ -11,5 +11,8 @@ export const US_STATE_CODES: Readonly<Record<string, string>> = {
 
 export const US_STATE_NAMES: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(US_STATE_CODES).map(([name, code]) => [code, name]));
 
+/** Whether a lower-case search is the start of the state's name, so "kansas" does not bring in Arkansas. */
+export const stateNameStartsWith = (code: string, needle: string): boolean => (US_STATE_NAMES[code] ?? "").toLocaleLowerCase("en-US").startsWith(needle);
+
 /** The fifty states that elect senators, sorted by code. */
 export const SENATE_STATE_CODES: readonly string[] = Object.values(US_STATE_CODES).filter((code) => code !== "DC").sort();
