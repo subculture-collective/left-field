@@ -38,6 +38,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
     { href: "/tools/precincts", name: "Where to knock", what: "A district’s precincts in order" },
     { href: "/tools/polling", name: "Poll the district", what: "Sample, questions, weights and methods", isPrivate: true },
     { href: "/tools/brief", name: "Write the brief", what: "A few printed pages for the people who decide" },
+    { href: "/ballot-access", name: "Get on the ballot", what: "Fees and signatures in every state" },
     { href: "/calendar", name: "File on time", what: "Every state’s 2027 and 2028 deadlines" },
   ] },
 ];

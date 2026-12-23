@@ -697,6 +697,12 @@ export default async function Sources() {
               use="Where workers at private employers voted on a union since October 2020, the count at each workplace and which districts its city is in."
             />
             <SourceInput
+              title="Ballot access"
+              coverage="50 states and DC"
+              source="State election laws, candidate guides, fee lists and party rules, read by hand"
+              use="The fee, the signatures and who can run, for each office. Each rule links the pages it was read from."
+            />
+            <SourceInput
               title="City elections"
               coverage="2027"
               source="City clerks, county and state election offices, city charters and state laws"

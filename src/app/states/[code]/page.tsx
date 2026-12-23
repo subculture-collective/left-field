@@ -11,6 +11,7 @@ import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/compon
 import { People } from "@/components/seat-intelligence";
 import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-elections";
 import { VoterList } from "@/components/voter-list";
+import { ballotHref, ballotRule, ballotWords } from "@/lib/ballot-access";
 import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elections";
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
@@ -68,6 +69,17 @@ function Filing({ entry, now }: { entry: FilingEntry; now: Date }) {
       <p className="state-date">{entry.deadline.date ? <><strong>{fmtDate(entry.deadline.date)}</strong> <span>{daysLeft(entry.deadline.date, now)}</span></> : <strong>Not set</strong>}</p>
       <p>To run for {entry.offices.replace(/^(State|Governor)/, (word) => word.toLowerCase())} in {entry.year}. {entry.primary.date ? `The primary is ${fmtDate(entry.primary.date)}.` : "The primary date is not set."}{entry.deadline.basis === "law" ? " Worked out from the state’s election law; the state has not published it." : ""} <Link href={`/calendar#${entry.id}`}>The rule</Link></p>
     </li>
+  );
+}
+
+/** The fee and signatures for each office here, then how long a candidate has to have been a Democrat. */
+function HandIn({ code, offices }: { code: string; offices: readonly OfficeSummary[] }) {
+  const rules = offices.flatMap(({ chamber, name }) => { const rule = ballotRule(code, chamber); return rule ? [{ rule, name: code === "DC" ? "Council" : name }] : []; }), party = rules[0]?.rule.party;
+  return (
+    <>
+      <dl className="ballot-detail">{rules.map(({ rule, name }) => <div key={rule.chamber}><dt><Link prefetch={false} href={ballotHref(code, rule.chamber)}>{name}<span className="sr-only">: the rule and its sources</span></Link></dt><dd>{ballotWords(rule)}</dd></div>)}</dl>
+      <p className="seat-note">{party ? `${party} ` : ""}Each office opens the rest of its rule: when to start collecting, who can run and where it comes from.</p>
+    </>
   );
 }
 
@@ -183,6 +195,8 @@ export default async function StatePage({ params }: Props) {
           <h2 id="filing-title">When to file</h2>
           {state.filings.length > 0 ? <ul className="state-filings">{state.filings.map((entry) => <Filing key={entry.id} entry={entry} now={now} />)}</ul> : <p className="seat-gap">The filing calendar covers the 50 states’ 2027 and 2028 elections and not {district ? "the District of Columbia" : name}.</p>}
           {state.filings.length > 0 && <p><a href={`/calendar/filing-deadlines.ics?state=${state.code}`}>Add {name}’s dates to your calendar</a></p>}
+          <h3>What to hand in for the Democratic primary</h3>
+          <HandIn code={state.code} offices={offices} />
         </section>
 
         <OpenAndSpecial code={state.code} name={name} now={now} />

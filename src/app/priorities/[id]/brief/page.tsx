@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/brief-notes";
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
+import { BallotDetail } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
@@ -23,6 +24,7 @@ import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
+import { ballotRuleFor, ballotWords } from "@/lib/ballot-access";
 import { filingEntryFor } from "@/lib/filing-calendar";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { serviceSentence } from "@/lib/priority-index-view";
@@ -75,7 +77,7 @@ export default async function SeatBriefPage({ params }: Props) {
   const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), findings = briefFindings(seat, races, ballots, planned.shared), paid = moneyForSeat(seat), voted = votesForSeat(seat);
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
-  const filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
+  const ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
   const printed = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date()), scored = seatFacts().filter((other) => other.rank !== null).length;
   return (
     <Shell>
@@ -155,6 +157,7 @@ export default async function SeatBriefPage({ params }: Props) {
           <section aria-labelledby="b-filing">
             <h2 id="b-filing"><span>6</span> Getting on the ballot</h2>
             {seat.nextElection === null ? <p className="seat-gap">The seat’s next election is not recorded, so no filing date is given.</p> : filed ? <SeatFilingLine seat={seat} /> : <p className="seat-gap">The filing calendar does not reach {seat.nextElection} yet. The state’s election law or its elections office will have the rule.</p>}
+            {ballot && <><h3>What to hand in</h3><p className="seat-say">{ballotWords(ballot)}</p><BallotDetail rule={ballot} /></>}
           </section>
 
           <section aria-labelledby="b-district">

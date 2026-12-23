@@ -1,3 +1,4 @@
+import { BallotLine } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { RegisteredLine } from "@/components/registered-line";
@@ -21,6 +22,7 @@ export function SeatSummary({ seat, service }: { seat: SeatFacts; service?: stri
         <SeatAheadLine seat={seat} />
         {outcome && <OutcomeLine row={outcome} currentHolderId={holderPersonId(seat.id) ?? undefined} />}
         <SeatFilingLine seat={seat} />
+        <BallotLine seat={seat} />
         <RegisteredLine seat={seat} />
       </article>
     </section>

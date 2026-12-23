@@ -9,6 +9,7 @@ import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-
 import { WordButton } from "@/components/word-button";
 import { votersToSwitch } from "@/components/seat-intelligence";
 import { SeatSearch } from "@/components/seat-search";
+import { ballotRuleFor, ballotWords } from "@/lib/ballot-access";
 import { comparedSeat, compareHref, COMPARE_LIMIT, parseSeatChoice, standouts, type ComparedSeat } from "@/lib/compare-seats";
 import { recordForSeat } from "@/lib/congress-record";
 import { areaName, placesOf } from "@/lib/district-areas";
@@ -79,6 +80,7 @@ export default async function Compare({ searchParams }: Props) {
                 {line("Office", ({ seat }) => CHAMBER_NAMES[seat.chamber])}
                 {line("Next election", ({ seat }) => seat.nextElection ?? <Gap reason="The next election is not recorded." />)}
                 {line("Filing closes", ({ seat, filing }) => filing ? fmtDate(filing) : <Gap reason={seat.nextElection === null ? "The next election is not recorded." : `The date for ${seat.nextElection} is not set or not in the calendar yet.`} />)}
+                {line("To get on the primary ballot", ({ seat }) => { const rule = ballotRuleFor(seat); return rule ? <>{ballotWords(rule)}<small>From {rule.from}</small></> : <Gap reason="No rule for this office is recorded." />; })}
                 {line("Priority score", ({ seat }) => seat.score === null || seat.rank === null ? <Gap reason={seat.unscoredReason ?? "The seat is not scored."}>Not scored</Gap> : <><strong>{seat.score.toFixed(1)}</strong><small>#{fmtCount(seat.rank)}. A place to look first, not a forecast</small></>)}
               </tbody>
               <tbody>

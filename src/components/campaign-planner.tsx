@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { WordButton } from "@/components/word-button";
+import type { PetitionGoal } from "@/lib/ballot-access";
 import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, sharedWords, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
 
 const count = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
@@ -37,9 +38,9 @@ function EvidencePicker({ evidence, value, pick }: { evidence: readonly Evidence
   );
 }
 
-interface Props { readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
+interface Props { readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
 
-export function CampaignPlanner({ seat, targets, initial }: Props) {
+export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
   const [race, setRace] = useState<Race>(initial.race), [candidates, setCandidates] = useState(initial.candidates), [overrides, setOverrides] = useState<PlanOverrides>(initial.overrides), first = useRef(true);
   const defaults = useMemo(() => defaultsFor(race, candidates, targets, seat, overrides.turnout), [race, candidates, targets, seat, overrides.turnout]);
   const values: PlanValues = { ...defaults, ...overrides }, plan = planFor(values), warnings = planWarnings(values, plan), target = targetShare(race, candidates, targets, seat), evidence = seat?.turnout[race] ?? [], shared = seat?.shared.find((row) => row.race === race), statewide = seat?.office === "U.S. Senate" || seat?.office === "Governor";
@@ -104,6 +105,14 @@ export function CampaignPlanner({ seat, targets, initial }: Props) {
           <div><dt>Volunteer hours</dt><dd>{count(plan.hours)}</dd></div>
           <div className="plan-key"><dt>Shifts a week, for {count(values.weeks)} weeks</dt><dd>{count(plan.shiftsPerWeek)}</dd></div>
         </dl>
+        {ballot && race === "primary" && <>
+          <h3>Getting on the ballot</h3>
+          <p>{ballot.words} <a href={ballot.href}>The rule and its sources</a>.</p>
+          {ballot.goal && <dl>
+            <div><dt>Signatures to collect, with half again as many as needed</dt><dd>{count(ballot.goal.collect)}</dd></div>
+            <div><dt>Hours for that, at ten signatures an hour</dt><dd>{count(ballot.goal.hours)}</dd></div>
+          </dl>}
+        </>}
         <h3>Money</h3>
         <dl>
           <div><dt>Mail</dt><dd>{money(plan.mailCost)}</dd></div>
