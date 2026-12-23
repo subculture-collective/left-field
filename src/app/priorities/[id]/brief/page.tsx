@@ -9,6 +9,7 @@ import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
+import { moneyFindings, PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
 import { DistrictPrecincts } from "@/components/seat-precincts";
@@ -91,7 +92,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <div className="brief-findings">
               <h3>What the record shows</h3>
               <ul>
-                {findings.map((finding) => <li key={finding}>{finding}</li>)}
+                {[...findings, ...moneyFindings(seat, row?.bioguideId)].map((finding) => <li key={finding}>{finding}</li>)}
                 {seat.score !== null && seat.rank !== null && <li>Left Field scores it {seat.score.toFixed(1)}, number {fmtCount(seat.rank)} of {fmtCount(scored)} seats. The score ranks where to look first. It is not a forecast.</li>}
               </ul>
             </div>
@@ -139,6 +140,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {row && federal && row.incumbentCashOnHand !== null
               ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
               : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field retains no campaign finance reports for state offices."}</p>}
+            {seat.chamber === "house" && <><h3>What a primary here costs</h3><PrimaryMoney seat={seat} memberId={row?.bioguideId} most={5} links={false} /></>}
             {note("money", <Look links={records.money} />)}
           </section>
 
@@ -178,6 +180,7 @@ export default async function SeatBriefPage({ params }: Props) {
               <li>Counties, cities and shared voters: Census Bureau, 2020 census blocks and its block lists for the 2026 district lines.</li>
               {answers.length > 0 && <li>Ballot questions: the precincts’ own counts.</li>}
               <li>Union elections: National Labor Relations Board election reports.</li>
+              {seat.chamber === "house" && <li>Money in primaries: the reports outside groups and campaigns file with the Federal Election Commission. Vote shares: the Commission for 2018 to 2022, Wikipedia’s state pages for 2024 and NH-01 in 2026 (CC BY-SA 4.0), and the states for the rest of 2026.</li>}
               {record && <li>Bills: the official bill records on congress.gov.</li>}
               <li>Every file, its publisher and its hash: <Link href="/sources">{new URL("/sources", publicOrigin).host}/sources</Link>. How each figure is worked out: <Link href="/methodology">{new URL("/methodology", publicOrigin).host}/methodology</Link>.</li>
             </ul>

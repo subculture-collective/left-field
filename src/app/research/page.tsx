@@ -6,6 +6,7 @@ import { fmtCount, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { filingCalendar } from "@/lib/filing-calendar";
 import { issueResults } from "@/lib/issue-results";
+import { outsideRaces } from "@/lib/outside-money";
 import { seatFacts } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,6 +17,7 @@ export const metadata: Metadata = pageMetadata("/research", "Seat research", "Re
 const JOBS: readonly Readonly<{ title: string; asks: string; what: ReactNode; gives: readonly string[]; self: ReactNode }>[] = [
   { title: "A shortlist for your area", asks: "Where should we run?", what: "Every seat your members vote for, held against the things you care about and cut to a few worth a closer look.", gives: ["Three to five seats, with the case against each one", "The seats you should leave alone, and why", "Filing days in order"], self: <Link href="/find">find seats</Link> },
   { title: "A seat brief", asks: "Should we run for this one?", what: "The printed brief with the hard parts done: who ran before and what they learned, the holder’s record and backers, and the groups that could knock doors.", gives: ["A yes, no or not yet, with the main reason", "What would change the answer", "A source beside each claim"], self: <Link href="/tools/brief">start a brief</Link> },
+  { title: "The opposition and its money", asks: "What are we up against?", what: "Which groups spend in primaries like this one, who pays for them, how late they arrive, and what the people who won against that had in common.", gives: ["The groups most likely to turn up, and on which side", "What earlier challengers raised, and when", "What to have ready for the last four weeks"], self: <Link href="/outside-money">see who spends</Link> },
   { title: "A vote plan", asks: "What would winning take?", what: "The number of votes, conversations, volunteers and dollars, worked from the seat’s own turnout and your own contact rates.", gives: ["A week-by-week plan you can check against", "Which precincts to walk, in order", "What breaks it first"], self: <PrivateLink href="/tools/campaign-math">count the votes</PrivateLink> },
   { title: "A district poll", asks: "What do people here want?", what: "A small poll your members can carry out: the sample plan, neutral questions, the weighting and an honest reading of the answers.", gives: ["Questions tested for leading words", "Results checked against how the district has voted", "A methods statement you can publish"], self: <PrivateLink href="/tools/polling">open the poll kit</PrivateLink> },
 ];
@@ -28,7 +30,7 @@ const STEPS: readonly (readonly [string, string])[] = [
 ];
 
 export default function Research() {
-  const seats = seatFacts(), basis = [[seats.length, "seats in Congress, governorships and legislatures"], [seats.filter(({ primary }) => primary !== null).length, "of them with the holder’s last primary"], [issueResults().filter(({ placed }) => placed !== null).length, "ballot questions counted by district"], [filingCalendar().length, "filing deadlines for 2027 and 2028"]] as const;
+  const seats = seatFacts(), basis = [[seats.length, "seats in Congress, governorships and legislatures"], [seats.filter(({ primary }) => primary !== null).length, "of them with the holder’s last primary"], [issueResults().filter(({ placed }) => placed !== null).length, "ballot questions counted by district"], [outsideRaces().length, "contested House primaries with what outside groups spent"], [filingCalendar().length, "filing deadlines for 2027 and 2028"]] as const;
   return (
     <Shell>
       <main id="content" className="page tools-page">

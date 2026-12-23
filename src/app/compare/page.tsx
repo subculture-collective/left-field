@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { wholePercent } from "@/components/district-places";
-import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
+import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { WordButton } from "@/components/word-button";
@@ -13,6 +13,7 @@ import { comparedSeat, compareHref, COMPARE_LIMIT, parseSeatChoice, standouts, t
 import { recordForSeat } from "@/lib/congress-record";
 import { areaName, placesOf } from "@/lib/district-areas";
 import type { Race } from "@/lib/campaign-math";
+import { raceForSeat } from "@/lib/outside-money";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
@@ -85,6 +86,7 @@ export default async function Compare({ searchParams }: Props) {
                 {line("Last general", ({ seat }) => <GeneralCell seat={seat} />)}
                 {line("President, 2024", ({ seat }) => <PresidentCell seat={seat} />)}
                 {line("Votes to win a general", (row) => <VotesToWin row={row} race="general" />)}
+                {rows.some(({ seat }) => raceForSeat(seat)) && line("Outside money in the 2026 Democratic primary", ({ seat }) => { const race = raceForSeat(seat); return race ? race.total > 0 ? <><strong>{fmtDollars(race.total)}</strong><small>{race.held ? "with a sitting member running" : "with no sitting member running"}</small></> : "None reported" : <Gap reason={seat.chamber === "house" ? "No contested Democratic primary in 2026." : "Left Field follows this for the U.S. House only."} />; })}
                 {rows.some(({ seat }) => recordForSeat(seat)) && line("Bills the holder signed", ({ seat }) => { const found = recordForSeat(seat); return found ? <><strong>{found.signed} of {found.open}</strong><small>that Left Field follows in Congress</small></> : <Gap reason={seat.chamber === "house" || seat.chamber === "senate" ? "The holder has left Congress." : "Only members of Congress have a bill record here."} />; })}
               </tbody>
               {topics.length > 0 && <tbody>

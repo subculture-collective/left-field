@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
+import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
@@ -202,6 +203,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           {peers && <p className="seat-say">{standingWords(peers, seat.holder)}</p>}
           <MemberRecord record={record} />
           <p><Link prefetch={false} href="/congress">Every bill and who has not signed it</Link></p>
+        </section>
+      )}
+
+      {seat.chamber === "house" && (
+        <section className="record-section" aria-labelledby="money-title">
+          <p className="eyebrow">MONEY</p>
+          <h2 id="money-title">What a primary here costs</h2>
+          <PrimaryMoney seat={seat} memberId={bioguideId} />
         </section>
       )}
 

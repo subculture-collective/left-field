@@ -673,10 +673,34 @@ export default async function Sources() {
               use="Who has told the Commission they are running in 2028 or 2030, and whether they have passed $5,000. Registering is not filing for the ballot."
             />
             <SourceInput
+              title="Outside money"
+              coverage="2018–2026"
+              source="Independent expenditure, committee and receipt files, Federal Election Commission"
+              use="What groups outside the campaigns spent for and against each candidate in House Democratic primaries, and who gave to the largest of them. People who gave are a sum and are never listed."
+            />
+            <SourceInput
+              title="Primary challengers"
+              coverage="2018–2026"
+              source="Campaign finance reports and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
+              use="Who ran against each sitting House Democrat, what they had raised before the vote and what share they got."
+            />
+            <SourceInput
               title="Member records"
               coverage={`${MEMBER_RECORD_ISSUES.length} issues`}
               source="Bill status files from GovInfo and member lists from congress-legislators"
               use="Which bills each member of Congress sponsored, cosponsored or did not sign."
+            />
+            <SourceInput
+              title="Union elections"
+              coverage="Since 2020"
+              source="Election reports, National Labor Relations Board"
+              use="Where workers at private employers voted on a union since October 2020, the count at each workplace and which districts its city is in."
+            />
+            <SourceInput
+              title="City elections"
+              coverage="2027"
+              source="City clerks, county and state election offices, city charters and state laws"
+              use="Which cities vote, for what offices and by what day candidates file. Each row links its own pages and says how sure the date is."
             />
             <SourceInput
               title="Filing days and primaries"

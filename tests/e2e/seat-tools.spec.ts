@@ -7,7 +7,7 @@ import { strFromU8, unzipSync } from "fflate";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/cities", "/cities?state=PA&office=mayor&when=all&sort=harris", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/priorities/seat_house_co_01_current", "/cities", "/cities?state=PA&office=mayor&when=all&sort=harris", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 
 test.beforeEach(async ({ page }) => { installBrowserGuards(page); });
 test.afterEach(async ({ page }, testInfo) => { await assertBrowserGuards(page, testInfo); });
@@ -90,6 +90,27 @@ test("a workplace that voted on a union leads to the seats its city votes for", 
   await page.getByRole("link", { name: "PA-10", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Where workers voted on a union" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Largest workplaces that voted a union in" })).toContainText("Dauphin County Library System");
+});
+
+test("a district's primary money leads to who paid for it", async ({ page }) => {
+  await navigate(page, "/priorities/seat_house_co_01_current");
+  await expect(page.getByRole("heading", { name: "Who has run against Diana DeGette" })).toBeVisible();
+  await page.getByRole("link", { name: "Who is behind each group, and every payment" }).click();
+  await expect(page).toHaveURL(/\/outside-money\?state=CO&year=2026#2026-CO01$/);
+  const row = page.locator("[id='2026-CO01']");
+  await expect(row).toContainText("Melat Kiros");
+  await row.getByText("Every payment").click();
+  await expect(row).toContainText(/Justice Democrats: \$[\d,.]+( million)? for Melat Kiros/);
+});
+
+test("challengers can be put in order and downloaded", async ({ page }) => {
+  await navigate(page, "/challengers");
+  await page.getByRole("combobox", { name: "Order" }).selectOption("raised");
+  await page.getByRole("button", { name: "Show challenges" }).click();
+  await expect(page).toHaveURL(/sort=raised/);
+  const count = Number((await page.locator(".finder-count h3").innerText()).replace(/\D/g, ""));
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/)).toHaveLength(count + 1);
 });
 
 test("a bill's count opens the members behind it", async ({ page }) => {
