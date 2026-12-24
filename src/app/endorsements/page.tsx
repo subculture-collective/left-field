@@ -107,7 +107,7 @@ export default async function Endorsements({ searchParams }: { searchParams: Pro
 
         <section className="record-section" aria-labelledby="winners">
           <h2 id="winners">Who backed the people who beat a sitting Democrat</h2>
-          <p>{WINNING_CHALLENGERS.length} challengers have won since {FIRST}. For what they raised, see <Link href="/challengers">what it takes to beat a sitting House Democrat</Link>.</p>
+          <p>{WINNING_CHALLENGERS.length} challengers have won since {FIRST}. For what they raised, see <Link href="/challengers">what it takes to beat a sitting House Democrat</Link>. For what separated the left’s winners in open seats, see <Link href="/open-seat-primaries#left">candidates the left backed</Link>.</p>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Endorsers of challengers who won">
             <table className="calendar-table money-table backer-winners">
               <thead><tr><th scope="col">Challenger</th><th scope="col">The left</th><th scope="col">Unions</th><th scope="col">Others</th></tr></thead>

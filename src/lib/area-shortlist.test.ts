@@ -84,6 +84,8 @@ describe("every seat an area votes for, sorted", () => {
     const seat = (label: string) => seatFacts().find((one) => one.label === label)!;
     expect(costFor(seat("MA House 25th Middlesex"), false)!.text).toMatch(/^The middle winner of a contested house primary against a member spent \$\d+,000\.$/);
     expect(costFor(seat("NY House 57"), false)).toBeNull();
+    const open = seatFacts().find((one) => one.id === "seat_house_ny_14_current")!;
+    expect(costFor(open, true)!.text).toMatch(/^The middle winner of an open primary for a safe House seat had paid out \$1,\d\d0,000 by primary day\.$/); expect(costFor(open, false)).toBeNull();
   });
   it("keeps its choices in the address", () => {
     expect(shortlistHref([])).toBe("/shortlist"); expect(shortlistHref(["P1714000", "C17031"], "congress")).toBe("/shortlist?area=P1714000,C17031&office=congress");

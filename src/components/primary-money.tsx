@@ -2,8 +2,10 @@ import Link from "next/link";
 
 import { listed } from "@/components/registered-line";
 import { fmtCount, fmtDollars } from "@/components/presentational";
+import { leftByMoney, openNorm } from "@/lib/open-primaries";
 import { leanForSeat, outsideQuerySearch, raceForSeat, type OutsideLean, type OutsideRace } from "@/lib/outside-money";
 import { challengesTo, type Challenge } from "@/lib/primary-challenges";
+import { memberRuns, safeHouseSeat } from "@/lib/race-cost";
 import { HOUSE_LINES_CHANGED, type SeatFacts } from "@/lib/seat-facts";
 
 const YEAR = 2026;
@@ -50,6 +52,18 @@ function Challenges({ challenges, holder, most, links }: { challenges: readonly 
   );
 }
 
+/** What winners paid out for a seat like this one, where the Democrat holding it is leaving. */
+function OpenCost({ seat, links }: { seat: SeatFacts; links: boolean }) {
+  const safe = memberRuns(seat) ? null : safeHouseSeat(seat); if (safe === null) return null;
+  const norm = openNorm(safe), left = leftByMoney(), enough = [left[0]!.left, left[1]!.left], short = left[2]!.left;
+  return (
+    <>
+      <h3>What winners of open House seats paid out</h3>
+      <p>Since 2018, the middle winner of an open primary for a {safe ? "safe" : "closer"} seat had paid out {fmtDollars(norm.middle)} by primary day. Half of them paid out between {fmtDollars(norm.low)} and {fmtDollars(norm.high)}. Of the candidates the left backed, {enough[0]!.won + enough[1]!.won} of {enough[0]!.candidates + enough[1]!.candidates} won with at least half of what their best-funded rival paid out, and {short.won} of {short.candidates} with less.{links && <> <Link prefetch={false} href="/open-seat-primaries">What it takes to win an open House seat</Link></>}</p>
+    </>
+  );
+}
+
 /** What outside groups spent in a House seat's last Democratic primary, what seats like it drew, and who has challenged the member before. */
 export function PrimaryMoney({ seat, memberId, most = 6, links = true }: { seat: SeatFacts; memberId?: string; most?: number; links?: boolean }) {
   if (seat.chamber !== "house") return null;
@@ -67,6 +81,7 @@ export function PrimaryMoney({ seat, memberId, most = 6, links = true }: { seat:
           <ul>{open && <li>With no sitting Democrat running, {drew(open)}.</li>}{held && <li>With the member running, {drew(held)}.</li>}</ul>
         </>
       )}
+      <OpenCost seat={seat} links={links} />
       {challenges.length > 0 && <Challenges challenges={challenges} holder={seat.holder} most={most} links={links} />}
     </div>
   );

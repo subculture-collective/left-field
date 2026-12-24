@@ -7,10 +7,12 @@ import { filingEntryFor, type FilingEntry } from "./filing-calendar";
 import { harrisShare } from "./issue-results";
 import { enoughVotes, votesForSeat, votePeersOf } from "./key-votes";
 import { costNorms } from "./legislative-costs";
+import { openNorm } from "./open-primaries";
 import { moneyForSeat } from "./member-money";
 import { newMemberFor } from "./new-members";
 import { nextHolder, type Next } from "./next-holder";
 import { primaryChallenges } from "./primary-challenges";
+import { safeHouseSeat } from "./race-cost";
 import { answersForSeat, federalBallotsFor, seatFacts, type SeatFacts } from "./seat-facts";
 import { seatAhead } from "./seat-ahead";
 import { listed } from "./seat-words";
@@ -205,6 +207,8 @@ export function shortlist(regions: readonly string[], office: ShortlistOffice = 
 
 /** What the middle winner spent on a seat like this, where the state's reports have been counted. */
 export function costFor(seat: SeatFacts, open: boolean): Reason | null {
+  const safe = open ? safeHouseSeat(seat) : null;
+  if (safe !== null) return { text: `The middle winner of an open primary for a ${safe ? "safe" : "closer"} House seat had paid out ${dollars(Math.round(openNorm(safe).middle / 10_000) * 10_000)} by primary day.`, href: "/open-seat-primaries", page: "Open House seats" };
   const norm = seat.stateCode === "MA" ? costNorms().find(({ chamber, held }) => chamber === seat.chamber && held === !open) : undefined;
   return norm ? { text: `The middle winner of a contested ${norm.chamber === "state_house" ? "house" : "senate"} primary ${norm.held ? "against a member" : "with no Democratic member running"} spent ${dollars(Math.round(norm.winner / 1000) * 1000)}.`, href: "/legislative-costs", page: "What primaries cost" } : null;
 }

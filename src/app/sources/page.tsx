@@ -1,5 +1,6 @@
 import { closePrimaries } from "@/lib/close-primaries";
 import { ENDORSED_RACES } from "@/lib/endorsements";
+import { openPrimaries } from "@/lib/open-primaries";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -671,6 +672,12 @@ export default async function Sources() {
               coverage="2018–2026"
               source="Campaign finance reports, payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
               use="Who ran against each sitting House Democrat, what they had raised before the vote, what kinds of things they paid for and what share they got. Nobody a campaign paid is named."
+            />
+            <SourceInput
+              title="Open House primaries"
+              coverage={`${fmtCount(openPrimaries().length)} primaries`}
+              source="Payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
+              use="What each campaign had paid out by primary day where no sitting member was running and the winner went to Congress. Only totals are kept, and nobody a campaign paid is named."
             />
             <SourceInput
               title="Close primaries in safe seats"

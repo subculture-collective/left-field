@@ -88,7 +88,7 @@ export default async function Challengers({ searchParams }: { searchParams: Prom
         <header className="tool-hero">
           <p className="eyebrow">{CHALLENGE_YEARS.at(-1)} TO {CHALLENGE_YEARS[0]} · {fmtCount(contests)} PRIMARIES · FEC REPORTS</p>
           <h1>What it takes to beat a sitting House Democrat</h1>
-          <p className="lede">Since {CHALLENGE_YEARS.at(-1)}, {fmtCount(all.length)} people have run against a sitting House Democrat in a primary, and {won.length} have won. The one who won on the least, {least.challenger} in {least.year}, had raised {fmtDollars(least.raised!.dollars)} by three weeks before the vote.</p>
+          <p className="lede">Since {CHALLENGE_YEARS.at(-1)}, {fmtCount(all.length)} people have run against a sitting House Democrat in a primary, and {won.length} have won. The one who won on the least, {least.challenger} in {least.year}, had raised {fmtDollars(least.raised!.dollars)} by three weeks before the vote. If the member is leaving, see <Link href="/open-seat-primaries">what it takes to win an open seat</Link>.</p>
         </header>
 
         <section className="record-section" aria-labelledby="challenge-money">

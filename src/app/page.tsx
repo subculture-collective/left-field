@@ -40,6 +40,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
     { href: "/tools/campaign-math", name: "Votes to win", what: "Conversations, volunteers and money", isPrivate: true },
     { href: "/tools/precincts", name: "Where to knock", what: "A district’s precincts in order" },
     { href: "/tools/polling", name: "Poll the district", what: "Sample, questions, weights and methods", isPrivate: true },
+    { href: "/open-seat-primaries", name: "Win an open House seat", what: "What winners paid, and when the left’s won" },
     { href: "/legislative-costs", name: "Set a budget", what: "What legislative primaries cost" },
     { href: "/endorsements", name: "Whom to ask first", what: "Whose endorsement goes with winning" },
     { href: "/tools/brief", name: "Write the brief", what: "A few printed pages for the people who decide" },
