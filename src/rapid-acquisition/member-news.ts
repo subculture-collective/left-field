@@ -192,9 +192,9 @@ export function addArticle(stories: NewsStory[], article: Article, who: readonly
 
 export const NEWS_KEEP_DAYS = 184;
 const NEWEST = 15, EACH_SUBJECT = 6, WATCHED: readonly NewsSubject[] = ["leaving", "left", "israel", "money", "race"];
-/** What stays on file: for each member the newest stories that name them in the headline, the ones most papers ran, and the newest on the subjects a challenger asks about. */
+/** What stays on file: for each member the newest stories that name them in the headline, the ones most papers ran, and the newest on the subjects a challenger asks about. The last days stay whole, so that next week's articles find the event they belong to. */
 export function capStories(stories: readonly NewsStory[], through: string): NewsStory[] {
-  const floor = new Date(Date.parse(through) - (NEWS_KEEP_DAYS - 1) * 86_400_000).toISOString().slice(0, 10), recent = stories.filter(({ d }) => d >= floor).sort((left, right) => right.d.localeCompare(left.d) || right.n - left.n), by = new Map<string, NewsStory[]>(), keep = new Set<NewsStory>();
+  const floor = new Date(Date.parse(through) - (NEWS_KEEP_DAYS - 1) * 86_400_000).toISOString().slice(0, 10), recent = stories.filter(({ d }) => d >= floor).sort((left, right) => right.d.localeCompare(left.d) || right.n - left.n || (left.u < right.u ? -1 : 1)), by = new Map<string, NewsStory[]>(), open = new Date(Date.parse(through) - (EVENT_DAYS - 1) * 86_400_000).toISOString().slice(0, 10), keep = new Set(recent.filter(({ d }) => d >= open));
   for (const story of recent) for (const key of everyone(story)) by.set(key, [...(by.get(key) ?? []), story]);
   for (const [key, all] of by) {
     const named = all.filter(({ w }) => w.includes(key)), list = named.length >= NEWEST ? named : [...named, ...all.filter((one) => !named.includes(one)).slice(0, NEWEST - named.length)];

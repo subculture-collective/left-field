@@ -92,9 +92,12 @@ export function toRead(stories: readonly NewsStory[], since: string): string {
   const rows = stories.flatMap(({ d, f, t, o, n }) => d > since && f ? [`${d}  ${f.join(", ")}\n    ${t.replace(/[`\s]+/g, " ")} (${o}${n > 1 ? `, ${n} papers` : ""})`] : []);
   return `### News: who is criticized, sued or investigated\n\n${rows.length === 0 ? "Nobody in the new weeks." : `Check that each headline is about that person and puts them on the receiving end. If not, delete the story's line in \`${OUT}\`.\n\n\`\`\`text\n${rows.join("\n")}\n\`\`\``}\n`;
 }
-/** The file as it was, with every day through `through` added. */
+/** The file as it was, with every day through `through` added. It trims after each week, so that a year read at once gives the same file as a year read week by week. */
 export async function build(before: MemberNewsFile, through: string, articlesOf: (date: string) => Promise<readonly Article[]>): Promise<MemberNewsFile> {
-  const people = newsPeople(), index = newsIndex(people), weeks = [...before.weeks], counts = new Map(Object.entries(before.counts).map(([key, all]) => [key, [...all]])), stories: NewsStory[] = before.stories.map((one) => ({ ...one }));
+  const people = newsPeople(), index = newsIndex(people), weeks = [...before.weeks], counts = new Map(Object.entries(before.counts).map(([key, all]) => [key, [...all]]));
+  // Oldest first, which is the order addArticle looks in, and as copies, which know no more than the file does.
+  const trimmed = (all: readonly NewsStory[], end: string): NewsStory[] => capStories(all, end).reverse().map((one) => ({ ...one }));
+  let stories = trimmed(before.stories, before.through);
   for (let time = Date.parse(before.through) + DAY; time <= Date.parse(through); time += DAY) {
     const date = iso(time); if (new Date(time).getUTCDay() === 1) weeks.push(date);
     let read = 0, kept = 0;
@@ -105,6 +108,7 @@ export async function build(before: MemberNewsFile, through: string, articlesOf:
       }
     }
     console.log(`${date}: ${read} articles, ${kept} about a Democrat here, ${stories.length} stories`);
+    if (new Date(time).getUTCDay() === 0) stories = trimmed(stories, date);
   }
   const drop = Math.max(0, weeks.length - KEEP_WEEKS);
   for (const [key, all] of counts) { while (all.length < weeks.length) all.push(0); all.splice(0, drop); if (all.every((one) => one === 0)) counts.delete(key); }

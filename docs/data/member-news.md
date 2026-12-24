@@ -21,7 +21,7 @@ The list is a sample. It has few small papers, none that keep programs out, and 
 
 A person's key is their state and name (`NY/alexandria-ocasio-cortez`), so the stories follow somebody who moves to another seat. `src/lib/news-roster.ts` decides who is in it: every Democrat who holds a seat on this site or won one in November 2026, and independents in Congress. Two legislators of one state with the same name are left out. Where a member of Congress shares a name with a legislator of the same state, papers mean the member of Congress.
 
-For each person the file keeps the 15 newest stories, the 6 that the most papers ran, the 6 newest that put them on the receiving end, and the 6 newest on each of five subjects (leaving, the left, Israel, money, elections). Nothing older than 184 days stays.
+For each person the file keeps the 15 newest stories, the 6 that the most papers ran, the 6 newest that put them on the receiving end, and the 6 newest on each of five subjects (leaving, the left, Israel, money, elections). Every story of the last four days stays until the next run, which may add papers to it. Nothing older than 184 days stays.
 
 ## The rules
 
@@ -39,13 +39,13 @@ They are in `src/rapid-acquisition/member-news.ts`, with examples in its test.
 Checked by hand on 2026-12-24, on the 28 weeks to 2026-12-20:
 
 - **Names.** Of 55 stories where only a word about politics and a full name placed somebody whose family name others here share, 53 were about the right person. One was a Republican candidate and one a comedian with a member's name. These are the hardest matches, and about one in twenty.
-- **Criticized, sued or investigated.** All 35 rows about legislators were right. Of 116 about members of Congress and governors, 6 were wrong: mostly headlines where the member was the one talking, or was only mentioned.
+- **Criticized, sued or investigated.** All 35 rows about legislators were right. Of 115 about members of Congress and governors, 5 were wrong: headlines where the member was the one talking, or was only mentioned.
 - **What the list misses** we cannot say. Several states' largest papers are not in it.
 
 ## Running it
 
-- `npx tsx scripts/build-member-news.ts` adds the weeks that ended since the last run. The weekly workflow does this.
-- `--weeks 28` starts over with that many weeks: about 25 GB to download, which is not kept.
+- `npx tsx scripts/build-member-news.ts` adds the weeks that ended since the last run, about two minutes each. The weekly workflow does this.
+- `--weeks 28` starts over with that many weeks: about 25 GB to download, which is not kept. It trims the list after each week, so the result is the same as 28 weekly runs.
 - `--report FILE` writes the new rows with an `f` as Markdown.
 - `--cache DIR` reads `DIR/YYYYMMDD.gz` where it exists: that day's files, one after the other.
 

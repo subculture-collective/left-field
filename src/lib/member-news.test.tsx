@@ -5,7 +5,7 @@ import { newsWords, papersWords, SeatHeadlines } from "@/components/headlines";
 import raw from "@/rapid-acquisition/member-news.json";
 import { addArticle, type Article, bareHeadline, capStories, isCopy, newsIndex, type NewsPerson, type NewsStory, peopleIn, sameEvent, subjectsOf, underFire } from "@/rapid-acquisition/member-news";
 
-import { toRead } from "../../scripts/build-member-news";
+import { build, fileText, type MemberNewsFile, toRead } from "../../scripts/build-member-news";
 import { findNews, NEWS_THROUGH, newsCoverageCsv, newsCsv, newsDigest, newsForSeat, newsMembers, newsMiddle, newsQuerySearch, onTheSpot, parseNewsQuery, sayingGoodbye, storiesAbout } from "./member-news";
 import { newsRoster } from "./news-roster";
 import { seatFacts } from "./seat-facts";
@@ -94,6 +94,8 @@ describe("one event, one row", () => {
     const row = (d: string, n: number, more: Partial<NewsStory> = {}): NewsStory => ({ d, t: `Story of ${d} ${n}`, u: `https://a.com/${d}/${n}`, o: "a.com", n, w: ["NY/rosa-quill"], ...more });
     const all = [row("2026-01-01", 99), row("2026-08-01", 50), row("2026-08-02", 1, { s: ["israel"] }), row("2026-08-03", 1), ...Array.from({ length: 28 }, (_, at) => row(`2026-11-${String(at + 1).padStart(2, "0")}`, 2))], kept = capStories(all, "2026-12-20").map(({ d }) => d);
     expect(kept).toContain("2026-08-01"); expect(kept).toContain("2026-08-02"); expect(kept).not.toContain("2026-08-03"); expect(kept).not.toContain("2026-01-01"); expect(kept).toHaveLength(17);
+    expect(capStories(all, "2026-11-28").length).toBe(17);
+    expect(capStories([row("2026-08-03", 1), ...Array.from({ length: 30 }, (_, at) => row("2026-12-19", at + 1))], "2026-12-20")).toHaveLength(30);
   });
 });
 
@@ -101,6 +103,15 @@ it("lists the new stories somebody has to read, as text and not as markup", () =
   const row: NewsStory = { d: "2026-12-16", t: "Ask `@somebody` why Quill is under fire", u: "https://a.com/1", o: "a.com", n: 2, w: ["NY/rosa-quill"], f: ["NY/rosa-quill"] }, text = toRead([row, { ...row, d: "2026-12-13" }, { ...row, f: undefined }], "2026-12-13");
   expect(text).toContain("```text\n2026-12-16  NY/rosa-quill\n    Ask @somebody why Quill is under fire (a.com, 2 papers)\n```");
   expect(toRead([], "2026-12-13")).toContain("Nobody in the new weeks.");
+});
+
+it("gives the same file for two weeks read at once and one after the other", async () => {
+  const start: MemberNewsFile = { source: "", from: "2026-11-30", through: "2026-11-29", weeks: [], counts: {}, stories: [] };
+  const news: Record<string, readonly string[]> = { "2026-12-04": ["Rep. Alexandria Ocasio-Cortez indicted a nation in floor speech, critics say"], "2026-12-06": ["Alexandria Ocasio-Cortez opens Senate campaign in the Bronx", "Alexandria Ocasio-Cortez visits Queens hospital with Congress members"], "2026-12-07": ["Alexandria Ocasio-Cortez opens her Senate campaign in Bronx rally", "Rep. Alexandria Ocasio-Cortez rides the ferry to Staten Island"] };
+  const read = async (date: string) => (news[date] ?? []).map((title, at) => article(date, title, `paper${date.slice(-1)}${at}.com`));
+  const once = await build(start, "2026-12-13", read), twice = await build(JSON.parse(fileText(await build(start, "2026-12-06", read))) as MemberNewsFile, "2026-12-13", read);
+  expect(fileText(twice)).toBe(fileText(once));
+  expect(once.counts["NY/alexandria-ocasio-cortez"]).toEqual([3, 1]); expect(once.stories.find(({ t }) => t.includes("opens Senate"))).toMatchObject({ d: "2026-12-06", n: 2 });
 });
 
 /** A weekly job rewrites the file, so these hold for any week. */
