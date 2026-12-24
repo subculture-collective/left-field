@@ -1,4 +1,6 @@
+import { FLORIDA_LIST } from "../candidate-contacts";
 import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from "../state-legislative-general-results";
+import { FLORIDA_CANDIDATE_LIST_2026 } from "../state-primary/florida";
 
 /**
  * Florida Division of Elections, official results extract (tab-delimited,
@@ -7,8 +9,11 @@ import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from 
  * summed. Write-in candidates carry party WRI.
  *
  * Florida does not put unopposed races on the ballot, so the extract has no
- * row for them. A district absent from the file stays unscored rather than
- * being given an inferred margin. For the same reason an older contest must
+ * row for them. The Division's candidate list marks each of those candidates
+ * "Unopposed"; such a seat is read from the list as a contest without a count.
+ * After the election the mark becomes "Elected", so on the 2024 list a candidate
+ * elected to a seat with no race in the results is the unopposed one.
+ * A district in neither file stays unscored. An older contest must
  * never stand in for a newer uncontested one: the 2022 file is read only
  * for the even-numbered Senate districts, which were elected in 2022 and not
  * in 2024. The extract is fetched by a form POST; the retained bytes are the
@@ -61,6 +66,12 @@ const SOURCES: readonly (StateGeneralSource & { include: (office: string, distri
   },
 ];
 
+/** The Division's candidate lists. The 2024 one is read for the Senate only, whose odd-numbered seats were filled then. */
+const LISTS: readonly (StateGeneralSource & { election: string; offices: readonly string[]; elected?: string })[] = [
+  { ...FLORIDA_CANDIDATE_LIST_2026, electionDate: "2026-11-03", election: "20261103-GEN", offices: ["STR", "STS"] },
+  { id: "fl-2024-general-candidate-list-txt", withoutAddresses: FLORIDA_LIST.blank, url: "https://dos.elections.myflorida.com/candidates/extractCanList.asp", postBody: "elecID=20241105-GEN&office=All&status=All&cantype=STA&FormSubmit=Download+Candidate+List", userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36", path: "data/source/rapid/state-general/fl/2024-general-candidate-list.txt", cycleYear: 2024, electionDate: "2024-11-05", note: "Division of Elections state candidate list for the 2024 election, every status; the Senate candidates elected without a race.", election: "20241105-GEN", offices: ["STS"], elected: "florida-general-2024-results-extract-txt" },
+];
+
 const fail = (code: string): never => { throw new Error(`FLORIDA_GENERAL_${code}`); };
 const integer = (value: string): number => /^\d+$/.test(value) ? Number(value) : fail(`INTEGER_INVALID:${value}`);
 
@@ -89,10 +100,21 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
   return [...contests.values()].map((entry) => ({ chamber: entry.chamber, district: entry.district, ...(entry.electionKind ? { electionKind: entry.electionKind } : {}), candidates: [...entry.candidates.values()] }));
 }
 
+function parseUnopposed(bytes: Buffer, { election, offices, elected }: (typeof LISTS)[number], readSource: (sourceId: string) => Buffer): RawGeneralContest[] {
+  const held = new Set(elected ? parse(readSource(elected), SOURCES.find((source) => source.id === elected)!).map((contest) => `${contest.chamber}|${contest.district}`) : []);
+  const [header = [], ...rows] = bytes.toString("latin1").split(/\r?\n/).filter((line) => line.trim() !== "").map((line) => line.split("\t").map((cell) => cell.trim()));
+  const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
+  const electionCol = column("ElectionID"), officeCol = column("OfficeCode"), districtCol = column("Juris1num"), statusCol = column("StatusCode"), partyCol = column("PartyCode"), names = [column("NameFirst"), column("NameMiddle"), column("NameLast")];
+  return rows.filter((row) => row[statusCol] === (elected ? "ELE" : "UNO") && offices.includes(row[officeCol]!)).map((row) => {
+    if (row[electionCol] !== election) fail(`LIST_ELECTION:${row[electionCol]}`);
+    return { chamber: row[officeCol] === "STS" ? "upper" as const : "lower" as const, district: String(integer(row[districtCol]!)), candidates: [{ name: names.map((index) => row[index]!).filter(Boolean).join(" "), rawParty: row[partyCol]!, votes: null }] };
+  }).filter((contest) => !held.has(`${contest.chamber}|${contest.district}`));
+}
+
 export const FLORIDA_GENERAL: StateGeneralAdapter = {
   stateCode: "FL",
-  authority: "Florida Division of Elections, official results extract",
-  sources: SOURCES.map(({ id, url, path, cycleYear, electionDate, note, postBody }) => ({ id, url, path, cycleYear, electionDate, note, ...(postBody !== undefined ? { postBody } : {}) })),
-  expectedContests: { "florida-general-2026-results-txt": 110, "florida-general-2024-results-extract-txt": 123, "florida-general-2022-results-extract-txt": 13 },
-  parse,
+  authority: "Florida Division of Elections, official results extract and candidate list",
+  sources: [...SOURCES.map(({ id, url, path, cycleYear, electionDate, note, postBody }) => ({ id, url, path, cycleYear, electionDate, note, ...(postBody !== undefined ? { postBody } : {}) })), ...LISTS],
+  expectedContests: { "florida-general-2026-results-txt": 110, "florida-general-2024-results-extract-txt": 123, "florida-general-2022-results-extract-txt": 13, "fl-2026-general-candidate-list-txt": 31, "fl-2024-general-candidate-list-txt": 2 },
+  parse: (bytes, source, readSource) => { const list = LISTS.find((candidate) => candidate.id === source.id); return list ? parseUnopposed(bytes, list, readSource) : parse(bytes, source); },
 };

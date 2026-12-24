@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ChallengePlot, type PlotPoint } from "@/components/challenge-plot";
+import { FecFigure } from "@/components/fec-figure";
 import { fmtCount, fmtDollars, Shell } from "@/components/presentational";
 import { SPENDING_FLOOR, SPENDING_KINDS, SPENDING_ORDER, type SpendingKind } from "@/lib/challenger-spending";
+import { fecCandidatePage } from "@/lib/fec-pages";
 import { outsideQuerySearch } from "@/lib/outside-money";
 import { CHALLENGE_SORTS, CHALLENGE_STATES, CHALLENGE_YEARS, challengeQuerySearch, CLOSE_SHARE, fieldSizes, findChallenges, improved, moneyBands, PAGES_2024, parseChallengeQuery, primaryChallenges, rematches, spendingGroups, TWO_MEMBER_PRIMARIES, winners, type Challenge, type Raised } from "@/lib/primary-challenges";
 import { paginate } from "@/lib/priority-index-view";
@@ -14,7 +16,7 @@ export const metadata: Metadata = pageMetadata("/challengers", "What it takes to
 
 const percent = (value: number): string => `${value.toFixed(1)}%`;
 const primaryHref = (one: Challenge): string => `/outside-money${outsideQuerySearch({ state: one.stateCode, year: String(one.year) })}#${one.id.split("-").slice(0, 2).join("-")}`;
-const Money = ({ raised }: { raised: Raised | null }) => raised === null ? <>No report</> : <>{raised.dollars > 0 ? fmtDollars(raised.dollars) : "Nothing"}{raised.through === null && <abbr title="Over the whole two years, not only up to the primary">*</abbr>}</>;
+const Money = ({ raised, page = null }: { raised: Raised | null; page?: string | null }) => raised === null ? <>No report</> : <><FecFigure page={page}>{raised.dollars > 0 ? fmtDollars(raised.dollars) : "Nothing"}</FecFigure>{raised.through === null && <abbr title="Over the whole two years, not only up to the primary">*</abbr>}</>;
 
 /* The plot: money across on a scale where each step is ten times the last, share of the vote up. */
 const SPLIT = 9, LOW = 3, HIGH = Math.log10(30_000_000), TOP = 70;
@@ -44,7 +46,7 @@ function Winner({ one }: { one: Challenge }) {
     <tr>
       <th scope="row">{one.challenger}<small>{one.seat}, {one.year}</small></th>
       <td data-label="Beat">{one.holder}<small>{percent(one.share)} to {percent(one.holderShare)}{one.runoff ? " in the first round" : ""}</small></td>
-      <td data-label="Raised"><Money raised={one.raised} /><small>Member: <Money raised={one.holderRaised} /></small></td>
+      <td data-label="Raised"><Money raised={one.raised} page={fecCandidatePage(one.person, one.year)} /><small>Member: <Money raised={one.holderRaised} /></small></td>
       <td data-label="Outside money on their side">{mine > 0 ? <a href={primaryHref(one)}>{fmtDollars(mine)}</a> : "None"}<small>Member’s side: {theirs > 0 ? fmtDollars(theirs) : "none"}</small></td>
       <td data-label="Others running">{one.field - 1 || "None"}</td>
     </tr>
@@ -157,7 +159,7 @@ export default async function Challengers({ searchParams }: { searchParams: Prom
             <div className="table-wrap" tabIndex={0} role="region" aria-label="Challenges to sitting House Democrats">
               <table className="area-table money-figures challenge-list">
                 <thead><tr><th scope="col">Challenger</th><th scope="col">Primary</th><th scope="col">Against</th><th scope="col">Share</th><th scope="col">Raised</th><th scope="col">Member raised</th></tr></thead>
-                <tbody>{view.rows.map((one) => <tr key={one.id}><th scope="row">{one.challenger}</th><td>{one.seat}, {one.year}</td><td>{one.holder}</td><td>{percent(one.share)}{one.won ? ", won" : ""}</td><td><Money raised={one.raised} /></td><td><Money raised={one.holderRaised} /></td></tr>)}</tbody>
+                <tbody>{view.rows.map((one) => <tr key={one.id}><th scope="row">{one.challenger}</th><td>{one.seat}, {one.year}</td><td>{one.holder}</td><td>{percent(one.share)}{one.won ? ", won" : ""}</td><td><Money raised={one.raised} page={fecCandidatePage(one.person, one.year)} /></td><td><Money raised={one.holderRaised} page={fecCandidatePage(one.holderPerson, one.year)} /></td></tr>)}</tbody>
               </table>
             </div>
             {view.pageCount > 1 && <nav className="pagination" aria-label="Challenge pages">
@@ -171,7 +173,7 @@ export default async function Challengers({ searchParams }: { searchParams: Prom
         <section className="finder-reading" aria-labelledby="challenge-reading">
           <h2 id="challenge-reading">How to read this</h2>
           <ul>
-            <li>Money raised is what each campaign had reported to the Federal Election Commission by its last report before the primary, which runs to about 20 days before the vote. It includes loans and gifts from the candidates themselves. What <Link href="/outside-money">outside groups spent</Link> is separate.</li>
+            <li>Money raised is what each campaign had reported to the Federal Election Commission by its last report before the primary, which runs to about 20 days before the vote. It includes loans and gifts from the candidates themselves. What <Link href="/outside-money">outside groups spent</Link> is separate. A linked figure opens the campaign’s page at the FEC. The total there covers the whole two years, so it is often larger.</li>
             {whole && <li>An asterisk marks a total for the whole two years. It is larger than what the person had before the primary, most of all for those who won and went on to November.</li>}
             <li>What they spent it on comes from the payments over $200 that each campaign listed. Campaigns describe a payment in their own words, such as “TV ad buys” or “field consulting”, and Left Field sorts those words. A firm that does several jobs under one description counts once, under the first that fits.</li>
             <li>“No report” usually means the person raised and spent under $5,000, below which nobody has to report. A few may have broken the rule or filed late.</li>

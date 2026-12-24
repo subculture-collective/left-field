@@ -226,7 +226,7 @@ export default async function StatePage({ params }: Props) {
           {state.issues.length > 0 ? <ul className="state-issues">{state.issues.map(({ question, statewideShare, placed }) => (
             <li key={question.id}>
               <p><strong>{statewideShare.toFixed(1)}%</strong> {question.stand}<small>{question.year}, {QUESTION_TOPICS[question.topic]}. {question.name}</small></p>
-              {placed ? <p>It won in {fmtCount(placed.wonBy)} of {fmtCount(placed.seats)} districts. {placed.crossover > 0 ? `Trump carried ${fmtCount(placed.crossover)} of those.` : ""} <Link prefetch={false} href={`/find${seatQuerySearch({ state: state.code, chamber: placed.chamber, issue: question.id, sort: "issue" })}`}>The districts</Link></p> : <p className="seat-gap">The state’s precincts cannot be placed in its districts, so only the statewide count is kept.</p>}
+              {placed ? <p>It won in {fmtCount(placed.wonBy)} of {fmtCount(placed.seats)} districts. {placed.crossover > 0 ? `Trump carried ${fmtCount(placed.crossover)} of those.` : ""} <Link prefetch={false} href={`/find${seatQuerySearch({ state: state.code, chamber: placed.chamber, issue: question.id, sort: "issue" })}`}>The districts</Link></p> : <p className="seat-gap">Too few of the state’s precincts can be placed in its districts, so only the statewide count is kept.</p>}
             </li>
           ))}</ul> : <p className="seat-gap">Left Field has no statewide ballot question since 2022 for {name}. A seat’s page shows how similar districts elsewhere voted.</p>}
         </section>}

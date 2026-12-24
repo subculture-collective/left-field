@@ -45,7 +45,7 @@ async function main(): Promise<void> {
     }
     if (!args.includes("--list") || source.cycleYear !== cycle) continue;
     for (const contest of parsed) {
-      const candidates = [...contest.candidates].sort((left, right) => right.votes - left.votes);
+      const candidates = [...contest.candidates].sort((left, right) => (right.votes ?? 0) - (left.votes ?? 0));
       out(`  ${contest.chamber} ${contest.district}${contest.position ? ` pos ${contest.position}` : ""}${contest.seats && contest.seats > 1 ? ` (${contest.seats} seats)` : ""}${contest.electionKind === "special_general" ? " special" : ""}: ${candidates.map((candidate) => `${candidate.name} [${candidate.party ?? generalPartyOf(candidate.rawParty)}${candidate.writeIn ? ", write-in" : ""}] ${candidate.votes}`).join("; ")}`);
     }
   }

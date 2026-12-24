@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ChallengePlot, type PlotPoint } from "@/components/challenge-plot";
+import { FecFigure } from "@/components/fec-figure";
 import { PrivateLink } from "@/components/private-page";
 import { fmtCount, fmtDate, fmtDollars, Shell } from "@/components/presentational";
 import { ENDORSEMENTS_READ_ON } from "@/lib/endorsements";
+import { fecCandidatePage } from "@/lib/fec-pages";
 import { findOpenPrimaries, leftByMoney, leftRuns, OPEN_PRIMARIES_READ, OPEN_PRIMARY_BACKING, OPEN_PRIMARY_KINDS, OPEN_PRIMARY_STATES, OPEN_PRIMARY_YEARS, ofRival, openNorm, openPrimaries, openPrimaryQuerySearch, paidBands, parseOpenPrimaryQuery, SAFE_LEAD, type OpenCandidate, type OpenRace, type OpenRun, type Tally } from "@/lib/open-primaries";
 import { outsideQuerySearch } from "@/lib/outside-money";
 import { paginate } from "@/lib/priority-index-view";
@@ -38,7 +40,7 @@ function RaceRow({ race }: { race: OpenRace }) {
     <tr>
       <th scope="row">{race.seat}<small>{race.year}. Won in November by {race.november < 1 ? "under 1 point" : `${Math.round(race.november)} points`}</small>{helped && <Link prefetch={false} className="open-outside" href={`/outside-money${outsideQuerySearch({ state: race.stateCode, year: String(race.year) })}#${race.id}`}>Outside money<span className="sr-only"> in {race.seat}, {race.year}</span></Link>}</th>
       <td><ul>
-        {shown.map((one) => <li key={one.name}><b>{one.name}</b>: {paid(one)}, {one.share.toFixed(1)}%{one.won ? race.runoff && one.runoff !== null ? ", won the runoff" : ", won" : ""}{one.left && <> <span className="open-backed">{one.union ? "Backed by the left and a union" : "Backed by the left"}</span></>}</li>)}
+        {shown.map((one) => <li key={one.name}><b>{one.name}</b>: <FecFigure page={one.paid === null ? null : fecCandidatePage(one.person, race.year)}>{paid(one)}</FecFigure>, {one.share.toFixed(1)}%{one.won ? race.runoff && one.runoff !== null ? ", won the runoff" : ", won" : ""}{one.left && <> <span className="open-backed">{one.union ? "Backed by the left and a union" : "Backed by the left"}</span></>}</li>)}
         {rest > 0 && <li>And {rest} {rest === 1 ? "other" : "others"}</li>}
       </ul></td>
     </tr>
@@ -134,7 +136,7 @@ export default async function OpenSeatPrimaries({ searchParams }: { searchParams
         <section className="finder-reading" aria-labelledby="reading">
           <h2 id="reading">How to read this</h2>
           <ul>
-            <li>“Paid out” is every payment over $200 that a campaign listed in its reports to the Federal Election Commission, up to the day of the primary, or of the runoff where there was one. Smaller payments and unpaid bills are not in it.</li>
+            <li>“Paid out” is every payment over $200 that a campaign listed in its reports to the Federal Election Commission, up to the day of the primary, or of the runoff where there was one. Smaller payments and unpaid bills are not in it. The figure in the list opens the campaign’s page at the FEC, which counts the whole two years.</li>
             <li>“Middle” is the median: half were above it and half below.</li>
             <li>Only primaries whose winner went on to Congress are here, so that every one was for a seat a Democrat could win. A primary for a seat Republicans kept often costs less.</li>
             <li>“The left” is the groups under that heading on <Link href="/endorsements">the endorsements page</Link>, plus Bernie Sanders and Alexandria Ocasio-Cortez. It runs from the Democratic Socialists of America to the Congressional Progressive Caucus. The lists are Wikipedia’s, read on {fmtDate(ENDORSEMENTS_READ_ON)}, and they miss some.</li>

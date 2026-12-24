@@ -39,7 +39,7 @@ const contestOf = (raw: string): (Pick<RawPrimaryContest, "office" | "district">
   return { office, district: String(Number(match[2] ?? match[3] ?? match[4])), rawParty };
 };
 
-function parse(bytes: Buffer): RawPrimaryContest[] {
+function parse(bytes: Buffer, only?: PrimaryOffice): RawPrimaryContest[] {
   let files: Record<string, Uint8Array>;
   try { files = unzipSync(new Uint8Array(bytes)); } catch { return fail("ZIP_INVALID"); }
   const table = parseCsv(Buffer.from(files["summary.csv"] ?? fail("SUMMARY_MISSING")).toString("latin1"));
@@ -51,7 +51,7 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
     if (row.length === 1 && row[0]!.trim() === "") continue;
     const label = row[contestCol]!.replace(/\s+/g, " ").trim();
     const found = contestOf(label);
-    if (!found) continue;
+    if (!found || (only !== undefined && found.office !== only)) continue;
     const entry = contests.get(label) ?? { ...found, candidates: [] };
     contests.set(label, entry);
     const name = row[nameCol]!.replace(/\s+/g, " ").trim(), party = row[partyCol]!.trim(), votes = integer(row[votesCol]!.trim());
@@ -74,4 +74,27 @@ export const IOWA_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { "ia-2026-primary-clarity-summary-zip": 210 },
   parse: (bytes) => parse(bytes),
+};
+
+/**
+ * Iowa Secretary of State, results of the June 4, 2024 primary on its Clarity
+ * ENR site (election 121508, version 344769), summary.zip in the layout above.
+ * It holds the 100 House and 25 even-numbered Senate districts and the four
+ * U.S. House districts, Republican, Democratic and Libertarian; only the
+ * Republican and Democratic State Senate contests are read, and a party with
+ * no filed candidate (a "Write-in" line only) is left out. The file marks no
+ * nominee.
+ */
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  { id: "ia-2024-primary-clarity-summary-zip", url: "https://electionresults.iowa.gov/IA/121508/344769/reports/summary.zip", path: "data/source/rapid/state-primary/ia/2024-primary-clarity-summary.zip", cycleYear: 2024, electionDate: "2024-06-04", note: "Clarity summary of the June 4, 2024 primary (election 121508, version 344769): State Senate contests of both parties, in 25 districts." },
+];
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const IOWA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "IA",
+  authority: "Iowa Secretary of State, primary election results (Clarity ENR)",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { "ia-2024-primary-clarity-summary-zip": 41 },
+  parse: (bytes) => parse(bytes, "state_upper"),
 };

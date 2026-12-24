@@ -105,6 +105,19 @@ function parse(bytes: Buffer, source: StateGeneralSource, readSource: (sourceId:
   return parseElection(election, bytes, readSource);
 }
 
+/** A contest's candidates from the statewide totals; county totals, where given, must add up to them. */
+function candidatesOf(contest: ListContest, result: ResultContest): { name: string; votes: number; winner?: true; writeIn?: true }[] {
+  const all = [...result.choices, ...(result.writeInChoices ?? [])];
+  const counties = new Map<string, number>();
+  for (const location of Object.values(result.locations ?? {})) for (const choice of [...location.choices, ...(location.writeinChoices ?? [])]) counties.set(choice.choiceID, (counties.get(choice.choiceID) ?? 0) + choice.totalVotes);
+  return all.map((choice) => {
+    const named = contest.choices[choice.choiceID] ?? fail(`CHOICE:${contest.contestName}:${choice.choiceID}`);
+    if (!Number.isSafeInteger(choice.totalVotes) || choice.totalVotes < 0) fail(`VOTES:${contest.contestName}:${named.name}`);
+    if (counties.size > 0 && counties.get(choice.choiceID) !== choice.totalVotes) fail(`COUNTY_RECONCILIATION:${contest.contestName}:${named.name}`);
+    return { name: named.name.replace(TITLE, ""), votes: choice.totalVotes, ...(choice.isWinner ? { winner: true as const } : {}), ...(named.isWriteIn ? { writeIn: true as const } : {}) };
+  });
+}
+
 function parseElection(election: Election, bytes: Buffer, readSource: (sourceId: string) => Buffer): RawPrimaryContest[] {
   const source = { id: resultsId(election) };
   const list = JSON.parse(readSource(listId(election)).toString("utf8")) as Envelope<{ contests: Record<string, ListContest> }>;
@@ -120,15 +133,7 @@ function parseElection(election: Election, bytes: Buffer, readSource: (sourceId:
     const special = election.special === "all" || (election.special === "vio" && tag === "VIO");
     const office = /Senate$/i.test(match[3]!) ? { office: "us_senate" as const, district: null } : /^Governor$/i.test(match[3]!) ? { office: "governor" as const, district: null }
       : match[4] ? { office: "us_house" as const, district: match[4] } : match[5] ? { office: "state_upper" as const, district: String(Number(match[5])) } : { office: "state_lower" as const, district: String(Number(match[6])) };
-    const all = [...result.choices, ...(result.writeInChoices ?? [])];
-    const counties = new Map<string, number>();
-    for (const location of Object.values(result.locations ?? {})) for (const choice of [...location.choices, ...(location.writeinChoices ?? [])]) counties.set(choice.choiceID, (counties.get(choice.choiceID) ?? 0) + choice.totalVotes);
-    const candidates = all.map((choice) => {
-      const named = contest.choices[choice.choiceID] ?? fail(`CHOICE:${contest.contestName}:${choice.choiceID}`);
-      if (!Number.isSafeInteger(choice.totalVotes) || choice.totalVotes < 0) fail(`VOTES:${contest.contestName}:${named.name}`);
-      if (counties.size > 0 && counties.get(choice.choiceID) !== choice.totalVotes) fail(`COUNTY_RECONCILIATION:${contest.contestName}:${named.name}`);
-      return { name: named.name.replace(TITLE, ""), votes: choice.totalVotes, ...(choice.isWinner ? { winner: true } : {}), ...(named.isWriteIn ? { writeIn: true } : {}) };
-    });
+    const candidates = candidatesOf(contest, result);
     if (candidates.length !== Object.keys(contest.choices).length) fail(`CHOICE_COUNT:${contest.contestName}`);
     return [{ ...office, rawParty: PARTIES[match[1]!.toUpperCase()]!, ...(election.stage === "runoff" ? { stage: "runoff" as const } : {}), ...(special ? { special: true } : {}), ...(contest.voteFor > 1 ? { seats: contest.voteFor } : {}), candidates }];
   });
@@ -142,4 +147,48 @@ export const ARKANSAS_PRIMARY: StatePrimaryAdapter = {
   // The contest list is read only as the results' companion and yields no contests of its own.
   expectedContests: { ...Object.fromEntries(ELECTIONS.flatMap((election) => [[listId(election), 0], [resultsId(election), election.contests]])), [GENERAL_LIST]: 130, [GENERAL_INFO]: 0 },
   parse,
+};
+
+/**
+ * Arkansas Secretary of State, March 5, 2024 preferential primary, State Senate only, read from the same election
+ * night reporting site as the 2026 adapter (election 1845, flagged official by the publisher): the contest list and
+ * the State Senate contest results (statewide and county totals, which must agree). Contest names read "State
+ * Senate District 03 - REP". Arkansas prints only contested party primaries, so only those are read; the other
+ * nominations come from the general election. The April 2 primary runoff held no State Senate contest (the Secretary
+ * of State's runoff report lists three State House races), so none is read. Other offices and the nonpartisan
+ * judicial contests on the same ballot are left out.
+ */
+const API_2024 = `${API}/Contest`;
+const ELECTION_2024 = "1845";
+const LIST_2024 = "ar-2024-primary-contest-list-json";
+const RESULTS_2024 = "ar-2024-primary-state-senate-results-json";
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  { id: LIST_2024, url: `${API_2024}/GetContestSearchList?cId=arkansas&electionID=${ELECTION_2024}`, path: "data/source/rapid/state-primary/ar/2024-primary-contest-list.json", cycleYear: 2024, electionDate: "2024-03-05", note: "March 5, 2024 preferential primary: contest and candidate names for every contest on the ballot." },
+  { id: RESULTS_2024, url: `${API_2024}/GetContestResults?cId=arkansas&electionID=${ELECTION_2024}&contestType=SEN`, path: "data/source/rapid/state-primary/ar/2024-primary-state-senate-results.json", cycleYear: 2024, electionDate: "2024-03-05", note: "Same election: statewide and county vote totals for the State Senate contests." },
+];
+
+const CONTEST_2024 = /^State Senate District (\d+) - (REP|DEM|LIB)$/i;
+
+function parse2024(bytes: Buffer, source: StateGeneralSource, readSource: (sourceId: string) => Buffer): RawPrimaryContest[] {
+  if (source.id === LIST_2024) return [];
+  const list = JSON.parse(readSource(LIST_2024).toString("utf8")) as Envelope<{ contests: Record<string, ListContest> }>;
+  const results = JSON.parse(bytes.toString("utf8")) as Envelope<{ contests: Record<string, ResultContest> }>;
+  if (list.electionID !== ELECTION_2024 || results.electionID !== ELECTION_2024) fail(`ELECTION:${source.id}`);
+  if (!list.isOfficial || !results.isOfficial) fail(`NOT_OFFICIAL:${source.id}`);
+  return Object.entries(results.response.contests).map(([contestId, result]): RawPrimaryContest => {
+    const contest = list.response.contests[contestId] ?? fail(`LIST_MISSING:${contestId}`);
+    const match = contest.contestName.replace(/\s+/g, " ").trim().match(CONTEST_2024) ?? fail(`CONTEST:${contest.contestName}`);
+    const candidates = candidatesOf(contest, result);
+    if (candidates.length !== Object.keys(contest.choices).length) fail(`CHOICE_COUNT:${contest.contestName}`);
+    return { office: "state_upper", district: String(Number(match[1])), rawParty: PARTIES[match[2]!.toUpperCase()]!, ...(contest.voteFor > 1 ? { seats: contest.voteFor } : {}), candidates };
+  });
+}
+
+export const ARKANSAS_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "AR",
+  authority: "Arkansas Secretary of State, 2024 primary results (election night reporting site)",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { [LIST_2024]: 0, [RESULTS_2024]: 2 },
+  parse: parse2024,
 };

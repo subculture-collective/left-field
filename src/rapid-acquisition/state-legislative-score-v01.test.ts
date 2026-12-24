@@ -54,13 +54,12 @@ describe("state-legislative score v0.1", () => {
     for (const row of waHouse.filter((row) => row.baselineContestId !== null)) positions.set(row.district, [...(positions.get(row.district) ?? []), row.baselineContestId!]);
     expect([...positions.values()].every((ids) => ids.length === 2 && new Set(ids).size === 2)).toBe(true);
     expect(value.rows.filter((row) => row.status === "holder_party_not_scored").every((row) => row.incumbentParty !== "Democratic" && row.incumbentParty !== "Republican")).toBe(true);
-    // Florida leaves unopposed races off the ballot: those seats have no contest and stay unscored rather than inferred.
+    // Florida leaves unopposed races off the ballot; its candidate list says who was elected, so every seat has a contest.
     // An older race never stands in: a House member elected in 2024 sat for a term that the 2026 file covers.
-    const florida = value.rows.filter((row) => row.stateCode === "FL" && row.status === "no_contest_for_district");
-    expect(florida).toHaveLength(33);
+    expect(value.rows.filter((row) => row.stateCode === "FL" && row.status === "no_contest_for_district")).toEqual([]);
     expect(value.rows.filter((row) => row.stateCode === "FL" && row.chamber === "lower" && row.baselineCycleYear === 2024)).toEqual([]);
-    // A 2024 special filled a term that ended in 2026, so it does not stand in for Oklahoma Senate 46, left off the 2026 ballot.
-    expect(value.rows.find((row) => row.stateCode === "OK" && row.chamber === "upper" && row.district === "46")).toMatchObject({ status: "no_contest_for_district", baselineContestId: null });
+    // A 2024 special filled a term that ended in 2026, so it does not stand in for Oklahoma Senate 46, left off the 2026 ballot because one candidate remained.
+    expect(value.rows.find((row) => row.stateCode === "OK" && row.chamber === "upper" && row.district === "46")).toMatchObject({ status: "no_republican_in_baseline", baselineCycleYear: 2026, baselineContested: false });
     expect(value.rows.find((row) => row.stateCode === "CO" && row.chamber === "upper" && row.district === "17")).toMatchObject({ baselineCycleYear: 2026, nextElectionYear: 2028 });
     // Florida's odd districts next vote in 2028 and its even ones in 2030, also where a 2026 special filled an odd seat.
     expect(value.rows.filter((row) => row.stateCode === "FL" && row.chamber === "upper" && row.status === "scored").every((row) => row.nextElectionYear === (Number(row.district) % 2 === 1 ? 2028 : 2030))).toBe(true);
@@ -132,8 +131,8 @@ describe("state-legislative score v0.1", () => {
   it("never reads a primary from before the seat's last general", () => {
     const { rows } = buildStateLegislativeScoreV01Projection();
     expect(rows.filter((row) => row.primaryEvidenceCycleYear !== null && row.baselineCycleYear !== null && row.primaryEvidenceCycleYear < row.baselineCycleYear)).toEqual([]);
-    // Delaware's Senate 6 was last elected in 2024; the 2022 primary the catalog holds was for the term before.
-    expect(rows.find((row) => row.seatLabel === "DE Senate 6")).toMatchObject({ status: "scored", baselineCycleYear: 2024, primaryEvidenceStatus: "no_contest_retained", primaryEvidenceContestId: null, primaryFeasibility: null });
+    // Delaware's Senate 6 was last elected in 2024; the 2022 primary the catalog holds was for the term before, and nobody else filed in 2024.
+    expect(rows.find((row) => row.seatLabel === "DE Senate 6")).toMatchObject({ status: "scored", baselineCycleYear: 2024, primaryEvidenceStatus: "nominated_without_primary", primaryEvidenceCycleYear: 2024, primaryEvidenceContestId: null, primaryFeasibility: null });
   });
 
   it("cites the holder's own position where a district holds several all-party primaries", () => {

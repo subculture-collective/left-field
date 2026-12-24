@@ -13,6 +13,11 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * so contests carry no party. Votes are summed over counties per candidate id.
  * The export flags qualified write-in candidates ("Write-in Flag" Y); it marks
  * no one as advancing, so no winner is set.
+ *
+ * The March 5, 2024 primary is read from the same kind of export, the
+ * "all candidates" workbook of its Statement of Vote, which also holds the
+ * presidential and U.S. Senate contests. Only its 20 odd-numbered State Senate
+ * contests are read; the Assembly seats were filled again in 2026.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "ca-2026-primary-sov-voter-nominated-xlsx", url: "https://elections.cdn.sos.ca.gov/sov/2026-primary/sov/csv-voter-nominated.xlsx", path: "data/source/rapid/state-primary/ca/2026-primary-sov-voter-nominated.xlsx", cycleYear: 2026, electionDate: "2026-06-02", note: "Certified Statement of Vote, candidate export for every voter-nominated office: governor, 52 House, 80 Assembly and 20 Senate contests." },
@@ -28,22 +33,22 @@ const officeOf = (contest: string): Pick<RawPrimaryContest, "office" | "district
   return { office: match[1] === "United States Representative" ? "us_house" : match[1] === "State Senate" ? "state_upper" : "state_lower", district: match[2]! };
 };
 
-function parse(bytes: Buffer): RawPrimaryContest[] {
+function parse(bytes: Buffer, date: string, only?: RawPrimaryContest["office"]): RawPrimaryContest[] {
   const sheet = readWorkbookSheet(bytes, "SOV Candidates Export");
   const header = Array.from({ length: sheet.maxColumn }, (_value, index) => sheet.at(index + 1, 1));
   const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index + 1 : fail(`COLUMN_MISSING:${name}`); };
-  const contestCol = column("Contest Name"), idCol = column("Candidate ID"), nameCol = column("Candidate Name"), writeInCol = column("Write-in Flag"), votesCol = column("Vote Total"), dateCol = column("Election Date");
-  const contests = new Map<string, { base: Pick<RawPrimaryContest, "office" | "district">; candidates: Map<string, { name: string; votes: number; writeIn: boolean }> }>();
+  const contestCol = column("Contest Name"), idCol = column("Candidate ID"), nameCol = column("Candidate Name"), writeInCol = column("Write-in Flag"), votesCol = column("Vote Total"), dateCol = column("Election Date"), partyCol = column("Party Name");
+  const contests = new Map<string, { base: Pick<RawPrimaryContest, "office" | "district">; candidates: Map<string, { name: string; votes: number; writeIn: boolean; party: string }> }>();
   for (let row = 2; row <= sheet.maxRow; row++) {
     const contest = sheet.at(contestCol, row);
     if (contest === "") continue;
-    if (sheet.at(dateCol, row) !== "06/02/2026") fail(`ELECTION_DATE:${row}`);
+    if (sheet.at(dateCol, row) !== date) fail(`ELECTION_DATE:${row}`);
     const base = officeOf(contest);
-    if (!base) continue;
+    if (!base || (only && base.office !== only)) continue;
     const entry = contests.get(contest) ?? { base, candidates: new Map() };
-    const id = sheet.at(idCol, row), name = sheet.at(nameCol, row), writeIn = sheet.at(writeInCol, row) === "Y";
-    const candidate = entry.candidates.get(id) ?? { name, votes: 0, writeIn };
-    if (candidate.name !== name || candidate.writeIn !== writeIn) fail(`CANDIDATE_INCONSISTENT:${contest}:${id}`);
+    const id = sheet.at(idCol, row), name = sheet.at(nameCol, row), writeIn = sheet.at(writeInCol, row) === "Y", party = sheet.at(partyCol, row);
+    const candidate = entry.candidates.get(id) ?? { name, votes: 0, writeIn, party };
+    if (candidate.name !== name || candidate.writeIn !== writeIn || candidate.party !== party) fail(`CANDIDATE_INCONSISTENT:${contest}:${id}`);
     candidate.votes += integer(sheet.at(votesCol, row));
     entry.candidates.set(id, candidate);
     contests.set(contest, entry);
@@ -57,5 +62,17 @@ export const CALIFORNIA_PRIMARY: StatePrimaryAdapter = {
   system: "top_two",
   sources: SOURCES,
   expectedContests: { "ca-2026-primary-sov-voter-nominated-xlsx": 153 },
-  parse: (bytes) => parse(bytes),
+  parse: (bytes) => parse(bytes, "06/02/2026"),
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const CALIFORNIA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "CA",
+  authority: "California Secretary of State, certified Statement of Vote",
+  system: "top_two",
+  sources: [
+    { id: "ca-2024-primary-sov-all-candidates-xlsx", url: "https://elections.cdn.sos.ca.gov/sov/2024-primary/sov/csv-all-candidates-updated.xlsx", path: "data/source/rapid/state-primary/ca/2024-primary-sov-all-candidates.xlsx", cycleYear: 2024, electionDate: "2024-03-05", note: "Certified Statement of Vote, candidate export for every office of the March 5, 2024 primary; the 20 odd-numbered State Senate contests are read." },
+  ],
+  expectedContests: { "ca-2024-primary-sov-all-candidates-xlsx": 20 },
+  parse: (bytes) => parse(bytes, "03/05/2024", "state_upper"),
 };

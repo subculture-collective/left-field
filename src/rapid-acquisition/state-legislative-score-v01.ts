@@ -59,8 +59,8 @@ import { primaryContestEvidence, readStatePrimaryResults2026, STATE_PRIMARY_RESU
  * for the seat, with the holder found the way the outcome ledger finds them
  * (holder-name-match.ts: nicknames, hyphenated and "LAST, First" names);
  * elsewhere it comes from the seat's latest primary in
- * `state-primary-results-2023-2025-v1` (New Jersey and Virginia, which elect
- * their legislatures in odd years), or else from the roster's catalog primary.
+ * `state-primary-results-2023-2025-v1` (states that vote in odd years, and
+ * senators last elected in 2024), or else from the roster's catalog primary.
  * A nomination made without a primary is its own status with no feasibility:
  * nobody voted, so it is not an unopposed win. A holder on an
  * all-party ballot (top-two or top-four), in a primary that elects more than
@@ -283,7 +283,7 @@ export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: R
   const current = read((rounds.get(key) ?? []).filter((contest) => contest.stage === "primary"), PRIMARY_CYCLE);
   if (current) return current;
   // A special primary for the rest of a term is the latest one its winner ran in.
-  const latest = earlier.contests.filter((contest) => inSeat(contest) && contest.party === "Democratic").sort((left, right) => byteCompare(right.electionDate, left.electionDate))[0];
+  const latest = earlier.contests.filter((contest) => inSeat(contest) && contest.stage === "primary" && (contest.party === "Democratic" || contest.system !== "partisan")).sort((left, right) => byteCompare(right.electionDate, left.electionDate))[0];
   if (latest) return read([latest], Number(latest.electionDate.slice(0, 4))) ?? catalog;
   const nomination = earlier.withoutPrimary.find((row) => inSeat(row) && row.party === "Democratic" && row.disposition === "nominated_without_primary");
   return nomination ? { status: "nominated_without_primary", contestId: null, cycleYear: nomination.cycleYear, primaryFeasibility: null } : catalog;

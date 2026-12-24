@@ -16,6 +16,11 @@ describe("safe seats won with under 60% of the primary", () => {
       expect(one.holder.votes, one.seat.label).toBeGreaterThan(one.runoff ? 0 : one.next.votes);
     }
   });
+  it("leaves out a swing district that had no Republican on the ballot, and keeps the notes on it", () => {
+    for (const { seat } of closePrimaries()) if (seat.general!.republicans === 0 && seat.president) expect(seat.president.margin, seat.label).toBeGreaterThanOrEqual(10);
+    expect(closePrimaries().some(({ seat }) => seat.id === "seat_state_fl_lower_47_1")).toBe(false);
+    expect(of("fl_lower_47")).toMatchObject({ next: { name: "Jorge Figueroa" }, checked: { member: false } });
+  });
   it("reads the counts, and a runoff where one settled it", () => {
     expect(of("ma_upper_suffolk-and-middlesex")).toMatchObject({ lead: 35, holder: { votes: 12293 }, next: { name: "Daniel Lander", votes: 12258 }, runoff: null });
     expect(of("tx_lower_100")).toMatchObject({ lead: 3791, runoff: { holder: { votes: 4734 }, next: { votes: 943 } } });

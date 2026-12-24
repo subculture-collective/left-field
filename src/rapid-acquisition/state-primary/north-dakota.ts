@@ -21,6 +21,16 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * (named write-ins are listed apart and not counted in the contest). The
  * file marks each nominee with `IsWinner`. A choice with no votes omits
  * `TotalVotes`.
+ *
+ * The June 11, 2024 primary is read for the state Senate only, from the
+ * Secretary of State's earlier results site (results.sos.nd.gov), the page
+ * "Official 2024 Primary Election Results" (results last updated September 9,
+ * 2024) for legislative races. It prints each party's contest apart ("State
+ * Senator District 2 Republican"), unopposed candidates included, and the
+ * nominee with a winner icon. District 9 elects a Senator for the two-year
+ * unexpired term left by the 2023 remedial map. The page's House contests are
+ * left out, and so is the precinct detail; the printed contest total must
+ * equal the sum of the lines.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   {
@@ -30,6 +40,17 @@ const SOURCES: readonly StateGeneralSource[] = [
     cycleYear: 2026,
     electionDate: "2026-06-09",
     note: "Every contest of the June 9, 2026 primary; the file is marked official (IsOfficial) after the state canvass.",
+  },
+];
+
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  {
+    id: "nd-2024-primary-legislative-results-html",
+    url: "https://results.sos.nd.gov/ResultsSW.aspx?eid=OhimOTJtayc.&text=Race&type=LG&map=DIST",
+    path: "data/source/rapid/state-primary/nd/2024-primary-legislative-results.html",
+    cycleYear: 2024,
+    electionDate: "2024-06-11",
+    note: "The Secretary of State's official page of every legislative contest of the June 11, 2024 primary; the state Senate contests are read.",
   },
 ];
 
@@ -72,6 +93,43 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
   }
   return contests;
 }
+
+const text = (html: string): string => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const votesOf = (value: string): number => /^\d{1,3}(,\d{3})*$/.test(value.trim()) ? Number(value.trim().replace(/,/g, "")) : fail(`INTEGER_INVALID:${value}`);
+
+/** The 2024 page: one block per contest, opened by an h1 that holds the title, a line break and the party. */
+function parse2024(bytes: Buffer): RawPrimaryContest[] {
+  const contests: RawPrimaryContest[] = [];
+  for (const block of bytes.toString("utf8").split("<h1>").slice(1)) {
+    const header = block.match(/^([^<]*)<br\/>([^<]*)<\/h1>\s*<h2>Vote For (\d+)<\/h2>/);
+    if (!header) continue;
+    const title = tidy(header[1]!), party = tidy(header[2]!);
+    if (!/^State Senator\b/.test(title)) continue;
+    const match = title.match(/^State Senator( Unexpired 2-Year Term)? District (\d+)$/) ?? fail(`CONTEST_UNRECOGNIZED:${title}`);
+    if (party !== "Republican" && party !== "Democratic-NPL") fail(`PARTY:${title} ${party}`);
+    const total = block.match(/display-results-box-total">([^<]*)</) ?? fail(`TOTAL_MISSING:${title}`);
+    const body = block.slice(0, block.indexOf("display-results-box-total") + 200);
+    const candidates: RawPrimaryContest["candidates"][number][] = [];
+    for (const row of body.matchAll(/<div class="section group( winner)?">\s*<div class="col display-results-box-d"[^>]*>\s*<h2>([\s\S]*?)<\/h2>[\s\S]*?<h2 class="display-results-box-g"[^>]*>([^<]*)<\/h2>/g)) {
+      const name = text(row[2]!), writeIn = /^write-in( write-in)?$/i.test(name);
+      candidates.push({ name: writeIn ? "Write-in" : name, votes: votesOf(row[3]!), ...(row[1] ? { winner: true } : {}), ...(writeIn ? { writeIn: true } : {}) });
+    }
+    if (candidates.length === 0) fail(`NO_CANDIDATES:${title}`);
+    if (candidates.reduce((sum, candidate) => sum + (candidate.votes ?? 0), 0) !== votesOf(total[1]!)) fail(`TOTAL_MISMATCH:${title}`);
+    if (candidates.every((candidate) => candidate.writeIn === true)) continue;
+    contests.push({ office: "state_upper", district: String(Number(match[2])), rawParty: party, candidates });
+  }
+  return contests;
+}
+
+export const NORTH_DAKOTA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "ND",
+  authority: "North Dakota Secretary of State, official primary results",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { "nd-2024-primary-legislative-results-html": 39 },
+  parse: (bytes) => parse2024(bytes),
+};
 
 export const NORTH_DAKOTA_PRIMARY: StatePrimaryAdapter = {
   stateCode: "ND",

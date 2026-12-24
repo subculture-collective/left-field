@@ -17,6 +17,11 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * first round, as printed in the CSV. Contest 75 on the same ballot is the
  * special election for the at-large seat Kenyan McDuffie left, not a primary,
  * and is not read.
+ *
+ * The June 4, 2024 primary (certified results CSV, same layout) elected
+ * Council members for wards 2, 4, 7 and 8 and the at-large seat. It was
+ * plurality voting: the file marks no winner. Some contest names are cut off
+ * at "OF THE DISTRICT OF". Only the Council contests are read, as for 2026.
  */
 const RESULTS_ID = "dc-2026-primary-certified-results-csv";
 const REPORTS = "https://electionresults.dcboe.org/download/RCV";
@@ -29,6 +34,11 @@ const RCV_REPORTS: readonly Readonly<{ district: string; slug: string; report: s
 ];
 const rcvSourceId = (slug: string): string => `dc-2026-primary-rcv-democratic-${slug}-csv`;
 
+const RESULTS_2024_ID = "dc-2024-primary-certified-results-csv";
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  { id: RESULTS_2024_ID, url: "https://electionresults.dcboe.org/Downloads/Reports/June_4_2024_Primary_Election_Certified_Results.csv", path: "data/source/rapid/state-primary/dc/2024-primary-certified-results.csv", cycleYear: 2024, electionDate: "2024-06-04", note: "Certified first-choice results by precinct, June 4, 2024 primary; Council wards 2, 4, 7 and 8 and at-large, every party." },
+];
+
 const SOURCES: readonly StateGeneralSource[] = [
   { id: RESULTS_ID, url: "https://electionresults.dcboe.org/Downloads/Reports/June_16_2026_Primary_and_Special_Election_Certified_Results.csv", path: "data/source/rapid/state-primary/dc/2026-primary-certified-results.csv", cycleYear: 2026, electionDate: "2026-06-16", note: "Certified first-choice results by precinct, June 16, 2026 primary; Council chairman, at-large and wards 1, 3, 5 and 6, every party." },
   ...RCV_REPORTS.map(({ district, slug, report }): StateGeneralSource => ({ id: rcvSourceId(slug), url: `${REPORTS}/${report}.csv`, path: `data/source/rapid/state-primary/dc/2026-primary-rcv-democratic-${slug}.csv`, cycleYear: 2026, electionDate: "2026-06-16", note: `Certified RCTab report (July 17, 2026) for the Democratic ${district} Council contest; read only for its winner.` })),
@@ -39,7 +49,7 @@ const WARDS = ["ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT"];
 const fail = (code: string): never => { throw new Error(`DC_PRIMARY_${code}`); };
 
 const districtOf = (contest: string): Readonly<{ party: string; district: string }> | null => {
-  const match = contest.replace(/\s+/g, " ").replace("THEDISTRICT", "THE DISTRICT").match(/^(DEM|REP|STG) (?:(WARD (?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT)|AT-LARGE) MEMBER|(CHAIRMAN)) OF THE COUNCIL OF THE DISTRICT OF COLUMBIA$/);
+  const match = contest.replace(/\s+/g, " ").replace("THEDISTRICT", "THE DISTRICT").match(/^(DEM|REP|STG) (?:(WARD (?:ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT)|AT-LARGE) MEMBER|(CHAIRMAN)) OF THE COUNCIL OF THE DISTRICT OF(?: COLUMBIA)?$/);
   if (!match) return null;
   const district = match[3] ? "Chairman" : match[2] === "AT-LARGE" ? "At-Large" : `Ward ${WARDS.indexOf(match[2]!.slice(5)) + 1}`;
   return { party: match[1]!, district };
@@ -51,7 +61,7 @@ const rcvWinner = (bytes: Buffer): string => {
   return (line[1] ?? "").trim() || fail("RCV_WINNER_EMPTY");
 };
 
-function parseResults(bytes: Buffer, readSource: (sourceId: string) => Buffer): RawPrimaryContest[] {
+function parseResults(bytes: Buffer, readSource: (sourceId: string) => Buffer, rankedChoice = true): RawPrimaryContest[] {
   const table = parseCsv(bytes.toString("utf8").replace(/^﻿/, ""));
   const header = table[0]!;
   const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
@@ -76,9 +86,9 @@ function parseResults(bytes: Buffer, readSource: (sourceId: string) => Buffer): 
     contests.set(key, entry);
   }
   return [...contests.values()].filter((entry) => [...entry.candidates.values()].some((candidate) => !candidate.writeIn)).map((entry) => {
-    const report = entry.party === "DEM" ? RCV_REPORTS.find((candidate) => candidate.district === entry.district) : undefined;
+    const report = rankedChoice && entry.party === "DEM" ? RCV_REPORTS.find((candidate) => candidate.district === entry.district) : undefined;
     const named = [...entry.candidates.values()].filter((candidate) => !candidate.writeIn);
-    if (!report && named.length > 1) fail(`RCV_REPORT_MISSING:${entry.party}:${entry.district}`);
+    if (rankedChoice && !report && named.length > 1) fail(`RCV_REPORT_MISSING:${entry.party}:${entry.district}`);
     const winner = report ? rcvWinner(readSource(rcvSourceId(report.slug))) : null;
     if (winner !== null && !named.some((candidate) => candidate.name === winner)) fail(`RCV_WINNER_NOT_A_CANDIDATE:${entry.district}:${winner}`);
     return {
@@ -95,4 +105,14 @@ export const DISTRICT_OF_COLUMBIA_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { [RESULTS_ID]: 14, ...Object.fromEntries(RCV_REPORTS.map(({ slug }) => [rcvSourceId(slug), 0])) },
   parse: (bytes, source, readSource) => source.id === RESULTS_ID ? parseResults(bytes, readSource) : [],
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const DISTRICT_OF_COLUMBIA_COUNCIL_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "DC",
+  authority: "District of Columbia Board of Elections, certified primary results",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { [RESULTS_2024_ID]: 7 },
+  parse: (bytes, _source, readSource) => parseResults(bytes, readSource, false),
 };

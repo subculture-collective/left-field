@@ -1,7 +1,9 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ReportByEmail } from "@/components/report-error";
+import corrected from "@/lib/corrected-figures.json";
+import { seatFacts } from "@/lib/seat-facts";
 
 const correctionsOpen = vi.fn<() => Promise<boolean>>();
 vi.mock("@/features/correction-availability", () => ({ correctionsOpen }));
@@ -29,5 +31,18 @@ describe("reporting an error", () => {
     render(await CorrectionsPage({ searchParams }));
     expect(screen.getByRole("form", { name: "Correction form" })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "info@subcult.tv" })).toBeNull();
+  });
+
+  it("lists the figures that were wrong, whether or not the form is on", async () => {
+    for (const open of [false, true]) {
+      correctionsOpen.mockResolvedValue(open);
+      render(await CorrectionsPage({ searchParams }));
+      expect(screen.getByRole("heading", { level: 2, name: "Figures that were wrong" })).toBeTruthy();
+      const row = screen.getByRole("row", { name: /^OR Senate 8 /, hidden: true });
+      expect(within(row).getAllByRole("cell", { hidden: true }).map((cell) => cell.textContent)).toEqual(["Trump +4.9", "Harris +23.2"]);
+      cleanup();
+    }
+    const seats = new Set(seatFacts().map(({ id }) => id));
+    expect(corrected.president.districts.filter(({ seat }) => !seats.has(seat))).toEqual([]);
   });
 });

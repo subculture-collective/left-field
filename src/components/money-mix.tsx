@@ -1,4 +1,6 @@
+import { FecFigure } from "@/components/fec-figure";
 import { fmtCount, fmtDate, fmtDollars } from "@/components/presentational";
+import { AIPAC_PAC_PAGE } from "@/lib/fec-pages";
 import { AIPAC_COVERED, PAC_KINDS, peersOf, type MemberMoney, type MoneySource } from "@/lib/member-money";
 
 type Share = Readonly<Record<MoneySource, number>>;
@@ -33,7 +35,7 @@ export function MemberMoneyDetail({ row, most = 7, links = true }: { row: Member
   if (!raised) return <div className="member-money"><p>{seat.holder} did not run for Congress in 2026, so the FEC’s totals for the year leave them out.</p><p>{throughAipac}</p></div>;
   return (
     <div className="member-money">
-      <p>In {span(raised)} {seat.holder} raised {fmtDollars(raised.total)}{row.ranForSenate && !senate ? ", running for the Senate" : ""}, by their report through {fmtDate(raised.through)}. People who gave $200 or less supplied <strong>{percent(raised.share.small)}</strong> of it and PACs <strong>{percent(raised.share.pacs)}</strong>.{peers && ` For the middle ${peers.name.replace(/s$/, "")} it was ${percent(peers.small)} and ${percent(peers.pacs)}.`}</p>
+      <p>In {span(raised)} {seat.holder} raised <FecFigure page={links ? raised.page : null}>{fmtDollars(raised.total)}</FecFigure>{row.ranForSenate && !senate ? ", running for the Senate" : ""}, by their report through {fmtDate(raised.through)}. People who gave $200 or less supplied <strong>{percent(raised.share.small)}</strong> of it and PACs <strong>{percent(raised.share.pacs)}</strong>.{peers && ` For the middle ${peers.name.replace(/s$/, "")} it was ${percent(peers.small)} and ${percent(peers.pacs)}.`}</p>
       <MixBar share={raised.share} figures={false} /><MixKey />
       {kinds.length > 0 && (
         <div className="table-wrap" tabIndex={0} role="region" aria-label={`PACs that gave to ${seat.holder}`}>
@@ -47,7 +49,7 @@ export function MemberMoneyDetail({ row, most = 7, links = true }: { row: Member
         </div>
       )}
       <p>{corporate.dollars > 0 ? <>{fmtDollars(corporate.dollars)} came from {fmtCount(corporate.pacs)} {corporate.pacs === 1 ? "corporation’s own PAC" : "corporations’ own PACs"}{peers && <>. The middle {peers.name.replace(/s$/, "")} got {fmtDollars(peers.corporate)}</>}.</> : <>None came from a corporation’s own PAC.{row.companies > 0 && <> Trade and professional groups’ PACs gave {fmtDollars(row.companies)}.</>}</>} {throughAipac}</p>
-      {links && <p className="seat-note">From campaigns’ and PACs’ reports to the FEC.{senate && " PAC gifts are counted over the last six years, the shares over the two years up to the last election."} <a href="/member-money">Every member, and how to read this</a></p>}
+      {links && <p className="seat-note">From campaigns’ reports to the FEC and those of PACs, <a href={AIPAC_PAC_PAGE}>AIPAC’s</a> included.{senate && " PAC gifts are counted over the last six years, the shares over the two years up to the last election."} <a href="/member-money">Every member, and how to read this</a></p>}
     </div>
   );
 }

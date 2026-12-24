@@ -27,6 +27,10 @@ import { count } from "../state-general/layout-columns";
  * A candidate nominated by write-in on another party's ballot is printed with
  * "(WI)" after the given name and is reported as a named candidate. Unopposed
  * candidates are printed.
+ *
+ * The May 21, 2024 abstract has the same layout. Only its State Senate
+ * contests are read: the 15 seats elected that year; the House seats were
+ * filled again in 2026.
  */
 const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const SOURCES: readonly StateGeneralSource[] = [
@@ -37,6 +41,10 @@ const fail = (code: string): never => { throw new Error(`OREGON_PRIMARY_${code}`
 const OFFICES: Readonly<Record<string, RawPrimaryContest["office"]>> = { "US Senator": "us_senate", "US Representative": "us_house", Governor: "governor", "State Senator": "state_upper", "State Representative": "state_lower" };
 const STATEWIDE = new Set<RawPrimaryContest["office"]>(["us_senate", "governor"]);
 const EDGE_TOLERANCE = 2;
+/** A block whose printed Total row disagrees with its own county rows, which are used: the 2024 abstract's 29th District Democratic block. */
+const PRINTED_TOTAL_ERRORS: Readonly<Record<string, Readonly<{ printed: readonly number[]; summed: readonly number[] }>>> = {
+  "state_upper:29:Democrat": { printed: [144, 507], summed: [147, 505] },
+};
 
 type Word = Readonly<{ text: string; end: number }>;
 type Contest = { office: RawPrimaryContest["office"]; district: string | null; rawParty: string; candidates: { name: string; votes: number; winner?: boolean; writeIn?: boolean }[] };
@@ -55,7 +63,7 @@ function columns(rightEdges: readonly number[], line: string, where: string): st
   return out.map((parts) => parts.join(" "));
 }
 
-function parse(bytes: Buffer): RawPrimaryContest[] {
+function parse(bytes: Buffer, only?: RawPrimaryContest["office"]): RawPrimaryContest[] {
   const lines = bytes.toString("utf8").replace(/\f/g, "\n").split(/\r?\n/);
   const contests = new Map<string, Contest>();
   let office: RawPrimaryContest["office"] | null = null, district: string | null = null;
@@ -74,7 +82,7 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
     const wrapped = line.match(/^\s*(\d+)(?:st|nd|rd|th)\s*$/);
     if (wrapped && /^\s*District\s*$/.test(lines[index + 1] ?? "")) { district = wrapped[1]!; index++; continue; }
     const party = line.match(/^\s*(Democrat|Republican)( \(cont\.\))?\s*$/);
-    if (!party || office === null) continue;
+    if (!party || office === null || (only && office !== only)) continue;
     if (STATEWIDE.has(office) !== (district === null)) fail(`DISTRICT:${office}:${district}:${index + 1}`);
     const where = `${office}:${district ?? "statewide"}:${party[1]}`;
     // The surname row, then "County" and the given names, which can wrap to lines without counts.
@@ -99,7 +107,8 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
     const width = rows[0]!.length;
     if (rows.some((row) => row.length !== width)) fail(`ROW_WIDTH:${where}`);
     const sums = Array.from({ length: width }, (_value, column) => rows.reduce((sum, row) => sum + count(row[column]!.text)!, 0));
-    if (total && (total.length !== width || total.some((value, column) => value !== sums[column]))) fail(`TOTAL_MISMATCH:${where}`);
+    const known = PRINTED_TOTAL_ERRORS[where];
+    if (total && (total.length !== width || total.some((value, column) => value !== sums[column])) && !(known && known.printed.join() === total.join() && known.summed.join() === sums.join())) fail(`TOTAL_MISMATCH:${where}`);
     const rightEdges = Array.from({ length: width }, (_value, column) => Math.max(...rows.map((row) => row[column]!.end)));
     const surnames = columns(rightEdges, surnameLine, where);
     const given = givenLines.map((text) => columns(rightEdges, text, where)).reduce((joined, row) => joined.map((value, column) => `${value} ${row[column]}`.trim()));
@@ -129,4 +138,16 @@ export const OREGON_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { "or-2026-primary-abstract-pdf": 166 },
   parse: (bytes) => parse(bytes),
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const OREGON_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "OR",
+  authority: "Oregon Secretary of State, official primary abstract of votes",
+  system: "partisan",
+  sources: [
+    { id: "or-2024-primary-abstract-pdf", url: "https://records.sos.state.or.us/ORSOSWebDrawer/Record/13735456/File/document", path: "data/source/rapid/state-primary/or/2024-primary-abstract.pdf", cycleYear: 2024, electionDate: "2024-05-21", note: "Official abstract of votes of the May 21, 2024 primary (record EPD/25/130); the State Senate contests, Democratic and Republican, are read.", userAgent: BROWSER, pdfLayoutExtract: true },
+  ],
+  expectedContests: { "or-2024-primary-abstract-pdf": 30 },
+  parse: (bytes) => parse(bytes, "state_upper"),
 };

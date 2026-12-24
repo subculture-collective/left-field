@@ -95,7 +95,7 @@ describe("seat outcome ledger", () => {
       holderName: "Anna Ferguson", primary: { status: "lost" }, general: { status: "lost", contestId: "nc:state-leg-general:2026:lower:119" }, outcome: "incumbent_lost_general", evidence: "general_vote_order_certified",
       evidenceSourceIds: expect.arrayContaining(["nc-2026-primary-results-pct-zip", "state-legislative-general-results-v1"]),
     });
-    expect(seat("HI House 43")).toMatchObject({ holderName: "Kanani Souza", primary: { status: "won", contestId: "hi:primary:2026:state_lower:43:republican:runoff", evidence: "primary_vote_order_certified" }, evidenceSourceIds: ["state-primary-results-2026-v1", "hi-2026-general-summary-txt"] });
+    expect(seat("HI House 43")).toMatchObject({ holderName: "Kanani Souza", primary: { status: "won", contestId: "hi:primary:2026:state_lower:43:republican:runoff", evidence: "primary_vote_order_certified" }, evidenceSourceIds: ["state-primary-results-2026-v1", "hi-2026-general-summary-txt", "state-legislative-general-results-v1"] });
     expect(seat("HI Senate 20")).toMatchObject({ holderName: "Kurt Fevella", outcome: "incumbent_lost_primary", evidence: "primary_source_marked_winner", evidenceSourceIds: ["state-primary-results-2026-v1", "hi-2026-primary-certified-summary-txt", "hi-2026-primary-senate-20-drawing-pdf"] });
     expect(seat("SC-07")).toMatchObject({ holderName: "Russell Fry", candidacy: "filed_for_seat", primary: { status: "won", evidence: "primary_source_marked_winner" }, outcome: "unknown" });
   }, 60_000);

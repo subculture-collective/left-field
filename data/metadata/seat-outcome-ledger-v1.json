@@ -49172,20 +49172,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:104",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "bf677697cfa4593c04d8f7558b38da032e138c7dc36aef0e6eed9422d4998d0b"
+      "rowSha256": "4e4ba83037965783df032464d74f600dcbf8e4837437c3e5b3fea4189d7e5875"
     },
     {
       "chamber": "state_house",
@@ -49211,20 +49212,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:105",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "bee5f9f7703645f5800dcda585e2468dbdafb88bbd52cb5a6e102517fcbfe9e2"
+      "rowSha256": "fddb754502c2188d154e5a432fd321d676aa9eff13fa4b731220b1bb7a506105"
     },
     {
       "chamber": "state_house",
@@ -49291,20 +49293,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:107",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "ff5cf9e7229c576c67fe06302fc99a77f42074be3d12858f59d6b832dcc383d5"
+      "rowSha256": "08b5afa9c486ff05fec2c4dbeccb56925ca2af3399789fbf56feebb08986aa2d"
     },
     {
       "chamber": "state_house",
@@ -49371,21 +49374,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:lower:109",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "fl-2026-primary-results-extract-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "c82dd02f0a3ee6e04957947181f8fd4e97302453372b6323a9a4a86865503815"
+      "rowSha256": "f1e4ec2955977eb17c468a4d640e55a5b1e894b325ceb8d3e6b093db66ea1e3b"
     },
     {
       "chamber": "state_house",
@@ -49452,20 +49456,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:110",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3b90d2500a3e87f00c98b8f3bcde459f597386319ebc63ed28642840198a61c9"
+      "rowSha256": "a4abd68abba80d8edae56d92a19a202196a770273c4585c951dfd4696804b706"
     },
     {
       "chamber": "state_house",
@@ -49491,20 +49496,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:111",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "dcb22bf7aeeaa7287724cc09b99618eea63e151f77ee7babdf1f00bc59180a2c"
+      "rowSha256": "11c4159add1c4829bc4e50e733ae6dc0071b70ba8ce0098d033bb4ac54a5a3df"
     },
     {
       "chamber": "state_house",
@@ -49530,20 +49536,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:112",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "73a0fc5817f9039f58d6c67848482e2eeddd141c6de5b47820a2dfc3ca691644"
+      "rowSha256": "f5ecf92cdcbacbd44eac0fcf962fe4a4ff27cdad2eef388f34fa44790b311b79"
     },
     {
       "chamber": "state_house",
@@ -49569,20 +49576,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:114",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3391a27707c327ee781b7ba3715b50e0d046ae4056e88a5a3985be59470c920b"
+      "rowSha256": "9f476f6bf341c9983ab0ae820c8a118d146ebf515ab5fe4e330007b3dd8d6dbe"
     },
     {
       "chamber": "state_house",
@@ -49772,20 +49780,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:11",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "119f235c095fd619f75aedb8e26af905a2c313af8e4cf724aea1426a22e54cce"
+      "rowSha256": "ab178c377f6b908c7f82fee06b6c20ede88cdcd9e50bbddbcd4ce58775e28b61"
     },
     {
       "chamber": "state_house",
@@ -49811,20 +49820,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:120",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "ed65cee176ad6c8eb45e07c458bb1330cdb1af5372a20aadd6c2df54b0976195"
+      "rowSha256": "a12269db34feaba857cb3cee19fef18e35319bdf8fb6e97259a2e9b1dd6ce006"
     },
     {
       "chamber": "state_house",
@@ -49891,21 +49901,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:lower:13",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "fl-2026-primary-results-extract-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "d1118a8060907d25665393736b9dc35c1c34527b0de944f97768f17c601cebed"
+      "rowSha256": "cb628ac041e37609339f0516ba285a40a50b4c62c758b094bbab32f2b1f40f69"
     },
     {
       "chamber": "state_house",
@@ -49931,20 +49942,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:14",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-primary-results-extract-txt"
+        "fl-2026-primary-results-extract-txt",
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "359ff8ee4b4b3ce6de2b104f5581d2c9e241ec22b595706814645c5f9830d908"
+      "rowSha256": "67de0c9949b09c92fab725e4fcafce9add7b59116fde3353682cc085316c7101"
     },
     {
       "chamber": "state_house",
@@ -50011,20 +50024,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:16",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "d6155bbfcabf3d087abe04dfe03cea7230792b76c0c49f62f174505486737ccb"
+      "rowSha256": "21956375da59144d25115e2e17775d13582386a39a81a8a214efea6d777ce90b"
     },
     {
       "chamber": "state_house",
@@ -50255,21 +50269,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:lower:21",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "fl-2026-primary-results-extract-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "c7c2da7f5c226404ffa84576136a72ab370c35af69eb103c56fd1a298f9b3791"
+      "rowSha256": "14774414028ae0e56ee1f0e16f43127789c984f19fe31bb7f0f503db7c525d57"
     },
     {
       "chamber": "state_house",
@@ -50377,20 +50392,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:24",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-primary-results-extract-txt"
+        "fl-2026-primary-results-extract-txt",
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "db37912286ee45f78f0fb011c24d7876b47554cf8f1ed74c226399c4ccebec7e"
+      "rowSha256": "48a1e4673b16735305104eed3b958e0183736b10c114a6a1f54f0eaae89e63cb"
     },
     {
       "chamber": "state_house",
@@ -51154,20 +51171,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:41",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "9ebc3c6f20e6dc39412cf1dab77cc38f7ceb931a8d06821259a4a82490d9ceb7"
+      "rowSha256": "c6f61fef0c25c6f7c5748bdffab8601604e326d95313edd19142e49f5416e532"
     },
     {
       "chamber": "state_house",
@@ -51275,20 +51293,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:44",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "735586b18fd5b9d718d52cce7969104d55acef02da7f2236dda9af3a69718826"
+      "rowSha256": "9aede5e6b11abf819c4859e4e8b99e6a5b4bc2b433fda294bb5c5a4573a61297"
     },
     {
       "chamber": "state_house",
@@ -51396,19 +51415,20 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:lower:47",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
-      "outcome": "seat_changed_hands",
-      "evidence": "roster_change",
+      "outcome": "open_seat_flipped",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "d790a187f34523f4af832f80daf61aa70001f6d1e1f5e9b7ecc54f61e69c42b1"
+      "rowSha256": "5c2af59679db18915439aaee2c5c3b2c96f84c1079524c55f831cd34da854f36"
     },
     {
       "chamber": "state_house",
@@ -51721,20 +51741,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:54",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-primary-results-extract-txt"
+        "fl-2026-primary-results-extract-txt",
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "8aa81e7f38ef748977ecf6bbc2d61eaed260830e4f9924a67c3225c443a55e89"
+      "rowSha256": "994b932acf4fee69b0571944f3ba8bffeda212eefd2b1294ec0d1b474e73bfa8"
     },
     {
       "chamber": "state_house",
@@ -52047,21 +52069,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:lower:62",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "fl-2026-primary-results-extract-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "9696eea70a4e904916a1b0f196a46cdade6eeed86ec60b03ff3759e66dab1e9b"
+      "rowSha256": "fb09640fad470ac931548d1a59b6ce315f941a69867541a995c27767ee18dba1"
     },
     {
       "chamber": "state_house",
@@ -52087,21 +52110,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:lower:63",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "fl-2026-primary-results-extract-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "02d95103a7f6be5f3f2c7c6bd91ad501eee358559fe829b0b32f4ecaba3d6fa4"
+      "rowSha256": "fd84a155a649ec0283e7881c0989bd6d0ad28e5b48611661f745104409008a8a"
     },
     {
       "chamber": "state_house",
@@ -52742,20 +52766,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:79",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "73f66587cb066b1bfb7840297cce864e48cae4cd4141a55fcb51ce1d1d3dbbc5"
+      "rowSha256": "4ea1816ec086f6691646cac9dedcde343a3cd1da33940658b3c4a1d951991870"
     },
     {
       "chamber": "state_house",
@@ -52781,20 +52806,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:7",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "f4dd8a97919cb797369dc3e1f4c8f17f7e286d4481b2759f9818229ef2dff290"
+      "rowSha256": "4e07e9123cbc6ae6c660437c0fc101c2e89cba1c3b5296effdb30cb3631540af"
     },
     {
       "chamber": "state_house",
@@ -53230,20 +53256,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:8",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "2b0a9a6c7aee49993857c953ba2aaed845fd9bf86db14cb80407546c7ecfd013"
+      "rowSha256": "c5193ec856a49fae8154c3bf37e92b747470cb957bef542b860e7c6062de3951"
     },
     {
       "chamber": "state_house",
@@ -53474,20 +53501,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:95",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "80fd45ce67fd6f5bfed09989a189edd903ebe596b0ea2113af6164e6d9c38932"
+      "rowSha256": "50b2f719de9c262a6f44e1d6687f0f347d228b31360ed91827c4ed4a6465d82c"
     },
     {
       "chamber": "state_house",
@@ -53513,20 +53541,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:96",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "86daacbd89c6b31cdcd00e298f8fb8b2fa16f4eed03c73b72abc889bf0c3dd6e"
+      "rowSha256": "bc610ce0fb6eab2b7b2297c46daa1d311b90896ab6b4e5d39a77c970d9f6c61a"
     },
     {
       "chamber": "state_house",
@@ -53552,20 +53581,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:97",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "fbe4e189cb86c692f14c118775936cc5d15063f17ace8459b77740f9b866102c"
+      "rowSha256": "c72b9d3fcaf1c6d79a3fb7964d8f58169cc8d8fb90c08a086de703b077d59fba"
     },
     {
       "chamber": "state_house",
@@ -53591,20 +53621,22 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:98",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-primary-results-extract-txt"
+        "fl-2026-primary-results-extract-txt",
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "2a3d9ed9abc21ea3d2b7265f154d542a65f5134e34b662a2e1d1a3b445b295de"
+      "rowSha256": "9f09146ce9ebd5a739ab07d269b3fe349b02841d20070a0b171c1ce0c5729e90"
     },
     {
       "chamber": "state_house",
@@ -53630,20 +53662,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:lower:99",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "ffdec591d5ade550f9736b87428033fa9ede634f7753fd97eb6302b60090eaf6"
+      "rowSha256": "ae498d9b2a4a33276e623dc45718661b2811acc4c31deda292eb37fb365cb583"
     },
     {
       "chamber": "state_house",
@@ -61289,20 +61322,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:15",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "99a5828e81b39319c27fac8dc6ad84a8770da092dcabf5f6fd33594dc1b3c3cd"
+      "rowSha256": "216201b07e0b08b0c7562696af7cafa641db63fbbfa7f47a35e1ffc5f3086244"
     },
     {
       "chamber": "state_house",
@@ -61451,20 +61485,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:19",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "66d9e465d35d5a26f73892ac91073957ed230e54ea4a47b28d900afc2d4a9365"
+      "rowSha256": "e6f139545fa0c68c3d139d8ea1a1e1cd2e031b5e074717667fca214e5b3d839d"
     },
     {
       "chamber": "state_house",
@@ -61490,20 +61525,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:1",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "543260a664c059c91b5cebea302530232a2f4cbf0aa5ada0b82a0ff062c2c5cd"
+      "rowSha256": "f54f45cd1715f33df3c008fa4a38cdbf098519da496c86f16ca702b06ed577fc"
     },
     {
       "chamber": "state_house",
@@ -61570,21 +61606,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "hi:state-leg-general:2026:lower:21",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "hi-2026-primary-certified-summary-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "420316ec896e373757b0ea61fa9f8bd5f0e450498445c6b85314c4d4e2b1a495"
+      "rowSha256": "08f7a07c018589bd553064f190ae272a29f98ca77f11138f21c7c7e6d60a9a7a"
     },
     {
       "chamber": "state_house",
@@ -61610,20 +61646,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:22",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "1ec2eb6664f2bdde5c0dc23098794209873f6fe9909e9129d6bfd6d2dc43f14d"
+      "rowSha256": "57ee3ebcfe7bc60060d0be2436e862daa1317052b3b0928256d25ba86551a5d8"
     },
     {
       "chamber": "state_house",
@@ -61690,20 +61727,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:24",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3c7bc812e3ef3f1bbce314031d8c24c05ccd2f41cfaa1439cce91454bd56021b"
+      "rowSha256": "6a1b5f9ed565818ee6ddae980d15cc03d78cbbd07f1ccfaaedaca8a5edd10c1e"
     },
     {
       "chamber": "state_house",
@@ -61729,20 +61767,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:25",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "48600c02ebdc15fea47bb02bf4ecc551daf33139702fcdca77c74780dd767c40"
+      "rowSha256": "b24e8778ff098e5f86ce1733811533031b23854f413fed4f75b12987b6cb53da"
     },
     {
       "chamber": "state_house",
@@ -61809,20 +61848,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:27",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "fd2c97266842ed6eedff38de3b906c67bcceb8f1b0886ffa0bd04b1f69924062"
+      "rowSha256": "0cae72e5bb3131e4fd4ea5761981d54a11dbe3901abf1684728652b5d833233d"
     },
     {
       "chamber": "state_house",
@@ -61848,20 +61888,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:28",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "bbfb8d35c8be0f88c10ba0d315a027c95e65ed8c8100ea662588095a7f5c8dfb"
+      "rowSha256": "5e86c33f720f6fde75fc8c016950d4373247a6066882018f07fd7277fe865131"
     },
     {
       "chamber": "state_house",
@@ -62092,20 +62133,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:33",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "51a2b43df3ff016ce8bdbd0b483644a506cfcac76b44fbb92157544da7098596"
+      "rowSha256": "d1e322c0647e2a398499f4f5b8366aee10b77c89176e19538a4ed92bf63fbf67"
     },
     {
       "chamber": "state_house",
@@ -62172,20 +62214,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:35",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "88fee080f0b140551018ecb24eb128402272200934e1d25619292776b8d48a8e"
+      "rowSha256": "31ad2af87637b35fcc6a8d5a822a57827994da6d0d8928eac97552913a4e58dc"
     },
     {
       "chamber": "state_house",
@@ -62211,20 +62254,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:36",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "35f3d3595ca3ece7349c20c5c0873e3f96bcb0bdaf8d8caa9dea6501979ce9f9"
+      "rowSha256": "ffe457f91e0241760f0bf4e517555e3babbb8169d00c18d4e40f6dec3c9a27ce"
     },
     {
       "chamber": "state_house",
@@ -62250,20 +62294,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:37",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "08f45ff52a128b79d2ce236a40e4b01769f6ba8df671183bf9dadbbf6ef40221"
+      "rowSha256": "a9120e0ced9d9dc0acc012dec8e85170251a66d689f11c6dc06152062ba8986a"
     },
     {
       "chamber": "state_house",
@@ -62289,20 +62334,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:38",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "0b49ff62b854b07c8dc70e81217883a4c411f62f27c2aff4a50253e3d389da9d"
+      "rowSha256": "7b6e0bc1f009344219d1506c85ecc00d9a62609f4e6d310ad06d580f8f89739d"
     },
     {
       "chamber": "state_house",
@@ -62451,20 +62497,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:41",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "6b07a500be15712ceb66ee60153c9be74728f08068d69286be1b9255a00d6645"
+      "rowSha256": "adaeb5fe517d8615464f674d656ea6f2891b57d5a8d7c56e994d9b62756a89af"
     },
     {
       "chamber": "state_house",
@@ -62531,20 +62578,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:43",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-general-summary-txt"
+        "hi-2026-general-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "cbd07d3b6fb3bc308e9ebc88350cf2acc97886a948ead4003cda7e5b675007b3"
+      "rowSha256": "02f2d1084b8da04424edd8c1e608bfcb56ee61e5a3dcfb7779921c55ab05a2f0"
     },
     {
       "chamber": "state_house",
@@ -62734,20 +62782,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:48",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "5b02b873d0337e5c7d46d1b90dbb9fd98278916f6b459a48b0033a7114f04698"
+      "rowSha256": "882ec7f91c2ebe6301492e16c7f252bccb142571ed08c21d0f5c330e37970f73"
     },
     {
       "chamber": "state_house",
@@ -62896,20 +62945,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:51",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "771210c6e2c3f296797f34dcff50f57bfd9ae7b7250aaf61d2cae416f4d0a866"
+      "rowSha256": "8230d1b8ad0ea5728ccb212b7611272316034f3e0a168d135073be9dedcf77cb"
     },
     {
       "chamber": "state_house",
@@ -62976,20 +63026,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:6",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "e10eace13983d2d98c0ef388ef5891052caff94ea4cfc66e62337c511ba4d2a5"
+      "rowSha256": "1fafffec3f68033fd24091af47de2926f34a3767af21419b6d0072b716d4c348"
     },
     {
       "chamber": "state_house",
@@ -63015,20 +63066,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:7",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "9d7f1fa148d34ed88b87005715c4c5cc48fb69ace00cdf98206d6d82ef6a591d"
+      "rowSha256": "64769993f71b921343cf9b7c84bec49ebf5922b7c51c7ea72766ea5de1be0b96"
     },
     {
       "chamber": "state_house",
@@ -63095,20 +63147,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:lower:9",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "28db1dad51ae3be75530ccc991db74c0533d9cb552bb563be881c37068f522bb"
+      "rowSha256": "1bac90d5815b3aeddb6ba2584c2320c5788dbb58724d7c322b48a2b294b2f6f9"
     },
     {
       "chamber": "state_house",
@@ -175591,20 +175644,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:101",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "8bbe4a5e69ccc03f1d6abc1abfa8a0c6d4207198079eb6a6f2344ca3851b30fb"
+      "rowSha256": "cde9ebafec0162c1a8b1b5bfddce4ecbfb20e62e59646733c5407bae03b2f7db"
     },
     {
       "chamber": "state_house",
@@ -175671,20 +175725,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:11",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "4d8c7441fb9cd2c6f831a60ba32fa17e9dea136899acf3c0aafe2f7865eb1ebb"
+      "rowSha256": "27971ceb2b589a3b5774ce6450689de426403377f8bf80017a5acdd18eb62eb4"
     },
     {
       "chamber": "state_house",
@@ -175751,20 +175806,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:13",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "cd7591387b7222ec567e08a4ee8aadae389ec1282dcde664cff6fc04332df65f"
+      "rowSha256": "e450aadc93bafa47f01f8c71e3f637922d38f353440ecfd3c42f1c1210b9dccb"
     },
     {
       "chamber": "state_house",
@@ -175831,20 +175887,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:15",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "a8fa473b682e9861ab8b571bc3d5ee949cc3ae656837c072621b5c65fb7c0312"
+      "rowSha256": "02a490e7d351a7148a0ae20a6f787b66ba334c5e0ff2342b49344bae9c2b916b"
     },
     {
       "chamber": "state_house",
@@ -175911,20 +175968,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:17",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "1fdf089005b15ed62ebb115e114fdc2c68ded25cb99398040680da26526b068d"
+      "rowSha256": "5cde0b34387b741f2e6c390b72331f9af86e6f14dffe25c8b3a65ba0b6f8c9c6"
     },
     {
       "chamber": "state_house",
@@ -175950,20 +176008,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:18",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-runoff-state-results-csv"
+        "ok-2026-primary-runoff-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "5f7a56d41502d7094e25e67b26b5deb087664a20ff22a4bc0ddbb430fd095050"
+      "rowSha256": "d00bcd6fefaea4b53850153c4d789c0c130d9d9207b44750a6f91cf03665cd33"
     },
     {
       "chamber": "state_house",
@@ -175989,20 +176048,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:lower:19",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-runoff-state-results-csv"
+        "ok-2026-primary-runoff-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "73566b66ecf174717251ce3c5bb059fe7b4cbb3c22fb1e52211fd326b970830a"
+      "rowSha256": "854379bfd8efc5643fb9e88fce87dafb80334813e56c332b02c048e294edd863"
     },
     {
       "chamber": "state_house",
@@ -176028,20 +176088,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:lower:1",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-runoff-state-results-csv"
+        "ok-2026-primary-runoff-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "aa590100ff1921236ebbf1b6169aedd22da8f09aab2867f7e1ac1fc67a8f8662"
+      "rowSha256": "f4e1fe6cf66a13f268ec8218f01713d3b74b6afc92ada2897455e572068c8c73"
     },
     {
       "chamber": "state_house",
@@ -176108,20 +176169,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:21",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "62dd1abe151914ebb271d7b09a8af87b17ff775fc442d4ce16b440f08ca57867"
+      "rowSha256": "36d156a5290eba947128e74b6c96ad4fd76b7f8c1f32ba6e085fa681275a87b0"
     },
     {
       "chamber": "state_house",
@@ -176147,20 +176209,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:22",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "6fa297f19e76a02a1177c044fe905b79bd5a69d85ffed3c02d963c7e0f23f42e"
+      "rowSha256": "9ceada5a01b59f4c3838770e530b3268ec984d3ac1236f6c2ab2159bcde4442e"
     },
     {
       "chamber": "state_house",
@@ -176268,20 +176331,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:25",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "dcfe6c70bb7cac0fdae6229613bb6ad0431db3081a95aa7edaf31a9255f23e86"
+      "rowSha256": "e34768595b0fc2feea8f825f4b45231d12e06899b193b130dd75a74e0dd532dd"
     },
     {
       "chamber": "state_house",
@@ -176430,20 +176494,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:29",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "09b349f623451008815e18a40a6efaa9f4181ebbd430ce5ede572321869105ee"
+      "rowSha256": "25f5b3ff76779f4566c012d2733a897867e568cca283ece34dc438b96a41c7c4"
     },
     {
       "chamber": "state_house",
@@ -176469,20 +176534,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:2",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3d05a0b1aed9e6117ea8f5fb59f3c77fed147337554a29ebbf91f8f7900a0ba5"
+      "rowSha256": "fc984b9b38206f647530859eb8a9c0ee8d5403e298134ba0da151b00ec016826"
     },
     {
       "chamber": "state_house",
@@ -176549,20 +176615,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:31",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "b1963acd26e0215a1dbb8858454aea4243c97c2d08e0c302f94b8f56a0d2037a"
+      "rowSha256": "46eeb0a4db79eaf97ad7b4cadd178c16e49f0b845f6dea546ec46c0b5326995e"
     },
     {
       "chamber": "state_house",
@@ -176711,20 +176778,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:35",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "4bfcfe399f87269eeb48a11e559ef80d537d64a22c808014a6cc8b44e1909992"
+      "rowSha256": "c32019321c430cc145f7ed1fbb6a0c8283f17a1a7e48aa6922c01f8e00a7e51f"
     },
     {
       "chamber": "state_house",
@@ -176791,20 +176859,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:lower:37",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "f592cf0aa1fa649a2d0b07c76000ea88f797f4f6aba314993659ad0f0a29f712"
+      "rowSha256": "6e37d7834024d1b231f87d6b28f889aee264f04c62a6d51d14ec7da137583e52"
     },
     {
       "chamber": "state_house",
@@ -176871,20 +176940,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:39",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "4dcc520081394111e0b3723c4cc90ed90f7ad14d67621ccce5bb941ef87c51ae"
+      "rowSha256": "b42e636dc82142c2db7e0334c5088e357c8179087149de7591a2e3223107e344"
     },
     {
       "chamber": "state_house",
@@ -176951,20 +177021,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:lower:40",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "1c226c288bbbc0ae9092b6082022eab4b5c42e547d11dff6ce0bd6b55fe80a42"
+      "rowSha256": "5de1298b2e253dbc2cbf8211e5a30e86b4297efd495c716e0de76a2ab1ca3588"
     },
     {
       "chamber": "state_house",
@@ -177031,20 +177102,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:42",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "1af91052a9d871e11b2603707efe379c3decd9e4403d94ad926f51dec4c229cd"
+      "rowSha256": "bf0f8a357df56ea50edac3ffbb3e28eaf5af6a0537c2a51e869d8d54f0b80447"
     },
     {
       "chamber": "state_house",
@@ -177070,20 +177142,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:43",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "32b156e013610431648a92ba6f9a5b1c38f813df0aa4dc6657f16ce3671e7fb9"
+      "rowSha256": "82a8073451b7afa988c63472bb1a12fa9dc3314e9d344c0bd504b38101298ed3"
     },
     {
       "chamber": "state_house",
@@ -177109,20 +177182,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:44",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "6986be467d3ccee82d39961cf4fe9ec1149e68d1af4c18670022cac2c5593d95"
+      "rowSha256": "621e0805b6aececb2a3f0af3173fe856315d4db959fac279155182f701dd4823"
     },
     {
       "chamber": "state_house",
@@ -177189,20 +177263,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:46",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "88128e245f38fe617e6456da6739329d72f59c1bf6d8ab89816cb070a34e4ade"
+      "rowSha256": "294b2df1e0910f04e4aae0e55b977f68b7d8c861aea1961cde92d5e87de94599"
     },
     {
       "chamber": "state_house",
@@ -177269,20 +177344,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:48",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "68aa106fe0d729cfcb8b517a83577fa3cc322e263e521aa62944a07cbfb9f966"
+      "rowSha256": "6f08e7f141f8ba14f5f27b050dfb1e681f5be53fc6c913edbeba17a7d2fe246d"
     },
     {
       "chamber": "state_house",
@@ -177390,20 +177466,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:50",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "7a2925838c56b1aa14997b76c05336747d48e779be189964b3f60319c5e4f4ac"
+      "rowSha256": "66e89e082604395e63a6aafb8b925b0c02ce82f805bac9a27332c6b580fecdb6"
     },
     {
       "chamber": "state_house",
@@ -177429,20 +177506,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:lower:51",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "8d9944f3ee154eb9d5682f953b9f5dda982f8abb605ad906f77e1e966b1f40bd"
+      "rowSha256": "a49cc97e90de0858a70ba4dcbd5b2415e9ec070e201a125510dba32f23122451"
     },
     {
       "chamber": "state_house",
@@ -177468,20 +177546,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:52",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "a4124e5cb650051e511d149f74ea735138d4a77bcef16062b2944c6e554a7270"
+      "rowSha256": "d4d44417d023a00161ed7e904f4fb31887b4eea565b48700b8e33c149efe8a6a"
     },
     {
       "chamber": "state_house",
@@ -177589,20 +177668,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:55",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "c67b05c7644fe3ba5541573816d2e8b3f27d2bffeb0af4933ffdedc1e25f85e4"
+      "rowSha256": "3ab5fc425bc09c5fc5f3a7423f2ca2075801dda117d450f12b3e497db0322662"
     },
     {
       "chamber": "state_house",
@@ -177669,20 +177749,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:57",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "ec4c77ee35768b08c24ca33f27f8f3e29f2410f2777f3d5c16ec5bdb2166f2f9"
+      "rowSha256": "d0f7a4e56f7bfe5c7d7d12302e51d413fb3533199d224dae771040825bcdd060"
     },
     {
       "chamber": "state_house",
@@ -177749,20 +177830,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:59",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "503d4dc51ef565adafdb5851e9b3f6b540ffce0d51db9238c9ebe68e13cd0deb"
+      "rowSha256": "df91682d3d86ac384cdbd652429f3285f7b9f48460e1fac05fe0d99f7b6f053f"
     },
     {
       "chamber": "state_house",
@@ -177788,20 +177870,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:5",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "672f242c41322012490de2d5ff2d6e2dcdcdfeaf87937b962527ebd0ee8e6833"
+      "rowSha256": "733ba856eb8673e6eccb59176f0b681d6e69f0e94ed24eb470c0a31434104d40"
     },
     {
       "chamber": "state_house",
@@ -177868,20 +177951,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:61",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "a0abdce50d5b3d502390b5df3a4b27f9cbf6969700cd6a3c346a66b5085f447b"
+      "rowSha256": "a4eeb3d21f0f2d101676f4d3dd7d846380e989f1eadcf2afb3665de89805d6e8"
     },
     {
       "chamber": "state_house",
@@ -178030,20 +178114,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:lower:65",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "5d9721a36a0620f598708a6fbf494c1768c681fe148ef9525570521f0ef857d5"
+      "rowSha256": "4161d9339d72dfd4cd7357dd16aceb6be3f5f7da52558b8e2568cc0cafd340f0"
     },
     {
       "chamber": "state_house",
@@ -178110,20 +178195,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:67",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "961a5665b88852f2f197afaf6a92f8cfd6e3b68662534e76bf7e4e049342c77f"
+      "rowSha256": "87ea73ce586e5e786134f817c799d402b4577975e6a97a89bc8c84b58f5dadf4"
     },
     {
       "chamber": "state_house",
@@ -178231,20 +178317,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:6",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "5596522536537e24993a9632e5ac2d5bd14c0b42afacbedce85a416f68b256c9"
+      "rowSha256": "5d8c640917e9b17e4d8e65374d8dc4d9bec2da62ffc87d335b4f860adcba4488"
     },
     {
       "chamber": "state_house",
@@ -178270,20 +178357,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:70",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "1371f4c16ddbfd8de4d395b8b3667ae0288d6490738ddb4d3ea72006311bf75d"
+      "rowSha256": "0ff9ae1646e8b6c7393ce8941838370d422247277863466e2c5a9c8f537c398d"
     },
     {
       "chamber": "state_house",
@@ -178309,20 +178397,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:71",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "c4ccd2e9347260e33d25a296150186affd86fe0ef8a73c7fef02006cd2c0b87d"
+      "rowSha256": "12fc0e5927633671cc2d8d9e7eacb99e734dbb58ed1be31532093c9527495f8a"
     },
     {
       "chamber": "state_house",
@@ -178389,20 +178478,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:73",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "e12fc3434aa7f51cd9112b7c2d0deff874ad062a693fa5131648ecefc5ccf11d"
+      "rowSha256": "03eee022bf7b5bf83667cea0194b9030bf4228f995f3646142603acc63dcdebd"
     },
     {
       "chamber": "state_house",
@@ -178633,20 +178723,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:7",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "8382cb3e62f95555832bfc0d39775de1cb7239e50b7bdb7e4dd2b1fa905edc83"
+      "rowSha256": "628acd95dd9cce8b52c5770f166a2dec50cf0b84025f479ca4e7b01a0a4b612d"
     },
     {
       "chamber": "state_house",
@@ -179000,20 +179091,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:88",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "53472b98ea58accff9a35b300859ae16ba15d447337eb575eae369210ca6d071"
+      "rowSha256": "bdb84518ceeb8a06453ef50a98001e1d72def81744a5e535286b4329d5f95d4e"
     },
     {
       "chamber": "state_house",
@@ -179039,20 +179131,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:89",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "82f5618fe4d018631663093ada2eae1712028941cd18c6697c29c1d3834e1324"
+      "rowSha256": "24296894222da7196fff9f68ecbbd7a56e2a012442775887e9c4f03530fab03e"
     },
     {
       "chamber": "state_house",
@@ -179078,20 +179171,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:8",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "d5c6757bd5c88c49f7203f5c97769f842ec4ddcea1fb5528f962bda0b7096eb4"
+      "rowSha256": "e604a8969769d2fa77feb7157f0dd2f7cf68bb7d2d59976af2fab83733d9cd02"
     },
     {
       "chamber": "state_house",
@@ -179199,20 +179293,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:92",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "fa93837d3b94d776bf0444953ff2131757469e9098dd26826d54b9fb08aa89fa"
+      "rowSha256": "6234c3925b106524d6e3d98868a44fbfc7b84dd8213d71060b1819b6e39d7b77"
     },
     {
       "chamber": "state_house",
@@ -179238,20 +179333,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:93",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "879f47891c636905021464e2438c17fac69681639d94956cb14ffc4061a56852"
+      "rowSha256": "28f7611b7a4081abc1993b72e46c875e0f5fcd66c29f9ff828b57017e86242bd"
     },
     {
       "chamber": "state_house",
@@ -179277,20 +179373,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:94",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "32597c97ec0ee56e9604fc3fd764485ce89347b01201253175f461a51fd448e5"
+      "rowSha256": "145f71335dd9ecfc61a882d01f28c048ad4ed45ddde6a0d51173d2d7f3ad0db7"
     },
     {
       "chamber": "state_house",
@@ -179398,20 +179495,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:lower:97",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "e0ec6465dfb85151a9f2bb33ec5e2bd42d99b9bb4b07f700fabc7d43562e240e"
+      "rowSha256": "234ff0ec34f42769a73188cfaca633dfe1f7d6a0ed3c3df39ca3830806797309"
     },
     {
       "chamber": "state_house",
@@ -249297,21 +249395,22 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "fl:state-leg-general:2026:upper:16",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
       "successorParty": "Democratic",
       "outcome": "open_seat_held",
-      "evidence": "roster_change",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
         "fl-2026-primary-results-extract-txt",
-        "state-legislative-roster-v1"
+        "state-legislative-general-results-v1",
+        "fl-2026-general-candidate-list-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "b6a3976743981016a139574c2980b214eb5b6e274a530334888e5f2849837a5c"
+      "rowSha256": "7cf98017c52be8f1e85d56d162598ef19dcb4337500723066b0d0ba3de521f29"
     },
     {
       "chamber": "state_senate",
@@ -250341,20 +250440,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "fl:state-leg-general:2026:upper:4",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "fl-2026-general-candidate-list-txt"
+        "fl-2026-general-candidate-list-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "006ff333dfc3928b54537d921cb0883bbb981d1a191685b0a87faa77d8481ef1"
+      "rowSha256": "39a6ea3d14b85a16b74ce1f3e5ed86b2005841735b69e886fd9fec5f7685f0eb"
     },
     {
       "chamber": "state_senate",
@@ -252905,20 +253005,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:11",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3dcb5588ea4f7974aeb437fa1e7831cad8f21589622e2b4baeff7fca21c6d52f"
+      "rowSha256": "469b5789fcddd9948c90e133eeff567eaeaec9e78102ee8fb7cd0e9847dde7fe"
     },
     {
       "chamber": "state_senate",
@@ -253021,20 +253122,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:14",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "f97ba4a9d99b525bab946313afd71f9bd7138bd6ccd3e534b1f7a68178b4460c"
+      "rowSha256": "24b4dc609fa68f29284f1110c98f662a1a2c88d16bf97dd09543fc13fe1b4837"
     },
     {
       "chamber": "state_senate",
@@ -253060,20 +253162,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:15",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "59da0cc1a29cd71f983de66abfac7da4007102fb71bb36123c95216b3251c306"
+      "rowSha256": "c2dd8b68041b3108ccc5b1ce704abaa0cdaa7f1a0dd99ab658bf30fd6cac6611"
     },
     {
       "chamber": "state_senate",
@@ -253135,20 +253238,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:17",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "7b2d7c54a95bf19eae6be499250c020a279b7a2ef6e26e039dbc78da26e918b8"
+      "rowSha256": "653e0668ab96870690b7102669b31b1bdd2b9258c653242abc04523785fd9a85"
     },
     {
       "chamber": "state_senate",
@@ -253207,10 +253311,10 @@
       "stage": "up_in_2026",
       "candidacy": "not_observed",
       "primary": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:primary:2026:state_upper:19:democratic:primary:special",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "primary_vote_order_certified"
       },
       "general": {
         "contestId": "hi:state-leg-general:2026:upper:19",
@@ -253222,11 +253326,13 @@
       "outcome": "incumbent_won",
       "evidence": "general_vote_order_certified",
       "evidenceSourceIds": [
+        "state-primary-results-2026-v1",
+        "hi-2026-primary-certified-summary-txt",
         "state-legislative-general-results-v1",
         "hi-2026-general-summary-txt"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "4170f00d33b31f3d7876f99b68c8e42c889b06ab977e28ecb7c492b296e22b21"
+      "rowSha256": "f4c76646c099421d1bdbca7c034e04398d800de645ff0c8f0a8eb6cb68e3b27d"
     },
     {
       "chamber": "state_senate",
@@ -253328,20 +253434,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:21",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "43bfcab6bbf22b365c28d0a37fe8b947aecd328c16a6e9c848749d6eb5dd7e80"
+      "rowSha256": "45f512f181632c6f8bac62a9102ebdbdcc6dab3a72b3dae268147486ed24fc0a"
     },
     {
       "chamber": "state_senate",
@@ -253475,20 +253582,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:25",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "f6485d7c5348ad726306a7ecf757af81a182e9d2d4402a44102f852e0328edf4"
+      "rowSha256": "b5dbc77c5a6312f66b2f47df7edd1035d9b9a6fee727ef2ab32a821d2f1bcc1c"
     },
     {
       "chamber": "state_senate",
@@ -253627,20 +253735,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:5",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "ac8842ea9b90d0fcf93e69c5bb36fbbe5fcb74893c580eaef5a75216d5c1f890"
+      "rowSha256": "03c0549c2329d0e6d74d30163bcfbe7d7e922ec9afd569abb66fe2124553c1d2"
     },
     {
       "chamber": "state_senate",
@@ -253738,20 +253847,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "hi:state-leg-general:2026:upper:8",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "hi-2026-primary-certified-summary-txt"
+        "hi-2026-primary-certified-summary-txt",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "17398ae971bf664788ec81b87b2db422e01f0812ffe90bda5c9e399b4221a95e"
+      "rowSha256": "90de5f23e9a0b65a996ac7d25fe430372ad0b0709c032303dcf48fef4ca3f801"
     },
     {
       "chamber": "state_senate",
@@ -294250,20 +294360,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:14",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "7b97bfc15c7b82b83abb9f4128d7383247b93ff8de62e70aeb7fc43c4ff1b861"
+      "rowSha256": "d6c4359c0ffde840b9cf315699cbfbb24e4077a40a5b97ff0d2776f1e5ad2511"
     },
     {
       "chamber": "state_senate",
@@ -294325,20 +294436,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:16",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "fc6e5ed4e37c7b55e35f95b493afaa1821c91f7b36c210ae88fcaef2690077d1"
+      "rowSha256": "f5aff18b337ed9706322b9ea30bcb2bd7242b2a95c7a117c2ae45f1bd50a2d6d"
     },
     {
       "chamber": "state_senate",
@@ -294516,20 +294628,21 @@
         "evidence": "primary_vote_order_certified"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:20",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "c7f24ec6739184fbe760a0d60653197731d7cf5c831420cd3fcc9b6e1ec99171"
+      "rowSha256": "c8c6181f1558ee3dd08d0543375dd544082083db4f621619cb981b94bdf2c126"
     },
     {
       "chamber": "state_senate",
@@ -294704,20 +294817,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:upper:26",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-runoff-state-results-csv"
+        "ok-2026-primary-runoff-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "fa18a1e299ba4d42df24e97b2b41b6967045c9dd4553826fb9b5401326b1721b"
+      "rowSha256": "97536195251ade2c506491848c2e9457408a78ee2e5b1dccda2cb9a89d254f87"
     },
     {
       "chamber": "state_senate",
@@ -294897,20 +295011,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:30",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "0d909a6330fe32e655306f1f0aa145a3f60c3f345ac4cab9a3bfceed587d3261"
+      "rowSha256": "b389ec4ef0622baa217d3289d89c08a4e5ec6da4981cba63da5be72564c42c87"
     },
     {
       "chamber": "state_senate",
@@ -295199,20 +295314,21 @@
         "evidence": "none"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
+        "contestId": "ok:state-leg-general:2026:upper:38",
+        "countStatus": "certified",
+        "status": "not_applicable",
         "evidence": "none"
       },
-      "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "successorParty": "Republican",
+      "outcome": "open_seat_held",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-primary-state-results-csv"
+        "ok-2026-primary-state-results-csv",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "c2dd35bfc7052e7593cdff9710b9acea2509316382098ed138a8a41dd16a4075"
+      "rowSha256": "893b214e05120b30e4c13d50e81f9f004bc4b0d9507dc3bf31fb8f1caa867865"
     },
     {
       "chamber": "state_senate",
@@ -295310,20 +295426,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:40",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3369f57678903a47b3e5d07e6669c99b8579e659b8df3a927f53d814ea599b20"
+      "rowSha256": "cd5379edad896c498aa8eea3c136cff807374baf09b6caadffdcb3743db09c51"
     },
     {
       "chamber": "state_senate",
@@ -295462,20 +295579,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:44",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "5610048e31eff3e52bf2102014b496e41bf95d9c3d158008d1edd483cb879147"
+      "rowSha256": "e244cbd0df43f42774b62559bc903b1efe71b99c4c60cd96a9719cea7d09efb9"
     },
     {
       "chamber": "state_senate",
@@ -295537,20 +295655,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:46",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "fb86d9ef3ada910e0193143ced75eb8582435c1360335b8d63406f362ae76f8a"
+      "rowSha256": "327bd630eb2eb13f5746ac2ad33358c5ec50e317dd3ad52196631e3acc92d854"
     },
     {
       "chamber": "state_senate",
@@ -295612,20 +295731,21 @@
         "evidence": "primary_source_marked_winner"
       },
       "general": {
-        "status": "unknown",
-        "contestId": null,
-        "countStatus": null,
-        "evidence": "none"
+        "contestId": "ok:state-leg-general:2026:upper:48",
+        "countStatus": "certified",
+        "status": "won",
+        "evidence": "general_source_marked_winner"
       },
       "successorParty": null,
-      "outcome": "unknown",
-      "evidence": "none",
+      "outcome": "incumbent_won",
+      "evidence": "general_source_marked_winner",
       "evidenceSourceIds": [
         "state-primary-results-2026-v1",
-        "ok-2026-candidate-list-book-pdf"
+        "ok-2026-candidate-list-book-pdf",
+        "state-legislative-general-results-v1"
       ],
       "observedAt": "2026-12-22",
-      "rowSha256": "3021525d1fb50817afdfd0d3cb62a25bf7f8880532146ee6904c556365f42767"
+      "rowSha256": "87b6fc1f270b043513f941acda066e0d58e3460a7ebb341b46c638688b257cbb"
     },
     {
       "chamber": "state_senate",
@@ -315473,11 +315593,11 @@
       "incumbent_ran_for_other_office": 15,
       "incumbent_lost_primary": 182,
       "incumbent_lost_general": 473,
-      "incumbent_won": 4205,
-      "open_seat_held": 843,
-      "open_seat_flipped": 129,
-      "seat_changed_hands": 4,
-      "unknown": 759
+      "incumbent_won": 4304,
+      "open_seat_held": 851,
+      "open_seat_flipped": 130,
+      "seat_changed_hands": 3,
+      "unknown": 652
     },
     "byChamber": {
       "house": {
@@ -315518,22 +315638,22 @@
         "incumbent_ran_for_other_office": 0,
         "incumbent_lost_primary": 124,
         "incumbent_lost_general": 398,
-        "incumbent_won": 3400,
-        "open_seat_held": 645,
-        "open_seat_flipped": 98,
-        "seat_changed_hands": 3,
-        "unknown": 246
+        "incumbent_won": 3482,
+        "open_seat_held": 651,
+        "open_seat_flipped": 99,
+        "seat_changed_hands": 2,
+        "unknown": 158
       },
       "state_senate": {
         "not_up_in_2026": 779,
         "incumbent_ran_for_other_office": 0,
         "incumbent_lost_primary": 44,
         "incumbent_lost_general": 75,
-        "incumbent_won": 803,
-        "open_seat_held": 197,
+        "incumbent_won": 820,
+        "open_seat_held": 199,
         "open_seat_flipped": 30,
         "seat_changed_hands": 0,
-        "unknown": 46
+        "unknown": 27
       }
     }
   },
@@ -315891,8 +316011,8 @@
           "incumbent_lost_general": 62,
           "incumbent_won": 9,
           "open_seat_held": 2,
-          "open_seat_flipped": 15,
-          "seat_changed_hands": 1,
+          "open_seat_flipped": 16,
+          "seat_changed_hands": 0,
           "unknown": 1
         }
       },
@@ -315921,11 +316041,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 75,
           "incumbent_lost_general": 201,
-          "incumbent_won": 1570,
-          "open_seat_held": 311,
+          "incumbent_won": 1589,
+          "open_seat_held": 314,
           "open_seat_flipped": 43,
           "seat_changed_hands": 0,
-          "unknown": 115
+          "unknown": 93
         }
       },
       {
@@ -315937,11 +316057,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 29,
           "incumbent_lost_general": 4,
-          "incumbent_won": 993,
+          "incumbent_won": 1000,
           "open_seat_held": 170,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 22
+          "unknown": 15
         }
       },
       {
@@ -315953,11 +316073,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 5,
           "incumbent_lost_general": 0,
-          "incumbent_won": 224,
+          "incumbent_won": 231,
           "open_seat_held": 24,
           "open_seat_flipped": 0,
           "seat_changed_hands": 0,
-          "unknown": 21
+          "unknown": 14
         }
       },
       {
@@ -315969,11 +316089,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 7,
           "incumbent_lost_general": 4,
-          "incumbent_won": 469,
+          "incumbent_won": 473,
           "open_seat_held": 102,
           "open_seat_flipped": 7,
           "seat_changed_hands": 2,
-          "unknown": 32
+          "unknown": 28
         }
       },
       {
@@ -316017,11 +316137,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 26,
           "incumbent_lost_general": 30,
-          "incumbent_won": 327,
+          "incumbent_won": 328,
           "open_seat_held": 84,
           "open_seat_flipped": 13,
           "seat_changed_hands": 0,
-          "unknown": 12
+          "unknown": 11
         }
       },
       {
@@ -316033,11 +316153,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 6,
           "incumbent_lost_general": 1,
-          "incumbent_won": 231,
+          "incumbent_won": 232,
           "open_seat_held": 45,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
-          "unknown": 5
+          "unknown": 4
         }
       },
       {
@@ -316065,11 +316185,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 1,
           "incumbent_lost_general": 3,
-          "incumbent_won": 122,
+          "incumbent_won": 124,
           "open_seat_held": 29,
           "open_seat_flipped": 1,
           "seat_changed_hands": 0,
-          "unknown": 8
+          "unknown": 6
         }
       }
     ],
@@ -316081,11 +316201,11 @@
           "incumbent_ran_for_other_office": 3,
           "incumbent_lost_primary": 41,
           "incumbent_lost_general": 57,
-          "incumbent_won": 1185,
+          "incumbent_won": 1192,
           "open_seat_held": 212,
           "open_seat_flipped": 15,
           "seat_changed_hands": 0,
-          "unknown": 51
+          "unknown": 44
         }
       },
       {
@@ -316095,11 +316215,11 @@
           "incumbent_ran_for_other_office": 5,
           "incumbent_lost_primary": 35,
           "incumbent_lost_general": 294,
-          "incumbent_won": 715,
+          "incumbent_won": 730,
           "open_seat_held": 122,
-          "open_seat_flipped": 79,
-          "seat_changed_hands": 3,
-          "unknown": 368
+          "open_seat_flipped": 80,
+          "seat_changed_hands": 2,
+          "unknown": 353
         }
       },
       {
@@ -316109,11 +316229,11 @@
           "incumbent_ran_for_other_office": 7,
           "incumbent_lost_primary": 39,
           "incumbent_lost_general": 66,
-          "incumbent_won": 1042,
+          "incumbent_won": 1055,
           "open_seat_held": 203,
           "open_seat_flipped": 11,
           "seat_changed_hands": 0,
-          "unknown": 240
+          "unknown": 227
         }
       },
       {
@@ -316123,11 +316243,11 @@
           "incumbent_ran_for_other_office": 0,
           "incumbent_lost_primary": 58,
           "incumbent_lost_general": 34,
-          "incumbent_won": 1082,
-          "open_seat_held": 246,
+          "incumbent_won": 1088,
+          "open_seat_held": 249,
           "open_seat_flipped": 15,
           "seat_changed_hands": 1,
-          "unknown": 37
+          "unknown": 28
         }
       }
     ]
@@ -316573,6 +316693,6 @@
       }
     ]
   },
-  "rowSetSha256": "4c81bad8d53f058c48a88621ed206777cc018a200a32ee07680e2bbbc7b89827",
-  "packageSha256": "216d4fa435108e630cc28f5be94f4fa8ce5edca1882fb833685134cc763f9103"
+  "rowSetSha256": "f878169dacc7f0fa03aab9ce49ac261e4712357fa2cc44bc0f8e2825d786731c",
+  "packageSha256": "3308d169be30d0209ab503bad104b6765af76069ebb5ccba3044557ec2123185"
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { FecFigure } from "@/components/fec-figure";
 import { MixBar, MixKey, roundShare } from "@/components/money-mix";
 import { fmtCount, fmtDate, fmtDollars, Shell } from "@/components/presentational";
+import { AIPAC_PAC_PAGE } from "@/lib/fec-pages";
 import { AIPAC_COVERED, committeeMoney, COMMITTEES, fromPacs, membersMoney, MONEY_CYCLE, MONEY_READ_ON, moneyPeers, PAC_KINDS, type MemberMoney } from "@/lib/member-money";
 import { findMoney, MONEY_PARTIES, MONEY_SORTS, MONEY_STATES, moneyQuerySearch, parseMoneyQuery } from "@/lib/member-money-view";
 import { paginate } from "@/lib/priority-index-view";
@@ -102,7 +104,7 @@ export default async function WhoPays({ searchParams }: { searchParams: Promise<
                   <tr key={row.id}>
                     <th scope="row"><Member row={row} /></th>
                     <td className="member-mix">{row.raised ? <><MixBar share={row.raised.share} />{row.ranForSenate && <small>Raised for a Senate race</small>}</> : <small>No total. They did not run in {MONEY_CYCLE}.</small>}</td>
-                    <td data-label="Raised">{row.raised ? <>{fmtDollars(row.raised.total)}{row.seat.chamber === "senate" && <small>{row.raised.from}–{String(row.raised.to).slice(2)}</small>}</> : "—"}</td>
+                    <td data-label="Raised">{row.raised ? <><FecFigure page={row.raised.page}>{fmtDollars(row.raised.total)}</FecFigure>{row.seat.chamber === "senate" && <small>{row.raised.from}–{String(row.raised.to).slice(2)}</small>}</> : "—"}</td>
                     <td data-label={kindName ? `From ${kindName}` : "Corporate PACs"}>{!row.raised ? "—" : (query.from ? fromPacs(row, query.from) : row.corporate.dollars) > 0 ? fmtDollars(query.from ? fromPacs(row, query.from) : row.corporate.dollars) : "None"}</td>
                     <td data-label="AIPAC’s PAC">{row.aipac.since > 0 ? fmtDollars(row.aipac.since) : "None"}</td>
                   </tr>
@@ -120,11 +122,11 @@ export default async function WhoPays({ searchParams }: { searchParams: Promise<
         <section className="finder-reading" aria-labelledby="mm-reading">
           <h2 id="mm-reading">How to read this</h2>
           <ul>
-            <li>Totals are what campaigns reported to the Federal Election Commission, read on {fmtDate(MONEY_READ_ON)}. {fmtCount(silent.length)} members did not run in {MONEY_CYCLE} and have no total for {years}.</li>
+            <li>Totals are what campaigns reported to the Federal Election Commission, read on {fmtDate(MONEY_READ_ON)}. The figure under “Raised” opens the campaign’s page there. {fmtCount(silent.length)} members did not run in {MONEY_CYCLE} and have no total for {years}.</li>
             <li>“$200 or less” means people whose gifts to the campaign added up to that or less. Campaigns do not have to name them. Money given through a site like ActBlue counts as the person’s own gift.</li>
             <li>“Everything else” is mostly money moved over from joint fundraising with a party or other candidates, which comes largely from big donors. It also holds loans and gifts from the candidate, and refunds.</li>
             <li>Gifts by industry come from the PACs’ own reports, so they can differ a little from the campaign’s total. Left Field sorted the largest PACs, more than a thousand of them; the rest are listed as not sorted. Only PACs are sorted. The employers of people who gave are not counted here.</li>
-            <li>Money through AIPAC’s PAC is in “people who gave more” as well, because the campaign reports it as gifts from the donors. It is read from the PAC’s monthly reports through {fmtDate(AIPAC_COVERED[1])}.</li>
+            <li>Money through AIPAC’s PAC is in “people who gave more” as well, because the campaign reports it as gifts from the donors. It is read from <a href={AIPAC_PAC_PAGE}>the PAC’s monthly reports</a> through {fmtDate(AIPAC_COVERED[1])}.</li>
             <li>A gift does not prove a vote was bought. It shows who wants the member in office. Compare it with <Link href="/votes">how they voted</Link> and <Link href="/congress">what they have signed</Link>.</li>
             <li>Committee seats are those of the Congress that ends on January 3, 2027. The new one names its committees that month.</li>
           </ul>

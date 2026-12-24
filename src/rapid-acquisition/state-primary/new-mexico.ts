@@ -37,13 +37,19 @@ const SPECS = [
 ] as const;
 const SOURCES: readonly StateGeneralSource[] = SPECS.map((spec) => ({ id: spec.id, url: query(spec.type, spec.osn), path: `${DIR}/2026-primary-${spec.file}-results.json`, cycleYear: 2026, electionDate: "2026-06-02", note: NOTE }));
 
+const SENATE_2024: StateGeneralSource = {
+  id: "nm-2024-primary-senate-results-json", url: `${SERVICE}?type=LGX&category=SW&raceID=0&osn=233&county=0&party=0&electionID=2878`, path: `${DIR}/2024-primary-senate-results.json`,
+  cycleYear: 2024, electionDate: "2024-06-04", note: "Official results after the state canvass (election 2878); the 58 State Senator primaries, all 42 seats being on the ballot.",
+};
+
 type Row = Readonly<{ AreaNum: string; RaceName: string; VoteFor: number; calcCandidate: string; PartyName: string; calcCandidateVotes: string; PrecinctsReporting: number; TotalPrecincts: number }>;
 
 const fail = (code: string): never => { throw new Error(`NEW_MEXICO_PRIMARY_${code}`); };
 const integer = (value: string): number => /^\d+$/.test(value) ? Number(value) : fail(`INTEGER_INVALID:${value}`);
 
 function parse(bytes: Buffer, source: StateGeneralSource): RawPrimaryContest[] {
-  const spec = SPECS.find((candidate) => candidate.id === source.id) ?? fail(`SOURCE_UNKNOWN:${source.id}`);
+  const spec = source.id === SENATE_2024.id ? { race: "State Senator", office: "state_upper" as const } : SPECS.find((candidate) => candidate.id === source.id) ?? fail(`SOURCE_UNKNOWN:${source.id}`);
+  const special = source.cycleYear === 2026 && spec.office === "state_upper";
   let rows: Row[];
   try { rows = JSON.parse(bytes.toString("utf8").replace(/^﻿/, "")) as Row[]; } catch { return fail(`JSON_INVALID:${source.id}`); }
   if (!Array.isArray(rows) || rows.length === 0) fail(`EMPTY:${source.id}`);
@@ -62,7 +68,7 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawPrimaryContest[] {
   }
   return [...contests.values()].map((entry) => ({
     office: spec.office, district: entry.district, rawParty: entry.party, seats: entry.seats, candidates: entry.candidates,
-    ...(spec.office === "state_upper" ? { special: true } : {}),
+    ...(special ? { special: true } : {}),
   }));
 }
 
@@ -78,5 +84,20 @@ export const NEW_MEXICO_PRIMARY: StatePrimaryAdapter = {
     "nm-2026-primary-senate-results-json": 2,
     "nm-2026-primary-house-results-json": 103,
   },
+  parse,
+};
+
+/**
+ * The June 4, 2024 State Senator primaries (election 2878, the same service), the only chamber whose members
+ * still serve the term it elected. Read into `state-primary-results-2023-2025-v1`, never into the 2026 package.
+ * Every district's primaries are printed, unopposed ones included, for each party that fielded a candidate
+ * (Democratic, Republican and one Libertarian).
+ */
+export const NEW_MEXICO_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "NM",
+  authority: "New Mexico Secretary of State, official primary results",
+  system: "partisan",
+  sources: [SENATE_2024],
+  expectedContests: { [SENATE_2024.id]: 58 },
   parse,
 };

@@ -3,6 +3,7 @@ import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { SPENDING_FLOOR, SPENDING_ORDER, spendingOf, type SpendingGroup } from "./challenger-spending";
 import { outsideRaces, seatLabel, type OutsideRace } from "./outside-money";
+import { fecCandidatePage } from "./fec-pages";
 import { toCsv } from "./polling/csv";
 
 /** Everyone who ran against a sitting House Democrat in a primary since 2018: what they had raised by three weeks out and what they got. */
@@ -139,8 +140,9 @@ export function challengesCsv(challenges: readonly Challenge[]): string {
     one.raised?.dollars ?? "", one.raised ? one.raised.through ?? "whole two years" : "no report", one.raised?.own ?? "", one.holderRaised?.dollars ?? "", one.holderRaised ? one.holderRaised.through ?? "whole two years" : "no report",
     one.outside?.forThem ?? 0, one.outside?.againstThem ?? 0, one.outside?.forHolder ?? 0, one.outside?.againstHolder ?? 0,
     spent[index]?.total ?? "", spent[index]?.through ?? `under $${SPENDING_FLOOR / 1000},000 or no report`, ...SPENDING_ORDER.map((kind) => spent[index] ? spent[index].kinds[kind] ?? 0 : ""),
+    fecCandidatePage(one.person, one.year) ?? "", fecCandidatePage(one.holderPerson, one.year) ?? "",
   ]);
-  return toCsv([["year", "state", "seat", "challenger", "sitting_member", "votes", "share_percent", "member_share_percent", "votes_cast", "challengers", "went_to_runoff", "challenger_won", "raised_dollars", "raised_through", "own_money_dollars", "member_raised_dollars", "member_raised_through", "outside_for_challenger", "outside_against_challenger", "outside_for_member", "outside_against_member", "paid_out_dollars", "paid_out_through", ...SPENDING_ORDER.map((kind) => `paid_for_${CSV_KINDS[kind]}`)], ...rows]);
+  return toCsv([["year", "state", "seat", "challenger", "sitting_member", "votes", "share_percent", "member_share_percent", "votes_cast", "challengers", "went_to_runoff", "challenger_won", "raised_dollars", "raised_through", "own_money_dollars", "member_raised_dollars", "member_raised_through", "outside_for_challenger", "outside_against_challenger", "outside_for_member", "outside_against_member", "paid_out_dollars", "paid_out_through", ...SPENDING_ORDER.map((kind) => `paid_for_${CSV_KINDS[kind]}`), "challenger_page_at_the_fec", "member_page_at_the_fec"], ...rows]);
 }
 
 /** Primaries where two sitting members met after new maps. They are not counted as challenges. */

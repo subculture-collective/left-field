@@ -2,12 +2,13 @@ import file from "@/rapid-acquisition/house-open-primaries.json";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { ENDORSED_RACES, leftBackers, unionBackers } from "./endorsements";
+import { fecCandidatePage } from "./fec-pages";
 import { outsideRace, seatLabel } from "./outside-money";
 import { toCsv } from "./polling/csv";
 
 /** Democratic primaries for the House with no sitting member on the ballot, whose winner went on to Congress. The money is what each campaign paid out by primary day. */
 export interface OpenCandidate {
-  readonly name: string; readonly votes: number; readonly share: number; readonly runoff: number | null; readonly won: boolean;
+  readonly name: string; /** Their number at the FEC. */ readonly person: string; readonly votes: number; readonly share: number; readonly runoff: number | null; readonly won: boolean;
   /** Null where no payment over $200 was reported. */
   readonly paid: number | null;
   readonly left: boolean; readonly union: boolean;
@@ -23,7 +24,7 @@ export interface OpenRace {
 }
 /** A seat counts as safe where the Democrat won in November by this many points or more. */
 export const SAFE_LEAD = 20;
-type FileRace = Readonly<{ year: number; state: string; district: string; day: string; november: number; candidates: readonly Readonly<{ name: string; votes: number; runoff?: number; paid?: number }>[] }>;
+type FileRace = Readonly<{ year: number; state: string; district: string; day: string; november: number; candidates: readonly Readonly<{ name: string; person: string; votes: number; runoff?: number; paid?: number }>[] }>;
 export const OPEN_PRIMARIES_READ: string = file.readOn;
 
 let races: readonly OpenRace[] | null = null;
@@ -33,9 +34,9 @@ export function openPrimaries(): readonly OpenRace[] {
     const id = `${year}-${state}${district}`, seat = seatLabel(state, district), total = candidates.reduce((sum, { votes }) => sum + votes, 0), list = endorsed.get(id), money = outsideRace(year, state, seat);
     return {
       id, year, stateCode: state, seat, day, november, safe: november >= SAFE_LEAD, runoff: candidates.some(({ runoff }) => runoff), listed: list !== undefined,
-      candidates: candidates.map(({ name, votes, runoff, paid }, index) => {
+      candidates: candidates.map(({ name, person, votes, runoff, paid }, index) => {
         const backed = list?.candidates.find((one) => one.name === name);
-        return { name, votes, share: (100 * votes) / total, runoff: runoff ?? null, won: index === 0, paid: paid ?? null, left: backed !== undefined && leftBackers(backed).length > 0, union: backed !== undefined && unionBackers(backed).length > 0, outside: money?.candidates.find((one) => one.name === name)?.forThem ?? 0 };
+        return { name, person, votes, share: (100 * votes) / total, runoff: runoff ?? null, won: index === 0, paid: paid ?? null, left: backed !== undefined && leftBackers(backed).length > 0, union: backed !== undefined && unionBackers(backed).length > 0, outside: money?.candidates.find((one) => one.name === name)?.forThem ?? 0 };
       }),
     };
   });
@@ -101,6 +102,6 @@ export const findOpenPrimaries = ({ state, year, kind, by }: OpenPrimaryQuery): 
   .sort((left, right) => right.year - left.year || left.seat.localeCompare(right.seat, "en", { numeric: true }));
 
 export const openPrimariesCsv = (found: readonly OpenRace[]): string => toCsv([
-  ["year", "state", "seat", "primary_day", "november_lead_points", "place", "candidate", "votes", "share_percent", "runoff_votes", "won", "paid_out_dollars", "outside_groups_for_them_dollars", "backed_by_the_left", "backed_by_a_union"],
-  ...found.flatMap((race) => race.candidates.map((one, index) => [race.year, race.stateCode, race.seat, race.day, race.november, index + 1, one.name, one.votes, one.share.toFixed(1), one.runoff ?? "", one.won ? "yes" : "no", one.paid ?? "no payments over $200 reported", one.outside, ...[one.left, one.union].map((backed) => !race.listed ? "no list found" : backed ? "yes" : "no")])),
+  ["year", "state", "seat", "primary_day", "november_lead_points", "place", "candidate", "votes", "share_percent", "runoff_votes", "won", "paid_out_dollars", "outside_groups_for_them_dollars", "backed_by_the_left", "backed_by_a_union", "page_at_the_fec"],
+  ...found.flatMap((race) => race.candidates.map((one, index) => [race.year, race.stateCode, race.seat, race.day, race.november, index + 1, one.name, one.votes, one.share.toFixed(1), one.runoff ?? "", one.won ? "yes" : "no", one.paid ?? "no payments over $200 reported", one.outside, ...[one.left, one.union].map((backed) => !race.listed ? "no list found" : backed ? "yes" : "no"), fecCandidatePage(one.person, race.year) ?? ""])),
 ]);

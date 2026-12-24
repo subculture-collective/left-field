@@ -16,10 +16,10 @@ import type { StateChamber } from "./state-legislative-roster";
  * House districts, it must reproduce The Downballot's published totals, and in
  * the ten states it must reproduce the official counts.
  */
-export type DistrictPresidentialMethod = "precincts_2024" | "precincts_2022_districts" | "whole_house_districts" | "same_lines_other_chamber" | "official_count";
+export type DistrictPresidentialMethod = "precincts_2024" | "precincts_2022_districts" | "precincts_2023_districts" | "precincts_2026_districts" | "whole_house_districts" | "same_lines_other_chamber" | "official_count";
 /** "official" is a state's own count by district; the other two are placed from precincts, with less or more of the vote shared between districts. */
 export type DistrictPresidentialQuality = "official" | "measured" | "estimate";
-export type WithheldReason = "no_district_in_precinct_files" | "county_file_unreliable" | "too_many_split_precincts" | "too_many_unplaced_precincts" | "lines_changed_after_2024" | "elected_at_large";
+export type WithheldReason = "no_district_in_precinct_files" | "county_file_unreliable" | "votes_missing_from_precinct_files" | "too_many_split_precincts" | "too_many_unplaced_precincts" | "lines_changed_after_2024";
 
 export interface StateDistrictPresidentialRow {
   readonly stateCode: string;
@@ -30,8 +30,8 @@ export interface StateDistrictPresidentialRow {
   readonly otherVotes: number;
   /** Harris minus Trump as a share of all presidential votes, in points. */
   readonly democraticMarginPercentagePoints: number;
-  /** The share of the vote that came from precincts shared with another district, 0 to 1. */
-  readonly splitShare: number;
+  /** How much of the vote could be a neighboring district's, from precincts the two share, 0 to 1. In a state's own count, the share it had to divide by registered voters. */
+  readonly mixedShare: number;
   /** The share of the vote whose precinct could not be placed, 0 to 1. */
   readonly unplacedShare: number;
   readonly method: DistrictPresidentialMethod;
@@ -51,16 +51,16 @@ export interface StateDistrictPresidential2024 {
     election: "2024-11-05";
     marginDefinition: "harris_minus_trump_share_of_all_presidential_votes";
     splitPrecincts: "each_candidates_votes_follow_that_partys_legislative_votes";
-    measuredSplitShareAtMost: number;
-    estimateSplitShareAtMost: number;
+    measuredMixedShareAtMost: number;
+    estimateMixedShareAtMost: number;
     measuredUnplacedShareAtMost: number;
     estimateUnplacedShareAtMost: number;
   }>;
-  /** Against The Downballot's published 2024 vote in US House districts, by the share of split precincts. */
+  /** Against The Downballot's published 2024 vote in US House districts, by how far precincts mix them with their neighbors. */
   readonly houseCheck: readonly MethodCheck[];
   /** The 2022-district method against the 2024-ballot method, where a district has both, by the share of unplaced precincts. */
   readonly earlierDistrictCheck: readonly MethodCheck[];
-  /** The precinct method against the states' own counts, where a district has both. The official count is the one kept. */
+  /** The precinct method against the states' own counts, where a district has both, and against North Carolina's home-precinct returns. The official count is the one kept. */
   readonly officialCheck: readonly MethodCheck[];
   readonly unreliableCounties: readonly Readonly<{ countyFips: string; stateCode: string; presidentialVotesPerBallotCast: number }>[];
   readonly rows: readonly StateDistrictPresidentialRow[];
@@ -77,10 +77,27 @@ export const STATE_DISTRICT_PRESIDENTIAL_2024 = {
   url: "urn:dsa-seats:state-district-presidential-2024:v1",
 } as const;
 
-export const MEASURED_SPLIT = 0.15;
-export const ESTIMATE_SPLIT = 0.35;
+/**
+ * Set against North Carolina, where the state counts every vote in its voter's
+ * own precinct and MIT's file pools early votes by county. Placed from the
+ * pooled file, districts under 0.05 missed the state's count by 0.6 points at
+ * most and those under 0.3 by 2; above 0.3 the misses reached 5 to 20 points.
+ */
+export const MEASURED_MIXED = 0.05;
+export const ESTIMATE_MIXED = 0.3;
 export const MEASURED_UNPLACED = 0.03;
 export const ESTIMATE_UNPLACED = 0.1;
+/** A 2022 district that has since moved this many of its people no longer tells where a precinct votes. A smaller move counts as mixed vote. */
+export const MOVED_TOO_FAR = 0.1;
+/**
+ * A district's vote must be near what its share of its counties' residents
+ * would cast. The states' own counts by district run from 0.81 to 1.23 of it.
+ * Further off, the figure is an estimate; past these limits part of the
+ * district is missing from the files, or part of another one is in the sum.
+ * Where every precinct of its counties shows a race for the chamber, nobody can
+ * be missing, and the limit is lower: a university's students vote elsewhere.
+ */
+export const COVERAGE = { least: 0.6, leastWhereNobodyIsMissing: 0.5, most: 1.45, outside: 0.02, measured: { least: 0.8, most: 1.25 } } as const;
 
 /**
  * Upper-chamber districts made of whole lower-chamber districts, by number.
@@ -100,24 +117,6 @@ export const UPPER_FROM_LOWER: Readonly<Record<string, Readonly<Record<string, r
 };
 /** States where both chambers use the same district lines, apart from districts split into A and B. */
 export const SAME_LINES = ["AZ", "ID", "ND", "SD"] as const;
-
-/**
- * States whose 2022 legislative lines were not the ones in force in November
- * 2024, so a precinct's 2022 district says nothing about its present one.
- */
-export const REDRAWN_BETWEEN_2022_AND_2024: Readonly<Partial<Record<StateChamber, readonly string[]>>> = {
-  lower: ["GA", "MI", "MT", "NC", "NY", "OH", "SC", "WA", "WI"],
-  upper: ["GA", "MT", "NC", "OH", "WA", "WI"],
-};
-
-/** Districts whose area moved by more than 1.5% between the Census Bureau's 2024 and 2026 boundary files. */
-export const LINES_CHANGED_AFTER_2024: ReadonlySet<string> = new Set([
-  ...["60", "65"].map((key) => `FL|lower|${key}`),
-  ...["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "13", "23", "24"].map((key) => `MI|upper|${key}`),
-  ...["16", "22", "36", "39", "41"].map((key) => `MS|lower|${key}`),
-  ...["1", "2", "11", "19", "34", "41", "42", "44", "45"].map((key) => `MS|upper|${key}`),
-  "WV|lower|70", "WY|lower|29",
-]);
 
 export const readStateDistrictPresidential2024 = (root = process.cwd(), lock: SourceLock = readSourceLock(root)): StateDistrictPresidential2024 =>
   readPinnedPackage<StateDistrictPresidential2024>(lock, STATE_DISTRICT_PRESIDENTIAL_2024.id, PACKAGE_DOMAIN, root).value;

@@ -17,12 +17,22 @@ import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../s
  * contest, the nominee is read from the Division's candidate list for the
  * 2026 election (status Qualified, or Unopposed for a candidate elected
  * without opposition) and reported as an uncounted sole nominee.
+ *
+ * The 2024 State Senate primary (August 20, 2024) is read from the same
+ * extract, fetched by the same POST for that date. Only State Senate rows are
+ * read: 20 of the 40 seats were on the 2024 ballot, and a party with one
+ * qualified candidate has no row.
  */
 const RESULTS_ID = "fl-2026-primary-results-extract-txt", LIST_ID = "fl-2026-general-candidate-list-txt";
+/** The Division's list of every 2026 candidate with their status; the general adapter reads its Unopposed ones. */
+export const FLORIDA_CANDIDATE_LIST_2026: StateGeneralSource = { id: LIST_ID, withoutAddresses: FLORIDA_LIST.blank, url: "https://dos.elections.myflorida.com/candidates/extractCanList.asp", postBody: "elecID=20261103-GEN&office=All&status=All&cantype=STA&FormSubmit=Download+Candidate+List", path: "data/source/rapid/state-primary/fl/2026-general-candidate-list.txt", cycleYear: 2026, electionDate: "2026-08-18", note: "Division of Elections state candidate list for the 2026 election, every status, retained November 4, 2026; names the nominees who had no primary." };
 const SOURCES: readonly StateGeneralSource[] = [
   { id: RESULTS_ID, url: "https://results.elections.myflorida.com/ResultsExtract.Asp", postBody: "ElectionDate=8/18/2026&OfficialResults=Y&PartyRaces=Y&DataMode=&FormsButton2=Download", path: "data/source/rapid/state-primary/fl/2026-primary-results-extract.txt", cycleYear: 2026, electionDate: "2026-08-18", note: "Official results extract of the August 18, 2026 primary, every party race." },
-  { id: LIST_ID, withoutAddresses: FLORIDA_LIST.blank, url: "https://dos.elections.myflorida.com/candidates/extractCanList.asp", postBody: "elecID=20261103-GEN&office=All&status=All&cantype=STA&FormSubmit=Download+Candidate+List", path: "data/source/rapid/state-primary/fl/2026-general-candidate-list.txt", cycleYear: 2026, electionDate: "2026-08-18", note: "Division of Elections state candidate list for the 2026 election, every status, retained November 4, 2026; names the nominees who had no primary." },
+  FLORIDA_CANDIDATE_LIST_2026,
 ];
+
+const SENATE_2024_ID = "fl-2024-primary-results-extract-txt";
+const SENATE_2024: StateGeneralSource = { id: SENATE_2024_ID, url: "https://results.elections.myflorida.com/ResultsExtract.Asp", postBody: "ElectionDate=8/20/2024&OfficialResults=Y&PartyRaces=Y&DataMode=&FormsButton2=Download", path: "data/source/rapid/state-primary/fl/2024-primary-results-extract.txt", cycleYear: 2024, electionDate: "2024-08-20", note: "Official results extract of the August 20, 2024 primary, every party race." };
 
 const OFFICES: Readonly<Record<string, PrimaryOffice>> = { USS: "us_senate", USR: "us_house", GOV: "governor", STS: "state_upper", STR: "state_lower" };
 const PARTIES: Readonly<Record<string, string>> = { DEM: "Democratic", REP: "Republican" };
@@ -44,10 +54,10 @@ const contestOf = (raceCode: string, district: string, partyCode: string): Omit<
 };
 const keyOf = (contest: Omit<RawPrimaryContest, "candidates">): string => `${contest.office}|${contest.district}|${contest.rawParty}`;
 
-function parseResults(bytes: Buffer): RawPrimaryContest[] {
+function parseResults(bytes: Buffer, electionDate = "8/18/2026"): RawPrimaryContest[] {
   const contests = new Map<string, Omit<RawPrimaryContest, "candidates"> & { candidates: Map<string, { name: string; votes: number }> }>();
   for (const row of records(bytes)) {
-    if (column(row, "ElectionDate") !== "8/18/2026") fail(`ELECTION_DATE:${row.ElectionDate}`);
+    if (column(row, "ElectionDate") !== electionDate) fail(`ELECTION_DATE:${row.ElectionDate}`);
     const partyCode = column(row, "PartyCode"), raceCode = column(row, "RaceCode");
     if (OFFICES[raceCode] && !PARTIES[partyCode]) fail(`PARTY_UNKNOWN:${raceCode}:${partyCode}`);
     const contest = contestOf(raceCode, column(row, "Juris1num"), partyCode);
@@ -84,4 +94,14 @@ export const FLORIDA_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { [RESULTS_ID]: 93, [LIST_ID]: 213 },
   parse: (bytes, source, readSource) => source.id === LIST_ID ? parseCandidateList(bytes, readSource) : parseResults(bytes),
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const FLORIDA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "FL",
+  authority: "Florida Division of Elections, official primary results extract",
+  system: "partisan",
+  sources: [SENATE_2024],
+  expectedContests: { [SENATE_2024_ID]: 10 },
+  parse: (bytes) => parseResults(bytes, "8/20/2024").filter((contest) => contest.office === "state_upper"),
 };

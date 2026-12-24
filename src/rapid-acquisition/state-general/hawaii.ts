@@ -1,5 +1,7 @@
 import type { RawGeneralContest, StateGeneralAdapter, StateGeneralSource } from "../state-legislative-general-results";
 import { parseCsv } from "../state-legislative-roster";
+import { HAWAII_PRIMARY, HAWAII_SENATE_2024_PRIMARY } from "../state-primary/hawaii";
+import { leftOffBallot, legislativeNominees } from "./left-off-ballot";
 
 /**
  * Hawaii Office of Elections, 2024 general election summary (UTF-16 CSV after
@@ -7,11 +9,12 @@ import { parseCsv } from "../state-legislative-roster";
  * Representative, Dist 12"; candidate names carry the party in parentheses
  * ("(D) KANUHA, Dru Mamo").
  *
- * Only contested general-election races appear: a seat settled in the
- * primary has no general row. Those seats stay unscored rather than borrowing
- * an older contest, so the 2022 file is not read (Senate terms are staggered,
- * and an older contest could stand in for a newer race decided in the
- * primary).
+ * Only contested general-election races appear: a candidate nobody opposes in
+ * November is elected at the primary (Haw. Const. art. III, sec. 4), and the
+ * seat has no general row. Those seats are read from the primary summaries as
+ * contests without a count (left-off-ballot.ts). A nonpartisan candidate who
+ * did not qualify for November does not change that. An older contest never
+ * stands in for one, so the 2022 file is not read.
  *
  * The 2026 file moved to elections.hawaii.gov and changed format: plain
  * text, tab-separated, after a "#FormatVersion 1" line, with the same column
@@ -24,8 +27,8 @@ import { parseCsv } from "../state-legislative-roster";
  * general ballot; the winner was unopposed and deemed elected at the primary
  * (Haw. Const. art. III, sec. 4). The certified summary PDF titles it "State
  * Representative, Dist 43, Primary Election"; the text file prints the plain
- * title with two candidates and no party prefix. Like any seat settled in the
- * primary, it has no general row here.
+ * title with two candidates and no party prefix. That runoff names the one
+ * nominee, so the seat is read as settled in the primary.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "hi-2024-general-summary-txt", url: "https://files.hawaii.gov/elections/files/results/2024/General/summary.txt", path: "data/source/rapid/state-general/hi/2024-general-summary.txt", cycleYear: 2024, electionDate: "2024-11-05", note: "35 contested House and 8 contested Senate races." },
@@ -35,6 +38,11 @@ const SOURCES: readonly StateGeneralSource[] = [
 /** Contests on a general file that complete a primary, by source and contest title. */
 const PRIMARY_CONTESTS: ReadonlySet<string> = new Set(["hi-2026-general-summary-txt:State Representative, Dist 43"]);
 
+/** The year's general file and primary adapter, which together say which seats the primary settled. */
+const YEARS = [
+  { general: SOURCES[0]!, primary: HAWAII_SENATE_2024_PRIMARY },
+  { general: SOURCES[1]!, primary: HAWAII_PRIMARY },
+] as const;
 const fail = (code: string): never => { throw new Error(`HAWAII_GENERAL_${code}`); };
 const integer = (value: string): number => /^\d+$/.test(value.trim()) ? Number(value.trim()) : fail(`INTEGER_INVALID:${value}`);
 /** "(D) KANUHA, Dru Mamo" becomes ["Dru Mamo Kanuha", "D"]. */
@@ -70,7 +78,11 @@ function parse(bytes: Buffer, source: StateGeneralSource): RawGeneralContest[] {
 export const HAWAII_GENERAL: StateGeneralAdapter = {
   stateCode: "HI",
   authority: "Hawaii Office of Elections, general election summaries",
-  sources: SOURCES,
-  expectedContests: { "hi-2024-general-summary-txt": 43, "hi-2026-general-summary-txt": 36 },
-  parse: (bytes, source) => parse(bytes, source),
+  sources: [...SOURCES, ...YEARS.flatMap(({ primary }) => primary.sources).filter((source) => !SOURCES.some((own) => own.id === source.id))],
+  expectedContests: { "hi-2024-general-summary-txt": 43, "hi-2026-general-summary-txt": 37, "hi-2024-primary-summary-txt": 4, "hi-2026-primary-certified-summary-txt": 29, "hi-2026-primary-senate-20-drawing-pdf": 0 },
+  parse: (bytes, source, readSource) => {
+    const year = YEARS.find(({ general, primary }) => general.id === source.id || primary.sources.some((own) => own.id === source.id)) ?? fail(`SOURCE_UNKNOWN:${source.id}`);
+    const nominees = legislativeNominees(year.primary, readSource).filter((nominee) => nominee.rawParty !== "Nonpartisan");
+    return [...(source.id === year.general.id ? parse(bytes, source) : []), ...leftOffBallot(nominees, parse(readSource(year.general.id), year.general), source, year.general.electionDate)];
+  },
 };

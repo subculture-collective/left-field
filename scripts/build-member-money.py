@@ -243,12 +243,14 @@ def stage_build(folder):
             companies = [dollars for pac, dollars in split.items() if pac in corporate and dollars > 0]
             entry["corporate"] = [round(sum(companies)), len(companies)]
             entry["money"] = parts | {"other": parts["raised"] - sum(parts[key] for key in parts if key != "raised"), "cash": round(money[last]["cash"]), "years": [min(year for _, year in keys) - 1, last[1]], "through": reported[last]}
+            if len(keys) == 1:  # the FEC has one page with this same total
+                entry["money"]["campaign"] = last[0]
             entry["from"] = {kind: [round(sum(pacs.values())), len([1 for v in pacs.values() if v > 0]), [place(name) for name, v in sorted(pacs.items(), key=lambda one: (-one[1], one[0]))[:NAMES_KEPT] if v > 0]] for kind, pacs in sorted(by_kind.items()) if sum(pacs.values()) > 0}
             if entry["money"]["other"] < -5:
                 off.append((person["name"].get("official_full"), entry["money"]["other"]))
         members[person["id"]["bioguide"]] = entry
     print(len(members), "members,", sum("money" in one for one in members.values()), "with money,", len(names), "PAC names; parts above the total:", off)
-    out = {"readOn": datetime.date.today().isoformat(), "cycle": NOW, "covered": covered, "committees": {key: full[key] for key in sorted({body for one in members.values() for body, _ in one["committees"]})}, "pacs": names, "members": dict(sorted(members.items()))}
+    out = {"readOn": datetime.date.fromtimestamp(os.path.getmtime(f"{folder}/cs{NOW}.csv")).isoformat(), "cycle": NOW, "covered": covered, "committees": {key: full[key] for key in sorted({body for one in members.values() for body, _ in one["committees"]})}, "pacs": names, "members": dict(sorted(members.items()))}
     with open(f"{ROOT}/src/rapid-acquisition/member-money.json", "w") as target:
         target.write("{\n" + ",\n".join(f'"{key}":{json.dumps(value, separators=(",", ":"), ensure_ascii=False)}' for key, value in out.items() if key != "members"))
         target.write(',\n"members":{\n' + ",\n".join(f'"{key}":{json.dumps(value, separators=(",", ":"))}' for key, value in out["members"].items()) + "\n}}\n")

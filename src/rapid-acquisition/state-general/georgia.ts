@@ -89,7 +89,7 @@ export const GEORGIA_GENERAL: StateGeneralAdapter = {
     const runoffs = new Map(parse(readSource(RUNOFF_2026)).map((contest) => [`${contest.chamber}|${contest.district}`, contest]));
     return contests.map((contest) => {
       const runoff = runoffs.get(`${contest.chamber}|${contest.district}`);
-      return runoff ? { ...contest, winners: [[...runoff.candidates].sort((left, right) => right.votes - left.votes)[0]!.name] } : contest;
+      return runoff ? { ...contest, winners: [[...runoff.candidates].sort((left, right) => right.votes! - left.votes!)[0]!.name] } : contest;
     });
   },
 };

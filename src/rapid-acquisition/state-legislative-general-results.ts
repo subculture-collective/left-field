@@ -16,7 +16,9 @@ import { STATE_GENERAL_ADAPTERS } from "./state-general";
  * open nationwide presidential-by-legislative-district file exists.
  *
  * Nothing is inferred: a district with no retained contest is absent, not
- * imputed, and the score layer says so per seat.
+ * imputed, and the score layer says so per seat. A seat nobody else filed for,
+ * which many states then leave off the ballot, is a contest here only where
+ * an official list names who was elected (`unopposedWithoutCount`).
  */
 export interface StateGeneralCandidate {
   readonly name: string;
@@ -51,6 +53,8 @@ export interface StateGeneralContest {
   readonly sourceId: string;
   /** The winners a later official count names when this one does not decide: a ranked-choice final round or a runoff. */
   readonly winners?: readonly string[];
+  /** The state left this race off the ballot because nobody else filed, and an official list names who was elected. The zeros in `candidates` are not votes; `winners` names them. */
+  readonly unopposedWithoutCount?: true;
   /** Present only for unofficial (election-night or pre-canvass) returns; absent means the certified canvass. */
   readonly resultStatus?: "unofficial";
   readonly contestSha256: string;
@@ -99,7 +103,8 @@ export interface RawGeneralContest {
   /** Years the contest elects for, when a regular November contest elects for less than the chamber's term. */
   readonly termYears?: number;
   readonly seats?: number;
-  readonly candidates: readonly Readonly<{ name: string; rawParty: string; party?: RosterParty; votes: number; writeIn?: boolean }>[];
+  /** `votes` is null only where nobody else filed, so the state left the race off the ballot and named the candidate elected on an official list; then every line is such a candidate, no more than `seats`. */
+  readonly candidates: readonly Readonly<{ name: string; rawParty: string; party?: RosterParty; votes: number | null; writeIn?: boolean }>[];
   /**
    * The winners, by candidate name, when a later official count names them and this one does not decide: a
    * ranked-choice final round or a runoff. The votes stay this count's, so the margin is still the first round's.
@@ -202,7 +207,10 @@ export const generalPartyOf = (raw: string): RosterParty => {
 };
 
 function normalize(raw: RawGeneralContest, source: StateGeneralSource, stateCode: string): StateGeneralContest {
-  const candidates = raw.candidates.map((candidate) => {
+  const uncounted = raw.candidates.filter((candidate) => candidate.votes === null);
+  if (uncounted.length > 0 && (uncounted.length !== raw.candidates.length || uncounted.length > (raw.seats ?? 1) || raw.winners)) fail(`UNCOUNTED_NOT_UNOPPOSED:${stateCode}:${raw.chamber}:${raw.district}`);
+  const winners = uncounted.length > 0 ? uncounted.map((candidate) => decodeQuotes(candidate.name).trim()) : raw.winners;
+  const candidates = raw.candidates.map(({ votes, ...line }) => ({ ...line, votes: votes ?? 0 })).map((candidate) => {
     if (!Number.isSafeInteger(candidate.votes) || candidate.votes < 0) fail(`VOTES_INVALID:${stateCode}:${raw.chamber}:${raw.district}:${candidate.name}`);
     return { name: decodeQuotes(candidate.name).trim(), rawParty: candidate.rawParty, party: candidate.party ?? generalPartyOf(candidate.rawParty), votes: candidate.votes, writeIn: candidate.writeIn ?? false };
   }).sort((left, right) => right.votes - left.votes || byteCompare(left.name, right.name));
@@ -227,7 +235,8 @@ function normalize(raw: RawGeneralContest, source: StateGeneralSource, stateCode
     electionDate: raw.electionDate ?? source.electionDate, electionKind: raw.electionKind ?? "general", seats: raw.seats ?? 1,
     candidates, totalVotes, democraticVotes, republicanVotes, democraticMarginPercentagePoints: margin, contested, sourceId: source.id,
     ...(raw.termYears ? { termYears: raw.termYears } : {}),
-    ...(raw.winners ? { winners: raw.winners } : {}),
+    ...(winners ? { winners } : {}),
+    ...(uncounted.length > 0 ? { unopposedWithoutCount: true as const } : {}),
     ...(source.resultStatus === "unofficial" ? { resultStatus: "unofficial" as const } : {}),
   };
   if (raw.winners && (raw.winners.length !== unsigned.seats || raw.winners.some((winner) => !named.some((candidate) => candidate.name === winner)))) fail(`WINNERS_INVALID:${unsigned.contestId}`);

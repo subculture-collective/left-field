@@ -32,7 +32,7 @@ export interface SeatContest {
   readonly kind: SeatElection["kind"];
   readonly year: number;
   readonly date: string;
-  /** More candidates than places. */
+  /** More candidates than places, or on an all-party primary ballot more than one. */
   readonly contested: boolean;
   /** The holder's percent of the votes, and their lead in votes over the best losing candidate. */
   readonly share: number | null;
@@ -46,6 +46,8 @@ export interface SeatContest {
   readonly holderReason: string | null;
   /** Where one count filled several places together: the votes of the last candidate to win one and the first to miss, null when nobody missed. */
   readonly line?: Readonly<{ lastIn: number | null; firstOut: number | null }>;
+  /** The page the count was read from, where it is not in the source ledger. */
+  readonly page?: string | null;
 }
 export interface SeatGeneral extends SeatContest {
   /** The Democratic lead over the Republican in points, across every candidate of each party. */
@@ -111,12 +113,15 @@ export const CHAMBER_NAMES: Readonly<Record<PriorityChamber, string>> = { house:
 const WITHHELD: Readonly<Record<WithheldReason, string>> = {
   no_district_in_precinct_files: "The precinct returns do not name this district, so the presidential vote cannot be placed in it.",
   county_file_unreliable: "The precinct file for one of the district's counties repeats or drops votes, so no figure is given.",
+  votes_missing_from_precinct_files: "The precinct returns for this district are incomplete: its votes do not add up to what its counties cast.",
   too_many_split_precincts: "Too many of the district's precincts are shared with a neighboring district to place their votes.",
   too_many_unplaced_precincts: "Too many of the district's precincts could not be matched to it.",
   lines_changed_after_2024: "The district was redrawn after the 2024 election.",
-  elected_at_large: "The seat is elected by the whole District of Columbia, not by a ward.",
 };
 const NO_GENERAL = "Left Field has no general election result for this seat.";
+const ONE_BALLOT = "Every party shared one ballot in October. A majority on it won the seat, so there was no November runoff.";
+/** Louisiana's October ballot is the primary and, where somebody has a majority, the election too. */
+export const oneBallot = ({ primary, general }: Pick<SeatFacts, "primary" | "general">): boolean => primary?.kind === "all_party_primary" && primary.date === general?.date;
 /** States that have drawn new US House districts since the 2024 election. */
 export const HOUSE_LINES_CHANGED: Readonly<Record<string, string>> = { AL: "Alabama", CA: "California", FL: "Florida", LA: "Louisiana", NC: "North Carolina", OH: "Ohio", TN: "Tennessee", TX: "Texas", UT: "Utah" };
 
@@ -128,6 +133,7 @@ function contestOf(election: SeatElection): SeatContest {
   return {
     kind: election.kind, year: Number(election.electionDate.slice(0, 4)), date: election.electionDate, contested: election.contested, places: election.places,
     share: holder?.share.value ?? null, lead: holder?.lead.value ?? null, holderVotes: holder?.votes.value ?? null, won: holder?.won.value ?? null, totalVotes: election.totalVotes.value, holderReason: election.holder.value ? null : election.holder.reason,
+    ...(election.page ? { page: election.page } : {}),
     ...(election.places > 1 && election.kind !== "all_party_primary" && !election.runoff && !election.settledBy ? { line: placeLine(election) } : {}),
   };
 }
@@ -233,7 +239,7 @@ function build(): SeatFacts[] {
     return {
       ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: years.get(seat.seatId) ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
-      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
+      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: general.value.contested && primary.value?.kind === "all_party_primary" && primary.value.electionDate === general.value.electionDate ? ONE_BALLOT : null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
       ...districtPresident(seat.stateCode, seat.chamber, seat.district),
       ...people(facts),
@@ -250,7 +256,7 @@ function build(): SeatFacts[] {
     const lines = contest.candidates.filter((candidate) => !candidate.writeIn).sort((left, right) => right.votes - left.votes), line = uniqueHolderMatch(name, lines);
     if (!line) return { primary: null, primaryReason: "No single candidate in the 2026 primary can be matched to the holder." };
     const total = lines.reduce((sum, candidate) => sum + candidate.votes, 0), rival = lines.indexOf(line) < contest.advance ? lines[contest.advance] : lines[contest.advance - 1];
-    return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > contest.advance, share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
+    return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > (kind === "all_party_primary" ? 1 : contest.advance), share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
   };
   const clerk = readCongressGeneral2024(root, lock).filter((contest) => !contest.unexpiredTerm).map((contest): GeneralContest => ({ ...contest, date: CONGRESS_GENERAL_DATE, settledBy: null, page: null }));
   // The newest count comes last and stands. Each senator's seat is told apart by the year it was last filled for.

@@ -46,9 +46,10 @@ function Contest({ title, contest, reason, extra }: { title: string; contest: Se
   return (
     <article>
       <h3>{title}</h3>
-      <p className="seat-when">{fmtDate(contest.date)}{contest.kind === "all_party_primary" ? ` · all parties on one ballot, ${places} advance` : places > 1 ? ` · ${places} seats filled together` : ""}</p>
-      {!contested && <p className="seat-say"><strong>Unopposed.</strong> No more candidates ran than there were places{totalVotes === null ? ", and the state printed no count" : ""}.</p>}
-      {contest.holderReason && contested && <p className="seat-gap">{contest.holderReason}</p>}
+      <p className="seat-when">{fmtDate(contest.date)}{contest.kind === "all_party_primary" ? ` · all parties on one ballot, ${places === 1 ? "a majority wins the seat" : `${places} advance`}` : places > 1 ? ` · ${places} seats filled together` : ""}</p>
+      {!contested && <p className="seat-say"><strong>Unopposed.</strong> {contest.kind === "general" && totalVotes === null ? "Only one candidate was left, so there is no count." : `No more candidates ran than there were places${totalVotes === null ? ", and the state printed no count" : ""}.`}</p>}
+      {contested && contest.kind === "all_party_primary" && lead === null && holderVotes !== null && <p className="seat-say">No more candidates ran than there were places, so everybody on this ballot went on to the general election.</p>}
+      {contest.holderReason && <p className="seat-gap">{contest.holderReason}</p>}
       <dl>
         {totalVotes !== null && <div><dt>Votes cast</dt><dd>{fmtCount(totalVotes)}</dd></div>}
         {contested && holderVotes !== null && <div><dt>For the holder</dt><dd>{fmtCount(holderVotes)}{share !== null ? ` · ${percent(share)}` : ""}</dd></div>}
@@ -183,7 +184,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <p className="eyebrow">VOTES</p>
         <h2 id="votes-title">What it took to win</h2>
         <div className="seat-contests">
-          <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} />
+          <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} extra={seat.primary?.page && <p className="seat-note">Count from <a href={seat.primary.page}>Wikipedia’s page on the election</a>, because Left Field could not get the state’s file. The state’s own list of winners agrees with it.</p>} />
           <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general ? <>{seat.general.contested && <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p>}{seat.general.winner && !seat.general.winner.holds && <p className="seat-say">Won by {seat.general.winner.name}{seat.general.winner.party === "Other" ? "" : `, ${seat.general.winner.party}`}{seat.general.winner.share === null ? "" : `, with ${percent(seat.general.winner.share)}`}.</p>}{seat.general.note && <p className="seat-gap">{seat.general.note}</p>}{seat.general.page && <p className="seat-note">Count from <a href={seat.general.page}>Wikipedia’s state page</a>, until the House Clerk or the state publishes its own.</p>}</> : undefined} />
           <article>
             <h3>President, 2024</h3>
@@ -202,7 +203,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
         <section className="record-section" aria-labelledby="close-title">
           <p className="eyebrow">THE LAST PRIMARY</p>
           <h2 id="close-title">{close.next.name} came within {votesApart(close)}</h2>
-          <div className="district-money close-notes"><p><b>{seat.holder}.</b> {cameIn(close.checked)}</p><RaceNotes one={close} /><p><Link prefetch={false} href="/close-primaries">Other safe seats that were this close</Link></p></div>
+          <div className="district-money close-notes"><p><b>{seat.holder}.</b> {cameIn(close.checked)}</p><RaceNotes one={close} /><p><Link prefetch={false} href="/close-primaries">Safe seats that were this close</Link></p></div>
         </section>
       )}
 

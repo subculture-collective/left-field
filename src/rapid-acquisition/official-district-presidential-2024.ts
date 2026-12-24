@@ -26,7 +26,7 @@ import { readStatewidePresidential2024Pinned } from "./statewide-presidential-20
  * Clerk's statewide Harris and Trump votes within 0.5%, and every district in
  * the current roster must be present or named with a reason.
  */
-export type OfficialDistrictChamber = "lower" | "upper";
+export type OfficialDistrictChamber = "lower" | "upper" | "unicameral";
 export type OfficialDistrictBasis = "official_by_district" | "official_precinct_district_table";
 
 export interface OfficialDistrictPresidentialRow {
@@ -115,6 +115,8 @@ interface ChamberInput {
   readonly sourceIds: readonly string[];
   readonly linesNote: string | null;
   readonly tallies: ReadonlyMap<string, Tally>;
+  /** Seats the whole state elects, whose vote is therefore the state's. */
+  readonly statewide?: readonly string[];
   /** Districts not published, whatever their tally says, and why. */
   readonly excluded?: ReadonlyMap<string, string>;
 }
@@ -603,9 +605,25 @@ function delaware(context: Context): ChamberInput[] {
   return [{ stateCode: "DE", chamber: "upper", basis: "official_precinct_district_table", expectedDistricts: 21, sourceIds: [results, structure, registration], linesNote: null, tallies }];
 }
 
+// ---------------------------------------------------------------- District of Columbia
+
+/** The Board of Elections' certified results name each precinct's ward. The chair and the at-large members are elected by the whole District. */
+function districtOfColumbia(context: Context): ChamberInput[] {
+  const id = "dc-2024-general-certified-results-csv", precincts = new Map<string, Unit & { ward: string }>();
+  for (const row of readRecords(bytesOf(context, id).toString("utf8"))) {
+    if (!row.ContestName!.startsWith("ELECTORS OF PRESIDENT") || NOT_A_VOTE.test(row.Candidate!.trim())) continue;
+    const { votes } = precincts.get(row.PrecinctNumber!) ?? precincts.set(row.PrecinctNumber!, { county: "", precinct: row.PrecinctNumber!, ward: `ward ${row.WardNumber}`, votes: { harris: 0, trump: 0, total: 0 } }).get(row.PrecinctNumber!)!;
+    const cast = count(row.Votes, row.PrecinctNumber!);
+    votes.total += cast;
+    if (row.Candidate!.includes("Harris")) votes.harris += cast; else if (row.Candidate!.includes("Trump")) votes.trump += cast;
+  }
+  const tallies = allocate([...precincts.values()], (unit) => new Map([[precincts.get(unit.precinct)!.ward, 1]]), () => new Map());
+  return [{ stateCode: "DC", chamber: "unicameral", basis: "official_precinct_district_table", expectedDistricts: 10, sourceIds: [id], linesNote: null, tallies, statewide: ["at large", "chairman"] }];
+}
+
 // ---------------------------------------------------------------- shared checks
 
-const STATES: readonly ((context: Context) => ChamberInput[])[] = [virginia, newJersey, california, washington, maryland, pennsylvania, texas, colorado, hawaii, delaware];
+const STATES: readonly ((context: Context) => ChamberInput[])[] = [virginia, newJersey, california, washington, maryland, pennsylvania, texas, colorado, hawaii, delaware, districtOfColumbia];
 
 const percent = (share: number): string => `${(share * 100).toFixed(1)}%`;
 
@@ -629,7 +647,8 @@ export function checkOfficialDistrictPresidential(root = process.cwd(), lock: So
 
     const excluded = new Map(input.excluded ?? []);
     const published: OfficialDistrictPresidentialRow[] = [];
-    for (const [district, tally] of [...input.tallies].sort(([left], [right]) => left.localeCompare(right, "en", { numeric: true }))) {
+    const everyone = (input.statewide ?? []).map((district): [string, Tally] => [district, whole]);
+    for (const [district, tally] of [...input.tallies, ...everyone].sort(([left], [right]) => left.localeCompare(right, "en", { numeric: true }))) {
       const splitShare = tally.total > 0 ? tally.allocated / tally.total : 0;
       if (!excluded.has(district) && splitShare > MAX_SPLIT_SHARE) excluded.set(district, `${percent(splitShare)} of its vote had to be allocated from precincts or lines that are not wholly in it`);
       if (excluded.has(district)) continue;

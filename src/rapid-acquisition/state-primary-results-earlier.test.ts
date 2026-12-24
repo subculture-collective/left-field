@@ -66,6 +66,31 @@ describe("Virginia's 2023 Senate and 2025 House of Delegates primaries", () => {
 describe("earlier state primary results", () => {
   const built = buildEarlierStatePrimaryResults();
 
+  it("covers the states whose last primary for a seat was before 2026", () => {
+    const states = [...new Set(built.contests.map((contest) => contest.stateCode))].sort();
+    expect(states).toEqual(["AK", "AR", "CA", "CO", "DC", "DE", "FL", "HI", "IA", "IL", "KS", "KY", "LA", "MS", "MT", "ND", "NE", "NJ", "NM", "NV", "OK", "OR", "PA", "SC", "TX", "UT", "VA", "WA", "WI"]);
+    expect(built.contests.every((contest) => contest.electionDate >= "2023-06-01" && contest.electionDate < "2026-01-01")).toBe(true);
+    // Every count is of votes for this seat: no line is negative, and named lines never pass the total.
+    for (const contest of built.contests) expect(contest.candidates.reduce((sum, { votes }) => sum + votes, 0), contest.contestId).toBeLessThanOrEqual(contest.totalVotes);
+  });
+
+  it("reads Mississippi's and South Carolina's runoffs beside the first round", () => {
+    const votes = (id: string) => built.contests.find((contest) => contest.contestId === id)?.candidates.map(({ name, votes }) => [name, votes]);
+    expect(votes("ms:primary:2023:state_lower:27:democrat:primary")).toEqual([["Kenji L. Holloway", 1470], ["James Edward Woods Jr.", 1441]]);
+    expect(votes("ms:primary:2023:state_lower:66:democrat:runoff")).toEqual([["Fabian Nelson", 1328], ["Roshunda Harris-Allen", 599]]);
+    // The recount, not the first count of the runoff.
+    expect(votes("sc:primary:2024:state_upper:35:democratic:runoff")).toEqual([["Jeffrey R Graham", 1791], ["Austin B Floyd Jr", 1766]]);
+  });
+
+  it("says who ran as what where every party shared the ballot", () => {
+    const shared = built.contests.filter((contest) => contest.system !== "partisan");
+    expect([...new Set(shared.map((contest) => contest.stateCode))].sort()).toEqual(["AK", "CA", "LA", "NE", "WA"]);
+    // Nebraska's ballot is nonpartisan; the others print a party for each name.
+    for (const contest of shared.filter(({ stateCode }) => ["CA", "LA", "WA"].includes(stateCode))) expect(contest.candidates.filter(({ writeIn }) => !writeIn).every(({ party }) => party !== undefined), contest.contestId).toBe(true);
+    const louisiana = shared.filter(({ stateCode }) => stateCode === "LA");
+    expect([louisiana.filter(({ advance }) => advance === 1).length, louisiana.filter(({ advance }) => advance === 2).length, louisiana.filter(({ unopposedWithoutCount }) => unopposedWithoutCount).length]).toEqual([124, 20, 68]);
+  });
+
   it("accounts for every district and major party", () => {
     const places = (stateCode: string, office: string) => built.contests.filter((contest) => contest.stateCode === stateCode && contest.office === office && !contest.special).length + built.withoutPrimary.filter((row) => row.stateCode === stateCode && row.office === office).length;
     expect([places("NJ", "state_upper"), places("NJ", "state_lower"), places("VA", "state_upper"), places("VA", "state_lower")]).toEqual([80, 80, 80, 200]);
@@ -73,7 +98,7 @@ describe("earlier state primary results", () => {
 
   it("records a nomination made without a primary as one, not as an unopposed primary", () => {
     expect(built.withoutPrimary.find((row) => row.stateCode === "VA" && row.office === "state_upper" && row.district === "34" && row.party === "Democratic")).toMatchObject({ disposition: "nominated_without_primary", cycleYear: 2023, nominees: ["Scott A. Surovell"] });
-    expect(built.contests.some((contest) => contest.unopposedWithoutCount)).toBe(false);
+    expect(built.contests.filter((contest) => contest.unopposedWithoutCount).every((contest) => contest.candidates.length === 1 && contest.totalVotes === 0)).toBe(true);
     expect(built.withoutPrimary.filter((row) => row.disposition === "no_candidate").every((row) => row.nominees.length === 0)).toBe(true);
   });
 

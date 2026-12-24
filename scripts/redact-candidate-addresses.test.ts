@@ -5,7 +5,7 @@ import { unzipSync, zipSync, strFromU8, strToU8 } from "fflate";
 import { describe, expect, it } from "vitest";
 
 import {
-  CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, SOUTH_DAKOTA_LIST,
+  COLORADO_ABSTRACT, CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, SOUTH_DAKOTA_LIST,
   VIRGINIA_FEDERAL_LIST, blankedColumns, decodeText, emailLeaks, listText, phoneLeaks, workbookColumns,
 } from "@/rapid-acquisition/candidate-contacts";
 import { addressLeaks, withoutAddresses } from "@/rapid-acquisition/new-jersey-addresses";
@@ -167,6 +167,14 @@ describe("the filters for the web pages, the book and the lookup file", () => {
     const clean = OKLAHOMA_BOOK.blank(raw);
     expect(clean).toBe("OKLAHOMA CANDIDATE LIST\n12345 ANA EXAMPLE\n12346 BOB SAMPLE\nOffice phone 555-010-0100\n");
     expect(OKLAHOMA_BOOK.leaks(clean)).toEqual([]);
+  });
+
+  it("keeps only the primary's pages of Colorado's abstract, in their places", () => {
+    const heading = "          Primary Election Results - June 25, 2024", table = `${heading}\n    State Senator - District 1\nAdams   12   12\n`;
+    const raw = `Contents\nPrimary Election Results - June 25, 2024 .... 70\n\fANA EXAMPLE  Surveyor  1 Sample Road  (555) 010-0100\n\f${table}\fGeneral Election Results - November 5, 2024\n`;
+    expect(COLORADO_ABSTRACT.leaks(raw)).toEqual([{ line: 1, rule: "page" }, { line: 3, rule: "page" }, { line: 7, rule: "page" }]);
+    expect(COLORADO_ABSTRACT.blank(raw)).toBe(`\f\f${table}\f`);
+    expect(COLORADO_ABSTRACT.leaks(COLORADO_ABSTRACT.blank(raw))).toEqual([]);
   });
 
   it("blanks only the addresses under candidateIds in Connecticut's file", () => {

@@ -17,7 +17,7 @@ export function PrimaryCell({ seat }: { seat: Pick<SeatFacts, "primary" | "prima
   const { primary } = seat;
   if (!primary) return <Gap reason={seat.primaryReason ?? "Left Field has no primary result here."} />;
   const where = `${primary.year}${primary.kind === "all_party_primary" ? ", all parties" : ""}`;
-  if (!primary.contested) return <><span>Unopposed</span><small>{where}</small>{votes(primary)}</>;
+  if (!primary.contested) return <><span>Unopposed{primary.holderReason ? ", not the holder" : ""}</span><small>{where}</small>{votes(primary)}</>;
   if (primary.share === null) return <><Gap reason={primary.holderReason ?? "The holder's share is not on record."}>Holder not on the ballot</Gap><small>{where}</small>{votes(primary)}</>;
   return <><span>{primary.won === false ? "Lost with " : ""}<strong>{percent(primary.share)}</strong></span><small>{where}{primary.places > 1 ? `, ${primary.places} places` : ""}</small>{votes(primary)}</>;
 }

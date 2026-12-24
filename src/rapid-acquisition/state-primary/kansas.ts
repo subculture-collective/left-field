@@ -31,16 +31,16 @@ const fail = (code: string): never => { throw new Error(`KANSAS_PRIMARY_${code}`
 const integer = (value: string): number => { const digits = value.replace(/,/g, ""); return /^\d+$/.test(digits) ? Number(digits) : fail(`INTEGER_INVALID:${value}`); };
 const PARTIES: Readonly<Record<string, string>> = { D: "Democratic", R: "Republican" };
 
-const raceOf = (raw: string): Pick<RawPrimaryContest, "office" | "district" | "special"> | null => {
+const raceOf = (raw: string, special: boolean): Pick<RawPrimaryContest, "office" | "district" | "special"> | null => {
   if (raw === "United States Senate") return { office: "us_senate", district: null };
   if (raw === "Governor / Lt. Governor") return { office: "governor", district: null };
   const match = raw.match(/^(United States House of Representatives|Kansas House of Representatives|Kansas Senate) (\d+)$/);
   if (!match) return null;
-  if (match[1] === "Kansas Senate") return { office: "state_upper", district: match[2]!, special: true };
+  if (match[1] === "Kansas Senate") return { office: "state_upper", district: match[2]!, ...(special ? { special } : {}) };
   return { office: match[1] === "Kansas House of Representatives" ? "state_lower" : "us_house", district: match[2]! };
 };
 
-function parse(bytes: Buffer): RawPrimaryContest[] {
+function parse(bytes: Buffer, special = true): RawPrimaryContest[] {
   type Race = { base: Pick<RawPrimaryContest, "office" | "district" | "special">; parties: Map<string, { name: string; votes: number }[]> };
   const races: Race[] = [];
   let current: Race | null = null;
@@ -49,7 +49,7 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
     if (!/^\s/.test(line)) {
       const label = line.trim();
       if (/^(Race\s+Candidate|Kansas Secretary of State)/.test(label)) continue;
-      const base = raceOf(label);
+      const base = raceOf(label, special);
       current = base ? { base, parties: new Map() } : null;
       if (current) races.push(current);
       continue;
@@ -74,4 +74,23 @@ export const KANSAS_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { "ks-2026-primary-official-vote-totals-pdf": 224 },
   parse: (bytes) => parse(bytes),
+};
+
+/**
+ * The 2024 primary's official vote totals, the same file layout, read for the Senate only: all 40 seats were on
+ * the 2024 ballot, for four-year terms the members still serve. The Secretary of State's site refuses this
+ * project's egress, so the PDF was fetched from the official URL through the crawler's ISP exit and placed by hand.
+ * Read into `state-primary-results-2023-2025-v1`, never into the 2026 package.
+ */
+const SENATE_2024_ID = "ks-2024-primary-official-vote-totals-pdf";
+export const KANSAS_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "KS",
+  authority: "Kansas Secretary of State, primary election official vote totals",
+  system: "partisan",
+  sources: [{
+    id: SENATE_2024_ID, url: "https://sos.ks.gov/elections/24elec/2024-Primary-Official-Vote-Totals.pdf", path: "data/source/rapid/state-primary/ks/2024-primary-official-vote-totals.pdf", cycleYear: 2024, electionDate: "2024-08-06",
+    note: "2024 primary official vote totals; the 40 Senate seats' primaries. sos.ks.gov refuses this egress with HTTP 403; fetched from the official URL through the crawler's ISP exit and placed by hand.", pdfLayoutExtract: true,
+  }],
+  expectedContests: { [SENATE_2024_ID]: 71 },
+  parse: (bytes) => parse(bytes, false).filter((contest) => contest.office === "state_upper"),
 };

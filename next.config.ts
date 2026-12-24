@@ -5,10 +5,10 @@ const csp = ["default-src 'self'", `script-src 'self' 'unsafe-inline'${developme
 // Every response carries these. Analytics load from this origin (/umami-init.js, /_rb/), so 'self' covers them.
 const securityHeaders = [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "X-Frame-Options", value: "DENY" }, { key: "X-Content-Type-Options", value: "nosniff" }, { key: "Permissions-Policy", value: "accelerometer=(), camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()" }, { key: "Content-Security-Policy", value: csp }];
 const noStore = [{ key: "Cache-Control", value: "no-store" }];
-// CI containers have two CPUs and 6 GiB; host CPU detection overcommits workers.
+// CI containers have two CPUs and 6 GiB. The bundler alone takes 5, so they get one page worker, and no build cache, which nothing there reads again.
 const nextConfig: NextConfig = {
   // CI checks types in a step of its own (npm run typecheck); a second check beside the bundler ran those containers out of memory.
-  ...(process.env.CI === "true" ? { experimental: { cpus: 2 }, typescript: { ignoreBuildErrors: true } } : {}),
+  ...(process.env.CI === "true" ? { experimental: { cpus: 1, turbopackFileSystemCacheForBuild: false }, typescript: { ignoreBuildErrors: true } } : {}),
   poweredByHeader: false,
   // The seat records of August 2026 moved into the seat pages in December 2026.
   async redirects() {

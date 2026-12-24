@@ -157,9 +157,9 @@ describe("state-legislative general results", () => {
     expect(value.contests.find((contest) => contest.contestId === "nc:state-leg-general:2024:lower:1")).toMatchObject({ democraticVotes: 17160, republicanVotes: 31950 });
   });
 
-  it("reads Florida contested races only and Maine stacked district blocks", () => {
+  it("reads Florida races, 33 of them left off the ballot, and Maine stacked district blocks", () => {
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [FLORIDA_GENERAL, MAINE_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["FL", 246, 196, 50, [2022, 2024, 2026]], ["ME", 372, 302, 70, [2024, 2026]]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests, state.cycles])).toEqual([["FL", 279, 225, 54, [2022, 2024, 2026]], ["ME", 372, 302, 70, [2024, 2026]]]);
     expect(value.contests.filter((contest) => contest.stateCode === "FL" && contest.cycleYear === 2022).every((contest) => contest.chamber === "upper" && Number(contest.district) % 2 === 0)).toBe(true);
     expect(value.contests.find((contest) => contest.contestId === "me:state-leg-general:2024:upper:2")?.candidates.map((candidate) => [candidate.name, candidate.party, candidate.votes])).toEqual([["Harold L. Stewart III", "Republican", 13695], ["Matthew J. Rush", "Democratic", 6999]]);
   });
@@ -183,9 +183,9 @@ describe("state-legislative general results", () => {
     expect(value.contests.flatMap((contest) => contest.candidates).some((candidate) => ["Overvotes", "Undervotes"].includes(candidate.name))).toBe(false);
   });
 
-  it("reads the seventh batch: Alaska first-choice totals, Arkansas, Hawaii contested races, Vermont multi-member districts", () => {
+  it("reads the seventh batch: Alaska first-choice totals, Arkansas, Hawaii races, 34 of them left off the ballot, Vermont multi-member districts", () => {
     const value = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), [ALASKA_GENERAL, ARKANSAS_GENERAL, HAWAII_GENERAL, VERMONT_GENERAL]);
-    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["AK", 110, 80, 30], ["AR", 236, 200, 36], ["HI", 79, 65, 14], ["VT", 250, 218, 32]]);
+    expect(value.states.map((state) => [state.stateCode, state.contests, state.lowerContests, state.upperContests])).toEqual([["AK", 110, 80, 30], ["AR", 236, 200, 36], ["HI", 113, 86, 27], ["VT", 250, 218, 32]]);
     expect(value.contests.find((contest) => contest.contestId === "ak:state-leg-general:2022:upper:a")?.candidates.map((candidate) => [candidate.name, candidate.votes])).toEqual([["Bert K. Stedman", 8902], ["Mike Sheldon", 3941], ["Write-in", 98]]);
     expect(value.contests.find((contest) => contest.contestId === "hi:state-leg-general:2024:upper:3")?.candidates.map((candidate) => [candidate.name, candidate.party])).toEqual([["Dru Mamo Kanuha", "Democratic"], ["Kurt (Sulli) Sullivan", "Republican"]]);
     expect(value.contests.find((contest) => contest.contestId === "vt:state-leg-general:2024:upper:addison")).toMatchObject({ seats: 2, democraticVotes: 22713, republicanVotes: 19856 });

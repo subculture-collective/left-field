@@ -25,17 +25,12 @@ describe("Task13 E2E harness safety", () => {
     expect(task13PlaywrightArgs.join(" ")).toContain("--reporter=list,./scripts/task13-playwright-reporter.ts");
   });
 
-  it("always uses the local development server and keeps Task12 disabled", () => {
+  it("always starts its own local server on the build and keeps Task12 disabled", () => {
     const fixture = assertTask13Environment(safe);
-    const env = task13BrowserEnvironment({ ...process.env, E2E_LOOKUP_ENABLED: "1", E2E_SERVER_COMMAND: "npm run start" }, fixture, 4321);
+    const env = task13BrowserEnvironment({ ...process.env, E2E_LOOKUP_ENABLED: "1", E2E_SERVER_COMMAND: "npm run start -- --hostname 0.0.0.0" }, fixture, 4321);
     expect(env).toMatchObject({ E2E_PORT: "4321" });
-    expect(env.E2E_SERVER_COMMAND).toBeUndefined();
+    expect(env.E2E_SERVER_COMMAND).toBe("NODE_ENV=production npm run start -- --hostname 127.0.0.1 --port 4321");
     expect(env.E2E_LOOKUP_ENABLED).toBeUndefined();
-  });
-
-  it("does not add a build or production-server command", () => {
-    expect(task13PlaywrightArgs.join(" ")).not.toContain("build");
-    expect(task13PlaywrightArgs.join(" ")).not.toContain("start");
   });
 
   it("rejects skipped results while the list reporter retains visible test output", async () => {

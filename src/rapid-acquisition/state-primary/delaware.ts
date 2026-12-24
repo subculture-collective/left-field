@@ -20,12 +20,21 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * November 3, 2026 general election (status Qualified; last updated October
  * 30, 2026) and reported as an uncounted sole nominee. Withdrawn filers are
  * skipped.
+ *
+ * The 2024 State Senate primary (September 10, 2024) is read from the
+ * Department's reports/PR2024.csv, the same rows and columns as the 2026 file
+ * and byte for byte what the portal serves for "2024 Primary Election". Only
+ * State Senate rows are read: 10 of the 21 seats were on the 2024 ballot,
+ * and one primary, District 18 Republican, was contested.
  */
 const RESULTS_ID = "de-2026-primary-results-csv", LIST_ID = "de-2026-general-filed-candidates-html";
 const SOURCES: readonly StateGeneralSource[] = [
   { id: RESULTS_ID, url: "https://data.delaware.gov/resource/4hbv-7brf.csv?$limit=50000&electionname=2026%20Primary%20Election", path: "data/source/rapid/state-primary/de/2026-primary-results.csv", cycleYear: 2026, electionDate: "2026-09-15", note: "Official results of the September 15, 2026 primary (contested races only), from the state open data portal." },
   { id: LIST_ID, withoutAddresses: DELAWARE_CANDIDATES.blank, url: "https://elections.delaware.gov/candidates/candidatelist/genl_fcddt_2026.html", path: "data/source/rapid/state-primary/de/2026-general-filed-candidates.html", cycleYear: 2026, electionDate: "2026-09-15", note: "Filed candidates for the November 3, 2026 general election (last updated October 30, 2026); names the nominees whose primaries were not held because they were unopposed." },
 ];
+
+const SENATE_2024_ID = "de-2024-primary-results-csv";
+const SENATE_2024: StateGeneralSource = { id: SENATE_2024_ID, url: "https://elections.delaware.gov/reports/PR2024.csv", path: "data/source/rapid/state-primary/de/2024-primary-results.csv", cycleYear: 2024, electionDate: "2024-09-10", note: "Official results of the September 10, 2024 primary (contested races only), every office." };
 
 const PARTIES: Readonly<Record<string, string>> = { "Democratic Party": "Democratic", "Republican Party": "Republican", Democratic: "Democratic", Republican: "Republican" };
 const fail = (code: string): never => { throw new Error(`DELAWARE_PRIMARY_${code}`); };
@@ -38,7 +47,7 @@ const officeOf = (raw: string): Pick<RawPrimaryContest, "office" | "district"> |
   return match ? { office: match[1] === "Senator" ? "state_upper" : "state_lower", district: match[2]! } : null;
 };
 
-function parseResults(bytes: Buffer): RawPrimaryContest[] {
+function parseResults(bytes: Buffer, election = "2026 Primary Election"): RawPrimaryContest[] {
   const table = parseCsv(bytes.toString("utf8"));
   const header = table[0] ?? fail("EMPTY");
   const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
@@ -46,7 +55,7 @@ function parseResults(bytes: Buffer): RawPrimaryContest[] {
   const contests = new Map<string, RawPrimaryContest & { candidates: { name: string; votes: number }[] }>();
   for (const row of table.slice(1)) {
     if (row.length < header.length) continue;
-    if (row[electionCol] !== "2026 Primary Election") fail(`ELECTION:${row[electionCol]}`);
+    if (row[electionCol] !== election) fail(`ELECTION:${row[electionCol]}`);
     const office = officeOf(row[officeCol]!.trim());
     if (!office) continue;
     const rawParty = PARTIES[row[partyCol]!.trim()] ?? fail(`PARTY_UNKNOWN:${row[partyCol]}`);
@@ -85,4 +94,14 @@ export const DELAWARE_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { [RESULTS_ID]: 27, [LIST_ID]: 60 },
   parse: (bytes, source, readSource) => source.id === LIST_ID ? parseCandidateList(bytes, readSource) : parseResults(bytes),
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const DELAWARE_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "DE",
+  authority: "Delaware Department of Elections, official primary results",
+  system: "partisan",
+  sources: [SENATE_2024],
+  expectedContests: { [SENATE_2024_ID]: 1 },
+  parse: (bytes) => parseResults(bytes, "2024 Primary Election").filter((contest) => contest.office === "state_upper"),
 };

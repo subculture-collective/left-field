@@ -1,4 +1,5 @@
 import { cells } from "../state-general/layout-columns";
+import { readWorkbookSheet } from "../intake/workbook";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { PrimaryOffice, RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
 
@@ -105,4 +106,56 @@ export const WISCONSIN_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { "wi-2026-primary-canvass-results-pdf": 238 },
   parse: (bytes) => parse(bytes),
+};
+
+/**
+ * Wisconsin Elections Commission, ward-by-ward report of the August 13, 2024
+ * partisan primary, all contests (certified August 27, 2024): one workbook
+ * sheet per office and party, listed in its "Document map" sheet, with a ward
+ * row per municipality and a closing "Office Totals:" row. Only the 16 State
+ * Senate offices on the 2024 ballot ("STATE SENATOR DISTRICT 4 - Democratic")
+ * are read; each sheet's party codes sit in row 9 and the candidate names in
+ * row 10, with SCATTERING last. A party with no candidate on the ballot has a
+ * sheet with only SCATTERING and is left out. The commission's file marks no
+ * nominee. The special primary for District 4 (July 2024, for a term that ended
+ * in January 2025) is a separate file and is not read.
+ */
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  { id: "wi-2024-primary-ward-by-ward-all-contests-xlsx", url: "https://elections.wi.gov/sites/default/files/documents/Ward%20by%20Ward%20Report_August%202024%20Partisan%20Primary_All%20Contests.xlsx", path: "data/source/rapid/state-primary/wi/2024-partisan-primary-ward-by-ward-all-contests.xlsx", cycleYear: 2024, electionDate: "2024-08-13", note: "WEC Ward by Ward Report, 2024 Partisan Primary, all contests: the 16 State Senate offices of every party, one sheet each." },
+];
+
+const tidy = (value: string): string => value.replace(/\s+/g, " ").trim();
+
+function parse2024(bytes: Buffer): RawPrimaryContest[] {
+  const map = readWorkbookSheet(bytes, "Document map");
+  const contests: RawPrimaryContest[] = [];
+  for (let row = 1; row <= map.maxRow; row++) {
+    const title = tidy(map.at(2, row)), match = title.match(/^STATE SENATOR DISTRICT (\d+) - (.+)$/);
+    if (!match) continue;
+    const sheet = readWorkbookSheet(bytes, `Sheet${row}`);
+    if (tidy(sheet.at(1, 7)) !== title || sheet.at(3, 10) !== "Total Votes Cast" || sheet.at(1, sheet.maxRow) !== "Office Totals:") fail(`SHEET:${row}:${title}`);
+    const candidates: { name: string; votes: number; writeIn?: true }[] = [];
+    for (let column = 4; column <= sheet.maxColumn; column++) {
+      const name = tidy(sheet.at(column, 10));
+      if (name === "") continue;
+      const scattering = name === "SCATTERING";
+      if (!scattering && tidy(sheet.at(column, 9)) === "") fail(`PARTY_CODE_MISSING:${title}:${name}`);
+      candidates.push({ name: scattering ? "Scattering" : name.replace(/\s*\(write-?in\)/i, ""), votes: integer(sheet.at(column, sheet.maxRow)), ...(scattering || /\(write-?in\)/i.test(name) ? { writeIn: true as const } : {}) });
+      if (scattering) break;
+    }
+    if (candidates.reduce((sum, candidate) => sum + candidate.votes, 0) !== integer(sheet.at(3, sheet.maxRow))) fail(`TOTAL_MISMATCH:${title}`);
+    if (!candidates.some((candidate) => !candidate.writeIn)) continue;
+    contests.push({ office: "state_upper", district: match[1]!, rawParty: match[2]!, candidates });
+  }
+  return contests;
+}
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const WISCONSIN_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "WI",
+  authority: "Wisconsin Elections Commission, partisan primary ward-by-ward report",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { "wi-2024-primary-ward-by-ward-all-contests-xlsx": 27 },
+  parse: (bytes) => parse2024(bytes),
 };

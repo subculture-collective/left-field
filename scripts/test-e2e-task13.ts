@@ -1,12 +1,15 @@
 /**
  * Mandatory, local-only browser gate for the nationwide MVP.  This script
  * owns its disposable fixture; generic Playwright commands deliberately do
- * not acquire or mutate databases.
+ * not acquire or mutate databases.  It opens the last `npm run build`: the
+ * development server holds several copies of the seat data and restarts
+ * itself without end in a CI container's 2 GB heap.
  */
 import { createServer } from "node:net";
 import { basename, isAbsolute, relative, resolve, sep } from "node:path";
-import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
+
+import { spawnCommand } from "./test-acceptance";
 
 export type Task13Environment = { databaseUrl: string; mapRoot: string; profilePath: string };
 
@@ -22,7 +25,8 @@ export function task13BrowserEnvironment(env: NodeJS.ProcessEnv, fixture: Task13
     MAP_ARTIFACT_ROOT: fixture.mapRoot,
     E2E_MAP_PROFILE_PATH: fixture.profilePath,
     E2E_PORT: String(port),
-    E2E_SERVER_COMMAND: undefined,
+    WEB_DATABASE_URL: env.WEB_DATABASE_URL ?? fixture.databaseUrl,
+    E2E_SERVER_COMMAND: `NODE_ENV=production npm run start -- --hostname 127.0.0.1 --port ${port}`,
     E2E_BASE_URL: undefined,
     E2E_LOOKUP_ENABLED: undefined,
   };
@@ -63,12 +67,11 @@ export async function availablePort(): Promise<number> {
   });
 }
 
-function run(command: string, args: string[], env: NodeJS.ProcessEnv): void {
-  const result = spawnSync(command, args, { env, stdio: "pipe", encoding: "utf8" });
-  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`;
-  process.stdout.write(output);
-  if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error(`${command} ${args.join(" ")} failed with status ${result.status}`);
+/** Prints as it goes: a run that is cut off still shows which test it was in. */
+async function run(command: string, args: string[], env: NodeJS.ProcessEnv): Promise<void> {
+  const { status, output, error } = await spawnCommand(command, args, env);
+  if (error) throw error;
+  if (status !== 0) throw new Error(`${command} ${args.join(" ")} failed with status ${status}`);
   if (/\b(?:skipped|pending)\b/i.test(output)) throw new Error("Task13 browser gate does not permit skipped tests");
 }
 
@@ -76,9 +79,9 @@ async function main(): Promise<void> {
   const { databaseUrl, mapRoot, profilePath } = assertTask13Environment(process.env);
   const port = await availablePort();
   const env = task13BrowserEnvironment(process.env, { databaseUrl, mapRoot, profilePath }, port);
-  run("npm", ["run", "db:migrate"], env);
-  run("npx", ["tsx", "scripts/seed-task10-map-e2e.ts"], env);
-  run("npx", task13PlaywrightArgs, env);
+  await run("npm", ["run", "db:migrate"], env);
+  await run("npx", ["tsx", "scripts/seed-task10-map-e2e.ts"], env);
+  await run("npx", task13PlaywrightArgs, env);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) void main().catch((error: unknown) => { console.error(error); process.exitCode = 1; });

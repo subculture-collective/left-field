@@ -35,7 +35,7 @@ function Question({ row }: { row: IssueResult }) {
             <p>Won in <strong>{fmtCount(placed.wonBy)}</strong> of {fmtCount(placed.seats)} {placed.chamber === "state_house" ? "lower-house" : "legislative"} seats. Harris carried {fmtCount(placed.harris)}.</p>
             <small>{placed.aheadOfHarris !== null && <>{ahead(placed.aheadOfHarris)} in the middle seat. </>}<Link prefetch={false} href={seatsLink(row)}>See the seats</Link>{placed.republicanHeld > 0 && <>, or <Link prefetch={false} href={seatsLink(row, { party: "R", support: 50 })}>the {fmtCount(placed.republicanHeld)} held by Republicans where it won</Link></>}</small>
           </>
-        ) : <p className="seat-gap">The state’s precincts cannot be placed in its legislative districts. <Link prefetch={false} href={seatsLink(row)}>U.S. House districts</Link></p>}
+        ) : <p className="seat-gap">Too few of the state’s precincts can be placed in its legislative districts. <Link prefetch={false} href={seatsLink(row)}>U.S. House districts</Link></p>}
       </div>
     </li>
   );

@@ -23,6 +23,7 @@ import {
 } from "@/components/presentational";
 import { housePriorityBriefsV11 } from "@/lib/house-priority-index";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
+import listedPrimaries from "@/rapid-acquisition/listed-primaries.json";
 import { loadRapidHousePrimaryCoverage } from "@/ui/rapid-house-primary-coverage";
 import { loadRapidLocalContextCoverage } from "@/ui/rapid-local-context-coverage";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
@@ -597,7 +598,7 @@ export default async function Sources() {
                       <code>{artifact.id}</code> — {artifact.label}; {artifact.byteSize.toLocaleString("en-US")} bytes; SHA-256 <code>{artifact.sha256}</code>.{" "}
                     </span>
                   ))}
-                  Outcomes rest on FEC filings, the retained 2026 primary files, and the current rosters; nothing is inferred from a count that is not certified. <Link href="/outcomes">How the index did</Link>
+                  Outcomes rest on FEC filings, the retained 2026 primary files, and the current rosters; a primary held before 2026 can be on a seat’s page but never settles a 2026 outcome; nothing is inferred from a count that is not certified. <Link href="/outcomes">How the index did</Link>
                 </small>
               </article>
             </div>
@@ -610,8 +611,9 @@ export default async function Sources() {
               <h2>Facts beside the score</h2>
             </div>
             <p>
-              Seat pages, the finder and the planning tools use these. None of
-              them changes a score.{" "}
+              Seat pages, the finder and the planning tools use these. Only one
+              of them can change a score: the vote for president, in a
+              legislative seat where one of the two parties had no candidate.{" "}
               <Link prefetch={false} href="/methodology#district-votes">How votes are placed in districts</Link>
             </p>
           </div>
@@ -619,13 +621,13 @@ export default async function Sources() {
             <SourceInput
               title="President by legislative district"
               coverage={`${(districtVotes.districts - districtVotes.withheld).toLocaleString("en-US")} / ${districtVotes.districts.toLocaleString("en-US")}`}
-              source="Official district counts from ten states; elsewhere precinct returns from the MIT Election Data and Science Lab"
+              source="Official district counts from ten states and the District of Columbia; elsewhere precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections"
               use="The 2024 vote for president in each state-legislative district. A district without a figure shows the reason."
             />
             <SourceInput
               title="Votes by precinct"
               coverage="2024"
-              source="Precinct returns from the MIT Election Data and Science Lab; precinct names from the Minnesota Secretary of State and, for Pennsylvania, OpenElections"
+              source="Precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections; precinct names from the Minnesota Secretary of State and, for Pennsylvania, OpenElections"
               use="Which precincts each district’s votes came from, and how its own candidates did there. A district without a list shows the reason."
             />
             <SourceInput
@@ -735,6 +737,12 @@ export default async function Sources() {
               coverage={`${fmtCount(GENERAL_RESULTS.length)} contests`}
               source="Wikipedia’s election pages, CC BY-SA 4.0; official canvasses from 16 states"
               use="Who won each seat in Congress and each governorship, with every candidate’s votes. The counts were checked against the official files of the 16 states Left Field has them for, and five typing errors were corrected. The House Clerk’s volume will replace them when it is published."
+            />
+            <SourceInput
+              title="New Hampshire’s 2026 legislative primaries"
+              coverage={`${fmtCount(listedPrimaries.primaries.length)} primaries`}
+              source="Wikipedia’s pages on the 2026 elections, CC BY-SA 4.0; New Hampshire Secretary of State, lists of primary winners"
+              use="How each party’s primary went in six of the ten counties and in four state Senate districts, because the state’s site refuses our requests. We kept a primary only where its votes add up and its winners are the ones on the state’s list. The score does not use them."
             />
             <SourceInput
               title="Open seats"

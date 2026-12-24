@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { fecCandidatePage } from "./fec-pages";
 import { committeeMoney, fromPacs, membersMoney, middleOf, moneyForSeat, moneyPeers, MONEY_SOURCES, PAC_KINDS, peersOf, type MoneySource } from "./member-money";
 import { findMoney, moneyCsv, MONEY_SORTS, moneyQuerySearch, parseMoneyQuery } from "./member-money-view";
 import { parseDelimited } from "./polling/csv";
@@ -94,5 +95,10 @@ describe("the list of members", () => {
     const unknown = rows.findIndex(({ raised }) => raised === null), line = lines[unknown]!;
     for (const name of ["raised_dollars", "small_donor_percent", "company_and_trade_pac_dollars", "from_energy_pacs_dollars"]) expect(line[at(name)], name).toBe("");
     expect(lines.flat().filter((cell) => cell.startsWith("'-"))).toEqual([]);
+  });
+  it("links a total to the campaign's page at the FEC, except where it adds up two campaigns", () => {
+    const rows = membersMoney().filter(({ raised }) => raised), without = rows.filter(({ raised }) => raised!.page === null);
+    for (const { raised, seat } of rows) if (raised!.page) expect(raised!.page, seat.id).toBe(fecCandidatePage(raised!.page.split("/")[5]!, raised!.to));
+    expect(without.map(({ seat }) => seat.holder).sort()).toEqual(["David McCormick", "Pete Ricketts", "Russell Fry", "Sherrod Brown"]);
   });
 });

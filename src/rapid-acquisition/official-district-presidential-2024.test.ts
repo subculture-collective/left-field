@@ -93,6 +93,13 @@ describe("2024 presidential vote by state legislative district from official sou
     expect(votes("HI", "upper", "19")).toEqual([7_462, 6_563, 14_226]);
   });
 
+  it("adds up the District of Columbia's precincts by ward, and gives citywide seats the city's vote", () => {
+    expect(chamber("DC", "unicameral")).toMatchObject({ districts: 10, excluded: [], splitShare: 0 });
+    const wards = [1, 2, 3, 4, 5, 6, 7, 8].map((ward) => votes("DC", "unicameral", `ward ${ward}`));
+    expect(wards.reduce((sum, ward) => sum + ward[2]!, 0)).toBe(votes("DC", "unicameral", "at large")[2]);
+    expect(votes("DC", "unicameral", "chairman")).toEqual(votes("DC", "unicameral", "at large"));
+  });
+
   it("joins Delaware's election districts to the Department's district structure", () => {
     expect(chamber("DE", "upper")).toMatchObject({ basis: "official_precinct_district_table", districts: 21, excluded: [], harrisMinusClerk: 0, trumpMinusClerk: 0 });
     // Election districts the structure puts wholly in Senate Districts 4 and 15.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { SPENDING_FLOOR, SPENDING_ORDER, spendingOf } from "./challenger-spending";
+import { parseDelimited } from "./polling/csv";
 import { challengeQuerySearch, challengesCsv, challengesTo, fieldSizes, findChallenges, improved, moneyBands, parseChallengeQuery, primaryChallenges, rematches, spendingGroups, TWO_MEMBER_PRIMARIES, winners } from "./primary-challenges";
 
 const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
@@ -103,8 +104,17 @@ describe("what challengers paid for", () => {
     }
   });
   it("puts what each one paid in the download, and nothing where it is not known", () => {
-    const [head, ...lines] = challengesCsv(primaryChallenges()).trim().split("\r\n").map((line) => line.split(",")), at = head!.indexOf("paid_out_dollars");
-    expect(head!.slice(at)).toEqual(["paid_out_dollars", "paid_out_through", "paid_for_ads", "paid_for_mail", "paid_for_staff", "paid_for_raising_money", "paid_for_office_travel_legal", "paid_for_consultants", "paid_for_canvassing_calls_texts", "paid_for_polls_research", "paid_for_unclear"]);
-    expect(lines.filter((line) => line.at(-10) === "").every((line) => line.slice(-10).every((cell) => cell === ""))).toBe(true);
+    const [head, ...lines] = parseDelimited(challengesCsv(primaryChallenges())), at = head!.indexOf("paid_out_dollars");
+    expect(head!.slice(at, -2)).toEqual(["paid_out_dollars", "paid_out_through", "paid_for_ads", "paid_for_mail", "paid_for_staff", "paid_for_raising_money", "paid_for_office_travel_legal", "paid_for_consultants", "paid_for_canvassing_calls_texts", "paid_for_polls_research", "paid_for_unclear"]);
+    const unknown = lines.filter((line) => line[at] === "");
+    expect(unknown.length).toBeGreaterThan(0); expect(unknown.every((line) => line.slice(at + 2, -2).every((cell) => cell === ""))).toBe(true);
+  });
+  it("links each campaign to its own page at the FEC in the download", () => {
+    const [head, ...lines] = parseDelimited(challengesCsv(primaryChallenges())), link = /^https:\/\/www\.fec\.gov\/data\/candidate\/H\d[A-Z]{2}\d{5}\/\?cycle=20\d\d&election_full=false$/;
+    expect(head!.slice(-2)).toEqual(["challenger_page_at_the_fec", "member_page_at_the_fec"]);
+    expect(lines.every((line) => link.test(line.at(-1)!))).toBe(true);
+    // Somebody who never registered has no page, and no report either.
+    const reported = head!.indexOf("raised_dollars"), without = lines.filter((line) => !link.test(line.at(-2)!));
+    expect(without.length).toBeGreaterThan(0); expect(without.every((line) => line.at(-2) === "" && line[reported] === "")).toBe(true);
   });
 });

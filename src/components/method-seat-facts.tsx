@@ -11,25 +11,27 @@ import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF } from "@/rapid-acquisition/
 import { readStateDistrictPresidential2024, type StateDistrictPresidential2024 } from "@/rapid-acquisition/state-district-presidential-2024";
 
 /** The methods behind the facts and tools that are not part of the score. */
-const load = () => { const lock = readSourceLock(), { summary, houseCheck, officialCheck, methodology } = readStateDistrictPresidential2024(process.cwd(), lock); return { summary, houseCheck, officialCheck, methodology, questions: readDistrictQuestionVotes(process.cwd(), lock).summary }; };
+const load = () => { const lock = readSourceLock(), { rows, summary, houseCheck, officialCheck, methodology } = readStateDistrictPresidential2024(process.cwd(), lock); return { counting: new Set(rows.flatMap((row) => row.quality === "official" && row.stateCode !== "DC" ? [row.stateCode] : [])).size, summary, houseCheck, officialCheck, methodology, questions: readDistrictQuestionVotes(process.cwd(), lock).summary }; };
 let facts: ReturnType<typeof load> | undefined;
 const percent = (share: number): string => `${Math.round(share * 100)}%`;
 const check = ([measured]: StateDistrictPresidential2024["houseCheck"]): string => `${measured!.meanAbsoluteError.toFixed(2)} points on average, and within ${measured!.ninetyFifthPercentile.toFixed(2)} in 95% of them`;
 
 export function MethodSeatFacts() {
-  const { summary, houseCheck, officialCheck, methodology, questions } = (facts ??= load()), party = targetShares().filter((row) => row.advance === 1);
+  const { counting, summary, houseCheck, officialCheck, methodology, questions } = (facts ??= load()), party = targetShares().filter((row) => row.advance === 1);
   return (
     <>
       <section className="record-section" id="district-votes">
-        <div className="section-heading-pair"><div><p className="eyebrow">VOTES IN A DISTRICT</p><h2>How a statewide vote is placed in a legislative district</h2></div><p>No open file gives the 2024 presidential vote for every state-legislative district. Left Field takes a state’s own count where ten states publish one, and works out the rest from precinct returns.</p></div>
+        <div className="section-heading-pair"><div><p className="eyebrow">VOTES IN A DISTRICT</p><h2>How a statewide vote is placed in a legislative district</h2></div><p>No open file gives the 2024 presidential vote for every state-legislative district. Left Field takes the state’s own count where {counting} states and the District of Columbia publish one, and works out the rest from precinct returns.</p></div>
         <div className="method-grid">
           <article><h3>Whole precincts</h3><p>Each precinct’s ballots also show which legislative race its voters were given. If they all had the same race, the precinct’s whole presidential vote goes to that district.</p></article>
           <article><h3>Shared precincts</h3><p>Where a precinct is split between districts, Harris’s votes follow the Democratic votes for the legislature and Trump’s follow the Republican ones. Where a party did not run in every part, votes follow the total.</p></article>
+          <article><h3>Precincts with no race</h3><p>Some seats are not up every two years, and some county files leave a race out. Those precincts take their district from another election held on the same lines, or nearly the same, where the precinct’s name still matches.</p></article>
+          <article><h3>A check against the Census</h3><p>A district’s votes must fit what its counties cast and how many adult citizens live there. A county whose file gives one district’s voters to another is read from another election, or the district gets no figure.</p></article>
         </div>
         <ul>
           <li>{fmtCount(summary.districts)} districts: {fmtCount(summary.official)} from the state’s own count, {fmtCount(summary.measured)} measured, {fmtCount(summary.estimates)} estimates and {fmtCount(summary.withheld)} without a figure.</li>
-          <li>A district is “measured” when at most {percent(methodology.measuredSplitShareAtMost)} of its vote came from shared precincts, and an “estimate” up to {percent(methodology.estimateSplitShareAtMost)}. Above that no figure is published, and the seat’s page says why.</li>
-          <li>The same steps run on U.S. House districts, where the answer is known, miss it by {check(houseCheck)}. Against the ten states’ own counts they miss by {check(officialCheck)}.</li>
+          <li>A district is “measured” when at most {percent(methodology.measuredMixedShareAtMost)} of its vote could be a neighboring district’s, and an “estimate” up to {percent(methodology.estimateMixedShareAtMost)}. A precinct where 96 of 100 voters live in the district counts as 4% uncertain; one shared evenly, as half. Above that no figure is published, and the seat’s page says why.</li>
+          <li>The same steps run on U.S. House districts, where the answer is known, miss it by {check(houseCheck)}. Against the states’ own counts they miss by {check(officialCheck)}.</li>
           <li>These votes are shown on seat pages and in the finder. A state-legislative score uses the seat’s own last general election. It uses these votes instead only where one of the two parties had no candidate.</li>
         </ul>
         <h3>Votes by precinct</h3>
