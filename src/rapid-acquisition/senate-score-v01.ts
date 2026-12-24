@@ -68,6 +68,9 @@ export interface SenateScoreV01Row {
   readonly rowSha256: string;
 }
 
+/** The day the years of service are counted to. */
+export const SENATE_SERVICE_CUTOFF = "2026-08-04";
+
 export interface SenateScoreV01Projection {
   readonly schema: "senate-score-v01-projection-v1";
   readonly version: 1;
@@ -151,7 +154,7 @@ export function buildSenateScoreV01Projection(root = process.cwd(), lock: Source
   const context = readPinnedPackage<StateLegislativePrimaryContext>(lock, STATE_LEGISLATIVE_PRIMARY_CONTEXT.id, "dsa-seats:rapid-state-legislative-primary-context-package:v1", root).value;
   const contestation = new Map(context.stateContext.map((row) => [row.state, row]));
   const alignment = alignmentRows(lock, root);
-  const cutoff = "2026-08-04";
+  const cutoff = SENATE_SERVICE_CUTOFF;
 
   const rows: SenateScoreV01Row[] = [];
   for (const person of congress) {

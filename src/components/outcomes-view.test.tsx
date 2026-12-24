@@ -129,6 +129,12 @@ describe("OutcomeLine", () => {
     expect(screen.getByRole("link", { name: "Wikipedia’s count" }).getAttribute("href")).toMatch(/oldid=\d+$/);
   });
 
+  it("says how a seat came to its new holder once November's count does", () => {
+    render(<OutcomeLine row={rowOf({ outcome: "seat_changed_hands", evidence: "roster_change", holderName: "Jon Husted" })} currentHolderId="B000944" seat={seatFactsFor("seat_senate_oh_3_current")!} />);
+    expect(screen.getByText(/Sherrod Brown won the 2026 general election with 50\.2%\./).textContent).toContain("Jon Husted held the seat before.");
+    expect(screen.queryByText(/not retained/)).toBeNull();
+  });
+
   it("says a seat is not on the ballot, or that nothing is retained yet", () => {
     render(<OutcomeLine row={rowOf({ stage: "not_up_in_2026", nextElectionYear: 2028, outcome: "not_up_in_2026" })} />);
     expect(screen.getByText(/Not on the 2026 ballot/)).toBeTruthy();

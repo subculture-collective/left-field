@@ -244,7 +244,7 @@ function build(): SeatFacts[] {
   const contests = new Map(readStatePrimaryResults2026(root, lock).contests.map((contest) => [contest.contestId, contest]));
   const federalPrimary = (brief: PublicPriorityBrief): Pick<SeatFacts, "primary" | "primaryReason"> => {
     const row = ledger.get(brief.seatCycleId), contest = row?.primary.contestId ? contests.get(row.primary.contestId) : undefined, name = names.get(brief.seatCycleId);
-    if (!contest || !name || row?.holderId !== brief.bioguideId || row.primary.status === "not_applicable") return { primary: null, primaryReason: "No 2026 primary with the present holder on the ballot is retained." };
+    if (!contest || !name || row?.holderId !== brief.bioguideId || row.primary.status === "not_applicable") return { primary: null, primaryReason: "Left Field has no 2026 primary result with the present holder on the ballot." };
     const kind = contest.system === "partisan" ? "party_primary" as const : "all_party_primary" as const;
     if (contest.unopposedWithoutCount) return { primary: { kind, year: 2026, date: contest.electionDate, contested: false, share: null, lead: null, holderVotes: null, totalVotes: null, won: true, places: contest.advance, holderReason: null }, primaryReason: null };
     const lines = contest.candidates.filter((candidate) => !candidate.writeIn).sort((left, right) => right.votes - left.votes), line = uniqueHolderMatch(name, lines);
