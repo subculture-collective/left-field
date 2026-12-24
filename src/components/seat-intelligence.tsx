@@ -136,7 +136,7 @@ export function People({ seat, profile }: { seat: SeatFacts; profile: DistrictPr
   return (
     <>
       <p className="seat-say">{people !== null && <><strong>{fmtCount(people)}</strong> people live here</>}{adults !== null && <>, and <strong>{fmtCount(adults)}</strong> are citizens aged 18 or over</>}.</p>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="The people who live here">
         <table className="seat-people">
           <thead><tr><td /><th scope="col">{state ? "District" : "State"}</th>{state && <th scope="col">{seat.stateCode}</th>}</tr></thead>
           <tbody>

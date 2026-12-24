@@ -14,7 +14,7 @@ function Row({ entry, now }: { entry: FilingEntry; now: Date }) {
   return (
     <tr id={entry.id} className={left !== null && left < 0 ? "date-past" : undefined}>
       <th scope="row">{deadline.date ? fmtDate(deadline.date) : "Not set"}<small>{time(deadline)}{time(deadline) && left !== null ? ", " : ""}{left === null ? "" : left < 0 ? "Closed" : left === 0 ? "Today" : left === 1 ? "Tomorrow" : `${left} days`}</small></th>
-      <td><strong>{entry.stateName}</strong><small>{entry.offices}</small></td>
+      <td><strong><Link prefetch={false} href={`/states/${entry.stateCode}`}>{entry.stateName}</Link></strong><small>{entry.offices}</small></td>
       <td>{primary.date ? fmtDate(primary.date) : "Not set"}{runoff?.date && <small>Runoff {fmtDate(runoff.date)}</small>}</td>
       <td>{deadline.basis === "printed" ? "Published" : deadline.basis === "law" ? "From the law" : "Open"}</td>
       <td>
@@ -50,7 +50,7 @@ export default function Calendar() {
         {years.map((year) => (
           <section key={year} className="calendar-year" aria-labelledby={`year-${year}`}>
             <h2 id={`year-${year}`}>{year} elections</h2>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label={`Filing days for ${year} elections`}>
               <table className="calendar-table">
                 <thead><tr><th scope="col">File by</th><th scope="col">State</th><th scope="col">Primary</th><th scope="col">Date is</th><th scope="col">More</th></tr></thead>
                 <tbody>{entries.filter((entry) => entry.year === year).map((entry) => <Row key={entry.id} entry={entry} now={now} />)}</tbody>

@@ -131,7 +131,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
       <section className="plan-grid" aria-labelledby="plan-grid-title">
         <h2 id="plan-grid-title">If you are wrong about turnout or support</h2>
         <p>These two numbers are the hardest to know and move the plan most. Each box shows the votes to find and the shifts a week.</p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="The plan at other levels of turnout and support">
           <table>
             <thead><tr><th scope="col">Votes cast</th>{BASE_STEPS.map((step, index) => <th key={step} scope="col">Start with {count(grid[1]!.cells[index]!.base)}%</th>)}</tr></thead>
             <tbody>{grid.map(({ turnout, cells }, row) => <tr key={turnout}><th scope="row">{count(turnout)}<small>{row === 0 ? "25% fewer" : row === 2 ? "25% more" : "As planned"}</small></th>{cells.map((cell, index) => <td key={BASE_STEPS[index]} className={row === 1 && index === 1 ? "plan-now" : undefined}><strong>{count(cell.plan.votesToFind)}</strong><small>{count(cell.plan.shiftsPerWeek)} {cell.plan.shiftsPerWeek === 1 ? "shift" : "shifts"} a week</small></td>)}</tr>)}</tbody>

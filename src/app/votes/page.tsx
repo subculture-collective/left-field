@@ -51,7 +51,7 @@ export default async function VotesPage({ searchParams }: { searchParams: Promis
           <h2 id="vt-safe">Safe seats, other side</h2>
           <p>{fmtCount(safe.length)} Democrats hold seats Harris won by {SAFE} points or more and voted against the left more often than the middle Democrat in their chamber. Their voters would keep a Democrat whoever won the primary.</p>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Democrats in safe seats who voted against the left most often">
-            <table className="area-table money-figures">
+            <table className="area-table money-figures vote-safe">
               <thead><tr><th scope="col">Member</th><th scope="col">2024 vote</th><th scope="col">Against the left</th><th scope="col">With most Republicans</th></tr></thead>
               <tbody>{safe.slice(0, 15).map((row) => <tr key={row.id}><th scope="row"><Member row={row} /></th><td>{presidentWords(row.seat.president!)}</td><td className="vote-bar"><CountBar count={row.against} of={row.counted} /></td><td>{row.crossedShare === null ? "—" : wholeShare(row.crossedShare)}</td></tr>)}</tbody>
             </table>
