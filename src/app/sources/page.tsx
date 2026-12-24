@@ -1,6 +1,8 @@
 import { closePrimaries } from "@/lib/close-primaries";
 import { ENDORSED_RACES } from "@/lib/endorsements";
 import { departed, DEPARTURE_YEARS } from "@/lib/house-departures";
+import { fmtDay } from "@/lib/dates";
+import { NEWS_FROM, newsTotals } from "@/lib/member-news";
 import { openPrimaries } from "@/lib/open-primaries";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -691,6 +693,12 @@ export default async function Sources() {
               coverage={`${fmtCount(openPrimaries().length)} primaries`}
               source="Payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
               use="What each campaign had paid out by primary day where no sitting member was running and the winner went to Congress. Only totals are kept, and nobody a campaign paid is named."
+            />
+            <SourceInput
+              title="Democrats in the news"
+              coverage={`${fmtCount(newsTotals().people)} people since ${fmtDay(NEWS_FROM)}`}
+              source="Global Article List, the GDELT Project, free for any use with this citation and a link to gdeltproject.org"
+              use="Which news stories name a Democrat who holds a seat here or won one, read from headlines and one line of summary. We keep the headline, date, paper and link. A program matches the names and sorts the subjects. It does not feed the score."
             />
             <SourceInput
               title="Close primaries in safe seats"

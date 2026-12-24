@@ -6,6 +6,7 @@ import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
 import { cameIn, RaceNotes, votesApart } from "@/components/close-primary";
+import { hasNews, SeatHeadlines } from "@/components/headlines";
 import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/components/legislative-money";
 import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
@@ -266,6 +267,14 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">THE MEMBER’S MONEY</p>
           <h2 id="paid-title">Who pays for {seat.holder}</h2>
           <MemberMoneyDetail row={paid} />
+        </section>
+      )}
+
+      {hasNews(seat) && (
+        <section className="record-section" aria-labelledby="news-title">
+          <p className="eyebrow">IN THE NEWS</p>
+          <h2 id="news-title">What papers wrote</h2>
+          <SeatHeadlines seat={seat} />
         </section>
       )}
 

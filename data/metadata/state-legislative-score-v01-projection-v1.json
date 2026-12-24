@@ -19,7 +19,7 @@
     },
     {
       "id": "state-legislative-general-results-v1",
-      "packageSha256": "9d900fe7ee3cc04cdb2e52dc03176cd6b8160ed739ffb767255410b32dd3d252"
+      "packageSha256": "5713c1b382dda33cc1050c5fdefbd12e8f4a200e966cfeb30271aa2271c5d04e"
     },
     {
       "id": "rapid-state-legislative-primary-context-v1",
@@ -31,7 +31,7 @@
     },
     {
       "id": "state-primary-results-2023-2025-v1",
-      "packageSha256": "d1300dff8b19ac5457c5dc9e66ab9b987e738a0003b6cf7cc02aabf7db85b59b"
+      "packageSha256": "46de29cc0d250a81fd7829b7e6a2af7814b94811a1a4f410cd86bd7d46574d69"
     },
     {
       "id": "state-district-presidential-2024-v1",
@@ -1700,7 +1700,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "ak:state-leg-general:2026:lower:36",
       "baselineCycleYear": 2026,
@@ -1747,7 +1747,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "a451725d41fe726ddf0cbc21b7e90fa54ec818f32f963b16679285b92d556103"
+      "rowSha256": "384438fda35050ef400430af1d6982d65b37b04a079e99d1a71ad0483b8ad9c1"
     },
     {
       "seatId": "seat_state_ak_lower_37_1",
@@ -3187,7 +3187,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "ak:state-leg-general:2024:upper:n",
       "baselineCycleYear": 2024,
@@ -3234,7 +3234,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "e51cef882c37757f44cbcea638ea0f17c1e7c68ab576a961febb1840f761c80e"
+      "rowSha256": "5593310629b95f6c10bf00c9f757e5a382df7a2f77a7c074a15ab376d66cb1a4"
     },
     {
       "seatId": "seat_state_ak_upper_o_1",
@@ -4773,13 +4773,13 @@
       "holderName": "Ally Montgomery",
       "openStatesId": "ocd-person/1e9ae951-d8ff-40ec-9e3a-11cc3004ca5b",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryFeasibility": 32.3,
+      "primaryEvidenceStatus": "matched",
       "primaryEvidenceContestId": "al:primary:2026:state_lower:25:democratic:primary",
       "primaryEvidenceCycleYear": 2026,
       "termYears": 4,
       "caucus": "Democratic",
-      "status": "roster_predates_contest",
+      "status": "scored",
       "holderBaselineParty": "D",
       "partyMismatch": false,
       "baselineContestId": "al:state-leg-general:2026:lower:25",
@@ -4788,20 +4788,45 @@
       "baselineContested": true,
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 6.6,
-      "baselineMargin": null,
-      "baselineMarginSource": null,
+      "baselineMargin": 6.6,
+      "baselineMarginSource": "own_race",
       "stateContestation": null,
       "nextElectionYear": 2030,
-      "route": null,
-      "score": null,
-      "blueBaseline": null,
+      "route": "democratic_incumbent_primary",
+      "score": 12.2,
+      "blueBaseline": 6.4,
       "competitiveness": null,
-      "structuralBaseline": null,
-      "availableWeight": null,
-      "coverageMultiplier": null,
-      "drivers": [],
-      "formula": null,
-      "rowSha256": "d9fbf2ba79f197fdc32129b115a595e5cd3692449ab8a5398bd8bbc231c8d050"
+      "structuralBaseline": 14.2,
+      "availableWeight": 0.65,
+      "coverageMultiplier": 0.86,
+      "drivers": [
+        {
+          "key": "blue_baseline",
+          "label": "Blue baseline",
+          "score": 6.4,
+          "weight": 0.45499999999999996
+        },
+        {
+          "key": "primary_feasibility",
+          "label": "Primary feasibility",
+          "score": 32.3,
+          "weight": 0.195
+        },
+        {
+          "key": "incumbent_alignment_gap",
+          "label": "Incumbent alignment gap",
+          "score": null,
+          "weight": 0.2
+        },
+        {
+          "key": "cash_vulnerability",
+          "label": "Cash vulnerability",
+          "score": null,
+          "weight": 0.15
+        }
+      ],
+      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
+      "rowSha256": "bebe80f9a1470898fc0656a12e5d7079d878080dc63b132fc404b50196cf51c7"
     },
     {
       "seatId": "seat_state_al_lower_26_1",
@@ -19555,7 +19580,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": "REP",
+      "holderBaselineParty": null,
       "partyMismatch": false,
       "baselineContestId": "az:state-leg-general:2026:lower:13",
       "baselineCycleYear": 2026,
@@ -19576,7 +19601,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "21ca6d02ae555c4dac751535495c9babba1b311c7eb81dc7a924592ab7b29bc7"
+      "rowSha256": "ef931a67f43983e81bd3c886cae149a7b7bf1be7623a6a870c5132b316096888"
     },
     {
       "seatId": "seat_state_az_lower_13_2",
@@ -31753,7 +31778,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ca:state-leg-general:2024:upper:39",
       "baselineCycleYear": 2024,
@@ -31799,7 +31824,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "d60fc1c5236c6c433d06e68ed6d551db693c420c8b6b1ad74499a2b06158cb52"
+      "rowSha256": "067e042666ad6f86f8d1c042be56e4696f492b4a81b0642149954b80d0eed3eb"
     },
     {
       "seatId": "seat_state_ca_upper_3_1",
@@ -34426,7 +34451,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "co:state-leg-general:2026:lower:44",
       "baselineCycleYear": 2026,
@@ -34472,7 +34497,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "e2aa81003761acb763510aeeb3783405e6c7cc016a0743df05cd1b46dc62e3c5"
+      "rowSha256": "0cc9ed84d6dbaf255368f721c849e16dc5d0c6492b19d9e773ee8d5d8cd6ed52"
     },
     {
       "seatId": "seat_state_co_lower_45_1",
@@ -45117,7 +45142,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "ct:state-leg-general:2026:lower:67",
       "baselineCycleYear": 2026,
@@ -45163,7 +45188,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "4fd2873005c22aed2c5a6802ade6527e56a43af1cfa4fad51641dcac46167684"
+      "rowSha256": "90660df19350ff6215c6f0dc321ed2437cbe73d4514092e379042b9804a1a9c6"
     },
     {
       "seatId": "seat_state_ct_lower_68_1",
@@ -45444,7 +45469,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "ct:state-leg-general:2026:lower:71",
       "baselineCycleYear": 2026,
@@ -45490,7 +45515,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "5b5b474384942356c94ac912f46b5ec40071972646ef9b298cb7de488ba81568"
+      "rowSha256": "c83ae0a3448dce051ec99644f99107b484628cf798504f7cb323d5d902462a19"
     },
     {
       "seatId": "seat_state_ct_lower_72_1",
@@ -51360,7 +51385,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic Party",
       "partyMismatch": false,
       "baselineContestId": "de:state-leg-general:2026:lower:29",
       "baselineCycleYear": 2026,
@@ -51407,7 +51432,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "6228b61f873ccd0df9446fd594a2828cf5850e9f5276f95578f7ac2fa4a11f88"
+      "rowSha256": "7941b03a716c4f515261635777ebdc2eca021b0b7a12158dd1ee794354aa7db5"
     },
     {
       "seatId": "seat_state_de_lower_2_1",
@@ -53653,7 +53678,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic Party",
       "partyMismatch": false,
       "baselineContestId": "de:state-leg-general:2024:upper:3",
       "baselineCycleYear": 2024,
@@ -53700,7 +53725,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f6e0493f40061cb8a28e13cd2fbb855cdcd3f80933e71122d5fe2cab320d8d9e"
+      "rowSha256": "caed483e313d5b45d3727be90ee7c2fa2e1bc544ff85bbd21a63725adcc83027"
     },
     {
       "seatId": "seat_state_de_upper_4_1",
@@ -66338,7 +66363,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "no_republican_in_baseline",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Dem",
       "partyMismatch": false,
       "baselineContestId": "ga:state-leg-general:2026:lower:143",
       "baselineCycleYear": 2026,
@@ -66359,7 +66384,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "15d63ef69d3052ab4df36c0439e5f0a88ece932406d08e22c1dfdc6321ea7205"
+      "rowSha256": "80b0066997fb1451a6a6399143dd2ef56699feefba86742c97803c93e048b2a0"
     },
     {
       "seatId": "seat_state_ga_lower_144_1",
@@ -82944,7 +82969,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "ia:state-leg-general:2026:lower:2",
       "baselineCycleYear": 2026,
@@ -82990,7 +83015,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "f0b76f59ce1367e3b6b3dada5a1a9f4fa930d5d7c951d46c6abd9f3371d7909b"
+      "rowSha256": "ddf6a1135d71de398d2bfb5fd530686af1c9df50b0155766387f33e012fc5c91"
     },
     {
       "seatId": "seat_state_ia_lower_30_1",
@@ -91112,7 +91137,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "id:state-leg-general:2026:lower:16b",
       "baselineCycleYear": 2026,
@@ -91158,7 +91183,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "16ad5646ecf62c50c85d7ac43988a753d801a4192f790e46bfba67cd16f33b09"
+      "rowSha256": "fcbfe750e0dd25ec1c2d64929d94352ecdd88117a3d08d4a30c3493c431ca6fa"
     },
     {
       "seatId": "seat_state_id_lower_17a_1",
@@ -101595,7 +101620,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "il:state-leg-general:2026:lower:5",
       "baselineCycleYear": 2026,
@@ -101642,7 +101667,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "9e736d7a1b5da75b3a9d8f87d99fd50087c48250a7bc83a1aeb5f75e48259c7c"
+      "rowSha256": "69eed9c1454e20a2dcc6ed5b4f0530a2d1d4bb7a99c853d6812e6665c261c916"
     },
     {
       "seatId": "seat_state_il_lower_60_1",
@@ -103506,7 +103531,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "il:state-leg-general:2026:lower:87",
       "baselineCycleYear": 2026,
@@ -103553,7 +103578,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "3428eef7597dab85b275b4a3be3f1f4bfe6647ff6ca931223bf105d354d80db7"
+      "rowSha256": "952bbfbb8e57a014bbc96c6b06dc617ba2047c0249457746acfeb8563ef88e20"
     },
     {
       "seatId": "seat_state_il_lower_88_1",
@@ -107907,7 +107932,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "il:state-leg-general:2024:upper:7",
       "baselineCycleYear": 2024,
@@ -107954,7 +107979,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "e28c12e013c8dcfdbab380c6ae65fc8874677bbb39bd28073564c67b8c590567"
+      "rowSha256": "11ba8a658d1f95de8925b647ed5dadb083bcf970fafcf1339b7ce134d528d1e0"
     },
     {
       "seatId": "seat_state_il_upper_8_1",
@@ -114721,7 +114746,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "in:state-leg-general:2024:upper:13",
       "baselineCycleYear": 2024,
@@ -114768,7 +114793,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "40c260d9a15534c6926ddc1f74f0c25b3e1c771056ec583d3ef1aab2060dae95"
+      "rowSha256": "f5670d8a527fe6c21f45d1cc6ab625a2f48e33a3b0ff78c37c752c2068ae98a8"
     },
     {
       "seatId": "seat_state_in_upper_14_1",
@@ -116288,7 +116313,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "in:state-leg-general:2024:upper:35",
       "baselineCycleYear": 2024,
@@ -116334,7 +116359,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "0cc4ca50566cfd7c4438a80e10ec9e196f40ff48e1fedbafc562052a39c7063e"
+      "rowSha256": "bb1a8aeb5c848058a3c89dd5f07a3a7bf23d1db8f65c5c27d956a20a00b75f7d"
     },
     {
       "seatId": "seat_state_in_upper_36_1",
@@ -126856,7 +126881,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "ks:state-leg-general:2024:upper:39",
       "baselineCycleYear": 2024,
@@ -126902,7 +126927,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "f15368657429411e7f5cff6126d708f1895857bc73b0b4abc2f50b8d9ac2a960"
+      "rowSha256": "a42b7992434145c352a466c2d05c32c3195e92ae592b5163c1d96ea7481aba95"
     },
     {
       "seatId": "seat_state_ks_upper_3_1",
@@ -142040,7 +142065,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ma:state-leg-general:2026:lower:10th-suffolk",
       "baselineCycleYear": 2026,
@@ -142087,7 +142112,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "4fab099f295003541278c53d8b18cdb93b9869755a482b1889f89fb56e2426b8"
+      "rowSha256": "c4af63e642013422a2ff03155cc7ca1f8c7f0d17767454303f28529be6a7e233"
     },
     {
       "seatId": "seat_state_ma_lower_10th-worcester_1",
@@ -143226,7 +143251,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ma:state-leg-general:2026:lower:13th-bristol",
       "baselineCycleYear": 2026,
@@ -143273,7 +143298,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f81926504a99dffb78153b0963f3e14642d55b8b0011230f5561b5ed9a868ebc"
+      "rowSha256": "277b69f67edcf571b386753f00554c8308667ad5395f3647e72e8f726258c724"
     },
     {
       "seatId": "seat_state_ma_lower_13th-essex_1",
@@ -148986,7 +149011,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ma:state-leg-general:2026:lower:5th-essex",
       "baselineCycleYear": 2026,
@@ -149032,7 +149057,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "a1488ce502baedb17fd0cd12d18ea291b3bc03e61308357927233fd4515aa911"
+      "rowSha256": "e48705fc2d4f3cd4a1c9ddd6e98e7992774e3d6a8f531c54a51a11c17f9276ad"
     },
     {
       "seatId": "seat_state_ma_lower_5th-hampden_1",
@@ -152932,7 +152957,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ma:state-leg-general:2026:upper:norfolk-plymouth-and-bristol",
       "baselineCycleYear": 2026,
@@ -152979,7 +153004,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "3a294803ce3e89f0ba6f980f361748d14eaec4e03631981fc6836bd9d5f4d72b"
+      "rowSha256": "6e70d77225f9b34c5901e316e29a540f6df71d4da1dc4aa2e85ed26e324fbf8c"
     },
     {
       "seatId": "seat_state_ma_upper_norfolk-worcester-and-middlesex_1",
@@ -152998,7 +153023,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ma:state-leg-general:2026:upper:norfolk-worcester-and-middlesex",
       "baselineCycleYear": 2026,
@@ -153045,7 +153070,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ebdd234d672fb16030d4891e462f4a98ddb30f7a228543607a7f677fb067efc6"
+      "rowSha256": "1bdd12fe16b649abad737a3b76b18b2af921ebd2ccdd8c40a6a0ae6c8a60c97f"
     },
     {
       "seatId": "seat_state_ma_upper_plymouth-and-barnstable_1",
@@ -169011,7 +169036,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:126",
       "baselineCycleYear": 2026,
@@ -169057,7 +169082,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "d62fb3bb9eb5ba3bea063b840f4fad4a4c78419f93606d7f3ae95ab41ef1cd51"
+      "rowSha256": "177f5be40fd4f63882e3671a2308716acd8ac520c60a1c874a644a1b49a53177"
     },
     {
       "seatId": "seat_state_me_lower_127_1",
@@ -169302,7 +169327,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:131",
       "baselineCycleYear": 2026,
@@ -169349,7 +169374,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "5e9792e7ace4804bebb2ac87ff0868dc75cf27f44b6bd2f1dd441248922fa77a"
+      "rowSha256": "3a21f41108b1b3f0e341205be8ab08a150f28b64525dbdc4772fed2146872f12"
     },
     {
       "seatId": "seat_state_me_lower_132_1",
@@ -170244,7 +170269,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:146",
       "baselineCycleYear": 2026,
@@ -170290,7 +170315,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "e7c83b339f2e5704e7ecf00bb206dc58a6e0b74fde72be918d1ee4a5ea35557c"
+      "rowSha256": "6221d7ccd430141b998f9d1b559f6cdf03c823aafcf9c9e09f0d14ead70b1f2b"
     },
     {
       "seatId": "seat_state_me_lower_147_1",
@@ -170936,7 +170961,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:19",
       "baselineCycleYear": 2026,
@@ -170982,7 +171007,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "b2bfcceb6c9b7e0f3c141ce1e9f41bcdf2f450472cdf4edcfc9837f53a8cccc3"
+      "rowSha256": "56c6cbbfee3882ceae080d61a77895ce5f6e6b5c212b93b066f4d50e99de8c1e"
     },
     {
       "seatId": "seat_state_me_lower_1_1",
@@ -171236,7 +171261,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:23",
       "baselineCycleYear": 2026,
@@ -171282,7 +171307,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "3b690e7958d5c7664f2ab4331e4597c876f9c678b2cef9a11f0a8ab1ab012b2c"
+      "rowSha256": "1edcfb38a4916a608c7e0ab928dcb907be7ac039540671b3bb091fbbd0785530"
     },
     {
       "seatId": "seat_state_me_lower_24_1",
@@ -172448,7 +172473,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:40",
       "baselineCycleYear": 2026,
@@ -172494,7 +172519,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "6fa573fdb695aa1fd057a1d8eaf9b43a1b46b1b3aa52c7fb070e4c8acb948087"
+      "rowSha256": "74f557ca701a6338b2fee635fd256aa71df852e8110501be9433276f4e163cf0"
     },
     {
       "seatId": "seat_state_me_lower_41_1",
@@ -173433,13 +173458,13 @@
       "holderName": "Mo AuCoin",
       "openStatesId": "ocd-person/967dd3b5-7b26-46f5-b0e6-376d5117156a",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryFeasibility": 21.8,
+      "primaryEvidenceStatus": "matched",
       "primaryEvidenceContestId": "me:primary:2026:state_lower:55:democratic:primary",
       "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
-      "status": "roster_predates_contest",
+      "status": "scored",
       "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:55",
@@ -173448,20 +173473,45 @@
       "baselineContested": true,
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 6.4,
-      "baselineMargin": null,
-      "baselineMarginSource": null,
+      "baselineMargin": 6.4,
+      "baselineMarginSource": "own_race",
       "stateContestation": null,
       "nextElectionYear": 2028,
-      "route": null,
-      "score": null,
-      "blueBaseline": null,
+      "route": "democratic_incumbent_primary",
+      "score": 9,
+      "blueBaseline": 5.6,
       "competitiveness": null,
-      "structuralBaseline": null,
-      "availableWeight": null,
-      "coverageMultiplier": null,
-      "drivers": [],
-      "formula": null,
-      "rowSha256": "d5706a72b4c6fdb407f145863c8466115ada00145a873af67c48beffa95aa0c1"
+      "structuralBaseline": 10.5,
+      "availableWeight": 0.65,
+      "coverageMultiplier": 0.86,
+      "drivers": [
+        {
+          "key": "blue_baseline",
+          "label": "Blue baseline",
+          "score": 5.6,
+          "weight": 0.45499999999999996
+        },
+        {
+          "key": "primary_feasibility",
+          "label": "Primary feasibility",
+          "score": 21.8,
+          "weight": 0.195
+        },
+        {
+          "key": "incumbent_alignment_gap",
+          "label": "Incumbent alignment gap",
+          "score": null,
+          "weight": 0.2
+        },
+        {
+          "key": "cash_vulnerability",
+          "label": "Cash vulnerability",
+          "score": null,
+          "weight": 0.15
+        }
+      ],
+      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
+      "rowSha256": "12ae6548b3ef55b0e151457fb773439dde03884d44ca3ba1fce14c37fb5f5db5"
     },
     {
       "seatId": "seat_state_me_lower_56_1",
@@ -173780,7 +173830,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:60",
       "baselineCycleYear": 2026,
@@ -173826,7 +173876,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "38f6bfbbe2ebf4570914f0fbb95fb2c5876cf8dba29b54e0fb99848f69437c64"
+      "rowSha256": "da4c3d8c03299daed4ea10aa1713aa9be15b0257b9733b16b3afc30321603fd0"
     },
     {
       "seatId": "seat_state_me_lower_61_1",
@@ -175212,7 +175262,7 @@
       "primaryEvidenceCycleYear": null,
       "termYears": 2,
       "caucus": "Republican",
-      "status": "roster_predates_contest",
+      "status": "scored",
       "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:lower:80",
@@ -175221,20 +175271,46 @@
       "baselineContested": true,
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": -62.6,
-      "baselineMargin": null,
-      "baselineMarginSource": null,
+      "baselineMargin": -25.3,
+      "baselineMarginSource": "presidential_2024",
+      "baselinePresidentialQuality": "measured",
       "stateContestation": null,
       "nextElectionYear": 2028,
-      "route": null,
-      "score": null,
+      "route": "republican_fringe_general",
+      "score": 0,
       "blueBaseline": null,
-      "competitiveness": null,
+      "competitiveness": 0,
       "structuralBaseline": null,
-      "availableWeight": null,
-      "coverageMultiplier": null,
-      "drivers": [],
-      "formula": null,
-      "rowSha256": "be74b209f34814bef3e150107654d2714cf8e788aef18c811e9a39cb09b252a5"
+      "availableWeight": 0.45,
+      "coverageMultiplier": 0.78,
+      "drivers": [
+        {
+          "key": "general_election_competitiveness",
+          "label": "General-election competitiveness",
+          "score": 0,
+          "weight": 0.45
+        },
+        {
+          "key": "cash_vulnerability",
+          "label": "Cash vulnerability",
+          "score": null,
+          "weight": 0.2
+        },
+        {
+          "key": "local_context",
+          "label": "Local context",
+          "score": null,
+          "weight": 0.15
+        },
+        {
+          "key": "state_primary_contestation",
+          "label": "State Democratic primary contestation",
+          "score": null,
+          "weight": 0.2
+        }
+      ],
+      "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
+      "rowSha256": "7c468fbb63c1dd7a976649971b3470c430877804cbf809323f916ea4e47d4c8c"
     },
     {
       "seatId": "seat_state_me_lower_81_1",
@@ -177253,7 +177329,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:upper:18",
       "baselineCycleYear": 2026,
@@ -177299,7 +177375,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "9b409901ab8c25ef9e8f8b40f2dd9b925930a7512b2ba1fe01ccf25b953f0bcf"
+      "rowSha256": "d05aba0db21cc3bb1e4a24447e90ff5cddc55823a9b4355521bde31350fbb9b0"
     },
     {
       "seatId": "seat_state_me_upper_19_1",
@@ -178051,7 +178127,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:upper:2",
       "baselineCycleYear": 2026,
@@ -178097,7 +178173,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "d71024986c2cc8c1e9532390657c546a46973b1a86edfffe87d84a85e6627e8d"
+      "rowSha256": "d4e4745d51e01b125338f98ab3ab26920c9924be3541e7335e450d254aea343e"
     },
     {
       "seatId": "seat_state_me_upper_30_1",
@@ -178109,13 +178185,13 @@
       "holderName": "Sophie Warren",
       "openStatesId": "ocd-person/140459ab-ba63-410a-819c-aec28c2f2f66",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryFeasibility": 49.8,
+      "primaryEvidenceStatus": "matched",
       "primaryEvidenceContestId": "me:primary:2026:state_upper:30:democratic:primary",
       "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
-      "status": "roster_predates_contest",
+      "status": "scored",
       "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:upper:30",
@@ -178124,20 +178200,45 @@
       "baselineContested": true,
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 28.3,
-      "baselineMargin": null,
-      "baselineMarginSource": null,
+      "baselineMargin": 28.3,
+      "baselineMarginSource": "own_race",
       "stateContestation": null,
       "nextElectionYear": 2028,
-      "route": null,
-      "score": null,
-      "blueBaseline": null,
+      "route": "democratic_incumbent_primary",
+      "score": 67.1,
+      "blueBaseline": 90.1,
       "competitiveness": null,
-      "structuralBaseline": null,
-      "availableWeight": null,
-      "coverageMultiplier": null,
-      "drivers": [],
-      "formula": null,
-      "rowSha256": "50af67457adaa967a34c8b5cc6255f0b5acfac6642669d01030559bd3bedd6a2"
+      "structuralBaseline": 78,
+      "availableWeight": 0.65,
+      "coverageMultiplier": 0.86,
+      "drivers": [
+        {
+          "key": "blue_baseline",
+          "label": "Blue baseline",
+          "score": 90.1,
+          "weight": 0.45499999999999996
+        },
+        {
+          "key": "primary_feasibility",
+          "label": "Primary feasibility",
+          "score": 49.8,
+          "weight": 0.195
+        },
+        {
+          "key": "incumbent_alignment_gap",
+          "label": "Incumbent alignment gap",
+          "score": null,
+          "weight": 0.2
+        },
+        {
+          "key": "cash_vulnerability",
+          "label": "Cash vulnerability",
+          "score": null,
+          "weight": 0.15
+        }
+      ],
+      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
+      "rowSha256": "96f4db26a2e855bcf8817712f9daabc1b135145deef5a484d1593ab961bef784"
     },
     {
       "seatId": "seat_state_me_upper_31_1",
@@ -178612,7 +178713,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "me:state-leg-general:2026:upper:5",
       "baselineCycleYear": 2026,
@@ -178658,7 +178759,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "1599c9d82637bee95dcee7cdc0dfd7cbbcead55bcf4784865d3261a0ea75d272"
+      "rowSha256": "beb5b1f1b70d3704bbab53857e679e91348e0005c789472688e4e6295baed458"
     },
     {
       "seatId": "seat_state_me_upper_6_1",
@@ -179174,7 +179275,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:104",
       "baselineCycleYear": 2026,
@@ -179220,7 +179321,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "6b9424a51335193e7b69cb600c8680002fe38f6a98a43dbfb74f2a998ef8ef19"
+      "rowSha256": "cdeb89fed16e94ae462bc9f585fb6bc5094f8e5de7f0d410460df4b0385edf64"
     },
     {
       "seatId": "seat_state_mi_lower_105_1",
@@ -179579,7 +179680,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:110",
       "baselineCycleYear": 2026,
@@ -179625,7 +179726,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "98986591823ae99f5b673aedb0e1bc99335972793d174b3fd626fd7ad62bf353"
+      "rowSha256": "db0525d2b3a10d7ab7cd7c3d0797b5b78ec6c3b09f42f92cee7d87a48bcb9a9c"
     },
     {
       "seatId": "seat_state_mi_lower_11_1",
@@ -180729,7 +180830,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:29",
       "baselineCycleYear": 2026,
@@ -180775,7 +180876,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "f40a29b7084a0133e69d0d67686ccd79195274487687c29b6459ab798cf68845"
+      "rowSha256": "2d09e28aa225c6884601a78d6a80e7027febe0f3548c201d55c157059dfc6efb"
     },
     {
       "seatId": "seat_state_mi_lower_2_1",
@@ -180834,7 +180935,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:30",
       "baselineCycleYear": 2026,
@@ -180880,7 +180981,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "ecdc3ce1ba2ddb76319c62f23ae9474f824963c578c7c2ccdd7e721f287f32f0"
+      "rowSha256": "281d1a2159acd3bd588b2c9422f3568b072d95db66cbac7db3cad388b4c7d9cb"
     },
     {
       "seatId": "seat_state_mi_lower_31_1",
@@ -182544,7 +182645,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:57",
       "baselineCycleYear": 2026,
@@ -182565,7 +182666,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "553e3ddbacf9025f97fdad92919b6b25a1855f7615f5bd06f4e2a870959651a4"
+      "rowSha256": "bcfec301e7f672a8d0d70a8cf59f5fdb87aadf7f8d51d120f1166377adcca9f7"
     },
     {
       "seatId": "seat_state_mi_lower_58_1",
@@ -182704,7 +182805,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:60",
       "baselineCycleYear": 2026,
@@ -182750,7 +182851,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "92e5f3dc10e2317db15554ede1ff61a6f93f2939e704ba2037336e718720e1a4"
+      "rowSha256": "d946b3756f80a77edc94af6014bed190ccab60846aa3a311281ee3269b46c18e"
     },
     {
       "seatId": "seat_state_mi_lower_61_1",
@@ -182939,7 +183040,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:64",
       "baselineCycleYear": 2026,
@@ -182985,7 +183086,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "3e1670c1f79012059900fbdf7051f3a61d0fc74795f13ea0ae8e3dbe5f8f7315"
+      "rowSha256": "ffe5be8e0aefa3534d89ffcb0e50395502d4e0241b7cbeca2662fabbfd136d92"
     },
     {
       "seatId": "seat_state_mi_lower_65_1",
@@ -183239,7 +183340,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEMOCRATIC",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:69",
       "baselineCycleYear": 2026,
@@ -183285,7 +183386,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "72dfddb6c6d5b3567b27d29320e7b5082d7a873cedd8f1ab2720583cd53a846c"
+      "rowSha256": "9785d75a2d8474e666254b68679e6018a0599312305e167e85802e3ddc4f5d5e"
     },
     {
       "seatId": "seat_state_mi_lower_6_1",
@@ -184284,7 +184385,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:85",
       "baselineCycleYear": 2026,
@@ -184330,7 +184431,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "a1aa1bd959bd94046277bfd2237300881676f35a67926d1ade2564584c126e4f"
+      "rowSha256": "4206addd7194dd9784a2bcc823e323768b3bce0e5ee61f209bdccac7ab3dfae4"
     },
     {
       "seatId": "seat_state_mi_lower_86_1",
@@ -184964,7 +185065,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:96",
       "baselineCycleYear": 2026,
@@ -185010,7 +185111,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "2a6ae761184c4e1fb047a2e4cfc0e61a3718038f5d821e2d2d32b4373c398c8a"
+      "rowSha256": "23568756d26056e8305036a7b60d1586ba874c6792255856a63f213b793fd816"
     },
     {
       "seatId": "seat_state_mi_lower_97_1",
@@ -185069,7 +185170,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:lower:98",
       "baselineCycleYear": 2026,
@@ -185115,7 +185216,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "882dcf17f861097835108e9283cb1f9e9540b7d4e01e3c330ef4f0ad7cbfdcf4"
+      "rowSha256": "96a115853ca276fa16a220058448beddbc0ca596d776c9f1ebe55c7023106185"
     },
     {
       "seatId": "seat_state_mi_lower_99_1",
@@ -185554,7 +185655,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REPUBLICAN",
       "partyMismatch": false,
       "baselineContestId": "mi:state-leg-general:2026:upper:16",
       "baselineCycleYear": 2026,
@@ -185600,7 +185701,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "75e59f196b9a3b8a2a3aa00215288e1145479de5d08979c6f95b864ff377fad1"
+      "rowSha256": "7c88cb23adf5442f1f92fe19f849a06f86261544187111455b428b462e0e312f"
     },
     {
       "seatId": "seat_state_mi_upper_17_1",
@@ -188980,7 +189081,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "mn:state-leg-general:2026:lower:26a",
       "baselineCycleYear": 2026,
@@ -189001,7 +189102,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "81baea02d5a66ee6d703ae12f645748dae2c0c9d40aca9f421bc292899e3d9d4"
+      "rowSha256": "8d38ab83b0a717651278d19933189bfb8d7cfb990d4bcb18aa70a00246b00b9a"
     },
     {
       "seatId": "seat_state_mn_lower_26b_1",
@@ -221464,7 +221565,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "roster_predates_contest",
-      "holderBaselineParty": "Democratic",
+      "holderBaselineParty": null,
       "partyMismatch": false,
       "baselineContestId": "mt:state-leg-general:2026:lower:83",
       "baselineCycleYear": 2026,
@@ -221485,7 +221586,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "8de8fd3f2e03083d873c1ac49b62ddf78f039de9cc261dac88d0d08320b6d479"
+      "rowSha256": "40f9874568c411d6522fb59377831fc4dad427ca69bed8ab71e38f3507796641"
     },
     {
       "seatId": "seat_state_mt_lower_84_1",
@@ -231855,7 +231956,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "nc:state-leg-general:2026:lower:98",
       "baselineCycleYear": 2026,
@@ -231901,7 +232002,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "dec368f349cd3832a9b3e3db134c6ee41418da91b787269eecd5294071698a1c"
+      "rowSha256": "ad2ff595110168ef5f597b821b1d75405e5dfbf36f9572f971d8d17bc390d6e3"
     },
     {
       "seatId": "seat_state_nc_lower_99_1",
@@ -243778,7 +243879,7 @@
       "termYears": 4,
       "caucus": null,
       "status": "no_major_party_in_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Nonpartisan",
       "partyMismatch": false,
       "baselineContestId": "ne:state-leg-general:2024:unicameral:15",
       "baselineCycleYear": 2024,
@@ -243799,7 +243900,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "116eadebc68b8a30eab1f1e33c164593268c4d5327b588a0da99ed707cd473e5"
+      "rowSha256": "9e5c3655ee1f914e12a2577cb189047ad5f576dfbc671d1daf6ed08714bd2bb2"
     },
     {
       "seatId": "seat_state_ne_unicameral_16_1",
@@ -243978,7 +244079,7 @@
       "termYears": 4,
       "caucus": null,
       "status": "no_major_party_in_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Nonpartisan",
       "partyMismatch": false,
       "baselineContestId": "ne:state-leg-general:2024:unicameral:1",
       "baselineCycleYear": 2024,
@@ -243999,7 +244100,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "3f815d0fa181ba641d3a4cb9e9dafa070871eb0fa6324338be0d184abcd0a073"
+      "rowSha256": "227eb3abf863369a88af4c40f434d263d0b8b7fd791780f288f599d6dc237135"
     },
     {
       "seatId": "seat_state_ne_unicameral_20_1",
@@ -251123,7 +251224,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "nh:state-leg-general:2026:lower:hillsborough-13",
       "baselineCycleYear": 2026,
@@ -251144,7 +251245,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "00c9c4790d681121fcab92e043b7a0c2577a14246e1a313d973517b9a10500e1"
+      "rowSha256": "5150e79bfd7edaa570969b504b48dd1a9ec260afeac9b6405a1e22ded87a1980"
     },
     {
       "seatId": "seat_state_nh_lower_hillsborough-14_1",
@@ -251718,7 +251819,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": "R",
+      "holderBaselineParty": null,
       "partyMismatch": false,
       "baselineContestId": "nh:state-leg-general:2026:lower:hillsborough-1",
       "baselineCycleYear": 2026,
@@ -251739,7 +251840,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "107ca3fc6bd71f643b382a769c760c32ae92c5b80bb26acb8c23785c5c831fc6"
+      "rowSha256": "2fd92e485275ff885092777ad8668e70e5084b2b373f90317bc860de7da5f326"
     },
     {
       "seatId": "seat_state_nh_lower_hillsborough-1_2",
@@ -260539,7 +260640,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "nh:state-leg-general:2026:lower:rockingham-20",
       "baselineCycleYear": 2026,
@@ -260585,7 +260686,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "fb9cee94356dc858e7683adc95ef7f938aae2fec87d1719c5d5b044f7a3f40bd"
+      "rowSha256": "7935b73ba677d9d75e7f99cb542a2c85586bb93f190682e7279804516c2765c9"
     },
     {
       "seatId": "seat_state_nh_lower_rockingham-20_2",
@@ -265485,7 +265586,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "nh:state-leg-general:2026:lower:sullivan-3",
       "baselineCycleYear": 2026,
@@ -265531,7 +265632,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "5f62e52b61a4c654185e902a6cbb6b6fa4c14657967fc85c863bdfec619121ad"
+      "rowSha256": "017a24c02a141b0a18e6c4a8bf9c4f2a525d796c761460938aff94e068ae3c39"
     },
     {
       "seatId": "seat_state_nh_lower_sullivan-4_1",
@@ -272047,7 +272148,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "nj:state-leg-general:2025:lower:39",
       "baselineCycleYear": 2025,
@@ -272093,7 +272194,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "ad2ebd55ccbbcf1888ed60be0477e8ab0c61bf72bc768c04553175a2b42db04e"
+      "rowSha256": "b1edf918e2a4bae29d44d55cd3447a399a2e7666102be783ea5cfeff0b014db6"
     },
     {
       "seatId": "seat_state_nj_lower_39_2",
@@ -272648,7 +272749,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "nj:state-leg-general:2025:lower:5",
       "baselineCycleYear": 2025,
@@ -272694,7 +272795,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "c1b7f6f26b9c5a9b92d2e9ef0c1f6a49af490f222f6823fd8f4e3e83b22793fb"
+      "rowSha256": "582f444ab73aad020492c98ec9c817613a1d01e565300469f906fd603a36994f"
     },
     {
       "seatId": "seat_state_nj_lower_5_2",
@@ -272726,7 +272827,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "nj:state-leg-general:2025:lower:5",
       "baselineCycleYear": 2025,
@@ -272772,7 +272873,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "733fb90dccf2d8ddac30969e05d85b69189d65149347b506d5e067792bece674"
+      "rowSha256": "1dd1a9edc9461a0816bc1425c5dfe0f97b6f136b50a6405e9d96bcce1849286b"
     },
     {
       "seatId": "seat_state_nj_lower_6_1",
@@ -274461,7 +274562,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "nj:state-leg-general:2023:upper:25",
       "baselineCycleYear": 2023,
@@ -274507,7 +274608,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "5151b4dee6d3b1e12ef2aaf257096b40dee4a6323eaec41d767e5ebdfcd9c7cb"
+      "rowSha256": "febdcef1f2c1692cbca58146bf4c466f5e2d98b61528576176a14382ceec8399"
     },
     {
       "seatId": "seat_state_nj_upper_26_1",
@@ -274826,7 +274927,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "nj:state-leg-general:2023:upper:30",
       "baselineCycleYear": 2023,
@@ -274872,7 +274973,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "4a0cadf02bb07ad1ba9e0149fccf639eecf81f055f2409328ec5a6b149a9a3fe"
+      "rowSha256": "24486fca90d26174705deb8bfa924167021194848767b38ec22fe85295af69c4"
     },
     {
       "seatId": "seat_state_nj_upper_31_1",
@@ -276981,7 +277082,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democrat",
       "partyMismatch": false,
       "baselineContestId": "nm:state-leg-general:2026:lower:24",
       "baselineCycleYear": 2026,
@@ -277028,7 +277129,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ab89fd8b5c0768166c8fced51a5871f50509357520713aaecbd6169ea3ae6348"
+      "rowSha256": "8f0a4e682d27c7e8f165b869788e292fc35f2afe9cc0223e2ac91a0a11596792"
     },
     {
       "seatId": "seat_state_nm_lower_25_1",
@@ -278015,7 +278116,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "nm:state-leg-general:2026:lower:3",
       "baselineCycleYear": 2026,
@@ -278062,7 +278163,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "4c26720999eeba2b2beb725f06c2fc5eeea9811f05084c9b273c12ce19c57ad3"
+      "rowSha256": "e262f042a11cd2fa58e6eb23265dacdf2031572d7c5787754a68a6f624f21604"
     },
     {
       "seatId": "seat_state_nm_lower_40_1",
@@ -278139,14 +278240,14 @@
       "holderName": "Pancha Jaramillo",
       "openStatesId": "ocd-person/c29904dc-d8b9-4944-9fa7-1587bdd7d234",
       "incumbentParty": "Democratic",
-      "primaryFeasibility": null,
-      "primaryEvidenceStatus": "holder_not_in_latest_primary",
+      "primaryFeasibility": 44.8,
+      "primaryEvidenceStatus": "matched",
       "primaryEvidenceContestId": "nm:primary:2026:state_lower:41:democrat:primary",
       "primaryEvidenceCycleYear": 2026,
       "termYears": 2,
       "caucus": "Democratic",
-      "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "status": "scored",
+      "holderBaselineParty": "Democrat",
       "partyMismatch": false,
       "baselineContestId": "nm:state-leg-general:2026:lower:41",
       "baselineCycleYear": 2026,
@@ -278154,20 +278255,46 @@
       "baselineContested": false,
       "baselineSeats": 1,
       "ownRaceDemocraticMargin": 100,
-      "baselineMargin": null,
-      "baselineMarginSource": null,
+      "baselineMargin": 20,
+      "baselineMarginSource": "presidential_2024",
+      "baselinePresidentialQuality": "measured",
       "stateContestation": null,
       "nextElectionYear": 2028,
-      "route": null,
-      "score": null,
-      "blueBaseline": null,
+      "route": "democratic_incumbent_primary",
+      "score": 47.6,
+      "blueBaseline": 60,
       "competitiveness": null,
-      "structuralBaseline": null,
-      "availableWeight": null,
-      "coverageMultiplier": null,
-      "drivers": [],
-      "formula": null,
-      "rowSha256": "650b91a407c61116c2ebbcd622c1a0919a3ffc2e5d12fb46cc137c7c08643d38"
+      "structuralBaseline": 55.4,
+      "availableWeight": 0.65,
+      "coverageMultiplier": 0.86,
+      "drivers": [
+        {
+          "key": "blue_baseline",
+          "label": "Blue baseline",
+          "score": 60,
+          "weight": 0.45499999999999996
+        },
+        {
+          "key": "primary_feasibility",
+          "label": "Primary feasibility",
+          "score": 44.8,
+          "weight": 0.195
+        },
+        {
+          "key": "incumbent_alignment_gap",
+          "label": "Incumbent alignment gap",
+          "score": null,
+          "weight": 0.2
+        },
+        {
+          "key": "cash_vulnerability",
+          "label": "Cash vulnerability",
+          "score": null,
+          "weight": 0.15
+        }
+      ],
+      "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
+      "rowSha256": "25490eea5e557bf25f6ac40710cac99c5660689abd253eebc8cd9406365e7e26"
     },
     {
       "seatId": "seat_state_nm_lower_42_1",
@@ -280895,7 +281022,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "nm:state-leg-general:2024:upper:1",
       "baselineCycleYear": 2024,
@@ -280942,7 +281069,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "d57f989853a88d26b6bac0b85a5dd40c0d54f9505dd91ded8d3e881a035b6665"
+      "rowSha256": "fb0e6d74d8d9045ffafbbff31e1bcbc3e717c4b39ff2882d6e54159eadea5e7f"
     },
     {
       "seatId": "seat_state_nm_upper_20_1",
@@ -281959,7 +282086,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "no_republican_in_baseline",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democrat",
       "partyMismatch": false,
       "baselineContestId": "nm:state-leg-general:2024:upper:37",
       "baselineCycleYear": 2024,
@@ -281980,7 +282107,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "cf4972032039444f71b522b1e0cdbb4585332c7c1392905badcce5a3d8e8b14d"
+      "rowSha256": "7f6a9c7a320634955821c7faa2710e5dfc0ed6ee72d69da54601b9cd9b01f81b"
     },
     {
       "seatId": "seat_state_nm_upper_38_1",
@@ -282906,7 +283033,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "other_party_won_baseline",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democrat",
       "partyMismatch": false,
       "baselineContestId": "nv:state-leg-general:2024:lower:13",
       "baselineCycleYear": 2024,
@@ -282927,7 +283054,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "6d2c209b422e3a14c3c6dac8e6e71dccf47b1467bdda3330a687481a9e988637"
+      "rowSha256": "cb8f9b2f5cecc48ccae81ca4b7363f155bc10cfd07a46b286523b1b55825baa2"
     },
     {
       "seatId": "seat_state_nv_lower_14_1",
@@ -283705,7 +283832,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democrat",
       "partyMismatch": false,
       "baselineContestId": "nv:state-leg-general:2024:lower:25",
       "baselineCycleYear": 2024,
@@ -283751,7 +283878,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "58c41d3176855c18a91f7f5e8b5938cd811f882b299b57b704365b723a060ece"
+      "rowSha256": "91468100c81bc611f8b267785007947ee6250299b19dabe80b55cb53c97cb70a"
     },
     {
       "seatId": "seat_state_nv_lower_26_1",
@@ -284440,7 +284567,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "nv:state-leg-general:2024:lower:36",
       "baselineCycleYear": 2024,
@@ -284486,7 +284613,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "940882e7abdb258245e3713bd50e3f7be753df2449ab410af9d68409dcee6a32"
+      "rowSha256": "7e3d047e04af09bc46c0f08deed342788f6b626615caae1a114236e8a24dda03"
     },
     {
       "seatId": "seat_state_nv_lower_37_1",
@@ -285655,7 +285782,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democrat",
       "partyMismatch": false,
       "baselineContestId": "nv:state-leg-general:2024:upper:15",
       "baselineCycleYear": 2024,
@@ -285701,7 +285828,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "f6812d7b5981d6fcf7817ccd9eb27e41d6267f4892c7e4f4d06231c4e739ed94"
+      "rowSha256": "6db97284cafafd48b30db47f7f7f22d07e79c308767c16e464fdfeb96e5cfc0a"
     },
     {
       "seatId": "seat_state_nv_upper_16_1",
@@ -289266,7 +289393,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ny:state-leg-general:2026:lower:140",
       "baselineCycleYear": 2026,
@@ -289312,7 +289439,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "177621eccaae34b2174855c555ca3ac49ba364883c2fc5554f86205274f5b1df"
+      "rowSha256": "2ac2739a873a5b22295c7e71aa416d3da01628eea10081507a5d314bc3163138"
     },
     {
       "seatId": "seat_state_ny_lower_141_1",
@@ -291485,7 +291612,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "ny:state-leg-general:2026:lower:3",
       "baselineCycleYear": 2026,
@@ -291506,7 +291633,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "a08e16586c1b95c27c0f19d16b623332fecb7ea2ead1221981839c31ea460050"
+      "rowSha256": "68063784932c29f697c8f456afce97035ff7d278ca1744045dd7039d4921a02f"
     },
     {
       "seatId": "seat_state_ny_lower_40_1",
@@ -291657,7 +291784,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "ny:state-leg-general:2026:lower:42",
       "baselineCycleYear": 2026,
@@ -291703,7 +291830,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "c0ce9c7c36eba2e73bcb81a18ba071b51285641946da05374935b7f702516835"
+      "rowSha256": "1cfe6beed5b944045f659fb4533f58f2f0dcf6389989ad63f125e799336f0582"
     },
     {
       "seatId": "seat_state_ny_lower_43_1",
@@ -296082,7 +296209,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "ny:state-leg-general:2026:upper:1",
       "baselineCycleYear": 2026,
@@ -296103,7 +296230,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "04d6756c74d252e756bda44557f8124b99886e4d5106816fe494e8382a330421"
+      "rowSha256": "fa32fa02819991924e7a182df528a6d9b700146c3f3b390742111f4a64a797ab"
     },
     {
       "seatId": "seat_state_ny_upper_20_1",
@@ -307608,7 +307735,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "oh:state-leg-general:2024:upper:8",
       "baselineCycleYear": 2024,
@@ -307654,7 +307781,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "b4d352baf0e9d5a360a66489e45a3cb3124ed598556138d2dff1160d75cf2797"
+      "rowSha256": "d862e9f0f96bafb53d765106649d64c3ae40ad86206c5cc17f733b6ea5a3af11"
     },
     {
       "seatId": "seat_state_oh_upper_9_1",
@@ -323021,7 +323148,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "pa:state-leg-general:2026:lower:136",
       "baselineCycleYear": 2026,
@@ -323067,7 +323194,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "002fc0bc97f59c9e188bbcd4299050950a2c3d9a3dee4a3f8ed43b3d6d860058"
+      "rowSha256": "2dadfcd7e0534bd82681e18ee2fb3acd9d49dd1c475e5f9e361e5d147a75a2de"
     },
     {
       "seatId": "seat_state_pa_lower_137_1",
@@ -329951,7 +330078,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "pa:state-leg-general:2026:lower:48",
       "baselineCycleYear": 2026,
@@ -329997,7 +330124,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "6f2a4c7e075be8d9616a303aa9627366527259ce85f2aa86c882886b6e98da6f"
+      "rowSha256": "e10fa854164da21c5d2463d56fcc33426c1e6bfc329ed6839001ad1e1583f97c"
     },
     {
       "seatId": "seat_state_pa_lower_49_1",
@@ -334646,7 +334773,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "pa:state-leg-general:2024:upper:23",
       "baselineCycleYear": 2024,
@@ -334692,7 +334819,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "ee1161099f6348133957b0f4774edf71615b78d3caeb30f993f664e08811a434"
+      "rowSha256": "f54c0197f642216453ccc9f2c39a2c7c889ca465d925cf46bb8ad424bb212c5c"
     },
     {
       "seatId": "seat_state_pa_upper_24_1",
@@ -335101,7 +335228,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "pa:state-leg-general:2026:upper:2",
       "baselineCycleYear": 2026,
@@ -335148,7 +335275,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "49022d0a2effbd31fd2877a6c62a7e29c4acaddf5371c4d9f098d93b34749a32"
+      "rowSha256": "0708890477b3050d905e825fad08476229f1d93d35618910ab58e229a4a18cf7"
     },
     {
       "seatId": "seat_state_pa_upper_30_1",
@@ -336865,7 +336992,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "pa:state-leg-general:2026:upper:8",
       "baselineCycleYear": 2026,
@@ -336912,7 +337039,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "93d5a1ac5348f9b7b8b3ffaa5e55e925ae2cd279dd7764fd2935636b52b99cf2"
+      "rowSha256": "4dc53750f9c570072287b36421e5c84a4ae91c9bc3734bd6a0f8f8262b43b702"
     },
     {
       "seatId": "seat_state_pa_upper_9_1",
@@ -339078,7 +339205,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "ri:state-leg-general:2026:lower:42",
       "baselineCycleYear": 2026,
@@ -339099,7 +339226,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "03b8b4beaa4ffe6b5ab363b5c9d5f62c755cee1b50ffd92b320a3641c737fb76"
+      "rowSha256": "8f3a557ac310ec97dd3f05acb547e78991e7bbde8abf7134d155c3aab45ad3ea"
     },
     {
       "seatId": "seat_state_ri_lower_43_1",
@@ -339685,7 +339812,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "ri:state-leg-general:2026:lower:51",
       "baselineCycleYear": 2026,
@@ -339732,7 +339859,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "703a51d25b1e59f01a3e8883b7bb3978b910de3cdffdb29ae8d43ca55de5259b"
+      "rowSha256": "dde9b41b7a197af5e68e2823bcc66f0f96c5c1636a1620d826d15641eafde500"
     },
     {
       "seatId": "seat_state_ri_lower_52_1",
@@ -339882,7 +340009,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "no_republican_in_baseline",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "ri:state-leg-general:2026:lower:54",
       "baselineCycleYear": 2026,
@@ -339903,7 +340030,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "8c203a45929cfa3d35576993370ed871edef1c402a74efc89cb265f6e6a3709e"
+      "rowSha256": "d7c01ee616e419377f4cb20f45c3fe6c285e657deeb96155cf3042791c5f2afd"
     },
     {
       "seatId": "seat_state_ri_lower_55_1",
@@ -339922,7 +340049,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "ri:state-leg-general:2026:lower:55",
       "baselineCycleYear": 2026,
@@ -339969,7 +340096,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "d91c2cfa6a43f7245d64d5d55046efb513e0465607009479255425511697e661"
+      "rowSha256": "f4d2e274a993993ff5583fef25bfdf906a007f49420102bbe1b7d50e2f62f679"
     },
     {
       "seatId": "seat_state_ri_lower_56_1",
@@ -342062,7 +342189,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "ri:state-leg-general:2026:upper:18",
       "baselineCycleYear": 2026,
@@ -342109,7 +342236,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ef17cbd64978e16ed79d0a582de67783b273333815c967be74398282dca633ba"
+      "rowSha256": "797b106085332672d4089fedd72d37ff0d85dac879ad1c1e9e08721c1eb5503c"
     },
     {
       "seatId": "seat_state_ri_upper_19_1",
@@ -343421,7 +343548,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "ri:state-leg-general:2026:upper:37",
       "baselineCycleYear": 2026,
@@ -343468,7 +343595,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "247b80dfff72801dd3b69a937ce3502cd8449340396756d7576e0c26bd1cae97"
+      "rowSha256": "988ca1afff8ee71479d0ba4f0833e59bbb7c675e84c414ceb519af039bd67792"
     },
     {
       "seatId": "seat_state_ri_upper_38_1",
@@ -364575,7 +364702,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "tn:state-leg-general:2026:lower:7",
       "baselineCycleYear": 2026,
@@ -364621,7 +364748,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "bec1ba11b8261fcbf59ce65e6c3f53b66b446a72ff2b76e8f05f5fc60b55e28a"
+      "rowSha256": "b8c2d0ff1753b2edbaee0929b534d4455a61ad8fa20bd85e7dbe916d1e6dea3a"
     },
     {
       "seatId": "seat_state_tn_lower_80_1",
@@ -368840,7 +368967,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "tx:state-leg-general:2026:lower:115",
       "baselineCycleYear": 2026,
@@ -368886,7 +369013,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "e351c8b669c0a9dede1010075869748c9cc9fa80fb93ad8c3868617724066cb2"
+      "rowSha256": "8bdd9f45caec224b19e8c6dcbc5cc5fa4dad2fa484755f528d847fce42faca2b"
     },
     {
       "seatId": "seat_state_tx_lower_116_1",
@@ -375743,7 +375870,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "tx:state-leg-general:2026:lower:87",
       "baselineCycleYear": 2026,
@@ -375789,7 +375916,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "2067b0cb7d34c385647de2b5b1e32aede859d109a9dc1a434af75cd40b043245"
+      "rowSha256": "3e2b0da09d0be62d3dadc2f3111579049845a96ce773a13c3c31aebf5a51e3fa"
     },
     {
       "seatId": "seat_state_tx_lower_88_1",
@@ -385195,7 +385322,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "D",
       "partyMismatch": false,
       "baselineContestId": "va:state-leg-general:2025:lower:22",
       "baselineCycleYear": 2025,
@@ -385241,7 +385368,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "ac1db62a66a8f3f4c7d831aec6bfb60e201cf6396d5d3c8a94606269c3d988d6"
+      "rowSha256": "0f0b132390d7cd258bd431824526af2154a85d08ccbaa1bae624cc313c3920dd"
     },
     {
       "seatId": "seat_state_va_lower_23_1",
@@ -386172,7 +386299,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "va:state-leg-general:2025:lower:36",
       "baselineCycleYear": 2025,
@@ -386218,7 +386345,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "473d271e80f3e264e44276f540bf1b1402d87130b4ef104e3dd77fc4c5bcc6b7"
+      "rowSha256": "0dab9e2f7e591de78b59fa97bfc5257bba0728e6585a56ac7faddd235996866a"
     },
     {
       "seatId": "seat_state_va_lower_37_1",
@@ -391257,7 +391384,7 @@
       "termYears": 4,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "R",
       "partyMismatch": false,
       "baselineContestId": "va:state-leg-general:2023:upper:17",
       "baselineCycleYear": 2023,
@@ -391303,7 +391430,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "cf6b028425ad18f65c44a324a047dabb0a3e1c28a34b8e2e467b0808abc61e24"
+      "rowSha256": "201e742e2b814b8bc7324ab6c46fdeb17b010107e6a0bf2f5d255dfd2b5e2ab9"
     },
     {
       "seatId": "seat_state_va_upper_18_1",
@@ -399027,7 +399154,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "vt:state-leg-general:2026:lower:rutland-10",
       "baselineCycleYear": 2026,
@@ -399074,7 +399201,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "0815dea42fa556906c1c280980ec9a85ef5c66d9b575342816326be8ca5294f2"
+      "rowSha256": "1f31a8c29c361ea44c73704de282f62146692831339829eeb5d9cb2a27cffab1"
     },
     {
       "seatId": "seat_state_vt_lower_rutland-11_1",
@@ -403193,7 +403320,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Republican",
       "partyMismatch": false,
       "baselineContestId": "vt:state-leg-general:2026:upper:franklin",
       "baselineCycleYear": 2026,
@@ -403239,7 +403366,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "525251e102f521ec9f36a0fc26c9af2800b849860bee1e58466d1d11f3a927f8"
+      "rowSha256": "6201f1956f68fbcab8b5aa351996ae06bd90897d1c5dcfdb36e607e73337f542"
     },
     {
       "seatId": "seat_state_vt_upper_grand-isle_1",
@@ -404248,7 +404375,7 @@
       "termYears": 2,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "Democratic",
       "partyMismatch": false,
       "baselineContestId": "vt:state-leg-general:2026:upper:windsor",
       "baselineCycleYear": 2026,
@@ -404294,7 +404421,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "463d9e82f39e0da3aa795300db6c82e53e957c4b136fbe8c1b54da6ac06c0640"
+      "rowSha256": "c597232ba23e99dd036efc226a236f13ba24dcba2428236594049582d70bcf35"
     },
     {
       "seatId": "seat_state_wa_lower_10_1",
@@ -416098,7 +416225,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "wi:state-leg-general:2026:lower:55",
       "baselineCycleYear": 2026,
@@ -416144,7 +416271,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "4d809b5cd4b66101586e1f7b0b6269ba10bfaa39ac2d5ffbe1b0826c58d6eb07"
+      "rowSha256": "bdb4eab99154b952e329cbbda957583a432d688dd3671f563db30a6ebd977763"
     },
     {
       "seatId": "seat_state_wi_lower_56_1",
@@ -416533,7 +416660,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "wi:state-leg-general:2026:lower:63",
       "baselineCycleYear": 2026,
@@ -416579,7 +416706,7 @@
         }
       ],
       "formula": "renormalized(0.45 × competitiveness + 0.20 × cash vulnerability + 0.15 × local context + 0.20 × state contestation) × (0.6 + 0.4 × 0.45)",
-      "rowSha256": "a4a5fd1b7fb24b6c56cc3d6901b77f6b87b9ac469ef4d944f24560eead99dc55"
+      "rowSha256": "4203011d316fb0af780874ff03801f943d9bae201e20c05e4e25b66da37a25b0"
     },
     {
       "seatId": "seat_state_wi_lower_64_1",
@@ -419523,7 +419650,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "wi:state-leg-general:2024:upper:18",
       "baselineCycleYear": 2024,
@@ -419569,7 +419696,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "601becd9acb381fd802cb9ac9cf929810384c2ba4e64d09c7a8dc519dd7ad220"
+      "rowSha256": "b646b211c96e423ca6d7970a5e8bbf74c1fb57cf942aa35b4cf72d79fa7a0775"
     },
     {
       "seatId": "seat_state_wi_upper_19_1",
@@ -419798,7 +419925,7 @@
       "termYears": 4,
       "caucus": "Democratic",
       "status": "scored",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "DEM",
       "partyMismatch": false,
       "baselineContestId": "wi:state-leg-general:2024:upper:22",
       "baselineCycleYear": 2024,
@@ -419845,7 +419972,7 @@
         }
       ],
       "formula": "renormalized(0.65 × structural + 0.20 × alignment gap + 0.15 × cash vulnerability) × (0.6 + 0.4 × 0.65)",
-      "rowSha256": "0ad489d5f16935a91aee35dc2ca68d259f8259f4e977db0ff9803155c54bf82e"
+      "rowSha256": "4735f07b6b536de470c37c4407721abcfa59d497960a532895d5d48c926c2688"
     },
     {
       "seatId": "seat_state_wi_upper_23_1",
@@ -421004,7 +421131,7 @@
       "termYears": 2,
       "caucus": "Republican",
       "status": "roster_predates_contest",
-      "holderBaselineParty": null,
+      "holderBaselineParty": "REP",
       "partyMismatch": false,
       "baselineContestId": "wv:state-leg-general:2026:lower:100",
       "baselineCycleYear": 2026,
@@ -421025,7 +421152,7 @@
       "coverageMultiplier": null,
       "drivers": [],
       "formula": null,
-      "rowSha256": "45002ef096394f59f4da8e9a60fb77de96cfb57c13e9f96252faf1bc67b68125"
+      "rowSha256": "1702b27a850a203e74abd09208825e10b73d4a9bcdb5646d25823368f44a7c64"
     },
     {
       "seatId": "seat_state_wv_lower_10_1",
@@ -433759,23 +433886,23 @@
   "summary": {
     "seats": 7350,
     "coveredStates": 51,
-    "scored": 5327,
+    "scored": 5332,
     "stateNotCovered": 0,
     "noContestForDistrict": 260,
     "noMajorPartyInContest": 40,
     "partyMismatches": 1,
     "holderPartyNotScored": 14,
-    "rosterPredatesContest": 1358,
-    "democraticScored": 2668,
-    "republicanScored": 2659,
-    "primaryFeasibilityValues": 1903,
+    "rosterPredatesContest": 1353,
+    "democraticScored": 2672,
+    "republicanScored": 2660,
+    "primaryFeasibilityValues": 1907,
     "democraticMaxScore": 85,
     "republicanMaxScore": 80.8,
     "noDemocratInBaseline": 179,
     "noRepublicanInBaseline": 164,
     "presidentialBaselines": {
-      "democratic": 980,
-      "republican": 650
+      "democratic": 981,
+      "republican": 651
     },
     "holderLostPrimary": 0,
     "otherPartyWonBaseline": 8,
@@ -433825,6 +433952,6 @@
       }
     ]
   },
-  "rowSetSha256": "c666d0be0cc93fa2adaad9d14308d83658f7b5449f3f08286824e6a416178cc6",
-  "packageSha256": "52f2814aa507b644a92222c7afee546e3fcb90a76dff18206c2790640dd2048e"
+  "rowSetSha256": "262e16d2a0e6145de0a3e846230c5ad15cd74873855971cacb0fc775088a699b",
+  "packageSha256": "0f0a7eea97cfccb8bda6ab3de05db997927cf5328a72a40db8f149bffe665f96"
 }

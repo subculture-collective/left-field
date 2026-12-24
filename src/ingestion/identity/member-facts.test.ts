@@ -20,7 +20,7 @@ describe("Congress member facts", () => {
     await expect(fetchCongressMembers({ fetch: async () => response({ nope: true }), apiKey: "x" })).rejects.toThrow("CONGRESS_LIST_MALFORMED");
     await expect(fetchCongressMembers({ fetch: async () => response({ members: Array.from({ length: 251 }, () => ({ url: "https://api.congress.gov/v3/member/A000001" })), pagination: { next: null } }), apiKey: "x" })).rejects.toThrow("CONGRESS_LIST_MALFORMED");
     await expect(fetchCongressMembers({ fetch: async (_i, init) => { await new Promise<void>(resolve => init?.signal?.addEventListener("abort", () => resolve(), { once: true })); throw new Error("abort"); }, apiKey: "x" })).rejects.toThrow("CONGRESS_TIMEOUT");
-  }, 15_000);
+  });
   it("rejects malformed details and duplicate conflicting IDs", async () => {
     let list = true; const f: CongressFetch = async () => list ? (list = false, response({ members: [{ url: "https://api.congress.gov/v3/member/A000001" }, { url: "https://api.congress.gov/v3/member/A000001" }], pagination: { next: null } })) : response({ member: { bioguideId: "A000001", birthYear: "bad", updateDate: "x" } });
     await expect(fetchCongressMembers({ fetch: f, apiKey: "x" })).rejects.toThrow("CONGRESS_MEMBER_MALFORMED");

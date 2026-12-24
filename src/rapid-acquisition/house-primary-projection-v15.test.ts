@@ -9,6 +9,6 @@ describe("rapid House-primary projection v15",()=>{
       expect.objectContaining({observationId:"nh:primary:2022:01",parseStatus:"parsed",candidateCount:1,votes:41_990,sourceWinnerStatus:"not_marked_by_source",winner:null,identity:null,scoreEligible:false}),
       expect.objectContaining({observationId:"nh:primary:2022:02",parseStatus:"parsed",candidateCount:1,votes:48_630,sourceWinnerStatus:"not_marked_by_source",winner:null,identity:null,scoreEligible:false}),
     ]);
-  },30_000);
+  });
   it("rejects lifecycle escalation",()=>{const value=structuredClone(buildHousePrimaryProjectionV15())as unknown as Record<string,unknown>;(value.observations as Record<string,unknown>[]).find(row=>row.observationId==="nh:primary:2022:01")!.scoreEligible=true;expect(()=>validateHousePrimaryProjectionV15(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V15_INVALID");},30_000);
 });

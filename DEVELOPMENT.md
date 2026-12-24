@@ -57,6 +57,8 @@ make check
 make e2e
 ```
 
+`npm test` runs Vitest in watch mode while you work. The make targets run it once.
+
 `make check` runs type checking, lint, non-database unit tests, the production
 environment contract, and source-lock verification. `make e2e` provisions its
 own disposable browser-test database and runs the seeded desktop, mobile, and
@@ -86,6 +88,14 @@ npm run <command>   # for example generate:ct-final-primary-ballot-receipt
 
 `package.json` at that tag lists the commands. The California top-two extraction
 also needs the packages in `requirements-ca-primary-extraction.txt`.
+
+The commands that built the frozen primary, county and review artifacts one
+version at a time (for example `generate:rapid-house-primary-projection-v25`) are
+gone as well. Their data files and source-lock entries are still in `data/`, and
+the source-lock check still guards them. The tag `retired-npm-commands` marks
+the last commit that has the commands and their scripts. New data goes through
+`npm run rapid:intake`. `scripts/npm-commands.test.ts` fails when `package.json`
+lists a command that no workflow, runbook or script uses.
 
 ## Privacy and evidence
 

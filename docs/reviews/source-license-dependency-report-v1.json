@@ -2955,7 +2955,7 @@
     {"id":"primary-2026-endorsement-page-whyy-delaware-election-2026-wfp-candidates","url":"https://whyy.org/articles/delaware-election-2026-wfp-candidates/","sha256":"f5af4fc4f4cc7f70cf29f4bcaba5e80f95e4c7d838642ab4dfe633e6e980d1c0","byteSize":12591,"kind":"endorsement_page_capture","medsl":false},
     {"id":"primary-loss-endorsements-2026-v1","url":"urn:dsa-seats:primary-loss-endorsements:2026-v1","sha256":"48290763c3a297cf5f0ed58a5201a58f784c5077a78596bb0dcd39f87743c2e2","byteSize":164084,"kind":"editorial_ledger","medsl":false},
     {"id":"priority-index-pre-election-2026-v1","url":"urn:dsa-seats:priority-index-pre-election-2026:v1","sha256":"8464895542f0eed2ec3ecab33f89b386f3e3ab0d1140f86464f3d3416af01c59","byteSize":4570592,"kind":"derived_artifact","medsl":false},
-    {"id":"priority-index-release-v1","url":"urn:dsa-seats:priority-index-release:v1","sha256":"1f56cbdd6a2b0c2d48f1f91292209ebd85f45ae08a4f86c322dc1ecb15e5d9d8","byteSize":1628,"kind":"editorial_ledger","medsl":false},
+    {"id":"priority-index-release-v1","url":"urn:dsa-seats:priority-index-release:v1","sha256":"df834f486c04d24c13452d0edcdf598cbf06fea8f5650c6201d45c5c5df1c38b","byteSize":1628,"kind":"editorial_ledger","medsl":false},
     {"id":"rapid-alabama-state-legislative-primary-results-v1","url":"urn:dsa-seats:rapid-alabama-state-legislative-primary-results:v1:2022","sha256":"2429dfd61f49e2b7822c10d8edfbea35735537f25205b5422fa359c0e188c64b","byteSize":65059,"kind":"derived_artifact","medsl":false},
     {"id":"rapid-at-large-cd119-county-universe-v1","url":"urn:dsa-seats:rapid-at-large-cd119-county-universe:v1:2026-08-08","sha256":"9c4505a7aeebbfe59e25ca2b90d7e6e4f23628220f343f1b0ab46cf2bb62e54f","byteSize":6685,"kind":"evidence_receipt","medsl":false},
     {"id":"rapid-county-cvap-projection-v1","url":"urn:dsa-seats:rapid-county-cvap-projection:v1:2020-2024","sha256":"7245c27c31bdd588a613ccf3d897a8c3b4545a6fe57fb81ac1f3191b4f5e3583","byteSize":1601784,"kind":"evidence_receipt","medsl":false},
@@ -3116,7 +3116,7 @@
     {"id":"sd-sdcl-12-2-1-html","url":"https://sdlegislature.gov/api/Statutes/12-2-1.html","sha256":"8e96c037a13424295f8bae8db1390b67952aceb6a3bdb45de6750cb997091515","byteSize":3424,"kind":"official_filing_rules","medsl":false},
     {"id":"sd-sdcl-12-6-4-html","url":"https://sdlegislature.gov/api/Statutes/12-6-4.html","sha256":"46c002847e984ce5a4b85aa151678e833266bb523ecf8797cdfa7f0c714e48a0","byteSize":7144,"kind":"official_filing_rules","medsl":false},
     {"id":"sd-sdcl-12-6-51-1-html","url":"https://sdlegislature.gov/api/Statutes/12-6-51.1.html","sha256":"66f50e4a2102861bc06eaca10b05b5c67d908ca3ad88412e0ff7efcec6349bf5","byteSize":5408,"kind":"official_filing_rules","medsl":false},
-    {"id":"seat-outcome-ledger-v1","url":"urn:dsa-seats:seat-outcome-ledger:v1","sha256":"a9dd5cf95a29b82c3c74b35d11d52e8b0f0013eb35dc5ab2e58fa22c5537fb5f","byteSize":10648568,"kind":"derived_artifact","medsl":false},
+    {"id":"seat-outcome-ledger-v1","url":"urn:dsa-seats:seat-outcome-ledger:v1","sha256":"d9c889553dbc5c8fbc93775698a20a410ae307b4f197b6494f20968aa1aa8436","byteSize":10648917,"kind":"derived_artifact","medsl":false},
     {"id":"senate-chronological-list","url":"https://www.senate.gov/artandhistory/history/resources/pdf/chronlist.pdf","sha256":"3c40093e8bd04251b77c022172280e76128f689c703c7cb558f152a7b1c5a03c","byteSize":392899,"kind":"source","medsl":false},
     {"id":"senate-chronological-text","url":"urn:dsa-seats:senate-chronological-list:text","sha256":"60318cd1d3c04872e57d4771ddc45de6012c211f755aaf9d9facfb7e087c0d4d","byteSize":210921,"kind":"derived_extract","medsl":false},
     {"id":"senate-class-i","url":"https://www.senate.gov/senators/Class_I.htm","sha256":"cfed4b2ffad38fd9edbee4a3a437e0478e6deb934b44db79ff340f818063b3d1","byteSize":31064,"kind":"source","medsl":false},
@@ -3127,7 +3127,7 @@
     {"id":"senate-service-starts","url":"urn:dsa-seats:senate-service-starts:v1","sha256":"5046be52d31cc0b335c23aa3cd46871a03ebc0c2c1c4f6cbecd730474d6b50b8","byteSize":25734,"kind":"derived_artifact","medsl":false},
     {"id":"senate-xml","url":"https://www.senate.gov/general/contact_information/senators_cfm.xml","sha256":"00f0bd82509392b70d90b2a53f173b62718287cf2ba6ec97bd60215737acfe94","byteSize":52541,"kind":"source","medsl":false},
     {"id":"state-district-presidential-2024-v1","url":"urn:dsa-seats:state-district-presidential-2024:v1","sha256":"b0967ac85c03009f01820a1676d053be5a0e4fffe364cc3db4a7229c568ff377","byteSize":1745350,"kind":"derived_artifact","medsl":false},
-    {"id":"state-legislative-general-results-v1","url":"urn:dsa-seats:state-legislative-general-results:v1","sha256":"f71f80bf943adfd348e260d80390bd0106999dac913f93ac4ba059e4a6ac1dce","byteSize":14088989,"kind":"derived_artifact","medsl":false},
+    {"id":"state-legislative-general-results-v1","url":"urn:dsa-seats:state-legislative-general-results:v1","sha256":"db21ab31e15970f01f7407edb0aeaecd96e1e21025ac84e67fdf2a719051a2ff","byteSize":14088977,"kind":"derived_artifact","medsl":false},
     {"id":"state-legislative-map-ak-v1","url":"urn:dsa-seats:state-legislative-map-ak:v1","sha256":"ab8e62abe1bf7a9a4fac8a9ee5e6fb56346d57a0a46916dea8f195166d36d155","byteSize":256293,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-map-al-v1","url":"urn:dsa-seats:state-legislative-map-al:v1","sha256":"0dc8086482e3ec32e51c03070bb0191d93e3ae9a0c5e3024474e08df17ca334c","byteSize":242647,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-map-ar-v1","url":"urn:dsa-seats:state-legislative-map-ar:v1","sha256":"2bce0c19eb363f07fb2ba79372dacb3603800d373c416c4cc22273b99fe50df8","byteSize":177675,"kind":"derived_map","medsl":false},
@@ -3180,8 +3180,8 @@
     {"id":"state-legislative-map-wv-v1","url":"urn:dsa-seats:state-legislative-map-wv:v1","sha256":"3525d843489235c9056e9f1214124ef9cefbad92e3e582a59b3320ebccf6f560","byteSize":170071,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-map-wy-v1","url":"urn:dsa-seats:state-legislative-map-wy:v1","sha256":"e7844686722f3547b60980449aaad5dd28d5268d1d292cf94aa88418bf7029c9","byteSize":110460,"kind":"derived_map","medsl":false},
     {"id":"state-legislative-roster-v1","url":"urn:dsa-seats:state-legislative-roster:v1","sha256":"dff2fb5f8d0a41036a52e552b531aebbfb377183bf3265a7ba1bb6f3b792f81b","byteSize":6099168,"kind":"derived_artifact","medsl":false},
-    {"id":"state-legislative-score-v01-projection-v1","url":"urn:dsa-seats:state-legislative-score-v01-projection:v1","sha256":"9deebb455f1544a590769753b96fc43ea5977cfdb4b35246b305959cdd3c724d","byteSize":14503068,"kind":"derived_artifact","medsl":false},
-    {"id":"state-primary-results-2023-2025-v1","url":"urn:dsa-seats:state-primary-results-2023-2025:v1","sha256":"309dcd5c30f0dd7b3d6f5b29052170835e84e46670a7b347ef59d9eaff900bdd","byteSize":283309,"kind":"derived_artifact","medsl":false},
+    {"id":"state-legislative-score-v01-projection-v1","url":"urn:dsa-seats:state-legislative-score-v01-projection:v1","sha256":"169fb63d3b6f6d52a6b177f9b87dcbd4918535d889adcb78c0ca685a5e0eb3f6","byteSize":14507356,"kind":"derived_artifact","medsl":false},
+    {"id":"state-primary-results-2023-2025-v1","url":"urn:dsa-seats:state-primary-results-2023-2025:v1","sha256":"f5e49ba855dd1c9df7532165517feeae7ad3fbeac7e20ed05bb88ce90f409ec0","byteSize":283309,"kind":"derived_artifact","medsl":false},
     {"id":"state-primary-results-2026-v1","url":"urn:dsa-seats:state-primary-results-2026:v1","sha256":"1dfbc979726c499c9955c9954fe4ee7751f8806a739057f86c78876b36b061e9","byteSize":9123068,"kind":"derived_artifact","medsl":false},
     {"id":"statewide-presidential-2024-v1","url":"urn:dsa-seats:statewide-presidential-2024:v1","sha256":"a5d4b06343a7f542d11e6529729945e8554e51e41228295cc7e94fb096674959","byteSize":17342,"kind":"derived_artifact","medsl":false},
     {"id":"suffolk-2024-house-democratic-primary-cd01-final-results","url":"https://apps2.suffolkcountyny.gov/boe/eleres/24pe/DEMs.htm","sha256":"ddfc71580b84aceadae6cd90f8bc2218a58cf0e6056e2234da7abde6f33279f8","byteSize":15863,"kind":"official_final_result","medsl":false},
@@ -3415,10 +3415,10 @@
     {"id":"wy-statutes-title-22-pdf","url":"https://wyoleg.gov/statutes/compress/title22.pdf","sha256":"a7d73bc40f51c3f285d0de2477a441730c08662fc842c3fde720d4baa7eb48a9","byteSize":806795,"kind":"official_filing_rules","medsl":false},
     {"id":"wy-statutes-title-22-pdf-pdftotext-layout","url":"urn:dsa-seats:pdftotext_layout-without-addresses:wy-statutes-title-22-pdf","sha256":"c7d14822bc935626a7f67799a2156c1a4090da96a8d3b1cc4010e86a3e95dbcd","byteSize":3745,"kind":"derived_extract","medsl":false}
   ],
-  "sourceLockSha256": "affc36a612517f5bc3281dd89752da5d5f53db9e89b7d65205ccbda05f959842",
+  "sourceLockSha256": "bb325c654681031b0d5eaf8864c9f3e3727ccf673a8e9fc30f2d59f8b83437f6",
   "activeRelease": {
     "id": "priority-index-release-v1",
-    "modelVersion": "v1.32",
-    "sha256": "1f56cbdd6a2b0c2d48f1f91292209ebd85f45ae08a4f86c322dc1ecb15e5d9d8"
+    "modelVersion": "v1.33",
+    "sha256": "df834f486c04d24c13452d0edcdf598cbf06fea8f5650c6201d45c5c5df1c38b"
   }
 }

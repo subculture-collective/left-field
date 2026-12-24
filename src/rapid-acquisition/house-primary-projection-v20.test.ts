@@ -15,7 +15,7 @@ describe("rapid primary projection v20", () => {
       ["IN-07", 4, 71_864, "marked_by_source", false],
     ]);
     expect(buildHousePrimaryCoverageLedgerV20(value).rows.find((row) => row.stateCode === "IN" && row.cycleYear === 2026)).toMatchObject({ parsedDistrictCount: 2, sourceAbsentDistrictCount: 0, status: "parsed", missingByReason: [] });
-  }, 30_000);
+  });
 
   it("rejects a fabricated score or winner identity", () => {
     const value = structuredClone(buildHousePrimaryProjectionV20()) as unknown as Record<string, unknown>;
@@ -23,5 +23,5 @@ describe("rapid primary projection v20", () => {
     row.scoreEligible = true;
     row.winner = "fabricated";
     expect(() => validateHousePrimaryProjectionV20(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V20_INVALID");
-  }, 30_000);
+  });
 });

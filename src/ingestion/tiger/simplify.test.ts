@@ -35,7 +35,7 @@ describe("whole-layer TIGER simplifier", () => {
     expect(first.metrics.vertexReduction).toBeGreaterThan(0);
     expect(first.metrics.maxSymmetricVertexBoundaryMetres).toBeLessThanOrEqual(1_500);
     expect(JSON.parse(Buffer.from(first.districts[0]!.bytes).toString("utf8"))).toMatchObject({ properties: {}, geometry: { type: "MultiPolygon" } });
-  }, 30_000);
+  });
 
   it("fails closed for non-exact closure and invalid rings", async () => {
     const missing = fixture(); missing.features.pop();
@@ -43,7 +43,7 @@ describe("whole-layer TIGER simplifier", () => {
     const unclosed = fixture(); unclosed.features[0]!.geometry.coordinates[0]![8] = [-1, -1];
     await expect(simplifyNationalTigerDistrictLayer(unclosed)).rejects.toThrow("not closed");
     await expect(simplifyNationalTigerDistrictLayer(fixture(), { expectedSourceSha256: "0".repeat(64) })).rejects.toThrow("checksum mismatch");
-  }, 30_000);
+  });
 
   it("rejects adversarially swapped positional polygons and rings", () => {
     const square = (x: number, y: number) => [[x, y], [x, y + .01], [x + .01, y + .01], [x, y]] as const;

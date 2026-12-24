@@ -1,6 +1,6 @@
 # Data that somebody has to refresh by hand
 
-The weekly workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) rereads the FEC candidate files, the rosters, union elections and the list of special elections. Everything in the table below stays as it was until somebody runs its script or edits its file. None of it feeds the score, so a refresh needs no new model version and no review note. Each page prints the date its data was read.
+The weekly workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) rereads the FEC candidate files, the rosters, union elections, the list of special elections and the news about members. Everything in the table below stays as it was until somebody runs its script or edits its file. None of it feeds the score, so a refresh needs no new model version and no review note. Each page prints the date its data was read.
 
 Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. `DIR` is any folder outside the repository; delete it to read the sources afresh. The FEC's files hold home addresses, so never copy anything from `DIR` into the repository.
 
@@ -13,6 +13,7 @@ Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. 
 | `/open-seats` | `open-seats.json` | The three commands at the top of `scripts/build-open-seats.py` | After the January rosters are in, and after each November |
 | `/open-seats` | `announced-departures.json` | Edit by hand; every row links what it rests on | When a member says they are leaving |
 | `/special-elections` | `special-elections-checked.json` | Edit by hand: the day to file, the primary, the state's own page, and who serves until the election (`successor`). The workflow keeps the list itself, except for the U.S. Senate, which is entered here (`listed`) | When the weekly pull request shows a new race |
+| `/in-the-news`, seat pages and briefs | `member-news.json` | The weekly workflow adds each week. By hand: `npx tsx scripts/build-member-news.ts`. See [how it works](../data/member-news.md) | When the workflow has missed more than two weeks, or a reader reports a story about the wrong person: delete its line |
 | `/challengers`, `/outside-money` | `house-primary-money.json`, `house-primary-outside.json`, `house-primary-donors.json` | The commands at the top of `scripts/build-house-primary-money.py` | After the 2028 primaries. Add 2028 to `YEARS` first |
 | `/challengers` | `challenger-spending.json` | `scripts/build-challenger-spending.py fetch DIR`, then `build DIR` and `words DIR`. Read the list `words` prints, and the names `build` could not date. Its files name everyone a campaign paid, so keep DIR out of the repository | After every run of `build-house-primary-money.py`, which it reads |
 | `/open-seat-primaries`, open House seat pages and briefs | `house-open-primaries.json` | `python3 -I scripts/build-open-primaries.py build PRIMARIES PAYMENTS`, with the folders the two rows above and `build-endorsements.py` fill. It prints candidates with votes and no payments; tie those by hand in `OTHER_COMMITTEES` | After the 2028 general election, once it is known who won in November |
@@ -25,14 +26,22 @@ Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. 
 | `/endorsements`, seat pages | `house-endorsements.json`; `endorsers.json` is the list of whom we follow | `scripts/build-endorsements.py fetch DIR`, then `build DIR`, with the same `DIR` as the row above. `names DIR` prints frequent endorsers the list lacks | After the 2028 primaries. Rebuild after any edit to `endorsers.json` |
 | `/ballot-access` | `ballot-access.json` | `scripts/check-ballot-access.py DIR` lists quoted rules that are no longer on their page; correct those by hand | September 2027, when states publish their 2028 guides, and again in December 2027 |
 | `/cities` | `city-elections-2027.json` | Edit by hand | Through 2027 as clerks publish dates; a 2028 file is needed by October 2027 |
-| `/calendar` | `filing-deadlines.ts` | Edit by hand | Each time a state publishes its 2028 calendar |
+| `/calendar` | `filing-deadlines.ts`, `primary-calendar-2028.ts` | Edit by hand. Then `npm run rapid:filing-deadlines` and `npm run rapid:primary-calendar` keep the pages each date rests on and pin them; add `-- --check` to verify only | Each time a state publishes its 2028 calendar |
+
+Three seat-fact packages live in `data/metadata/`, not in that folder. Each command pins its output in the source lock. Add `-- --check` to a `generate:` command to verify without writing.
+
+| Pages | Package | How to rebuild it | When |
+|---|---|---|---|
+| Seat pages, `/find` | `district-profiles-v1.json` | `npm run acquire:district-profiles` downloads the Census tables into a cache outside the repository and keeps only the rows the profiles read. Then `npm run generate:district-profiles` | When the Census publishes a new 5-year release |
+| Seat pages, `/find`, `/issues` | `state-district-presidential-2024-v1.json`, `house-district-presidential-2026-lines-v1.json`, `district-question-votes-v1.json` | `npm run generate:district-votes`. It takes about eight minutes; `-- --state XX` builds one state | When a state's precinct returns or district lines change |
+| `/congress`, seat pages, briefs | `member-records-v1.json` | `npm run generate:member-records` reads the roster the weekly refresh points at. `npm run acquire:member-records` fetches the bill and vote files; run it first after adding a bill to the list in `src/rapid-acquisition/member-records.ts` | After the January rosters are in, and after any change to that list |
 
 ## January 2027
 
 About 170 seats in Congress and governorships change hands. In this order:
 
 1. Wait for the weekly refresh whose roster holds the new members (January 4 may still hold the old House; see the [post-election runbook](post-election-runbook.md)). Activate House v0.12.
-2. Run `build-member-money.py` and `build-open-seats.py`. New members have no votes yet, so leave `key-votes.json` alone. Their pages say so.
+2. Run `build-member-money.py`, `build-open-seats.py` and `npm run generate:member-records`. New members have no votes yet, so leave `key-votes.json` alone. Their pages say so.
 3. Open one seat that changed hands, such as `/priorities/seat_house_pa_10_current`. It should name the new holder and no longer say "takes office". `/find?general=new` still lists the same seats, now with their new holders.
 4. Run `npm run data:licenses` if a pin changed, then `npm run typecheck`, `npm run lint` and `npm run test:fast`. Some tests name members who have left; correct those by hand.
 

@@ -33,8 +33,9 @@ jobs:
     # Runs took 27 to 36 minutes on the build host and the CI virtual machine between 2026-12-04 and
     # 2026-12-06, and 42 minutes on the build host under load (run 24146, 2026-12-06). On 2026-12-23,
     # with the host busier still, every test passed and the 60-minute limit then ended the run
-    # during the typecheck (run 25453), which stopped the deploy.
-    timeout-minutes: 90
+    # during the typecheck (run 25453), which stopped the deploy. On 2026-12-24 the build began after
+    # 78 minutes (run 25547).
+    timeout-minutes: 110
     env:
       ACCEPTANCE_TESTS: "1"
       # Date columns come back from pg as local-midnight Dates; pin the lane's timezone so subject hashes are reproducible.
@@ -73,7 +74,16 @@ jobs:
           apt-get update
           apt-get install --yes --no-install-recommends poppler-utils
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium
+        # The browser download has timed out on this runner and failed a deploy.
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            sleep $((attempt * 20))
+          done
+          exit 1
       - name: Configure isolated Compose namespace
         run: |
           : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY must be set}"

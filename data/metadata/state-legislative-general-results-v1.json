@@ -380662,7 +380662,7 @@
       "seats": 1,
       "candidates": [
         {
-          "name": "William W. O&#39;Brien",
+          "name": "William W. O'Brien",
           "rawParty": "DEM",
           "party": "Democratic",
           "votes": 5325,
@@ -380682,7 +380682,7 @@
       "democraticMarginPercentagePoints": 95.9,
       "contested": false,
       "sourceId": "ri-2024-general-representative-json",
-      "contestSha256": "d581b19eecbf9236484cee7ac1e93626ca660f5dc6ba443117e82ef4516af9f8"
+      "contestSha256": "481de7e94b05bc23585915a7480281ff9013256be5ee731013be97c27397d33a"
     },
     {
       "contestId": "ri:state-leg-general:2024:lower:55",
@@ -463451,7 +463451,7 @@
           "writeIn": false
         },
         {
-          "name": "Paul &quot;Rocky&quot; Dean",
+          "name": "Paul \"Rocky\" Dean",
           "rawParty": "Democratic",
           "party": "Democratic",
           "votes": 23929,
@@ -463471,7 +463471,7 @@
       "democraticMarginPercentagePoints": -41.6,
       "contested": true,
       "sourceId": "wa-2024-general-legislative-csv",
-      "contestSha256": "b01a6d8cf3b204d0c9c337ff87857d7d2f9d89278c01f74b40e468e83e5c19e4"
+      "contestSha256": "e73e5dbc3e739313d67acf7b54d8e849f824e893fffc929a25408cb40f37c62c"
     },
     {
       "contestId": "wa:state-leg-general:2024:lower:8:pos-1",
@@ -498271,6 +498271,6 @@
     "candidateVotes": 480910878,
     "multiMemberContests": 636
   },
-  "rowSetSha256": "85a64d0380a0afc6ebf605e81ef7f68b51e2504e7bbc6f1c94a9311abc0d6826",
-  "packageSha256": "9d900fe7ee3cc04cdb2e52dc03176cd6b8160ed739ffb767255410b32dd3d252"
+  "rowSetSha256": "3fb25fe7656267100bccd5405b72dc4bd9006db45923eec8c6dae94a1e32d137",
+  "packageSha256": "5713c1b382dda33cc1050c5fdefbd12e8f4a200e966cfeb30271aa2271c5d04e"
 }

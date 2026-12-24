@@ -62,7 +62,7 @@ export default async function OpenSeats({ searchParams }: { searchParams: Promis
               <tbody>{rows.map(([label, test, filter]) => <tr key={label}><th scope="row">{label}</th>{years.map((year) => { const count = all.filter((one) => one.year === year && test(one)).length; return <td key={year}>{count === 0 ? "0" : <Link prefetch={false} href={`/open-seats${openQuerySearch({ ...filter, year: String(year) })}#list`}>{fmtCount(count)}<span className="sr-only"> in {year}, {label.toLowerCase()}</span></Link>}</td>; })}</tr>)}</tbody>
             </table>
           </div>
-          <p className="seat-note">Most of these are term limits, which are known years ahead. Retirements are usually announced in the last year, so 2028 will grow. <Link href="/may-open">Which House seats may be next</Link>, and <Link href="/open-seat-primaries">what it takes to win one</Link>. {flips > 0 && `${fmtCount(flips)} Republican seats open by 2028 are in districts Harris won or lost by under 5 points.`}</p>
+          <p className="seat-note">Most of these are term limits, which are known years ahead. Retirements are usually announced in the last year, so 2028 will grow. <Link href="/may-open">Which House seats may be next</Link>, <Link prefetch={false} href="/in-the-news?about=leaving#list">headlines about leaving</Link>, and <Link href="/open-seat-primaries">what it takes to win one</Link>. {flips > 0 && `${fmtCount(flips)} Republican seats open by 2028 are in districts Harris won or lost by under 5 points.`}</p>
         </section>
 
         <section className="record-section" id="list" aria-labelledby="open-list">

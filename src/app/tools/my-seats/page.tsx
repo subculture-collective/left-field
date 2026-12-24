@@ -23,7 +23,7 @@ export default async function MySeatsPage({ searchParams }: Props) {
         <header className="tool-hero">
           <p className="eyebrow">PLANNING TOOL</p>
           <h1>Your seats</h1>
-          <p className="lede">Keep the seats you are working on in one place. Each visit shows what moved since the last one: who registered to run, a filing day set or changed, a new holder, a new score.</p>
+          <p className="lede">Keep the seats you are working on in one place. Each visit shows what moved since the last one: who registered to run, a filing day set or changed, a new holder, a new score, what papers wrote about whoever holds it.</p>
         </header>
         <SeatSearch action="/tools/my-seats" q={q} label="Add a seat" link={(seat, words) => <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{words}</Link> <KeepSeat id={seat.id} label={seat.label} /></>} />
         <MySeats />
@@ -33,6 +33,7 @@ export default async function MySeatsPage({ searchParams }: Props) {
             <li>The list, your notes and what you last saw are kept in this browser only. Clearing the browser’s data removes them, so save the list to a file if you would miss it.</li>
             <li>To show today’s facts the page sends the seats’ identifiers to this site, which answers and stores nothing. Your notes are never sent. The site’s visit records are off on this page.</li>
             <li>Federal registrations are refreshed weekly. A seat in a state legislature has no such list here, because each state keeps its own.</li>
+            <li>Headlines are read weekly, for Democrats only. A program picks them by name and <Link prefetch={false} href="/in-the-news#reading">makes mistakes</Link>.</li>
             <li>A list holds up to {WATCH_LIMIT} seats.</li>
           </ul>
         </section>

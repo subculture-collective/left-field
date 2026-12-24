@@ -114,10 +114,9 @@ jobs:
     needs: lfs
     if: github.repository == 'subculture-collective/left-field'
     runs-on: ubuntu-24.04
-    # test:acceptance takes 27-29 minutes on a typical hosted runner (the
-    # single-worker unit suite is about 18 of them), and slower runners
-    # need up to twice the database time.
-    timeout-minutes: 60
+    # On a slow hosted runner test:acceptance took 59 minutes with one unit
+    # worker: 26 for the unit suite, 18 for the browser and 10 for the database.
+    timeout-minutes: 90
     defaults:
       run:
         shell: bash
@@ -159,7 +158,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends poppler-utils
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium
+        # The browser download has timed out on this runner and failed a deploy.
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            sleep $((attempt * 20))
+          done
+          exit 1
       - name: Name the disposable Compose project
         run: |
           echo "COMPOSE_PROJECT_NAME=dsa_seats_acceptance_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_ENV"
@@ -210,6 +218,8 @@ jobs:
         env:
           # Inherited by the aggregate production build and its workers.
           NODE_OPTIONS: --max-old-space-size=2048
+          # The hosted runner has 4 CPUs and 16 GB; Gitea's 6 GB jobs keep to one.
+          ACCEPTANCE_UNIT_WORKERS: "3"
       - name: Retain browser failure evidence
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { acceptanceCommands, assertAcceptanceEnvironment, runAcceptance, spawnCommand } from "./test-acceptance";
+import { acceptanceCommandsFor, assertAcceptanceEnvironment, runAcceptance, spawnCommand } from "./test-acceptance";
 
 const safe = { ACCEPTANCE_TESTS: "1", DATABASE_URL: "postgresql://dsa_seats@127.0.0.1:5432/dsa_acceptance_integration_test", TEST_DATABASE_URL: "postgresql://dsa_seats@localhost:5432/dsa_acceptance_integration_test", QUERY_DATABASE_URL: "postgresql://dsa_seats@127.0.0.1:5432/dsa_acceptance_query_test", E2E_DATABASE_URL: "postgresql://dsa_seats@127.0.0.1:5432/dsa_acceptance_browser_test", WEB_DATABASE_URL: "postgresql://acceptance_web@127.0.0.1:5432/dsa_acceptance_browser_test", ACCEPTANCE_MAP_ARTIFACT_ROOT: join(tmpdir(), "dsa-seats-task13", "task10-maps"), E2E_MAP_PROFILE_PATH: "/maps/rel_task10_e2e_maps/geo_house_0" };
 const withDatabaseHost = (hostname: string) => Object.fromEntries(Object.entries(safe).map(([name, value]) => [name, name.endsWith("DATABASE_URL") ? value.replace(/(?:127\.0\.0\.1|localhost)/, hostname) : value]));
@@ -31,7 +31,7 @@ describe("acceptance harness", () => {
     expect(assertAcceptanceEnvironment({ ...ci, CI: "true", ACCEPTANCE_JOB_CONTAINER: "1", ACCEPTANCE_DATABASE_HOST: databaseHost })).toMatchObject({ integrationDatabaseUrl: expect.stringContaining(`@${databaseHost}:`) });
   });
   it("runs the pinned lane order with lane-specific environments", async () => {
-    expect(acceptanceCommands.map(({ lane, command, args }) => `${lane}: ${command} ${args.join(" ")}`)).toEqual([
+    expect(acceptanceCommandsFor().map(({ lane, command, args }) => `${lane}: ${command} ${args.join(" ")}`)).toEqual([
       "integration: npm run db:migrate", "integration: npm run test:integration", "integration: npm run test:run -- --exclude src/db/integration.test.ts --maxWorkers=1 --no-file-parallelism --pool=forks --execArgv=--max-old-space-size=2560", "query: npm run db:migrate", "query: npm run measure:task5-queries", "browser: npm run test:e2e:task13", "static: npm run typecheck", "static: npm run lint", "static: npm run build", "static: npm run data:verify", "static: npm audit --audit-level=low", "static: docker compose config -q", "static: npm run db:generate", "static: git diff --exit-code -- drizzle",
     ]);
     const environments = new Map<string, NodeJS.ProcessEnv>();
@@ -40,6 +40,12 @@ describe("acceptance harness", () => {
     expect(environments.get("npm run test:integration")).toMatchObject({ DATABASE_URL: safe.DATABASE_URL, TEST_DATABASE_URL: safe.DATABASE_URL, OFFICE_UNIVERSE_DATABASE_URL: safe.DATABASE_URL, WEB_DATABASE_URL: undefined });
     expect(environments.get("npm run measure:task5-queries")).toMatchObject({ DATABASE_URL: safe.QUERY_DATABASE_URL, TEST_DATABASE_URL: safe.QUERY_DATABASE_URL, QUERY_EVIDENCE_MODE: "verify", OFFICE_UNIVERSE_DATABASE_URL: undefined });
     expect(environments.get("npm run test:e2e:task13")).toMatchObject({ DATABASE_URL: safe.E2E_DATABASE_URL, TEST_DATABASE_URL: safe.E2E_DATABASE_URL, WEB_DATABASE_URL: safe.WEB_DATABASE_URL, OFFICE_UNIVERSE_DATABASE_URL: undefined });
+  });
+  it("runs the unit suite side by side where the runner has room", async () => {
+    const calls: string[] = []; vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+    await runAcceptance({ ...safe, ACCEPTANCE_UNIT_WORKERS: "3" }, (_command, args) => { calls.push(args.join(" ")); return { status: 0, output: "passed\n" }; });
+    expect(calls).toContain("run test:run -- --exclude src/db/integration.test.ts --maxWorkers=3 --pool=forks --execArgv=--max-old-space-size=2560");
+    for (const value of ["0", "9", "3.5", "all", ""]) await expect(runAcceptance({ ...safe, ACCEPTANCE_UNIT_WORKERS: value }, () => { throw new Error("ran"); })).rejects.toThrow("ACCEPTANCE_UNIT_WORKERS");
   });
   it("fails before later lanes can run when a test reports skips", async () => {
     const calls: string[] = []; vi.spyOn(process.stdout, "write").mockImplementation(() => true);

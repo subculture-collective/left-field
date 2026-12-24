@@ -1,7 +1,7 @@
 import { scoreSeat, type SeatRoute, type SeatScoreDriver } from "@/lib/seat-score";
 
 import { democraticFiling, democraticFilingIndex } from "./democratic-filing";
-import { knownNamesOf, uniqueHolderMatch, type HolderName } from "./holder-name-match";
+import { holderMatches, knownNamesOf, uniqueHolderMatch, type HolderName } from "./holder-name-match";
 import { resolveHolderPrimary } from "./seat-outcome-resolver";
 import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { REFRESH_INPUTS } from "./refresh-inputs";
@@ -341,14 +341,7 @@ export function buildStateLegislativeScoreV01Projection(
     const key = `${contest.stateCode}|${contest.chamber}|${contest.districtKey}`;
     byDistrict.set(key, [...(byDistrict.get(key) ?? []), contest]);
   }
-  const familyToken = (value: string): string => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
-  const namesHolder = (contest: StateGeneralContest, seat: StateLegislativeRosterRow): boolean => {
-    const family = familyToken(seat.familyName).split(" ").filter(Boolean), given = familyToken(seat.givenName).split(" ")[0] ?? "";
-    return family.length > 0 && contest.candidates.some((candidate) => {
-      const tokens = familyToken(candidate.name).split(" ");
-      return !candidate.writeIn && family.every((part) => tokens.includes(part)) && (given === "" || tokens.includes(given) || tokens[0]?.[0] === given[0]);
-    });
-  };
+  const namesHolder = (contest: StateGeneralContest, seat: StateLegislativeRosterRow): boolean => contest.candidates.some((candidate) => !candidate.writeIn && holderMatches(holderNameOf(seat), candidate.name));
   const directMatch = (seat: StateLegislativeRosterRow, contests: readonly StateGeneralContest[]): StateGeneralContest | null => {
     const named = contests.filter((contest) => namesHolder(contest, seat));
     return named.length === 1 ? named[0]! : null;
@@ -385,12 +378,7 @@ export function buildStateLegislativeScoreV01Projection(
       holderName: seat.name, openStatesId: seat.openStatesId, incumbentParty: seat.rawParty,
       primaryFeasibility: evidence.primaryFeasibility, primaryEvidenceStatus: evidence.status, primaryEvidenceContestId: evidence.contestId, primaryEvidenceCycleYear: evidence.cycleYear, ...(evidence.contest ? { primaryEvidenceContest: evidence.contest } : {}), termYears,
     };
-    const holderLine = (contest: StateGeneralContest | null): StateGeneralContest["candidates"][number] | null => {
-      if (!contest) return null;
-      const family = familyToken(seat.familyName).split(" ").filter(Boolean), given = familyToken(seat.givenName).split(" ")[0] ?? "";
-      const named = contest.candidates.filter((candidate) => { const tokens = familyToken(candidate.name).split(" "); return !candidate.writeIn && family.length > 0 && family.every((part) => tokens.includes(part)) && (given === "" || tokens.includes(given) || tokens[0]?.[0] === given[0]); });
-      return named.length === 1 ? named[0]! : null;
-    };
+    const holderLine = (contest: StateGeneralContest | null): StateGeneralContest["candidates"][number] | null => contest && uniqueHolderMatch(holderNameOf(seat), contest.candidates.filter((candidate) => !candidate.writeIn));
     // The holder is among the contest's named winners, or else its `seats` highest named candidates, matched the way the outcome ledger matches
     // holders (nicknames such as Bill for William, "LAST, First" ballots).
     const holderWon = (contest: StateGeneralContest): boolean => {

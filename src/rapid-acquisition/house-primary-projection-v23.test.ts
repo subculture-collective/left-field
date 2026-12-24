@@ -17,5 +17,5 @@ describe("rapid House primary projection v23", () => {
     expect(validateHousePrimaryProjectionV23(value)).toEqual(value);
     const ledger = buildHousePrimaryCoverageLedgerV23(value);
     expect(ledger.rows.find((row) => row.stateCode === "HI" && row.cycleYear === 2026)).toMatchObject({ retainedArtifactCount: 1, parsedDistrictCount: 2, sourceAbsentDistrictCount: 0, status: "parsed", artifactLockIds: ["hi-2026-primary-summary"] });
-  }, 30_000);
+  });
 });

@@ -165,7 +165,7 @@ describe("runSource", () => {
     const hooks = { peak: 0, staged: 0, loaded: 0 };
     await runSource(adapter(1_000_000, hooks), { pool: pool(), releaseId: "rel_fixture" as never, sourceId: "src_fixture" as never, cutoff: new Date("2025-01-01Z"), maxBatchSize: 257 });
     expect(hooks).toEqual({ peak: 257, staged: 1_000_000, loaded: 1 });
-  }, 20_000);
+  });
   it("does not load when dry-run or staged validation fails", async () => {
     const dry = { peak: 0, staged: 0, loaded: 0 }; await runSource(adapter(2, dry), { pool: pool(), releaseId: "rel_fixture" as never, sourceId: "src_fixture" as never, cutoff: new Date("2025-01-01Z"), dryRun: true }); expect(dry.loaded).toBe(0);
     const invalid = { peak: 0, staged: 0, loaded: 0, issue: true };

@@ -22,7 +22,7 @@ describe("rapid South Carolina House-primary results v3", () => {
       identity: null,
       scoreEligible: false,
     });
-  }, 30_000);
+  });
 
   it("rejects lifecycle or source-result mutation", () => {
     const value = structuredClone(buildSouthCarolinaPrimaryResultsV3()) as unknown as Record<string, unknown>;
@@ -30,5 +30,5 @@ describe("rapid South Carolina House-primary results v3", () => {
     row.scoreEligible = true;
     row.sourceWinnerCandidateName = "Frederick R Goodwin";
     expect(() => validateSouthCarolinaPrimaryResultsV3(value)).toThrow("SOUTH_CAROLINA_RESULTS_V3_INVALID");
-  }, 30_000);
+  });
 });
