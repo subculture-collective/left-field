@@ -65,8 +65,10 @@ export const acceptanceCommandsFor = (workers = 1): readonly AcceptanceCommand[]
   { lane: "integration", command: "npm", args: ["run", "test:run", "--", "--exclude", "src/db/integration.test.ts", `--maxWorkers=${workers}`, ...(workers === 1 ? ["--no-file-parallelism"] : []), "--pool=forks", "--execArgv=--max-old-space-size=2560"] },
   { lane: "query", command: "npm", args: ["run", "db:migrate"] },
   { lane: "query", command: "npm", args: ["run", "measure:task5-queries"] },
+  // The browser tests open the build.
+  { lane: "static", command: "npm", args: ["run", "build"] },
   { lane: "browser", command: "npm", args: ["run", "test:e2e:task13"] },
-  ...(["typecheck", "lint", "build", "data:verify"] as const).map(script => ({ lane: "static" as const, command: "npm", args: ["run", script] })),
+  ...(["typecheck", "lint", "data:verify"] as const).map(script => ({ lane: "static" as const, command: "npm", args: ["run", script] })),
   { lane: "static", command: "npm", args: ["audit", "--audit-level=low"] },
   { lane: "static", command: "docker", args: ["compose", "config", "-q"] },
   { lane: "static", command: "npm", args: ["run", "db:generate"] },
