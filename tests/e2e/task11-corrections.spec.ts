@@ -22,8 +22,8 @@ test("default correction status is dark: no controls, collection API, or form ch
   const response = await navigate(page, "/corrections?release=rel_browser&seat=seat_browser");
 
   expect(await response?.text()).not.toContain("<form");
-  await expect(page.getByRole("heading", { name: "Corrections are not enabled here" })).toBeVisible();
-  await expect(page.getByText("Private collection is privacy-gated")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Report an error" })).toBeVisible();
+  await expect(page.getByText("There is no form here")).toBeVisible();
   await expect(page.locator("main").getByRole("link", { name: "info@subcult.tv" })).toHaveAttribute("href", "mailto:info@subcult.tv?subject=Left%20Field%20correction%3A%20seat_browser");
   await expect(page.locator("main form, main input, main select, main textarea, main button")).toHaveCount(0);
   expect(traffic.requests).toEqual([]);

@@ -56,7 +56,7 @@ const LOW_BUDGET = 250_000;
 export function homeFindings(): readonly Finding[] {
   const findings: Finding[] = [];
   const poor = primaryChallenges().filter(({ raised }) => raised === null || raised.dollars < LOW_BUDGET), poorWon = poor.filter(({ won }) => won).length;
-  findings.push({ figure: `${poorWon} of ${count(poor.length)}`, says: `people who raised under $250,000 have beaten a sitting House Democrat in a primary since ${CHALLENGE_YEARS.at(-1)}.`, href: "/challengers", more: "What it takes to win" });
+  findings.push({ figure: `${poorWon} of ${count(poor.length)}`, says: `primary challenges to a sitting House Democrat that raised under $250,000 have won since ${CHALLENGE_YEARS.at(-1)}.`, href: "/challengers", more: "What it takes to win" });
   const { both, left } = backingRecords("open");
   findings.push({ figure: `${both.won} of ${both.backed}`, says: `candidates with a group on the left and a union behind them won an open House Democratic primary. With the left alone it was ${left.won} of ${left.backed}.`, href: "/endorsements", more: "Whom to ask first" });
   const years = outsideYears(), latest = years.at(-1), before = years.at(-2);

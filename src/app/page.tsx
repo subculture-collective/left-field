@@ -44,7 +44,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
     { href: "/tools/goals", name: "Vote goals", what: "Your votes to win, precinct by precinct" },
     { href: "/tools/polling", name: "Poll the district", what: "Sample, questions, weights and methods", isPrivate: true },
     { href: "/open-seat-primaries", name: "Win an open House seat", what: "What winners paid, and when the left’s won" },
-    { href: "/legislative-costs", name: "Set a budget", what: "What legislative primaries cost" },
+    { href: "/legislative-costs", name: "Set a budget", what: "What legislative primaries cost in Massachusetts" },
     { href: "/endorsements", name: "Whom to ask first", what: "Whose endorsement goes with winning" },
     { href: "/tools/brief", name: "Write the brief", what: "A few printed pages for the people who decide" },
     { href: "/ballot-access", name: "Get on the ballot", what: "Fees and signatures in every state" },

@@ -6,7 +6,7 @@ import { wholePercent } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
-import { WordButton } from "@/components/word-button";
+import { PrintButton, WordButton } from "@/components/word-button";
 import { votersToSwitch } from "@/components/seat-intelligence";
 import { SeatSearch } from "@/components/seat-search";
 import { ballotRuleFor, ballotWords } from "@/lib/ballot-access";
@@ -65,7 +65,7 @@ export default async function Compare({ searchParams }: Props) {
 
         {rows.length === 1 && <p className="seat-gap">One seat is here. Add another to compare it with.</p>}
         {lines.length > 0 && <section className="compare-lines" aria-labelledby="compare-differ"><h2 id="compare-differ">Where they differ most</h2><ul>{lines.map((text) => <li key={text}>{text}</li>)}</ul></section>}
-        {rows.length > 1 && <p><WordButton className="button" fileName="seats-compared" title={`Seats compared: ${rows.map(({ seat }) => seat.label).join(", ")}`} footer={`Seats compared: ${rows.map(({ seat }) => seat.label).join(", ")}`} /></p>}
+        {rows.length > 1 && <p className="plan-actions"><PrintButton className="button" /> <WordButton className="button" fileName="seats-compared" title={`Seats compared: ${rows.map(({ seat }) => seat.label).join(", ")}`} footer={`Seats compared: ${rows.map(({ seat }) => seat.label).join(", ")}`} /></p>}
         {rows.length > 0 && (
           <div className="table-wrap" tabIndex={0} role="region" aria-label="The seats compared">
             <table className={`compare-table compare-${rows.length}`}>
@@ -87,7 +87,7 @@ export default async function Compare({ searchParams }: Props) {
               <tbody>
                 {group("Winning it")}
                 {line("Last primary", ({ seat }) => <PrimaryCell seat={seat} />)}
-                {line("Voters who could have changed that primary", ({ seat }) => seat.primary?.contested && seat.primary.lead ? fmtCount(votersToSwitch(seat.primary.lead)) : <Gap reason={seat.primary ? "The primary was not contested, or the holder was not in it." : seat.primaryReason ?? "Left Field has no primary result here."} />)}
+                {line("Switched votes that would change that winner", ({ seat }) => seat.primary?.contested && seat.primary.lead ? fmtCount(votersToSwitch(seat.primary.lead)) : <Gap reason={seat.primary ? "The primary was not contested, or the holder was not in it." : seat.primaryReason ?? "Left Field has no primary result here."} />)}
                 {rows.some(({ seat }) => leftVoteFor(seat)) && line("For the candidate Bernie Sanders endorsed", ({ seat }) => { const vote = leftVoteFor(seat); return vote ? <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/primary?contest=${vote.primary.id}`}><strong>{Math.round(vote.here)}%</strong></Link><small>{leftVoteNote(vote)}</small></> : <Gap reason="No statewide or citywide primary is counted by district here." />; })}
                 {line("Votes to win a primary", (row) => <VotesToWin row={row} race="primary" />)}
                 {line("Last general", ({ seat }) => <GeneralCell seat={seat} />)}

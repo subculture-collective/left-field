@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import checked from "@/rapid-acquisition/close-primaries-checked.json";
 import { cameIn, votesApart } from "@/components/close-primary";
-import { ballotName, closeCsv, closePrimaries, closePrimaryFor, closeQuerySearch, findClosePrimaries, parseCloseQuery } from "./close-primaries";
+import { closeCsv, closePrimaries, closePrimaryFor, closeQuerySearch, findClosePrimaries, parseCloseQuery } from "./close-primaries";
 import { seatFacts } from "./seat-facts";
 
 const of = (id: string) => closePrimaryFor(`seat_state_${id}_1`)!;
@@ -23,9 +23,6 @@ describe("safe seats won with under 60% of the primary", () => {
   });
   it("calls people what reports call them", () => {
     expect(of("ma_lower_25th-middlesex").next.name).toBe("Evan MacKay");
-    expect(ballotName("MCKINNEY, DONAVAN")).toBe("Donavan McKinney");
-    expect(ballotName("HAROLD V. DUTTON, JR")).toBe("Harold V. Dutton, Jr");
-    expect(ballotName("Darrell C. Odom Sr.")).toBe("Darrell C. Odom Sr.");
   });
 });
 

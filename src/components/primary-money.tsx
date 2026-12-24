@@ -47,7 +47,7 @@ function Challenges({ challenges, holder, most, links }: { challenges: readonly 
           <tbody>{shown.map((one) => <tr key={one.id}><th scope="row">{one.challenger}</th><td>{one.seat}, {one.year}</td><td>{percent(one.share)}</td><td>{one.raised === null ? "No report" : <>{one.raised.dollars > 0 ? fmtDollars(one.raised.dollars) : "Nothing"}{one.raised.through === null && "*"}</>}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="seat-note">{rest > 0 && `The ${fmtCount(shown.length)} who did best of ${fmtCount(challenges.length)}. `}Primaries since 2018. Raised is what the campaign had reported by about 20 days before the vote{whole ? "; an asterisk marks a total for the whole two years" : ""}. “No report” usually means under $5,000.{links && <> <Link prefetch={false} href="/challengers">What it has taken to beat a sitting House Democrat</Link></>}</p>
+      <p className="seat-note">{rest > 0 && `The ${fmtCount(shown.length)} best results of ${fmtCount(challenges.length)}. `}Primaries since 2018. Raised is what the campaign had reported by about 20 days before the vote{whole ? "; an asterisk marks a total for the whole two years" : ""}. “No report” usually means under $5,000.{links && <> <Link prefetch={false} href="/challengers">What it has taken to beat a sitting House Democrat</Link></>}</p>
     </>
   );
 }
@@ -89,9 +89,9 @@ export function PrimaryMoney({ seat, memberId, most = 6, links = true }: { seat:
 
 /** The two facts above worth leading with. */
 export function moneyFindings(seat: SeatFacts, memberId: string | undefined): string[] {
-  const race = raceForSeat(seat), challenges = memberId && seat.party === "Democratic" ? challengesTo(memberId) : [], best = [...challenges].sort((left, right) => right.share - left.share)[0], years = [...new Set(challenges.map(({ year }) => year))].sort();
+  const race = raceForSeat(seat), challenges = memberId && seat.party === "Democratic" ? challengesTo(memberId) : [], best = [...challenges].sort((left, right) => right.share - left.share)[0], people = new Set(challenges.map(({ person }) => person)).size, years = [...new Set(challenges.map(({ year }) => year))].sort();
   return [
     ...(race && race.total >= 100_000 ? [`Groups outside the campaigns spent ${fmtDollars(race.total)} on the ${race.year} Democratic primary for this seat.`] : []),
-    ...(best && challenges.length > 1 ? [`${fmtCount(challenges.length)} people have run against ${seat.holder} in primaries since 2018, in ${listed(years.map(String))}. ${best.challenger} ${best.won ? "won with" : "did best, with"} ${percent(best.share)} in ${best.year}.`] : []),
+    ...(best && challenges.length > 1 ? [`${people === 1 ? "One person has" : `${fmtCount(people)} people have`} run against ${seat.holder} in primaries since 2018, in ${listed(years.map(String))}. ${best.challenger} ${best.won ? "won with" : "did best, with"} ${percent(best.share)} in ${best.year}.`] : []),
   ];
 }

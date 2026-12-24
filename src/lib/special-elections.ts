@@ -24,6 +24,8 @@ interface Checked {
   readonly date?: string; readonly dateNote?: string; readonly primary?: string; readonly runoff?: string;
   readonly filingDeadline?: string; readonly filingNote?: string;
   readonly official?: string; readonly sources: readonly string[];
+  /** A newer or better report of the vacancy than the running list gives. */
+  readonly source?: RaceSource;
   readonly why?: string; readonly candidates?: readonly RaceCandidate[];
   /** People on the running list who did not file. */
   readonly out?: readonly string[];
@@ -54,7 +56,7 @@ export const SPECIALS_READ = specials.read;
 export const SPECIALS_PAGES: readonly Readonly<{ title: string; url: string }>[] = specials.pages;
 const CHECKED: Readonly<Record<string, Checked>> = byHand as Record<string, Checked>;
 const OFFICES = { congress: "U.S. House", senate: "U.S. Senate", governor: "Governor", upper: "Senate", lower: "House", council: "Council" } as const;
-const LOWER_NAMES: Readonly<Record<string, string>> = { CA: "Assembly", NV: "Assembly", NJ: "Assembly", NY: "Assembly", WI: "Assembly" };
+export const LOWER_NAMES: Readonly<Record<string, string>> = { CA: "Assembly", NV: "Assembly", NJ: "Assembly", NY: "Assembly", WI: "Assembly" };
 const officeOf = ({ state, chamber, district }: RacePlace): string => chamber === "congress" ? `${state}-${district}, ${OFFICES.congress}` : chamber === "senate" ? `${US_STATE_NAMES[state]}, ${OFFICES.senate}` : chamber === "council" ? `DC Council, ${/^\d/.test(district) ? `Ward ${district}` : district}` : `${US_STATE_NAMES[state]} ${chamber === "lower" ? LOWER_NAMES[state] ?? OFFICES.lower : OFFICES[chamber]} ${district}`;
 export const raceId = ({ state, chamber, district }: RacePlace): string => `${state}-${chamber}-${district}`.toLowerCase();
 
@@ -67,7 +69,7 @@ export function readRace(row: ListedRace, checked: Checked | undefined = CHECKED
   const moved = checked?.date && row.date && row.date !== checked.date ? `Wikipedia’s list now gives ${fmtDay(row.date)} instead.` : "";
   return {
     id: raceId(row), stateCode: row.state, stateName: US_STATE_NAMES[row.state]!, office: officeOf(row),
-    holder: row.holder, party: row.party, why: checked?.why ?? row.why.replace(/^(?:Incumbent|Representative-elect|Senator-elect) (\w)/, (_, letter: string) => letter.toUpperCase()).replace(/ TBD,?/, " on a day not yet set"), source: row.source && { ...row.source, publisher: row.source.publisher.replace(/^www\./, "") }, note: checked?.open ? null : row.note ?? null,
+    holder: row.holder, party: row.party, why: checked?.why ?? row.why.replace(/^(?:Incumbent|Representative-elect|Senator-elect) (\w)/, (_, letter: string) => letter.toUpperCase()).replace(/ TBD,?/, " on a day not yet set"), source: checked?.source ?? (row.source && { ...row.source, publisher: row.source.publisher.replace(/^www\./, "") }), note: checked?.open ? null : row.note ?? null,
     date: checked?.date ?? row.date, dateNote: [checked?.dateNote, moved].filter(Boolean).join(" ") || null, primary: checked?.primary ?? null, runoff: checked?.runoff ?? null,
     filingDeadline: checked?.filingDeadline ?? null, filingNote: checked?.filingNote ?? null,
     official: checked?.official ?? null, sources: checked?.sources ?? [], confidence: checked?.confidence ?? "none", checkedOn: checked?.on ?? null,

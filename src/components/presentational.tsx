@@ -157,20 +157,6 @@ export function Shell({ children }: { children: ReactNode }) {
     </>
   );
 }
-export function Notice({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="notice" aria-labelledby="notice-title">
-      <h2 id="notice-title">{title}</h2>
-      <div>{children}</div>
-    </section>
-  );
-}
 export function RouteState({
   code,
 }: {

@@ -36,7 +36,7 @@ export default async function WhoPays({ searchParams }: { searchParams: Promise<
           <p>Half of the group is above each figure and half below.</p>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="The middle member of each party and chamber">
             <table className="area-table money-figures">
-              <thead><tr><th scope="col">Group</th><th scope="col">Gave $200 or less</th><th scope="col">Gave more</th><th scope="col">PACs</th><th scope="col">Corporations’ own PACs</th><th scope="col">Got money through AIPAC’s PAC</th></tr></thead>
+              <thead><tr><th scope="col">Group</th><th scope="col">Gave $200 or less</th><th scope="col">Gave more</th><th scope="col">PACs</th><th scope="col">Corporations’ own PACs</th><th scope="col">Had money through AIPAC’s PAC in those years</th></tr></thead>
               <tbody>{peers.map((one) => <tr key={one.name}><th scope="row">{one.name}</th><td>{roundShare(one.small)}</td><td>{roundShare(one.large)}</td><td>{roundShare(one.pacs)}</td><td>{fmtDollars(one.corporate)}</td><td>{one.anyAipac} of {one.members}</td></tr>)}</tbody>
             </table>
           </div>
@@ -57,7 +57,7 @@ export default async function WhoPays({ searchParams }: { searchParams: Promise<
 
         <section className="record-section" aria-labelledby="mm-aipac">
           <h2 id="mm-aipac">Money through AIPAC’s PAC</h2>
-          <p>AIPAC opened a PAC in December {began}. It has sent {fmtDollars(sent)} to {fmtCount(reached)} of today’s members. Most of it came from donors who gave through the PAC and chose the candidate; a PAC may give a campaign only $5,000 of its own for each election. {fmtCount(untouched)} of {fmtCount(houseDemocrats.length)} House Democrats have had nothing from it. What AIPAC’s super PAC spends on ads is separate, on <Link href="/outside-money">outside money</Link>.</p>
+          <p>AIPAC opened a PAC in December {began}. It has sent {fmtDollars(sent)} to {fmtCount(reached)} of today’s members. Most of it came from donors who gave through the PAC and chose the candidate; a PAC may give a campaign only $5,000 of its own for each election. {fmtCount(untouched)} of {fmtCount(houseDemocrats.length)} House Democrats have had nothing from it since then. What AIPAC’s super PAC spends on ads is separate, on <Link href="/outside-money">outside money</Link>.</p>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Democrats sent the most through AIPAC's PAC">
             <table className="area-table money-figures">
               <thead><tr><th scope="col">Democrats sent the most</th><th aria-hidden="true" /><th scope="col">Since {began}</th></tr></thead>

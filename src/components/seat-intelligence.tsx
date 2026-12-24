@@ -52,7 +52,7 @@ function Contest({ title, contest, reason, extra }: { title: string; contest: Se
         {totalVotes !== null && <div><dt>Votes cast</dt><dd>{fmtCount(totalVotes)}</dd></div>}
         {contested && holderVotes !== null && <div><dt>For the holder</dt><dd>{fmtCount(holderVotes)}{share !== null ? ` · ${percent(share)}` : ""}</dd></div>}
         {contested && lead !== null && <div><dt>{won === false ? "Short of winning by" : places > 1 ? "Lead over the first to miss" : "Lead over the runner-up"}</dt><dd>{fmtCount(Math.abs(lead))} votes</dd></div>}
-        {contested && lead !== null && lead !== 0 && places === 1 && <div className="seat-key"><dt>Voters who could have changed the result</dt><dd>{fmtCount(votersToSwitch(lead))}</dd></div>}
+        {contested && lead !== null && lead !== 0 && places === 1 && <div className="seat-key"><dt>Switched votes that would change the winner</dt><dd>{fmtCount(votersToSwitch(lead))}</dd></div>}
       </dl>
       {extra}
     </article>

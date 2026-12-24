@@ -121,11 +121,11 @@ test("keeps default address lookup disabled and exposes the correction entry poi
   const addressRequests: string[] = [];
   page.on("request", request => { if (request.url().includes("/api/address/")) addressRequests.push(request.url()); });
   await navigate(page, "/lookup");
-  await expect(page.getByRole("heading", { name: "Address lookup is not enabled here" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Address lookup is off" })).toBeVisible();
   await expect(page.getByLabel("Street address")).toHaveCount(0);
   expect(addressRequests).toEqual([]);
   await navigate(page, "/corrections");
-  await expect(page.getByRole("heading", { name: "Corrections are not enabled here" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Report an error" })).toBeVisible();
 });
 
 test("no page is wider than the screen", async ({ page }) => {

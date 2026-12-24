@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { WordButton } from "@/components/word-button";
+import { PrintButton, WordButton } from "@/components/word-button";
 import type { PetitionGoal } from "@/lib/ballot-access";
 import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, sharedWords, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
 import { costOf, type VotePrice } from "@/lib/vote-price";
@@ -128,7 +128,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
         {warnings.map((warning) => <p key={warning} className="plan-warning">{warning}</p>)}
         {shared && <p className="plan-warning">{sharedWords(shared)} Set the share to aim for with that in mind: half of the votes is more than anyone needs.</p>}
         {statewide && <p className="plan-warning">A statewide race is won mostly on air and in the press. Read the field numbers as a check on scale, not as a plan.</p>}
-        <p className="plan-actions"><button type="button" className="button" onClick={() => window.print()}>Print this plan</button> <WordButton className="button" fileName={`campaign-plan${seat ? `-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : ""}`} title={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} footer={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} />{Object.keys(overrides).length > 0 && <button type="button" className="plan-reset" onClick={() => setOverrides({})}>Undo all changes</button>}</p>
+        <p className="plan-actions"><PrintButton className="button">Print this plan</PrintButton> <WordButton className="button" fileName={`campaign-plan${seat ? `-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : ""}`} title={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} footer={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} />{Object.keys(overrides).length > 0 && <button type="button" className="plan-reset" onClick={() => setOverrides({})}>Undo all changes</button>}</p>
       </section>
 
       <section className="plan-grid" aria-labelledby="plan-grid-title">

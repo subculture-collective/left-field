@@ -11,7 +11,7 @@ import { listed } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/legislative-costs", "What a legislative primary costs", "What candidates spent in contested Democratic primaries for state legislatures in Massachusetts since 2020, what it bought, and what the people who beat a sitting member spent.");
+export const metadata: Metadata = pageMetadata("/legislative-costs", "What a legislative primary costs in Massachusetts", "What candidates spent in contested Democratic primaries for state legislatures in Massachusetts since 2020, what it bought, and what the people who beat a sitting member spent.");
 
 const spent = (value: number | null): string => value === null ? "No total" : value > 0 ? fmtDollars(value) : "Nothing";
 
@@ -32,8 +32,8 @@ export default async function LegislativeCosts({ searchParams }: { searchParams:
       <main id="content" className="page calendar-page money-page">
         <header className="tool-hero">
           <p className="eyebrow">MASSACHUSETTS · {Math.min(...COST_YEARS)} TO {Math.max(...COST_YEARS)} · {fmtCount(COST_RACES.length)} PRIMARIES</p>
-          <h1>What a legislative primary costs</h1>
-          <p className="lede">In Massachusetts, the middle winner of a contested Democratic primary for a house seat spent about {fmtDollars(open.winner)} when no Democratic member was running. Congress costs many times more: the middle campaign that <Link href="/challengers">beat a sitting House Democrat</Link> since 2018 paid out {fmtDollars(congress)}, and the middle winner of a safe <Link href="/open-seat-primaries">open House seat</Link> {fmtDollars(openNorm(true).middle)}.</p>
+          <h1>What a legislative primary costs in Massachusetts</h1>
+          <p className="lede">The middle winner of a contested Democratic primary for a house seat spent about {fmtDollars(open.winner)} when no Democratic member was running. Congress costs many times more: the middle campaign that <Link href="/challengers">beat a sitting House Democrat</Link> since 2018 paid out {fmtDollars(congress)}, and the middle winner of a safe <Link href="/open-seat-primaries">open House seat</Link> {fmtDollars(openNorm(true).middle)}.</p>
         </header>
 
         <section className="record-section" aria-labelledby="norms">

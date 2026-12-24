@@ -66,7 +66,7 @@ describe("how the candidate Bernie Sanders endorsed did in a seat", () => {
   it("compares the district with the whole state or city", () => {
     const davila = leftVoteFor(seat("NY House 53"))!;
     expect(davila).toMatchObject({ name: "Zohran Mamdani", rank: 1, of: 65 }); expect(davila.here).toBeGreaterThan(75);
-    expect(leftVoteWords(davila)).toBe("Zohran Mamdani, whom Bernie Sanders endorsed, got 75% of first choices here in the 2025 Democratic primary for mayor of New York City, against 44% in the whole city."); expect(leftVoteNote(davila)).toBe("Mamdani, 2025. 44% in the whole city");
+    expect(leftVoteWords(davila)).toBe("Zohran Mamdani, whom Bernie Sanders endorsed, got 75% of first choices here in the 2025 Democratic primary for mayor of New York City, against 44% in the whole city."); expect(leftVoteNote(davila)).toBe("Zohran Mamdani for mayor, 2025. 44% in the whole city");
     expect(leftVoteWords(leftVoteFor(seat("ME House 14"))!)).toMatch(/against 72% in all of Maine\. Graham Platner withdrew/);
   });
   it("says nothing where he endorsed nobody, or where nothing was counted", () => { expect(leftVoteFor(seat("RI House 8"))).toBeNull(); expect(leftVoteFor(seat("WI-02"))).toBeNull(); expect(leftVoteFor(seat("MA-S1"))).toBeNull(); });

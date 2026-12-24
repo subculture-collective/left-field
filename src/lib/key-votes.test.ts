@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { CAST_WORDS, castOn, enoughVotes, KEY_VOTES, LEFT_MEMBERS, membersVotes, VOTE_TOPICS, voteFindings, votePeers, votePeersOf, votesForSeat, VOTES_THROUGH } from "./key-votes";
+import { CAST_WORDS, castOn, enoughVotes, KEY_VOTES, LEFT_MEMBERS, membersVotes, setsTheLeft, VOTE_TOPICS, voteFindings, votePeers, votePeersOf, votesForSeat, VOTES_THROUGH } from "./key-votes";
 import { findVotes, parseVoteQuery, VOTE_SEATS, VOTE_SORTS, votesCsv, voteQuerySearch } from "./key-votes-view";
 import { parseDelimited } from "./polling/csv";
 import { seatFacts } from "./seat-facts";
@@ -67,7 +67,9 @@ describe("how a member voted", () => {
     for (const { against, votes, members } of votePeers()) { expect(members).toBeGreaterThan(40); expect(against).toBeLessThanOrEqual(votes); }
   });
   it("says it in a sentence, and says nothing about someone with too few votes", () => {
-    expect(voteFindings(of("NY-14"))).toEqual([expect.stringMatching(/took the left’s side on all \d+ of the votes that split House Democrats; the middle House Democrat went against it on/)]);
+    expect(voteFindings(of("NY-14"))).toEqual([expect.stringMatching(/^Alexandria Ocasio-Cortez is one of the seven House members whose votes are what Left Field calls the left’s side; the middle House Democrat went against it on \d+ of \d+\.$/)]);
+    expect(voteFindings(of("WA-07")).join(" ")).toMatch(/took the left’s side on all|voted against the left’s side on/);
+    expect(membersVotes().filter(({ seat }) => setsTheLeft(seat)).length).toBe(LEFT_MEMBERS.house.length + LEFT_MEMBERS.senate.length);
     expect(voteFindings(of("TX-28")).join(" ")).toMatch(/voted against the left’s side on \d+ of \d+ .* sided with most Republicans on \d+%/);
     expect(voteFindings(undefined)).toEqual([]);
     for (const row of membersVotes().filter((one) => !enoughVotes(one))) expect(voteFindings(row)).toEqual([]);

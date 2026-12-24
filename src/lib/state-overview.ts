@@ -4,6 +4,7 @@ import { largestPlaces, type LargestPlace } from "./district-areas";
 import { filingCalendar, type FilingEntry } from "./filing-calendar";
 import type { PriorityChamber } from "./house-priority-index";
 import { issueResults, type IssueResult } from "./issue-results";
+import { nextHolder } from "./next-holder";
 import { registeredFor, type RegisteredCandidate } from "./registered-candidates";
 import { CHAMBER_NAMES, seatFacts, type SeatFacts } from "./seat-facts";
 import { partyPrimaryShare } from "./seat-finder";
@@ -68,6 +69,8 @@ export interface StateOverview {
   /** The highest-ranked seats, best first, among those in the upper half of the country's scores. */
   readonly leads: readonly SeatFacts[];
   readonly unranked: number;
+  /** Seats that would lead the list had somebody new not won them in 2026: the score describes whoever is leaving. */
+  readonly replaced: number;
   readonly registered: readonly Readonly<{ seat: SeatFacts; people: readonly RegisteredCandidate[] }>[];
   readonly filings: readonly FilingEntry[];
   readonly issues: readonly IssueResult[];
@@ -89,10 +92,10 @@ const upperHalf = (): number => (half ??= seatFacts().filter(({ rank }) => rank 
 export function stateOverview(code: string): StateOverview | null {
   const name = Object.prototype.hasOwnProperty.call(US_STATE_NAMES, code) ? US_STATE_NAMES[code]! : null;
   if (!name) return null;
-  const seats = seatsOfState(code), legislature = seats.filter(({ chamber }) => chamber === "state_house" || chamber === "state_senate");
+  const seats = seatsOfState(code), legislature = seats.filter(({ chamber }) => chamber === "state_house" || chamber === "state_senate"), high = seats.filter(({ rank }) => rank !== null && rank <= upperHalf());
   return {
     code, name, seats, offices: officesOf(code), legislature: marginBands(legislature),
-    unranked: seats.filter(({ rank }) => rank === null).length, leads: seats.filter(({ rank }) => rank !== null && rank <= upperHalf()).sort((left, right) => left.rank! - right.rank! || left.label.localeCompare(right.label)).slice(0, LEADS),
+    unranked: seats.filter(({ rank }) => rank === null).length, replaced: high.filter((seat) => nextHolder(seat).isNew).length, leads: high.filter((seat) => !nextHolder(seat).isNew).sort((left, right) => left.rank! - right.rank! || left.label.localeCompare(right.label)).slice(0, LEADS),
     registered: seats.flatMap((seat) => { const people = registeredFor(seat)?.candidates.filter(({ standing }) => standing === null) ?? []; return people.length ? [{ seat, people }] : []; }).sort((left, right) => right.people.filter(({ active }) => active).length - left.people.filter(({ active }) => active).length || left.seat.label.localeCompare(right.seat.label)),
     filings: filingCalendar().filter(({ stateCode }) => stateCode === code), issues: issueResults().filter(({ question }) => question.stateCode === code),
     counties: largestPlaces(code, "county", PLACES), communities: largestPlaces(code, "community", PLACES),

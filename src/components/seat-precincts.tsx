@@ -3,6 +3,7 @@ import Link from "next/link";
 import { fmtCount } from "@/components/presentational";
 import { Gap } from "@/components/seat-cells";
 import type { SeatFacts } from "@/lib/seat-facts";
+import { primariesFor } from "@/lib/primary-precincts";
 import { precinctsFor, type PrecinctList, type SeatPrecinct } from "@/lib/seat-precincts";
 
 const precincts = (count: number): string => `${fmtCount(count)} ${count === 1 ? "precinct" : "precincts"}`;
@@ -50,6 +51,7 @@ export function DistrictPrecincts({ seat, most = 5, links = true }: { seat: Seat
     <div className="district-precincts">
       <PrecinctSummary list={list} />
       {shown.length > 1 && <><h4>The {shown.length} with the most Harris votes</h4><PrecinctTable rows={shown} label="Precincts with the most Harris votes" race={false} running /></>}
+      {shown.length > 1 && <p>{primariesFor(seat).contests ? "This order suits a general election. For a primary, go by the votes in Democratic primaries below: many people who voted for Harris do not vote in one." : "This order suits a general election. Many people who voted for Harris do not vote in a Democratic primary, and Left Field has no primary votes by precinct here, so for a primary check the order against a voter list."}</p>}
       <p className="seat-note">2024 precinct returns collected by the MIT Election Data and Science Lab. Running total is the percent of the district’s Harris votes in that precinct and the ones above it.{links && <> <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/precincts`}>{list.precincts.length > shown.length ? `All ${precincts(list.precincts.length)}, with a download` : "The full table, with a download"}</Link></>}</p>
     </div>
   );

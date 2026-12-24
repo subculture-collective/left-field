@@ -4,7 +4,7 @@ import { createContext, useContext, useMemo, useRef, useState, type ReactNode } 
 
 import { downloadText } from "@/components/polling/download";
 import { useStoredState } from "@/components/polling/stored";
-import { WordButton } from "@/components/word-button";
+import { PrintButton, WordButton } from "@/components/word-button";
 import type { BriefNoteId } from "@/lib/seat-brief";
 
 /**
@@ -56,7 +56,7 @@ export function BriefWorkbook({ seatId, seat, fileName, children }: { seatId: st
       <div className="brief-bar">
         <p><strong>{done} of {total}</strong> research sections written. What you type stays in this browser.</p>
         <div>
-          <button type="button" className="button" onClick={() => window.print()}>Print or save as PDF</button>
+          <PrintButton className="button" />
           <WordButton fileName={fileName} title={`Seat brief: ${seat}`} footer={`Seat brief: ${seat}`} />
           <button type="button" disabled={!anything} onClick={() => { downloadText(`${fileName}.json`, JSON.stringify({ schema: NOTES_FILE, seat: seatId, book }, null, 2), "application/json"); setMessage("Saved to your downloads."); }}>Save notes to a file</button>
           <button type="button" onClick={() => picker.current?.click()}>Load a file</button>
@@ -86,6 +86,7 @@ export function BriefNames() {
   );
 }
 
+/** On paper a section nobody has written is left out; the last page lists it as not researched. */
 export function BriefNote({ id, title, ask, find, look }: { id: BriefNoteId; title: string; ask: string; find: readonly string[]; look?: ReactNode }) {
   const { book, set } = useContext(Notes), note = book.notes[id], filled = written(note);
   return (
@@ -93,7 +94,7 @@ export function BriefNote({ id, title, ask, find, look }: { id: BriefNoteId; tit
       <label htmlFor={`note-${id}`}>{title}</label>
       <p className="brief-ask" id={`note-${id}-ask`}>{ask}</p>
       <textarea id={`note-${id}`} aria-describedby={`note-${id}-ask`} rows={5} value={note.text} onChange={(event) => { const { value } = event.target; set(setNote(id, { text: value })); }} />
-      <div className="brief-paper brief-text">{filled ? note.text : <p className="brief-blank">Not researched yet.</p>}</div>
+      {filled && <div className="brief-paper brief-text">{note.text}</div>}
       <div className="brief-find"><p>To find out:</p><ul>{find.map((item) => <li key={item}>{item}</li>)}</ul>{look}</div>
       <p className="brief-hours"><label htmlFor={`hours-${id}`}>Hours this took</label><input id={`hours-${id}`} inputMode="decimal" autoComplete="off" value={note.hours} onChange={(event) => { const { value } = event.target; set(setNote(id, { hours: value })); }} /></p>
     </div>

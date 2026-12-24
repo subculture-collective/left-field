@@ -262,6 +262,6 @@ export function leftVoteFor(seat: Pick<SeatFacts, "id" | "chamber" | "label" | "
   return null;
 }
 const inAllOf = ({ office, area }: Electorate): string => office.includes(area) ? "in the whole city" : `in all of ${area}`;
-/** The same for a table cell: "Mamdani, 2025. 44% in the whole city". */
-export const leftVoteNote = ({ primary, name, whole }: LeftVote): string => `${name.split(" ").at(-1)}, ${primary.day.slice(0, 4)}. ${Math.round(whole)}% ${inAllOf(primary)}`;
+/** The same for a table cell: "Zohran Mamdani for mayor, 2025. 44% in the whole city". */
+export const leftVoteNote = ({ primary, name, whole }: LeftVote): string => `${name} for ${primary.office.replace(/ of .*/, "")}, ${primary.day.slice(0, 4)}. ${Math.round(whole)}% ${inAllOf(primary)}`;
 export const leftVoteWords = ({ primary, name, here, whole }: LeftVote): string => `${name}, whom Bernie Sanders endorsed, got ${Math.round(here)}% of ${primary.choices ?? "the vote"} here in the ${primary.day.slice(0, 4)} Democratic primary for ${primary.office}, against ${Math.round(whole)}% ${inAllOf(primary)}.${primary.since ? ` ${primary.since.text}` : ""}`;
