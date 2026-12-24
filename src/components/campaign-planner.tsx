@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { WordButton } from "@/components/word-button";
 import type { PetitionGoal } from "@/lib/ballot-access";
 import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, sharedWords, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
+import { costOf, type VotePrice } from "@/lib/vote-price";
 
 const count = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 const money = (value: number): string => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
@@ -38,7 +39,7 @@ function EvidencePicker({ evidence, value, pick }: { evidence: readonly Evidence
   );
 }
 
-interface Props { readonly costs?: Readonly<{ words: string; link: string; href: string }> | null; readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
+interface Props { readonly costs?: Readonly<{ words: string; link: string; href: string; price?: VotePrice | null }> | null; readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
 
 export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props) {
   const [race, setRace] = useState<Race>(initial.race), [candidates, setCandidates] = useState(initial.candidates), [overrides, setOverrides] = useState<PlanOverrides>(initial.overrides), first = useRef(true);
@@ -121,6 +122,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
           <div className="plan-key"><dt>To raise</dt><dd>{money(plan.total)}</dd></div>
           <div><dt>Donations of {money(values.gift)}</dt><dd>{count(plan.donations)}</dd></div>
         </dl>
+        {costs?.price && race === "primary" && <p className="plan-price">At the {money(costs.price.low)} to {money(costs.price.high)} a vote that the middle half of {costs.price.who} paid, {count(plan.votesToWin)} votes cost <strong>{costOf(plan.votesToWin, costs.price).map(money).join(" to ")}</strong>. {plan.total < costOf(plan.votesToWin, costs.price)[0] ? "This plan raises less than that, so check what it leaves out." : "Outside groups spend on top of that."}</p>}
         {costs && race === "primary" && <p className="seat-note">{costs.words} <a href={costs.href}>{costs.link}</a>.</p>}
         {warnings.map((warning) => <p key={warning} className="plan-warning">{warning}</p>)}
         {shared && <p className="plan-warning">{sharedWords(shared)} Set the share to aim for with that in mind: half of the votes is more than anyone needs.</p>}

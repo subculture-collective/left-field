@@ -11,7 +11,7 @@ export const SPENDING_KINDS = {
 } as const;
 export type SpendingKind = keyof typeof SPENDING_KINDS;
 export const SPENDING_ORDER = Object.keys(SPENDING_KINDS) as readonly SpendingKind[];
-export interface Spending { readonly total: number; readonly kinds: Readonly<Partial<Record<SpendingKind, number>>>; readonly polls: number; readonly research: number }
+export interface Spending { /** The primary or, where there was one, the runoff. */ readonly through: string; readonly total: number; readonly kinds: Readonly<Partial<Record<SpendingKind, number>>>; readonly polls: number; readonly research: number }
 
 interface FileCampaign { readonly year: number; readonly person: string; readonly to: string; readonly total: number; readonly kinds: Spending["kinds"]; readonly polls?: number; readonly research?: number }
 const CAMPAIGNS = new Map((file.campaigns as readonly FileCampaign[]).map((one) => [`${one.year} ${one.person}`, one]));
@@ -22,7 +22,7 @@ export const SPENDING_FLOOR = 50_000;
 /** Null for a campaign that paid out too little before the primary, or filed nothing. */
 export function spendingOf({ year, person }: { readonly year: number; readonly person: string }): Spending | null {
   const one = CAMPAIGNS.get(`${year} ${person}`);
-  return one ? { total: one.total, kinds: one.kinds, polls: one.polls ?? 0, research: one.research ?? 0 } : null;
+  return one ? { through: one.to, total: one.total, kinds: one.kinds, polls: one.polls ?? 0, research: one.research ?? 0 } : null;
 }
 
 export interface SpendingGroup {

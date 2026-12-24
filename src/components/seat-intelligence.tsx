@@ -270,7 +270,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">MONEY</p>
           <h2 id="accounts-title">What campaigns here spent</h2>
           <LegislativeAccounts seat={seat} />
-          <div className="district-money"><LegislativeCostLine seat={seat} held={seat.party === "Democratic"} /></div>
+          <div className="district-money"><LegislativeCostLine seat={seat} /></div>
         </section>
       )}
 

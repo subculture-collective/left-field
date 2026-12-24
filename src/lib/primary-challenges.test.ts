@@ -16,6 +16,13 @@ describe("challenges to sitting House Democrats", () => {
     expect(one.raised!.dollars).toBeLessThan(400_000);
     for (const { raised, year, challenger } of primaryChallenges()) if (raised?.through) expect(raised.through.slice(0, 4), challenger).toBe(String(year));
   });
+  it("reads the report for the primary itself, not one for a special election or a runoff", () => {
+    const found = (name: string, year: number) => primaryChallenges().find(({ challenger, year: one }) => challenger === name && one === year)!;
+    // New Jersey's 11th held a special primary in February 2026, four months before this one.
+    expect(found("Donald Cresitello", 2026).raised).toMatchObject({ dollars: 110_000, through: "2026-05-13" });
+    // Texas's 28th went to a runoff in May 2022. The primary was on March 1.
+    expect(found("Jessica Cisneros", 2022).raised!.through).toMatch(/^2022-02-/);
+  });
   it("keeps shares inside the primary", () => {
     for (const { share, holderShare, field, won, runoff, votes, total } of primaryChallenges()) {
       expect(share + holderShare).toBeLessThanOrEqual(100.001);
@@ -96,8 +103,8 @@ describe("what challengers paid for", () => {
     }
   });
   it("puts what each one paid in the download, and nothing where it is not known", () => {
-    const [head, ...lines] = challengesCsv(primaryChallenges()).trim().split("\r\n").map((line) => line.split(",")), at = head!.indexOf("paid_out_by_primary");
-    expect(head!.slice(at)).toEqual(["paid_out_by_primary", "paid_for_ads", "paid_for_mail", "paid_for_staff", "paid_for_raising_money", "paid_for_office_travel_legal", "paid_for_consultants", "paid_for_canvassing_calls_texts", "paid_for_polls_research", "paid_for_unclear"]);
+    const [head, ...lines] = challengesCsv(primaryChallenges()).trim().split("\r\n").map((line) => line.split(",")), at = head!.indexOf("paid_out_dollars");
+    expect(head!.slice(at)).toEqual(["paid_out_dollars", "paid_out_through", "paid_for_ads", "paid_for_mail", "paid_for_staff", "paid_for_raising_money", "paid_for_office_travel_legal", "paid_for_consultants", "paid_for_canvassing_calls_texts", "paid_for_polls_research", "paid_for_unclear"]);
     expect(lines.filter((line) => line.at(-10) === "").every((line) => line.slice(-10).every((cell) => cell === ""))).toBe(true);
   });
 });

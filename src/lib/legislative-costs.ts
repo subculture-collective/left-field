@@ -27,6 +27,8 @@ export const costNorms = (races: readonly CostRace[] = COUNTED): readonly CostNo
   const won = inside.map(({ people }) => people[0]!.spent!), lost = inside.map(({ people }) => people[1]!.spent!);
   return [{ chamber, held, primaries: inside.length, winner: at(won, 0.5), low: at(won, 0.25), high: at(won, 0.75), second: at(lost, 0.5), bigger: inside.filter(({ people }) => people[0]!.spent! > people[1]!.spent!).length, perVote: at(inside.map(({ people }) => people[0]!.spent! / people[0]!.votes), 0.5) }];
 }));
+/** What each winner paid for a vote. */
+export const votePrices = (chamber: Chamber, held: boolean): readonly number[] => COUNTED.filter((race) => race.chamber === chamber && race.held === held).map(({ people }) => people[0]!.spent! / people[0]!.votes);
 /** The middle winner of a state house primary in each year, to show whether it moves. */
 export const costYears = (): readonly Readonly<{ year: number; primaries: number; winner: number; second: number }>[] => [...new Set(COUNTED.map(({ year }) => year))].sort().map((year) => { const inside = COUNTED.filter((race) => race.year === year && race.chamber === "state_house"); return { year, primaries: inside.length, winner: at(inside.map(({ people }) => people[0]!.spent!), 0.5), second: at(inside.map(({ people }) => people[1]!.spent!), 0.5) }; });
 
@@ -47,7 +49,7 @@ export const ACCOUNT_SEATS = ACCOUNTS.size;
 
 export const COST_CHAMBERS = { state_house: "State house", state_senate: "State senate" } as const;
 export const COST_YEARS = [...new Set(COST_RACES.map(({ year }) => year))].sort((left, right) => right - left);
-export const COST_KINDS = { held: "Against a member", open: "No member running" } as const;
+export const COST_KINDS = { held: "Against a member", open: "No Democratic member running" } as const;
 export interface CostQuery { readonly year: string; readonly chamber: string; readonly kind: string }
 export function parseCostQuery(params: Readonly<Record<string, string | string[] | undefined>>): CostQuery {
   const one = (key: string, known: readonly string[]): string => { const value = params[key]; return typeof value === "string" && known.includes(value) ? value : ""; };
@@ -60,6 +62,6 @@ export function costQuerySearch(query: Partial<CostQuery>, page = 1): string {
 }
 export const findCosts = ({ year, chamber, kind }: CostQuery): readonly CostRace[] => { const names = new Intl.Collator("en-US", { numeric: true }); return COST_RACES.filter((race) => (year === "" || String(race.year) === year) && (chamber === "" || race.chamber === chamber) && (kind === "" || race.held === (kind === "held"))).sort((left, right) => right.year - left.year || names.compare(left.label, right.label)); };
 export const costsCsv = (races: readonly CostRace[]): string => toCsv([
-  ["year", "state", "chamber", "district", "seat_id_2026", "member_running", "candidate", "was_the_member", "votes", "share_percent", "spent_dollars", "won"],
+  ["year", "state", "chamber", "district", "seat_id_2026", "democratic_member_running", "candidate", "was_the_member", "votes", "share_percent", "spent_dollars", "won"],
   ...races.flatMap((race) => race.people.map((one) => [race.year, race.state, COST_CHAMBERS[race.chamber], race.label, race.seat, race.held ? "yes" : "no", one.name, one.member ? "yes" : "no", one.votes, Math.round(10 * one.share) / 10, one.spent, one.won ? "yes" : "no"])),
 ]);

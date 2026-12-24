@@ -59,7 +59,7 @@ function placeFor(cell: string, state: string, county: boolean): Area | null {
   return (inCounty ? found.find((area) => areaLabel(area).includes(inCounty)) : found.find((area) => area.code[0] === "P") ?? found[0]) ?? null;
 }
 /** What the notes column says: a member, somebody DSA endorsed, or both. A past or refused endorsement is not one. */
-const standing = (note: string): Readonly<{ member: boolean; endorsed: boolean }> => ({ member: /\bmember\b/i.test(note), endorsed: /endors/i.test(note) && !/not endorsed|former endorsee|previous/i.test(note) });
+const standing = (note: string): Readonly<{ member: boolean; endorsed: boolean }> => ({ member: /(?<!former )\bmember\b/i.test(note), endorsed: /endors/i.test(note) && !/not endorsed|former endorsee|previous/i.test(note) });
 
 function build(folder: string): void {
   const page = JSON.parse(readFileSync(`${folder}/page.json`, "utf8")) as Page & { readOn: string };

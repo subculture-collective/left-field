@@ -8,7 +8,7 @@ import { generalWords, presidentWords } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/close-primaries", "Safe seats won by a few votes", "Democrats in safe state legislative seats who won their 2026 primary with under 60% of the vote: by how many votes, over whom, who backed the runner-up and when the seat is next up.");
+export const metadata: Metadata = pageMetadata("/close-primaries", "Safe seats with a close primary", "Democrats in safe state legislative seats who won their 2026 primary with under 60% of the vote: by how many votes, over whom, who backed the runner-up and when the seat is next up.");
 
 function Row({ one }: { one: ClosePrimary }) {
   const { seat, next, runoff, checked } = one;
@@ -31,13 +31,13 @@ export default async function ClosePrimaries({ searchParams }: { searchParams: P
       <main id="content" className="page calendar-page money-page">
         <header className="tool-hero">
           <p className="eyebrow">STATE LEGISLATURES · 2026 DEMOCRATIC PRIMARIES · {fmtCount(all.length)} SEATS</p>
-          <h1>Safe seats won by a few votes</h1>
+          <h1>Safe seats with a close primary</h1>
           <p className="lede">{fmtCount(all.length)} Democrats hold safe state legislative seats after winning a 2026 primary with less than {CLOSE_BELOW}% of the vote. {members.length > 0 && <>{fmtCount(members.length)} were already the member, and {fmtCount(few.length)} of those won by fewer than 500 votes. </>}{fmtCount(soon.length)} of the seats are up again in 2028.</p>
         </header>
 
         <section className="record-section" aria-labelledby="means">
           <h2 id="means">What a close primary tells you</h2>
-          <p>It tells you that people in the district have organized against the member before, and how many votes they were short. It does not tell you the member will lose. In our own test of earlier years, 36% of legislators who had been challenged faced another challenger the next time, against 15% of those who had not. But they lost only 3% of the time.</p>
+          <p>Where somebody was already the member, it tells you how many primary voters wanted someone else, and how many votes short that person was. Where the member is new, it tells you the party was split over them. It does not tell you either will lose. In our own test of earlier years, 36% of legislators who had been challenged faced another challenger the next time, against 15% of those who had not. Few of either lost: 3% and 2%.</p>
           <p>One of six national groups on the left backed the runner-up in {fmtCount(backed.length)} of these {fmtCount(all.length)} races, as far as we could find. For who else to ask, see <Link href="/endorsements">whose endorsement goes with winning</Link> and <Link href="/unions">who organizes there</Link>.</p>
         </section>
 

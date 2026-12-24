@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { AHEAD_OF_HARRIS, costFor, filingDays, leanOf, openCities, parseOffice, shortlist, shortlistHref, SHORTLIST_GROUPS, type ShortlistGroup, type ShortlistSeat } from "./area-shortlist";
+import { AHEAD_OF_HARRIS, costFor, filingDays, leanOf, NEW_LEAD, openCities, parseOffice, shortlist, shortlistHref, SHORTLIST_GROUPS, type ShortlistGroup, type ShortlistSeat } from "./area-shortlist";
 import { onlyArea, placesOf } from "./district-areas";
 import { dsaFor, dsaLocalsIn, dsaSeats } from "./dsa-officeholders";
 import { nextHolder } from "./next-holder";
@@ -19,6 +19,13 @@ describe("every seat an area votes for, sorted", () => {
     expect(decker.openings[0]!.text).toBe("Marjorie Decker won the 2026 primary with 53.5%, 561 votes ahead of Evan MacKay.");
     expect(decker.helps.map(({ text }) => text)).toContain("The runner-up was endorsed by Democratic Socialists of America.");
     expect(find(rows, "MA Senate Suffolk and Middlesex").against.map(({ text }) => text)).toContain("Only 8% of the people it covers live in your area.");
+  });
+  it("counts a new member's primary as close only where it was won by less than ten points", () => {
+    const rows = of("Chicago, IL"), ford = find(rows, "IL-07"), miller = find(rows, "IL-02");
+    expect(ford).toMatchObject({ group: "look", next: { isNew: true } });
+    expect(ford.openings.map(({ text }) => text).join(" ")).toContain("3.2 points ahead");
+    expect(miller.group).toBe("leave"); expect(miller.openings).toEqual([]);
+    for (const row of rows) for (const { text } of row.openings) { const lead = /([\d.]+) points ahead/.exec(text); if (lead) expect(Number(lead[1]), row.seat.label).toBeLessThan(NEW_LEAD); }
   });
   it("never points a group at its own members", () => {
     expect(find(of("Cambridge, MA"), "MA Senate Second Middlesex")).toMatchObject({ group: "defend", next: { name: "Erika Uyterhoeven", isNew: true } });

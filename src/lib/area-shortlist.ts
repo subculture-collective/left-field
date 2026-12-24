@@ -75,6 +75,11 @@ function topShare(seat: SeatFacts): number | null {
   return total > 0 ? (100 * Math.max(...votes)) / total : null;
 }
 
+/** Somebody new to a seat won an open primary, often with many running, so what counts is how near the next one came and not their share. */
+export const NEW_LEAD = 10;
+const newTest = (lead: number | null): "close" | "won" | null => lead === null ? null : lead < NEW_LEAD ? "close" : "won";
+const pointsAhead = (lead: number | null): string => lead === null ? "" : `, ${lead.toFixed(1)} ${lead.toFixed(1) === "1.0" ? "point" : "points"} ahead`;
+
 /** What the last primary says about the person who will hold the seat. `test` is null where it says nothing, with the reason in `gap`. */
 interface Primary { readonly test: "close" | "won" | "alone" | null; readonly reason: Reason }
 function primaryOf(seat: SeatFacts, next: Next): Primary {
@@ -88,11 +93,11 @@ function primaryOf(seat: SeatFacts, next: Next): Primary {
   if (next.isNew) {
     const first = newMemberFor(seat.id)?.primary;
     if (first && !first.oneBallot) return first.running === 1 || first.share === undefined ? { test: "alone", reason: { text: `Nobody else ran in the primary ${name} won.`, href: `/new-members?state=${seat.stateCode}`, page: "New members" } }
-      : { test: first.share < CLOSE_BELOW ? "close" : "won", reason: { text: `${name} is new, and won the 2026 primary with ${percent(first.share)} ${first.running === 2 ? "against one other" : `of the vote in a field of ${first.running}`}${first.runoff ? `, then a runoff with ${percent(first.runoff)}` : ""}.`, href: `/new-members?state=${seat.stateCode}`, page: "New members" } };
+      : { test: newTest(first.runoff ? 2 * first.runoff - 100 : first.nextShare === undefined ? null : first.share - first.nextShare), reason: { text: `${name} is new, and won the 2026 primary with ${percent(first.share)} ${first.running === 2 ? "against one other" : `of the vote in a field of ${first.running}`}${first.runoff ? `, then a runoff with ${percent(first.runoff)}` : first.nextShare === undefined ? "" : pointsAhead(first.share - first.nextShare)}.`, href: `/new-members?state=${seat.stateCode}`, page: "New members" } };
     const ballot = isLegislature(seat) && next.name ? stateLegislativeSeatRecord(seat.id)?.lastPrimary.value : null, lines = (ballot?.candidates ?? []).filter(({ writeIn }) => !writeIn), mine = lines.find((line) => ballotName(line.name) === next.name), votes = lines.reduce((sum, line) => sum + (line.votes.value ?? 0), 0);
     if (ballot?.kind === "party_primary" && ballot.places === 1 && ballot.party === next.party && ballot.electionDate.startsWith("2026") && mine) {
       if (lines.length === 1) return { test: "alone", reason: { text: `${name} is new, and nobody else ran in the 2026 primary.`, ...page } };
-      if (mine.votes.value !== null && votes > 0) { const share = (100 * mine.votes.value) / votes; return { test: share < CLOSE_BELOW ? "close" : "won", reason: { text: `${name} is new, and won the 2026 primary with ${percent(share)} ${lines.length === 2 ? "against one other" : `of the vote in a field of ${lines.length}`}.`, ...page } }; }
+      if (mine.votes.value !== null && votes > 0) { const share = (100 * mine.votes.value) / votes, lead = share - (100 * Math.max(...lines.filter((line) => line !== mine).map((line) => line.votes.value ?? 0))) / votes; return { test: newTest(lead), reason: { text: `${name} is new, and won the 2026 primary with ${percent(share)} ${lines.length === 2 ? "against one other" : `of the vote in a field of ${lines.length}`}${pointsAhead(lead)}.`, ...page } }; }
     }
     return { test: null, reason: { text: next.name ? `${name} is new, and how they won their primary is not in the record kept here.` : "Somebody new won it in 2026, and the record kept here does not say how their primary went.", ...page } };
   }
@@ -201,7 +206,7 @@ export function shortlist(regions: readonly string[], office: ShortlistOffice = 
 /** What the middle winner spent on a seat like this, where the state's reports have been counted. */
 export function costFor(seat: SeatFacts, open: boolean): Reason | null {
   const norm = seat.stateCode === "MA" ? costNorms().find(({ chamber, held }) => chamber === seat.chamber && held === !open) : undefined;
-  return norm ? { text: `The middle winner of a contested ${norm.chamber === "state_house" ? "house" : "senate"} primary ${norm.held ? "against a member" : "with no member running"} spent ${dollars(Math.round(norm.winner / 1000) * 1000)}.`, href: "/legislative-costs", page: "What primaries cost" } : null;
+  return norm ? { text: `The middle winner of a contested ${norm.chamber === "state_house" ? "house" : "senate"} primary ${norm.held ? "against a member" : "with no Democratic member running"} spent ${dollars(Math.round(norm.winner / 1000) * 1000)}.`, href: "/legislative-costs", page: "What primaries cost" } : null;
 }
 
 export interface FilingGroup { readonly entry: FilingEntry; readonly seats: readonly SeatFacts[] }

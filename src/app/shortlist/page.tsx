@@ -7,7 +7,7 @@ import { AreaPicker, chosenPlace, placeOf } from "@/components/area-picker";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { WordButton } from "@/components/word-button";
-import { AHEAD_OF_HARRIS, CHALLENGER_FLOOR, CLOSE_GENERAL, costFor, FEW_OF_DISTRICT, filingDays, LAST_YEAR, openCities, parseOffice, shortlist, SHORTLIST_GROUPS, SHORTLIST_OFFICES, shortlistHref, type Reason, type ShortlistGroup, type ShortlistSeat } from "@/lib/area-shortlist";
+import { AHEAD_OF_HARRIS, CHALLENGER_FLOOR, CLOSE_GENERAL, costFor, FEW_OF_DISTRICT, filingDays, LAST_YEAR, NEW_LEAD, openCities, parseOffice, shortlist, SHORTLIST_GROUPS, SHORTLIST_OFFICES, shortlistHref, type Reason, type ShortlistGroup, type ShortlistSeat } from "@/lib/area-shortlist";
 import { cityHref, deadlineText } from "@/lib/city-elections";
 import { CLOSE_BELOW, SAFE_LEAD } from "@/lib/close-primaries";
 import { COMPARE_LIMIT, compareHref } from "@/lib/compare-seats";
@@ -31,7 +31,7 @@ const FULL: Readonly<Partial<Record<ShortlistGroup, number>>> = { look: 8, gener
 const EXAMPLES = [["P1714000", "Chicago, IL"], ["C42003", "Allegheny County, PA"], ["P2511000", "Cambridge, MA"]] as const;
 
 const INTRO: Readonly<Record<ShortlistGroup, string>> = {
-  look: `Harris carried these, or a Democrat won them last, and something is open: nobody defends the seat, the holder’s last primary was close, or a member of Congress votes against the left more than most.`,
+  look: `Harris carried these, or a Democrat won them last, and something is open: nobody defends the seat, the holder had under ${CLOSE_BELOW}% in the last primary or, if new, won it by less than ${NEW_LEAD} points, or a member of Congress votes against the left more than most.`,
   general: `Republicans hold these, or a Democrat is leaving one that Trump carried. Either the vote for president or the last general election was within ${CLOSE_GENERAL} points, or Harris carried the district.`,
   defend: "These are members or endorsees of the Democratic Socialists of America (DSA), or members of Congress whom other left groups endorsed or who vote with the left nearly every time. Their own last primary was close, or the general election could be.",
   untested: "Safe or leaning Democratic, and no other Democrat ran last time. That says nothing about how the holder would do against one. These take the most asking around.",
@@ -139,7 +139,7 @@ export default async function Shortlist({ searchParams }: Props) {
         {(allies.length > 0 || locals.length > 0) && (
           <section className="short-group" aria-labelledby="allies">
             <h2 id="allies">Already in office here <small>{fmtCount(allies.length + locals.length)} {allies.length + locals.length === 1 ? "person" : "people"}</small></h2>
-            <p className="seat-note">DSA members and endorsees who hold office in your area, or won one in November 2026. They have won a local race and know who turned out for it. From <a href={DSA_LIST.url}>Wikipedia’s list</a>, read on {fmtDate(DSA_LIST.readOn)}. It misses people, and it does not follow other groups.</p>
+            <p className="seat-note">DSA members and endorsees who hold office in your area or in a city or county that overlaps it, or won one in November 2026. They have won a local race and know who turned out for it. From <a href={DSA_LIST.url}>Wikipedia’s list</a>, read on {fmtDate(DSA_LIST.readOn)}. It misses people, and it does not follow other groups.</p>
             <ul className="short-days short-allies">
               {allies.map(({ row, dsa }) => <li key={row.seat.id}><strong>{dsa.name}</strong><span><Link prefetch={false} href={`/priorities/${encodeURIComponent(row.seat.id)}`}>{row.seat.label}</Link>{row.next.isNew ? ", from January 2027" : ""}</span></li>)}
               {locals.map((one) => <li key={one.area + one.name}><strong>{one.name}</strong><span>{one.office}, {regionLabel(one.area)}{one.elected ? ", newly elected" : ""}</span></li>)}
@@ -164,9 +164,9 @@ export default async function Shortlist({ searchParams }: Props) {
           <p>The same rules run for every seat in the country, in this order. The first that fits decides.</p>
           <ol>
             <li>A seat that is not on the ballot by {LAST_YEAR} is left alone, and so is one whose special election has closed its filing.</li>
-            <li>A member or endorsee of DSA is not one to run against. Neither is a member of Congress whom another left group endorsed, or who voted against the left on a tenth or less of the votes that split Democrats. If they won their last primary with under {CLOSE_BELOW}%, or the district is within {CLOSE_GENERAL} points, they may need help.</li>
+            <li>A member or endorsee of DSA is not one to run against. Neither is a member of Congress whom another left group endorsed, or who voted against the left on a tenth or less of the votes that split Democrats. If their last primary was close, as the fourth rule counts it, or the district is within {CLOSE_GENERAL} points, they may need help.</li>
             <li>A seat Republicans hold is one to contest if Harris carried it, or if the vote for president or its last general election was within {CLOSE_GENERAL} points. Otherwise it is left alone. Any other Democrat’s seat that Trump carried is left alone unless the Democrat is leaving.</li>
-            <li>A Democrat’s seat is one to look at first if nobody defends it next time, if the person who will hold it won their last primary with under {CLOSE_BELOW}%, or if they vote against the left in Congress a third of the time or more. More of these reasons put it higher, then more of its people in your area.</li>
+            <li>A Democrat’s seat is one to look at first if nobody defends it next time, if the holder won their last primary with under {CLOSE_BELOW}%, if a new member won theirs by less than {NEW_LEAD} points, or if they vote against the left in Congress a third of the time or more. More of these reasons put it higher, then more of its people in your area.</li>
             <li>What is left is untested if no other Democrat ran last time, and left alone if one did and lost clearly.</li>
           </ol>
           <h2>What it cannot tell you</h2>

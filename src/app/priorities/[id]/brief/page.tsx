@@ -9,7 +9,7 @@ import { BallotDetail } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
-import { fmtCount, fmtDate, fmtMoney, Shell } from "@/components/presentational";
+import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail, memberMoneyFindings } from "@/components/money-mix";
 import { cameIn, RaceNotes } from "@/components/close-primary";
@@ -27,6 +27,7 @@ import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
+import { votePriceFor } from "@/lib/race-cost";
 import { ballotRuleFor, ballotWords } from "@/lib/ballot-access";
 import { filingEntryFor } from "@/lib/filing-calendar";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
@@ -40,6 +41,7 @@ import { BRIEF_NOTE_IDS, BRIEF_NOTES, briefBallots, briefFindings, sourceLink, v
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFacts, seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata, publicOrigin } from "@/lib/seo";
 import { electionWords } from "@/lib/special-elections";
+import { costOf } from "@/lib/vote-price";
 import { recordsFor, type RecordLink } from "@/lib/where-to-look";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { filingFor } from "@/rapid-acquisition/filing-deadlines";
@@ -82,7 +84,7 @@ function BallotTable({ ballot }: { ballot: Ballot }) {
 export default async function SeatBriefPage({ params }: Props) {
   const id = (await params).id, seat = seatFactsFor(id);
   if (!seat) notFound();
-  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), dsa = dsaFor(seat.id), findings = briefFindings(seat, races, ballots, planned.shared), endorsed = endorsedRaceFor(seat), close = closePrimaryFor(seat.id), paid = moneyForSeat(seat), voted = votesForSeat(seat);
+  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), dsa = dsaFor(seat.id), findings = briefFindings(seat, races, ballots, planned.shared), endorsed = endorsedRaceFor(seat), close = closePrimaryFor(seat.id), paid = moneyForSeat(seat), voted = votesForSeat(seat), price = votePriceFor(seat), first = races[0]?.race === "primary" ? races[0].rows[0] : undefined;
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...(ballot.page ? [{ url: ballot.page, host: "Wikipedia" }] : []), ...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const leaves = takesOffice(seat), ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
@@ -131,7 +133,8 @@ export default async function SeatBriefPage({ params }: Props) {
             )}
             {races.length === 0 && planned.shared.length === 0 && <p className="seat-gap">Left Field has no vote count or presidential figure for this seat, so there is no number to work from.</p>}
             {races.map((race) => race.crowded.length > 0 && <p key={race.race} className="seat-note">With more opponents a lower share can win. In nine of ten 2026 Democratic primaries, {race.crowded.map(({ candidates, share }) => `${share}% beat every rival in a field of ${["three", "four", "five", "six"][candidates - 3]}`).join(", and ")}.</p>)}
-            {races[0] && <p>As a check on scale: starting with {races[0].values.base}% support, winning at the first figure means about {fmtCount(races[0].plan.conversations)} conversations, or {fmtCount(races[0].plan.shiftsPerWeek)} volunteer shifts a week for {races[0].values.weeks} weeks. The contact rates behind that are starting guesses. <PrivateLink href={`/tools/campaign-math?seat=${encodeURIComponent(seat.id)}`}>Change them</PrivateLink>.</p>}
+            {races[0] && <p className="brief-scale">As a check on scale: starting with {races[0].values.base}% support, winning at the first figure means about {fmtCount(races[0].plan.conversations)} conversations, or {fmtCount(races[0].plan.shiftsPerWeek)} volunteer shifts a week for {races[0].values.weeks} weeks. The contact rates behind that are starting guesses. <PrivateLink href={`/tools/campaign-math?seat=${encodeURIComponent(seat.id)}`}>Change them</PrivateLink>.</p>}
+            {price && first && <p className="brief-scale">In money: the middle half of {price.who} paid {fmtMoney(price.low)} to {fmtMoney(price.high)} for each vote they got. At that price {fmtCount(first.votesToWin)} votes cost {costOf(first.votesToWin, price).map((dollars) => fmtDollars(dollars)).join(" to ")}, before anything outside groups spend.</p>}
           </section>
 
           <section aria-labelledby="b-ran">
@@ -159,7 +162,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {row && federal && row.incumbentCashOnHand !== null
               ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
               : hasAccounts(seat) ? <LegislativeAccounts seat={seat} most={4} /> : <p className="seat-gap">{federal ? "Left Field has no finance report for the holder." : "Left Field has campaign totals only for legislative seats in Massachusetts. Your state’s campaign finance office will have the reports."}</p>}
-            {(seat.chamber === "state_house" || seat.chamber === "state_senate") && <LegislativeCostLine seat={seat} held={seat.party === "Democratic"} />}
+            {(seat.chamber === "state_house" || seat.chamber === "state_senate") && <LegislativeCostLine seat={seat} />}
             {paid && <><h3>Who pays for {seat.holder}</h3><MemberMoneyDetail row={paid} most={6} links={false} /></>}
             {seat.chamber === "house" && <><h3>What a primary here costs</h3><PrimaryMoney seat={seat} memberId={row?.bioguideId} most={5} links={false} /></>}
             {endorsed && <><h3>Who backed whom in the {endorsed.year} Democratic primary</h3><PrimaryEndorsements seat={seat} race={endorsed} most={5} links={false} /></>}

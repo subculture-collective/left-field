@@ -4,6 +4,7 @@ import Link from "next/link";
 import { PrivateLink } from "@/components/private-page";
 import { fmtCount, fmtDate, fmtDollars, Shell } from "@/components/presentational";
 import { ACCOUNT_SEATS, challengerBands, COST_CHAMBERS, COST_COUNTED, COST_KINDS, COST_RACES, COST_SOURCE, COST_YEARS, costNorms, costQuerySearch, COSTS_READ_ON, costYears, findCosts, membersBeaten, parseCostQuery, type CostRace } from "@/lib/legislative-costs";
+import { spendingGroups } from "@/lib/primary-challenges";
 import { paginate } from "@/lib/priority-index-view";
 import { listed } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
@@ -24,14 +25,14 @@ function RaceRow({ race }: { race: CostRace }) {
 
 export default async function LegislativeCosts({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams, query = parseCostQuery(params), found = findCosts(query), search = costQuerySearch(query), view = paginate(found, typeof params.page === "string" ? params.page : "");
-  const norms = costNorms(), years = costYears(), bands = challengerBands(), beaten = membersBeaten(), open = norms.find(({ chamber, held }) => chamber === "state_house" && !held)!, most = bands.at(-1)!, outspent = beaten.filter(({ winner, member }) => winner.spent !== null && member.spent !== null && winner.spent < member.spent).length, cheapest = [...beaten].filter(({ winner }) => winner.spent !== null).sort((left, right) => left.winner.spent! - right.winner.spent!)[0]!;
+  const congress = Math.round(spendingGroups()[0]!.middle / 100_000) * 100_000, norms = costNorms(), years = costYears(), bands = challengerBands(), beaten = membersBeaten(), open = norms.find(({ chamber, held }) => chamber === "state_house" && !held)!, most = bands.at(-1)!, outspent = beaten.filter(({ winner, member }) => winner.spent !== null && member.spent !== null && winner.spent < member.spent).length, cheapest = [...beaten].filter(({ winner }) => winner.spent !== null).sort((left, right) => left.winner.spent! - right.winner.spent!)[0]!;
   return (
     <Shell>
       <main id="content" className="page calendar-page money-page">
         <header className="tool-hero">
           <p className="eyebrow">MASSACHUSETTS · {Math.min(...COST_YEARS)} TO {Math.max(...COST_YEARS)} · {fmtCount(COST_RACES.length)} PRIMARIES</p>
           <h1>What a legislative primary costs</h1>
-          <p className="lede">In Massachusetts, the middle winner of a contested Democratic primary for a house seat spent about {fmtDollars(open.winner)} when no member was running. A primary for Congress costs many times more: nobody who raised under $250,000 has <Link href="/challengers">beaten a sitting House Democrat</Link> since 2018.</p>
+          <p className="lede">In Massachusetts, the middle winner of a contested Democratic primary for a house seat spent about {fmtDollars(open.winner)} when no Democratic member was running. Congress costs many times more: the middle campaign that <Link href="/challengers">beat a sitting House Democrat</Link> since 2018 paid out {fmtDollars(congress)}.</p>
         </header>
 
         <section className="record-section" aria-labelledby="norms">
@@ -40,7 +41,7 @@ export default async function LegislativeCosts({ searchParams }: { searchParams:
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Spending by kind of primary">
             <table className="area-table money-figures cost-norms">
               <thead><tr><th scope="col">Contested primary for</th><th scope="col">Primaries</th><th scope="col">Middle winner</th><th scope="col">Half of winners</th><th scope="col">Middle runner-up</th><th scope="col">Bigger spender won</th><th scope="col">For each vote</th></tr></thead>
-              <tbody>{norms.map((one) => <tr key={`${one.chamber}${one.held}`}><th scope="row">{COST_CHAMBERS[one.chamber]}, {one.held ? "member running" : "no member running"}</th><td>{one.primaries}</td><td><strong>{fmtDollars(one.winner)}</strong></td><td>{fmtDollars(one.low)} to {fmtDollars(one.high)}</td><td>{fmtDollars(one.second)}</td><td>{one.bigger} of {one.primaries}</td><td>${one.perVote.toFixed(0)}</td></tr>)}</tbody>
+              <tbody>{norms.map((one) => <tr key={`${one.chamber}${one.held}`}><th scope="row">{COST_CHAMBERS[one.chamber]}, {one.held ? "member running" : "no Democratic member running"}</th><td>{one.primaries}</td><td><strong>{fmtDollars(one.winner)}</strong></td><td>{fmtDollars(one.low)} to {fmtDollars(one.high)}</td><td>{fmtDollars(one.second)}</td><td>{one.bigger} of {one.primaries}</td><td>${one.perVote.toFixed(0)}</td></tr>)}</tbody>
             </table>
           </div>
           <p className="seat-note">“For each vote” is what the middle winner spent for each vote they got. Money and support feed each other: people give to candidates who already look strong, so the bigger spender’s record is not proof that money won it.</p>
@@ -48,7 +49,7 @@ export default async function LegislativeCosts({ searchParams }: { searchParams:
 
         <section className="record-section" aria-labelledby="challengers">
           <h2 id="challengers">Running against a member</h2>
-          <p>{bands.reduce((sum, { challengers }) => sum + challengers, 0)} people ran against a sitting member. {most.challengers} spent over $50,000. The middle one of those got {most.share.toFixed(0)}% of the vote, and {most.won} won.</p>
+          <p>{bands.reduce((sum, { challengers }) => sum + challengers, 0)} people ran against a sitting member and reported what they spent. {most.challengers} spent over $50,000. The middle one of those got {most.share.toFixed(0)}% of the vote, and {most.won} won.</p>
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Challengers to members by what they spent">
             <table className="area-table money-figures">
               <thead><tr><th scope="col">Challenger spent</th><th scope="col">Challengers</th><th scope="col">Middle share of the vote</th><th scope="col">Won</th></tr></thead>

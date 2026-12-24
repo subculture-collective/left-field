@@ -26,6 +26,8 @@ STATES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "C
 ONE_BALLOT = {"CA", "WA", "LA"}
 AT_LARGE = {"AK", "DE", "ND", "SD", "VT", "WY"}
 WIKI_2026 = {"NH": "2026-09-08"}  # our own copy of the official results has only one of New Hampshire's two districts
+# Ohio called off its March 2020 primary on the day and held it on April 28, so campaigns there filed twice.
+MOVED = {(2020, "OH"): "2020-04-08"}
 # Where the FEC's "(I)" mark does not say who was defending the seat on the day of the primary.
 MARKS = {
     (2018, "PA", "02", "D", "Boyle"): True,  # held the old 13th
@@ -405,15 +407,23 @@ def before_primary(folder, year):
     owner = collections.defaultdict(list)
     for key, row in committees(folder, year).items():
         owner[row["committee"]].append(key)
-    found = {}
+    filed = collections.defaultdict(list)
     names = [name for name in sorted(os.listdir(f"{folder}/reports")) if name.startswith((f"Dh-{year}-", f"one-{year}-"))]
     for name in names:
         for report in json.load(open(f"{folder}/reports/{name}"))["results"]:
             for key in owner.get(report["committee"], []) or ([name[9:-5]] if name.startswith("one-") else []):
-                if name.startswith("one-"):
-                    key = name[9:-5]
-                if float(report["raised"] or 0) >= found.get(key, {"raised": -1})["raised"]:
-                    found[key] = {"raised": float(report["raised"] or 0), "own": float(report["own"] or 0), "through": report["to"]}
+                filed[name[9:-5] if name.startswith("one-") else key].append(report)
+    closes = collections.defaultdict(collections.Counter)
+    for key, reports in filed.items():
+        closes[key[2:4]].update({report["to"] for report in reports})
+    found = {}
+    for key, reports in filed.items():
+        # The same form is filed for a special primary and a runoff, so take the last one due before this primary.
+        usual = datetime.date.fromisoformat(MOVED.get((year, key[2:4])) or closes[key[2:4]].most_common(1)[0][0])
+        near = [report for report in reports if -75 <= (datetime.date.fromisoformat(report["to"]) - usual).days <= 14]
+        if near:
+            last = max(near, key=lambda report: (report["to"], float(report["raised"] or 0)))
+            found[key] = {"raised": float(last["raised"] or 0), "own": float(last["own"] or 0), "through": last["to"]}
     return found, bool(names)
 
 

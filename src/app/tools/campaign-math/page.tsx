@@ -8,8 +8,8 @@ import { ToolSeat } from "@/components/tool-seat";
 import { ballotHref, ballotRuleFor, ballotWords, petitionGoal } from "@/lib/ballot-access";
 import { candidateCounts, defaultCandidates, parseOverrides, type Race } from "@/lib/campaign-math";
 import { costNorms } from "@/lib/legislative-costs";
-import { openSeatFor } from "@/lib/open-seats";
 import { planSeat, targetShares } from "@/lib/planning-norms";
+import { memberRuns, votePriceFor } from "@/lib/race-cost";
 import { seatFactsFor } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,9 +22,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export default async function CampaignMath({ searchParams }: Props) {
   const params = await searchParams, id = typeof params.seat === "string" ? params.seat : null, facts = id ? seatFactsFor(id) : undefined, seat = facts ? planSeat(facts) : null;
   const race: Race = params.race === "primary" || params.race === "general" ? params.race : seat?.race ?? "primary", asked = Number(params.candidates), candidates = candidateCounts(seat).includes(asked) ? asked : defaultCandidates(seat);
-  const norm = facts ? costNorms().find((one) => one.chamber === facts.chamber && one.held === (facts.party === "Democratic" && !openSeatFor(facts.id))) : undefined;
-  const costs = norm ? { words: `For comparison: in Massachusetts since 2020, the middle winner of a contested primary for a ${norm.chamber === "state_house" ? "state house" : "state senate"} seat ${norm.held ? "with a member running" : "with no member running"} spent ${fmtDollars(norm.winner)}. Districts there are small.`, link: "What legislative primaries cost", href: "/legislative-costs" }
-    : facts?.chamber === "house" && facts.party === "Democratic" ? { words: "For comparison: nobody who raised under $250,000 has beaten a sitting House Democrat in a primary since 2018.", link: "What it takes to win", href: "/challengers" } : null;
+  const norm = facts ? costNorms().find((one) => one.chamber === facts.chamber && one.held === memberRuns(facts)) : undefined, price = facts ? votePriceFor(facts) : null;
+  const costs = norm ? { words: `For comparison: in Massachusetts since 2020, the middle winner of a contested primary for a ${norm.chamber === "state_house" ? "state house" : "state senate"} seat ${norm.held ? "with a member running" : "with no Democratic member running"} spent ${fmtDollars(norm.winner)}. Districts there are small.`, link: "What legislative primaries cost", href: "/legislative-costs", price }
+    : facts?.chamber === "house" && facts.party === "Democratic" ? { words: "For comparison: nobody who raised under $250,000 has beaten a sitting House Democrat in a primary since 2018.", link: "What it takes to win", href: "/challengers", price } : null;
   const rule = facts ? ballotRuleFor(facts) : null, ballot = rule && { words: ballotWords(rule), from: rule.from, goal: petitionGoal(rule), href: ballotHref(rule.stateCode, rule.chamber) };
   return (
     <Shell>

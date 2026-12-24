@@ -34,7 +34,7 @@ CLOSES = datetime.timedelta(days=20)
 
 POLL = r"\bPOLL(S|ING|STER)?\b(?!\s*(WORK|WATCH|OBSERV|STAND|BOOK|CHALL|GREET|STAFF|SITE|PLACE|LOCATION))|SURVEY|FOCUS GROUP"
 KINDS = tuple((name, re.compile(words)) for name, words in (
-    ("unclear", r"^\W*$|CREDIT CARD(:| PAY| PRINCI| BILL)|WIRE TRANSFER DEBIT|^(?!.*PAYROLL).*MEMO ITEM|^(?!PAYROLL).*SEE BELOW$|^REIMBURSEMENTS?\W*$|REFUND|LOAN|OFFSET"),
+    ("unclear", r"^\W*$|CREDIT CARD(:| PAY| PRINCI| BILL)|WIRE TRANSFER DEBIT|^(?!.*PAYROLL).*MEMO ITEM|^(?!PAYROLL).*SEE BELOW$|^REIMBURSEMENTS?\W*$|REFUND|LOAN|OFFSET(?! PRINT)"),
     ("raising", r"FUND ?-?RAIS|DONOR|DONATION.*(FEE|PLATFORM|PROCESS|WEBSITE)|ACT ?BLUE|(CREDIT|PAYMENT|CARD|CONTRIBUTION|MERCHANT).*(PROCESS|FEE)|MERCHANT|^PROCESSING|^SERVICE FEE|TRANSACTION FEE|LIST (RENT|ACQ|PURCH)|EMAIL ACQ|CALL TIME|FINANCE (CONS|DIR)|CONDUIT|SOLICITATION"),
     ("staff", r"PAYROLL|SALAR|WAGE|STIPEND|EMPLOYEE|HEALTH ?(CARE|INS)|BENEFIT|CAMPAIGN (MANAGE|MGR|MGMT|WORK|DIRECTOR|STAFF)|\bSTAFF\b(?!.*(TRAVEL|MEAL|LODG))|MANAGER|\bINTERNS?\b|WORKERS COMP|MEDICARE|CONTRACT LABOR|(POLITICAL|FIELD|DEPUTY) DIRECTOR|^TAXES$"),
     ("voters", r"TEXT|PHONE ?-?BANK|\bSMS\b|\bCALLS?\b|ROBO|DIALER|DIALING|PHONE CANVAS|LIVE CALL|CANVAS|\bFIELD\b|PETITION|SIGNATURE|GOTV|CALLING|PEITION|SOUND TRUCK|VOTER ACCESS NETWORK|DOOR ?-?(KNOCK|TO)|(?<!DIGITAL )VOTER (CONTACT|IDENTIF|FILE|DATA|LIST|OUTREACH)|\bVAN\b|VOTE ?BUILDER|NGP|(?<!DIGITAL )OUTREACH|ORGANIZ|MOBILIZ|ELECTION DAY|E-?DAY|GRASSROOT"),
@@ -82,12 +82,11 @@ def challengers():
         for one in contest["candidates"]:
             if one.get("through"):
                 closes[contest["year"], contest["state"]][one["through"]] += 1
-                closes[contest["year"], contest["state"], contest["district"]][one["through"]] += 1
     found, undated = {}, []
     for contest in contests:
         year, state, district = contest["year"], contest["state"], contest["district"]
-        days = closes.get((year, state, district)) or closes.get((year, state))
-        day = days and datetime.date.fromisoformat(days.most_common(1)[0][0]) + CLOSES
+        days = closes.get((year, state))  # a state votes in all its House primaries on one day
+        day = days and datetime.date.fromisoformat(max(days, key=lambda through: (days[through], through))) + CLOSES
         if any("runoff" in one for one in contest["candidates"]):
             day = RUNOFFS[year, state]
         for one in contest["candidates"]:
