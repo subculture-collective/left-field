@@ -99,7 +99,7 @@ describe("issueResults on the retained seats", () => {
     expect(issueResults()).toBe(rows);
   });
 
-  it("has no placed seats for Washington's three questions, whose precincts cannot be placed in its districts", () => {
+  it("has no placed seats for Washington's three questions, of which only four seats have a result", () => {
     const washington = rows.filter((row) => row.question.stateCode === "WA");
     expect(washington.map((row) => row.question.id).sort()).toEqual(["WA-2024-2109", "WA-2024-2117", "WA-2024-2124"]);
     for (const row of washington) expect(row.placed, row.question.id).toBeNull();
