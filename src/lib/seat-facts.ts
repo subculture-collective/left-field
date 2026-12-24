@@ -46,6 +46,8 @@ export interface SeatContest {
   readonly holderReason: string | null;
   /** Where one count filled several places together: the votes of the last candidate to win one and the first to miss, null when nobody missed. */
   readonly line?: Readonly<{ lastIn: number | null; firstOut: number | null }>;
+  /** The page the count was read from, where it is not in the source ledger. */
+  readonly page?: string | null;
 }
 export interface SeatGeneral extends SeatContest {
   /** The Democratic lead over the Republican in points, across every candidate of each party. */
@@ -117,6 +119,9 @@ const WITHHELD: Readonly<Record<WithheldReason, string>> = {
   elected_at_large: "The seat is elected by the whole District of Columbia, not by a ward.",
 };
 const NO_GENERAL = "Left Field has no general election result for this seat.";
+const ONE_BALLOT = "Every party shared one ballot in October. A majority on it won the seat, so there was no November runoff.";
+/** Louisiana's October ballot is the primary and, where somebody has a majority, the election too. */
+export const oneBallot = ({ primary, general }: Pick<SeatFacts, "primary" | "general">): boolean => primary?.kind === "all_party_primary" && primary.date === general?.date;
 /** States that have drawn new US House districts since the 2024 election. */
 export const HOUSE_LINES_CHANGED: Readonly<Record<string, string>> = { AL: "Alabama", CA: "California", FL: "Florida", LA: "Louisiana", NC: "North Carolina", OH: "Ohio", TN: "Tennessee", TX: "Texas", UT: "Utah" };
 
@@ -128,6 +133,7 @@ function contestOf(election: SeatElection): SeatContest {
   return {
     kind: election.kind, year: Number(election.electionDate.slice(0, 4)), date: election.electionDate, contested: election.contested, places: election.places,
     share: holder?.share.value ?? null, lead: holder?.lead.value ?? null, holderVotes: holder?.votes.value ?? null, won: holder?.won.value ?? null, totalVotes: election.totalVotes.value, holderReason: election.holder.value ? null : election.holder.reason,
+    ...(election.page ? { page: election.page } : {}),
     ...(election.places > 1 && election.kind !== "all_party_primary" && !election.runoff && !election.settledBy ? { line: placeLine(election) } : {}),
   };
 }
@@ -233,7 +239,7 @@ function build(): SeatFacts[] {
     return {
       ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: years.get(seat.seatId) ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
-      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
+      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: general.value.contested && primary.value?.kind === "all_party_primary" && primary.value.electionDate === general.value.electionDate ? ONE_BALLOT : null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
       ...districtPresident(seat.stateCode, seat.chamber, seat.district),
       ...people(facts),

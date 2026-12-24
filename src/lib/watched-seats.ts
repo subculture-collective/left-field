@@ -11,7 +11,7 @@ const NOTES = { printed: null, law: "Worked out from state law; not published ye
 
 function primaryWords({ primary }: SeatFacts): string | null {
   if (!primary) return null;
-  if (!primary.contested) return `unopposed, ${primary.year}`;
+  if (!primary.contested && !primary.holderReason) return `unopposed, ${primary.year}`;
   return primary.share === null ? `holder not on the ballot, ${primary.year}` : `${primary.won === false ? "lost with " : ""}${primary.share.toFixed(1)}%, ${primary.year}`;
 }
 

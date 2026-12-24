@@ -569,9 +569,11 @@
             "state-legislative-general-results-v1",
             "florida-general-2026-results-txt",
             "florida-general-2024-results-extract-txt",
-            "florida-general-2022-results-extract-txt"
+            "florida-general-2022-results-extract-txt",
+            "fl-2026-general-candidate-list-txt",
+            "fl-2024-general-candidate-list-txt"
           ],
-          "historicalContestCount": 246,
+          "historicalContestCount": 279,
           "cycles": [
             2022,
             2024,
@@ -703,9 +705,12 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "hi-2024-general-summary-txt",
-            "hi-2026-general-summary-txt"
+            "hi-2026-general-summary-txt",
+            "hi-2024-primary-summary-txt",
+            "hi-2026-primary-certified-summary-txt",
+            "hi-2026-primary-senate-20-drawing-pdf"
           ],
-          "historicalContestCount": 79,
+          "historicalContestCount": 113,
           "cycles": [
             2024,
             2026
@@ -1200,9 +1205,11 @@
           "artifactIds": [
             "state-legislative-general-results-v1",
             "la-2023-general-runoff-workbook",
-            "la-2023-general-runoff-all-sheets-csv-zip"
+            "la-2023-general-runoff-all-sheets-csv-zip",
+            "la-2023-october-results-workbook",
+            "la-2023-october-candidates-csv"
           ],
-          "historicalContestCount": 20,
+          "historicalContestCount": 144,
           "cycles": [
             2023
           ],
@@ -2539,9 +2546,17 @@
             "state-legislative-general-results-v1",
             "ok-2026-general-state-results-csv",
             "ok-2024-general-state-results-csv",
-            "ok-2022-general-state-results-csv"
+            "ok-2022-general-state-results-csv",
+            "ok-2026-primary-state-results-csv",
+            "ok-2026-primary-runoff-state-results-csv",
+            "ok-2026-candidate-list-book-pdf",
+            "ok-2026-candidate-withdrawals-html",
+            "ok-2024-primary-state-results-csv",
+            "ok-2024-primary-runoff-state-results-csv",
+            "ok-2024-candidate-list-book-pdf",
+            "ok-2024-candidate-withdrawals-pdf"
           ],
-          "historicalContestCount": 152,
+          "historicalContestCount": 221,
           "cycles": [
             2022,
             2024,

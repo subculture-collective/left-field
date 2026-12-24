@@ -59,8 +59,8 @@ import { primaryContestEvidence, readStatePrimaryResults2026, STATE_PRIMARY_RESU
  * for the seat, with the holder found the way the outcome ledger finds them
  * (holder-name-match.ts: nicknames, hyphenated and "LAST, First" names);
  * elsewhere it comes from the seat's latest primary in
- * `state-primary-results-2023-2025-v1` (New Jersey and Virginia, which elect
- * their legislatures in odd years), or else from the roster's catalog primary.
+ * `state-primary-results-2023-2025-v1` (states that vote in odd years, and
+ * senators last elected in 2024), or else from the roster's catalog primary.
  * A nomination made without a primary is its own status with no feasibility:
  * nobody voted, so it is not an unopposed win. A holder on an
  * all-party ballot (top-two or top-four), in a primary that elects more than

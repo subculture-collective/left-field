@@ -1,4 +1,5 @@
 import { uniqueHolderMatch, type HolderName } from "@/rapid-acquisition/holder-name-match";
+import listed from "@/rapid-acquisition/listed-primaries.json";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { countStatusOf, type ContestEvidence } from "@/rapid-acquisition/seat-outcome-evidence";
@@ -9,6 +10,7 @@ import { holderNameOf, readStateLegislativeScoreV01Projection, statePrimaryKey, 
 import { readEarlierStatePrimaryResults, type PartyWithoutPrimary } from "@/rapid-acquisition/state-primary-results-earlier";
 import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
 
+import { ballotName } from "./ballot-name";
 import { formatPartisanMargin } from "./house-priority-index";
 
 /**
@@ -122,6 +124,8 @@ export interface SeatElection {
   /** More named candidates than places. On an all-party primary ballot, more than one name: the holder faced somebody even where everybody went on. */
   readonly contested: boolean;
   readonly certified: boolean;
+  /** The Wikipedia revision the votes were read from, where the state's own count cannot be fetched. The state's list of winners confirms who won. Its facts cite `wikipedia-revision-<number>`, which is not in the source lock. */
+  readonly page?: string;
   /** Write-in lines included. `party` is "Democratic", "Republican", or another party as the source prints it. */
   readonly candidates: readonly Readonly<{ name: string; party: Fact<string>; votes: Fact<number>; writeIn: boolean }>[];
   readonly totalVotes: Fact<number>;
@@ -164,6 +168,8 @@ const SCORE_SOURCE = [STATE_LEGISLATIVE_SCORE_V01.id];
 const NO_GENERAL = "The latest returns Left Field has for this chamber have no contest for this seat. Some states leave an unopposed race off the ballot, and an older race is not used in its place.";
 const NO_POSITION = "The district elects several members in separate contests, and the returns do not show which one is this holder's.";
 const UNCOUNTED = "The state named its unopposed candidates without printing a count.";
+const OFF_BALLOT = "Only one candidate was left for this seat, so the race was not on the ballot and there is no count.";
+const uncountedReason = (count: Count): string => count.kind === "general" ? OFF_BALLOT : UNCOUNTED;
 const noGeneralReason = (row: StateLegislativeScoreV01Row): string => row.status === "state_not_covered" ? "Left Field has no general-election returns for this state." : row.status === "roster_predates_contest" ? NO_POSITION : NO_GENERAL;
 
 const UNSCORED: Readonly<Record<Exclude<StateLegislativeScoreV01Row["status"], "scored">, string>> = {
@@ -201,7 +207,7 @@ function components(row: StateLegislativeScoreV01Row, baseline: string): SeatSco
   if (row.route === "democratic_incumbent_primary") {
     const alone = `so the structural baseline is the ${row.baselineMarginSource === "own_race" ? "own-race" : "presidential"} margin alone.`;
     const feasibility = row.primaryFeasibility === null
-      ? row.primaryEvidenceStatus === "no_catalog_for_state" ? `No retained Democratic primary covers this seat, ${alone}`
+      ? row.primaryEvidenceStatus === "no_catalog_for_state" ? `The score reads only a state’s own count, and Left Field has none for a Democratic primary for this seat, ${alone}`
         : row.primaryEvidenceStatus === "no_contest_retained" ? `The retained primary catalog has no contest for this seat, ${alone}`
         : row.primaryEvidenceStatus === "all_party_primary" ? `The holder's ${row.primaryEvidenceCycleYear} primary put every party on one ballot, so it gives no Democratic primary share, ${alone}`
         : row.primaryEvidenceStatus === "multi_seat_primary" ? `The ${row.primaryEvidenceCycleYear} Democratic primary chose nominees for ${row.primaryEvidenceContest?.seats} seats together: ${row.primaryEvidenceContest?.candidates.map((candidate) => `${candidate.name} ${candidate.votes === null ? "unopposed, no count printed" : `${candidate.votes.toLocaleString("en-US")} votes`}`).join(", ")}. No single holder share applies, ${alone}`
@@ -269,6 +275,7 @@ interface Count {
   /** The state named its nominees without a count, so the zeros in `lines` are not votes. */
   readonly uncounted: boolean;
   readonly settledBy?: Readonly<{ value: string; sourceIds: readonly string[] }>;
+  readonly page?: string;
   readonly sourceIds: readonly string[];
 }
 
@@ -296,11 +303,21 @@ const fromCatalog = (contest: CatalogPrimary): Count => ({
   markedWinners: contest.sourceMarkedWinners, uncounted: false, sourceIds: contest.sourceIds,
 });
 
+type ListedPrimary = (typeof listed.primaries)[number];
+/** A primary built by scripts/build-listed-primaries.ts, for a state whose files cannot be fetched. */
+const fromListed = (contest: ListedPrimary): Count => ({
+  contestId: `${contest.stateCode.toLowerCase()}:listed-primary:${contest.date.slice(0, 4)}:${contest.office}:${contest.district}:${contest.party}`, kind: "party_primary", ballotParty: contest.party, majorParty: contest.party as "Democratic" | "Republican",
+  electionDate: contest.date, special: false, position: null, round: "first", places: contest.seats, certified: false,
+  lines: [...contest.candidates.map(({ name, votes }) => ({ name, party: contest.party, votes, writeIn: false })), { name: "Write-ins", party: contest.party, votes: contest.writeIns, writeIn: true }],
+  totalVotes: contest.candidates.reduce((sum, { votes }) => sum + votes, contest.writeIns), markedWinners: contest.candidates.filter(({ winner }) => winner).map(({ name }) => name), uncounted: false,
+  page: listed.pages.find(({ revision }) => revision === contest.revision)!.url, sourceIds: [`wikipedia-revision-${contest.revision}`],
+});
+
 interface Returns {
   readonly roster: ReadonlyMap<string, StateLegislativeRosterRow>;
   readonly generals: ReadonlyMap<string, StateGeneralContest>;
   /** Primaries by `statePrimaryKey`, newest layer first: a layer that covers a seat hides the ones after it. */
-  readonly primaries: Readonly<{ current: ReadonlyMap<string, readonly StatePrimaryContest[]>; earlier: ReadonlyMap<string, readonly StatePrimaryContest[]>; catalogs: ReadonlyMap<string, readonly CatalogPrimary[]> }>;
+  readonly primaries: Readonly<{ current: ReadonlyMap<string, readonly StatePrimaryContest[]>; earlier: ReadonlyMap<string, readonly StatePrimaryContest[]>; catalogs: ReadonlyMap<string, readonly CatalogPrimary[]>; listed: ReadonlyMap<string, readonly ListedPrimary[]> }>;
   readonly withoutPrimary: ReadonlyMap<string, PartyWithoutPrimary>;
 }
 
@@ -321,6 +338,7 @@ function readReturns(): Returns {
       current: byKey(readStatePrimaryResults2026(root, lock).contests.filter((contest) => contest.office.startsWith("state_")), contestKey),
       earlier: byKey(earlier.contests, contestKey),
       catalogs: byKey(STATE_LEGISLATIVE_ROSTER.catalogIds.flatMap((id) => readCatalogPrimaries(lock, id, root)), statePrimaryKey),
+      listed: byKey(listed.primaries, (contest) => `${contest.stateCode}|${contest.office}|${contest.district.toLowerCase()}`),
     },
     withoutPrimary: new Map(earlier.withoutPrimary.map((row) => [`${row.stateCode}|${row.office}|${row.district}|${row.party}`, row])),
   };
@@ -355,9 +373,9 @@ function holderResult(count: Count, holder: HolderName, won: ContestResolution, 
   const rival = winners.includes(line) ? losers[0] : winners.at(-1);
   return known({
     ballotName: line.name,
-    votes: count.uncounted ? missing(UNCOUNTED) : known(line.votes, sourceIds),
-    share: count.uncounted ? missing(UNCOUNTED) : total === 0 ? missing("The returns record no votes in this election.") : known(one((line.votes / total) * 100), sourceIds),
-    lead: !rival ? missing("Nobody lost: no more named candidates ran than there were places.") : count.uncounted ? missing(UNCOUNTED) : known(line.votes - rival.votes, sourceIds),
+    votes: count.uncounted ? missing(uncountedReason(count)) : known(line.votes, sourceIds),
+    share: count.uncounted ? missing(uncountedReason(count)) : total === 0 ? missing("The returns record no votes in this election.") : known(one((line.votes / total) * 100), sourceIds),
+    lead: !rival ? missing("Nobody lost: no more named candidates ran than there were places.") : count.uncounted ? missing(uncountedReason(count)) : known(line.votes - rival.votes, sourceIds),
     won: wonFact(count, won, wonSourceIds),
   }, sourceIds);
 }
@@ -366,13 +384,13 @@ function electionOf(count: Count, holder: HolderName, stateCode: string, { runof
   const rounds = runoff ? [count, runoff] : [count];
   const won = count.kind === "general" ? resolveHolderGeneral(evidenceOf(count), holder, stateCode) : resolveHolderPrimary(rounds.map(evidenceOf), holder, stateCode);
   return {
-    kind: count.kind, ...(count.ballotParty !== null ? { party: count.ballotParty } : {}), electionDate: count.electionDate, special: count.special, places: count.places,
+    kind: count.kind, ...(count.ballotParty !== null ? { party: count.ballotParty } : {}), electionDate: count.electionDate, special: count.special, places: count.places, ...(count.page ? { page: count.page } : {}),
     contested: count.lines.filter((line) => !line.writeIn).length > (count.kind === "all_party_primary" ? 1 : count.places), certified: count.certified,
     candidates: count.lines.map((line) => ({
-      name: line.name, writeIn: line.writeIn, votes: count.uncounted ? missing(UNCOUNTED) : known(line.votes, count.sourceIds),
+      name: line.name, writeIn: line.writeIn, votes: count.uncounted ? missing(uncountedReason(count)) : known(line.votes, count.sourceIds),
       party: line.party !== "" ? known(line.party, count.sourceIds) : missing(count.kind === "all_party_primary" ? "The count of this all-party primary does not carry candidates' parties." : "The returns print no party on this line."),
     })),
-    totalVotes: count.uncounted ? missing(UNCOUNTED) : known(count.totalVotes, count.sourceIds),
+    totalVotes: count.uncounted ? missing(uncountedReason(count)) : known(count.totalVotes, count.sourceIds),
     holder: holderResult(count, holder, won, sourcesOf(...rounds), outgoing),
     ...(count.settledBy ? { settledBy: count.settledBy } : {}),
     ...(runoff ? { runoff: electionOf(runoff, holder, stateCode) } : {}),
@@ -411,8 +429,8 @@ function lastPrimary(seat: StateLegislativeRosterRow, holder: HolderName, genera
   const earlier = latest((primaries.earlier.get(key) ?? []).map(fromPrimary));
   if (earlier) return earlier;
   const none = major ? withoutPrimary.get(`${key}|${major}`) : undefined;
-  if (none) return missing(none.disposition === "nominated_without_primary" ? `The ${major} Party nominated ${none.nominees.join(" and ")} for this seat in ${none.cycleYear} without a state-run primary.` : `The ${major} Party ran no candidate for this seat in ${none.cycleYear}, so there was no primary.`);
-  return latest((primaries.catalogs.get(key) ?? []).map(fromCatalog)) ?? missing("Left Field has no primary for this seat.");
+  if (none) return missing(none.disposition === "nominated_without_primary" ? `The ${major} Party nominated ${none.nominees.map(ballotName).join(" and ")} for this seat in ${none.cycleYear} without a state-run primary.` : `The ${major} Party ran no candidate for this seat in ${none.cycleYear}, so there was no primary.`);
+  return latest((primaries.catalogs.get(key) ?? []).map(fromCatalog)) ?? latest((primaries.listed.get(key) ?? []).map(fromListed)) ?? missing("Left Field has no primary for this seat.");
 }
 
 /** The gaps in a record, read off the record itself so the list cannot drift from it. */

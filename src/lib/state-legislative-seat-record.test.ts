@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import listed from "@/rapid-acquisition/listed-primaries.json";
 import { readStateLegislativeScoreV01Projection } from "@/rapid-acquisition/state-legislative-score-v01";
 
 import { stateLegislativeSeatRecord, stateLegislativeSeatSummaries, type Fact, type SeatElection, type StateLegislativeSeatRecord } from "./state-legislative-seat-record";
@@ -93,23 +94,48 @@ describe("state-legislative seat record", () => {
 
   it("says why a seat has no last primary", () => {
     expect(reasonOf(record("seat_state_va_lower_10_1").lastPrimary)).toBe("The Democratic Party nominated Dan I. Helmer for this seat in 2025 without a state-run primary.");
-    expect(reasonOf(record("seat_state_de_upper_6_1").lastPrimary)).toContain("The latest one it has is from 2022");
-    expect(reasonOf(record("seat_state_ms_lower_22_1").lastPrimary)).toBe("Left Field has no primary for this seat.");
+    expect(reasonOf(record("seat_state_de_upper_6_1").lastPrimary)).toBe("The Democratic Party nominated Russ Huxtable for this seat in 2024 without a state-run primary.");
+    expect(reasonOf(record("seat_state_fl_upper_21_1").lastPrimary)).toContain("The latest one it has is from 2024");
+    expect(reasonOf(record("seat_state_nh_upper_5_1").lastPrimary)).toBe("Left Field has no primary for this seat.");
+  });
+
+  it("takes a primary the state's files are out of reach for from a fixed Wikipedia page, and says so", () => {
+    const primary = valueOf(record("seat_state_nh_lower_hillsborough-26_2").lastPrimary);
+    expect(primary).toMatchObject({ electionDate: "2026-09-08", party: "Democratic", places: 2, contested: true, certified: false, page: expect.stringMatching(/^https:\/\/en\.wikipedia\.org\/.*oldid=\d+$/) });
+    expect(primary.totalVotes).toMatchObject({ sourceIds: [expect.stringMatching(/^wikipedia-revision-\d+$/)] });
+    // The score reads the state's own counts only.
+    expect(record("seat_state_nh_lower_hillsborough-26_2").score.value?.components.find(({ key }) => key === "primary_feasibility")?.value).toMatchObject({ value: null, reason: expect.stringContaining("reads only a state’s own count") });
+  });
+
+  it("has the election that filled a seat left off the November ballot, with no votes in it", () => {
+    const seat = record("seat_state_ok_lower_92_1"), general = valueOf(seat.lastGeneral);
+    expect(general).toMatchObject({ electionDate: "2026-11-03", contested: false, places: 1 });
+    expect(general.candidates.map((line) => [line.name, line.party.value, line.votes.value])).toEqual([["SAM WARGIN GRIMALDO", "Democratic", null]]);
+    for (const fact of [general.totalVotes, lineOf(general).votes, lineOf(general).share]) expect(reasonOf(fact)).toBe("Only one candidate was left for this seat, so the race was not on the ballot and there is no count.");
+    expect(lineOf(general).won.value).toBe(true);
+    expect(valueOf(seat.nextElection).year).toBe(2028);
+    // The regular primary, not the special one held the same day.
+    expect(valueOf(seat.lastPrimary)).toMatchObject({ special: false, contested: true, totalVotes: { value: 1118 } });
+  });
+
+  it("does not call an all-party primary with two names unopposed", () => {
+    const primary = valueOf(record("seat_state_wa_lower_10_2").lastPrimary);
+    expect(primary).toMatchObject({ kind: "all_party_primary", places: 2, contested: true });
+    expect(primary.candidates.filter((line) => !line.writeIn).map((line) => line.party.value).sort()).toEqual(["Democratic", "Republican"]);
+    expect(reasonOf(lineOf(primary).lead)).toContain("Nobody lost");
   });
 
   it("has a record with its reason for an unscored seat, and none for an unknown id", () => {
-    const seat = record("seat_state_ok_lower_92_1");
-    expect(seat.holder.value?.name).toBe("Sam Wargin Grimaldo");
+    const seat = record("seat_state_tn_lower_93_1");
+    expect(seat.holder.value?.name).toBe("T.J. Hardaway");
     expect(reasonOf(seat.score)).toContain("no contest for this seat");
     expect(reasonOf(seat.lastGeneral)).toBe(reasonOf(seat.generalMargin));
-    // The regular primary, not the special one held the same day.
-    expect(valueOf(seat.lastPrimary)).toMatchObject({ special: false, totalVotes: { value: 1118 } });
-    expect(seat.missing.map((gap) => gap.field)).toEqual(["nextElection", "generalMargin", "score", "lastGeneral"]);
+    expect(seat.missing.map((gap) => gap.field)).toEqual(expect.arrayContaining(["nextElection", "generalMargin", "score", "lastGeneral"]));
     expect(stateLegislativeSeatRecord("seat_state_zz_lower_1_1")).toBeNull();
   });
 
-  it("holds for every seat: sources are in the lock, gaps have reasons, and the record agrees with the score rows", () => {
-    const lockIds = new Set(readSourceLock().entries.map((entry) => entry.id)), rows = readStateLegislativeScoreV01Projection().rows;
+  it("holds for every seat: sources are in the lock or a fixed Wikipedia page, gaps have reasons, and the record agrees with the score rows", () => {
+    const lockIds = new Set([...readSourceLock().entries.map((entry) => entry.id), ...listed.pages.map(({ revision }) => `wikipedia-revision-${revision}`)]), rows = readStateLegislativeScoreV01Projection().rows;
     const faults: string[] = [];
     const walk = (value: unknown, path: string, inFact = false): void => {
       if (value === null || value === undefined || value === "") { faults.push(`${path}: silent gap`); return; }

@@ -4,7 +4,7 @@ import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidenc
 import { STATE_PRIMARY_ADAPTERS } from "./state-primary";
 import type { ContestEvidence } from "./seat-outcome-evidence";
 import { districtKey } from "./state-legislative-roster";
-import { generalPartyOf, parsedParentIds, parsedSourceId, type StateGeneralSource } from "./state-legislative-general-results";
+import { parsedParentIds, parsedSourceId, type StateGeneralSource } from "./state-legislative-general-results";
 
 /**
  * Official 2026 primary returns, one state at a time, for every office the

@@ -38,6 +38,23 @@ describe("briefBallots", () => {
   });
 });
 
+describe("Louisiana's October ballot", () => {
+  const la = (label: string): SeatFacts => seatFacts().find((one) => one.label === label)!;
+  it("is one election, not a primary and a general, where a majority settled it", () => {
+    const ballots = briefBallots(la("LA House 104")), findings = briefFindings(la("LA House 104")).join(" ");
+    expect(ballots.map(({ title, date }) => [title, date])).toEqual([["October election, 2023", "2023-10-14"]]);
+    expect(ballots[0]!.notes).toEqual(["Every party shared one ballot in October. A majority on it won the seat, so there was no November runoff."]);
+    expect(findings).toContain("Jay Gallé won the October 2023 election with 64.4%, 2,792 votes ahead.");
+    expect(findings).not.toMatch(/2023 primary|2023 general election with/);
+  });
+  it("is the first of two where nobody had a majority", () => {
+    expect(briefBallots(la("LA House 105")).map(({ title }) => title)).toEqual(["General election, 2023", "All-party primary, 2023"]);
+  });
+  it("names who ran where the present holder came later", () => {
+    expect(briefFindings(la("LA House 100"))[0]).toBe("Only Jason Hughes ran in the October 2023 election, and Dana Henry was not on that ballot.");
+  });
+});
+
 describe("votesToWin", () => {
   it("needs one vote more than half against one opponent", () => {
     for (const race of votesToWin(seat("seat_house_ny_13_current"))) for (const row of race.rows) expect(row.votesToWin).toBe(Math.floor(row.evidence.value * race.aim.value / 100) + 1);
@@ -64,6 +81,11 @@ describe("briefFindings", () => {
     expect(me).toContain("A general election here is close enough to contest.");
     expect(me).not.toMatch(/has signed|against the left/);
     expect(briefFindings(seat("seat_house_ny_13_current")).join(" ")).toContain("Adriano Espaillat lost the 2026 primary with 45.9%.");
+  });
+  it("never says nobody ran against somebody who was not running", () => {
+    const absent = seatFacts().filter(({ primary }) => primary && !primary.contested && primary.holderReason);
+    expect(absent.length).toBeGreaterThan(200);
+    for (const one of absent) expect(briefFindings(one).join(" "), one.label).not.toContain("Nobody ran against");
   });
   it("is written for every seat without a hole in a sentence", () => {
     for (const one of seatFacts().filter((_, index) => index % 40 === 0)) for (const finding of briefFindings(one)) expect(finding, one.label).not.toMatch(/undefined|null|NaN|\s{2,}|\.\./);

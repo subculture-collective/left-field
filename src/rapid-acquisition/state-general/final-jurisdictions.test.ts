@@ -15,7 +15,7 @@ const adapters = [ALABAMA_GENERAL, MISSISSIPPI_GENERAL, NEBRASKA_GENERAL, NEW_HA
 describe("remaining state and DC general-result sources", () => {
   it("closes each declared source and preserves nonpartisan and omitted-race boundaries", () => {
     const results = buildStateLegislativeGeneralResults(process.cwd(), readSourceLock(), adapters);
-    expect(results.states.map(s => [s.stateCode, s.contests])).toEqual([["AL",280],["DC",17],["LA",20],["MS",174],["NE",75],["NH",453],["OK",152]]);
+    expect(results.states.map(s => [s.stateCode, s.contests])).toEqual([["AL",280],["DC",17],["LA",144],["MS",174],["NE",75],["NH",453],["OK",221]]);
     const race = (state:string, chamber:string, district:string, year:number) => results.contests.find(c=>c.stateCode===state && c.chamber===chamber && c.district===district && c.cycleYear===year)!;
     expect(race("AL","upper","2",2022).candidates.map(c=>[c.name,c.votes])).toEqual([["Tom Butler",25951],["Kim Caudle Lewis",20749],["Write-In",43]]);
     expect(race("AL","lower","85",2022).totalVotes).toBe(12335);
@@ -31,7 +31,10 @@ describe("remaining state and DC general-result sources", () => {
     expect(recount.candidates.find(c=>c.name==="Heath Howard")?.votes).toBe(4200);
     expect(race("NH","upper","24",2024)).toBeDefined();
     expect(results.contests.filter(c=>c.stateCode==="DC" && c.district==="At-Large").map(c=>[c.position,c.seats]).sort()).toEqual([["2022",2],["2024",2],["2026",2]]);
-    expect(results.contests.filter(c=>c.stateCode==="LA").every(c=>c.electionDate==="2023-11-18")).toBe(true);
+    // Of Louisiana's 144 seats, 68 had one candidate, 56 were won in October and 20 went to the November runoff.
+    const louisiana=results.contests.filter(c=>c.stateCode==="LA"), on=(date:string)=>louisiana.filter(c=>c.electionDate===date);
+    expect([on("2023-10-14").filter(c=>c.unopposedWithoutCount).length,on("2023-10-14").filter(c=>!c.unopposedWithoutCount).length,on("2023-11-18").length]).toEqual([68,56,20]);
+    expect(new Set(louisiana.map(c=>`${c.chamber} ${c.district}`)).size).toBe(144);
     expect(race("OK","upper","46",2024).electionKind).toBe("special_general");
   });
 

@@ -36,8 +36,9 @@ import { parseStatePrimaryAdapter, type StatePrimaryAdapter, type StatePrimaryCo
 /**
  * Official primary returns from before 2026, for state-legislative seats that
  * were not on the 2026 ballot: New Jersey's 2023 Senate and 2025 Assembly
- * primaries, Virginia's 2023 Senate and 2025 House of Delegates primaries, and
- * the 2024 state Senate primaries of states that elect half their senators at
+ * primaries, Virginia's 2023 Senate and 2025 House of Delegates primaries,
+ * Mississippi's and Louisiana's 2023 primaries for both chambers, and the 2024
+ * state Senate primaries of states that elect half their senators at
  * a time. An adapter reads only the chamber whose members still serve that term.
  *
  * They are a package of their own so that they cannot count as a 2026 outcome:

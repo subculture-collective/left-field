@@ -27,6 +27,12 @@ describe("every seat an area votes for, sorted", () => {
     expect(miller.group).toBe("leave"); expect(miller.openings).toEqual([]);
     for (const row of rows) for (const { text } of row.openings) { const lead = /([\d.]+) points ahead/.exec(text); if (lead) expect(Number(lead[1]), row.seat.label).toBeLessThan(NEW_LEAD); }
   });
+  it("counts only the other Democrats on a ballot every party shared", () => {
+    const why = (label: string): string => { const row = seatCase(seatFacts().find((seat) => seat.label === label)!, NOW); return [row.why, ...row.openings, ...row.against].map(({ text }) => text).join(" "); };
+    expect(why("WA House 10")).toContain("No other Democrat ran against Dave Paul in 2026.");
+    expect(why("AK House 38")).toContain("Nellie Jimmie got 47.5% of the votes for Democrats in the 2026 all-party primary, against one other.");
+    expect(why("LA House 100")).toContain("Dana Henry was not on the 2023 primary ballot.");
+  });
   it("never points a group at its own members", () => {
     expect(find(of("Cambridge, MA"), "MA Senate Second Middlesex")).toMatchObject({ group: "defend", next: { name: "Erika Uyterhoeven", isNew: true } });
     expect(find(of("Cambridge, MA"), "MA-07")).toMatchObject({ group: "leave", why: { text: expect.stringContaining("one of the seven House members") } });

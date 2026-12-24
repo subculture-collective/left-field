@@ -1,8 +1,9 @@
+import { uniqueHolderMatch } from "@/rapid-acquisition/holder-name-match";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { ballotName } from "./ballot-name";
 import { cityOfArea, filingClosed } from "./city-elections";
-import { CLOSE_BELOW, closePrimaryFor, SAFE_LEAD } from "./close-primaries";
+import { CLOSE_BELOW, closePrimaries, closePrimaryFor, SAFE_LEAD } from "./close-primaries";
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { coversState, seatsInRegion, type RegionShare } from "./district-areas";
 import { DSA_LIST, dsaFor, dsaWords } from "./dsa-officeholders";
@@ -71,6 +72,8 @@ const number = (value: number): string => new Intl.NumberFormat("en-US", { maxim
 const dollars = (value: number): string => `$${number(value)}`;
 const percent = (value: number): string => `${value.toFixed(1)}%`;
 const seatPage = (seat: SeatFacts, part = ""): string => `/priorities/${encodeURIComponent(seat.id)}${part}`;
+/** The list leaves swing districts out, so their link goes to the seat's own page. */
+const closeSource = (seat: SeatFacts) => closePrimaries().some((one) => one.seat.id === seat.id) ? { href: `/close-primaries?state=${seat.stateCode}`, page: "Close primaries" } : { href: seatPage(seat, "#votes-title"), page: "Past elections" };
 const isLegislature = (seat: SeatFacts): boolean => seat.chamber === "state_house" || seat.chamber === "state_senate";
 
 /** Harris's lead; where no figure for the district exists, the Democrats' lead in its last general. */
@@ -94,6 +97,26 @@ export const NEW_LEAD = 10;
 const newTest = (lead: number | null): "close" | "won" | null => lead === null ? null : lead < NEW_LEAD ? "close" : "won";
 const pointsAhead = (lead: number | null): string => lead === null ? "" : `, ${lead.toFixed(1)} ${lead.toFixed(1) === "1.0" ? "point" : "points"} ahead`;
 
+interface AllPartyLine { readonly name: string; readonly party: string | null; readonly votes: number | null; readonly mine: boolean }
+/** The names on a seat's last all-party ballot, with the party each ran under where the count prints it. */
+function allPartyLines(seat: SeatFacts, next: Next): readonly AllPartyLine[] {
+  if (isLegislature(seat)) {
+    const ballot = stateLegislativeSeatRecord(seat.id)?.lastPrimary.value, holder = ballot?.holder.value?.ballotName;
+    return (ballot?.candidates ?? []).filter(({ writeIn }) => !writeIn).map(({ name, party, votes }) => ({ name, party: party.value, votes: votes.value, mine: next.isNew ? ballotName(name) === next.name : name === holder }));
+  }
+  const ballot = federalBallotsFor(seat.id), lines = (ballot?.primary?.candidates ?? []).filter(({ writeIn }) => !writeIn), holder = !next.isNew && ballot?.holder ? uniqueHolderMatch(ballot.holder, lines) : null;
+  return lines.map((line) => ({ name: line.name, party: line.party ?? null, votes: ballot?.primary?.unopposedWithoutCount ? null : line.votes, mine: line === holder || (next.isNew && ballotName(line.name) === next.name) }));
+}
+/** How somebody did against the other Democrats on a ballot every party shared; null where the ballot does not say who was one. */
+function amongDemocrats(lines: readonly AllPartyLine[], name: string, year: number): Pick<Primary, "test"> & { readonly text: string } | null {
+  const mine = lines.find((line) => line.mine), others = lines.filter((line) => line !== mine && line.party === "Democratic");
+  if (mine?.party !== "Democratic" || lines.some((line) => line.party === null)) return null;
+  if (others.length === 0) return { test: "alone", text: `No other Democrat ran against ${name} in ${year}.` };
+  if (mine.votes === null || others.some((line) => line.votes === null)) return null;
+  const all = [mine, ...others].reduce((sum, line) => sum + line.votes!, 0), share = all > 0 ? (100 * mine.votes) / all : null;
+  return share === null ? null : { test: share < CLOSE_BELOW ? "close" : "won", text: `${name} got ${percent(share)} of the votes for Democrats in the ${year} all-party primary, against ${others.length === 1 ? "one other" : `${others.length} others`}.` };
+}
+
 /** What the last primary says about the person who will hold the seat. `test` is null where it says nothing, with the reason in `gap`. */
 interface Primary { readonly test: "close" | "won" | "alone" | null; readonly reason: Reason }
 function primaryOf(seat: SeatFacts, next: Next): Primary {
@@ -113,23 +136,28 @@ function primaryOf(seat: SeatFacts, next: Next): Primary {
       if (lines.length === 1) return { test: "alone", reason: { text: `${name} is new, and nobody else ran in the 2026 primary.`, ...page } };
       if (mine.votes.value !== null && votes > 0) { const share = (100 * mine.votes.value) / votes, lead = share - (100 * Math.max(...lines.filter((line) => line !== mine).map((line) => line.votes.value ?? 0))) / votes; return { test: newTest(lead), reason: { text: `${name} is new, and won the 2026 primary with ${percent(share)} ${lines.length === 2 ? "against one other" : `of the vote in a field of ${lines.length}`}${pointsAhead(lead)}.`, ...page } }; }
     }
+    const shared = ballot?.kind === "all_party_primary" && ballot.electionDate.startsWith("2026") ? amongDemocrats(allPartyLines(seat, next), name, 2026) : null;
+    if (shared) return { test: shared.test, reason: { text: shared.text, ...page } };
     return { test: null, reason: { text: next.name ? `${name} is new, and how they won their primary is not in the record kept here.` : "Somebody new won it in 2026, and the record kept here does not say how their primary went.", ...page } };
   }
   if (!primary) return { test: null, reason: { text: `The record kept here has no primary for it${general?.won ? `, only that ${name} won the ${general.year} general` : ""}.`, ...page } };
+  if (primary.holderReason) return { test: null, reason: { text: `${name} was not on the ${primary.year} primary ballot${general?.won ? `, and won the ${general.year} general` : ""}.`, ...page } };
   if (primary.kind === "all_party_primary") {
+    const shared = amongDemocrats(allPartyLines(seat, next), name, primary.year);
+    if (shared) return { test: shared.test, reason: { text: shared.text, ...page } };
     const count = isLegislature(seat) ? stateLegislativeSeatRecord(seat.id)?.lastPrimary.value?.candidates.filter(({ writeIn }) => !writeIn).length : federalBallotsFor(seat.id)?.primary?.candidates.filter(({ writeIn }) => !writeIn).length;
     if (count === 1 || (count === 2 && general?.democrats === 1 && (general.republicans ?? 0) > 0)) return { test: "alone", reason: { text: `No other Democrat ran against ${name} in ${primary.year}.`, ...page } };
     return { test: null, reason: { text: `Every party shared the ${primary.year} primary ballot, and the count kept here does not say which of ${name}’s opponents were Democrats.`, ...page } };
   }
   if (!primary.contested) return { test: "alone", reason: { text: `Nobody ran against ${name} in the ${primary.year} primary.`, ...page } };
-  if (primary.share === null || primary.won === false) return { test: null, reason: { text: primary.holderReason ?? `${name} did not win the ${primary.year} primary.`, ...page } };
+  if (primary.share === null || primary.won === false) return { test: null, reason: { text: `${name} did not win the ${primary.year} primary.`, ...page } };
   const lead = primary.lead !== null && primary.lead > 0 ? primary.lead : null;
   if (primary.places > 1) {
     const close = lead !== null && primary.holderVotes !== null && lead < primary.holderVotes / 10;
     return { test: lead === null ? null : close ? "close" : "won", reason: { text: `${name} won one of ${primary.places} nominations in ${primary.year}${lead === null ? "" : `, ${number(lead)} votes ahead of the first to miss`}.`, ...page } };
   }
   const close = closePrimaryFor(seat.id);
-  if (close) return { test: "close", reason: { text: `${name} won the ${primary.year} primary with ${percent(close.share)}, ${close.runoff ? `then the runoff by ${number(close.lead)} votes over ${close.runoff.next.name}` : `${number(close.lead)} votes ahead of ${close.next.name}`}.`, href: `/close-primaries?state=${seat.stateCode}`, page: "Close primaries" } };
+  if (close) return { test: "close", reason: { text: `${name} won the ${primary.year} primary with ${percent(close.share)}, ${close.runoff ? `then the runoff by ${number(close.lead)} votes over ${close.runoff.next.name}` : `${number(close.lead)} votes ahead of ${close.next.name}`}.`, ...closeSource(seat) } };
   return { test: primary.share < CLOSE_BELOW ? "close" : "won", reason: { text: `${name} won the ${primary.year} primary with ${percent(primary.share)}${lead === null ? "" : `, ${number(lead)} votes ahead`}.`, ...page } };
 }
 
@@ -211,7 +239,7 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
     if (primary.test === "close") openings.push(primary.reason); else if (primary.test !== null) against.push(primary.reason);
     if (record.opening) openings.push(record.opening);
     helps.push(...record.helps);
-    if (checked && checked.backers.length > 0) helps.push({ text: `The runner-up was ${checked.backers.some(({ kind }) => kind === "endorsed") ? "endorsed" : "listed"} by ${listed([...new Set(checked.backers.map((one) => one.name))])}.`, href: `/close-primaries?state=${seat.stateCode}`, page: "Close primaries" });
+    if (checked && checked.backers.length > 0) helps.push({ text: `The runner-up was ${checked.backers.some(({ kind }) => kind === "endorsed") ? "endorsed" : "listed"} by ${listed([...new Set(checked.backers.map((one) => one.name))])}.`, ...closeSource(seat) });
     if (seat.chamber === "house") { const { tried, won } = underFloor(); against.push({ text: `Of the ${number(tried)} primary challenges to a sitting House Democrat since 2018 that had raised under ${dollars(CHALLENGER_FLOOR)} three weeks out, ${won === 0 ? "none" : won} won.`, href: "/challengers", page: "Challengers" }); }
   }
   if (asked && asked.gap < 0) against.push(asked.reason);
