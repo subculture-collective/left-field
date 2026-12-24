@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "node --test scripts/next-eslint-glob.check.mjs scripts/minimatch-compat.check.mjs && eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest",
     "test:run": "vitest run",
     "test:integration": "vitest run src/db/integration.test.ts",

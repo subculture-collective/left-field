@@ -7,7 +7,8 @@ const securityHeaders = [{ key: "Referrer-Policy", value: "no-referrer" }, { key
 const noStore = [{ key: "Cache-Control", value: "no-store" }];
 // CI containers have two CPUs and 6 GiB; host CPU detection overcommits workers.
 const nextConfig: NextConfig = {
-  ...(process.env.CI === "true" ? { experimental: { cpus: 2 } } : {}),
+  // CI checks types in a step of its own (npm run typecheck); a second check beside the bundler ran those containers out of memory.
+  ...(process.env.CI === "true" ? { experimental: { cpus: 2 }, typescript: { ignoreBuildErrors: true } } : {}),
   poweredByHeader: false,
   // The seat records of August 2026 moved into the seat pages in December 2026.
   async redirects() {
