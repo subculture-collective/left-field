@@ -18,6 +18,7 @@ import { roundShare } from "@/components/money-mix";
 import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { raceForSeat } from "@/lib/outside-money";
+import { leftVoteFor, leftVoteNote } from "@/lib/primary-precincts";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
@@ -87,6 +88,7 @@ export default async function Compare({ searchParams }: Props) {
                 {group("Winning it")}
                 {line("Last primary", ({ seat }) => <PrimaryCell seat={seat} />)}
                 {line("Voters who could have changed that primary", ({ seat }) => seat.primary?.contested && seat.primary.lead ? fmtCount(votersToSwitch(seat.primary.lead)) : <Gap reason={seat.primary ? "The primary was not contested, or the holder was not in it." : seat.primaryReason ?? "Left Field has no primary result here."} />)}
+                {rows.some(({ seat }) => leftVoteFor(seat)) && line("For the candidate Bernie Sanders endorsed", ({ seat }) => { const vote = leftVoteFor(seat); return vote ? <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/primary?contest=${vote.primary.id}`}><strong>{Math.round(vote.here)}%</strong></Link><small>{leftVoteNote(vote)}</small></> : <Gap reason="No statewide or citywide primary is counted by district here." />; })}
                 {line("Votes to win a primary", (row) => <VotesToWin row={row} race="primary" />)}
                 {line("Last general", ({ seat }) => <GeneralCell seat={seat} />)}
                 {line("President, 2024", ({ seat }) => <PresidentCell seat={seat} />)}

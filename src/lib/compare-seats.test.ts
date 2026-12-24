@@ -23,5 +23,10 @@ describe("standouts", () => {
     expect(maryland.shared).toBe(true);
     expect(standouts([row("seat_house_ny_13_current"), maryland], day).join(" ")).not.toContain("fewest votes");
   });
+  it("compares the vote for the left's candidate only within one primary", () => {
+    const all = (...ids: string[]) => standouts(ids.map(row), day).join(" ");
+    expect(all("seat_state_ny_lower_53_1", "seat_state_ny_lower_57_1")).toContain("NY House 53 voted most for Zohran Mamdani, whom Bernie Sanders endorsed, in the 2025 primary: 75%.");
+    expect(all("seat_state_ny_lower_53_1", "seat_house_ma_07_current")).not.toContain("voted most for");
+  });
   it("leaves out a fact on which every seat is level", () => { const one = row("seat_house_ny_13_current"); expect(standouts([one, { ...one }], day)).toEqual([]); });
 });
