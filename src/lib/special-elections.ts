@@ -11,7 +11,8 @@ import { districtPresident, type SeatFacts } from "./seat-facts";
 /**
  * Elections called to fill one empty seat in Congress, a legislature or the
  * District's council. The races, candidates and news reports come from
- * Wikipedia's running list, reread by scripts/build-special-elections.py. The
+ * Wikipedia's running list, reread by scripts/build-special-elections.py. That
+ * list leaves out the U.S. Senate, so those races are entered by hand. The
  * deadlines, and what the state's own page says, were checked by hand and are
  * in special-elections-checked.json.
  */
@@ -29,7 +30,12 @@ interface Checked {
   /** The list calls the race settled, and it is not. */
   readonly open?: boolean;
   readonly endorsed?: readonly Endorsement[];
+  /** Who holds the seat until the election; no name where nobody has been chosen. */
+  readonly successor?: Successor;
+  /** The race itself, for the U.S. Senate, which Wikipedia's running lists leave out. */
+  readonly listed?: ListedRace;
 }
+export interface Successor { readonly name: string | null; readonly party: SeatFacts["party"] }
 export interface ListedRace extends RacePlace { readonly party: string; readonly why: string; readonly source: RaceSource | null; readonly date: string | null; readonly settled?: boolean; readonly note?: string; readonly candidates: readonly RaceCandidate[] }
 export interface SpecialElection {
   readonly id: string; readonly stateCode: string; readonly stateName: string; readonly office: string;
@@ -37,7 +43,7 @@ export interface SpecialElection {
   readonly date: string | null; readonly dateNote: string | null; readonly primary: string | null; readonly runoff: string | null;
   readonly filingDeadline: string | null; readonly filingNote: string | null;
   readonly official: string | null; readonly sources: readonly string[]; readonly confidence: Checked["confidence"]; readonly checkedOn: string | null;
-  readonly candidates: readonly RaceCandidate[]; readonly endorsed: readonly Endorsement[];
+  readonly candidates: readonly RaceCandidate[]; readonly endorsed: readonly Endorsement[]; readonly successor: Successor | null;
   /** The district's 2024 result for president; null with the reason. */
   readonly president: SeatFacts["president"]; readonly presidentReason: string | null;
   /** The seat's own record; null when Left Field has none, as when nobody holds the seat now. */
@@ -49,7 +55,7 @@ export const SPECIALS_PAGES: readonly Readonly<{ title: string; url: string }>[]
 const CHECKED: Readonly<Record<string, Checked>> = byHand as Record<string, Checked>;
 const OFFICES = { congress: "U.S. House", senate: "U.S. Senate", governor: "Governor", upper: "Senate", lower: "House", council: "Council" } as const;
 const LOWER_NAMES: Readonly<Record<string, string>> = { CA: "Assembly", NV: "Assembly", NJ: "Assembly", NY: "Assembly", WI: "Assembly" };
-const officeOf = ({ state, chamber, district }: RacePlace): string => chamber === "congress" ? `${state}-${district}, ${OFFICES.congress}` : chamber === "council" ? `DC Council, ${/^\d/.test(district) ? `Ward ${district}` : district}` : `${US_STATE_NAMES[state]} ${chamber === "lower" ? LOWER_NAMES[state] ?? OFFICES.lower : OFFICES[chamber]} ${district}`;
+const officeOf = ({ state, chamber, district }: RacePlace): string => chamber === "congress" ? `${state}-${district}, ${OFFICES.congress}` : chamber === "senate" ? `${US_STATE_NAMES[state]}, ${OFFICES.senate}` : chamber === "council" ? `DC Council, ${/^\d/.test(district) ? `Ward ${district}` : district}` : `${US_STATE_NAMES[state]} ${chamber === "lower" ? LOWER_NAMES[state] ?? OFFICES.lower : OFFICES[chamber]} ${district}`;
 export const raceId = ({ state, chamber, district }: RacePlace): string => `${state}-${chamber}-${district}`.toLowerCase();
 
 /** One listed race with what was checked by hand laid over it. */
@@ -65,12 +71,12 @@ export function readRace(row: ListedRace, checked: Checked | undefined = CHECKED
     date: checked?.date ?? row.date, dateNote: [checked?.dateNote, moved].filter(Boolean).join(" ") || null, primary: checked?.primary ?? null, runoff: checked?.runoff ?? null,
     filingDeadline: checked?.filingDeadline ?? null, filingNote: checked?.filingNote ?? null,
     official: checked?.official ?? null, sources: checked?.sources ?? [], confidence: checked?.confidence ?? "none", checkedOn: checked?.on ?? null,
-    candidates: [...row.candidates.filter(({ name }) => !out.includes(name) && !added.some((one) => one.name === name)), ...added], endorsed: checked?.endorsed ?? [],
-    president: district?.president ?? null, presidentReason: district ? district.presidentReason : "No presidential figure is retained for this district.", seat,
+    candidates: [...row.candidates.filter(({ name }) => !out.includes(name) && !added.some((one) => one.name === name)), ...added], endorsed: checked?.endorsed ?? [], successor: checked?.successor ?? null,
+    president: district?.president ?? null, presidentReason: district ? district.presidentReason : "Left Field has no presidential figure for this district.", seat,
   };
 }
 let all: readonly SpecialElection[] | undefined;
-const everyRace = (): readonly SpecialElection[] => (all ??= (specials.races as readonly ListedRace[]).filter((row) => !row.settled || CHECKED[raceId(row)]?.open).map((row) => readRace(row)));
+const everyRace = (): readonly SpecialElection[] => (all ??= [...(specials.races as readonly ListedRace[]), ...Object.values(CHECKED).flatMap(({ listed }) => listed ?? [])].filter((row) => !row.settled || CHECKED[raceId(row)]?.open).map((row) => readRace(row)));
 
 /** True once nobody new can file. A race whose deadline is not set is still open. */
 export const filingShut = (race: Pick<SpecialElection, "filingDeadline">, now: Date): boolean => race.filingDeadline !== null && daysUntil(race.filingDeadline, now) < 0;
@@ -86,6 +92,13 @@ let bySeat: ReadonlyMap<string, SpecialElection> | undefined;
 export function specialFor(seatId: string, now = new Date()): SpecialElection | null {
   const race = (bySeat ??= new Map(everyRace().flatMap((one) => one.seat ? [[one.seat.id, one] as const] : []))).get(seatId);
   return race && undecided(race, now) ? race : null;
+}
+
+/** "Special election in 2027, regular election in 2030." The date and the filing day are under "What comes next". */
+export function electionWords(seat: Pick<SeatFacts, "id" | "nextElection">, now = new Date()): string {
+  const special = specialFor(seat.id, now), regular = seat.nextElection;
+  if (!special) return regular === null ? "The next election is not recorded." : `Next election ${regular}.`;
+  return `Special election ${special.date ? `in ${special.date.slice(0, 4)}` : "due"}${regular === null ? "" : `, regular election in ${regular}`}.`;
 }
 
 export const CONFIDENCE_WORDS = { official: "On an official page", news: "From news reports or a general calendar", none: "Not set" } as const;

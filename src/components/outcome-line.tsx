@@ -29,10 +29,12 @@ export function outcomeNotes(row: SeatOutcomeRow): string[] {
 export function OutcomeLine({ row, currentHolderId, seat }: { row: SeatOutcomeRow | undefined; currentHolderId?: string; seat?: SeatFacts }) {
   if (!row) return <p className="outcome-line">This seat is not in the 2026 outcome ledger.</p>;
   const whose = currentHolderId !== undefined && currentHolderId !== row.holderId ? ` For the pre-election holder ${row.holderName}:` : "";
-  if (row.stage === "not_up_in_2026") return <p className="outcome-line"><strong>2026:</strong>{whose} {outcomeLabel(row.outcome)}; the seat is next contested in {row.nextElectionYear ?? "a later year"}.</p>;
-  const notes = outcomeNotes(row), general = seat?.general, elected = general?.year === 2026 && general.winner && (row.outcome === "unknown" || !general.winner.holds) ? electedWords(seat!) : null;
+  if (row.stage === "not_up_in_2026") return <p className="outcome-line"><strong>2026:</strong>{whose} {outcomeLabel(row.outcome)}; its next regular election is in {row.nextElectionYear ?? "a later year"}.</p>;
+  // The ledger knows no more than that the roster has a new name; November's count says how it got there.
+  const unsettled = row.outcome === "unknown" || row.outcome === "seat_changed_hands";
+  const notes = outcomeNotes(row), general = seat?.general, elected = general?.year === 2026 && general.winner && (unsettled || !general.winner.holds) ? electedWords(seat!) : null;
   const won = elected && <> {elected}{general!.page && <> <a href={general!.page}>Wikipedia’s count</a>, read {fmtDate(GENERAL_RESULTS_READ_ON)}.</>}</>;
-  if (won && row.outcome === "unknown") return <p className="outcome-line"><strong>2026:</strong>{won} <Link className="screen-links" href="/outcomes">How the index did</Link></p>;
+  if (won && unsettled) return <p className="outcome-line"><strong>2026:</strong>{won}{whose && general!.winner!.holds && ` ${row.holderName} held the seat before.`} <Link className="screen-links" href="/outcomes">How the index did</Link></p>;
   return (
     <p className="outcome-line">
       <strong>2026:</strong>{whose} {row.outcome === "unknown" ? "No November result recorded yet" : outcomeLabel(row.outcome)}

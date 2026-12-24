@@ -17,7 +17,7 @@ a Deploy run stops, without failing, once GitHub's main has moved past its
 commit: the production server would refuse to deploy it, and the newer run is queued behind it.
 A rerun of a Deploy run reuses the image the production server already received for that commit.
 The production server's gate refuses a commit until Gitea's static and acceptance jobs have passed
-on it, so before it asks the production server to deploy, the run waits up to 60 minutes for those
+on it, so before it asks the production server to deploy, the run waits up to 90 minutes for those
 statuses (read from Gitea's public API) and fails at once if either failed. If
 that API stays unreadable for about two minutes, the run leaves the check to the production server's
 gate, as before.

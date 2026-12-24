@@ -47,13 +47,13 @@ export function OutcomesView({ ledger, params, modelVersion, publishedAt, briefI
           <p className="eyebrow">{`2026 OUTCOMES · PRE-ELECTION MODEL ${modelVersion} FROZEN ${fmtDate(publishedAt)} · EVIDENCE AS OF ${fmtDate(ledger.observedAt)}`}</p>
           <h1>How the index did in 2026</h1>
           <p className="lede">
-            The Priority Index as it stood on election day, seat by seat, beside what the retained evidence now says happened. {fmtCount(upRows.length)} of the {fmtCount(ledger.rows.length)} seats were on the 2026 ballot. {fmtCount(ledger.summary.byOutcome.unknown)} of those have no settling evidence yet; {fmtCount(settled)} are settled, each by a source-marked winner, a certified count or a roster change, never by inference.
+            The Priority Index as it stood on election day, seat by seat, beside what the evidence says happened. {fmtCount(upRows.length)} of the {fmtCount(ledger.rows.length)} seats were on the 2026 ballot. {fmtCount(ledger.summary.byOutcome.unknown)} of those have no settling evidence yet; {fmtCount(settled)} are settled, each by a source-marked winner, a certified count or a roster change, never by inference.
           </p>
           <p className="hero-note">A primary loss is its own outcome, settled months before the general. Unofficial counts and runoff-bound first rounds stay pending. <Link href="/methodology#outcomes">How outcomes are resolved</Link></p>
         </div>
         <div className="index-mark">
           <strong>{fmtCount(ledger.summary.byOutcome.unknown)}</strong>
-          <span>seats without retained evidence</span>
+          <span>seats without evidence yet</span>
           <b>{fmtCount(settled)}</b>
           <span>settled</span>
         </div>

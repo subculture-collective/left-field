@@ -14,6 +14,7 @@ import { readStatewidePresidential2024Pinned } from "@/rapid-acquisition/statewi
 
 import type { PriorityChamber, PublicPriorityBrief } from "./house-priority-index";
 import { legislativeYears, nextRegularElectionYear } from "./election-years";
+import { massachusettsCounts, massachusettsStatewide } from "./massachusetts-questions";
 import { loadOutcomeLedger } from "./outcome-ledger-view";
 import { getDefaultPriorityRepository } from "./priority-index-store";
 import { priorityStandings } from "./priority-index-view";
@@ -115,7 +116,7 @@ const WITHHELD: Readonly<Record<WithheldReason, string>> = {
   lines_changed_after_2024: "The district was redrawn after the 2024 election.",
   elected_at_large: "The seat is elected by the whole District of Columbia, not by a ward.",
 };
-const NO_GENERAL = "No general election for this seat is retained.";
+const NO_GENERAL = "Left Field has no general election result for this seat.";
 /** States that have drawn new US House districts since the 2024 election. */
 export const HOUSE_LINES_CHANGED: Readonly<Record<string, string>> = { AL: "Alabama", CA: "California", FL: "Florida", LA: "Louisiana", NC: "North Carolina", OH: "Ohio", TN: "Tennessee", TX: "Texas", UT: "Utah" };
 
@@ -205,7 +206,7 @@ export function districtPresident(stateCode: string, chamber: StateChamber, dist
       ...rows.map((row) => [keyOf(row), { president: { margin: row.democraticMarginPercentagePoints, quality: row.quality, harrisVotes: row.harrisVotes, trumpVotes: row.trumpVotes }, presidentReason: null }] as const),
     ]);
   }
-  return presidents.get(`${stateCode}|${chamber}|${districtKey(district)}`) ?? { president: null, presidentReason: "No presidential figure is retained for this district." };
+  return presidents.get(`${stateCode}|${chamber}|${districtKey(district)}`) ?? { president: null, presidentReason: "Left Field has no presidential figure for this district." };
 }
 /** Whoever holds the seat now, by the id their own records use: Congress's for its members, Open States' for the rest. */
 export const holderPersonId = (seatId: string): string | null => summaries().get(seatId)?.holder.value?.personId ?? getDefaultPriorityRepository().getBrief(seatId)?.bioguideId ?? null;
@@ -243,11 +244,11 @@ function build(): SeatFacts[] {
   const contests = new Map(readStatePrimaryResults2026(root, lock).contests.map((contest) => [contest.contestId, contest]));
   const federalPrimary = (brief: PublicPriorityBrief): Pick<SeatFacts, "primary" | "primaryReason"> => {
     const row = ledger.get(brief.seatCycleId), contest = row?.primary.contestId ? contests.get(row.primary.contestId) : undefined, name = names.get(brief.seatCycleId);
-    if (!contest || !name || row?.holderId !== brief.bioguideId || row.primary.status === "not_applicable") return { primary: null, primaryReason: "No 2026 primary with the present holder on the ballot is retained." };
+    if (!contest || !name || row?.holderId !== brief.bioguideId || row.primary.status === "not_applicable") return { primary: null, primaryReason: "Left Field has no 2026 primary result with the present holder on the ballot." };
     const kind = contest.system === "partisan" ? "party_primary" as const : "all_party_primary" as const;
     if (contest.unopposedWithoutCount) return { primary: { kind, year: 2026, date: contest.electionDate, contested: false, share: null, lead: null, holderVotes: null, totalVotes: null, won: true, places: contest.advance, holderReason: null }, primaryReason: null };
     const lines = contest.candidates.filter((candidate) => !candidate.writeIn).sort((left, right) => right.votes - left.votes), line = uniqueHolderMatch(name, lines);
-    if (!line) return { primary: null, primaryReason: "No single candidate in the retained 2026 primary can be matched to the holder." };
+    if (!line) return { primary: null, primaryReason: "No single candidate in the 2026 primary can be matched to the holder." };
     const total = lines.reduce((sum, candidate) => sum + candidate.votes, 0), rival = lines.indexOf(line) < contest.advance ? lines[contest.advance] : lines[contest.advance - 1];
     return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > contest.advance, share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
   };
@@ -318,8 +319,16 @@ export function districtOf(seat: Pick<SeatFacts, "id" | "chamber" | "label">): R
   const summary = summaries().get(seat.id);
   return summary ? { chamber: summary.chamber, district: districtKey(summary.district) } : null;
 }
+/** Massachusetts is in no national precinct file; its own count of each question is used instead. */
+function massachusettsAnswers(seat: Pick<SeatFacts, "id" | "chamber">): readonly SeatAnswer[] {
+  const percent = (question: BallotQuestion, { yes, no }: Readonly<{ yes: number; no: number }>): number => round((100 * (question.counted === "yes" ? yes : no)) / (yes + no))!;
+  return (seat.chamber === "senate" || seat.chamber === "governor" ? massachusettsStatewide() : massachusettsCounts(seat.id))
+    .map(({ question, yes, no, statewide }): SeatAnswer => ({ question, share: percent(question, { yes, no }), statewideShare: percent(question, statewide), votes: yes + no, quality: "measured" }))
+    .sort((left, right) => right.question.year - left.question.year);
+}
 /** The questions a seat's own voters answered, newest first. For a statewide office that is the whole state's answer. */
 export function answersForSeat(seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): readonly SeatAnswer[] {
+  if (seat.stateCode === "MA") return massachusettsAnswers(seat);
   if (seat.chamber === "senate" || seat.chamber === "governor") {
     return questionPackage().questions.map((result) => ({ result, question: ballotQuestion(result.id) })).filter(({ question }) => question.stateCode === seat.stateCode).sort((left, right) => right.question.year - left.question.year)
       .map(({ result: { statewide }, question }) => { const share = round((100 * statewide[question.counted]) / (statewide.yes + statewide.no))!; return { question, share, statewideShare: share, votes: statewide.yes + statewide.no, quality: "measured" as const }; });

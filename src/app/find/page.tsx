@@ -3,14 +3,16 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Fragment } from "react";
 
+import { AreaPicker, chosenPlace, placeOf } from "@/components/area-picker";
 import { wholeShare } from "@/components/key-votes";
 import { roundShare } from "@/components/money-mix";
 import { Shell, fmtCount, fmtDate, fmtDollars } from "@/components/presentational";
 import { KeepTicked } from "@/components/keep-seat";
 import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
+import { shortlistHref } from "@/lib/area-shortlist";
 import { cityHref, cityOfArea, filingClosed } from "@/lib/city-elections";
-import { areaLabel, MOST_REGIONS, onlyArea, regionLabel, searchAreas } from "@/lib/district-areas";
+import { regionLabel } from "@/lib/district-areas";
 import { paginate } from "@/lib/priority-index-view";
 import { CHAMBER_NAMES, seatFacts, type SeatFacts } from "@/lib/seat-facts";
 import { recordForSeat } from "@/lib/congress-record";
@@ -46,11 +48,10 @@ const BillsSigned = ({ seat }: { seat: SeatFacts }) => { const found = recordFor
 export default async function FindSeat({ searchParams }: Props) {
   const params = await searchParams, query = parseSeatQuery(params), regions = query.area ? query.area.split(",") : [];
   const withRegions = (codes: readonly string[]): string => seatQuerySearch({ ...query, area: codes.join(","), sort: query.sort === "area" && codes.length === 0 ? "rank" : query.sort });
-  // A name that can mean only one place goes straight to its seats, so the address always holds the place itself.
-  const place = typeof params.place === "string" ? params.place.trim().slice(0, 80) : "", only = place ? onlyArea(place) : null;
-  if (only) redirect(`/find${withRegions([...regions, only.code])}`);
+  const place = placeOf(params.place), only = chosenPlace(place);
+  if (only) redirect(`/find${withRegions([...regions, only])}`);
   const now = new Date(), cities = regions.flatMap((code) => cityOfArea(code) ?? []);
-  const choices = place ? searchAreas(place) : [], chosen = regions.map((code) => ({ code, label: regionLabel(code) }));
+  const chosen = regions.map((code) => ({ code, label: regionLabel(code) }));
   const seats = seatFacts(), found = findSeats(seats, query);
   const view = paginate(found, typeof params.page === "string" ? params.page : ""), search = seatQuerySearch(query);
   const states = [...new Set(seats.map((seat) => seat.stateCode))].sort();
@@ -70,18 +71,9 @@ export default async function FindSeat({ searchParams }: Props) {
           </p>
         </header>
 
-        <section className="finder-place" aria-labelledby="place-title">
-          <form className="tool-start" method="get">
-            <h2 id="place-title"><label htmlFor="place">{chosen.length ? "Add another place" : "Start from your area"}</label></h2>
-            {[...new URLSearchParams(search)].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
-            <span><input id="place" name="place" defaultValue={place} placeholder="County, city or town" autoComplete="off" disabled={chosen.length >= MOST_REGIONS} /><button className="button">{chosen.length ? "Add it" : "Show its seats"}</button></span>
-            <small>{chosen.length >= MOST_REGIONS ? `${MOST_REGIONS} places is the most one list can hold.` : <>Every seat its residents vote for, from the legislature to Congress. Add places to cover a chapter’s whole territory, or <Link prefetch={false} href={query.state ? `/states/${query.state}` : "/states"}>read the whole state</Link>.</>}</small>
-          </form>
-          {place && (choices.length > 0
-            ? <div role="status"><p>Which “{place}”?</p><ul className="seat-search-found">{choices.map((area) => <li key={area.code}><Link prefetch={false} href={`/find${withRegions([...regions, area.code])}`}><strong>{areaLabel(area)}</strong> <span>{fmtCount(area.people)} people</span></Link></li>)}</ul></div>
-            : <p className="seat-gap" role="status">No county, city or town matches “{place}”. Try the county, or add the state: “Springfield, IL”.</p>)}
-          {chosen.length > 0 && <ul className="finder-regions" aria-label="Chosen places">{chosen.map(({ code, label }) => <li key={code}>{label} <Link prefetch={false} href={`/find${withRegions(regions.filter((other) => other !== code))}`} aria-label={`Remove ${label}`}>Remove</Link></li>)}</ul>}
-        </section>
+        <AreaPicker regions={regions} place={place} button="Show its seats" href={(codes) => `/find${withRegions(codes)}`} keep={[...new URLSearchParams(search)]}
+          help={<>Every seat its residents vote for, from the legislature to Congress. Add places to cover a chapter’s whole territory, or <Link prefetch={false} href={query.state ? `/states/${query.state}` : "/states"}>read the whole state</Link>.</>} />
+        {chosen.length > 0 && <p className="finder-note">Not sure which to look at? <Link prefetch={false} href={shortlistHref(regions)}>Sort these seats into a shortlist</Link>, with the case for and against each.</p>}
 
         {presets.length > 0 && <section aria-labelledby="presets-title" className="finder-presets">
           <h2 id="presets-title">{query.area ? "Questions about this area" : "Start from a question"}</h2>

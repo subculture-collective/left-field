@@ -4,6 +4,7 @@ import { fmtCount, fmtDate } from "@/components/presentational";
 import { NEARBY_BANDS, NEARBY_MIN_STATES } from "@/lib/nearby-issues";
 import { PrivateLink } from "@/components/private-page";
 import { targetShares } from "@/lib/planning-norms";
+import { MASSACHUSETTS_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
 import { readDistrictQuestionVotes } from "@/rapid-acquisition/district-question-votes";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { MEMBER_RECORD_ISSUES, MEMBER_RECORDS_AS_OF } from "@/rapid-acquisition/member-records";
@@ -34,7 +35,7 @@ export function MethodSeatFacts() {
         <h3>Votes by precinct</h3>
         <p>A seat’s <Link prefetch={false} href="/tools/precincts">precinct list</Link> is the same sum taken apart, so it adds up to the figure worked out from the returns. Where the state’s own count differs from it by more than 2%, the page gives both. Early, mail and provisional votes that a county reports under one heading are listed separately, because they cannot be placed in a neighborhood. A candidate named by two parties, as in New York, is counted once under the party that brought most of the votes. Where a county’s returns leave out a race’s parties, that race is not shown for the county.</p>
         <h3>Ballot questions</h3>
-        <p>{fmtCount(questions.questions)} statewide questions from 2022 and 2024 in {questions.states} states are placed the same way, in {fmtCount(questions.stateDistricts)} legislative and {fmtCount(questions.houseDistricts)} U.S. House districts. A question is used only when its precincts add up to the state’s published result. Left Field chose the questions and which answer counts as the left’s. <Link prefetch={false} href="/issues">All of them, with that choice shown</Link>.</p>
+        <p>{fmtCount(questions.questions)} statewide questions from 2022 and 2024 in {questions.states} states are placed the same way, in {fmtCount(questions.stateDistricts)} legislative and {fmtCount(questions.houseDistricts)} U.S. House districts. A question is used only when its precincts add up to the state’s published result. Left Field chose the questions and which answer counts as the left’s. <Link prefetch={false} href="/issues">All of them, with that choice shown</Link>. Massachusetts is in none of those files, so its {MASSACHUSETTS_QUESTIONS.length} questions, from 2022, 2024 and 2026, come from its own count of each question by precinct, placed by the precincts that voted in each district’s own race.</p>
       </section>
 
       <section className="record-section" id="people-and-records">
@@ -48,7 +49,7 @@ export function MethodSeatFacts() {
       </section>
 
       <section className="record-section" id="planning">
-        <div className="section-heading-pair"><div><p className="eyebrow">PLANNING TOOLS</p><h2>Where the starting numbers come from</h2></div><p>The <PrivateLink href="/tools/campaign-math">campaign math</PrivateLink> page starts from retained results where it can and marks everything else as a guess.</p></div>
+        <div className="section-heading-pair"><div><p className="eyebrow">PLANNING TOOLS</p><h2>Where the starting numbers come from</h2></div><p>The <PrivateLink href="/tools/campaign-math">campaign math</PrivateLink> page starts from past results where it can and marks everything else as a guess.</p></div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Primaries by number of candidates. Scroll horizontally to view all columns."><table>
           <caption>Democratic primaries for one nominee in 2026, by number of candidates on the ballot</caption>
           <thead><tr><th scope="col">Candidates</th><th scope="col">Primaries</th><th scope="col">Share to aim for</th><th scope="col">Median winner</th></tr></thead>

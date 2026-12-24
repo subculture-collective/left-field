@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PublicPriorityBrief } from "./house-priority-index";
 import { lacksPrimaryEvidence, measuredInputs, paginate, parseMinimumInputs, priorityStandings, serviceSentence } from "./priority-index-view";
+import { senatePriorityBriefs } from "./senate-priority-index";
 
 const brief = (seatCycleId: string, score: number, drivers: readonly (number | null)[] = [score]): PublicPriorityBrief => ({
   seatCycleId,
@@ -60,6 +61,11 @@ describe("how long a member of Congress has served", () => {
   it("names each district once, in order", () => {
     expect(serviceSentence(row({ serviceHistory: [term("2019-01-03", "2021-01-03", 17), term("2021-01-03", "2023-01-03", 17), term("2023-01-03", "2025-01-03", 8), term("2025-01-03", "2027-01-03", 12)] }))).toContain("Elected from NY-17, then NY-08 and now NY-12.");
     expect(serviceSentence(row({ serviceHistory: [term("2023-01-03", "2025-01-03", 0, "MT"), term("2025-01-03", "2027-01-03", 1, "MT")] }))).toContain("Elected from MT-AL and now MT-01.");
+  });
+  it("counts a senator from the first term and not the present one", () => {
+    const said = (label: string) => serviceSentence(senatePriorityBriefs().find(({ districtLabel }) => districtLabel === label)!);
+    expect(said("IA-S3")).toBe("Chuck Grassley, born in 1933, has been in the U.S. Senate since January 5, 1981.");
+    expect(said("OH-S3")).toBe("Sherrod Brown, born in 1952, has been in the U.S. Senate since December 15, 2026. They also served from 2007 to 2025.");
   });
   it("leaves a senator's class and a state office alone", () => {
     expect(serviceSentence(row({ chamber: "senate", serviceHistory: [term("2019-01-03", "2025-01-03", "Class 1"), term("2025-01-03", "2031-01-03", "Class 1")] }))).toBe("Pat Doe, born in 1970, has been in the U.S. Senate since January 3, 2019.");

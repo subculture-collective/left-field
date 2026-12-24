@@ -13,13 +13,13 @@ const CHAMBERS = { congress: "house", senate: "senate", governor: "governor", up
 const districtOf = (seat: SeatFacts): string => seat.chamber === "house" ? String(Number(/(\d+)$/.exec(seat.label)?.[1] ?? 0)) : /^seat_state_[a-z]{2}_(?:lower|upper|unicameral)_(.+)_\d+$/.exec(seat.id)?.[1] ?? "";
 const written = (place: RacePlace): string => place.chamber === "council" && /^\d/.test(place.district) ? `ward-${place.district}` : place.chamber === "congress" ? String(Number(place.district) || 0) : place.district.toLowerCase();
 
-/** The seats of one district, or of the state for a governor or a senator. */
+/** The seats of one district, or of the state for a governor or a senator. A senator's district is the class of the seat, where it is given. */
 export function seatsAt(place: RacePlace, seats: readonly SeatFacts[] = seatFacts()): readonly SeatFacts[] {
   const chamber = CHAMBERS[place.chamber], statewide = place.chamber === "senate" || place.chamber === "governor", district = written(place);
-  return seats.filter((seat) => seat.stateCode === place.state && seat.chamber === chamber && (statewide || districtOf(seat) === district));
+  return seats.filter((seat) => seat.stateCode === place.state && seat.chamber === chamber && (statewide ? district === "" || seat.label.endsWith(`-S${district}`) : districtOf(seat) === district));
 }
 /** The one seat meant: by district where it has one seat, and by the holder's surname where it has several. Null when neither settles it. */
 export function seatAt(place: RacePlace, seats?: readonly SeatFacts[]): SeatFacts | null {
   const near = seatsAt(place, seats), named = near.filter(({ holder }) => sameSurname(holder, place.holder));
-  return named.length === 1 ? named[0]! : near.length === 1 && place.chamber !== "senate" ? near[0]! : null;
+  return named.length === 1 ? named[0]! : near.length === 1 && (place.chamber !== "senate" || place.district !== "") ? near[0]! : null;
 }

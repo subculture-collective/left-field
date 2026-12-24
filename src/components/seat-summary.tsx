@@ -2,7 +2,7 @@ import { BallotLine } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { RegisteredLine } from "@/components/registered-line";
-import { SeatAheadLine } from "@/components/seat-ahead";
+import { DsaLine, SeatAheadLine } from "@/components/seat-ahead";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { briefFindings } from "@/lib/seat-brief";
 import { holderPersonId, type SeatFacts } from "@/lib/seat-facts";
@@ -20,6 +20,7 @@ export function SeatSummary({ seat, service }: { seat: SeatFacts; service?: stri
         <h2 id="ahead-title">What comes next</h2>
         <LeftCongress seat={seat} />
         <SeatAheadLine seat={seat} />
+        <DsaLine seat={seat} />
         {outcome && <OutcomeLine row={outcome} currentHolderId={holderPersonId(seat.id) ?? undefined} seat={seat} />}
         <SeatFilingLine seat={seat} />
         <BallotLine seat={seat} />

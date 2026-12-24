@@ -31,7 +31,7 @@ const PEOPLE: readonly (readonly [label: string, key: ShareKey])[] = [["Rent the
 
 function VotesToWin({ row, race }: { row: ComparedSeat; race: Race }) {
   const votes = row.races.find((entry) => entry.race === race);
-  if (!votes) return <Gap reason={row.shared ? "The district fills several seats together, so no single number of votes wins one." : "No vote count is retained to work from."}>{row.shared ? "Several seats at once" : "—"}</Gap>;
+  if (!votes) return <Gap reason={row.shared ? "The district fills several seats together, so no single number of votes wins one." : "Left Field has no vote count to work from."}>{row.shared ? "Several seats at once" : "—"}</Gap>;
   return <>{votes.rows.slice(0, 2).map(({ evidence, votesToWin }) => <span key={evidence.label} className="compare-pair"><strong>{fmtCount(votesToWin)}</strong><small>{evidence.label}</small></span>)}</>;
 }
 
@@ -86,7 +86,7 @@ export default async function Compare({ searchParams }: Props) {
               <tbody>
                 {group("Winning it")}
                 {line("Last primary", ({ seat }) => <PrimaryCell seat={seat} />)}
-                {line("Voters who could have changed that primary", ({ seat }) => seat.primary?.contested && seat.primary.lead ? fmtCount(votersToSwitch(seat.primary.lead)) : <Gap reason={seat.primary ? "The primary was not contested, or the holder was not in it." : seat.primaryReason ?? "No primary is retained."} />)}
+                {line("Voters who could have changed that primary", ({ seat }) => seat.primary?.contested && seat.primary.lead ? fmtCount(votersToSwitch(seat.primary.lead)) : <Gap reason={seat.primary ? "The primary was not contested, or the holder was not in it." : seat.primaryReason ?? "Left Field has no primary result here."} />)}
                 {line("Votes to win a primary", (row) => <VotesToWin row={row} race="primary" />)}
                 {line("Last general", ({ seat }) => <GeneralCell seat={seat} />)}
                 {line("President, 2024", ({ seat }) => <PresidentCell seat={seat} />)}
@@ -99,7 +99,7 @@ export default async function Compare({ searchParams }: Props) {
               </tbody>
               {topics.length > 0 && <tbody>
                 {group("What its voters decided")}
-                {topics.map(([topic, name]) => line(name, (_, index) => { const answer = best(answers[index]!, topic); return answer ? <><strong>{answer.share.toFixed(1)}%</strong> {answer.question.stand}<small>{answer.question.year}, {answer.statewideShare.toFixed(1)}% statewide{answer.quality === "estimate" ? ", estimate" : ""}</small></> : <Gap reason="No retained ballot question on this can be placed here." />; }, topic))}
+                {topics.map(([topic, name]) => line(name, (_, index) => { const answer = best(answers[index]!, topic); return answer ? <><strong>{answer.share.toFixed(1)}%</strong> {answer.question.stand}<small>{answer.question.year}, {answer.statewideShare.toFixed(1)}% statewide{answer.quality === "estimate" ? ", estimate" : ""}</small></> : <Gap reason="No ballot question on this can be placed here." />; }, topic))}
               </tbody>}
               <tbody>
                 {group("Who lives there")}

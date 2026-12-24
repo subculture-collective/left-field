@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-import { BALLOT_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
+import { PRECINCT_FILE_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
 import { COUNT_AT_LEAST, COUNT_TIMES_USUAL, countiesWithoutParties, DISTRICT_PRECINCTS, isCentralName, precinctsText, type PrecinctChamber, type PrecinctRecord, type PrecinctShare } from "@/rapid-acquisition/district-precincts";
 import { DISTRICT_QUESTION_VOTES, QUESTION_PACKAGE_DOMAIN, questionSetDigest, type DistrictQuestionRow, type DistrictQuestionVotes, type QuestionResult } from "@/rapid-acquisition/district-question-votes";
 import { parseDistrictSheet } from "@/rapid-acquisition/house-district-presidential-2026-lines";
@@ -156,7 +156,7 @@ class DistrictPrecincts {
 }
 
 async function state(stateCode: string): Promise<void> {
-  const asked = BALLOT_QUESTIONS.filter((question) => question.stateCode === stateCode), asked2022 = asked.some((question) => question.year === 2022);
+  const asked = PRECINCT_FILE_QUESTIONS.filter((question) => question.stateCode === stateCode), asked2022 = asked.some((question) => question.year === 2022);
   const collect = async (id: string, year: 2022 | 2024, collectors: readonly PrecinctCollector[]): Promise<void> => { for await (const row of precinctRows(root, lock, id, stateCode, year)) for (const collector of collectors) collector.add(row); };
   const own2024 = new PrecinctCollector(sameFileUnit), named2024 = new PrecinctCollector(crossYearUnit), own2022 = new PrecinctCollector(sameFileUnit), named2022 = new PrecinctCollector(crossYearUnit);
   await collect(source2024(stateCode), 2024, asked2022 ? [own2024, named2024] : [own2024]);

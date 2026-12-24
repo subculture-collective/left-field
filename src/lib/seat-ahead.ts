@@ -26,7 +26,7 @@ export function seatAhead(seat: SeatFacts, now = new Date()): SeatAhead | null {
   const open = openSeatFor(seat.id), name = US_STATE_NAMES[seat.stateCode]!, rule = LIMIT_RULES[seat.stateCode]?.rule, state = seat.chamber === "state_house" || seat.chamber === "state_senate";
   const page = `/open-seats?state=${seat.stateCode}&party=all`;
   if (open) {
-    const pending = open.resultPending ? " The seat’s 2026 result is not retained, so someone else may have won it." : "";
+    const pending = open.resultPending ? " The record kept here has no 2026 result for the seat, so somebody else may have won it." : "";
     const text = open.kind === "limit" && state ? `${seat.holder} cannot run again. ${name} allows ${rule}.${pending}` : open.kind === "limit" ? `${seat.holder} cannot run again. ${open.why}` : holderSentence(seat.holder, open.why);
     return { kind: "open", label: `No incumbent in ${open.year}`, text, source: open.source, page: open.year > 2028 ? `${page}&year=${open.year}` : page };
   }

@@ -16,6 +16,7 @@ import { lacksPrimaryEvidence, measuredInputs, priorityStandings, serviceSentenc
 import { briefFindings } from "@/lib/seat-brief";
 import { CHAMBER_NAMES, seatFactsFor, type SeatFacts } from "@/lib/seat-facts";
 import { partyNoun } from "@/lib/seat-words";
+import { electionWords } from "@/lib/special-elections";
 
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -29,7 +30,7 @@ const SeatStart = ({ seat }: { seat: SeatFacts }) => (
 );
 
 const ROUTE_NAMES = { deep_blue: "Deep blue", aipac_supported_blue: "AIPAC-supported blue", democratic_incumbent_primary: "Democratic incumbent route", republican_fringe_general: "Republican-held flip screen" } as const;
-const SeatLede = ({ seat }: { seat: SeatFacts }) => <p className="lede">{seat.party === "Other" ? "Belongs to neither major party" : partyNoun(seat.party)}. {seat.nextElection === null ? "The seat’s next election is not recorded." : `Next election ${seat.nextElection}.`}</p>;
+const SeatLede = ({ seat }: { seat: SeatFacts }) => <p className="lede">{seat.party === "Other" ? "Belongs to neither major party" : partyNoun(seat.party)}. {electionWords(seat)}</p>;
 
 /** A seat the score cannot rank still has votes, issues and people worth reading. */
 function UnscoredSeat({ seat }: { seat: SeatFacts }) {
@@ -146,7 +147,7 @@ export default async function PriorityBrief({ params }: Props) {
         </section>
 
         <section className="record-section">
-          <p className="eyebrow">{row.chamber === "senate" ? "SENATE TERM" : row.chamber === "governor" ? "GUBERNATORIAL TERM" : row.chamber === "state_house" || row.chamber === "state_senate" ? "CURRENT TERM" : "HOUSE HISTORY"}</p>
+          <p className="eyebrow">{row.chamber === "senate" ? "SENATE SERVICE" : row.chamber === "governor" ? "GUBERNATORIAL TERM" : row.chamber === "state_house" || row.chamber === "state_senate" ? "CURRENT TERM" : "HOUSE HISTORY"}</p>
           <h2>Recorded service</h2>
           <div className="service-timeline" tabIndex={0} role="region" aria-label="Recorded service, scrolls sideways">
             {row.serviceHistory.map((term) => (

@@ -4,7 +4,7 @@ import checked from "@/rapid-acquisition/special-elections-checked.json";
 import listed from "@/rapid-acquisition/special-elections.json";
 
 import { parseDelimited } from "./polling/csv";
-import { candidateText, filingShut, nextDay, raceId, readRace, runoffName, specialElections, specialFor, specialsCalendar, specialsCsv, type ListedRace } from "./special-elections";
+import { candidateText, electionWords, filingShut, nextDay, raceId, readRace, runoffName, specialElections, specialFor, specialsCalendar, specialsCsv, type ListedRace } from "./special-elections";
 
 const NOW = new Date("2026-12-23T18:00:00Z");
 const row = (patch: Partial<ListedRace> = {}): ListedRace => ({ state: "TX", chamber: "upper", district: "14", holder: "Sarah Eckhardt", party: "Democratic", why: "Incumbent resigned December 7, 2026, to take another office.", source: { publisher: "A paper", title: "A report", url: "https://example.org/a" }, date: null, candidates: [{ name: "Ana One", party: "Democratic" }, { name: "Bo Two" }], ...patch });
@@ -39,7 +39,11 @@ describe("the list", () => {
   const races = specialElections(NOW);
   it("matches every check to a listed race", () => {
     const ids = new Set((listed.races as ListedRace[]).map(raceId));
-    expect(Object.keys(checked).filter((id) => !ids.has(id))).toEqual([]);
+    // The U.S. Senate is entered by hand, because the running lists leave it out.
+    const byHand = Object.entries(checked as Record<string, { listed?: ListedRace }>).filter(([, one]) => one.listed);
+    expect(Object.keys(checked).filter((id) => !ids.has(id))).toEqual(byHand.map(([id]) => id));
+    for (const [id, one] of byHand) expect(raceId(one.listed!)).toBe(id);
+    expect(races.find(({ id }) => id === "mn-senate-1")).toMatchObject({ office: "Minnesota, U.S. Senate", primary: "2027-08-10", seat: { label: "MN-S1" }, successor: { name: "Kelly Morrison" } });
   });
   it("puts the race with the soonest next day first and those with no date last", () => {
     const days = races.map((race) => nextDay(race, NOW) ?? "9999");
@@ -75,6 +79,11 @@ describe("the list", () => {
     expect(specialFor(race.seat!.id, NOW)?.id).toBe(race.id);
     expect(specialFor(race.seat!.id, new Date("2030-01-01T00:00:00Z"))).toBeNull();
     expect(specialFor("seat_house_ny_14_current", NOW)).toBeNull();
+  });
+  it("puts a special election before the seat's regular one", () => {
+    expect(electionWords({ id: "seat_senate_mn_1_current", nextElection: 2030 }, NOW)).toBe("Special election in 2027, regular election in 2030.");
+    expect(electionWords({ id: "seat_senate_mn_1_current", nextElection: 2030 }, new Date("2028-01-05T12:00:00Z"))).toBe("Next election 2030.");
+    expect(electionWords({ id: "seat_house_ny_12_current", nextElection: 2028 }, NOW)).toBe("Next election 2028.");
   });
   it("gives a reason wherever it has no result for president", () => {
     for (const race of races) expect(race.president === null, race.id).toBe(race.presidentReason !== null);

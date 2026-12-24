@@ -31,6 +31,15 @@ describe("CampaignPlanner", () => {
     expect(answer("Votes to find")).toBe("3,501");
   });
 
+  it("puts a price on the votes from what other campaigns paid, for the primary only", () => {
+    render(<CampaignPlanner seat={seat()} targets={targets} initial={start} costs={{ words: "For comparison.", link: "What it takes to win", href: "/challengers", price: { low: 17, middle: 30, high: 43, campaigns: 29, who: "earlier challengers" } }} />);
+    const price = (): string => document.querySelector(".plan-price")?.textContent ?? "";
+    expect(price()).toContain("At the $17 to $43 a vote that the middle half of earlier challengers paid, 5,001 votes cost $85,000 to $220,000.");
+    expect(price()).toContain("This plan raises less than that");
+    fireEvent.click(screen.getByLabelText("General election"));
+    expect(price()).toBe("");
+  });
+
   it("works out every part of the plan from the starting guesses", () => {
     render(<CampaignPlanner seat={seat()} targets={targets} initial={start} />);
     // 3,501 votes to find, 60% through conversations: 2,101; 75% of them vote: 2,802 supporters; 30% convert: 9,340 conversations.

@@ -1,5 +1,5 @@
 import { contestedClause } from "./election-years";
-import { readSenateScoreV01Projection, type SenateScoreV01Row } from "@/rapid-acquisition/senate-score-v01";
+import { readSenateScoreV01Projection, SENATE_SERVICE_CUTOFF, type SenateScoreV01Row } from "@/rapid-acquisition/senate-score-v01";
 
 import { formatPartisanMargin, type PriorityDriver, type PublicPriorityBrief } from "./house-priority-index";
 
@@ -32,6 +32,18 @@ function drivers(row: SenateScoreV01Row): PriorityDriver[] {
     { key: "cash_vulnerability", label: "Cash vulnerability", score: row.cashVulnerability, coverage: row.cashOnHand === null ? 0 : 1, inferred: false, explanation: cashExplanation },
     { key: "state_primary_contestation", label: "State Democratic primary contestation", score: row.stateContestation, coverage: row.stateContestation === null ? 0 : 1, inferred: false, explanation: row.stateContestation === null ? "No retained state-legislative Democratic primary catalog records uncontested contests for this state, so the component is omitted and the available weight is renormalized." : `The retained ${row.stateContestationCycleYear} state-legislative Democratic primaries in this state score ${row.stateContestation.toFixed(1)} on a scale where a 40% contested share is 100. This is state-level organizing context, not a seat measure.` },
   ];
+}
+
+const YEAR = 365.25 * 86_400_000;
+/**
+ * The projection keeps a senator's current term, the day they first joined and their years in all. Where the years reach
+ * from the first day to the count, the service is one run; where they fall short, the earlier run ends that much later.
+ */
+export function senateService(row: Pick<SenateScoreV01Row, "stateCode" | "senateClass" | "termStart" | "termEnd" | "firstSenateServiceDate" | "cumulativeSenateServiceYears">): PublicPriorityBrief["serviceHistory"] {
+  const { firstSenateServiceDate: first, cumulativeSenateServiceYears: years, termStart, termEnd } = row, term = { stateCode: row.stateCode, district: `Class ${row.senateClass}`, end: termEnd, currentAtCutoff: true };
+  const counted = Date.parse(SENATE_SERVICE_CUTOFF), whole = (counted - Date.parse(first)) / YEAR, sinceTerm = Math.max(0, counted - Date.parse(termStart)) / YEAR;
+  if (whole - years < 0.15) return [{ ...term, start: first }];
+  return [{ ...term, start: first, end: new Date(Date.parse(first) + (years - sinceTerm) * YEAR).toISOString().slice(0, 10), currentAtCutoff: false }, { ...term, start: termStart }];
 }
 
 export function senatePriorityBrief(row: SenateScoreV01Row): PublicPriorityBrief {
@@ -67,7 +79,7 @@ export function senatePriorityBrief(row: SenateScoreV01Row): PublicPriorityBrief
     firstHouseServiceDate: row.firstSenateServiceDate,
     cumulativeHouseServiceYears: row.cumulativeSenateServiceYears,
     districtChangeCount: 0,
-    serviceHistory: [{ stateCode: row.stateCode, district: `Class ${row.senateClass}`, start: row.termStart, end: row.termEnd, currentAtCutoff: true }],
+    serviceHistory: senateService(row),
     scoreSummary: democratic
       ? `${row.seatLabel} scores ${row.score.toFixed(1)} on the Democratic incumbent route with ${pct}% of the component weight available: a ${margin} statewide baseline${row.alignmentGap === null ? "" : ", tracker alignment"}${row.cashOnHand === null ? ", and no reported cash" : ", and reported cash on hand"}. Senate primary feasibility is not measured.`
       : `${row.seatLabel} enters through the Republican-held flip route at ${row.score.toFixed(1)} with ${pct}% of the component weight available: statewide competitiveness${row.cashOnHand === null ? "" : ", incumbent cash vulnerability"}${row.stateContestation === null ? "" : ", and state-level Democratic primary contestation"}.`,

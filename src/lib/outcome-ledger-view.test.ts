@@ -16,7 +16,7 @@ const rowOf = (overrides: Partial<SeatOutcomeRow>): SeatOutcomeRow => ({
 describe("outcome ledger labels", () => {
   it("gives every outcome, grade, candidacy and contest status plain copy", () => {
     for (const outcome of OUTCOMES) expect(outcomeLabel(outcome).length).toBeGreaterThan(3);
-    expect(outcomeLabel("unknown")).toBe("No retained evidence yet");
+    expect(outcomeLabel("unknown")).toBe("No evidence yet");
     expect(outcomeLabel("incumbent_lost_primary")).toBe("Lost the primary");
     expect(outcomeLabel("open_seat_flipped")).toBe("Open seat changed party");
     const grades: EvidenceGrade[] = ["fec_filing", "primary_source_marked_winner", "primary_vote_order_certified", "general_source_marked_winner", "general_vote_order_certified", "roster_change", "none"];
@@ -25,8 +25,8 @@ describe("outcome ledger labels", () => {
     expect(evidenceLabel("none")).toBe("no settling evidence");
     const statuses: ContestStatus[] = ["won", "lost", "pending", "unknown", "not_applicable"];
     for (const status of statuses) expect(contestStatusLabel(status).length).toBeGreaterThan(2);
-    expect(contestStatusLabel("pending")).toBe("pending (count not certified, or runoff result not retained)");
-    expect(outcomeLabel("seat_changed_hands")).toBe("New holder seated; how is not retained");
+    expect(contestStatusLabel("pending")).toBe("pending (count not certified, or no runoff result yet)");
+    expect(outcomeLabel("seat_changed_hands")).toBe("New holder seated; how is not on record");
     expect(outcomeLabel("incumbent_ran_for_other_office")).toBe("Filed for another office (FEC)");
     expect(candidacyLabel("not_on_primary_ballot")).toBe("not on the primary ballot");
     expect(candidacyLabel("filed_for_other_office")).toBe("filed for another office");

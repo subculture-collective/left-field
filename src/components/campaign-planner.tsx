@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { WordButton } from "@/components/word-button";
 import type { PetitionGoal } from "@/lib/ballot-access";
 import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, sharedWords, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
+import { costOf, type VotePrice } from "@/lib/vote-price";
 
 const count = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
 const money = (value: number): string => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
@@ -38,9 +39,9 @@ function EvidencePicker({ evidence, value, pick }: { evidence: readonly Evidence
   );
 }
 
-interface Props { readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
+interface Props { readonly costs?: Readonly<{ words: string; link: string; href: string; price?: VotePrice | null }> | null; readonly ballot?: Readonly<{ words: string; from: string; goal: PetitionGoal | null; href: string }> | null; readonly seat: PlanSeat | null; readonly targets: readonly TargetShare[]; readonly initial: Readonly<{ race: Race; candidates: number; overrides: PlanOverrides }> }
 
-export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
+export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props) {
   const [race, setRace] = useState<Race>(initial.race), [candidates, setCandidates] = useState(initial.candidates), [overrides, setOverrides] = useState<PlanOverrides>(initial.overrides), first = useRef(true);
   const defaults = useMemo(() => defaultsFor(race, candidates, targets, seat, overrides.turnout), [race, candidates, targets, seat, overrides.turnout]);
   const values: PlanValues = { ...defaults, ...overrides }, plan = planFor(values), warnings = planWarnings(values, plan), target = targetShare(race, candidates, targets, seat), evidence = seat?.turnout[race] ?? [], shared = seat?.shared.find((row) => row.race === race), statewide = seat?.office === "U.S. Senate" || seat?.office === "Governor";
@@ -68,7 +69,7 @@ export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
           <div className="plan-choice" role="radiogroup" aria-label="Which election">
             {(["primary", "general"] as const).map((choice) => <label key={choice}><input type="radio" name="race" value={choice} checked={race === choice} onChange={() => { setRace(choice); setOverrides((current) => drop(RACE_FIELDS, current)); }} /> {choice === "primary" ? "Primary" : "General election"}</label>)}
           </div>
-          {field("turnout", evidence.length > 0 ? "Start from a count below, or enter your own." : seat ? "No count is retained for this race. This number only fills the space: enter your own." : "This number only fills the space until you start from a seat or enter your own.")}
+          {field("turnout", evidence.length > 0 ? "Start from a count below, or enter your own." : seat ? "Left Field has no count for this race. This number only fills the space: enter your own." : "This number only fills the space until you start from a seat or enter your own.")}
           {evidence.length > 0 && <EvidencePicker evidence={evidence} value={values.turnout} pick={(value) => set("turnout", value)} />}
           {race === "primary" && <div className="plan-field"><label htmlFor="plan-candidates">Candidates</label><span className="plan-input"><select id="plan-candidates" value={candidates} onChange={(event) => { setCandidates(Number(event.target.value)); setOverrides((current) => drop(["share"], current)); }}>{candidateCounts(seat).map((value) => <option key={value} value={value}>{value === 6 ? "6 or more" : value}</option>)}</select></span></div>}
           {field("share", target.source)}
@@ -121,6 +122,8 @@ export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
           <div className="plan-key"><dt>To raise</dt><dd>{money(plan.total)}</dd></div>
           <div><dt>Donations of {money(values.gift)}</dt><dd>{count(plan.donations)}</dd></div>
         </dl>
+        {costs?.price && race === "primary" && <p className="plan-price">At the {money(costs.price.low)} to {money(costs.price.high)} a vote that the middle half of {costs.price.who} paid, {count(plan.votesToWin)} votes cost <strong>{costOf(plan.votesToWin, costs.price).map(money).join(" to ")}</strong>. {plan.total < costOf(plan.votesToWin, costs.price)[0] ? "This plan raises less than that, so check what it leaves out." : "Outside groups spend on top of that."}</p>}
+        {costs && race === "primary" && <p className="seat-note">{costs.words} <a href={costs.href}>{costs.link}</a>.</p>}
         {warnings.map((warning) => <p key={warning} className="plan-warning">{warning}</p>)}
         {shared && <p className="plan-warning">{sharedWords(shared)} Set the share to aim for with that in mind: half of the votes is more than anyone needs.</p>}
         {statewide && <p className="plan-warning">A statewide race is won mostly on air and in the press. Read the field numbers as a check on scale, not as a plan.</p>}
@@ -130,7 +133,7 @@ export function CampaignPlanner({ seat, ballot, targets, initial }: Props) {
       <section className="plan-grid" aria-labelledby="plan-grid-title">
         <h2 id="plan-grid-title">If you are wrong about turnout or support</h2>
         <p>These two numbers are the hardest to know and move the plan most. Each box shows the votes to find and the shifts a week.</p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="The plan at other levels of turnout and support">
           <table>
             <thead><tr><th scope="col">Votes cast</th>{BASE_STEPS.map((step, index) => <th key={step} scope="col">Start with {count(grid[1]!.cells[index]!.base)}%</th>)}</tr></thead>
             <tbody>{grid.map(({ turnout, cells }, row) => <tr key={turnout}><th scope="row">{count(turnout)}<small>{row === 0 ? "25% fewer" : row === 2 ? "25% more" : "As planned"}</small></th>{cells.map((cell, index) => <td key={BASE_STEPS[index]} className={row === 1 && index === 1 ? "plan-now" : undefined}><strong>{count(cell.plan.votesToFind)}</strong><small>{count(cell.plan.shiftsPerWeek)} {cell.plan.shiftsPerWeek === 1 ? "shift" : "shifts"} a week</small></td>)}</tr>)}</tbody>

@@ -1,9 +1,12 @@
+import { closePrimaries } from "@/lib/close-primaries";
 import { ENDORSED_RACES } from "@/lib/endorsements";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KEY_VOTES } from "@/lib/key-votes";
+import { MASSACHUSETTS_READ_ON } from "@/lib/massachusetts-questions";
 import { membersMoney } from "@/lib/member-money";
+import { dsaSeats } from "@/lib/dsa-officeholders";
 import { openSeats } from "@/lib/open-seats";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import { loadSourceFiles } from "@/lib/source-files";
@@ -12,13 +15,14 @@ import {
   Status,
   fmtCount,
   words,
+  fmtDate,
 } from "@/components/presentational";
 import { housePriorityBriefsV11 } from "@/lib/house-priority-index";
 import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { loadRapidHousePrimaryCoverage } from "@/ui/rapid-house-primary-coverage";
 import { loadRapidLocalContextCoverage } from "@/ui/rapid-local-context-coverage";
 import { loadRapidExpansionStatus } from "@/ui/rapid-expansion-status";
-import { BALLOT_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
+import { MASSACHUSETTS_QUESTIONS, PRECINCT_FILE_QUESTIONS } from "@/rapid-acquisition/ballot-questions";
 import { GENERAL_RESULTS } from "@/rapid-acquisition/general-results";
 import { MEMBER_RECORD_ISSUES } from "@/rapid-acquisition/member-records";
 import { readStateDistrictPresidential2024 } from "@/rapid-acquisition/state-district-presidential-2024";
@@ -622,9 +626,15 @@ export default async function Sources() {
             />
             <SourceInput
               title="Ballot questions"
-              coverage={`${BALLOT_QUESTIONS.length} questions`}
+              coverage={`${PRECINCT_FILE_QUESTIONS.length} questions`}
               source="Precinct returns for 2022 and 2024, MIT Election Data and Science Lab, checked against each state's published result"
               use="How each district voted on wages, housing, health care, abortion and other statewide questions."
+            />
+            <SourceInput
+              title="Ballot questions in Massachusetts"
+              coverage={`${MASSACHUSETTS_QUESTIONS.length} questions, 2022–2026`}
+              source={`Election statistics by precinct, Secretary of the Commonwealth, read ${fmtDate(MASSACHUSETTS_READ_ON)}`}
+              use="How each district voted on statewide questions, and what single house districts told their representative to back. Two of the advisory questions, on abolishing Norfolk County, are left out."
             />
             <SourceInput
               title="Congressional generals"
@@ -659,14 +669,32 @@ export default async function Sources() {
             <SourceInput
               title="Primary challengers"
               coverage="2018–2026"
-              source="Campaign finance reports and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
-              use="Who ran against each sitting House Democrat, what they had raised before the vote and what share they got."
+              source="Campaign finance reports, payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
+              use="Who ran against each sitting House Democrat, what they had raised before the vote, what kinds of things they paid for and what share they got. Nobody a campaign paid is named."
+            />
+            <SourceInput
+              title="Close primaries in safe seats"
+              coverage={`${fmtCount(closePrimaries().length)} seats`}
+              source="Official 2026 primary counts; news reports, legislatures’ pages and endorsing groups’ own sites, read by hand"
+              use="How each holder came to the seat, what the primary was about and who backed the runner-up. Each statement links the page it rests on."
+            />
+            <SourceInput
+              title="Legislative campaign totals"
+              coverage="Massachusetts"
+              source="Office of Campaign and Political Finance; Secretary of the Commonwealth’s election statistics"
+              use="What each candidate for a state legislature raised and spent, and what contested primaries cost. Only names, districts and totals are read."
             />
             <SourceInput
               title="Endorsements"
               coverage={`${fmtCount(ENDORSED_RACES.length)} primaries`}
               source="Wikipedia’s state and district election pages, CC BY-SA 4.0"
               use="Who endorsed whom in Democratic primaries for the US House since 2018. We keep only the endorsers we follow and link the report each entry rests on. Results are the same as for outside money."
+            />
+            <SourceInput
+              title="DSA members and endorsees in office"
+              coverage={`${fmtCount(dsaSeats().length)} seats`}
+              source="Wikipedia’s list of DSA public officeholders, CC BY-SA 4.0"
+              use="Who in Congress, legislatures, city councils and mayors’ offices is a member of the Democratic Socialists of America or was endorsed by it. We match each legislator to a seat by district and name, and leave out anyone the match does not settle."
             />
             <SourceInput
               title="Who pays for Congress"

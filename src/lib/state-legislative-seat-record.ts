@@ -161,21 +161,21 @@ const one = (value: number): number => Math.round(value * 10) / 10;
 
 const SCORE_SOURCE = [STATE_LEGISLATIVE_SCORE_V01.id];
 
-const NO_GENERAL = "The latest retained returns for this chamber have no contest for this seat. Some states leave an unopposed race off the ballot, and an older race is not used in its place.";
-const NO_POSITION = "The district elects several members in separate contests, and the retained returns do not show which one is this holder's.";
+const NO_GENERAL = "The latest returns Left Field has for this chamber have no contest for this seat. Some states leave an unopposed race off the ballot, and an older race is not used in its place.";
+const NO_POSITION = "The district elects several members in separate contests, and the returns do not show which one is this holder's.";
 const UNCOUNTED = "The state named its unopposed candidates without printing a count.";
-const noGeneralReason = (row: StateLegislativeScoreV01Row): string => row.status === "state_not_covered" ? "No general-election returns are retained for this state." : row.status === "roster_predates_contest" ? NO_POSITION : NO_GENERAL;
+const noGeneralReason = (row: StateLegislativeScoreV01Row): string => row.status === "state_not_covered" ? "Left Field has no general-election returns for this state." : row.status === "roster_predates_contest" ? NO_POSITION : NO_GENERAL;
 
 const UNSCORED: Readonly<Record<Exclude<StateLegislativeScoreV01Row["status"], "scored">, string>> = {
-  state_not_covered: "No general-election returns are retained for this state, so the seat has no margin to score.",
-  no_contest_for_district: "The latest retained returns have no contest for this seat, so it has no margin to score.",
+  state_not_covered: "Left Field has no general-election returns for this state, so the seat has no margin to score.",
+  no_contest_for_district: "The latest returns have no contest for this seat, so it has no margin to score.",
   no_major_party_in_contest: "No Democrat or Republican ran in the seat's last general election, so it has no party margin to score.",
   holder_party_not_scored: "The holder is neither a Democrat nor a Republican, and the score has no route for other parties.",
   roster_predates_contest: "The holder did not win the seat's last general election, and the roster was taken before the winner could be seated.",
   no_democrat_in_baseline: "No Democrat ran in the seat's last general election, so its margin says nothing about how the district leans, and the 2024 presidential vote could not be placed in this district to use instead.",
   no_republican_in_baseline: "No Republican ran in the seat's last general election, so its margin says nothing about how the district leans, and the 2024 presidential vote could not be placed in this district to use instead.",
   holder_lost_primary: "The holder lost their 2026 primary and leaves at the end of the term.",
-  other_party_won_baseline: "The other major party won the seat's last retained general election. The holder reached the seat since then, and no race of theirs is retained.",
+  other_party_won_baseline: "The other major party won the seat's last general election on record. The holder reached the seat since then, and Left Field has no race of theirs.",
 };
 
 function marginStatement(row: StateLegislativeScoreV01Row, democraticMargin: number): string {
@@ -337,10 +337,10 @@ const evidenceOf = (count: Count): ContestEvidence => ({
 
 function wonFact(count: Count, resolution: ContestResolution, sourceIds: readonly string[]): Fact<boolean> {
   if (resolution.status === "won" || resolution.status === "lost") return known(resolution.status === "won", sourceIds);
-  if (resolution.status !== "pending") return missing("The retained rounds do not agree on whether this candidate is the holder.");
-  if (!count.certified) return missing("The retained file does not say its count is certified, so it does not settle who won.");
+  if (resolution.status !== "pending") return missing("The rounds on record do not agree on whether this candidate is the holder.");
+  if (!count.certified) return missing("The file does not say its count is certified, so it does not settle who won.");
   const votes = count.lines.filter((line) => !line.writeIn).map((line) => line.votes).sort((left, right) => right - left);
-  return missing(votes[count.places - 1] === votes[count.places] ? "The count ended in a tie for the last place, and no retained source says how it was settled." : "No candidate cleared the share the state requires to avoid a runoff, and no runoff result is retained.");
+  return missing(votes[count.places - 1] === votes[count.places] ? "The count ended in a tie for the last place, and no source on record says how it was settled." : "No candidate cleared the share the state requires to avoid a runoff, and Left Field has no runoff result.");
 }
 
 function holderResult(count: Count, holder: HolderName, won: ContestResolution, wonSourceIds: readonly string[], outgoing: boolean): Fact<HolderResult> {
@@ -370,7 +370,7 @@ function electionOf(count: Count, holder: HolderName, stateCode: string, { runof
     contested: count.lines.filter((line) => !line.writeIn).length > count.places, certified: count.certified,
     candidates: count.lines.map((line) => ({
       name: line.name, writeIn: line.writeIn, votes: count.uncounted ? missing(UNCOUNTED) : known(line.votes, count.sourceIds),
-      party: line.party !== "" ? known(line.party, count.sourceIds) : missing(count.kind === "all_party_primary" ? "The retained count of this all-party primary does not carry candidates' parties." : "The returns print no party on this line."),
+      party: line.party !== "" ? known(line.party, count.sourceIds) : missing(count.kind === "all_party_primary" ? "The count of this all-party primary does not carry candidates' parties." : "The returns print no party on this line."),
     })),
     totalVotes: count.uncounted ? missing(UNCOUNTED) : known(count.totalVotes, count.sourceIds),
     holder: holderResult(count, holder, won, sourcesOf(...rounds), outgoing),
@@ -394,25 +394,25 @@ function lastPrimary(seat: StateLegislativeRosterRow, holder: HolderName, genera
     const date = first.map((count) => count.electionDate).sort().at(-1);
     if (date === undefined) return null;
     const year = date.slice(0, 4), generalYear = general?.electionDate.slice(0, 4);
-    if (generalYear !== undefined && year < generalYear) return missing(`No primary for the ${generalYear} election to this seat is retained. The latest one retained is from ${year}.`);
+    if (generalYear !== undefined && year < generalYear) return missing(`Left Field has no primary for the ${generalYear} election to this seat. The latest one it has is from ${year}.`);
     // A regular primary on the same day as a special one is for the term that starts later.
     const onDate = first.filter((count) => count.electionDate === date), regular = onDate.filter((count) => !count.special), sameDay = regular.length > 0 ? regular : onDate;
     const naming = sameDay.filter((count) => uniqueHolderMatch(holder, count.lines.filter((line) => !line.writeIn)) !== null);
     const count = sameDay.length === 1 ? sameDay[0]! : naming.length === 1 ? naming[0]! : null;
-    if (!count) return missing("The district held separate primaries for several positions, and the retained returns do not show which one is this holder's.");
+    if (!count) return missing("The district held separate primaries for several positions, and the returns do not show which one is this holder's.");
     if (count.lines.length === 0) return missing(`The ${year} returns say no candidate qualified for the ${count.ballotParty} primary for this seat.`);
     const runoff = mine.find((other) => other.round === "runoff" && other.special === count.special && other.position === count.position && other.electionDate > date);
     return known(electionOf(count, holder, seat.stateCode, { runoff }), sourcesOf(count, ...(runoff ? [runoff] : [])));
   };
   const current = primaries.current.get(key);
   if (current) {
-    return latest(current.map(fromPrimary)) ?? missing(major ? `The retained 2026 returns hold no ${major} primary for this seat.` : "The holder belongs to neither major party, and no retained 2026 primary for this seat names them.");
+    return latest(current.map(fromPrimary)) ?? missing(major ? `The 2026 returns hold no ${major} primary for this seat.` : "The holder belongs to neither major party, and no 2026 primary on record for this seat names them.");
   }
   const earlier = latest((primaries.earlier.get(key) ?? []).map(fromPrimary));
   if (earlier) return earlier;
   const none = major ? withoutPrimary.get(`${key}|${major}`) : undefined;
   if (none) return missing(none.disposition === "nominated_without_primary" ? `The ${major} Party nominated ${none.nominees.join(" and ")} for this seat in ${none.cycleYear} without a state-run primary.` : `The ${major} Party ran no candidate for this seat in ${none.cycleYear}, so there was no primary.`);
-  return latest((primaries.catalogs.get(key) ?? []).map(fromCatalog)) ?? missing("No primary for this seat is retained.");
+  return latest((primaries.catalogs.get(key) ?? []).map(fromCatalog)) ?? missing("Left Field has no primary for this seat.");
 }
 
 /** The gaps in a record, read off the record itself so the list cannot drift from it. */

@@ -19,9 +19,11 @@ export const metadata: Metadata = pageMetadata("/", "Election seat research", "F
 type Tool = Readonly<{ href: string; name: string; what: string; isPrivate?: true }>;
 const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
   { title: "Choose a seat", tools: [
+    { href: "/shortlist", name: "Sort your area", what: "Where to look first, and what to leave alone" },
     { href: "/find", name: "Find a seat", what: "Filter every seat by its results, voters and holder" },
     { href: "/states", name: "Read a state", what: "Offices, primaries, issues and rules on one page" },
     { href: "/open-seats", name: "Open seats", what: "Term limits and people who are leaving" },
+    { href: "/close-primaries", name: "Close primaries", what: "Safe legislative seats won with under 60%" },
     { href: "/new-members", name: "New members", what: "How each one won, and on whose money" },
     { href: "/map", name: "Map", what: "House, Senate and legislative districts" },
     { href: "/compare", name: "Compare seats", what: "Up to four, side by side" },
@@ -38,6 +40,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
     { href: "/tools/campaign-math", name: "Votes to win", what: "Conversations, volunteers and money", isPrivate: true },
     { href: "/tools/precincts", name: "Where to knock", what: "A district’s precincts in order" },
     { href: "/tools/polling", name: "Poll the district", what: "Sample, questions, weights and methods", isPrivate: true },
+    { href: "/legislative-costs", name: "Set a budget", what: "What legislative primaries cost" },
     { href: "/endorsements", name: "Whom to ask first", what: "Whose endorsement goes with winning" },
     { href: "/tools/brief", name: "Write the brief", what: "A few printed pages for the people who decide" },
     { href: "/ballot-access", name: "Get on the ballot", what: "Fees and signatures in every state" },
@@ -56,10 +59,10 @@ export default function Home() {
         </header>
 
         <section className="finder-place" aria-labelledby="place-title">
-          <form className="tool-start" method="get" action="/find">
+          <form className="tool-start" method="get" action="/shortlist">
             <h2 id="place-title"><label htmlFor="place">Start from your area</label></h2>
-            <span><input id="place" name="place" placeholder="County, city or town" autoComplete="off" /><button className="button">Show its seats</button></span>
-            <small>Every seat its residents vote for, from the legislature to Congress.</small>
+            <span><input id="place" name="place" placeholder="County, city or town" autoComplete="off" /><button className="button">Sort its seats</button></span>
+            <small>Every seat its residents vote for, from the legislature to Congress: which to look at first, which to leave alone, and why.</small>
           </form>
         </section>
 
