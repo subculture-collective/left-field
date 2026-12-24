@@ -1,6 +1,7 @@
 import file from "@/rapid-acquisition/house-primary-money.json";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
+import { SPENDING_ORDER, spendingOf, type SpendingGroup } from "./challenger-spending";
 import { outsideRaces, seatLabel, type OutsideRace } from "./outside-money";
 import { toCsv } from "./polling/csv";
 
@@ -70,6 +71,17 @@ export function moneyBands(challenges: readonly Challenge[] = primaryChallenges(
   });
 }
 
+/** What winners, close losers and the rest paid for before the primary. */
+export function spendingGroups(challenges: readonly Challenge[] = primaryChallenges()): readonly SpendingGroup[] {
+  const groups = [["Won", (one: Challenge) => one.won], [`Lost with ${CLOSE_SHARE}% or more`, (one: Challenge) => !one.won && one.share >= CLOSE_SHARE], ["Lost with less", (one: Challenge) => !one.won && one.share < CLOSE_SHARE]] as const;
+  return groups.flatMap(([label, test]) => {
+    const inside = challenges.filter(test).flatMap((one) => { const spent = spendingOf(one); return spent ? [spent] : []; });
+    if (inside.length === 0) return [];
+    const kinds = Object.fromEntries(SPENDING_ORDER.map((kind) => [kind, { share: inside.reduce((sum, one) => sum + (100 * (one.kinds[kind] ?? 0)) / one.total, 0) / inside.length, middle: middle(inside.map((one) => one.kinds[kind] ?? 0)) }])) as unknown as SpendingGroup["kinds"];
+    return [{ label, campaigns: inside.length, middle: middle(inside.map(({ total }) => total)), kinds, polled: inside.filter(({ polls }) => polls > 0).length, researched: inside.filter(({ research }) => research > 0).length }];
+  });
+}
+
 export interface FieldSize { readonly label: string; readonly contests: number; readonly holderMedian: number; readonly lost: number }
 /** What the holder got against one challenger, two, or more. One row per primary. */
 export function fieldSizes(challenges: readonly Challenge[] = primaryChallenges()): readonly FieldSize[] {
@@ -116,13 +128,16 @@ export function findChallenges({ state, year, sort }: ChallengeQuery): readonly 
     .sort((left, right) => (sort === "year" ? right.year - left.year : sort === "raised" ? dollars(right) - dollars(left) : 0) || right.share - left.share || left.id.localeCompare(right.id));
 }
 
+const CSV_KINDS = { ads: "ads", mail: "mail", staff: "staff", raising: "raising_money", running: "office_travel_legal", advice: "consultants", voters: "canvassing_calls_texts", knowing: "polls_research", unclear: "unclear" } as const;
 export function challengesCsv(challenges: readonly Challenge[]): string {
-  const rows = challenges.map((one) => [
+  const spent = challenges.map(spendingOf);
+  const rows = challenges.map((one, index) => [
     one.year, one.stateCode, one.seat, one.challenger, one.holder, one.votes, one.share.toFixed(1), one.holderShare.toFixed(1), one.total, one.field, one.runoff ? "yes" : "no", one.won ? "yes" : "no",
     one.raised?.dollars ?? "", one.raised ? one.raised.through ?? "whole two years" : "no report", one.raised?.own ?? "", one.holderRaised?.dollars ?? "", one.holderRaised ? one.holderRaised.through ?? "whole two years" : "no report",
     one.outside?.forThem ?? 0, one.outside?.againstThem ?? 0, one.outside?.forHolder ?? 0, one.outside?.againstHolder ?? 0,
+    spent[index]?.total ?? "", ...SPENDING_ORDER.map((kind) => spent[index] ? spent[index].kinds[kind] ?? 0 : ""),
   ]);
-  return toCsv([["year", "state", "seat", "challenger", "sitting_member", "votes", "share_percent", "member_share_percent", "votes_cast", "challengers", "went_to_runoff", "challenger_won", "raised_dollars", "raised_through", "own_money_dollars", "member_raised_dollars", "member_raised_through", "outside_for_challenger", "outside_against_challenger", "outside_for_member", "outside_against_member"], ...rows]);
+  return toCsv([["year", "state", "seat", "challenger", "sitting_member", "votes", "share_percent", "member_share_percent", "votes_cast", "challengers", "went_to_runoff", "challenger_won", "raised_dollars", "raised_through", "own_money_dollars", "member_raised_dollars", "member_raised_through", "outside_for_challenger", "outside_against_challenger", "outside_for_member", "outside_against_member", "paid_out_by_primary", ...SPENDING_ORDER.map((kind) => `paid_for_${CSV_KINDS[kind]}`)], ...rows]);
 }
 
 /** Primaries where two sitting members met after new maps. They are not counted as challenges. */

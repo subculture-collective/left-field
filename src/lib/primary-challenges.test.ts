@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { challengeQuerySearch, challengesCsv, challengesTo, fieldSizes, findChallenges, improved, moneyBands, parseChallengeQuery, primaryChallenges, rematches, TWO_MEMBER_PRIMARIES, winners } from "./primary-challenges";
+import { SPENDING_FLOOR, SPENDING_ORDER, spendingOf } from "./challenger-spending";
+import { challengeQuerySearch, challengesCsv, challengesTo, fieldSizes, findChallenges, improved, moneyBands, parseChallengeQuery, primaryChallenges, rematches, spendingGroups, TWO_MEMBER_PRIMARIES, winners } from "./primary-challenges";
 
 const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
 
@@ -73,5 +74,30 @@ describe("the list", () => {
     const rows = findChallenges(parseChallengeQuery({ year: "2022" })), lines = challengesCsv(rows).trim().split("\r\n");
     expect(lines).toHaveLength(rows.length + 1);
     expect(lines.some((line) => line.includes("no report"))).toBe(true);
+  });
+});
+
+describe("what challengers paid for", () => {
+  it("sorts every payment into one kind", () => {
+    const spent = primaryChallenges().flatMap((one) => { const found = spendingOf(one); return found ? [found] : []; });
+    expect(spent.length).toBeGreaterThan(90);
+    for (const { total, kinds, polls, research } of spent) {
+      expect(total).toBeGreaterThanOrEqual(SPENDING_FLOOR);
+      expect(Math.abs(sum(Object.values(kinds)) - total)).toBeLessThan(6);
+      expect(polls + research).toBeLessThanOrEqual(total);
+    }
+  });
+  it("gives each group shares that add up to the whole", () => {
+    const groups = spendingGroups();
+    expect(groups.map(({ label }) => label)).toEqual(["Won", "Lost with 40% or more", "Lost with less"]);
+    for (const { kinds, campaigns, polled, researched } of groups) {
+      expect(sum(SPENDING_ORDER.map((kind) => kinds[kind].share))).toBeCloseTo(100, 0);
+      expect(Math.max(polled, researched)).toBeLessThanOrEqual(campaigns);
+    }
+  });
+  it("puts what each one paid in the download, and nothing where it is not known", () => {
+    const [head, ...lines] = challengesCsv(primaryChallenges()).trim().split("\r\n").map((line) => line.split(",")), at = head!.indexOf("paid_out_by_primary");
+    expect(head!.slice(at)).toEqual(["paid_out_by_primary", "paid_for_ads", "paid_for_mail", "paid_for_staff", "paid_for_raising_money", "paid_for_office_travel_legal", "paid_for_consultants", "paid_for_canvassing_calls_texts", "paid_for_polls_research", "paid_for_unclear"]);
+    expect(lines.filter((line) => line.at(-10) === "").every((line) => line.slice(-10).every((cell) => cell === ""))).toBe(true);
   });
 });

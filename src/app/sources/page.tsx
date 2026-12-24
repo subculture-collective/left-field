@@ -669,8 +669,8 @@ export default async function Sources() {
             <SourceInput
               title="Primary challengers"
               coverage="2018–2026"
-              source="Campaign finance reports and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
-              use="Who ran against each sitting House Democrat, what they had raised before the vote and what share they got."
+              source="Campaign finance reports, payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
+              use="Who ran against each sitting House Democrat, what they had raised before the vote, what kinds of things they paid for and what share they got. Nobody a campaign paid is named."
             />
             <SourceInput
               title="Close primaries in safe seats"

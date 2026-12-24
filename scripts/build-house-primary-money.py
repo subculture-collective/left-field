@@ -38,7 +38,9 @@ MARKS = {
 # People missing from the FEC's yearly file though they reported to it.
 UNLISTED = {(2024, "John McGuire"): "H0VA07133", (2024, "Keith Self"): "H2TX03290", (2024, "Glenn Ivey"): "H2MD04232"}
 # People whose committee for that year the yearly file leaves out or lists only in part.
-ASK_ALONE = [(2018, "H8NY12129"), (2022, "H0IL07167"), (2022, "H2IL06090")]
+ASK_ALONE = [(2018, "H8NY12129"), (2022, "H0IL07167")]
+# Numbers the FEC's results books print beside the wrong person: Fernando Cabrera's, Niki Conforti's, Thomas Bookwalter's and Gregg Mele's.
+MISPRINTED = {(2020, "H0NY14338"), (2022, "H2IL06090"), (2022, "H2IN04168"), (2022, "H2NJ06210")}
 
 
 def fetch(url, tries=6):
@@ -277,6 +279,8 @@ def join(folder, year, contests, members=None):
         for person in people:
             found = []
             for row in by_state[state]:
+                if (year, row["id"]) in MISPRINTED and not likeness(person["name"], row["name"]):
+                    continue
                 here = row["district"] == district
                 like, ours = likeness(person["name"], row["name"], opening=not here), row["party"] in {"D": ("DEM", "DFL", "DNL"), "R": ("REP",)}[party]
                 alone = here and ours and words(row["name"].partition(",")[0]) == words(person["name"])[-1:] and sum(words(one["name"].partition(",")[0]) == words(person["name"])[-1:] and one["district"] == district for one in by_state[state]) == 1
@@ -287,6 +291,9 @@ def join(folder, year, contests, members=None):
             if any(here for here, _ in found):
                 found = [one for one in found if one[0] or one[1]["id"] == person["id"]]
             person["ids"] = sorted({row["id"] for _, row in found}) or sorted(one for one in [UNLISTED.get((year, person["name"])) or person["id"] or ""] if re.fullmatch(r"H\w{8}", one))
+        # New Hampshire counts the names written in on the other party's ballot: a few votes for somebody who was running in that party.
+        other = {"D": "REP", "R": "DEM"}[party]
+        people[:] = [person for person in people if not (person["votes"] is not None and person["votes"] < 0.001 * sum(one["votes"] or 0 for one in people) and any(key in listed for key in person["ids"]) and all(listed[key]["party"] == other for key in person["ids"] if key in listed))]
         for person in people:
             # Two people on one ballot cannot share a number: the FEC's 2022 book prints Ruppersberger's beside another name.
             person["ids"] = [key for key in person["ids"] if not any(other is not person and key in other["ids"] and fit(other, key) > fit(person, key) for other in people)]
@@ -443,6 +450,7 @@ def stage_build(folder):
                 report = max((reports[key] for key in one["ids"] if key in reports), key=lambda report: report["raised"], default=None)
                 member = next((members[key] for key in one["ids"] if key in members), None)
                 row = {"name": member_name(member) if member else tidy(one["name"]), "person": person(one, state), "votes": one["votes"]}
+                row["ids"] = one["ids"]
                 if one["incumbent"]:
                     row["holder"] = True
                     row.update({"member": member["id"]["bioguide"]} if member else {})
@@ -459,6 +467,8 @@ def stage_build(folder):
     spelled = collections.defaultdict(set)
     for one in (one for contest in contests for one in contest["candidates"]):
         one["person"] = first(one["person"])
+        if one["ids"] in ([], [one["person"]]):  # kept only where it says more than the key
+            del one["ids"]
         spelled[one["person"]].add(one["name"])
     for one in (one for contest in contests for one in contest["candidates"]):
         if "member" in one:

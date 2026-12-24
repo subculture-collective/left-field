@@ -3,8 +3,9 @@ import Link from "next/link";
 
 import { ChallengePlot, type PlotPoint } from "@/components/challenge-plot";
 import { fmtCount, fmtDollars, Shell } from "@/components/presentational";
+import { SPENDING_FLOOR, SPENDING_KINDS, SPENDING_ORDER, type SpendingKind } from "@/lib/challenger-spending";
 import { outsideQuerySearch } from "@/lib/outside-money";
-import { CHALLENGE_SORTS, CHALLENGE_STATES, CHALLENGE_YEARS, challengeQuerySearch, CLOSE_SHARE, fieldSizes, findChallenges, improved, moneyBands, PAGES_2024, parseChallengeQuery, primaryChallenges, rematches, TWO_MEMBER_PRIMARIES, winners, type Challenge, type Raised } from "@/lib/primary-challenges";
+import { CHALLENGE_SORTS, CHALLENGE_STATES, CHALLENGE_YEARS, challengeQuerySearch, CLOSE_SHARE, fieldSizes, findChallenges, improved, moneyBands, PAGES_2024, parseChallengeQuery, primaryChallenges, rematches, spendingGroups, TWO_MEMBER_PRIMARIES, winners, type Challenge, type Raised } from "@/lib/primary-challenges";
 import { paginate } from "@/lib/priority-index-view";
 import { pageMetadata } from "@/lib/seo";
 
@@ -50,6 +51,31 @@ function Winner({ one }: { one: Challenge }) {
   );
 }
 
+const WHAT_FOR: Readonly<Partial<Record<SpendingKind, string>>> = { raising: "Fundraisers, donor lists and card fees", ads: "Buying them, making them and the firms that do", advice: "Strategy, and anything called only “consulting”", voters: "Paid work only. Volunteers cost little and do not show here", unclear: "Card bills, reimbursements and blanks" };
+/** What winners and losers paid for before the primary, side by side. */
+function Spent() {
+  const groups = spendingGroups(), [won, close] = groups;
+  if (!won || !close) return null;
+  const whole = (value: number): string => `${Math.round(value)}%`, apart = Math.max(...SPENDING_ORDER.map((kind) => Math.abs(won.kinds[kind].share - close.kinds[kind].share)));
+  return (
+    <section className="record-section" aria-labelledby="challenge-spent">
+      <h2 id="challenge-spent">What they spent it on</h2>
+      <p>Up to the primary, the average winner put {whole(won.kinds.ads.share)} of the campaign’s money into ads, {whole(won.kinds.mail.share)} into mail and {whole(won.kinds.staff.share)} into staff. {apart < 6 ? "People who came close and lost split theirs almost the same way, so the mix is not what separates them." : `People who came close and lost put ${whole(close.kinds.ads.share)}, ${whole(close.kinds.mail.share)} and ${whole(close.kinds.staff.share)}.`} </p>
+      <p>Of the {won.campaigns} winners, {won.polled} paid for a poll and {won.researched} for research. Of the {close.campaigns} who came close, {close.polled} paid for a poll and {close.researched} for research. Campaigns that raise more buy more of everything, so this shows what winning campaigns did and not what made them win.</p>
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="What challengers paid for before the primary">
+        <table className="area-table money-figures challenge-spent">
+          <thead><tr><th scope="col">Share of what the campaign paid out</th>{groups.map((group) => <th scope="col" key={group.label}>{group.label}<small>{group.campaigns} campaigns</small></th>)}</tr></thead>
+          <tbody>
+            {SPENDING_ORDER.map((kind) => <tr key={kind}><th scope="row">{SPENDING_KINDS[kind]}{WHAT_FOR[kind] && <small>{WHAT_FOR[kind]}</small>}</th>{groups.map((group) => <td key={group.label}>{whole(group.kinds[kind].share)}<small>{group.kinds[kind].middle > 0 ? fmtDollars(group.kinds[kind].middle) : "$0"}</small></td>)}</tr>)}
+            <tr><th scope="row">Everything</th>{groups.map((group) => <td key={group.label}>100%<small>{fmtDollars(group.middle)}</small></td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="seat-note">The percentage is the average across campaigns. The dollars are what the middle campaign paid, so they do not add up to the last row. Only payments made by the day of the primary count, or of the runoff where there was one, and only campaigns that had paid out {fmtDollars(SPENDING_FLOOR)} or more by then.</p>
+    </section>
+  );
+}
+
 export default async function Challengers({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams, query = parseChallengeQuery(params), found = findChallenges(query), search = challengeQuerySearch(query), view = paginate(found, typeof params.page === "string" ? params.page : "");
   const all = primaryChallenges(), won = winners(), bands = moneyBands(), fields = fieldSizes(), again = rematches(), better = improved(again), contests = fields.reduce((total, one) => total + one.contests, 0);
@@ -88,8 +114,10 @@ export default async function Challengers({ searchParams }: { searchParams: Prom
               <tbody>{[...won].reverse().map((one) => <Winner key={one.id} one={one} />)}</tbody>
             </table>
           </div>
-          {whole && <p className="seat-note">* Over the whole two years, primary and general election together. The report from just before the primary is not in hand for these.</p>}
+          {won.some(({ raised }) => raised?.through === null) && <p className="seat-note">* Over the whole two years, primary and general election together. The report from just before the primary is not in hand for these.</p>}
         </section>
+
+        <Spent />
 
         <section className="record-section" aria-labelledby="challenge-field">
           <h2 id="challenge-field">One challenger or several</h2>
@@ -145,6 +173,7 @@ export default async function Challengers({ searchParams }: { searchParams: Prom
           <ul>
             <li>Money raised is what each campaign had reported to the Federal Election Commission by its last report before the primary, which runs to about 20 days before the vote. It includes loans and gifts from the candidates themselves. What <Link href="/outside-money">outside groups spent</Link> is separate.</li>
             {whole && <li>An asterisk marks a total for the whole two years. It is larger than what the person had before the primary, most of all for those who won and went on to November.</li>}
+            <li>What they spent it on comes from the payments over $200 that each campaign listed. Campaigns describe a payment in their own words, such as “TV ad buys” or “field consulting”, and Left Field sorts those words. A firm that does several jobs under one description counts once, under the first that fits.</li>
             <li>“No report” usually means the person raised and spent under $5,000, below which nobody has to report. A few may have broken the rule or filed late.</li>
             <li>A win here is a win in the primary. Shares are from the first round; {won.some(({ runoff }) => runoff) ? "where there was a runoff, the winner is whoever won it" : "no challenger who won needed a runoff"}.</li>
             <li>California, Washington and Louisiana put every party on one ballot, as Alaska has since 2022, so they have no Democratic primary to count. Special elections are left out.</li>
