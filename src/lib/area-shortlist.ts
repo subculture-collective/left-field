@@ -6,7 +6,7 @@ import { cityOfArea, filingClosed } from "./city-elections";
 import { CLOSE_BELOW, closePrimaries, closePrimaryFor, SAFE_LEAD } from "./close-primaries";
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { coversState, seatsInRegion, type RegionShare } from "./district-areas";
-import { DSA_LIST, dsaFor, dsaWords } from "./dsa-officeholders";
+import { dsaFor, dsaSource, dsaWords } from "./dsa-officeholders";
 import { filingEntryFor, type FilingEntry } from "./filing-calendar";
 import { houseDemocratFor, mayOpenWords } from "./house-departures";
 import { harrisShare } from "./issue-results";
@@ -14,6 +14,7 @@ import { enoughVotes, leftSetters, setsTheLeft, votesForSeat, votePeersOf } from
 import { costNorms } from "./legislative-costs";
 import { openNorm } from "./open-primaries";
 import { moneyForSeat } from "./member-money";
+import { entryTest } from "./mid-term-entries";
 import { newMemberFor } from "./new-members";
 import { nextHolder, type Next } from "./next-holder";
 import { primaryChallenges } from "./primary-challenges";
@@ -141,6 +142,8 @@ function primaryOf(seat: SeatFacts, next: Next): Primary {
     if (shared) return { test: shared.test, reason: { text: shared.text, ...page } };
     return { test: null, reason: { text: next.name ? `${name} is new, and how they won their primary is not in the record kept here.` : "Somebody new won it in 2026, and the record kept here does not say how their primary went.", ...page } };
   }
+  const entry = entryTest(seat);
+  if (entry) return { test: entry.test, reason: { text: entry.text, ...page } };
   if (!primary) return { test: null, reason: { text: `The record kept here has no primary for it${general?.won ? `, only that ${name} won the ${general.year} general` : ""}.`, ...page } };
   if (primary.holderReason) return { test: null, reason: { text: `${name} was not on the ${october ? `October ${primary.year}` : `${primary.year} primary`} ballot${general?.won ? `, and won the ${general.year} general` : ""}.`, ...page } };
   if (primary.kind === "all_party_primary") {
@@ -226,7 +229,7 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
   const lastClose = !lines?.changed && seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
   // Once the holder is leaving, their record and how safe they were say nothing about the next primary.
   const left = newMemberFor(seat.id)?.left ?? [], record = empty ? null : recordAgainstTheLeft(seat, next), checked = next.isNew ? null : closePrimaryFor(seat.id)?.checked;
-  ally = empty ? null : dsa ? { text: dsaWords(dsa, next.isNew), href: DSA_LIST.url, page: "Wikipedia’s list" } : left.length > 0 ? { text: `${name} is new, and ${backers(left.map(({ endorser }) => endorser.name))} endorsed them.`, href: "/endorsements", page: "Endorsements" } : record!.ally;
+  ally = empty ? null : dsa ? { text: dsaWords(dsa, next.isNew), href: dsaSource(dsa).url, page: dsaSource(dsa).label } : left.length > 0 ? { text: `${name} is new, and ${backers(left.map(({ endorser }) => endorser.name))} endorsed them.`, href: "/endorsements", page: "Endorsements" } : record!.ally;
   if (!ally && (next.party !== "Democratic" || (lean !== null && lean.lead < 0))) {
     if (lean === null) return done("unknown", leanReason);
     const party = next.party === "Democratic" ? "A Democrat" : "A Republican";

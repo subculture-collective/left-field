@@ -11,6 +11,7 @@ import { candidateCounts, defaultCandidates, defaultsFor, planFor, sharedWords, 
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { harrisShare } from "./issue-results";
 import { voteFindings, votesForSeat } from "./key-votes";
+import { entryTest } from "./mid-term-entries";
 import { cameFrom, formerVote, linesFor } from "./new-lines";
 import { planSeat, targetShares } from "./planning-norms";
 import { leftVoteFor, leftVoteWords } from "./primary-precincts";
@@ -190,8 +191,9 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   if (lines?.changed) findings.push(`The Legislature drew this district again in December 2026. ${cameFrom(lines)} ${formerVote(lines)}, and the last elections were held there.`);
   const single = oneBallot(seat), race = primary && (single ? `October ${primary.year} election` : `${primary.year} primary`), alone = ballots.find((ballot) => ballot.id === (single ? "general" : "primary"))?.lines ?? [];
   // Louisiana: the November count is a runoff of the October one, not a separate election.
-  const october = octoberElection(seat), runoff = october && !single && !next && primary?.share != null && general?.won === true && general.share !== null;
+  const entry = next ? null : entryTest(seat), october = octoberElection(seat), runoff = october && !single && !next && primary?.share != null && general?.won === true && general.share !== null;
   if (runoff) findings.push(`Nobody passed half on the October ${primary.year} ballot. ${seat.holder} got ${primary.share!.toFixed(1)}% there and won the November runoff with ${general.share!.toFixed(1)}%.`);
+  else if (entry) findings.push(`${entry.text}${primary?.holderReason ? ` They were not on the ${primary.year} ballot.` : ""}`);
   else if (primary && !(next && (!primary.contested || primary.share === null))) findings.push(!primary.contested && primary.holderReason ? `${alone.length === 1 ? `Only ${alone[0]!.name} ran` : "No more candidates ran than there were places"} in the ${race}, and ${seat.holder} was not on that ballot.`
     : !primary.contested ? `Nobody ran against ${seat.holder} in the ${race}, so their support inside the party has not been tested since.`
     : primary.share === null ? `The ${race} was contested, but ${seat.holder} was not on that ballot.`

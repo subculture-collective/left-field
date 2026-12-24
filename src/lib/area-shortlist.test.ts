@@ -31,7 +31,7 @@ describe("every seat an area votes for, sorted", () => {
     const why = (label: string): string => { const row = seatCase(seatFacts().find((seat) => seat.label === label)!, NOW); return [row.why, ...row.openings, ...row.against].map(({ text }) => text).join(" "); };
     expect(why("WA House 10")).toContain("No other Democrat ran against Dave Paul in 2026.");
     expect(why("AK House 38")).toContain("Nellie Jimmie got 47.5% of the votes for Democrats in the 2026 all-party primary, against one other.");
-    expect(why("LA House 100")).toContain("Dana Henry was not on the October 2023 ballot.");
+    expect(why("LA House 100")).toContain("Dana Henry won the runoff on March 14, 2026");
   });
   it("reads Louisiana's October ballot and November runoff by their own names", () => {
     const why = (label: string): string => seatCase(seatFacts().find((seat) => seat.label === label)!, NOW).why.text;
@@ -43,8 +43,8 @@ describe("every seat an area votes for, sorted", () => {
     const seat = (label: string) => seatFacts().find((one) => one.label === label)!, one = (label: string) => seatCase(seat(label), NOW);
     expect(one("VA House 10")).toMatchObject({ group: "untested", why: { text: "Nobody ran against Dan Helmer in the 2025 primary." } });
     expect(one("VA Senate 34").group).toBe("untested");
-    // Utah's parties may settle a nomination at a convention, and a delegate elected in 2026 was on nobody's 2025 ballot.
-    expect(one("UT Senate 10").group).toBe("unknown"); expect(one("VA House 11").group).toBe("unknown");
+    // Utah's parties may settle a nomination at a convention, and a firehouse primary the party ran itself tested nobody.
+    expect(one("UT Senate 10").group).toBe("unknown"); expect(one("VA House 11").group).toBe("untested");
   });
   it("never points a group at its own members", () => {
     expect(find(of("Cambridge, MA"), "MA Senate Second Middlesex")).toMatchObject({ group: "defend", next: { name: "Erika Uyterhoeven", isNew: true } });

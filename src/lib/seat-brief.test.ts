@@ -54,8 +54,8 @@ describe("Louisiana's October ballot", () => {
     expect(findings).toContain("Nobody passed half on the October 2023 ballot. Jeremy LaCombe got 43.1% there and won the November runoff with 55.4%.");
     expect(findings).not.toMatch(/2023 primary|general election/);
   });
-  it("names who ran where the present holder came later", () => {
-    expect(briefFindings(la("LA House 100"))).toContain("Only Jason Hughes ran in the October 2023 election, and Dana Henry was not on that ballot.");
+  it("says how the present holder got in where they came later", () => {
+    expect(briefFindings(la("LA House 100"))).toContain("Dana Henry won the runoff on March 14, 2026 with 2,068 of 3,866 votes, 270 ahead of Kenya Rounds. They were not on the 2023 ballot.");
   });
   it("speaks of Louisiana’s one October ballot, not of a primary", () => {
     const words = briefFindings(la("LA House 100"))[0];

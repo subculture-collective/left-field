@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
+import { EntryLine } from "@/components/entry-line";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
@@ -186,6 +187,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
       <section className="record-section seat-votes" aria-labelledby="votes-title">
         <p className="eyebrow">VOTES</p>
         <h2 id="votes-title">What it took to win</h2>
+        <EntryLine seat={seat} />
         <div className="seat-contests">
           <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} extra={seat.primary?.page && <p className="seat-note">Count from <a href={seat.primary.page}>Wikipedia’s page on the election</a>, because Left Field could not get the state’s file. The state’s own list of winners agrees with it.</p>} />
           <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general ? <>{seat.general.contested && <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p>}{seat.general.winner && !seat.general.winner.holds && <p className="seat-say">Won by {seat.general.winner.name}{seat.general.winner.party === "Other" ? "" : `, ${seat.general.winner.party}`}{seat.general.winner.share === null ? "" : `, with ${percent(seat.general.winner.share)}`}.</p>}{seat.general.note && <p className="seat-gap">{seat.general.note}</p>}{seat.general.page && <p className="seat-note">Count from <a href={seat.general.page}>Wikipedia’s state page</a>, until the House Clerk or the state publishes its own.</p>}</> : undefined} />

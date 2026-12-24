@@ -8,6 +8,7 @@ import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { BallotDetail } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
 import { DeclaredLine } from "@/components/declared-line";
+import { EntryLine } from "@/components/entry-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
@@ -151,6 +152,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <h2 id="b-ran"><span>3</span> Who has run here</h2>
             {ballots.length > 0 ? <div className="brief-ballots">{ballots.map((ballot) => <BallotTable key={ballot.id} ballot={ballot} />)}</div> : <p className="seat-gap">Left Field has no earlier contest for this seat.</p>}
             {close?.checked && <div className="close-notes"><p><b>{seat.holder}.</b> {cameIn(close.checked)}</p><RaceNotes one={close} /></div>}
+            <EntryLine seat={seat} />
             {!seat.primary && seat.primaryReason && <p className="seat-gap">Primary: {seat.primaryReason}</p>}
             {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
             {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} seat={seat} />}

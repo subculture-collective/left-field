@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { fmtDate } from "@/components/presentational";
-import { DSA_LIST, dsaFor, dsaWords } from "@/lib/dsa-officeholders";
+import { dsaFor, dsaSource, dsaWords } from "@/lib/dsa-officeholders";
 import { houseDemocratFor, mayOpenWords } from "@/lib/house-departures";
 import { nextHolder } from "@/lib/next-holder";
 import type { SeatFacts } from "@/lib/seat-facts";
@@ -28,5 +28,6 @@ export function MayOpenLine({ seat }: { seat: SeatFacts }) {
 export function DsaLine({ seat }: { seat: SeatFacts }) {
   const dsa = dsaFor(seat.id);
   if (!dsa) return null;
-  return <p className="outcome-line"><strong>Democratic Socialists of America:</strong> {dsaWords(dsa, nextHolder(seat).isNew)} From <a href={DSA_LIST.url}>Wikipedia’s list</a>, read on {fmtDate(DSA_LIST.readOn)}. <span className="screen-links"><Link prefetch={false} href="/find?party=S">Every seat on it</Link></span></p>;
+  const { label, url, date, list } = dsaSource(dsa);
+  return <p className="outcome-line"><strong>Democratic Socialists of America:</strong> {dsaWords(dsa, nextHolder(seat).isNew)} From <a href={url}>{label}</a>, {list ? "read on " : ""}{fmtDate(date)}. <span className="screen-links"><Link prefetch={false} href="/find?party=S">{list ? "Every seat on it" : "Every seat like this"}</Link></span></p>;
 }

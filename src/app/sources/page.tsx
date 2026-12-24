@@ -11,6 +11,7 @@ import { KEY_VOTES } from "@/lib/key-votes";
 import { MASSACHUSETTS_READ_ON } from "@/lib/massachusetts-questions";
 import { membersMoney } from "@/lib/member-money";
 import { dsaSeats } from "@/lib/dsa-officeholders";
+import { MID_TERM_ENTRIES } from "@/lib/mid-term-entries";
 import { openSeats } from "@/lib/open-seats";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import { loadSourceFiles } from "@/lib/source-files";
@@ -751,10 +752,16 @@ export default async function Sources() {
               use="Whose term limit runs out before the seat’s next election, and who has said they are leaving. Each row links what it rests on."
             />
             <SourceInput
+              title="Members who won a seat mid-term"
+              coverage={`${fmtCount(MID_TERM_ENTRIES.length)} seats`}
+              source="Virginia, Louisiana and Mississippi election offices; Ballotpedia; local newspapers for the parties’ own firehouse primaries"
+              use="How somebody who was not on the last regular ballot got the seat, and how close it was. Each count links its source."
+            />
+            <SourceInput
               title="Who is running in 2027"
-              coverage="Kentucky, Louisiana, Mississippi, New Jersey, Virginia"
+              coverage="5 states"
               source="Wikipedia’s pages on the 2027 state elections, CC BY-SA 4.0; news reports; New Jersey Election Law Enforcement Commission, committee filings"
-              use="People who have said they are running, registered a committee, or said they are thinking about it, before the state prints its list. Each name links the report."
+              use="People who have said they are running, registered a committee, or said they are thinking about it, before the state prints its list: Kentucky, Louisiana, Mississippi, New Jersey and Virginia. Each name links the report."
             />
             <SourceInput
               title="Special elections"
