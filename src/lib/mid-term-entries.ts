@@ -29,6 +29,9 @@ export const MID_TERM_ENTRIES = file.entries as readonly MidTermEntry[];
 /** Gone as soon as somebody else holds the seat. */
 export const entryFor = (seat: Pick<SeatFacts, "id" | "holder">): MidTermEntry | null => { const found = bySeat.get(seat.id); return found?.holder === seat.holder ? found : null; };
 
+/** Whether the party picked the holder itself, by meeting or by a primary of its own. */
+export const chosenByParty = (seat: Pick<SeatFacts, "id" | "holder">): boolean => entryFor(seat)?.contests.some(({ kind }) => kind === "firehouse" || kind === "committee") ?? false;
+
 const count = (value: number): string => value.toLocaleString("en-US");
 const field = (running: number): string => running === 2 ? "" : ` in a field of ${["", "", "", "three", "four", "five", "six", "seven", "eight"][running] ?? running}`;
 const result = ({ running, votes, total, next }: EntryContest): string => {

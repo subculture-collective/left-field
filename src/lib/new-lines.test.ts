@@ -14,7 +14,7 @@ describe("seats on new district lines", () => {
     for (const { seat, president } of rows) if (seat) expect(seat.president).toEqual(president);
   });
   it("finds the districts that change sides", () => {
-    expect(flippedByLines().map(({ label }) => label).sort()).toEqual(["MS House 22", "MS House 45", "MS House 64", "MS House 68", "MS House 91", "MS Senate 2", "MS Senate 22", "MS Senate 34", "MS Senate 38", "MS Senate 45"]);
+    expect(flippedByLines().map(({ label }) => label).sort()).toEqual(["MS House 22", "MS House 45", "MS House 68", "MS House 91", "MS Senate 2", "MS Senate 22", "MS Senate 34", "MS Senate 38", "MS Senate 45"]);
   });
   it("says where the people come from and how the vote changed", () => {
     const { lines, president } = row("MS House 68");
@@ -22,6 +22,7 @@ describe("seats on new district lines", () => {
     expect(oldParts(lines)).toBe("56% in 68, 23% in 67, 19% in 61, 2% in 59");
     expect(voteBefore(lines, { president })).toBe("The old district voted for Harris by 33.1 points in 2024, the new one for Trump by 2.3 points.");
     expect(voteBefore({ ...lines, formerMargin: -2.2 }, { president })).toBe("Like the old district, it voted for Trump by 2.3 points in 2024.");
+    expect(voteBefore({ ...lines, formerMargin: 0.1 }, { president: { ...president, margin: -0.1 } })).toBe("The old district voted for Harris by 0.1 points in 2024, the new one for Trump by 0.1 points.");
   });
   it("has no lines for a seat elsewhere", () => {
     expect(linesFor(seatFacts().find(({ label }) => label === "LA House 99")!)).toBeNull();

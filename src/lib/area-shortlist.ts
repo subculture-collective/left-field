@@ -224,7 +224,7 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
   if (asked && asked.gap > 0) helps.push(asked.reason);
   if (mayOpen) helps.push(mayOpen);
   const lines = linesFor(seat);
-  if (lines?.changed && !empty && lines.kept <= 100 - MANY_NEW_PEOPLE) helps.push({ text: `${number(100 - lines.kept)}% of its people were in another district until December 2026, and have never voted on ${name}.`, href: seatPage(seat, "#lines-title"), page: "District lines" });
+  if (lines?.changed && !empty && lines.kept <= 100 - MANY_NEW_PEOPLE) helps.push({ text: `${number(100 - lines.kept)}% of its people were in another district until December 2026, so ${name} has not represented them.`, href: seatPage(seat, "#lines-title"), page: "District lines" });
   // How close the last election was says nothing about a district drawn again since.
   const lastClose = !lines?.changed && seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
   // Once the holder is leaving, their record and how safe they were say nothing about the next primary.

@@ -27,7 +27,7 @@ Every figure is marked an estimate. How good they are:
 
 Eighteen Mississippi seats are newly scored, 6 held by Democrats and 12 by Republicans. Of the 149 that had a score, 54 changed, 21 of them by five points or more. No seat outside Mississippi changed. The largest rise is Senate 37 (41.0 to 62.4), where Harris's lead grew from 18.8 points to 31.7. The largest falls are in House 68, which Trump now carries (55.1 to 0), and House 42 (54.3 to 6.7).
 
-Harris carried ten districts on the old lines and Trump carries them on the new ones: House 22, 45, 64, 68 and 91, and Senate 2, 22, 34, 38 and 45. Democrats hold all of them except House 64, whose member is an independent. House 22 and Senate 2 and 45 have no score, because a Republican won them in 2023 and the special elections that Democrats won later are not in the index.
+Harris carried nine districts on the old lines and Trump carries them on the new ones: House 22, 45, 68 and 91, and Senate 2, 22, 34, 38 and 45. Democrats hold all of them. House 64, held by an independent, kept its lines; the two estimates of its vote are Harris +0.1 and Trump +0.1, which is a tie. House 22 and Senate 2 and 45 have no score, because a Republican won them in 2023 and the special elections that Democrats won later are not in the index.
 
 Of the 27 new figures, 24 are in Mississippi. The other three are Louisiana districts whose seats were empty when the roster was made: House 77 and 103 and Senate 14.
 

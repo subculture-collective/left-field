@@ -43,7 +43,7 @@ export const marginWords = (margin: number): string => presidentWords({ margin }
 export const formerVote = ({ formerMargin }: SeatLines): string => `The old district ${lead(formerMargin)} in 2024`;
 /** How the old district and the new one voted for president. */
 export const voteBefore = (lines: SeatLines, seat: Pick<SeatFacts, "president">): string | null => !seat.president ? null
-  : Math.abs(seat.president.margin - lines.formerMargin) < 0.5 ? `Like the old district, it ${lead(seat.president.margin)} in 2024.`
+  : Math.abs(seat.president.margin - lines.formerMargin) < 0.5 && Math.sign(seat.president.margin) === Math.sign(lines.formerMargin) ? `Like the old district, it ${lead(seat.president.margin)} in 2024.`
     : `${formerVote(lines)}, the new one ${lead(seat.president.margin).replace(/^voted /, "")}.`;
 
 export interface NewLinesRow {
@@ -66,8 +66,10 @@ export function newLinesRows(): readonly NewLinesRow[] {
     return { chamber, label: `MS ${chamber === "lower" ? "House" : "Senate"} ${district}`, seat: seats.get(keyOf(chamber, district)) ?? null, lines, president, shift: Math.round(10 * (president.margin - lines.formerMargin)) / 10 };
   }).sort((left, right) => Math.abs(right.shift) - Math.abs(left.shift) || left.label.localeCompare(right.label, "en-US", { numeric: true })));
 }
-/** The districts that voted for one candidate on the old lines and the other on the new ones. */
-export const flippedByLines = (rows: readonly NewLinesRow[] = newLinesRows()): readonly NewLinesRow[] => rows.filter(({ president, lines }) => president.margin * lines.formerMargin < 0);
+/** The districts that voted for one candidate on the old lines and the other on the new ones. One that kept its lines did not change sides, whatever two estimates of the same vote say. */
+export const flippedByLines = (rows: readonly NewLinesRow[] = newLinesRows()): readonly NewLinesRow[] => rows.filter(({ president, lines }) => lines.changed && president.margin * lines.formerMargin < 0);
+/** Under this many points either way, estimates like these cannot say who carried a district. */
+export const TIED = 0.5;
 
 export const newLinesCsv = (rows: readonly NewLinesRow[]): string => toCsv([
   ["seat_id", "seat", "holder", "party", "harris_margin_2024_old_lines", "harris_margin_2024_new_lines", "change", "harris_votes_new_lines", "trump_votes_new_lines", "people", "percent_from_same_number", "from_districts"],

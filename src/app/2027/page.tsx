@@ -8,6 +8,7 @@ import { CLOSE_GENERAL, NEW_LEAD, SHORTLIST_GROUPS, type ShortlistGroup, type Sh
 import { CLOSE_BELOW } from "@/lib/close-primaries";
 import { declaredFor, declaredSeats, type Step } from "@/lib/declared-candidates";
 import { daysUntil } from "@/lib/filing-calendar";
+import { chosenByParty } from "@/lib/mid-term-entries";
 import { NEW_LINES_PAGE } from "@/lib/new-lines";
 import { filingDates, openCityRaces, openSpecials, stateRaces, type StateRaces } from "@/lib/races-2027";
 import { votesToWin } from "@/lib/seat-brief";
@@ -62,12 +63,12 @@ function State({ state, now }: { state: StateRaces; now: Date }) {
       {look.length > 0 && <><h3 className="short-rest">{SHORTLIST_GROUPS.look}</h3><SeatTable rows={look} label={`${entry.stateName}: ${SHORTLIST_GROUPS.look}`} why now={now} /></>}
       {untested.length > 0 && <>
         <h3 className="short-rest">{SHORTLIST_GROUPS.untested}</h3>
-        <p className="seat-note">Last time no other Democrat ran for {untested.length === 1 ? "one seat" : `${fmtCount(untested.length)} seats`} that lean Democratic. Harris’s largest leads come first.</p>
+        <p className="seat-note">In {untested.length === 1 ? "one seat that leans" : `${fmtCount(untested.length)} seats that lean`} Democratic, the holder faced no other Democrat on a regular ballot last time: nobody else ran{untested.some(({ seat }) => chosenByParty(seat)) && ", or the party chose the holder itself between elections"}. Harris’s largest leads come first.</p>
         <SeatTable rows={untested.slice(0, UNTESTED)} label={`${entry.stateName}: ${SHORTLIST_GROUPS.untested}`} why={false} now={now} />
         {rest.length > 0 && <details className="more-seats"><summary>{rest.length === 1 ? "One more" : `${fmtCount(rest.length)} more`} in {entry.stateName}</summary><SeatTable rows={rest} label={`${entry.stateName}: the rest nobody has tested`} why={false} now={now} /></details>}
       </>}
       {general.length > 0 && <><h3 className="short-rest">{SHORTLIST_GROUPS.general}</h3><p>{general.length === 1 ? "One race was close enough last time, for president or for the office itself: " : `${fmtCount(general.length)} races were close enough last time, for president or for the office itself. The closest for president come first: `}{general.slice(0, 12).map((row, at) => <span key={row.seat.id}>{at > 0 && ", "}<Link prefetch={false} className="year-seat" href={seatHref(row)}>{row.seat.label}</Link>{closeWords(row) && ` (${closeWords(row)})`}</span>)}{general.length > 12 ? <>, and <a href="/2027/seats.csv" download>{fmtCount(general.length - 12)} more in the CSV file</a></> : ""}.</p></>}
-      {running.length > 0 && <><h3 className="short-rest">Who says they are running</h3>{running.length > LISTED ? <details className="more-seats"><summary>{fmtCount(running.reduce((sum, { others }) => sum + others.length, 0))} people for {fmtCount(running.length)} seats, besides the holders</summary><DeclaredList seats={all} /></details> : <DeclaredList seats={all} />}</>}
+      {running.length > 0 && <><h3 className="short-rest">Who says they are running</h3>{running.length > LISTED ? <details className="more-seats"><summary>{fmtCount(running.reduce((sum, { others }) => sum + others.length, 0))} people for {fmtCount(running.length)} seats, besides the holders</summary><DeclaredList seats={all} now={now} /></details> : <DeclaredList seats={all} now={now} />}</>}
     </section>
   );
 }

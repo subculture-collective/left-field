@@ -17,8 +17,8 @@ describe("the 2027 ballot", () => {
   });
   it("sorts each state by the shortlist's rules", () => {
     expect(labels(one("ms").groups.look)).toContain("MS House 66");
-    // On its new lines, 41% of the people have never voted on the member.
-    expect(one("ms").groups.look.find(({ seat }) => seat.label === "MS House 27")!.helps.map(({ text }) => text)).toContain("41% of its people were in another district until December 2026, and have never voted on Kenji Holloway.");
+    // On its new lines, the member has not represented 41% of the people.
+    expect(one("ms").groups.look.find(({ seat }) => seat.label === "MS House 27")!.helps.map(({ text }) => text)).toContain("41% of its people were in another district until December 2026, so Kenji Holloway has not represented them.");
     expect(labels(one("la").groups.look).slice(0, 1)).toEqual(["LA House 99"]);
     expect(labels(one("va").groups.untested)).toContain("VA House 10");
     const { untested, general } = one("va").groups;

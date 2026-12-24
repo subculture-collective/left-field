@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
-import { flippedByLines, marginWords, NEW_LINES_PAGE, newLinesRows, oldParts, type NewLinesRow } from "@/lib/new-lines";
+import { daysUntil, filingCalendar } from "@/lib/filing-calendar";
+import { flippedByLines, marginWords, NEW_LINES_PAGE, newLinesRows, oldParts, TIED, type NewLinesRow } from "@/lib/new-lines";
 import { listed } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 
@@ -33,13 +34,14 @@ export default function MississippiDistricts() {
   const rows = newLinesRows(), changed = rows.filter(({ lines }) => lines.changed), same = rows.filter(({ lines }) => !lines.changed), flipped = flippedByLines(rows), others = changed.filter((row) => !flipped.includes(row)), { adopted } = rows[0]!.lines;
   const chamber = (office: string, from = rows): readonly NewLinesRow[] => from.filter((row) => row.chamber === office), number = ({ lines }: NewLinesRow): number => Number(lines.district), sorted = (from: readonly NewLinesRow[]): string => listed([...from].sort((left, right) => number(left) - number(right)).map(({ lines }) => lines.district));
   const maps = (office: string) => chamber(office)[0]!.lines, toTrump = flipped.filter(({ lines }) => lines.formerMargin > 0);
+  const entry = filingCalendar().find(({ stateCode, year }) => stateCode === "MS" && year === 2027)!, last = entry.deadline.date, closed = last !== null && daysUntil(last, new Date()) < 0, tied = rows.filter(({ lines, president }) => Math.min(Math.abs(lines.formerMargin), Math.abs(president.margin)) < TIED && lines.formerMargin * president.margin < 0);
   return (
     <Shell>
       <main id="content" className="page finder-page short-page lines-page">
         <header className="tool-hero">
           <p className="eyebrow">MISSISSIPPI, 2027</p>
           <h1>How Mississippi’s new districts voted</h1>
-          <p className="lede">The Legislature drew its own {rows.length} districts again on {fmtDate(adopted)}. The elections of 2027 use them, and filing is open from January 4 to February 1. This is how each district voted for president in 2024, on the old lines and on the new ones.</p>
+          <p className="lede">The Legislature drew its own {rows.length} districts again on {fmtDate(adopted)}. The elections of 2027 use them{last && (closed ? <>, and filing closed on {fmtDate(last)}</> : <>, and filing closes on {fmtDate(last)}</>)}. This is how each district voted for president in 2024, on the old lines and on the new ones.</p>
           <p><a className="button" href={`${NEW_LINES_PAGE}/districts.csv`} download>Download all {rows.length} as CSV</a></p>
         </header>
 
@@ -51,7 +53,7 @@ export default function MississippiDistricts() {
               <tbody>{CHAMBERS.map(([office, name]) => <tr key={office}><th scope="row">{name}</th><td>{fmtCount(chamber(office).length)}</td><td>{fmtCount(chamber(office, changed).length)}</td><td>{fmtCount(chamber(office).filter(({ lines }) => lines.formerMargin > 0).length)}</td><td>{fmtCount(chamber(office).filter(({ president }) => president.margin > 0).length)}</td></tr>)}</tbody>
             </table>
           </div>
-          <p className="seat-note">The old lines are those of November 2026. {CHAMBERS.map(([office, name]) => { const kept = chamber(office, same); return kept.length === 0 ? null : <span key={office}>{name} {kept.length === 1 ? "District" : "Districts"} {sorted(kept)} kept their lines, or all but a few homes. </span>; })}</p>
+          <p className="seat-note">The old lines are those of November 2026. {tied.map(({ label, lines, president }) => <span key={label}>{label} is too close for an estimate to call: {marginWords(lines.formerMargin)} on the old lines and {marginWords(president.margin)} on the new ones. </span>)}{CHAMBERS.map(([office, name]) => { const kept = chamber(office, same); return kept.length === 0 ? null : <span key={office}>{name} {kept.length === 1 ? "District" : "Districts"} {sorted(kept)} kept their lines, or all but a few homes. </span>; })}</p>
         </section>
 
         {flipped.length > 0 && (
@@ -76,7 +78,7 @@ export default function MississippiDistricts() {
             <li>The votes are the state’s 2024 precinct returns, as collected by the MIT Election Data and Science Lab. A precinct that two districts share is divided by where its adults live, so every figure is an estimate.</li>
             <li>A map of the plan that was put online gives the 2024 vote in nine of the new districts. These figures are within half a point of all nine. The same steps on the old lines come within half a point on average of the 61 districts whose vote could be added up directly, and 3 points in the worst of them.</li>
             <li>“Where its people lived before” counts residents in the 2020 census. Someone who runs again in a district with many new people is a stranger to them.</li>
-            <li>A seat’s last elections, and the Census figures on its page, are still for the old district. <Link href="/2027#mississippi-2027">Every Mississippi seat, sorted by whether to run for it</Link>.</li>
+            <li>A seat’s last elections, and the Census figures on its page, are still for the old district. <Link href={`/2027#${entry.id}`}>Every Mississippi seat, sorted by whether to run for it</Link>.</li>
           </ul>
         </section>
       </main>

@@ -70,10 +70,10 @@ export default async function PrecinctsPage({ params, searchParams }: Props) {
           <ul>
             <li>{seat.stateCode === "LA" ? "Louisiana puts every party’s candidates on one October ballot. Start with the most Harris votes: that is where most Democrats live. The returns do not say who votes in October." : "For a Democratic primary, start with the most Harris votes: that is where most Democrats live. The returns do not say who is registered or who votes in primaries."} The state’s voter list does, and it is the next thing to get.</li>
             {race && <li>For a general election, look at “Behind Harris”. It counts people who voted for Harris but not for a Democrat for this seat, so they already vote and already lean your way.</li>}
-            <li>A precinct marked “this district’s part” is shared with another district. Its votes are divided by {seat.stateCode === "LA" ? "how many registered voters live in each" : "how people there voted in the legislative and congressional races"}, which makes them an estimate.</li>
+            <li>A precinct marked “this district’s part” is shared with another district. Its votes are divided by {seat.stateCode === "LA" ? "how many registered voters live in each" : seat.stateCode === "MS" ? "how many adults live in each" : "how people there voted in the legislative and congressional races"}, which makes them an estimate.</li>
             <li>Counties renumber, merge and split precincts between elections. Check the names against the county’s current map before printing walk lists.</li>
           </ul>
-          <p>Source: {seat.stateCode === "LA" ? precinctSource("LA") : <>2024 precinct returns from the states and counties, <a href="https://electionlab.mit.edu/data">collected by the MIT Election Data and Science Lab</a>.</>} <Link prefetch={false} href="/methodology#district-votes">How precincts are placed in districts</Link>.</p>
+          <p>Source: {seat.stateCode === "LA" || seat.stateCode === "MS" ? precinctSource(seat.stateCode) : <>2024 precinct returns from the states and counties, <a href="https://electionlab.mit.edu/data">collected by the MIT Election Data and Science Lab</a>.</>} <Link prefetch={false} href="/methodology#district-votes">How precincts are placed in districts</Link>.</p>
         </section>
       </main>
     </Shell>

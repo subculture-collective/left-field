@@ -109,6 +109,7 @@ export default async function Compare({ searchParams }: Props) {
                 {group("Who lives there")}
                 {line("Largest counties", (_, index) => <Largest places={places[index]!.places} pick="counties" reason={places[index]!.reason} />)}
                 {line("Largest cities and towns", (_, index) => <Largest places={places[index]!.places} pick="communities" reason={places[index]!.reason} />)}
+                {profiles.some((profile) => profile?.redrawnAfterVintage) && line("The figures below are for", (_, index) => !profiles[index] ? "—" : profiles[index].redrawnAfterVintage ? "The old district, before its lines changed" : "The district as it is now")}
                 {line("People", (_, index) => people(profiles[index]!, index, (profile) => profile.measures.totalPopulation.estimate === null ? null : fmtCount(profile.measures.totalPopulation.estimate)))}
                 {line("Citizens aged 18 or over", (_, index) => people(profiles[index]!, index, (profile) => profile.measures.citizenVotingAgePopulation.estimate === null ? null : fmtCount(profile.measures.citizenVotingAgePopulation.estimate)))}
                 {line("Median household income", (_, index) => people(profiles[index]!, index, (profile) => profile.measures.medianHouseholdIncome.estimate === null ? null : fmtMoney(profile.measures.medianHouseholdIncome.estimate)))}
