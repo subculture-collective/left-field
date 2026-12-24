@@ -73,13 +73,13 @@ function SeatTable({ rows, label, last }: { rows: readonly ShortlistSeat[]; labe
       <table className="browse-table short-table">
         <thead><tr><th scope="col">Seat</th><th scope="col">In your area</th><th scope="col">President, 2024</th><th scope="col">{last === "why" ? "Reason" : "Votes to win"}</th></tr></thead>
         <tbody>{rows.map((row) => {
-          const { seat, why } = row, race = last === "votes" ? votesToWin(seat)[0] : undefined;
+          const { seat, why, mayOpen } = row, race = last === "votes" ? votesToWin(seat)[0] : undefined;
           return (
             <tr key={seat.id} data-statewide={coversState(seat) || undefined}>
               <th scope="row"><SeatName row={row} /></th>
               <td>{coversState(seat) ? "Statewide" : `${row.area.ofDistrict < 1 ? "Under 1" : Math.round(row.area.ofDistrict)}%`}</td>
               <td>{seat.president ? presidentWords(seat.president) : "No figure"}</td>
-              <td className={last === "votes" ? "short-votes" : undefined}>{last === "why" ? <>{why.text} <Link prefetch={false} className="short-from" href={why.href}>{why.page}</Link></> : race?.rows[0] ? <><strong>{fmtCount(race.rows[0].votesToWin)}</strong><small>{race.rows[0].evidence.label}</small></> : "No count to work from"}</td>
+              <td className={last === "votes" ? "short-votes" : undefined}>{last === "why" ? <>{why.text} <Link prefetch={false} className="short-from" href={why.href}>{why.page}</Link></> : race?.rows[0] ? <><strong>{fmtCount(race.rows[0].votesToWin)}</strong><small>{race.rows[0].evidence.label}</small></> : "No count to work from"}{mayOpen && <span className="short-may">{mayOpen.text} <Link prefetch={false} className="short-from" href={mayOpen.href}>{mayOpen.page}</Link></span>}</td>
             </tr>
           );
         })}</tbody>

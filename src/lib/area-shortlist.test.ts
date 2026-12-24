@@ -43,6 +43,13 @@ describe("every seat an area votes for, sorted", () => {
     expect(find(of("Nashville-Davidson metropolitan government (balance), TN"), "TN-S1")).toMatchObject({ group: "leave", next: { name: null, party: "Republican", appointed: true } });
     expect(find(of("Overland Park, KS"), "KS Senate 8")).toMatchObject({ group: "look", next: { name: "Valerie Jennings", appointed: true } });
   });
+  it("says where a safe seat may open, without moving it to another group", () => {
+    const mfume = find(shortlist(["C24510"], "congress", NOW), "MD-07"), kaptur = find(shortlist(["C39095"], "congress", NOW), "OH-09");
+    expect(mfume).toMatchObject({ group: "leave", why: { page: "Past elections" }, mayOpen: { page: "Seats that may open", text: expect.stringMatching(/^Kweisi Mfume will be 80 on Election Day 2028\. /) } });
+    expect(mfume.helps).toContain(mfume.mayOpen);
+    // Trump carried Ohio's 9th, so losing its member would put the seat at risk.
+    expect(kaptur.mayOpen).toBeNull();
+  });
   it("gives nobody two seats", () => {
     const held = new Map<string, string[]>(), twice = new Set(["Robert Garcia", "Mike Johnson"]);
     // A legislator elected to Congress stays on the record of the old seat until its special election, and two pairs of members share a name.

@@ -1,5 +1,6 @@
 import { closePrimaries } from "@/lib/close-primaries";
 import { ENDORSED_RACES } from "@/lib/endorsements";
+import { departed, DEPARTURE_YEARS } from "@/lib/house-departures";
 import { openPrimaries } from "@/lib/open-primaries";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
@@ -672,6 +673,12 @@ export default async function Sources() {
               coverage="2018–2026"
               source="Campaign finance reports, payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
               use="Who ran against each sitting House Democrat, what they had raised before the vote, what kinds of things they paid for and what share they got. Nobody a campaign paid is named."
+            />
+            <SourceInput
+              title="House Democrats who left"
+              coverage={`${fmtCount(departed.length)} members since ${DEPARTURE_YEARS[0]}`}
+              source="Terms and birthdays, congress-legislators, public domain; Wikipedia’s page on each House election, CC BY-SA 4.0"
+              use="How often members of each age and length of service did not run again, and when they said so. It does not feed the score."
             />
             <SourceInput
               title="Open House primaries"

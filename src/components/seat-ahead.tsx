@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { fmtDate } from "@/components/presentational";
 import { DSA_LIST, dsaFor, dsaWords } from "@/lib/dsa-officeholders";
+import { houseDemocratFor, mayOpenWords } from "@/lib/house-departures";
 import { nextHolder } from "@/lib/next-holder";
 import type { SeatFacts } from "@/lib/seat-facts";
 import { seatAhead } from "@/lib/seat-ahead";
@@ -15,6 +16,12 @@ export function SeatAheadLine({ seat }: { seat: SeatFacts }) {
       <strong>{ahead.label}:</strong> {ahead.text}{ahead.source && <> <a href={ahead.source.url}>{ahead.source.label}</a>.</>} <span className="screen-links"><Link prefetch={false} href={ahead.page}>{ahead.kind === "special" ? "Dates and candidates" : ahead.kind === "open" ? "Every open seat" : "How the limits work"}</Link></span>
     </p>
   );
+}
+
+/** For a House Democrat who will be 80 or over in 2028: how often members that age have left. Nothing here is about the member's own plans. */
+export function MayOpenLine({ seat }: { seat: SeatFacts }) {
+  const one = houseDemocratFor(seat.id), words = one && mayOpenWords(one);
+  return words ? <p className="outcome-line"><strong>May open:</strong> {words} <span className="screen-links"><Link prefetch={false} href="/may-open">Who leaves, and when they say so</Link></span></p> : null;
 }
 
 /** Whether the person who will hold the seat is on the list of DSA's members and endorsees. A seat that is not on it gets no line, because the list misses people. */

@@ -4,6 +4,7 @@ import { standingAmongPeers, standingWords } from "./congress-record";
 import { coversState, seatsInRegion, type RegionShare } from "./district-areas";
 import { DSA_LIST, dsaFor, dsaWords } from "./dsa-officeholders";
 import { filingEntryFor, type FilingEntry } from "./filing-calendar";
+import { houseDemocratFor, mayOpenWords } from "./house-departures";
 import { harrisShare } from "./issue-results";
 import { enoughVotes, votesForSeat, votePeersOf } from "./key-votes";
 import { costNorms } from "./legislative-costs";
@@ -53,6 +54,8 @@ export interface ShortlistSeat {
   readonly against: readonly Reason[];
   /** The one line that says why it is in its group. */
   readonly why: Reason;
+  /** Harris carried it and its member is 80 or over, so it may open before 2028. It moves no seat to another group. */
+  readonly mayOpen: Reason | null;
 }
 
 const number = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
@@ -145,7 +148,8 @@ const underFloor = (): Readonly<{ tried: number; won: number }> => { const list 
 function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat {
   const dsa = dsaFor(seat.id), winner = nextHolder(seat), next: Next = winner.name === null && dsa && !dsa.oneOf ? { ...winner, name: dsa.name } : winner, lean = leanOf(seat), name = next.name ?? "the new member", race = specialFor(seat.id, now), shut = race !== null && filingShut(race, now), ahead = seatAhead(seat, now), primary = primaryOf(seat, next), statewide = coversState(seat), openings: Reason[] = [], helps: Reason[] = [], against: Reason[] = [];
   const leanReason: Reason = lean ? { text: `${lean.text}.`, href: seatPage(seat), page: "Seat page" } : { text: seat.presidentReason ?? "How the district votes is not in the record kept here.", href: seatPage(seat), page: "Seat page" };
-  const base = { seat, area, next }, done = (group: ShortlistGroup, why: Reason): ShortlistSeat => ({ ...base, group, openings, helps, against, why });
+  const back = lean && lean.lead > 0 ? houseDemocratFor(seat.id) : undefined, may = back && mayOpenWords(back), mayOpen: Reason | null = may ? { text: may, href: "/may-open", page: "Seats that may open" } : null;
+  const base = { seat, area, next, mayOpen }, done = (group: ShortlistGroup, why: Reason): ShortlistSeat => ({ ...base, group, openings, helps, against, why });
 
   if (ahead && ahead.kind !== "limit" && !shut) openings.push({ text: ahead.kind === "open" ? `${next.appointed ? `Nobody elected to it defends it in ${seat.nextElection}` : `Nobody defends it in ${seat.nextElection}`}. ${ahead.text}` : ahead.text.replace(/^voters/, "Voters"), href: ahead.page, page: ahead.kind === "open" ? "Open seats" : "Special elections" });
   const empty = openings.length > 0;
@@ -158,6 +162,7 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
 
   if (next.party === "Other") return done("unknown", { text: `${next.name ?? "Its holder"} belongs to neither major party, and these rules cannot say which side that puts them on.`, href: seatPage(seat), page: "Seat page" });
   helps.push(...issueAhead(seat));
+  if (mayOpen) helps.push(mayOpen);
   const lastClose = seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
   let ally: Reason | null = !empty && dsa ? { text: dsaWords(dsa, next.isNew), href: DSA_LIST.url, page: "Wikipedia’s list" } : null;
   if (!ally && (next.party !== "Democratic" || (lean !== null && lean.lead < 0))) {

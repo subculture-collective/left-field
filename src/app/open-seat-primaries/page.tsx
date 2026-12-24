@@ -100,7 +100,7 @@ export default async function OpenSeatPrimaries({ searchParams }: { searchParams
 
         <section className="record-section" aria-labelledby="use">
           <h2 id="use">Use it for a seat</h2>
-          <p><Link href="/open-seats?chamber=federal">Which seats in Congress open next</Link> grows as members announce. <PrivateLink href="/tools/campaign-math">Count the votes</PrivateLink> turns a seat’s own turnout into a budget, using what these winners paid for each vote. If a member is running, see <Link href="/challengers">what it takes to beat one</Link> instead.</p>
+          <p><Link href="/open-seats?chamber=federal">The list of open seats in Congress</Link> grows as members announce, and <Link href="/may-open">who usually leaves, and when they say so</Link>, shows where to look before they do. <PrivateLink href="/tools/campaign-math">Count the votes</PrivateLink> turns a seat’s own turnout into a budget, using what these winners paid for each vote. If a member is running, see <Link href="/challengers">what it takes to beat one</Link> instead.</p>
         </section>
 
         <section className="record-section" aria-labelledby="list">

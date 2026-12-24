@@ -191,6 +191,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/challengers">
             Primary challengers
           </Link>
+          <Link prefetch={false} href="/may-open">
+            Seats that may open
+          </Link>
           <Link prefetch={false} href="/open-seat-primaries">
             Open House primaries
           </Link>

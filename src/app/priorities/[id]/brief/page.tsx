@@ -23,6 +23,7 @@ import { DistrictUnions } from "@/components/union-elections";
 import { Instructions, Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
 import { sharedWords } from "@/lib/campaign-math";
 import { districtCode } from "@/lib/district-areas";
+import { houseDemocratFor, mayOpenWords } from "@/lib/house-departures";
 import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
@@ -84,7 +85,7 @@ function BallotTable({ ballot }: { ballot: Ballot }) {
 export default async function SeatBriefPage({ params }: Props) {
   const id = (await params).id, seat = seatFactsFor(id);
   if (!seat) notFound();
-  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), dsa = dsaFor(seat.id), findings = briefFindings(seat, races, ballots, planned.shared), endorsed = endorsedRaceFor(seat), close = closePrimaryFor(seat.id), paid = moneyForSeat(seat), voted = votesForSeat(seat), price = votePriceFor(seat), first = races[0]?.race === "primary" ? races[0].rows[0] : undefined;
+  const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), back = houseDemocratFor(seat.id), may = back && mayOpenWords(back), dsa = dsaFor(seat.id), findings = briefFindings(seat, races, ballots, planned.shared), endorsed = endorsedRaceFor(seat), close = closePrimaryFor(seat.id), paid = moneyForSeat(seat), voted = votesForSeat(seat), price = votePriceFor(seat), first = races[0]?.race === "primary" ? races[0].rows[0] : undefined;
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
   const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...(ballot.page ? [{ url: ballot.page, host: "Wikipedia" }] : []), ...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const leaves = takesOffice(seat), ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
@@ -111,7 +112,7 @@ export default async function SeatBriefPage({ params }: Props) {
               <ul>
                 {ahead && <li>{ahead.label}: {ahead.text}</li>}
                 {dsa && <li>{dsaWords(dsa, nextHolder(seat).isNew).replace("DSA", "the Democratic Socialists of America")}</li>}
-                {[...findings, ...(leaves ? [] : memberMoneyFindings(paid)), ...moneyFindings(seat, row?.bioguideId)].map((finding) => <li key={finding}>{finding}</li>)}
+                {[...findings, ...(leaves ? [] : memberMoneyFindings(paid)), ...moneyFindings(seat, row?.bioguideId), ...(may ? [may] : [])].map((finding) => <li key={finding}>{finding}</li>)}
                 {seat.score !== null && seat.rank !== null && <li>Left Field scores it {seat.score.toFixed(1)}, number {fmtCount(seat.rank)} of {fmtCount(scored)} seats. The score ranks where to look first. It is not a forecast.</li>}
               </ul>
             </div>
