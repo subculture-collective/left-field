@@ -34,7 +34,7 @@ Three seat-fact packages live in `data/metadata/`, not in that folder. Each comm
 | Pages | Package | How to rebuild it | When |
 |---|---|---|---|
 | Seat pages, `/find` | `district-profiles-v1.json` | `npm run acquire:district-profiles` downloads the Census tables into a cache outside the repository and keeps only the rows the profiles read. Then `npm run generate:district-profiles` | When the Census publishes a new 5-year release |
-| Seat pages, `/find`, `/issues` | `state-district-presidential-2024-v1.json`, `house-district-presidential-2026-lines-v1.json`, `district-question-votes-v1.json` | `npm run generate:district-votes`. It takes about eight minutes; `-- --state XX` builds one state | When a state's precinct returns or district lines change |
+| Seat pages, `/find`, `/issues` | `state-district-presidential-2024-v1.json`, `house-district-presidential-2026-lines-v1.json`, `district-question-votes-v1.json` | `npm run generate:district-votes`. It takes about eleven minutes; `-- --state XX` tries one state and writes nothing. `npx tsx scripts/rapid/retain-precinct-extracts.ts` keeps the parts of other precinct files it reads (`src/rapid-acquisition/precinct-extracts.ts` lists them), and `scripts/build-district-line-changes.py` measures how many people a new map moved | When a state's precinct returns or district lines change |
 | `/congress`, seat pages, briefs | `member-records-v1.json` | `npm run generate:member-records` reads the roster the weekly refresh points at. `npm run acquire:member-records` fetches the bill and vote files; run it first after adding a bill to the list in `src/rapid-acquisition/member-records.ts` | After the January rosters are in, and after any change to that list |
 
 ## January 2027

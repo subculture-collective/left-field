@@ -113,10 +113,10 @@ export const CHAMBER_NAMES: Readonly<Record<PriorityChamber, string>> = { house:
 const WITHHELD: Readonly<Record<WithheldReason, string>> = {
   no_district_in_precinct_files: "The precinct returns do not name this district, so the presidential vote cannot be placed in it.",
   county_file_unreliable: "The precinct file for one of the district's counties repeats or drops votes, so no figure is given.",
+  votes_missing_from_precinct_files: "The precinct returns for this district are incomplete: its votes do not add up to what its counties cast.",
   too_many_split_precincts: "Too many of the district's precincts are shared with a neighboring district to place their votes.",
   too_many_unplaced_precincts: "Too many of the district's precincts could not be matched to it.",
   lines_changed_after_2024: "The district was redrawn after the 2024 election.",
-  elected_at_large: "The seat is elected by the whole District of Columbia, not by a ward.",
 };
 const NO_GENERAL = "Left Field has no general election result for this seat.";
 const ONE_BALLOT = "Every party shared one ballot in October. A majority on it won the seat, so there was no November runoff.";

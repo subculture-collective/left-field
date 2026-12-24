@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Shell } from "@/components/presentational";
 import { correctionReleaseIdSchema, correctionSeatCycleIdSchema } from "@/domain/corrections";
 import { correctionsOpen } from "@/features/correction-availability";
+import { CorrectedFigures } from "@/components/corrected-figures";
 import { ReportByEmail } from "@/components/report-error";
 
 type Props = { searchParams: Promise<{ release?: string | string[]; seat?: string | string[] }> };
@@ -20,6 +21,7 @@ function DisabledCorrections({ seat }: { seat?: string }) {
     <p className="lede">Write to <ReportByEmail seat={seat} />.</p>
     <p>Name the seat or the page, say what is wrong and, if you can, where you saw the right figure. A link to an official source gets it fixed fastest.</p>
     <p>There is no form here, and the site keeps nothing you write. Your email goes to the publisher&apos;s mailbox.</p>
+    <CorrectedFigures />
   </main></Shell>;
 }
 
@@ -36,5 +38,6 @@ export default async function CorrectionsPage({ searchParams }: Props) {
     <h1>Submit a correction</h1>
     <p className="lede">Point us to a specific published record and explain what needs review.</p>
     <CorrectionForm releaseId={correctionReleaseIdSchema.safeParse(release).data} seatCycleId={correctionSeatCycleIdSchema.safeParse(seat).data} />
+    <CorrectedFigures />
   </main></Shell>;
 }

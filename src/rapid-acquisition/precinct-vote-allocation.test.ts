@@ -79,8 +79,8 @@ describe("placePrecincts", () => {
     expect(placements).toHaveLength(2);
     expect(placements[0]).toMatchObject({ district: "1", split: false, everyone: 1, parties: sides(1, 1, 1) });
     const tallies = tallyPresident(place([whole1, whole2]));
-    expect(tallies.get("1")).toMatchObject({ votes: sides(350, 250, 10), splitVotes: 0 });
-    expect(tallies.get("2")).toMatchObject({ votes: sides(100, 400, 5), splitVotes: 0 });
+    expect(tallies.get("1")).toMatchObject({ votes: sides(350, 250, 10), mixedVotes: 0 });
+    expect(tallies.get("2")).toMatchObject({ votes: sides(100, 400, 5), mixedVotes: 0 });
   });
 
   describe("a precinct split between two districts", () => {
@@ -119,11 +119,17 @@ describe("placePrecincts", () => {
       expect(tallyTotal(tallies.get("1")!) + tallyTotal(tallies.get("2")!)).toBeCloseTo(610 + 440 + 505, 8);
     });
 
-    it("keeps how many votes came from a split precinct", () => {
-      const tallies = tallyPresident(placed);
-      expect(tallies.get("1")!.splitVotes).toBeCloseTo(200 * (100 / 150) + 220 * (60 / 200) + 20 * (160 / 350), 8);
-      expect(tallies.get("1")!.splitVotes).toBeGreaterThan(0);
-      expect(tallies.get("1")!.splitVotes).toBeLessThan(tallyTotal(tallies.get("1")!));
+    it("counts each shared vote by how much of that precinct is the neighbor's", () => {
+      const tallies = tallyPresident(placed), one = 200 * (100 / 150) + 220 * (60 / 200) + 20 * (160 / 350), two = 440 - one;
+      expect(tallies.get("1")!.mixedVotes).toBeCloseTo(one * (two / 440), 8);
+      expect(tallies.get("2")!.mixedVotes).toBeCloseTo(two * (one / 440), 8);
+    });
+
+    it("barely counts a precinct where one district has nearly everyone", () => {
+      const nearly = unit("P6", sides(480, 480, 40), { "1": sides(384, 384), "2": sides(16, 16) });
+      const tallies = tallyPresident(place([whole1, nearly, whole2]));
+      expect(tallies.get("1")!.mixedVotes).toBeCloseTo(960 * 0.04, 8);
+      expect(tallies.get("2")!.mixedVotes).toBeCloseTo(40 * 0.96, 8);
     });
   });
 

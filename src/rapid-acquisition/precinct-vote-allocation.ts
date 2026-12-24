@@ -8,9 +8,9 @@ import { districtKey } from "./state-legislative-roster";
  * presidential vote. A precinct split between districts gives each a share:
  * Harris's votes follow the Democratic legislative votes, Trump's the
  * Republican ones, and the rest (or either, when that party did not run in
- * every part) follow all legislative votes. How much of a district's vote came
- * from split precincts is kept, because that share is what decides how far the
- * answer can be trusted.
+ * every part) follow all legislative votes. How far a district's voters are
+ * mixed with others' in its precincts is kept, because that is what decides
+ * how far the answer can be trusted.
  */
 export type PrecinctOffice = "president" | "us_house" | "lower" | "upper";
 export interface QuestionVotes { yes: number; no: number }
@@ -148,12 +148,13 @@ const median = (values: number[]): number => values.sort((left, right) => left -
  */
 const PARTIAL_BALLOT = 0.65;
 
+export type Turnout = "president" | "us_house";
 export interface AllocationOptions {
   readonly office: PrecinctOffice;
   /** Where a precinct's legislative votes are read: the same unit, or another year's. */
   readonly districtsFor: (unit: PrecinctUnit) => PrecinctUnit | undefined;
-  /** The race that shows how many people voted in that unit. */
-  readonly turnout: "president" | "us_house";
+  /** The race that shows how many people voted in that unit, or how to tell when units come from two elections. */
+  readonly turnout: Turnout | ((source: PrecinctUnit) => Turnout);
   /** New Hampshire: every voter votes in the town's own district and in its floterial one. */
   readonly overlapping?: boolean;
 }
@@ -164,8 +165,8 @@ export interface PlacedPrecincts { readonly placements: readonly Placement[]; re
 
 export function placePrecincts(units: Iterable<PrecinctUnit>, options: AllocationOptions): PlacedPrecincts {
   const list = [...units].map((unit) => {
-    const source = options.districtsFor(unit), turnout = empty();
-    if (options.turnout === "president") { if (source) add(turnout, source.president); } else for (const votes of source?.offices.get("us_house")?.values() ?? []) add(turnout, votes);
+    const source = options.districtsFor(unit), turnout = empty(), shownBy = typeof options.turnout === "string" ? options.turnout : source ? options.turnout(source) : "president";
+    if (shownBy === "president") { if (source) add(turnout, source.president); } else for (const votes of source?.offices.get("us_house")?.values() ?? []) add(turnout, votes);
     return { unit, found: source !== undefined, districts: source?.offices.get(options.office), turnout };
   });
   // Democrats skip a race with no Democrat in it, so a district's usual rate counts only the parties that ran there.
@@ -209,8 +210,13 @@ export interface PrecinctPart<Choice extends string> { readonly unit: PrecinctUn
 export interface DistrictTally<Choice extends string> {
   readonly district: string;
   readonly votes: Record<Choice, number>;
-  /** Votes that came from precincts shared with another district. */
-  splitVotes: number;
+  /**
+   * How much of the district's vote could be its neighbors'. From a precinct
+   * it shares, each of its votes counts by the share of that precinct's votes
+   * that are not the district's: 4% where it has 96 of every 100 voters, half
+   * where it has half.
+   */
+  mixedVotes: number;
   /** Votes that probably belong here but whose precinct could not be placed. */
   unplacedVotes: number;
   /** Assigned votes by county, for the county quality gate. */
@@ -228,11 +234,11 @@ function tallyVotes<Choice extends string>(placed: PlacedPrecincts, votesOf: (un
     if (!votes || sumOf(votes) === 0) continue;
     const choices = Object.keys(votes) as Choice[];
     let entry = tallies.get(placement.district), given = 0;
-    if (!entry) tallies.set(placement.district, (entry = { district: placement.district, votes: Object.fromEntries(choices.map((choice) => [choice, 0])) as Record<Choice, number>, splitVotes: 0, unplacedVotes: 0, counties: new Map(), precincts: [] }));
+    if (!entry) tallies.set(placement.district, (entry = { district: placement.district, votes: Object.fromEntries(choices.map((choice) => [choice, 0])) as Record<Choice, number>, mixedVotes: 0, unplacedVotes: 0, counties: new Map(), precincts: [] }));
     const parts = {} as Record<Choice, number>;
     for (const choice of choices) { const part = votes[choice] * shareOf(placement, choice); entry.votes[choice] += part; given += part; parts[choice] = part; }
     entry.precincts.push({ unit: placement.unit, votes: parts });
-    if (placement.split) entry.splitVotes += given;
+    if (placement.split) entry.mixedVotes += given * (1 - given / sumOf(votes));
     entry.counties.set(county, (entry.counties.get(county) ?? 0) + given);
   }
   for (const unit of placed.unplaced) { const votes = votesOf(unit); if (votes) unplaced.set(unit.county, (unplaced.get(unit.county) ?? 0) + sumOf(votes)); }

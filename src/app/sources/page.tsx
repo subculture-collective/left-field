@@ -611,8 +611,9 @@ export default async function Sources() {
               <h2>Facts beside the score</h2>
             </div>
             <p>
-              Seat pages, the finder and the planning tools use these. None of
-              them changes a score.{" "}
+              Seat pages, the finder and the planning tools use these. Only one
+              of them can change a score: the vote for president, in a
+              legislative seat where one of the two parties had no candidate.{" "}
               <Link prefetch={false} href="/methodology#district-votes">How votes are placed in districts</Link>
             </p>
           </div>
@@ -620,13 +621,13 @@ export default async function Sources() {
             <SourceInput
               title="President by legislative district"
               coverage={`${(districtVotes.districts - districtVotes.withheld).toLocaleString("en-US")} / ${districtVotes.districts.toLocaleString("en-US")}`}
-              source="Official district counts from ten states; elsewhere precinct returns from the MIT Election Data and Science Lab"
+              source="Official district counts from ten states and the District of Columbia; elsewhere precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections"
               use="The 2024 vote for president in each state-legislative district. A district without a figure shows the reason."
             />
             <SourceInput
               title="Votes by precinct"
               coverage="2024"
-              source="Precinct returns from the MIT Election Data and Science Lab; precinct names from the Minnesota Secretary of State and, for Pennsylvania, OpenElections"
+              source="Precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections; precinct names from the Minnesota Secretary of State and, for Pennsylvania, OpenElections"
               use="Which precincts each district’s votes came from, and how its own candidates did there. A district without a list shows the reason."
             />
             <SourceInput
