@@ -25,14 +25,22 @@ Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. 
 | `/endorsements`, seat pages | `house-endorsements.json`; `endorsers.json` is the list of whom we follow | `scripts/build-endorsements.py fetch DIR`, then `build DIR`, with the same `DIR` as the row above. `names DIR` prints frequent endorsers the list lacks | After the 2028 primaries. Rebuild after any edit to `endorsers.json` |
 | `/ballot-access` | `ballot-access.json` | `scripts/check-ballot-access.py DIR` lists quoted rules that are no longer on their page; correct those by hand | September 2027, when states publish their 2028 guides, and again in December 2027 |
 | `/cities` | `city-elections-2027.json` | Edit by hand | Through 2027 as clerks publish dates; a 2028 file is needed by October 2027 |
-| `/calendar` | `filing-deadlines.ts` | Edit by hand | Each time a state publishes its 2028 calendar |
+| `/calendar` | `filing-deadlines.ts`, `primary-calendar-2028.ts` | Edit by hand. Then `npm run rapid:filing-deadlines` and `npm run rapid:primary-calendar` keep the pages each date rests on and pin them; add `-- --check` to verify only | Each time a state publishes its 2028 calendar |
+
+Three seat-fact packages live in `data/metadata/`, not in that folder. Each command pins its output in the source lock. Add `-- --check` to a `generate:` command to verify without writing.
+
+| Pages | Package | How to rebuild it | When |
+|---|---|---|---|
+| Seat pages, `/find` | `district-profiles-v1.json` | `npm run acquire:district-profiles` downloads the Census tables into a cache outside the repository and keeps only the rows the profiles read. Then `npm run generate:district-profiles` | When the Census publishes a new 5-year release |
+| Seat pages, `/find`, `/issues` | `state-district-presidential-2024-v1.json`, `house-district-presidential-2026-lines-v1.json`, `district-question-votes-v1.json` | `npm run generate:district-votes`. It takes about eight minutes; `-- --state XX` builds one state | When a state's precinct returns or district lines change |
+| `/congress`, seat pages, briefs | `member-records-v1.json` | `npm run generate:member-records` reads the roster the weekly refresh points at. `npm run acquire:member-records` fetches the bill and vote files; run it first after adding a bill to the list in `src/rapid-acquisition/member-records.ts` | After the January rosters are in, and after any change to that list |
 
 ## January 2027
 
 About 170 seats in Congress and governorships change hands. In this order:
 
 1. Wait for the weekly refresh whose roster holds the new members (January 4 may still hold the old House; see the [post-election runbook](post-election-runbook.md)). Activate House v0.12.
-2. Run `build-member-money.py` and `build-open-seats.py`. New members have no votes yet, so leave `key-votes.json` alone. Their pages say so.
+2. Run `build-member-money.py`, `build-open-seats.py` and `npm run generate:member-records`. New members have no votes yet, so leave `key-votes.json` alone. Their pages say so.
 3. Open one seat that changed hands, such as `/priorities/seat_house_pa_10_current`. It should name the new holder and no longer say "takes office". `/find?general=new` still lists the same seats, now with their new holders.
 4. Run `npm run data:licenses` if a pin changed, then `npm run typecheck`, `npm run lint` and `npm run test:fast`. Some tests name members who have left; correct those by hand.
 
