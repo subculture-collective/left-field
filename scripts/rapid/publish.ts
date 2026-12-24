@@ -6,8 +6,8 @@
  *
  * Steps, in order: re-derive every registered derived artifact whose parents
  * changed (all of them, in registry order, to keep the chain closed); write and
- * pin the release descriptor; write a review note skeleton with the digests;
- * run the source-lock verifier. Nothing here edits source code, and the House
+ * pin the release descriptor; list the holders no ballot names; write a review
+ * note skeleton with the digests; run the source-lock verifier. Nothing here edits source code, and the House
  * layer is only re-derived, never re-modelled.
  */
 import { execFileSync } from "node:child_process";
@@ -15,6 +15,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 import { derivedArtifactEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { buildHolderNameReview, formatHolderNameNote, HOLDER_NAME_REVIEW_PATH, holderNameReviewJson } from "@/rapid-acquisition/holder-name-review";
 import { FEDERAL_CASH_HOLD, readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { sha } from "@/rapid-acquisition/shared";
 import { GOVERNOR_SCORE_V01 } from "@/rapid-acquisition/governor-score-v01";
@@ -71,6 +72,8 @@ function main(): void {
   const bytes = Buffer.from(serializePriorityIndexRelease(release));
   writeFileSync(PRIORITY_INDEX_RELEASE.path, bytes);
   writeSourceLock(upsertSourceLockEntry(readSourceLock(root), derivedArtifactEntry({ id: PRIORITY_INDEX_RELEASE.id, url: "urn:dsa-seats:priority-index-release:v1", retainedPath: PRIORITY_INDEX_RELEASE.path, bytes, kind: "editorial_ledger", parentIds: [] })));
+  const holders = buildHolderNameReview(root);
+  writeFileSync(HOLDER_NAME_REVIEW_PATH, holderNameReviewJson(holders));
   const note = `docs/reviews/priority-index-release-${version}-${date}.md`;
   writeFileSync(note, [
     `# Priority Index ${version} — ${date}`,
@@ -89,6 +92,8 @@ function main(): void {
     "",
     ((ledger) => `${ledger.summary.upIn2026.toLocaleString("en-US")} seats up in 2026 as of ${ledger.observedAt}: ${ledger.summary.byOutcome.unknown.toLocaleString("en-US")} without retained evidence, ${ledger.summary.byOutcome.incumbent_lost_primary} lost a primary, ${ledger.summary.byOutcome.incumbent_ran_for_other_office} ran for another office, ${ledger.summary.byOutcome.incumbent_lost_general} lost the general, ${ledger.summary.byOutcome.incumbent_won} won, ${ledger.summary.byOutcome.open_seat_held + ledger.summary.byOutcome.open_seat_flipped} open seats settled.`)(readSeatOutcomeLedger(root)),
     "",
+    ...formatHolderNameNote(holders),
+    "",
     "## Reproduction",
     "",
     "```sh",
@@ -100,6 +105,8 @@ function main(): void {
     "",
   ].join("\n"));
   execFileSync("node", ["scripts/verify-source-lock.mjs"], { stdio: "inherit" });
+  const toReview = holders.filter((row) => row.review).length;
+  if (toReview > 0) out(`${toReview} holder name${toReview === 1 ? "" : "s"} to look up; the review note lists ${toReview === 1 ? "it" : "them"}`);
   out(`published ${version} (${date}); review note ${note}`);
 }
 

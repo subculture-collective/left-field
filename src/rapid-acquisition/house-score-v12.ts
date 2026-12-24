@@ -2,7 +2,7 @@ import { blueBaselineScore, scoreSeat, SEAT_ROUTE_WEIGHTS, type SeatScoreDriver 
 
 import { readFecCandidateSummary } from "./fec-candidate-summary";
 import { ALL_PARTY_DEMOCRATS_SOURCE_IDS, readHouseAllPartyDemocrats2026 } from "./house-all-party-democrats-2026";
-import { congressHolderName, type HolderName } from "./holder-name-match";
+import { congressHolderName, knownNamesOf, type HolderName } from "./holder-name-match";
 import { HOUSE_DISTRICT_PRESIDENTIAL_2026_LINES, readHouseDistrictPresidential2026Lines } from "./house-district-presidential-2026-lines";
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
 import { congressLegislatorsIdFor, readRefreshInputs, REFRESH_INPUTS } from "./refresh-inputs";
@@ -199,7 +199,7 @@ export function buildHouseScoreV12Projection(root = process.cwd(), lock: SourceL
     const fec = (person.id?.fec ?? []).filter((id) => id.startsWith("H")).map((id) => finance.get(id)).filter((row) => row !== undefined).sort((left, right) => (right.coverageEndDate ?? "").localeCompare(left.coverageEndDate ?? ""))[0] ?? null;
 
     const democratic = caucus === "Democratic", margin = district.democraticMarginPercentagePoints;
-    const primary = !democratic ? null : primaryEvidence(primaries.get(districtLabel) ?? [], congressHolderName(person.name), democratsOf);
+    const primary = !democratic ? null : primaryEvidence(primaries.get(districtLabel) ?? [], { ...congressHolderName(person.name), ...knownNamesOf(bioguideId) }, democratsOf);
     const primaryFeasibility = primary?.primaryFeasibility ?? null;
     const member = democratic ? evidence.get(bioguideId) ?? null : null, aipacSupport = member?.aipacSupport ?? null;
     const blue = blueBaselineScore(margin), deepBlue = primaryFeasibility === null ? blue : one(0.7 * blue + 0.3 * primaryFeasibility);

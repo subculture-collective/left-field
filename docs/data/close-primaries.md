@@ -11,11 +11,11 @@ Written 2026-12-23 for issues #108 and #126. Page: `/close-primaries`. This is r
 - the holder won it with less than 60% of the votes for named candidates in the first round;
 - the last general election was won by 20 points or more, or had no Republican.
 
-On December 23, 2026 that gave 80 seats in 25 states. Issue #108 counted 49 on December 21. The difference is the holder-name fixes of #102 and new rosters, which added people first elected in November 2026.
+On December 24, 2026 that gives 82 seats in 25 states. Two of them, ME Senate 30 and NM House 41, came with v1.33, which matched their holders to the ballot (#123). Issue #108 counted 49 on December 21. The difference is the holder-name fixes of #102 and new rosters, which added people first elected in November 2026.
 
 ## What was read by hand
 
-`src/rapid-acquisition/close-primaries-checked.json` holds one entry for each seat, read on December 23, 2026 from news reports, legislatures' member pages, Wikipedia and Ballotpedia (for dates in office only) and the endorsing groups' own pages.
+`src/rapid-acquisition/close-primaries-checked.json` holds one entry for each seat, read on December 23 and 24, 2026 from news reports, legislatures' member pages, Wikipedia and Ballotpedia (for dates in office only) and the endorsing groups' own pages.
 
 | Field | What it says |
 |---|---|

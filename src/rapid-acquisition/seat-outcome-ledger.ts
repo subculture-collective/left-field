@@ -8,7 +8,7 @@ import { CONGRESS_LEGISLATORS_BASELINE_ID, readRefreshInputs } from "./refresh-i
 import {
   buildPrimaryEvidenceIndex, congressRosterIdsSince2026, CERTIFIED_COUNT_STATUSES, HOUSE_INCUMBENT_CANDIDACY_ID, HOUSE_PRIMARY_2026_ARTIFACT_IDS, houseLabelEntries, primaryEvidenceForSeat, readHouseCandidacyEvidence, readHousePrimaryEvidence2026,
   readReviewedHousePrimaryEvidence2026, readStateLegislativePrimaryEvidence2026, readSuccessors, REVIEWED_HOUSE_PRIMARY_2026_IDS, STATE_LEGISLATIVE_PRIMARY_CONTEXT_ID, stateDistrictEntries, stateLegislativePrimaryCatalogIds2026,
-  GENERAL_ELECTION_DATE_2026, seatPrimaryKey, stateLegislativeGeneralEntries, statePrimaryEntries, type Legislator, type PrimaryEvidenceIndex, type SuccessorRosters,
+  GENERAL_ELECTION_DATE_2026, seatPrimaryKey, stateLegislativeGeneralEntries, statePrimaryEntries, type Legislator, type PrimaryEvidence, type PrimaryEvidenceIndex, type SuccessorRosters,
 } from "./seat-outcome-evidence";
 import { OUTCOMES, RESOLUTION_ORDER, resolveOutcome, type Outcome, type Resolution } from "./seat-outcome-resolver";
 import { byteCompare, hash } from "./shared";
@@ -113,11 +113,17 @@ export function holderNames(root: string, lock: SourceLock, snapshot: PreElectio
   return new Map(snapshot.rows.map((row) => [row.seatId, { ...((row.chamber === "house" || row.chamber === "senate" ? congress.get(row.holderId) : legislators.get(row.holderId)) ?? splitName(row.holderName)), ...knownNamesOf(row.holderId) }]));
 }
 
-/** `rosters` stands in for the pinned rosters in tests, such as the seated Congress before it exists. */
-export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = readSourceLock(root), rosters: SuccessorRosters = {}): SeatOutcomeLedger {
-  const snapshot = readPreElectionSnapshot2026(root, lock);
-  const observedAt = readRefreshInputs(root, lock).snapshotDate;
-  const candidacy = readHouseCandidacyEvidence(root, lock);
+export interface HolderBallots {
+  readonly row: PreElectionSeatRow;
+  readonly holder: HolderName;
+  readonly upIn2026: boolean;
+  /** The contests that speak to the holder; empty for a seat that was not on the 2026 ballot. */
+  readonly primaries: readonly PrimaryEvidence[];
+  readonly generals: readonly PrimaryEvidence[];
+}
+
+/** Every frozen holder with the 2026 ballots that speak to them. */
+export function ballotEvidence2026(root = process.cwd(), lock: SourceLock = readSourceLock(root), snapshot: PreElectionSnapshot2026 = readPreElectionSnapshot2026(root, lock)): readonly HolderBallots[] {
   // The statewide primary layer speaks for every office it covers in a state; the earlier per-office files fill
   // in only where it has no contest for that office yet.
   const statePrimaries = readStatePrimaryResults2026(root, lock);
@@ -131,7 +137,6 @@ export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = 
   // index and seat lookup serve: a general is an all-party contest, so every holder's party counts it.
   const generalResults = readStateLegislativeGeneralResults(root, lock);
   const generals = buildPrimaryEvidenceIndex(stateLegislativeGeneralEntries(generalResults));
-  const successors = readSuccessors(root, lock, snapshot, rosters);
   const names = holderNames(root, lock, snapshot);
   // The frozen next-election year is null where v1.17 retained no returns for the chamber (the Michigan House), and
   // wrong where its baseline predates an election since or a special set it. Retained 2026 evidence puts a state seat
@@ -165,14 +170,19 @@ export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = 
     if (namesHolder(primaries) || namesHolder(generals)) return true;
     return (generalSeats.get(key) ?? 0) >= seats || (primarySeats.get(key) ?? 0) >= seats;
   };
-  const rows = snapshot.rows.map((frozen): SeatOutcomeRow => {
-    const holder = names.get(frozen.seatId) ?? fail(`HOLDER_NAME_MISSING:${frozen.seatId}`);
-    const up = upIn2026(frozen);
-    const resolution = resolveOutcome({
-      row: frozen, holder, candidacy: frozen.chamber === "house" ? candidacy.get(frozen.seatId) ?? null : null, upIn2026: up,
-      primaries: up ? primaryEvidenceForSeat(primaries, frozen, holder) : [],
-      generals: up && frozen.chamber.startsWith("state_") ? primaryEvidenceForSeat(generals, frozen, holder) : [], successor: successors.get(frozen.seatId) ?? null,
-    });
+  return snapshot.rows.map((row): HolderBallots => {
+    const holder = names.get(row.seatId) ?? fail(`HOLDER_NAME_MISSING:${row.seatId}`), up = upIn2026(row);
+    return { row, holder, upIn2026: up, primaries: up ? primaryEvidenceForSeat(primaries, row, holder) : [], generals: up && row.chamber.startsWith("state_") ? primaryEvidenceForSeat(generals, row, holder) : [] };
+  });
+}
+
+/** `rosters` stands in for the pinned rosters in tests, such as the seated Congress before it exists. */
+export function buildSeatOutcomeLedger(root = process.cwd(), lock: SourceLock = readSourceLock(root), rosters: SuccessorRosters = {}): SeatOutcomeLedger {
+  const snapshot = readPreElectionSnapshot2026(root, lock);
+  const observedAt = readRefreshInputs(root, lock).snapshotDate;
+  const candidacy = readHouseCandidacyEvidence(root, lock), successors = readSuccessors(root, lock, snapshot, rosters);
+  const rows = ballotEvidence2026(root, lock, snapshot).map(({ row: frozen, ...ballots }): SeatOutcomeRow => {
+    const resolution = resolveOutcome({ row: frozen, ...ballots, candidacy: frozen.chamber === "house" ? candidacy.get(frozen.seatId) ?? null : null, successor: successors.get(frozen.seatId) ?? null });
     // The frozen row's own hash is not carried; the ledger row signs the joined record.
     const { rowSha256, ...seat } = frozen;
     void rowSha256;

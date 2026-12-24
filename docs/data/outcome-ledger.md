@@ -55,8 +55,26 @@ The rules run in this order and a later rule never overrides an earlier one: sta
 - An unofficial count. `countStatusOf` accepts only the certification statuses listed in `CERTIFIED_COUNT_STATUSES` (`src/rapid-acquisition/seat-outcome-evidence.ts`); anything else, including an absent status, is unofficial and leaves the contest `pending`.
 - A first round in a state with primary runoffs (`PRIMARY_RUNOFF_THRESHOLDS` in `seat-outcome-resolver.ts`: AL, AR, GA, MS, OK, SC, TX at 50%; NC 30%; SD 35%) while the leader is at or under the threshold and the holder is in the top two. A holder outside the top two is out whatever the runoff decides.
 - A tie for the last winning place. The tied candidates stay `pending` until the source marks a winner, a retained record says how the tie was settled, or a later round is retained. Two Republican primaries in Hawaii tied in 2026. Senate 20 was settled by lot, and the adapter marks the name in the election office's notice. In House 43 the state supreme court set the drawing aside and the primary was completed on the November ballot, which the adapter reads as a second round.
-- A holder matched to no candidate, or to more than one. The match (`src/rapid-acquisition/holder-name-match.ts`) needs every family-name token, or the same letters across whole words ("DeStefano" and "De Stefano"), and a given name that is absent, equal, an initial, a prefix either way ("Ed", "Edward"), a common nickname ("Bill", "William") or the Congress roster's recorded nickname. Where that roster keeps only an initial for the first name ("J. Luis Correa"), the middle name counts too. One word of a compound family name matches only on a full first-name match. A `LAST, First` ballot name is reordered (not at a comma before "Jr."); `(I)` and `*` markers are stripped. A candidate who shares only the family name leaves the holder unknown, never absent. Names no rule connects are recorded one holder at a time with a source: `KNOWN_GIVEN_NAMES` for a first name ("Bud" Cook is Donald), `KNOWN_BALLOT_NAMES` for a whole ballot name (the roster's Caroline Dunmoyer, Texas House 87, is on the 2024 and 2026 ballots as Caroline Fairly), and `KNOWN_NAMESAKES` for someone else with the holder's name.
+- A holder matched to no candidate, or to more than one. The match (`src/rapid-acquisition/holder-name-match.ts`) needs every family-name token, or the same letters across whole words ("DeStefano" and "De Stefano"), and a given name that is absent, equal, an initial, a prefix either way ("Ed", "Edward"), a common nickname ("Bill", "William") or the Congress roster's recorded nickname. Where that roster keeps only an initial for the first name ("J. Luis Correa"), the middle name counts too. One word of a compound family name matches only on a full first-name match. A `LAST, First` ballot name is reordered (not at a comma before "Jr."); `(I)` and `*` markers are stripped. A candidate who shares only the family name leaves the holder unknown, never absent. Names no rule connects are recorded one holder at a time with a source, in `src/rapid-acquisition/holder-names-reviewed.json` ([below](#holders-on-no-ballot)).
 - Vote totals alone. Winners come from a source mark, a certified count, or the roster; the artifact's methodology records `winnerInference: false`.
+
+## Holders on no ballot
+
+When a ballot does not name a seat's holder, the index reads the seat as open or leaves it unscored. That is right for somebody who left, and wrong for a holder the ballot prints under another name. Every publish writes all such holders to `docs/reviews/holders-on-no-ballot-v1.json`, with the two closest names on that ballot: the frozen holders on 2026 ballots, and today's legislators on the ballot their seat is scored from (`src/rapid-acquisition/holder-name-review.ts`).
+
+A row carries `review` when a name on the ballot may be the holder:
+
+- it has the same family name;
+- its family name is a letter or two apart, and the first name fits;
+- it is the winner's, in the holder's party, with the holder's first name. A married name looks like this.
+
+The review note lists these, and the unit suite fails while one is open. To settle one:
+
+1. Find a page that says who the ballot name is.
+2. Add it to `src/rapid-acquisition/holder-names-reviewed.json` under the holder's person id, with the page and one sentence. `givenNames` is for another first name of the same person ("Bud" Cook is Donald). `ballotNames` is for a whole name with another family name (the roster's Caroline Dunmoyer, Texas House 87, is on the 2024 and 2026 ballots as Caroline Fairly). `namesakes` is for somebody else, such as a relative who ran for the seat.
+3. Run `npm run rapid:publish -- --version` with the release's own version again, because a settled name can change an outcome or a score.
+
+A nickname many people share belongs in `NICKNAMES` in `holder-name-match.ts` instead.
 
 ## Primary evidence
 

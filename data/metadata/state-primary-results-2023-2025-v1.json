@@ -9,7 +9,7 @@
   "parents": [
     {
       "id": "state-legislative-general-results-v1",
-      "packageSha256": "9d900fe7ee3cc04cdb2e52dc03176cd6b8160ed739ffb767255410b32dd3d252"
+      "packageSha256": "5713c1b382dda33cc1050c5fdefbd12e8f4a200e966cfeb30271aa2271c5d04e"
     }
   ],
   "sourceIds": [
@@ -10032,5 +10032,5 @@
     "nominatedWithoutPrimary": 219,
     "noCandidate": 26
   },
-  "packageSha256": "d1300dff8b19ac5457c5dc9e66ab9b987e738a0003b6cf7cc02aabf7db85b59b"
+  "packageSha256": "46de29cc0d250a81fd7829b7e6a2af7814b94811a1a4f410cd86bd7d46574d69"
 }

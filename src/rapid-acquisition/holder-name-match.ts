@@ -1,3 +1,5 @@
+import reviewed from "./holder-names-reviewed.json";
+
 /**
  * Match a roster holder to a ballot name without inferring identity.
  *
@@ -43,78 +45,37 @@ export const normalizeName = (value: string): string => value.toLowerCase().norm
  * Prefix nicknames ("Dan", "Kim", "Greg") need no entry; the prefix rule already accepts them.
  */
 const NICKNAMES: readonly (readonly string[])[] = [
-  ["william", "bill", "billy", "will", "willie"], ["robert", "bob", "bobby", "rob", "robbie", "bert"], ["richard", "dick", "rick", "ricky", "rich", "richie"],
-  ["michael", "mike", "mickey"], ["thomas", "tom", "tommy"], ["james", "jim", "jimmy", "jamie"], ["joseph", "joe", "joey"], ["john", "jack", "johnny"],
-  ["charles", "chuck", "charlie", "chip"], ["david", "dave", "davey"], ["daniel", "danny"], ["edward", "ed", "eddie", "ted", "ned"], ["theodore", "ted", "teddy"],
-  ["anthony", "tony"], ["antonio", "tony"], ["andrew", "andy", "drew", "dru"], ["andres", "andy"], ["arnold", "arnie"], ["arthur", "art", "artie"], ["gerard", "gerry"], ["stephen", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["laurence", "larry"], ["gerald", "jerry", "gerry"],
+  ["william", "bill", "billy", "will", "willie"], ["robert", "bob", "bobby", "rob", "robb", "robbie", "bert"], ["richard", "dick", "rick", "ricky", "rich", "richie"],
+  ["michael", "mike", "mickey"], ["thomas", "tom", "tommy"], ["ernest", "ernie"], ["bernard", "bernie"], ["vincent", "vinnie", "vince"], ["gregory", "greg", "gregg"], ["jeffrey", "jeffery", "jeff"], ["james", "jim", "jimmy", "jamie"], ["joseph", "joe", "joey"], ["john", "jack", "johnny"],
+  ["charles", "chuck", "charlie", "chip"], ["david", "dave", "davey"], ["daniel", "danny"], ["edward", "ed", "eddie", "ted", "teddy", "ned"], ["edwin", "ed", "eddie"], ["theodore", "ted", "teddy"],
+  ["anthony", "tony"], ["antonio", "tony"], ["andrew", "andy", "drew", "dru"], ["andres", "andy"], ["arnold", "arnie"], ["arthur", "art", "artie"], ["gerard", "gerry"], ["stephen", "stephan", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["laurence", "larry"], ["gerald", "jerry", "gerry"],
   ["terrence", "terry"], ["terence", "terry"], ["ronald", "ronnie"], ["donald", "donnie"], ["nicholas", "nicolas", "nick", "nicky"], ["patrick", "pat"], ["peter", "pete"],
   ["alexander", "alex", "al"], ["albert", "al", "bert"], ["alfred", "al", "fred"], ["henry", "hank", "harry"], ["harold", "hal", "harry"], ["frederick", "fred", "freddie"],
   ["francis", "frank"], ["franklin", "frank"], ["jonathan", "jon"], ["nathaniel", "nate", "nat"], ["nathan", "nate"], ["gabriel", "gabe"], ["jacob", "jake"],
-  ["randall", "randy"], ["randolph", "randy"], ["leonard", "len", "lenny"], ["luis", "lou"], ["manuel", "manny"], ["eugene", "gene"], ["zachary", "zach"], ["phillip", "phil"],
+  ["randall", "randy"], ["randolph", "randy"], ["leonard", "len", "lenny"], ["luis", "lou"], ["manuel", "manny"], ["eugene", "gene"], ["zachary", "zachery", "zach", "zack"], ["phillip", "phil"],
   ["benjamin", "ben", "benny"], ["samuel", "sam", "sammy"], ["matthew", "matt"], ["timothy", "tim", "timmy"], ["christopher", "chris"], ["kenneth", "ken", "kenny"],
-  ["elizabeth", "liz", "beth", "betsy", "betty", "lisa", "libby", "eliza"], ["elisabeth", "liz", "lisa", "beth"], ["margaret", "peggy", "maggie", "meg", "marge"],
+  ["elizabeth", "liz", "beth", "betsy", "betty", "lisa", "libby", "eliza"], ["elisabeth", "liz", "lisa", "beth"], ["margaret", "peggy", "maggie", "meg", "marge", "margie"],
   ["patricia", "patty", "pattie", "pat", "trish", "tricia"], ["rebecca", "becky", "becca"], ["deborah", "debbie", "deb"], ["debra", "debbie", "deb"],
   ["katherine", "kate", "katie", "kathy", "kat"], ["catherine", "cathy", "kate", "katie"], ["kathryn", "kate", "katie", "kathy"], ["kathleen", "kathy", "kathi", "katie", "kate"],
   ["christine", "chris", "tina", "christy"], ["christina", "chris", "tina", "christy"], ["jennifer", "jen", "jenny"], ["jacqueline", "jackie"], ["susan", "sue", "susie"],
-  ["suzanne", "sue", "suzy"], ["nicole", "nichole", "nikki"], ["victoria", "vicky", "tori"], ["cynthia", "cindy"], ["virginia", "ginny"], ["dorothy", "dottie", "dot"],
+  ["suzanne", "sue", "suzy"], ["nicole", "nichole", "nikki", "nicky"], ["victoria", "vicky", "vicki", "tori"], ["cynthia", "cindy"], ["virginia", "ginny"], ["dorothy", "dottie", "dot"],
   ["abigail", "abby"], ["judith", "judy"], ["martin", "marty"], ["anissa", "nissa"], ["nelida", "nellie", "nelly"], ["gwendolyn", "gwen"], ["roberta", "bobbie"],
   ["anne", "annie"], ["cassandra", "cas"], ["jacquelyn", "jackie"], ["jasper", "jaz"], ["julia", "julie"], ["leonidas", "lou"], ["matthea", "mattie"], ["melissa", "missy"],
+  ["allison", "alison", "allyson", "ally"], ["angela", "angie"], ["sandra", "sandy"], ["sophia", "sophie"], ["eleanor", "ellie", "nora"], ["melinda", "mindy"], ["martha", "marty"], ["alexandra", "ali", "alex"],
 ];
+type ReviewedName = Readonly<{ name: string; source: string; note: string }>;
 /**
- * Ballot names that match a holder by the rules below but are a different person, keyed by roster person id.
- * Each entry cites the source that settles it; the name rules never infer one.
+ * What a person looked up because no rule could settle it, one holder at a time, keyed by roster person id. Each entry
+ * cites its source. `holder-name-review.ts` lists the names still to look up. Three kinds:
+ * - `namesakes`: a ballot name that is somebody else, such as a relative who ran for the holder's seat.
+ * - `givenNames`: the first name a ballot prints for a holder whose roster keeps another. It is that person's own
+ *   name, not a nickname others share.
+ * - `ballotNames`: a whole ballot name that belongs to the holder although the family name differs (a married name, a
+ *   misprint). Only that exact name matches.
  */
-export const KNOWN_NAMESAKES: Readonly<Record<string, readonly Readonly<{ name: string; source: string; note: string }>[]>> = {
-  "ocd-person/4cf7c975-678b-4e21-9877-6d22d7b37916": [{
-    name: "Edward D Harbison",
-    source: "https://nowgeorgia.com/?p=395170",
-    note: "Ed Harbison (Georgia Senate 15) did not seek re-election in 2026; his son Edward ran in the May 19 Democratic primary and lost to Teddy Reese.",
-  }],
-  "ocd-person/498eadb3-9999-4055-9358-84ccfe64f788": ["Harmony Tomaszewski", "Tomaszewski, Harmony"].map((name) => ({ name, source: "https://alaskabeacon.com/voter-guides/contests/2026-house-district-34/", note: "Alaska House 34: the candidate is Harmony Tomaszewski; the holder is Frank Tomaszewski." })),
-  "ocd-person/de8a5959-6572-44a9-bea5-ed73c27dd0ce": [{ name: "Janet Weninger", source: "https://www.kjzz.org/elections/2026-10-06/2026-arizona-house-13th-legislative-district-race-the-candidates-elex", note: "Arizona House 13: the candidate is Janet Weninger; the holder is Jeff Weninger." }],
-  "ocd-person/ad18dba4-9247-4542-95b1-2ccef815dbc7": [{ name: "Josh Clark", source: "https://ballotpedia.org/Josh_Clark_(Georgia)", note: "Georgia House 100: the candidate is Josh Clark; the holder, David Clark, ran for lieutenant governor." }],
-  "ocd-person/6daed22d-40c3-492c-948a-d3de94499e53": [{ name: "Paula Newell Ellis", source: "https://votesmart.org/candidate/biography/140713", note: "Kansas House 47: the candidate is Paula Newell Ellis; the holder is Ronald Ellis." }],
-  "ocd-person/fff43ce1-d209-4556-ba74-32f9ba46d3c0": [{ name: "Brenden J. Kelley", source: "https://themissouritimes.com/press-release-brenden-kelley-announces-campaign-for-state-representative/", note: "Missouri House 127: the candidate is Brenden Kelley; the holder is Ann Kelley." }],
-  "ocd-person/06e17e6f-a17c-4654-9ead-d0aa98a95110": [{ name: "Maryellen Murphy", source: "https://callnewspapers.com/maryellen-murphy-announces-candidacy-for-missouris-94th-house-district-seat/", note: "Missouri House 94: the candidate is Maryellen Murphy; the holder is Jim Murphy." }],
-  "ocd-person/637f0db7-9c93-478e-904b-a36d0a2a67b1": [{ name: "Lona R Running Wolf", source: "https://nativenews.jour.umt.edu/projects/2026-urban/", note: "Montana House 16: the candidate is Lona Running Wolf; the holder is Tyson Running Wolf." }],
-  "ocd-person/51c3b0b8-ee51-48bb-8b83-b50ea6f670ec": [{ name: "Joe Cohenour", source: "https://projects.montanafreepress.org/election-guide-2026/legislative-candidates-by-district/", note: "Montana House 83: the candidate is Joe Cohenour; the holder is Jill Cohenour." }],
-  "ocd-person/5b8b4c48-b09c-4669-a145-c733ae32e293": [{ name: "Michael R. Morgan", source: "https://vtdigger.org/2026-general-election-guide/chittenden-county/", note: "Vermont Grand Isle-Chittenden: the candidate is Michael Morgan, who holds the district's other seat; this seat's holder is Leland Morgan." }],
-  "ocd-person/81ee4925-031e-4d85-b35b-6561eefa9d24": [{ name: "Aida Nielsen", source: "https://legislature.vermont.gov/people/single/2026/40428", note: "Vermont Rutland-9: the candidate is Aida Nielsen; the holder is Todd Nielsen." }],
-};
-
-/**
- * Given names a ballot prints for a holder whose roster keeps a different one, keyed by roster person id. Each is
- * one person's own name, not a nickname others share, and cites the source that gives both.
- */
-export const KNOWN_GIVEN_NAMES: Readonly<Record<string, Readonly<{ name: string; source: string; note: string }>>> = {
-  "ocd-person/e783687f-ea0d-480a-a1ff-3072f491fb44": { name: "Aaron", source: "https://house.mn.gov/members/Profile/15641", note: "Minnesota House 26A: the roster has Ripper Repinski; the ballot printed Aaron Repinski." },
-  "ocd-person/58b31138-e0a5-41ae-bd2f-5713e6c0cc0c": { name: "Nate", source: "https://en.wikipedia.org/wiki/Nate_Gustafson", note: "Wisconsin Assembly 55: the roster has Gus Gustafson; the ballot printed Nate Gustafson." },
-  "ocd-person/6cb1ca03-2ea8-4ee8-9ecb-faa37f4c5966": { name: "Arthur", source: "https://rilegislature.gov/representatives/corvese/Pages/Biography.aspx", note: "Rhode Island House 55: the roster has Doc Corvese; the ballot printed Arthur J. Corvese." },
-  "ocd-person/85b2ef21-1f02-4d9e-9f74-a40a2e942f7c": { name: "John", source: "https://en.wikipedia.org/wiki/John_Edwards_(Rhode_Island_politician)", note: "Rhode Island House 70: the roster has Jay Edwards; the ballot printed John G. Edwards." },
-  "ocd-person/bd417e77-81d9-4e60-8b2a-b940da10bc37": { name: "Harold", source: "https://ballotpedia.org/Harold_Stewart", note: "Maine Senate 2: the roster has Trey Stewart; the ballot printed Harold L. Stewart III." },
-  "ocd-person/236f5df6-87b6-488d-86cd-a1ed3a5adb81": { name: "Walter", source: "https://gc.nh.gov/house/members/member.aspx?pid=9950", note: "New Hampshire House Sullivan 3: the roster has Terry Spilsbury; the ballot printed Walter Spilsbury." },
-  "ocd-person/3e2b0b14-23fb-4b1e-9d9f-48b97662ae1a": { name: "Michael", source: "https://ballotpedia.org/Michael_Novakhov", note: "New York Assembly 45: the roster has Misha Novakhov; the ballot printed Michael Novakhov." },
-  "ocd-person/9b9857aa-5fad-4678-a4f9-7e40bc642f64": { name: "Donald", source: "https://archives.house.state.pa.us/people/member-biography?ID=7931", note: "Pennsylvania House 50: the roster has Bud Cook; the ballot printed Donald Cook." },
-  "ocd-person/c3ad9b17-c8f5-450e-9aaa-f002e1414bd5": { name: "Gwendolyn", source: "https://archives.house.state.pa.us/people/member-biography?ID=8343", note: "Pennsylvania House 190: the roster has Roni Green; the ballot printed Gwendolyn Green." },
-  "ocd-person/fefff26b-b89a-4400-b633-99e5aa09523b": { name: "Ismail", source: "https://www.pahouse.com/Smith-Wade-El/About/Biography", note: "Pennsylvania House 49: the roster has Izzy Smith-Wade-El; the ballot printed Ismail Smith-Wade-El." },
-};
-
-/**
- * Whole ballot names that belong to a holder although the family name differs from the roster's, keyed by roster
- * person id. Each cites the source that ties the two; only that exact name matches.
- */
-export const KNOWN_BALLOT_NAMES: Readonly<Record<string, readonly Readonly<{ name: string; source: string; note: string }>[]>> = {
-  "ocd-person/5c40c2b0-07c1-4c73-b15b-14d0ef6df40e": [{
-    name: "Caroline Fairly",
-    source: "https://www.house.texas.gov/members/4480",
-    note: "Texas House 87: the roster has Caroline Dunmoyer and links the Texas House's page for member 4480, which names the member Caroline Fairly, as the 2024 and 2026 ballots did. No official source was found that explains the new name.",
-  }],
-  "ocd-person/9f0c5984-accf-45a3-8922-07aa7ade0030": [{
-    name: "William MaGgregor",
-    source: "https://malegislature.gov/Legislators/Profile/WFM1",
-    note: "Massachusetts House 10th Suffolk: the 2026 primary file misspells William F. MacGregor, who was unopposed in it.",
-  }],
-};
+export const KNOWN_NAMESAKES: Readonly<Record<string, readonly ReviewedName[]>> = reviewed.namesakes;
+export const KNOWN_GIVEN_NAMES: Readonly<Record<string, ReviewedName>> = reviewed.givenNames;
+export const KNOWN_BALLOT_NAMES: Readonly<Record<string, readonly ReviewedName[]>> = reviewed.ballotNames;
 
 /** What is known about one holder's ballot names beyond the roster, ready to add to a `HolderName`. */
 export const knownNamesOf = (personId: string): Pick<HolderName, "namesakes" | "nickname" | "ballotNames"> => {
@@ -139,6 +100,8 @@ const NICKNAME_GROUPS: ReadonlyMap<string, ReadonlySet<string>> = (() => {
   for (const entry of NICKNAMES) for (const name of entry) groups.set(name, new Set([...(groups.get(name) ?? []), ...entry]));
   return groups;
 })();
+/** Other given names people with this one commonly go by. */
+export const nicknamesFor = (given: string): readonly string[] => [...(NICKNAME_GROUPS.get(normalizeName(given)) ?? [])].filter((name) => name !== normalizeName(given));
 const nicknameOf = (left: string, right: string): boolean => NICKNAME_GROUPS.get(left)?.has(right) ?? false;
 
 const INCUMBENT_MARK = /\((?:I|i)\)|\*/;
@@ -150,16 +113,24 @@ const SUFFIX = /^(jr|sr|ii|iii|iv|v)$/;
 /** Ballot names as tokens, with "LAST, First" put back in given-family order and incumbent markers removed. */
 export const candidateTokens = (candidateName: string): readonly string[] => {
   const stripped = candidateName.replace(/\((?:I|i)\)|\*/g, " ");
-  const comma = stripped.indexOf(",");
-  const after = comma >= 0 ? normalizeName(stripped.slice(comma + 1)).split(" ").filter((token) => token !== "") : [];
-  const suffixOnly = after.length > 0 && after.every((token) => SUFFIX.test(token));
-  const ordered = comma >= 0 && !suffixOnly ? `${stripped.slice(comma + 1)} ${stripped.slice(0, comma)}` : stripped;
-  return normalizeName(ordered).split(" ").filter((token) => token !== "");
+  // A suffix between commas ("HAFEN, II, GREGORY") goes last, so the given name is read first.
+  const parts = stripped.split(",").map((part) => normalizeName(part)).filter((part) => part !== "");
+  const isSuffix = (part: string): boolean => part.split(" ").every((token) => SUFFIX.test(token));
+  const [family = "", ...rest] = parts.filter((part) => !isSuffix(part));
+  return [...rest, family, ...parts.filter(isSuffix)].join(" ").split(" ").filter((token) => token !== "");
 };
 
 const familyTokens = (holder: HolderName): readonly string[] => normalizeName(holder.familyName).split(" ").filter((token) => token !== "");
+/** Leading initials as one word: "R. J. Hawk" and "RJ Hawk" are the same name. */
+const joinedInitials = (tokens: readonly string[]): string => {
+  const end = tokens.findIndex((token) => token.length > 1);
+  return tokens.slice(0, end < 0 ? tokens.length : end).join("");
+};
 /** The holder's given-name tokens and recorded nickname; only the first given token may be an initial. */
-const givenNames = (holder: HolderName): readonly string[] => [...new Set([...normalizeName(holder.givenName).split(" ").filter((token, index) => token !== "" && (index === 0 || token.length > 1)), ...normalizeName(holder.nickname ?? "").split(" ").filter((token) => token.length > 1)])];
+const givenNames = (holder: HolderName): readonly string[] => {
+  const given = normalizeName(holder.givenName).split(" ").filter((token) => token !== ""), initials = joinedInitials(given);
+  return [...new Set([...given.filter((token, index) => index === 0 || token.length > 1), ...(initials.length > 1 ? [initials] : []), ...normalizeName(holder.nickname ?? "").split(" ").filter((token) => token.length > 1)])];
+};
 
 /** Every family-name token is in the candidate's name, or consecutive whole words of two letters or more spell it. */
 const carriesFamily = (family: readonly string[], tokens: readonly string[]): boolean => {
@@ -193,6 +164,7 @@ const givenMatches = (given: string, tokens: readonly string[]): boolean => {
   const first = tokens[0] ?? "";
   if (given.length === 1) return first.startsWith(given);
   if (first.length >= 2 && (first.startsWith(given) || given.startsWith(first))) return true;
+  if (joinedInitials(tokens) === given) return true;
   return tokens.some((token) => nicknameOf(given, token));
 };
 

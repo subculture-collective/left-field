@@ -174,6 +174,8 @@ export const STATE_LEGISLATIVE_GENERAL_RESULTS = {
 } as const;
 
 const fail = (code: string): never => { throw new Error(`STATE_LEG_GENERAL_${code}`); };
+/** Some result files carry escaped quotes in a name ("O&#39;Brien"). */
+const decodeQuotes = (name: string): string => name.replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, "\"");
 export const pdfLayoutExtractId = (sourceId: string): string => `${sourceId}-pdftotext-layout`;
 export const pdfLayoutExtractPath = (pdfPath: string): string => `${pdfPath.replace(/\.pdf$/i, "")}-layout.txt`;
 export const transcriptionId = (sourceId: string): string => `${sourceId}-transcription`;
@@ -202,7 +204,7 @@ export const generalPartyOf = (raw: string): RosterParty => {
 function normalize(raw: RawGeneralContest, source: StateGeneralSource, stateCode: string): StateGeneralContest {
   const candidates = raw.candidates.map((candidate) => {
     if (!Number.isSafeInteger(candidate.votes) || candidate.votes < 0) fail(`VOTES_INVALID:${stateCode}:${raw.chamber}:${raw.district}:${candidate.name}`);
-    return { name: candidate.name.trim(), rawParty: candidate.rawParty, party: candidate.party ?? generalPartyOf(candidate.rawParty), votes: candidate.votes, writeIn: candidate.writeIn ?? false };
+    return { name: decodeQuotes(candidate.name).trim(), rawParty: candidate.rawParty, party: candidate.party ?? generalPartyOf(candidate.rawParty), votes: candidate.votes, writeIn: candidate.writeIn ?? false };
   }).sort((left, right) => right.votes - left.votes || byteCompare(left.name, right.name));
   const named = candidates.filter((candidate) => !candidate.writeIn);
   if (named.length === 0) fail(`NO_NAMED_CANDIDATE:${stateCode}:${raw.chamber}:${raw.district}`);
