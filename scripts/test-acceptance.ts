@@ -51,11 +51,18 @@ export function assertAcceptanceEnvironment(env: Readonly<Record<string, string 
   return { integrationDatabaseUrl: parsed[0]!.value, queryDatabaseUrl: parsed[2]!.value, e2eDatabaseUrl: parsed[3]!.value, webDatabaseUrl: parsed[4]!.value, mapRoot, profilePath };
 }
 
+/** One worker unless the runner has room for more: each may hold a 2.5 GB heap. Only one of these files opens the database, so they can run side by side. */
+export function unitWorkers(env: Readonly<Record<string, string | undefined>>): number {
+  const value = env.ACCEPTANCE_UNIT_WORKERS ?? "1";
+  if (!/^[1-8]$/.test(value)) throw new Error("ACCEPTANCE_UNIT_WORKERS must be a whole number from 1 to 8");
+  return Number(value);
+}
+
 /** Keep this list as the CI aggregate contract; tests pin its order and lanes. */
-export const acceptanceCommands: readonly AcceptanceCommand[] = [
+export const acceptanceCommandsFor = (workers = 1): readonly AcceptanceCommand[] => [
   { lane: "integration", command: "npm", args: ["run", "db:migrate"] },
   { lane: "integration", command: "npm", args: ["run", "test:integration"] },
-  { lane: "integration", command: "npm", args: ["run", "test:run", "--", "--exclude", "src/db/integration.test.ts", "--maxWorkers=1", "--no-file-parallelism", "--pool=forks", "--execArgv=--max-old-space-size=2560"] },
+  { lane: "integration", command: "npm", args: ["run", "test:run", "--", "--exclude", "src/db/integration.test.ts", `--maxWorkers=${workers}`, ...(workers === 1 ? ["--no-file-parallelism"] : []), "--pool=forks", "--execArgv=--max-old-space-size=2560"] },
   { lane: "query", command: "npm", args: ["run", "db:migrate"] },
   { lane: "query", command: "npm", args: ["run", "measure:task5-queries"] },
   { lane: "browser", command: "npm", args: ["run", "test:e2e:task13"] },
@@ -96,7 +103,7 @@ function hasSkippedOrPendingSummary(output: string): boolean {
 
 export async function runAcceptance(env: Readonly<Record<string, string | undefined>> = process.env, runner: CommandRunner = spawnCommand): Promise<void> {
   const environment = assertAcceptanceEnvironment(env);
-  for (const { lane, command, args } of acceptanceCommands) {
+  for (const { lane, command, args } of acceptanceCommandsFor(unitWorkers(env))) {
     process.stdout.write(`[acceptance:${lane}] ${command} ${args.join(" ")}\n`);
     const result = await runner(command, args, acceptanceCommandEnvironment(env, environment, lane));
     if (!result.outputStreamed) process.stdout.write(result.output);
