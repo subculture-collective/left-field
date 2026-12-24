@@ -6,6 +6,7 @@ import { PrivateLink } from "@/components/private-page";
 import { CLOSE_GENERAL, NEW_LEAD, SHORTLIST_GROUPS, type ShortlistGroup, type ShortlistSeat } from "@/lib/area-shortlist";
 import { CLOSE_BELOW } from "@/lib/close-primaries";
 import { daysUntil } from "@/lib/filing-calendar";
+import { NEW_LINES_PAGE } from "@/lib/new-lines";
 import { filingDates, openCityRaces, openSpecials, stateRaces, type StateRaces } from "@/lib/races-2027";
 import { votesToWin } from "@/lib/seat-brief";
 import { listed, presidentWords } from "@/lib/seat-words";
@@ -51,6 +52,7 @@ function State({ state, now }: { state: StateRaces; now: Date }) {
     <section className="short-group" id={id} aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>{entry.stateName} <small>{closed ? "filing has closed" : entry.deadline.date ? `file by ${fmtDate(entry.deadline.date)}, ${left(days!)}` : "no filing day yet"}</small></h2>
       <p className="seat-note">{seats === 1 ? "One seat Left Field covers" : `${fmtCount(seats)} seats`}: {entry.offices.charAt(0).toLowerCase()}{entry.offices.slice(1)}. {entry.primary.date ? `${entry.stateCode === "LA" ? "Every candidate meets on one ballot on" : "The primary is on"} ${fmtDate(entry.primary.date)}.` : entry.primary.text} {entry.notes.join(" ")} <Link prefetch={false} className="short-from" href={`/ballot-access?office=${entry.chambers.includes("state_house") ? "state_house" : "governor"}#${entry.stateCode}`}>What to hand in<span className="sr-only"> in {entry.stateName}</span></Link> <Link prefetch={false} className="short-from" href={`/states/${entry.stateCode}`}>{entry.stateName} overview</Link></p>
+      {entry.stateCode === "MS" && <p>These seats are on districts the Legislature drew in December 2026. <Link prefetch={false} href={NEW_LINES_PAGE}>How each new district voted</Link>.</p>}
       {look.length > 0 && <><h3 className="short-rest">{SHORTLIST_GROUPS.look}</h3><SeatTable rows={look} label={`${entry.stateName}: ${SHORTLIST_GROUPS.look}`} why now={now} /></>}
       {untested.length > 0 && <>
         <h3 className="short-rest">{SHORTLIST_GROUPS.untested}</h3>

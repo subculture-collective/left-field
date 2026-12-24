@@ -1,6 +1,6 @@
 import { gunzipSync } from "node:zlib";
 
-import { precinctsText, type PrecinctRecord, type PrecinctShare } from "./district-precincts";
+import { byDistrict, type DividedPrecinct } from "./divided-precincts";
 import { readRetainedSource, type SourceLock } from "./intake/source-lock";
 import { sideTotal, type SideVotes } from "./precinct-vote-allocation";
 
@@ -35,14 +35,13 @@ export interface SharedPrecinct {
 export interface Parish { readonly fips: string; readonly early: SideVotes; readonly precincts: readonly SharedPrecinct[] }
 
 const sides = (cells: readonly string[]): SideVotes => ({ democratic: Number(cells[0]), republican: Number(cells[1]), other: Number(cells[2]) });
-const districts = (cell: string): Map<string, number> => new Map(cell.split(",").filter(Boolean).map((part) => { const [district, voters] = part.split(":"); return [district!, Number(voters)]; }));
 
 export function parseParishes(text: string): Parish[] {
   const parishes = new Map<string, { fips: string; early: SideVotes; precincts: SharedPrecinct[] }>();
   for (const line of text.trimEnd().split("\n").slice(1)) {
     const [fips, name, voted, democratic, republican, other, lower, upper] = line.split("\t"), votes = sides([democratic!, republican!, other!]);
     if (!name) parishes.set(fips!, { fips: fips!, early: votes, precincts: [] });
-    else parishes.get(fips!)!.precincts.push({ name, voted: Number(voted), electionDay: votes, lower: districts(lower!), upper: districts(upper!) });
+    else parishes.get(fips!)!.precincts.push({ name, voted: Number(voted), electionDay: votes, lower: byDistrict(lower!), upper: byDistrict(upper!) });
   }
   return [...parishes.values()];
 }
@@ -68,39 +67,13 @@ export function spreadEarlyVotes({ early, precincts }: Pick<Parish, "early"> & {
   return parts;
 }
 
-export interface SpreadDistrict { readonly votes: SideVotes; /** Of the district's votes, those from precincts it shares, each by the part that is not the district's. */ readonly mixedVotes: number; readonly earlyVotes: number }
-
-export function districtVotes(parishes: readonly Parish[], chamber: "lower" | "upper"): Map<string, SpreadDistrict> {
-  const out = new Map<string, { votes: SideVotes; mixedVotes: number; earlyVotes: number }>();
-  for (const parish of parishes) {
-    const early = spreadEarlyVotes(parish);
-    parish.precincts.forEach((precinct, index) => {
-      const registered = [...precinct[chamber].values()].reduce((sum, voters) => sum + voters, 0);
-      for (const [district, voters] of precinct[chamber]) {
-        const share = voters / registered, sum = out.get(district) ?? { votes: { democratic: 0, republican: 0, other: 0 }, mixedVotes: 0, earlyVotes: 0 };
-        for (const side of SIDES) sum.votes[side] += share * (precinct.electionDay[side] + early[index]![side]);
-        sum.mixedVotes += share * (1 - share) * (sideTotal(precinct.electionDay) + sideTotal(early[index]!));
-        sum.earlyVotes += share * sideTotal(early[index]!);
-        out.set(district, sum);
-      }
-    });
-  }
-  return out;
-}
-
-/** The same sums taken apart, in the form of every other state's precinct list. */
-export function louisianaPrecinctsText(parishes: readonly Parish[]): string {
-  return precinctsText(parishes.flatMap((parish) => {
-    const early = spreadEarlyVotes(parish);
-    return parish.precincts.map((precinct, index): PrecinctRecord => {
-      const times = (share: number): SideVotes => { const part = (side: (typeof SIDES)[number]): number => share * (precinct.electionDay[side] + early[index]![side]); return { democratic: part("democratic"), republican: part("republican"), other: part("other") }; };
-      const shares = (voters: ReadonlyMap<string, number>): PrecinctShare[] => {
-        const registered = [...voters.values()].reduce((sum, count) => sum + count, 0);
-        return [...voters].map(([district, count]) => ({ district, president: count === registered ? null : times(count / registered), race: null })).filter(({ president }) => president === null || sideTotal(president) >= 0.5);
-      };
-      return { county: parish.fips, place: "", precinct: precinct.name, central: false, president: times(1), shares: { lower: shares(precinct.lower), upper: shares(precinct.upper), house: [] } };
-    });
-  }));
-}
+/** Every precinct with the early votes that belong to it. */
+export const withEarlyVotes = (parishes: readonly Parish[]): DividedPrecinct[] => parishes.flatMap((parish) => {
+  const early = spreadEarlyVotes(parish);
+  return parish.precincts.map(({ name, electionDay, lower, upper }, index) => {
+    const add = (side: (typeof SIDES)[number]): number => electionDay[side] + early[index]![side];
+    return { county: parish.fips, name, votes: { democratic: add("democratic"), republican: add("republican"), other: add("other") }, lower, upper };
+  });
+});
 
 export const readLouisianaParishes = (lock: SourceLock, root = process.cwd()): Parish[] => parseParishes(gunzipSync(readRetainedSource(lock, LOUISIANA_PRECINCT_VOTES.id, root).bytes).toString("utf8"));

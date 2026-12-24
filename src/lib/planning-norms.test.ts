@@ -99,6 +99,13 @@ describe("planSeat", () => {
     expect(plan.turnout.primary.map((row) => row.label)).toEqual(["A typical contested primary here"]);
   });
 
+  it("puts a contested primary held on other lines after a typical one", () => {
+    const [first, last] = planned("seat_state_ms_lower_66_1").turnout.primary;
+    expect(first!.label).toBe("A typical contested primary here");
+    expect(last).toMatchObject({ label: "Last Democratic primary, 2023", source: expect.stringMatching(/votes\. The district’s lines have moved since\.$/) });
+    expect(planned("seat_state_ms_upper_29_1").turnout.primary[0]!.label).toBe("Last Democratic primary, 2023");
+  });
+
   it("plans a state legislative seat from the district's presidential vote", () => {
     const plan = planned("seat_state_nm_lower_10_1");
     expect(plan.office).toBe("State House");

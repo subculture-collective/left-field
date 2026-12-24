@@ -11,6 +11,7 @@ import { candidateCounts, defaultCandidates, defaultsFor, planFor, sharedWords, 
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { harrisShare } from "./issue-results";
 import { voteFindings, votesForSeat } from "./key-votes";
+import { cameFrom, formerVote, linesFor } from "./new-lines";
 import { planSeat, targetShares } from "./planning-norms";
 import { leftVoteFor, leftVoteWords } from "./primary-precincts";
 import { answersForSeat, federalBallotsFor, octoberElection, oneBallot, type SeatFacts } from "./seat-facts";
@@ -185,6 +186,8 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
     else if (octoberElection(seat) && !next) findings.push(`${carried} ${president.margin >= 0 ? "" : "The holder sits in a seat that voted for Trump. "}Louisiana puts every party’s candidates on one October ballot, with a November runoff if nobody passes half${president.margin >= 20 ? ", so another Democrat is usually the main opponent" : ""}.`);
     else findings.push(`${carried} ${president.margin >= 20 ? "The primary usually decides this seat." : president.margin >= 0 ? "A nominee has to win the primary and then a real general election." : `${next ? `${next.name} will sit` : "The holder sits"} in a seat that voted for Trump, so the general election is the harder one.`}`);
   }
+  const lines = linesFor(seat);
+  if (lines?.changed) findings.push(`The Legislature drew this district again in December 2026. ${cameFrom(lines)} ${formerVote(lines)}, and the last elections were held there.`);
   const single = oneBallot(seat), race = primary && (single ? `October ${primary.year} election` : `${primary.year} primary`), alone = ballots.find((ballot) => ballot.id === (single ? "general" : "primary"))?.lines ?? [];
   // Louisiana: the November count is a runoff of the October one, not a separate election.
   const october = octoberElection(seat), runoff = october && !single && !next && primary?.share != null && general?.won === true && general.share !== null;

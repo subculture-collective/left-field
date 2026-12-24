@@ -621,7 +621,7 @@ export default async function Sources() {
             <SourceInput
               title="President by legislative district"
               coverage={`${(districtVotes.districts - districtVotes.withheld).toLocaleString("en-US")} / ${districtVotes.districts.toLocaleString("en-US")}`}
-              source="Official district counts from ten states and the District of Columbia; elsewhere precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections; for Louisiana, votes and voters by precinct from its Secretary of State and Legislature"
+              source="Official district counts from ten states and the District of Columbia; elsewhere precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections; for Louisiana, votes and voters by precinct from its Secretary of State and Legislature; for Mississippi, the resolutions and maps of the districts drawn in December 2026"
               use="The 2024 vote for president in each state-legislative district. A district without a figure shows the reason."
             />
             <SourceInput

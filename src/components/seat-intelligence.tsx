@@ -5,6 +5,7 @@ import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
+import { NewLines } from "@/components/new-lines";
 import { cameIn, RaceNotes, votesApart } from "@/components/close-primary";
 import { hasNews, SeatHeadlines } from "@/components/headlines";
 import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/components/legislative-money";
@@ -180,6 +181,8 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
+      <NewLines seat={seat} />
+
       <section className="record-section seat-votes" aria-labelledby="votes-title">
         <p className="eyebrow">VOTES</p>
         <h2 id="votes-title">What it took to win</h2>

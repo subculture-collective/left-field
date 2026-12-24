@@ -23,6 +23,7 @@ import { answersForSeat, federalBallotsFor, octoberElection, oneBallot, seatFact
 import { seatAhead } from "./seat-ahead";
 import { listed } from "./seat-words";
 import { filingShut, specialFor } from "./special-elections";
+import { linesFor } from "./new-lines";
 import { stateLegislativeSeatRecord } from "./state-legislative-seat-record";
 import { costOf } from "./vote-price";
 
@@ -36,7 +37,7 @@ import { costOf } from "./vote-price";
 export const LAST_YEAR = 2028;
 /** A Republican's seat this close to even, for president or in its last general, is one to contest. */
 export const CLOSE_GENERAL = 10;
-export const FEW_OF_DISTRICT = 25, AHEAD_OF_HARRIS = 5, CHALLENGER_FLOOR = 250_000;
+export const FEW_OF_DISTRICT = 25, MANY_NEW_PEOPLE = 25, AHEAD_OF_HARRIS = 5, CHALLENGER_FLOOR = 250_000;
 
 export const SHORTLIST_GROUPS = {
   look: "Look at these first", general: "Contest these in the general", defend: "Help the holder keep it", untested: "Nobody has tested the holder", unknown: "Too little is known", leave: "Leave alone for now",
@@ -219,7 +220,10 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
   const asked = leftReason(seat, vote);
   if (asked && asked.gap > 0) helps.push(asked.reason);
   if (mayOpen) helps.push(mayOpen);
-  const lastClose = seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
+  const lines = linesFor(seat);
+  if (lines?.changed && !empty && lines.kept <= 100 - MANY_NEW_PEOPLE) helps.push({ text: `${number(100 - lines.kept)}% of its people were in another district until December 2026, and have never voted on ${name}.`, href: seatPage(seat, "#lines-title"), page: "District lines" });
+  // How close the last election was says nothing about a district drawn again since.
+  const lastClose = !lines?.changed && seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
   // Once the holder is leaving, their record and how safe they were say nothing about the next primary.
   const left = newMemberFor(seat.id)?.left ?? [], record = empty ? null : recordAgainstTheLeft(seat, next), checked = next.isNew ? null : closePrimaryFor(seat.id)?.checked;
   ally = empty ? null : dsa ? { text: dsaWords(dsa, next.isNew), href: DSA_LIST.url, page: "Wikipedia’s list" } : left.length > 0 ? { text: `${name} is new, and ${backers(left.map(({ endorser }) => endorser.name))} endorsed them.`, href: "/endorsements", page: "Endorsements" } : record!.ally;

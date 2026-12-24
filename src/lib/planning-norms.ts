@@ -3,6 +3,7 @@ import { PRIMARY_RUNOFF_THRESHOLDS } from "@/rapid-acquisition/seat-outcome-reso
 import { readStatePrimaryResults2026 } from "@/rapid-acquisition/state-primary-results-2026";
 
 import { type Evidence, type PlanSeat, type Race, type SharedRace, type TargetShare } from "./campaign-math";
+import { linesFor, type SeatLines } from "./new-lines";
 import { CHAMBER_NAMES, federalBallotsFor, octoberElection, seatFacts, type SeatContest, type SeatFacts } from "./seat-facts";
 
 /** Planning figures measured from the retained results, so the planner starts from evidence and not from a rule of thumb. */
@@ -32,13 +33,16 @@ export function targetShares(): readonly TargetShare[] {
 export interface TurnoutNorm { readonly ratio: number; readonly low: number; readonly high: number; readonly contests: number; readonly where: string; readonly base: string }
 /** The Democratic votes a primary's size is compared with: Harris's in the district, or the seat's own Democratic votes for a US House seat. */
 const democraticBase = (seat: SeatFacts): number | null => seat.chamber === "house" ? seat.general?.democraticVotes ?? null : seat.president?.harrisVotes ?? null;
+/** The new lines of a district drawn again since its last election. */
+const redrawn = (seat: SeatFacts): SeatLines | null => { const lines = linesFor(seat); return lines?.changed ? lines : null; };
 const isDemocraticPrimary = (seat: SeatFacts): boolean => seat.party === "Democratic" && seat.primary?.kind === "party_primary";
 let ratios: ReadonlyMap<string, readonly number[]> | undefined;
 function ratioIndex(): ReadonlyMap<string, readonly number[]> {
   if (ratios) return ratios;
   const map = new Map<string, number[]>();
   for (const seat of seatFacts()) {
-    const base = democraticBase(seat);
+    // A primary is compared with the district it was held in.
+    const base = redrawn(seat)?.formerHarrisVotes ?? democraticBase(seat);
     if (!isDemocraticPrimary(seat) || !seat.primary!.contested || seat.primary!.places !== 1 || !seat.primary!.totalVotes || !base) continue;
     for (const key of [`${seat.stateCode}|${seat.chamber}`, seat.chamber]) map.set(key, [...(map.get(key) ?? []), seat.primary!.totalVotes / base]);
   }
@@ -75,12 +79,12 @@ const whole = (value: number): string => new Intl.NumberFormat("en-US", { maximu
 
 export function planSeat(seat: SeatFacts): PlanSeat {
   const primary: Evidence[] = [], general: Evidence[] = [], base = democraticBase(seat), norm = base ? primaryTurnoutNorm(seat) : null, { president } = seat;
-  const runoff = PRIMARY_RUNOFF_THRESHOLDS[seat.stateCode];
+  const runoff = PRIMARY_RUNOFF_THRESHOLDS[seat.stateCode], moved = redrawn(seat) !== null;
   const allPartyPrimary = seat.primary?.kind === "all_party_primary";
-  const last = seat.primary?.totalVotes && (allPartyPrimary || (seat.primary.places === 1 && isDemocraticPrimary(seat))) ? { value: seat.primary.totalVotes, label: `Last ${allPartyPrimary ? "" : "Democratic "}primary, ${seat.primary.year}`, source: `${whole(seat.primary.totalVotes)} votes${allPartyPrimary ? (seat.primary.holderVotes !== null && seat.primary.lead === null ? ", with no more candidates than places" : "") : seat.primary.contested ? "" : ", with nobody running against the holder"}.` } : null;
+  const last = seat.primary?.totalVotes && (allPartyPrimary || (seat.primary.places === 1 && isDemocraticPrimary(seat))) ? { value: seat.primary.totalVotes, label: `Last ${allPartyPrimary ? "" : "Democratic "}primary, ${seat.primary.year}`, source: `${whole(seat.primary.totalVotes)} votes${allPartyPrimary ? (seat.primary.holderVotes !== null && seat.primary.lead === null ? ", with no more candidates than places" : "") : seat.primary.contested ? "" : ", with nobody running against the holder"}.${moved ? " The district’s lines have moved since." : ""}` } : null;
   const typical = norm && base && !allPartyPrimary ? { value: Math.round(base * norm.ratio), label: "A typical contested primary here", source: `${whole(base * norm.ratio)} votes: ${Math.round(norm.ratio * 100)}% of ${norm.base}, the median of ${norm.contests} contested Democratic primaries for ${norm.where}. Eight in ten fell between ${whole(base * norm.low)} and ${whole(base * norm.high)}.` } : null;
-  // An uncontested primary says little about a contested one, so it comes second.
-  if (last && (seat.primary!.contested || !typical)) primary.push(last);
+  // An uncontested primary says little about a contested one, and one on other lines little about this district, so they come second.
+  if (last && ((seat.primary!.contested && !moved) || !typical)) primary.push(last);
   if (typical) primary.push(typical);
   if (last && !primary.includes(last)) primary.push(last);
   const lastGeneral = seat.general?.totalVotes && seat.general.places === 1 ? { value: seat.general.totalVotes, label: `Last general election, ${seat.general.year}`, source: `${whole(seat.general.totalVotes)} votes.${seat.general.note ? ` ${seat.general.note}` : ""}` } : null;

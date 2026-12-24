@@ -129,7 +129,7 @@ export default async function PriorityBrief({ params }: Props) {
             <dd>{ROUTE_NAMES[row.qualifyingRoute]}</dd>
             <dt>Baseline score</dt>
             <dd>{row.baselineTargetScore.toFixed(1)}</dd>
-            <dt>{row.marginSource === "own_race" ? "Own-race margin" : "2024 presidential margin"}</dt>
+            <dt>{row.marginSource === "own_race" ? `Own-race margin${row.marginMoved ? ", on the new lines" : ""}` : "2024 presidential margin"}</dt>
             <dd>{formatPartisanMargin(row.presidentialDemocraticMargin2024)}</dd>
             <dt>Alignment gap</dt>
             <dd>{row.scoreDrivers.find((driver) => driver.key === "incumbent_alignment_gap")?.score?.toFixed(1) ?? "Not in this score"}</dd>

@@ -8,6 +8,7 @@ import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
 import { readPreElectionSnapshot2026 } from "@/rapid-acquisition/pre-election-snapshot-2026";
 import { holderNames, splitName } from "@/rapid-acquisition/seat-outcome-ledger";
 import { readStateDistrictPresidential2024, type DistrictPresidentialQuality, type WithheldReason } from "@/rapid-acquisition/state-district-presidential-2024";
+import { newLinesFor } from "@/rapid-acquisition/mississippi-2027-districts";
 import { districtKey, type StateChamber } from "@/rapid-acquisition/state-legislative-roster";
 import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
 import { readStatewidePresidential2024Pinned } from "@/rapid-acquisition/statewide-presidential-2024";
@@ -119,6 +120,7 @@ const WITHHELD: Readonly<Record<WithheldReason, string>> = {
   lines_changed_after_2024: "The district was redrawn after the 2024 election.",
 };
 const NO_GENERAL = "Left Field has no general election result for this seat.";
+const DRAWN_AGAIN = "The Legislature has drawn this district again since, so the next election here is on different lines.";
 const ONE_BALLOT = "Every party shared one ballot in October. A majority on it won the seat, so there was no November runoff.";
 /** Louisiana's October ballot is the primary and, where somebody has a majority, the election too. */
 export const oneBallot = ({ primary, general }: Pick<SeatFacts, "primary" | "general">): boolean => primary?.kind === "all_party_primary" && primary.date === general?.date;
@@ -196,8 +198,8 @@ const profilePackage = (): DistrictProfiles => (profiles ??= readDistrictProfile
 export function profileForSeat(seat: Pick<SeatFacts, "id" | "chamber" | "stateCode" | "label">): DistrictProfile | null {
   if (seat.chamber === "house") return districtProfileFor(profilePackage(), seat.label);
   if (seat.chamber === "senate" || seat.chamber === "governor") return stateProfileFor(profilePackage(), seat.stateCode);
-  const summary = summaries().get(seat.id);
-  return summary ? districtProfileFor(profilePackage(), { stateCode: summary.stateCode, chamber: summary.chamber, districtKey: districtKey(summary.district) }) : null;
+  const summary = summaries().get(seat.id), own = summary && { stateCode: summary.stateCode, chamber: summary.chamber, districtKey: districtKey(summary.district) }, profile = own ? districtProfileFor(profilePackage(), own) : null;
+  return profile && newLinesFor(own!.stateCode, own!.chamber, own!.districtKey)?.changed ? { ...profile, redrawnAfterVintage: true } : profile;
 }
 
 let summaryIndex: ReadonlyMap<string, StateLegislativeSeatSummary> | undefined;
@@ -241,7 +243,7 @@ function build(): SeatFacts[] {
     return {
       ...facts, holder: seat.holder.value?.name ?? "Vacant", party: seat.holder.value?.caucus ?? "Other", nextElection: years.get(seat.seatId) ?? null,
       ...standing(seat.seatId), unscoredReason: seat.score.value === null ? seat.score.reason : null,
-      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: general.value.contested && primary.value?.kind === "all_party_primary" && primary.value.electionDate === general.value.electionDate ? ONE_BALLOT : null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
+      general: general.value ? { ...contestOf(general.value), democraticMargin: bothRan ? seat.generalMargin.value?.democraticMargin ?? null : null, democrats: named(general.value, "Democratic"), republicans: named(general.value, "Republican"), democraticVotes: partyVotes(general.value, "Democratic"), note: general.value.contested && primary.value?.kind === "all_party_primary" && primary.value.electionDate === general.value.electionDate ? ONE_BALLOT : newLinesFor(seat.stateCode, seat.chamber, districtKey(seat.district))?.changed ? DRAWN_AGAIN : null, winner: null, page: null } : null, generalReason: general.value ? null : general.reason,
       primary: primary.value ? contestOf(primary.value) : null, primaryReason: primary.value ? null : primary.reason,
       ...districtPresident(seat.stateCode, seat.chamber, seat.district),
       ...people(facts),

@@ -16,6 +16,7 @@ import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elect
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
+import { linesUsed, NEW_LINES_PAGE } from "@/lib/new-lines";
 import { fateWords, findNewMembers, newQuerySearch } from "@/lib/new-members";
 import { openQuerySearch, openSeats } from "@/lib/open-seats";
 import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
@@ -175,6 +176,7 @@ export default async function StatePage({ params }: Props) {
 
         <section className="record-section" aria-labelledby="offices-title">
           <h2 id="offices-title">Office by office</h2>
+          {state.code === "MS" && <p>The Legislature drew its own districts again in December 2026, for the elections of 2027. <Link prefetch={false} href={NEW_LINES_PAGE}>How the new districts voted</Link>.</p>}
           <Offices code={state.code} offices={offices} />
           <p className="seat-note">Each count opens the seats behind it. Primaries are the last one on record for each current holder. A typical primary is the middle one of those a Democratic holder had to contest, and the figure is one vote more than half of it.</p>
         </section>
@@ -240,7 +242,7 @@ export default async function StatePage({ params }: Props) {
         <section className="record-section" aria-labelledby="state-places-title">
           <h2 id="state-places-title">Its largest places</h2>
           <div className="area-tables"><Places title={state.code === "LA" ? "Parish" : state.code === "AK" ? "Borough or census area" : "County"} places={state.counties} /><Places title="City or town" places={state.communities} /></div>
-          <p className="seat-note">Each name opens every seat its residents vote for. Seats counts House and legislative seats and leaves out the statewide ones. Residents of all ages in the 2020 census, on the district lines used in November 2026.</p>
+          <p className="seat-note">Each name opens every seat its residents vote for. Seats counts House and legislative seats and leaves out the statewide ones. Residents of all ages in the 2020 census, on {linesUsed(state.code)}.</p>
         </section>
 
         {whole && <section className="record-section" aria-labelledby="state-people-title"><h2 id="state-people-title">Who lives here</h2><People seat={whole} profile={profileForSeat(whole)} /></section>}

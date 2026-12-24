@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 
 import { blueBaselineScore } from "@/lib/seat-score";
+import { newLinesFor } from "./mississippi-2027-districts";
 import { stateLegislativeRosterBeforeNewTerm } from "./roster-before-new-term";
+import type { StateChamber } from "./state-legislative-roster";
 import { buildStateLegislativeScoreV01Projection, holderPrimaryShare, ownRaceBlueBaselineScore, readStateLegislativeScoreV01Projection, stateSeatLabel, SWING_SCENARIOS, termYearsFor } from "./state-legislative-score-v01";
 import type { StatePrimaryContest } from "./state-primary-results-2026";
 
@@ -219,19 +221,20 @@ describe("state-legislative score v0.1", () => {
     expect([30, 50, 75, 99, 100].map(ownRaceBlueBaselineScore)).toEqual([90.3, 93.1, 96.6, 99.9, 100]);
   });
 
-  it("starts a seat from its own race where both parties ran, and from the 2024 presidential vote where one did not", async () => {
+  it("starts a seat from its own race where both parties ran, moved with its lines, and from the 2024 presidential vote where one did not", async () => {
     const { readStateDistrictPresidential2024 } = await import("./state-district-presidential-2024");
     const { readStateLegislativeGeneralResults } = await import("./state-legislative-general-results");
     const { readStateLegislativeRoster } = await import("./state-legislative-roster");
     const value = buildStateLegislativeScoreV01Projection(), scored = value.rows.filter((row) => row.status === "scored");
-    const contests = new Map(readStateLegislativeGeneralResults().contests.map((contest) => [contest.contestId, contest])), districtKeys = new Map(readStateLegislativeRoster().rows.map((row) => [row.seatId, row.districtKey]));
+    const contests = new Map(readStateLegislativeGeneralResults().contests.map((contest) => [contest.contestId, contest])), districtKeys = new Map(readStateLegislativeRoster().rows.map((row) => [row.seatId, row.districtKey])), linesOf = (row: { readonly stateCode: string; readonly chamber: StateChamber; readonly seatId: string }) => newLinesFor(row.stateCode, row.chamber, districtKeys.get(row.seatId)!);
     const vote = new Map(readStateDistrictPresidential2024().rows.map((row) => [`${row.stateCode}|${row.chamber}|${row.districtKey}`, row]));
     const onBallot = (contestId: string, party: string): boolean => contests.get(contestId)!.candidates.some((candidate) => candidate.party === party && !candidate.writeIn);
     const faults = value.rows.filter((row) => {
       if (row.status !== "scored") return row.baselineMargin !== null || row.baselineMarginSource !== null;
       const placed = vote.get(`${row.stateCode}|${row.chamber}|${districtKeys.get(row.seatId)}`);
+      const lines = linesOf(row), shift = lines?.changed ? placed!.democraticMarginPercentagePoints - lines.formerMargin : 0;
       return onBallot(row.baselineContestId!, "Democratic") && onBallot(row.baselineContestId!, "Republican")
-        ? row.baselineMarginSource !== "own_race" || row.baselineMargin !== row.ownRaceDemocraticMargin
+        ? row.baselineMarginSource !== "own_race" || Math.abs(row.baselineMargin! - row.ownRaceDemocraticMargin! - shift) > 0.05
         : row.baselineMarginSource !== "presidential_2024" || row.baselineMargin !== placed?.democraticMarginPercentagePoints || row.baselinePresidentialQuality !== placed.quality;
     });
     expect(faults.map((row) => row.seatId)).toEqual([]);
@@ -242,6 +245,9 @@ describe("state-legislative score v0.1", () => {
     expect(value.rows.find((row) => row.seatLabel === "AK House 40")).toMatchObject({ holderName: "Robyn Frier", ownRaceDemocraticMargin: 100, baselineMargin: -9.4, baselineMarginSource: "presidential_2024", score: 0 });
     // Harris carried the district and no Democrat ran, which left the seat out of the ranking before v1.32.
     expect(value.rows.find((row) => row.seatLabel === "VT Senate Lamoille")).toMatchObject({ caucus: "Republican", ownRaceDemocraticMargin: expect.any(Number), baselineMarginSource: "presidential_2024", competitiveness: 100 });
+    // Its new lines are 0.9 points more Republican, and House 24 kept its lines.
+    expect(value.rows.find((row) => row.seatLabel === "MS House 7")).toMatchObject({ ownRaceDemocraticMargin: -20.2, baselineMarginSource: "own_race", baselineLinesShift: -0.9, baselineMargin: -21.1 });
+    expect(value.rows.find((row) => row.seatLabel === "MS House 24")!.baselineLinesShift).toBeUndefined();
   });
 
   it("applies the shared routes, with no tie at the ceiling among safe Democratic seats", () => {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { sumByDistrict } from "./divided-precincts";
 import { readSourceLock } from "./intake/source-lock";
-import { districtVotes, parseParishes, readLouisianaParishes, spreadEarlyVotes } from "./louisiana-early-votes";
+import { parseParishes, readLouisianaParishes, spreadEarlyVotes, withEarlyVotes } from "./louisiana-early-votes";
 import { marginOf, sideTotal, type SideVotes } from "./precinct-vote-allocation";
 import { readStateDistrictPresidential2024 } from "./state-district-presidential-2024";
 
@@ -24,11 +25,12 @@ describe("spreading a parish's early votes", () => {
 
   it("divides a shared precinct by where its registered voters live", () => {
     const [read] = parseParishes("PARISH\tPRECINCT\tVOTED\tHARRIS\tTRUMP\tOTHER\tLOWER\tUPPER\n22001\t\t\t60\t40\t0\t\t\n22001\t1-1\t200\t50\t50\t0\t41:300,42:100\t26:400\n");
-    const lower = districtVotes([read!], "lower"), upper = districtVotes([read!], "upper");
+    const precincts = withEarlyVotes([read!]), lower = sumByDistrict(precincts, "lower"), upper = sumByDistrict(precincts, "upper");
     expect(sideTotal(lower.get("41")!.votes)).toBeCloseTo(150);
     expect(lower.get("41")!.mixedVotes).toBeCloseTo(150 * 0.25);
     expect(marginOf(lower.get("42")!.votes)).toBeCloseTo(10);
-    expect(upper.get("26")).toMatchObject({ earlyVotes: expect.closeTo(100), mixedVotes: 0 });
+    expect(sideTotal(upper.get("26")!.votes)).toBeCloseTo(200);
+    expect(upper.get("26")!.mixedVotes).toBe(0);
   });
 });
 
@@ -37,11 +39,12 @@ describe("Louisiana's districts", () => {
 
   it("adds up to the state's own count in both chambers", () => {
     expect(parishes).toHaveLength(64);
+    expect(parishes.reduce((sum, { early }) => sum + sideTotal(early), 0) / 2006975).toBeCloseTo(0.482, 2);
+    const precincts = withEarlyVotes(parishes);
     for (const [chamber, count] of [["lower", 105], ["upper", 39]] as const) {
-      const found = [...districtVotes(parishes, chamber).values()], all = total(found.map((district) => district.votes));
+      const found = [...sumByDistrict(precincts, chamber).values()], all = total(found.map((district) => district.votes));
       expect(found).toHaveLength(count);
       expect([all.democratic, all.republican, all.other].map(Math.round)).toEqual([766870, 1208505, 31600]);
-      expect(found.reduce((sum, district) => sum + district.earlyVotes, 0) / sideTotal(all)).toBeCloseTo(0.482, 2);
       // Few of the votes are in precincts that two districts share.
       expect(found.reduce((sum, district) => sum + district.mixedVotes, 0) / sideTotal(all)).toBeLessThan(0.02);
     }

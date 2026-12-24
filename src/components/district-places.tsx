@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { fmtCount } from "@/components/presentational";
 import { areaName, coversState, districtCode, placesOf, seatsSharingVoters, type AreaShare } from "@/lib/district-areas";
+import { linesUsed } from "@/lib/new-lines";
 import type { SeatFacts } from "@/lib/seat-facts";
 import { seatQuerySearch } from "@/lib/seat-finder";
 
@@ -36,7 +37,7 @@ export function DistrictPlaces({ seat, limit = 8, links = true }: { seat: SeatFa
         <AreaTable title={seat.stateCode === "LA" ? "Parish" : seat.stateCode === "AK" ? "Borough" : "County"} areas={places.counties} limit={limit} whole={whole} links={links} stateCode={seat.stateCode} />
         {places.communities.length > 0 && <AreaTable title="City or town" areas={places.communities} limit={limit} whole={whole} links={links} stateCode={seat.stateCode} />}
       </div>
-      <p className="seat-note">{outside >= 1 && `${wholePercent(outside)} of people live outside any city, town or named place. `}{whole ? "Residents of all ages counted in the 2020 census." : `Residents of all ages counted in the 2020 census (${fmtCount(places.people)}), on the district lines used in November 2026.`}{!whole && " “Share of place” is how much of that county, city or town votes in this district."}{links && " Each name opens every seat its residents vote for."}</p>
+      <p className="seat-note">{outside >= 1 && `${wholePercent(outside)} of people live outside any city, town or named place. `}{whole ? "Residents of all ages counted in the 2020 census." : `Residents of all ages counted in the 2020 census (${fmtCount(places.people)}), on ${linesUsed(seat.stateCode)}.`}{!whole && " “Share of place” is how much of that county, city or town votes in this district."}{links && " Each name opens every seat its residents vote for."}</p>
     </>
   );
 }

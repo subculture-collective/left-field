@@ -143,7 +143,7 @@ export function precinctsFor(seat: SeatFacts): PrecinctAnswer {
 }
 
 /** Who published the counts behind a state's list. */
-export const precinctSource = (stateCode: string): string => stateCode === "LA" ? "Election-day votes and voters by precinct from Louisiana’s Secretary of State. Left Field worked out the early votes." : "2024 precinct returns collected by the MIT Election Data and Science Lab.";
+export const precinctSource = (stateCode: string): string => stateCode === "LA" ? "Election-day votes and voters by precinct from Louisiana’s Secretary of State. Left Field worked out the early votes." : stateCode === "MS" ? "2024 precinct returns collected by the MIT Election Data and Science Lab. Left Field placed them in the districts the Legislature drew in December 2026." : "2024 precinct returns collected by the MIT Election Data and Science Lab.";
 
 export const PRECINCT_ORDERS = { harris: "Most Harris votes", behind: "Furthest behind Harris", share: "Highest share for Harris", close: "Closest result", name: "County and name" } as const;
 export type PrecinctOrder = keyof typeof PRECINCT_ORDERS;
