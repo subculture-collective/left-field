@@ -1,5 +1,6 @@
 import { seatCase, SHORTLIST_GROUPS, verdictOf, type ShortlistGroup, type ShortlistSeat } from "./area-shortlist";
 import { cityLabel, findCities } from "./city-elections";
+import { declaredFor, declaredWords } from "./declared-candidates";
 import { daysUntil, filingCalendar, type FilingEntry } from "./filing-calendar";
 import { toCsv } from "./polling/csv";
 import { votesToWin } from "./seat-brief";
@@ -52,9 +53,9 @@ export function filingDates(now = new Date()): readonly FilingDate[] {
 }
 
 export const racesCsv = (states: readonly StateRaces[]): string => toCsv([
-  ["seat_id", "seat", "state", "office", "holder", "party", "filing_deadline", "primary_date", "harris_margin_2024", "group", "reason", "votes_to_win", "votes_to_win_in", "votes_to_win_basis", "seat_page"],
+  ["seat_id", "seat", "state", "office", "holder", "party", "filing_deadline", "primary_date", "harris_margin_2024", "group", "reason", "votes_to_win", "votes_to_win_in", "votes_to_win_basis", "said_they_are_running", "seat_page"],
   ...states.flatMap(({ entry, groups }) => GROUPS.flatMap((group) => groups[group].map((row) => {
     const { seat, why } = row, race = votesToWin(seat)[0], first = race?.rows[0];
-    return [seat.id, seat.label, seat.stateCode, CHAMBER_NAMES[seat.chamber], seat.holder, seat.party, entry.deadline.date, entry.primary.date, seat.president?.margin ?? null, verdictOf(row), why.text, first?.votesToWin ?? seat.primary?.line?.lastIn ?? null, first ? race!.race : seat.primary?.line?.lastIn ? "primary" : null, first?.evidence.label ?? (seat.primary?.line?.lastIn ? `Won the last of ${seat.primary.places} places in ${seat.primary.year}` : null), `${publicOrigin}/priorities/${encodeURIComponent(seat.id)}`];
+    return [seat.id, seat.label, seat.stateCode, CHAMBER_NAMES[seat.chamber], seat.holder, seat.party, entry.deadline.date, entry.primary.date, seat.president?.margin ?? null, verdictOf(row), why.text, first?.votesToWin ?? seat.primary?.line?.lastIn ?? null, first ? race!.race : seat.primary?.line?.lastIn ? "primary" : null, first?.evidence.label ?? (seat.primary?.line?.lastIn ? `Won the last of ${seat.primary.places} places in ${seat.primary.year}` : null), declaredFor(seat)?.others.map(declaredWords).join("; ") || null, `${publicOrigin}/priorities/${encodeURIComponent(seat.id)}`];
   }))),
 ]);

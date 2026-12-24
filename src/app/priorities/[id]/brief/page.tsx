@@ -7,6 +7,7 @@ import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/b
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { BallotDetail } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
+import { DeclaredLine } from "@/components/declared-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
@@ -154,6 +155,7 @@ export default async function SeatBriefPage({ params }: Props) {
             {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
             {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} seat={seat} />}
             <RegisteredLine seat={seat} />
+            <DeclaredLine seat={seat} />
             {note("candidates")}
           </section>
 

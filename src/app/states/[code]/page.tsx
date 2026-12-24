@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { MarginChart } from "@/components/margin-chart";
 import { NewsList } from "@/components/news-list";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
+import { DeclaredList } from "@/components/declared-line";
 import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { People } from "@/components/seat-intelligence";
@@ -13,6 +14,7 @@ import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-ele
 import { VoterList } from "@/components/voter-list";
 import { ballotHref, ballotRule, ballotWords } from "@/lib/ballot-access";
 import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elections";
+import { DECLARED_YEAR, declaredSeats } from "@/lib/declared-candidates";
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
@@ -237,6 +239,12 @@ export default async function StatePage({ params }: Props) {
           <h2 id="run-title">Who has registered to run for Congress</h2>
           {state.registered.length > 0 ? <ul className="state-registered">{state.registered.map(({ seat, people }) => <li key={seat.id}><strong><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link></strong> {listed(people.map((row) => `${row.name} (${row.party}${row.active ? ", over $5,000" : ""})`))}</li>)}</ul> : <p className="seat-gap">Nobody but the holders has registered with the Federal Election Commission for these seats’ next elections.</p>}
           {state.registered.length > 0 && <p className="seat-note">{active.length === 0 ? "None of them has passed $5,000 yet, the mark at which the law counts a candidate. " : ""}Anyone can register. <Link href="/registered">How to read this</Link>.</p>}
+        </section>}
+
+        {declaredSeats(seats).length > 0 && <section className="record-section" aria-labelledby="declared-title">
+          <h2 id="declared-title">Who says they are running in {DECLARED_YEAR}</h2>
+          <DeclaredList seats={seats} />
+          <p className="seat-note"><Link href={`/2027#${state.filings.find(({ year }) => year === DECLARED_YEAR)?.id ?? ""}`}>Every seat on the {DECLARED_YEAR} ballot in {name}</Link></p>
         </section>}
 
         <section className="record-section" aria-labelledby="state-places-title">

@@ -1,3 +1,4 @@
+import { declaredFor, declaredSaid } from "./declared-candidates";
 import { filingCalendarFile, filingEntryFor, type FilingEntry } from "./filing-calendar";
 import { NEWS_THROUGH, NEWS_WEEKS, newsForSeat, newsQuerySearch, storiesAbout } from "./member-news";
 import { registeredFor } from "./registered-candidates";
@@ -32,6 +33,7 @@ export function watchedSeat(seat: SeatFacts, entry: FilingEntry | null = filingE
     filing: entry?.deadline.date ?? null, filingTime: entry?.deadline.time ?? null, filingNote: entry ? NOTES[entry.deadline.basis] : null, primary: entry?.primary.date ?? null,
     lastPrimary: primaryWords(seat), lastGeneral: seat.general ? `${generalWords(seat.general)}, ${seat.general.year}` : null, president: seat.president ? presidentWords(seat.president) : null,
     registered: registered ? registered.candidates.filter(({ standing }) => standing !== "holder").map(({ name, party, active }) => ({ name, party, active })) : null,
+    running: declaredFor(seat)?.others.map((row) => ({ name: row.name, said: declaredSaid(row) })) ?? null,
     unionElections: unions?.elections ?? null, unionWins: unions?.won ?? null, newsThrough: NEWS_THROUGH, news: newsOf(seat),
   };
 }

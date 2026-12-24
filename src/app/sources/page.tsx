@@ -751,6 +751,12 @@ export default async function Sources() {
               use="Whose term limit runs out before the seat’s next election, and who has said they are leaving. Each row links what it rests on."
             />
             <SourceInput
+              title="Who is running in 2027"
+              coverage="Kentucky, Louisiana, Mississippi, New Jersey, Virginia"
+              source="Wikipedia’s pages on the 2027 state elections, CC BY-SA 4.0; news reports; New Jersey Election Law Enforcement Commission, committee filings"
+              use="People who have said they are running, registered a committee, or said they are thinking about it, before the state prints its list. Each name links the report."
+            />
+            <SourceInput
               title="Special elections"
               coverage="2027"
               source="Wikipedia’s lists of special elections, CC BY-SA 4.0; state and county election offices for the dates"

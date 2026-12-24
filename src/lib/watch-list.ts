@@ -20,6 +20,8 @@ export interface WatchedFacts {
   readonly lastGeneral: string | null;
   /** Null for a state office: each state keeps that list. */
   readonly registered: readonly Readonly<{ name: string; party: string; active: boolean }>[] | null;
+  /** Who has said they are running for a state office, "Democratic, running" beside each name. Null where nobody lists them yet. */
+  readonly running: readonly Readonly<{ name: string; said: string }>[] | null;
   readonly unionElections: number | null;
   readonly unionWins: number | null;
   /** The last day the site has read the papers for. Headlines after it are news on the next visit. */
@@ -70,7 +72,7 @@ export function readListFile(content: string): WatchList | null {
 /** What a file says about a seat wins over what the list holds; seats only in the list stay. */
 export const mergeLists = (list: WatchList, file: WatchList): WatchList => { const inFile = new Set(file.seats.map(({ id }) => id)); return cleanList({ seats: [...file.seats, ...list.seats.filter(({ id }) => !inFile.has(id))] }); };
 
-export const factsOf = ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, unionElections, unionWins, newsThrough }: WatchedFacts): WatchedFacts => ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, unionElections, unionWins, newsThrough });
+export const factsOf = ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, running, unionElections, unionWins, newsThrough }: WatchedFacts): WatchedFacts => ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, running, unionElections, unionWins, newsThrough });
 /**
  * What to keep as last seen. A seat just added starts from today's facts, and so does a kind of fact the site began to
  * show after the last visit; only what changes later is news.
@@ -99,6 +101,11 @@ export function changes(before: WatchedFacts, now: WatchedFacts, day: (date: str
       else if (row.active && !was.active) lines.push(`${row.name} (${row.party}) reported over $5,000.`);
     }
     for (const row of before.registered) if (!current.has(row.name)) lines.push(`${row.name} (${row.party}) is no longer listed as registered.`);
+  }
+  if (before.running && now.running && before.nextElection === now.nextElection) {
+    const earlier = new Map(before.running.map(({ name, said }) => [name, said])), current = new Set(now.running.map(({ name }) => name));
+    for (const { name, said } of now.running) if (earlier.get(name) !== said) lines.push(earlier.has(name) ? `${name} is now listed as: ${said}. It was: ${earlier.get(name)}.` : `New in the race: ${name} (${said}).`);
+    for (const { name, said } of before.running) if (!current.has(name)) lines.push(`${name} (${said}) is no longer listed.`);
   }
   if (before.lastPrimary !== now.lastPrimary && now.lastPrimary) lines.push(`Last primary now reads: ${now.lastPrimary}.`);
   if (before.lastGeneral !== now.lastGeneral && now.lastGeneral) lines.push(`Last general election now reads: ${now.lastGeneral}.`);

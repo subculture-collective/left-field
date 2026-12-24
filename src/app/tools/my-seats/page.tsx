@@ -23,7 +23,7 @@ export default async function MySeatsPage({ searchParams }: Props) {
         <header className="tool-hero">
           <p className="eyebrow">PLANNING TOOL</p>
           <h1>Your seats</h1>
-          <p className="lede">Keep the seats you are working on in one place. Each visit shows what moved since the last one: who registered to run, a filing day set or changed, a new holder, a new score, what papers wrote about whoever holds it.</p>
+          <p className="lede">Keep the seats you are working on in one place. Each visit shows what moved since the last one: who registered or says they are running, a filing day set or changed, a new holder, a new score, what papers wrote about whoever holds it.</p>
         </header>
         <SeatSearch action="/tools/my-seats" q={q} label="Add a seat" link={(seat, words) => <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{words}</Link> <KeepSeat id={seat.id} label={seat.label} /></>} />
         <MySeats />

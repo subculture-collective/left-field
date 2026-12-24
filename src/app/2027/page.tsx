@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { DeclaredList } from "@/components/declared-line";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { CLOSE_GENERAL, NEW_LEAD, SHORTLIST_GROUPS, type ShortlistGroup, type ShortlistSeat } from "@/lib/area-shortlist";
 import { CLOSE_BELOW } from "@/lib/close-primaries";
+import { declaredFor, declaredSeats, type Step } from "@/lib/declared-candidates";
 import { daysUntil } from "@/lib/filing-calendar";
 import { NEW_LINES_PAGE } from "@/lib/new-lines";
 import { filingDates, openCityRaces, openSpecials, stateRaces, type StateRaces } from "@/lib/races-2027";
@@ -17,12 +19,16 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = pageMetadata("/2027", "What you can still run for in 2027", "Every legislative seat, governor, special election and large city on a 2027 ballot, with the last day to file and the seats to look at first in Mississippi, New Jersey, Virginia, Louisiana and Kentucky.");
 
 /** Lines shown before the rest of a list goes under a button. */
-const DAYS = 8, UNTESTED = 6;
+const DAYS = 8, UNTESTED = 6, LISTED = 3;
 const COLUMNS = ["look", "untested", "general"] as const;
 const seatHref = ({ seat }: ShortlistSeat): string => `/priorities/${encodeURIComponent(seat.id)}`;
 /** "Trump +4.2", and the last general election where that is what makes the seat close. */
 const closeWords = ({ seat: { president, general } }: ShortlistSeat): string => [...(president ? [presidentWords(president)] : []), ...(general?.democraticMargin != null && (!president || Math.abs(president.margin) > CLOSE_GENERAL) ? [`decided by ${Math.abs(general.democraticMargin).toFixed(1)} points in ${general.year}`] : [])].join(", ");
 const left = (days: number): string => days === 0 ? "today" : days === 1 ? "tomorrow" : `${fmtCount(days)} days left`;
+
+const IN: Readonly<Record<Step, string>> = { running: "", registered: "", expected: " (expected)", considering: " (considering)" };
+/** Democrats who have said they want a seat that leans Democratic. */
+const alsoIn = ({ seat }: ShortlistSeat): string => (declaredFor(seat)?.others ?? []).filter(({ party }) => party === "Democratic").map(({ name, step }) => `${name}${IN[step]}`).join(", ");
 
 function SeatTable({ rows, label, why, now }: { rows: readonly ShortlistSeat[]; label: string; why: boolean; now: Date }) {
   return (
@@ -33,7 +39,7 @@ function SeatTable({ rows, label, why, now }: { rows: readonly ShortlistSeat[]; 
           const { seat, next, openings } = row, race = votesToWin(seat)[0]?.rows[0], special = specialFor(seat.id, now);
           return (
             <tr key={seat.id}>
-              <th scope="row"><Link prefetch={false} href={seatHref(row)}>{seat.label}</Link><small>{next.name ?? "A new member"} <span className={`party-letter holder-${next.party[0]}`}>{next.party === "Other" ? "Ind." : next.party[0]}</span></small></th>
+              <th scope="row"><Link prefetch={false} href={seatHref(row)}>{seat.label}</Link><small>{next.name ?? "A new member"} <span className={`party-letter holder-${next.party[0]}`}>{next.party === "Other" ? "Ind." : next.party[0]}</span></small>{alsoIn(row) && <small className="year-in">Also in: {alsoIn(row)}</small>}</th>
               <td>{seat.president ? presidentWords(seat.president) : "No figure"}</td>
               {why && <td>{openings.map(({ text }) => text).join(" ")}{special?.filingDeadline && <> <Link prefetch={false} className="short-from" href={`/special-elections#${special.id}`}>Special election<span className="sr-only"> for {seat.label}</span></Link></>}</td>}
               <td className="short-votes">{race ? <><PrivateLink href={`${seatHref(row)}/goals`}>{fmtCount(race.votesToWin)}<span className="sr-only"> votes to win {seat.label}, by precinct</span></PrivateLink><small>{race.evidence.label}</small></> : seat.primary?.line?.lastIn ? <><strong>{fmtCount(seat.primary.line.lastIn)}</strong><small>won the last of {seat.primary.places} places in {seat.primary.year}</small></> : "No count to work from"}</td>
@@ -46,7 +52,7 @@ function SeatTable({ rows, label, why, now }: { rows: readonly ShortlistSeat[]; 
 }
 
 function State({ state, now }: { state: StateRaces; now: Date }) {
-  const { entry, closed, groups, seats } = state, { look, untested } = groups, general = groups.general.filter(({ seat }, at, all) => all.findIndex((one) => one.seat.label === seat.label) === at), id = entry.id, rest = untested.slice(UNTESTED);
+  const { entry, closed, groups, seats } = state, { look, untested } = groups, general = groups.general.filter(({ seat }, at, all) => all.findIndex((one) => one.seat.label === seat.label) === at), id = entry.id, rest = untested.slice(UNTESTED), all = Object.values(groups).flat().map(({ seat }) => seat), running = declaredSeats(all);
   const days = entry.deadline.date ? daysUntil(entry.deadline.date, now) : null;
   return (
     <section className="short-group" id={id} aria-labelledby={`${id}-title`}>
@@ -61,6 +67,7 @@ function State({ state, now }: { state: StateRaces; now: Date }) {
         {rest.length > 0 && <details className="more-seats"><summary>{rest.length === 1 ? "One more" : `${fmtCount(rest.length)} more`} in {entry.stateName}</summary><SeatTable rows={rest} label={`${entry.stateName}: the rest nobody has tested`} why={false} now={now} /></details>}
       </>}
       {general.length > 0 && <><h3 className="short-rest">{SHORTLIST_GROUPS.general}</h3><p>{general.length === 1 ? "One race was close enough last time, for president or for the office itself: " : `${fmtCount(general.length)} races were close enough last time, for president or for the office itself. The closest for president come first: `}{general.slice(0, 12).map((row, at) => <span key={row.seat.id}>{at > 0 && ", "}<Link prefetch={false} className="year-seat" href={seatHref(row)}>{row.seat.label}</Link>{closeWords(row) && ` (${closeWords(row)})`}</span>)}{general.length > 12 ? <>, and <a href="/2027/seats.csv" download>{fmtCount(general.length - 12)} more in the CSV file</a></> : ""}.</p></>}
+      {running.length > 0 && <><h3 className="short-rest">Who says they are running</h3>{running.length > LISTED ? <details className="more-seats"><summary>{fmtCount(running.reduce((sum, { others }) => sum + others.length, 0))} people for {fmtCount(running.length)} seats, besides the holders</summary><DeclaredList seats={all} /></details> : <DeclaredList seats={all} />}</>}
     </section>
   );
 }
@@ -107,6 +114,7 @@ export default function Year2027() {
             <li>“{SHORTLIST_GROUPS.look}” means Harris carried the district and something is open: nobody defends it, or the holder had under {CLOSE_BELOW}% against other Democrats last time, or a new member won by less than {NEW_LEAD} points. These are the same rules as the <Link href="/shortlist">area shortlist</Link>, which adds what speaks for and against each seat.</li>
             <li>An untested member is not a weak one. It means the last election says nothing about how they would do against another Democrat.</li>
             <li>The votes to win come from an earlier turnout, named under each number. Follow the number for the same goal split by precinct.</li>
+            <li>“Also in” names Democrats who have said they are running or registered a committee, so far as Wikipedia’s pages and the news show. A seat without one may still have a candidate.</li>
             <li>Dates come from each state’s own calendar or its election law. Check with the election office before you rely on one. <Link href="/corrections">Tell us about a mistake</Link>.</li>
           </ul>
         </section>
