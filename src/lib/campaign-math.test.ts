@@ -163,7 +163,7 @@ describe("targetShare", () => {
     const one = targetShare("primary", 4, targets, null), two = targetShare("primary", 5, targets, seat({ advance: 2 }));
     expect(one.value).toBe(50);
     expect(one.source).toContain("top spot");
-    expect(one.source).toContain("No results are retained");
+    expect(one.source).toContain("Left Field has no results");
     expect(two.value).toBe(33.4);
     expect(two.source).toContain("top 2");
   });

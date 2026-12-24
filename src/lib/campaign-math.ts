@@ -136,7 +136,7 @@ export interface SharedRace { readonly race: Race; readonly places: number; read
 const votesText = (value: number): string => new Intl.NumberFormat("en-US").format(value);
 export function sharedWords({ race, places, year, lastIn, firstOut }: SharedRace): string {
   const name = race === "general" ? "general election" : "Democratic primary", rule = `This district fills ${places} seats together, and each voter can choose ${places} candidates.`;
-  if (year === null) return `${rule} No count of a ${name} is retained here, so there is no line to beat yet.`;
+  if (year === null) return `${rule} Left Field has no count of a ${name} here, so there is no line to beat yet.`;
   return lastIn !== null && firstOut !== null
     ? `${rule} In the ${year} ${name} the last candidate to win a ${race === "general" ? "seat" : "nomination"} had ${votesText(lastIn)} votes and the first to miss had ${votesText(firstOut)}.`
     : `${rule} Nobody missed out in the ${year} ${name}, so it shows no line to beat.`;
@@ -165,7 +165,7 @@ export function targetShare(race: Race, candidates: number, targets: readonly Ta
   const certain = 100 / (advance + 1), row = targets.find((target) => target.advance === advance && target.candidates === candidates);
   if (candidates <= advance + 1 && advance === 1) return { value: 50, label: "Half, plus one vote", source: "Enough to win against one opponent." };
   if (advance === 1 && seat?.runoffShare === 50) return { value: 50, label: "Half, plus one vote", source: "This state holds a runoff when nobody passes half." };
-  if (!row) return { value: oneDecimal(certain), label: `${oneDecimal(certain)}%`, source: `More than this always places a candidate in the top ${advance === 1 ? "spot" : advance}. No results are retained for a field like this one.` };
+  if (!row) return { value: oneDecimal(certain), label: `${oneDecimal(certain)}%`, source: `More than this always places a candidate in the top ${advance === 1 ? "spot" : advance}. Left Field has no results for a field like this one.` };
   if (seat?.runoffShare && advance === 1 && seat.runoffShare > row.share) return { value: seat.runoffShare, label: `${seat.runoffShare}%`, source: "Below this share the state can hold a runoff." };
   return advance === 1
     ? { value: row.share, label: `${row.share}%`, source: `In nine of ten Democratic primaries with ${field} candidates in 2026, second place finished below this (${row.contests} primaries). The median winner took ${row.medianLast}%.` }

@@ -21,8 +21,8 @@ const OUTCOME_LABELS: Readonly<Record<Outcome, string>> = {
   incumbent_won: "Won re-election",
   open_seat_held: "Open seat held by the same party",
   open_seat_flipped: "Open seat changed party",
-  seat_changed_hands: "New holder seated; how is not retained",
-  unknown: "No retained evidence yet",
+  seat_changed_hands: "New holder seated; how is not on record",
+  unknown: "No evidence yet",
 };
 
 const EVIDENCE_LABELS: Readonly<Record<EvidenceGrade, string>> = {
@@ -38,8 +38,8 @@ const EVIDENCE_LABELS: Readonly<Record<EvidenceGrade, string>> = {
 const CONTEST_STATUS_LABELS: Readonly<Record<ContestStatus, string>> = {
   won: "won",
   lost: "lost",
-  pending: "pending (count not certified, or runoff result not retained)",
-  unknown: "no retained contest",
+  pending: "pending (count not certified, or no runoff result yet)",
+  unknown: "no contest on record",
   not_applicable: "not on this ballot",
 };
 
@@ -52,7 +52,7 @@ const CANDIDACY_LABELS: Readonly<Record<CandidacyStatus, string>> = {
 };
 
 const PRIMARY_STAGE_LABELS: Readonly<Record<PrimaryStage, string>> = {
-  unknown: "No retained primary",
+  unknown: "No primary on record",
   won: "Won the primary",
   lost: "Lost the primary",
   pending: "Pending",
@@ -87,7 +87,7 @@ export function outcomeFor(seatId: string): SeatOutcomeRow | undefined {
 
 /** What a seat whose listed election has been held says about its result; names an earlier holder when the brief's has changed. */
 export function heldResultLabel(row: SeatOutcomeRow | undefined, year: number, currentHolderId: string): string {
-  if (!row || row.outcome === "unknown") return `${year} result not retained`;
+  if (!row || row.outcome === "unknown") return `${year} result not on record`;
   return `${year}: ${outcomeLabel(row.outcome)}${row.holderId === currentHolderId ? "" : ` (${row.holderName})`}`;
 }
 

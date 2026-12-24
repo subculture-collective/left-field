@@ -41,7 +41,7 @@ export default async function CampaignMath({ searchParams }: Props) {
         <section className="finder-reading" aria-labelledby="plan-sources">
           <h2 id="plan-sources">Measured and guessed</h2>
           <ul>
-            <li><strong>Measured.</strong> Turnout, the share to aim for and the party vote a general election starts with come from the results Left Field retains. <Link href="/methodology#planning">How they are worked out</Link>.</li>
+            <li><strong>Measured.</strong> Turnout, the share to aim for and the party vote a general election starts with come from past results. <Link href="/methodology#planning">How they are worked out</Link>.</li>
             <li><strong>Guessed.</strong> Contact rates, how many conversations end with a supporter, and prices are starting guesses. Your first two weekends of canvassing will tell you more than they do.</li>
             <li><strong>Why a general election starts with a lower rate.</strong> Across 49 field experiments, the average effect of campaign contact on who people voted for in a general election was close to zero. Contact changed more votes in primaries and on ballot measures, where voters have no party label to go by (<a href="https://www.cambridge.org/core/journals/american-political-science-review/article/minimal-persuasive-effects-of-campaign-contact-in-general-elections-evidence-from-49-field-experiments/753665A313C4AB433DBF7110299B7433">Kalla and Broockman, 2018</a>). In a general election, count mostly on getting your own supporters to vote.</li>
             <li>The plan says what winning would take. It does not say how likely winning is.</li>

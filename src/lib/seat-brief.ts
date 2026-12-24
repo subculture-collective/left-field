@@ -54,7 +54,7 @@ function ballotsOf(id: string, title: string, election: SeatElection): Ballot[] 
   const notes = [
     ...(election.special ? ["A special election."] : []),
     ...(election.places > 1 ? [election.kind === "all_party_primary" ? `The top ${election.places} go on to the general election.` : `${election.places} seats were filled together, and each voter could choose that many candidates.`] : []),
-    ...(election.certified ? [] : ["The retained count is not certified."]),
+    ...(election.certified ? [] : ["This count is not certified."]),
     ...(election.settledBy?.value ? [election.settledBy.value] : []),
     ...(total === null ? ["The state named its unopposed candidates without printing a count."] : []),
     ...(election.runoff ? ["Nobody passed the share the state requires, so a runoff followed."] : []),
@@ -70,7 +70,7 @@ function primaryBallot(id: string, title: string, contest: StatePrimaryContest):
     notes: [
       ...(contest.special ? ["A special election."] : []),
       ...(contest.system !== "partisan" ? [`Every party shared this ballot. The top ${contest.advance} go on to the general election.`] : []),
-      ...(contest.countStatus === "certified" ? [] : ["The retained count is not certified."]),
+      ...(contest.countStatus === "certified" ? [] : ["This count is not certified."]),
       ...(total === null ? ["The state named its unopposed candidate without printing a count."] : []),
     ],
   };

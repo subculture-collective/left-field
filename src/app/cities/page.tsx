@@ -23,7 +23,7 @@ function Row({ city, now }: { city: CityElection; now: Date }) {
   return (
     <tr id={city.id} className={filingClosed(city, now) ? "date-past" : undefined}>
       <th scope="row">{deadline.date ? fmtDate(deadline.date) : "Not confirmed"}<small>{deadline.date ? [time && capital(time), left(deadline.date, now)].filter(Boolean).join(", ") : ""}</small></th>
-      <td className="city-name"><strong>{name}</strong>{margin ? <small title="President, 2024">{margin}</small> : <small><Gap reason="The city’s own vote for president in 2024 is not retained.">No 2024 figure</Gap></small>}</td>
+      <td className="city-name"><strong>{name}</strong>{margin ? <small title="President, 2024">{margin}</small> : <small><Gap reason="Left Field does not have the city’s own vote for president in 2024.">No 2024 figure</Gap></small>}</td>
       <td className="city-offices">{city.offices.map((office) => <span key={`${office.name} ${office.how ?? ""}`}>{office.name}{seatsUp(office) && <small>{seatsUp(office)}</small>}</span>)}</td>
       <td className="city-dates">{city.general ? fmtDate(city.general) : "Not confirmed"}{primary?.date && <small>{primary.kind?.startsWith("preliminary") ? "Preliminary" : primary.kind?.startsWith("first") ? "First round" : "Primary"} {fmtDate(primary.date)}</small>}{runoff && <small>Runoff {fmtDate(runoff)}</small>}</td>
       <td className="city-basis">{CITY_BASIS_WORDS[deadline.basis]}</td>

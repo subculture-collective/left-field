@@ -129,14 +129,14 @@ export default async function SeatBriefPage({ params }: Props) {
                 ))}
               </table>
             )}
-            {races.length === 0 && planned.shared.length === 0 && <p className="seat-gap">No vote count or presidential figure is retained for this seat, so there is no number to work from.</p>}
+            {races.length === 0 && planned.shared.length === 0 && <p className="seat-gap">Left Field has no vote count or presidential figure for this seat, so there is no number to work from.</p>}
             {races.map((race) => race.crowded.length > 0 && <p key={race.race} className="seat-note">With more opponents a lower share can win. In nine of ten 2026 Democratic primaries, {race.crowded.map(({ candidates, share }) => `${share}% beat every rival in a field of ${["three", "four", "five", "six"][candidates - 3]}`).join(", and ")}.</p>)}
             {races[0] && <p>As a check on scale: starting with {races[0].values.base}% support, winning at the first figure means about {fmtCount(races[0].plan.conversations)} conversations, or {fmtCount(races[0].plan.shiftsPerWeek)} volunteer shifts a week for {races[0].values.weeks} weeks. The contact rates behind that are starting guesses. <PrivateLink href={`/tools/campaign-math?seat=${encodeURIComponent(seat.id)}`}>Change them</PrivateLink>.</p>}
           </section>
 
           <section aria-labelledby="b-ran">
             <h2 id="b-ran"><span>3</span> Who has run here</h2>
-            {ballots.length > 0 ? <div className="brief-ballots">{ballots.map((ballot) => <BallotTable key={ballot.id} ballot={ballot} />)}</div> : <p className="seat-gap">No earlier contest for this seat is retained.</p>}
+            {ballots.length > 0 ? <div className="brief-ballots">{ballots.map((ballot) => <BallotTable key={ballot.id} ballot={ballot} />)}</div> : <p className="seat-gap">Left Field has no earlier contest for this seat.</p>}
             {close?.checked && <div className="close-notes"><p><b>{seat.holder}.</b> {cameIn(close.checked)}</p><RaceNotes one={close} /></div>}
             {!seat.primary && seat.primaryReason && <p className="seat-gap">Primary: {seat.primaryReason}</p>}
             {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
@@ -158,7 +158,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <h2 id="b-money"><span>5</span> Money</h2>
             {row && federal && row.incumbentCashOnHand !== null
               ? <p className="seat-say">{seat.holder} reported <strong>{fmtMoney(row.incumbentCashOnHand)}</strong> on hand{row.incumbentReceipts === null ? "" : `, ${fmtMoney(row.incumbentReceipts)} raised`}{row.incumbentDisbursements === null ? "" : ` and ${fmtMoney(row.incumbentDisbursements)} spent`}{row.financeCoverageThrough ? `, through ${fmtDate(row.financeCoverageThrough)}` : ""}. Federal Election Commission.</p>
-              : hasAccounts(seat) ? <LegislativeAccounts seat={seat} most={4} /> : <p className="seat-gap">{federal ? "No finance report for the holder is retained." : "Left Field has campaign totals only for legislative seats in Massachusetts. Your state’s campaign finance office will have the reports."}</p>}
+              : hasAccounts(seat) ? <LegislativeAccounts seat={seat} most={4} /> : <p className="seat-gap">{federal ? "Left Field has no finance report for the holder." : "Left Field has campaign totals only for legislative seats in Massachusetts. Your state’s campaign finance office will have the reports."}</p>}
             {(seat.chamber === "state_house" || seat.chamber === "state_senate") && <LegislativeCostLine seat={seat} held={seat.party === "Democratic"} />}
             {paid && <><h3>Who pays for {seat.holder}</h3><MemberMoneyDetail row={paid} most={6} links={false} /></>}
             {seat.chamber === "house" && <><h3>What a primary here costs</h3><PrimaryMoney seat={seat} memberId={row?.bioguideId} most={5} links={false} /></>}
@@ -195,9 +195,9 @@ export default async function SeatBriefPage({ params }: Props) {
           <section aria-labelledby="b-sources">
             <h2 id="b-sources"><span>9</span> Where this comes from</h2>
             <BriefHours rows={BRIEF_NOTE_IDS.map((noteId) => ({ id: noteId, title: BRIEF_NOTES[noteId].title }))} />
-            <h3>From Left Field’s retained records</h3>
+            <h3>From Left Field’s records</h3>
             <ul className="brief-sources">
-              {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s retained returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
+              {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s copy of the returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
               <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : "an estimate from precinct returns" : "none for this seat"}.</li>
               {place === "district" && <li>Votes by precinct: 2024 precinct returns collected by the MIT Election Data and Science Lab.</li>}
               <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>

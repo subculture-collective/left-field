@@ -68,7 +68,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
           <div className="plan-choice" role="radiogroup" aria-label="Which election">
             {(["primary", "general"] as const).map((choice) => <label key={choice}><input type="radio" name="race" value={choice} checked={race === choice} onChange={() => { setRace(choice); setOverrides((current) => drop(RACE_FIELDS, current)); }} /> {choice === "primary" ? "Primary" : "General election"}</label>)}
           </div>
-          {field("turnout", evidence.length > 0 ? "Start from a count below, or enter your own." : seat ? "No count is retained for this race. This number only fills the space: enter your own." : "This number only fills the space until you start from a seat or enter your own.")}
+          {field("turnout", evidence.length > 0 ? "Start from a count below, or enter your own." : seat ? "Left Field has no count for this race. This number only fills the space: enter your own." : "This number only fills the space until you start from a seat or enter your own.")}
           {evidence.length > 0 && <EvidencePicker evidence={evidence} value={values.turnout} pick={(value) => set("turnout", value)} />}
           {race === "primary" && <div className="plan-field"><label htmlFor="plan-candidates">Candidates</label><span className="plan-input"><select id="plan-candidates" value={candidates} onChange={(event) => { setCandidates(Number(event.target.value)); setOverrides((current) => drop(["share"], current)); }}>{candidateCounts(seat).map((value) => <option key={value} value={value}>{value === 6 ? "6 or more" : value}</option>)}</select></span></div>}
           {field("share", target.source)}

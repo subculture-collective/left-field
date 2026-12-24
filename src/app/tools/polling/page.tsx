@@ -48,7 +48,7 @@ export default async function PollingToolPage({ searchParams }: { searchParams: 
           <section className="poll-known" aria-labelledby="known-title">
             <h2 id="known-title">Check your sample against real votes</h2>
             <p>Voters in {seat.label} have already answered these. Ask one or two of them, then compare the weighted answer with the count. A gap much wider than the margin means the sample is missing people the weights cannot replace.</p>
-            {known.length === 0 ? <p className="seat-gap">Left Field retains no past result that can be placed in this district.</p> : (
+            {known.length === 0 ? <p className="seat-gap">Left Field has no past result that can be placed in this district.</p> : (
               <div className="table-wrap">
                 <table className="poll-known-table">
                   <thead><tr><th scope="col">Question to ask</th><th scope="col">The count</th></tr></thead>

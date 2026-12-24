@@ -72,7 +72,7 @@ export function readRace(row: ListedRace, checked: Checked | undefined = CHECKED
     filingDeadline: checked?.filingDeadline ?? null, filingNote: checked?.filingNote ?? null,
     official: checked?.official ?? null, sources: checked?.sources ?? [], confidence: checked?.confidence ?? "none", checkedOn: checked?.on ?? null,
     candidates: [...row.candidates.filter(({ name }) => !out.includes(name) && !added.some((one) => one.name === name)), ...added], endorsed: checked?.endorsed ?? [], successor: checked?.successor ?? null,
-    president: district?.president ?? null, presidentReason: district ? district.presidentReason : "No presidential figure is retained for this district.", seat,
+    president: district?.president ?? null, presidentReason: district ? district.presidentReason : "Left Field has no presidential figure for this district.", seat,
   };
 }
 let all: readonly SpecialElection[] | undefined;

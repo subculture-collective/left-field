@@ -61,7 +61,7 @@ test("offers only coming elections and never calls 2026 the next one", async ({ 
   await expect(page).toHaveURL(/cycle=2027/);
   await expect(page.locator(".priority-entry").first()).toContainText("next election 2027");
   await navigate(page, "/?chamber=house");
-  await expect(page.locator(".priority-entry").first()).toContainText(/2026(:| result not retained)/);
+  await expect(page.locator(".priority-entry").first()).toContainText(/2026(:| result not on record)/);
 
   await navigate(page, "/map");
   const toggle = page.getByRole("checkbox", { name: "Only seats on the 2026 ballot" });

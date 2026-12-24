@@ -17,7 +17,7 @@ function Row({ one }: { one: ClosePrimary }) {
       <th scope="row"><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link><small>{seat.holder}</small></th>
       <td data-label="Apart"><strong>{votesApart(one)}</strong><small>of {fmtCount(runoff ? runoff.holder.votes + runoff.next.votes : one.votes)} cast</small></td>
       <td data-label="2026 primary">{one.share.toFixed(1)}% to {next.name}’s {one.nextShare.toFixed(1)}%{one.running > 2 && `, ${one.running} running`}{runoff && <small>Runoff: {fmtCount(runoff.holder.votes)} to {runoff.next.name}’s {fmtCount(runoff.next.votes)}</small>}</td>
-      <td data-label="The district">{seat.general ? generalWords(seat.general) : "No general retained"}<small>{seat.president ? `${presidentWords(seat.president)} for president` : "No vote for president by district"}</small></td>
+      <td data-label="The district">{seat.general ? generalWords(seat.general) : "No general election on record"}<small>{seat.president ? `${presidentWords(seat.president)} for president` : "No vote for president by district"}</small></td>
       <td className="close-notes" data-label="What we found">{checked ? <><p>{cameIn(checked)}{checked.sinceUrl && <> <a href={checked.sinceUrl}>Source<span className="sr-only"> for {seat.holder}’s time in office</span></a></>}</p><RaceNotes one={one} /></> : <p>Not read about yet.</p>}<p className="close-next">{seat.nextElection ? `Next up in ${seat.nextElection}.` : ""}</p></td>
     </tr>
   );

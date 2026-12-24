@@ -93,8 +93,8 @@ describe("state-legislative seat record", () => {
 
   it("says why a seat has no last primary", () => {
     expect(reasonOf(record("seat_state_va_lower_10_1").lastPrimary)).toBe("The Democratic Party nominated Dan I. Helmer for this seat in 2025 without a state-run primary.");
-    expect(reasonOf(record("seat_state_de_upper_6_1").lastPrimary)).toContain("The latest one retained is from 2022");
-    expect(reasonOf(record("seat_state_ms_lower_22_1").lastPrimary)).toBe("No primary for this seat is retained.");
+    expect(reasonOf(record("seat_state_de_upper_6_1").lastPrimary)).toContain("The latest one it has is from 2022");
+    expect(reasonOf(record("seat_state_ms_lower_22_1").lastPrimary)).toBe("Left Field has no primary for this seat.");
   });
 
   it("has a record with its reason for an unscored seat, and none for an unknown id", () => {

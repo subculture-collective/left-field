@@ -7,7 +7,7 @@ import { getDefaultPriorityRepository } from "@/lib/priority-index-store";
 import { readPreElectionSnapshot2026 } from "@/rapid-acquisition/pre-election-snapshot-2026";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata("/outcomes", "How the index did in 2026", "The Priority Index as it stood on election day beside what the retained evidence says happened in each seat, with every unknown left visible.");
+export const metadata: Metadata = pageMetadata("/outcomes", "How the index did in 2026", "The Priority Index as it stood on election day beside what happened in each seat, with every unknown left visible.");
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 

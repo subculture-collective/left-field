@@ -49,7 +49,7 @@ export function MethodSeatFacts() {
       </section>
 
       <section className="record-section" id="planning">
-        <div className="section-heading-pair"><div><p className="eyebrow">PLANNING TOOLS</p><h2>Where the starting numbers come from</h2></div><p>The <PrivateLink href="/tools/campaign-math">campaign math</PrivateLink> page starts from retained results where it can and marks everything else as a guess.</p></div>
+        <div className="section-heading-pair"><div><p className="eyebrow">PLANNING TOOLS</p><h2>Where the starting numbers come from</h2></div><p>The <PrivateLink href="/tools/campaign-math">campaign math</PrivateLink> page starts from past results where it can and marks everything else as a guess.</p></div>
         <div className="table-wrap" tabIndex={0} role="region" aria-label="Primaries by number of candidates. Scroll horizontally to view all columns."><table>
           <caption>Democratic primaries for one nominee in 2026, by number of candidates on the ballot</caption>
           <thead><tr><th scope="col">Candidates</th><th scope="col">Primaries</th><th scope="col">Share to aim for</th><th scope="col">Median winner</th></tr></thead>

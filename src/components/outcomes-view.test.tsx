@@ -66,11 +66,11 @@ describe("OutcomesView", () => {
     expect(within(coverage).getByText(/no contest for district/)).toBeTruthy();
     const summary = screen.getByRole("table", { name: /outcomes by chamber/i });
     const headers = within(summary).getAllByRole("columnheader").map((cell) => cell.textContent);
-    expect(headers[1]).toBe("No retained evidence yet");
+    expect(headers[1]).toBe("No evidence yet");
     expect(screen.getAllByRole("table", { name: /outcomes by score band/i })).toHaveLength(2);
     // The primary record counts won primaries and gives the loss share of the settled ones, or a dash when none settled.
     const primary = screen.getByRole("table", { name: /House primary record/i });
-    expect(within(primary).getAllByRole("columnheader").map((cell) => cell.textContent)[2]).toBe("No retained primary");
+    expect(within(primary).getAllByRole("columnheader").map((cell) => cell.textContent)[2]).toBe("No primary on record");
     expect(within(primary).getByText("100.0% (1 of 1)")).toBeTruthy();
     expect(within(primary).getByText("25.0% (1 of 4)")).toBeTruthy();
     expect(within(primary).getByText("—")).toBeTruthy();
@@ -132,7 +132,7 @@ describe("OutcomeLine", () => {
   it("says how a seat came to its new holder once November's count does", () => {
     render(<OutcomeLine row={rowOf({ outcome: "seat_changed_hands", evidence: "roster_change", holderName: "Jon Husted" })} currentHolderId="B000944" seat={seatFactsFor("seat_senate_oh_3_current")!} />);
     expect(screen.getByText(/Sherrod Brown won the 2026 general election with 50\.2%\./).textContent).toContain("Jon Husted held the seat before.");
-    expect(screen.queryByText(/not retained/)).toBeNull();
+    expect(screen.queryByText(/not on record/)).toBeNull();
   });
 
   it("says a seat is not on the ballot, or that nothing is retained yet", () => {

@@ -15,21 +15,21 @@ const votes = (contest: SeatContest): ReactNode => contest.totalVotes === null ?
 
 export function PrimaryCell({ seat }: { seat: Pick<SeatFacts, "primary" | "primaryReason"> }) {
   const { primary } = seat;
-  if (!primary) return <Gap reason={seat.primaryReason ?? "No primary is retained."} />;
+  if (!primary) return <Gap reason={seat.primaryReason ?? "Left Field has no primary result here."} />;
   const where = `${primary.year}${primary.kind === "all_party_primary" ? ", all parties" : ""}`;
   if (!primary.contested) return <><span>Unopposed</span><small>{where}</small>{votes(primary)}</>;
-  if (primary.share === null) return <><Gap reason={primary.holderReason ?? "The holder's share is not retained."}>Holder not on the ballot</Gap><small>{where}</small>{votes(primary)}</>;
+  if (primary.share === null) return <><Gap reason={primary.holderReason ?? "The holder's share is not on record."}>Holder not on the ballot</Gap><small>{where}</small>{votes(primary)}</>;
   return <><span>{primary.won === false ? "Lost with " : ""}<strong>{percent(primary.share)}</strong></span><small>{where}{primary.places > 1 ? `, ${primary.places} places` : ""}</small>{votes(primary)}</>;
 }
 
 export function GeneralCell({ seat }: { seat: Pick<SeatFacts, "general" | "generalReason"> }) {
   const { general } = seat;
-  if (!general) return <Gap reason={seat.generalReason ?? "No general election is retained."} />;
+  if (!general) return <Gap reason={seat.generalReason ?? "Left Field has no general election result here."} />;
   return <><span>{generalWords(general)}</span><small>{general.year}{general.won === false ? ", holder lost" : ""}</small>{votes(general)}</>;
 }
 
 export function PresidentCell({ seat }: { seat: Pick<SeatFacts, "president" | "presidentReason"> }) {
-  if (!seat.president) return <Gap reason={seat.presidentReason ?? "No figure is retained."} />;
+  if (!seat.president) return <Gap reason={seat.presidentReason ?? "Left Field has no figure for this seat."} />;
   return <><span>{presidentWords(seat.president)}</span>{seat.president.quality === "estimate" && <small>Estimate</small>}</>;
 }
 

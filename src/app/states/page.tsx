@@ -37,7 +37,7 @@ export default function States() {
             ))}</tbody>
           </table>
         </div>
-        <p className="seat-note">The primary counts cover Democrats who hold any seat here, from the legislature to Congress. A dash means no primary is retained for them, every party shares one primary ballot, or no date is set. Nebraska’s legislators are elected without party labels.</p>
+        <p className="seat-note">The primary counts cover Democrats who hold any seat here, from the legislature to Congress. A dash means Left Field has no primary results for them, every party shares one primary ballot, or no date is set. Nebraska’s legislators are elected without party labels.</p>
       </main>
     </Shell>
   );

@@ -29,7 +29,7 @@ function Row({ race, now }: { race: SpecialElection; now: Date }) {
   return (
     <tr id={race.id} className={filingShut(race, now) ? "date-past" : undefined}>
       <th scope="row">{race.filingDeadline ? fmtDate(race.filingDeadline) : "Not set"}{race.filingDeadline && <small>{daysLeft(race.filingDeadline, now)}</small>}</th>
-      <td className="city-name">{race.seat ? <Link prefetch={false} href={`/priorities/${encodeURIComponent(race.seat.id)}`}><strong>{race.office}</strong></Link> : <strong>{race.office}</strong>}<small>{race.president ? presidentWords(race.president) : <Gap reason={race.presidentReason ?? "No figure is retained."}>No 2024 figure</Gap>}</small></td>
+      <td className="city-name">{race.seat ? <Link prefetch={false} href={`/priorities/${encodeURIComponent(race.seat.id)}`}><strong>{race.office}</strong></Link> : <strong>{race.office}</strong>}<small>{race.president ? presidentWords(race.president) : <Gap reason={race.presidentReason ?? "Left Field has no figure for this seat."}>No 2024 figure</Gap>}</small></td>
       <td className="city-dates">{race.date ? fmtDate(race.date) : "Not set"}{race.primary && <small>Primary {fmtDate(race.primary)}</small>}{race.runoff && <small>{runoffName(race)} {fmtDate(race.runoff)}</small>}</td>
       <td className="race-running">{race.candidates.length === 0 ? "Nobody named yet" : byParty(race.candidates).map(([party, names]) => <p key={party}><b>{party}</b> {names.join(", ")}</p>)}</td>
       <td className="race-more">

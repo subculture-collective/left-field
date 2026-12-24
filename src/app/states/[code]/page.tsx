@@ -41,7 +41,7 @@ const daysLeft = (date: string, now: Date): string => { const left = daysUntil(d
 
 function Offices({ code, offices }: { code: string; offices: readonly OfficeSummary[] }) {
   const link = (office: OfficeSummary, count: number, query: Partial<SeatQuery>): ReactNode => count === 0 ? "0" : <Link prefetch={false} href={`/find${seatQuerySearch({ state: code, chamber: office.chamber, ...query })}`}>{fmtCount(count)}</Link>;
-  const primary = (office: OfficeSummary, count: number, key: string): ReactNode => office.primaries === 0 ? <Gap reason={office.democratic === 0 ? "No Democrat holds one of these seats." : "No primary for these seats is retained."} /> : link(office, count, { party: "D", primary: key });
+  const primary = (office: OfficeSummary, count: number, key: string): ReactNode => office.primaries === 0 ? <Gap reason={office.democratic === 0 ? "No Democrat holds one of these seats." : "Left Field has no primary results for these seats."} /> : link(office, count, { party: "D", primary: key });
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label="Seats by office">
       <table className="area-table office-table">
@@ -55,7 +55,7 @@ function Offices({ code, offices }: { code: string; offices: readonly OfficeSumm
               <td>{link(office, office.democratic, { party: "D" })}</td><td>{link(office, office.republican, { party: "R" })}</td>
               <td>{primary(office, office.opposed, "contested")}{office.primaries > 0 && <small>of {fmtCount(office.primaries)}{office.under60 === null ? ", all parties on one ballot" : ""}</small>}</td><td>{office.under60 === null ? <Gap reason="Every party’s candidates share one primary ballot here, so a share of it is not a share of the party." /> : primary(office, office.under60, "under60")}</td>
               <td>{link(office, office.crossed, { party: "R", president: "harris" })}</td>
-              <td>{office.votesToWin === null ? <Gap reason={office.contests === 0 ? "No contested Democratic primary with a vote count is retained." : `Only ${office.contests} contested Democratic ${office.contests === 1 ? "primary is" : "primaries are"} retained, too few to call one typical.`} /> : <strong>{fmtCount(office.votesToWin)}</strong>}</td>
+              <td>{office.votesToWin === null ? <Gap reason={office.contests === 0 ? "Left Field has no contested Democratic primary here with a vote count." : `Left Field has only ${office.contests} contested Democratic ${office.contests === 1 ? "primary" : "primaries"} here, too few to call one typical.`} /> : <strong>{fmtCount(office.votesToWin)}</strong>}</td>
             </tr>
           ))}
         </tbody>
@@ -176,7 +176,7 @@ export default async function StatePage({ params }: Props) {
         <section className="record-section" aria-labelledby="offices-title">
           <h2 id="offices-title">Office by office</h2>
           <Offices code={state.code} offices={offices} />
-          <p className="seat-note">Each count opens the seats behind it. Primaries are the last one retained for each current holder. A typical primary is the middle one of those a Democratic holder had to contest, and the figure is one vote more than half of it.</p>
+          <p className="seat-note">Each count opens the seats behind it. Primaries are the last one on record for each current holder. A typical primary is the middle one of those a Democratic holder had to contest, and the figure is one vote more than half of it.</p>
         </section>
 
         <section className="record-section" aria-labelledby="leads-title">
@@ -202,7 +202,7 @@ export default async function StatePage({ params }: Props) {
           {state.legislature.placed > 0 ? <>
             <MarginChart data={state.legislature} name={name} />
             <p className="seat-note">{fmtCount(state.legislature.placed)} legislative seats by who carried the district in 2024{nonpartisan ? "" : " and who holds it now"}{state.legislature.missing > 0 ? `. ${fmtCount(state.legislature.missing)} more have no presidential figure for their district` : ""}.{nonpartisan ? "" : " Toward the right, the Democratic primary usually decides the seat. A seat held against the vote stands on the other party’s side of the middle."}</p>
-          </> : <p className="seat-gap">The 2024 vote for president is not retained by legislative district for {name}.</p>}
+          </> : <p className="seat-gap">Left Field has no 2024 vote for president by legislative district for {name}.</p>}
         </section>}
 
         <section className="record-section" aria-labelledby="filing-title">
@@ -228,7 +228,7 @@ export default async function StatePage({ params }: Props) {
               <p><strong>{statewideShare.toFixed(1)}%</strong> {question.stand}<small>{question.year}, {QUESTION_TOPICS[question.topic]}. {question.name}</small></p>
               {placed ? <p>It won in {fmtCount(placed.wonBy)} of {fmtCount(placed.seats)} districts. {placed.crossover > 0 ? `Trump carried ${fmtCount(placed.crossover)} of those.` : ""} <Link prefetch={false} href={`/find${seatQuerySearch({ state: state.code, chamber: placed.chamber, issue: question.id, sort: "issue" })}`}>The districts</Link></p> : <p className="seat-gap">The state’s precincts cannot be placed in its districts, so only the statewide count is kept.</p>}
             </li>
-          ))}</ul> : <p className="seat-gap">No statewide ballot question since 2022 is retained for {name}. A seat’s page shows how similar districts elsewhere voted.</p>}
+          ))}</ul> : <p className="seat-gap">Left Field has no statewide ballot question since 2022 for {name}. A seat’s page shows how similar districts elsewhere voted.</p>}
         </section>}
 
         {!district && <section className="record-section" aria-labelledby="run-title">

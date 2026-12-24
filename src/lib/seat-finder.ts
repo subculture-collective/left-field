@@ -50,7 +50,7 @@ export const PRIMARY_CHOICES: Readonly<Record<string, Choice>> = {
   lost: { label: "Holder lost", test: (seat) => seat.primary?.won === false },
   contested: { label: "Contested", test: (seat) => seat.primary?.contested === true },
   unopposed: { label: "Unopposed", test: (seat) => seat.primary?.contested === false },
-  none: { label: "None retained", test: (seat) => seat.primary === null },
+  none: { label: "None on record", test: (seat) => seat.primary === null },
 };
 export const GENERAL_CHOICES: Readonly<Record<string, Choice>> = {
   no_democrat: { label: "No Democrat ran", test: (seat) => seat.general !== null && seat.general.democrats === 0 },
@@ -58,7 +58,7 @@ export const GENERAL_CHOICES: Readonly<Record<string, Choice>> = {
   new: { label: "Somebody new won in 2026", test: (seat) => NEW_SEATS.has(seat.id) },
   within5: { label: "Decided by 5 points or less", test: (seat) => close(seat, 5) },
   within10: { label: "Decided by 10 points or less", test: (seat) => close(seat, 10) },
-  none: { label: "Not retained", test: (seat) => seat.general === null },
+  none: { label: "Not on record", test: (seat) => seat.general === null },
 };
 export const PRESIDENT_CHOICES: Readonly<Record<string, Choice>> = {
   harris: { label: "Harris carried it", test: (seat) => (margin(seat) ?? 0) > 0 },
