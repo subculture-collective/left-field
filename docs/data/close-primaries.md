@@ -9,9 +9,9 @@ Written 2026-12-23 for issues #108 and #126. Page: `/close-primaries`. This is r
 - a Democrat holds it, in a state house or senate;
 - the last primary was in 2026, filled one seat, was held by the Democratic Party alone and had more than one candidate;
 - the holder won it with less than 60% of the votes for named candidates in the first round;
-- the last general election was won by 20 points or more, or had no Republican.
+- the last general election was won by 20 points or more, or had no Republican. Without a Republican that election says little about the district, so one that Harris lost in 2024, or won by less than 10 points, is left out. Where no presidential figure exists for the district, the seat stays.
 
-On December 24, 2026 that gives 82 seats in 25 states. Two of them, ME Senate 30 and NM House 41, came with v1.33, which matched their holders to the ballot (#123). Issue #108 counted 49 on December 21. The difference is the holder-name fixes of #102 and new rosters, which added people first elected in November 2026.
+On December 24, 2026 that gives 89 seats in 26 states. Two of them, ME Senate 30 and NM House 41, came with v1.33, which matched their holders to the ballot (#123). Eleven in Florida, Hawaii and Oklahoma came with v1.34, which records seats filled without a November race (`docs/data/state-legislative-seat-record.md`). Six seats have notes but are left off the list as swing districts: FL House 47, HI House 36, ME Senate 21, RI House 14, RI Senate 19 and SC House 54. Their seat pages show the notes. Issue #108 counted 49 on December 21. The difference is the holder-name fixes of #102 and new rosters, which added people first elected in November 2026.
 
 ## What was read by hand
 
@@ -28,7 +28,7 @@ On December 24, 2026 that gives 82 seats in 25 states. Two of them, ME Senate 30
 | `about` | One or two sentences on what the race was about, in our words |
 | `later` | What happened after the primary |
 
-Of the 80, 59 were members defending the seat and 21 were new to it.
+Of the 95 seats with notes, 64 were members defending the seat and 31 were new to it.
 
 ## Backers of the runner-up
 
@@ -40,7 +40,9 @@ Three differences from that record:
 - Atlanta DSA's voter guide is not counted. It is a table of candidates' answers with no recommendation, and says it is "distinct from our endorsement process".
 - DSA chapters were checked through chapter sites that opened and through news reports. Several chapter sites did not open, among them Providence, Dallas, Hawaii, Columbus and Delaware.
 
-Twelve runners-up had such backing: six from a Working Families Party alone, one from Leaders We Deserve, one from Our Revolution, one from DSA alone, and three from two organizations. All twelve lost, by definition.
+Thirteen runners-up had such backing: six from a Working Families Party alone, one from Leaders We Deserve, one from Our Revolution, two from DSA alone, and three from two organizations. All thirteen lost, by definition.
+
+Two claims were left out because no page by the group could be opened: Our Revolution and Sunrise Movement for Antione Fields (FL House 21), whose own site names them, and Our Revolution for Nadia Alves (HI House 28), which one blog reports.
 
 ## Not found
 

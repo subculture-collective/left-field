@@ -11,10 +11,11 @@ import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislati
  *
  * The rule picks the seats from the retained counts: a Democrat holds it, one seat was filled, the 2026 Democratic
  * primary had more than one candidate, the holder won it with less than 60% of the first round, and the last general was
- * won by 20 points or more or had no Republican. What people found by reading about each race is kept apart, in
+ * won by 20 points or more. Where that general had no Republican it says little about the district, so a district Harris
+ * lost or won by under 10 points is left off the list. What people found by reading about each race is kept apart, in
  * close-primaries-checked.json.
  */
-export const CLOSE_BELOW = 60, SAFE_LEAD = 20;
+export const CLOSE_BELOW = 60, SAFE_LEAD = 20, SAFE_FOR_HARRIS = 10;
 
 /** One of six organizations that publish endorsements in a form that can be cited; see docs/data/close-primaries.md. */
 export interface RunnerUpBacker { readonly name: string; readonly unit?: string; readonly kind: "endorsed" | "listed"; readonly quote: string; readonly url: string; readonly date?: string }
@@ -41,8 +42,11 @@ const standing = (election: SeatElection): readonly Runner[] => election.candida
 const chosen = (seat: SeatFacts): boolean => (seat.chamber === "state_house" || seat.chamber === "state_senate") && seat.party === "Democratic" && seat.primary?.kind === "party_primary" && seat.primary.year === 2026 && seat.primary.contested && seat.primary.places === 1 && seat.primary.won === true
   && seat.primary.share !== null && seat.primary.share < CLOSE_BELOW && seat.general !== null && (seat.general.republicans === 0 || (seat.general.democraticMargin ?? -1) >= SAFE_LEAD);
 
-let all: readonly ClosePrimary[] | undefined;
-export function closePrimaries(): readonly ClosePrimary[] {
+const swing = ({ general, president }: SeatFacts): boolean => general?.republicans === 0 && president !== null && president.margin < SAFE_FOR_HARRIS;
+
+let all: readonly ClosePrimary[] | undefined, safe: readonly ClosePrimary[] | undefined;
+/** The same primaries with those in swing districts kept in: a seat's page has notes on either kind. */
+function everyClosePrimary(): readonly ClosePrimary[] {
   return (all ??= seatFacts().filter(chosen).flatMap((seat) => {
     const primary = stateLegislativeSeatRecord(seat.id)?.lastPrimary.value; if (!primary) return [];
     const mine = primary.holder.value?.ballotName, runners = standing(primary), holder = runners.find(({ name }) => mine && name === ballotName(mine)) ?? runners[0]!, next = runners.find((one) => one !== holder); if (!next) return [];
@@ -55,7 +59,8 @@ export function closePrimaries(): readonly ClosePrimary[] {
     }];
   }));
 }
-export const closePrimaryFor = (id: string): ClosePrimary | undefined => closePrimaries().find(({ seat }) => seat.id === id);
+export const closePrimaries = (): readonly ClosePrimary[] => (safe ??= everyClosePrimary().filter(({ seat }) => !swing(seat)));
+export const closePrimaryFor = (id: string): ClosePrimary | undefined => everyClosePrimary().find(({ seat }) => seat.id === id);
 
 export const CLOSE_WHO = { member: "Already the member", new: "New to the seat" } as const;
 export const CLOSE_SORTS = { votes: "Fewest votes apart", share: "Smallest share", harris: "Harris’s best districts", seat: "State and district" } as const;

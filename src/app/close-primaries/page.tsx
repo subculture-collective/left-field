@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { cameIn, RaceNotes, votesApart } from "@/components/close-primary";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
-import { CLOSE_BELOW, CLOSE_CHECKED_ON, CLOSE_SORTS, CLOSE_WHO, closePrimaries, closeQuerySearch, closeStates, findClosePrimaries, parseCloseQuery, SAFE_LEAD, type ClosePrimary } from "@/lib/close-primaries";
+import { CLOSE_BELOW, CLOSE_CHECKED_ON, CLOSE_SORTS, CLOSE_WHO, closePrimaries, closeQuerySearch, closeStates, findClosePrimaries, parseCloseQuery, SAFE_FOR_HARRIS, SAFE_LEAD, type ClosePrimary } from "@/lib/close-primaries";
 import { generalWords, presidentWords } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
 
@@ -66,7 +66,7 @@ export default async function ClosePrimaries({ searchParams }: { searchParams: P
         <section className="finder-reading" aria-labelledby="reading">
           <h2 id="reading">How to read this</h2>
           <ul>
-            <li>A seat is here if a Democrat holds it, one seat was filled, the holder won a contested Democratic primary in 2026 with less than {CLOSE_BELOW}% of the first round, and the last general election was won by {SAFE_LEAD} points or more or had no Republican. California, Washington, Louisiana, Alaska and Nebraska have no Democratic primary for the legislature, so none of their seats are here.</li>
+            <li>A seat is here if a Democrat holds it, one seat was filled, the holder won a contested Democratic primary in 2026 with less than {CLOSE_BELOW}% of the first round, and the last general election was won by {SAFE_LEAD} points or more, or had no Republican. Without a Republican that election says little, so a district Harris lost in 2024, or won by less than {SAFE_FOR_HARRIS} points, is left out. California, Washington, Louisiana, Alaska and Nebraska have no Democratic primary for the legislature, so none of their seats are here.</li>
             <li>Counts are the states’ own. Shares are of the votes for named candidates. Where the primary went to a runoff, the votes apart are the runoff’s.</li>
             <li>What we found about each race was read by hand from news reports, legislatures’ pages and the groups’ own sites, through {fmtDate(CLOSE_CHECKED_ON)}. A blank means we did not find it, not that it is not there.</li>
             <li>For the runner-up’s backers we looked for six organizations that publish endorsements in a form we can cite: Democratic Socialists of America, the Working Families Party, Justice Democrats, Our Revolution, the Sunrise Movement and Leaders We Deserve. Unions and others are named where a report did.</li>
