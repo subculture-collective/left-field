@@ -1,5 +1,5 @@
 import raw from "@/rapid-acquisition/member-news.json";
-import { NEWS_SUBJECTS, type NewsStory, type NewsSubject } from "@/rapid-acquisition/member-news";
+import { NEWS_SUBJECTS, subjectsOf, type NewsStory, type NewsSubject } from "@/rapid-acquisition/member-news";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
 import { newsRoster } from "./news-roster";
@@ -7,7 +7,7 @@ import { toCsv } from "./polling/csv";
 import { type SeatFacts } from "./seat-facts";
 
 /**
- * What papers and stations wrote about the Democrats who hold a seat here or won one in November 2026: how many stories
+ * What papers and stations wrote about the Democrats who hold a seat here or won one in Congress or a governorship in November 2026: how many stories
  * name each of them, and the headlines. Filled by scripts/build-member-news.ts from GDELT's Global Article List.
  */
 interface File { readonly from: string; readonly through: string; readonly weeks: readonly string[]; readonly counts: Readonly<Record<string, readonly number[]>>; readonly stories: readonly NewsStory[] }
@@ -93,12 +93,13 @@ export function onTheSpot(): readonly Readonly<{ one: NewsMember; story: NewsSto
   for (const story of file.stories) if (story.d >= since) for (const key of story.f ?? []) by.set(key, [...(by.get(key) ?? []), story]);
   return [...by].flatMap(([key, all]) => { const one = newsMembers().get(key); return one && (one.office === "house" || one.office === "legislature") ? [{ one, story: [...all].sort((left, right) => right.n - left.n)[0]!, count: all.length }] : []; }).sort((left, right) => right.story.n - left.story.n || right.story.d.localeCompare(left.story.d));
 }
-/** House members and legislators in a story about leaving or running for something else, each once with the newest, but nobody whose seat somebody else has already won. */
+/** House members and legislators in a headline about leaving or running for something else, each once with the newest. Not those who have just won their seat, who leave another job for it, and nobody whose seat somebody else has won or who was not on its last ballot. */
 export function sayingGoodbye(take: number): readonly Readonly<{ story: NewsStory; one: NewsMember }>[] {
-  const won = new Set([...newsMembers().values()].flatMap(({ elect, seat }) => elect ? [seat.id] : [])), seen = new Set<string>(), out: { story: NewsStory; one: NewsMember }[] = [];
-  for (const story of file.stories) if (story.s?.includes("leaving")) for (const key of story.w) {
-    const one = newsMembers().get(key); if (!one || out.length >= take || seen.has(key) || one.office !== "house" && one.office !== "legislature" || !one.elect && won.has(one.seat.id)) continue;
-    seen.add(key); out.push({ story, one });
+  const won = new Set(newsRoster().flatMap(({ elect, seat }) => elect ? [seat.id] : [])), seen = new Set<string>(), out: { story: NewsStory; one: NewsMember }[] = [];
+  for (const story of file.stories) if (story.s?.includes("leaving") && subjectsOf(story.t, "").includes("leaving")) {
+    // "Dean considers a challenge to Fetterman" is about Dean.
+    const at = ({ name }: NewsMember): number => ` ${plain(story.t)} `.indexOf(` ${plain(name).split(" ").pop()!} `), one = story.w.flatMap((key) => newsMembers().get(key) ?? []).filter((some) => at(some) >= 0).sort((left, right) => at(left) - at(right))[0]; if (!one || out.length >= take || seen.has(one.key) || one.office !== "house" && one.office !== "legislature" || won.has(one.seat.id) || one.seat.general?.year === 2026 && one.seat.general.holderReason !== null) continue;
+    seen.add(one.key); out.push({ story, one });
   }
   return out;
 }

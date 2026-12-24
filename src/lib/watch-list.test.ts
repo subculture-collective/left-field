@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { byFiling, change, changes, cleanList, drop, EMPTY_LIST, factsOf, keep, listFile, mergeLists, readListFile, WATCH_LIMIT, type WatchedFacts, type WatchedSeat } from "./watch-list";
+import { byFiling, change, changes, cleanList, drop, EMPTY_LIST, factsOf, firstSeen, keep, listFile, mergeLists, newHeadlines, readListFile, WATCH_LIMIT, type Headline, type WatchedFacts, type WatchedSeat } from "./watch-list";
 import { watchedSeat, watchReply } from "./watched-seats";
 import { seatFactsFor } from "./seat-facts";
 
 const day = (date: string): string => date;
-const facts: WatchedFacts = { holder: "Ann Lee", party: "Republican", nextElection: 2028, score: 40, filing: null, primary: "2028-05-16", lastPrimary: "unopposed, 2026", lastGeneral: "R+4.0, 2026", registered: [{ name: "Ann Lee Jr", party: "Democratic", active: false }], unionElections: 4, unionWins: 2 };
+const facts: WatchedFacts = { holder: "Ann Lee", party: "Republican", nextElection: 2028, score: 40, filing: null, primary: "2028-05-16", lastPrimary: "unopposed, 2026", lastGeneral: "R+4.0, 2026", registered: [{ name: "Ann Lee Jr", party: "Democratic", active: false }], unionElections: 4, unionWins: 2, newsThrough: "2026-12-20" };
 
 describe("a list of kept seats", () => {
   it("keeps each seat once, in the order they were added, up to the limit", () => {
@@ -42,6 +42,24 @@ describe("what changed between two visits", () => {
   });
 });
 
+describe("headlines since the last visit", () => {
+  const headline = (date: string): Headline => ({ date, title: `Lee on ${date}`, url: `https://example.com/${date}`, paper: "example.com" });
+  const news: WatchedSeat["news"] = { winner: null, stories: 3, weeks: 13, all: "/in-the-news?name=Ann+Lee#list", headlines: [headline("2026-12-24"), headline("2026-12-20"), headline("2026-12-01")] };
+  it("names only those from the days after the last reading", () => {
+    expect(newHeadlines(facts, { news }).map(({ date }) => date)).toEqual(["2026-12-24"]);
+    expect(newHeadlines({ ...facts, newsThrough: "2026-12-27" }, { news })).toEqual([]);
+    expect(newHeadlines(facts, { news: null })).toEqual([]);
+  });
+  it("starts a list saved before the site read papers from today, and keeps what that list last saw", () => {
+    const older = { ...facts } as Partial<WatchedFacts>; delete (older as { newsThrough?: string }).newsThrough;
+    const today: WatchedFacts = { ...facts, holder: "Bo Diaz", newsThrough: "2026-12-27" };
+    expect(newHeadlines(older as WatchedFacts, { news })).toEqual([]);
+    expect(firstSeen(older as WatchedFacts, today)).toEqual({ ...facts, newsThrough: "2026-12-27" });
+    expect(firstSeen(facts, today)).toBe(facts);
+    expect(firstSeen(null, today)).toEqual(today);
+  });
+});
+
 describe("today's facts for kept seats", () => {
   it("answers for known seats, names the unknown and gives their dates once each", () => {
     const reply = watchReply(["seat_house_pa_10_current", "seat_house_ny_16_current", "seat_gone"]);
@@ -56,8 +74,16 @@ describe("today's facts for kept seats", () => {
     expect(state.registered).toBeNull();
     expect(Object.keys(factsOf(state))).not.toContain("label");
   });
+  it("carries the newest headlines about a Democrat, and says when nobody is followed", () => {
+    const [ny, sc] = watchReply(["seat_house_ny_14_current", "seat_house_sc_02_current"]).seats;
+    expect(ny!.news!.headlines).toHaveLength(4);
+    expect(ny!.news!.headlines.map(({ date }) => date)).toEqual(ny!.news!.headlines.map(({ date }) => date).sort().reverse());
+    expect(ny!.news!.all).toBe("/in-the-news?name=Alexandria+Ocasio-Cortez&state=NY#list");
+    expect(ny!.news!.headlines[0]!.date <= ny!.newsThrough).toBe(true);
+    expect([sc!.party, sc!.news]).toEqual(["Republican", null]);
+  });
   it("sorts by filing day and puts seats passed on at the end", () => {
-    const row = (label: string, filing: string | null, stage: "watching" | "passed" = "watching") => ({ kept: { id: label, stage, next: "", seen: null }, now: { ...facts, id: label, label, office: "", stateCode: "", rank: null, unscoredReason: null, filingTime: null, filingNote: null, president: null, filing } satisfies WatchedSeat });
+    const row = (label: string, filing: string | null, stage: "watching" | "passed" = "watching") => ({ kept: { id: label, stage, next: "", seen: null }, now: { ...facts, id: label, label, office: "", stateCode: "", rank: null, unscoredReason: null, filingTime: null, filingNote: null, president: null, news: null, filing } satisfies WatchedSeat });
     expect([row("Later", "2028-03-01"), row("Passed", "2027-01-05", "passed"), row("Unset", null), row("First", "2027-02-01")].sort(byFiling).map(({ now }) => now.label)).toEqual(["First", "Later", "Unset", "Passed"]);
   });
 });

@@ -22,7 +22,10 @@ export interface WatchedFacts {
   readonly registered: readonly Readonly<{ name: string; party: string; active: boolean }>[] | null;
   readonly unionElections: number | null;
   readonly unionWins: number | null;
+  /** The last day the site has read the papers for. Headlines after it are news on the next visit. */
+  readonly newsThrough: string;
 }
+export interface Headline { readonly date: string; readonly title: string; readonly url: string; readonly paper: string }
 export interface WatchedSeat extends WatchedFacts {
   readonly id: string;
   readonly label: string;
@@ -33,6 +36,8 @@ export interface WatchedSeat extends WatchedFacts {
   readonly filingTime: string | null;
   readonly filingNote: string | null;
   readonly president: string | null;
+  /** The newest headlines that name whoever holds the seat or has won it. Null when the site does not follow them. */
+  readonly news: Readonly<{ /** Set when they are about somebody who has won the seat and does not hold it yet. */ winner: string | null; stories: number; weeks: number; headlines: readonly Headline[]; all: string }> | null;
 }
 export interface WatchReply { readonly seats: readonly WatchedSeat[]; readonly unknown: readonly string[]; readonly calendar: string }
 
@@ -65,7 +70,14 @@ export function readListFile(content: string): WatchList | null {
 /** What a file says about a seat wins over what the list holds; seats only in the list stay. */
 export const mergeLists = (list: WatchList, file: WatchList): WatchList => { const inFile = new Set(file.seats.map(({ id }) => id)); return cleanList({ seats: [...file.seats, ...list.seats.filter(({ id }) => !inFile.has(id))] }); };
 
-export const factsOf = ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, unionElections, unionWins }: WatchedFacts): WatchedFacts => ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, unionElections, unionWins });
+export const factsOf = ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, unionElections, unionWins, newsThrough }: WatchedFacts): WatchedFacts => ({ holder, party, nextElection, score, filing, primary, lastPrimary, lastGeneral, registered, unionElections, unionWins, newsThrough });
+/**
+ * What to keep as last seen. A seat just added starts from today's facts, and so does a kind of fact the site began to
+ * show after the last visit; only what changes later is news.
+ */
+export const firstSeen = (seen: WatchedFacts | null, today: WatchedFacts): WatchedFacts => seen && Object.keys(today).every((key) => key in seen) ? seen : { ...today, ...seen };
+/** Headlines from the days since the last visit's reading. */
+export const newHeadlines = (before: WatchedFacts, { news }: Pick<WatchedSeat, "news">): readonly Headline[] => before.newsThrough ? (news?.headlines ?? []).filter(({ date }) => date > before.newsThrough) : [];
 
 /** What moved between two readings, in sentences. A fact the first reading did not hold is not called a change unless it is new to the site. */
 export function changes(before: WatchedFacts, now: WatchedFacts, day: (date: string) => string): string[] {

@@ -38,6 +38,10 @@ describe("whom a story is about", () => {
   });
   it("says whether the headline or the summary named them", () => {
     expect(peopleIn(INDEX, { title: "House passes the farm bill", summary: "Rep. Rosa Quill voted no." })).toMatchObject([{ inHeadline: false, how: "title" }]);
+    for (const title of ["Quill votes no on the farm bill", "Why Quill and Stone voted no"]) expect(peopleIn(INDEX, { title, summary: "Rep. Rosa Quill voted no." }), title).toMatchObject([{ inHeadline: true }]);
+    // Not every Quill is this one, and a quill is also a feather.
+    for (const title of ["Hal Quill votes no on the farm bill", "House passes bill with a quill pen"]) expect(peopleIn(INDEX, { title, summary: "Rep. Rosa Quill voted no." }), title).toMatchObject([{ inHeadline: false }]);
+    expect(peopleIn(INDEX, { title: "Quill votes no", summary: "Rep. Rosa Quill voted no, and so did Hal Quill." })).toMatchObject([{ inHeadline: false }]);
   });
 });
 
@@ -46,7 +50,7 @@ describe("who is on the receiving end", () => {
     ["Rival slams Rep. Rosa Quill over stock trades"], ["Rosa Quill faces ethics complaint"], ["State Rep. Quill indicted on fraud charges"], ["Protest outside Rosa Quill’s office"], ["House opens investigation into Rep. Rosa Quill"], ["Rosa Quill under fire for vote"],
   ])("%s", (title) => expect(underFire(title, "quill")).toBe(true));
   it.each([
-    ["Rosa Quill slams rival over stock trades"], ["Man arrested after threatening Rep. Rosa Quill"], ["No charges for Rosa Quill after investigation"], ["Ethics panel drops complaint against Rosa Quill"], ["Governor condemns probe into Rosa Quill"], ["Rosa Quill calls for investigation into airport"], ["Group with close ties to Rosa Quill sparks outrage"],
+    ["Rosa Quill slams rival over stock trades"], ["Man arrested after threatening Rep. Rosa Quill"], ["No charges for Rosa Quill after investigation"], ["Ethics panel drops complaint against Rosa Quill"], ["Governor condemns probe into Rosa Quill"], ["Rosa Quill calls for investigation into airport"], ["Former aide to Rep. Quill indicted on fraud charges"], ["Group with close ties to Rosa Quill sparks outrage"],
   ])("not: %s", (title) => expect(underFire(title, "quill")).toBe(false));
 });
 
@@ -70,6 +74,11 @@ describe("one event, one row", () => {
     addArticle(stories, article("2026-10-03", "Rosa Quill opens new office in the Bronx", "one.com"), quill);
     expect(stories.map(({ t, n, f }) => [t, n, f])).toEqual([["Rep. Rosa Quill indicted on wire fraud charges", 2, ["NY/rosa-quill"]], ["Rosa Quill opens new office in the Bronx", 1, undefined]]);
   });
+  it("shows the headline most papers printed", () => {
+    const stories: NewsStory[] = [], other = "Rosa Quill clashes with Senate leaders over farm bill vote";
+    for (const [at, title] of ["Rosa Quill to talk with Senate leaders about farm bill vote", other, `${other} | Daily`, "House and Senate leaders clash over farm bill vote"].entries()) addArticle(stories, article("2026-10-01", title, `paper${at}.com`), at === 3 ? [{ ...quill[0]!, inHeadline: false }] : quill);
+    expect(stories).toHaveLength(1); expect(stories[0]).toMatchObject({ t: other, o: "paper1.com", n: 4 });
+  });
   it("does not count an article again when its paper lists it again", () => {
     const stories: NewsStory[] = [], title = "Rosa Quill booed at Pride parade in Queens";
     addArticle(stories, article("2026-07-01", title, "one.com"), quill);
@@ -85,6 +94,7 @@ describe("one event, one row", () => {
     expect(sameEvent("Quill indicted on wire fraud charges", "Rep. Quill charged with wire fraud, indicted Tuesday", new Set(["quill"]))).toBe(true);
     expect(sameEvent("Quill opens office", "Quill indicted on wire fraud charges", new Set(["quill"]))).toBe(false);
     expect(bareHeadline("Quill indicted on wire fraud charges | The Daily Paper")).toBe("Quill indicted on wire fraud charges");
+    expect(bareHeadline("Quill indicted on wire fraud charges -")).toBe("Quill indicted on wire fraud charges");
   });
   it("leaves out copies, governments and sites that argue for a side", () => {
     for (const site of ["prnewswire.com", "www.townhall.com", "quill.house.gov", "news.wn.com"]) expect(isCopy(site), site).toBe(true);
@@ -151,6 +161,7 @@ describe("the page", () => {
     const spot = onTheSpot(); expect(new Set(spot.map(({ one }) => one.key)).size).toBe(spot.length);
     for (const { one, story } of spot) { expect(["house", "legislature"]).toContain(one.office); expect(story.f).toContain(one.key); }
     const gone = sayingGoodbye(12); expect(new Set(gone.map(({ one }) => one.key)).size).toBe(gone.length);
+    expect(gone.filter(({ one, story }) => one.elect || !story.w.includes(one.key) || !subjectsOf(story.t, "").includes("leaving"))).toEqual([]);
   });
   it("counts everybody it follows, and no Republican", () => {
     expect(newsRoster().filter(({ key, party }) => party === "Republican" && newsMembers().has(key))).toEqual([]);

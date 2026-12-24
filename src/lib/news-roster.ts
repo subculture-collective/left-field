@@ -4,7 +4,7 @@ import { newsKey } from "@/rapid-acquisition/member-news";
 import { newMembers } from "./new-members";
 import { seatFacts, type SeatFacts } from "./seat-facts";
 
-/** Who the news file follows: everybody who holds a seat on this site, or won one in November 2026, once each. */
+/** Who the news file follows: everybody who holds a seat on this site, or won one in Congress or a governorship in November 2026, once each. */
 export interface RosterMember { /** "NY/alexandria-ocasio-cortez": state and name, so that a move to another seat keeps the stories. */ readonly key: string; readonly name: string; readonly seat: SeatFacts; readonly party: SeatFacts["party"]; /** Won the seat in November 2026. */ readonly elect: boolean; /** The seat they hold today, if there is one here. */ readonly holds: string | null }
 
 const federal = ({ chamber }: SeatFacts): boolean => chamber === "house" || chamber === "senate" || chamber === "governor";

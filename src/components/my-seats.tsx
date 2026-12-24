@@ -8,7 +8,7 @@ import { useWatchList } from "@/components/keep-seat";
 import { downloadText } from "@/components/polling/download";
 import { fmtCount, fmtDate } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
-import { byFiling, change, changes, drop, factsOf, listFile, mergeLists, readListFile, STAGES, type KeptSeat, type Stage, type WatchedSeat, type WatchList, type WatchReply } from "@/lib/watch-list";
+import { byFiling, change, changes, drop, factsOf, firstSeen, listFile, mergeLists, newHeadlines, readListFile, STAGES, type Headline, type KeptSeat, type Stage, type WatchedSeat, type WatchList, type WatchReply } from "@/lib/watch-list";
 
 type Loaded = Readonly<{ asked: string; reply: WatchReply | null }>;
 const days = (left: number): string => left < 0 ? "closed" : left === 0 ? "today" : left === 1 ? "tomorrow" : `${fmtCount(left)} days left`;
@@ -20,8 +20,13 @@ function BriefLink({ seat }: { seat: WatchedSeat }) {
   return <PrivateLink href={`/priorities/${encodeURIComponent(seat.id)}/brief`}>{done > 0 ? `Brief: ${done} of ${total} written` : "Start a brief"}</PrivateLink>;
 }
 
+const FRESH = 3;
+function Fresh({ now, headlines }: { now: WatchedSeat; headlines: readonly Headline[] }) {
+  return <>{headlines.slice(0, FRESH).map(({ url, title, paper, date }) => <li key={url}>In the news: <a href={url} rel="nofollow">{title}</a> ({paper}, {fmtDate(date)})</li>)}{headlines.length > FRESH && now.news && <li><Link prefetch={false} href={now.news.all}>More headlines about {now.label}</Link></li>}</>;
+}
+
 function Row({ kept, now, today, set }: { kept: KeptSeat; now: WatchedSeat; today: Date; set: (next: (list: WatchList) => WatchList) => void }) {
-  const seatPage = `/priorities/${encodeURIComponent(now.id)}`, people = now.registered, active = people?.filter((row) => row.active) ?? [];
+  const news = now.news, newest = news?.headlines[0], seatPage = `/priorities/${encodeURIComponent(now.id)}`, people = now.registered, active = people?.filter((row) => row.active) ?? [];
   return (
     <li>
       <div className="watch-seat">
@@ -35,6 +40,7 @@ function Row({ kept, now, today, set }: { kept: KeptSeat; now: WatchedSeat; toda
         <div><dt>Others registered</dt><dd>{people === null ? <>Not tracked<small>The state keeps this list</small></> : people.length === 0 ? "Nobody yet" : <>{fmtCount(people.length)}<small>{(active.length > 0 ? active : people).slice(0, 3).map(({ name, party }) => `${name} (${party})`).join(", ")}{active.length > 0 ? ", over $5,000" : people.length > 3 ? " and others" : ""}</small></>}</dd></div>
         <div><dt>Priority</dt><dd>{now.score === null ? <span title={now.unscoredReason ?? undefined}>Not scored</span> : <>{now.score.toFixed(1)}<small>#{fmtCount(now.rank!)}</small></>}</dd></div>
         <div><dt>General, president</dt><dd>{now.lastGeneral ?? "No count on file"}<small>{now.president ?? "No 2024 figure"}</small></dd></div>
+        <div><dt>In the news</dt><dd>{news === null ? <>Not followed<small>Only Democrats are</small></> : <><Link prefetch={false} href={news.all}>{news.stories === 0 ? "No story" : `${fmtCount(news.stories)} ${news.stories === 1 ? "story" : "stories"}`} in {news.weeks} weeks</Link>{news.winner && <small>About {news.winner}, who won it in November</small>}{newest && <small>{fmtDate(newest.date)}: <a href={newest.url} rel="nofollow">{newest.title}</a></small>}</>}</dd></div>
       </dl>
       <div className="watch-own">
         <label>Where it stands<select value={kept.stage} onChange={(event) => { const stage = event.target.value as Stage; set((list) => change(list, now.id, { stage })); }}>{Object.entries(STAGES).map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
@@ -57,9 +63,11 @@ export function MySeats() {
       .then(async (response) => { if (!response.ok) throw new Error(String(response.status)); return await response.json() as WatchReply; })
       .then((reply) => {
         setLoaded({ asked, reply });
-        // A seat just added starts from today's facts, so only later changes are news.
         const facts = new Map(reply.seats.map((seat) => [seat.id, factsOf(seat)]));
-        set((current) => current.seats.some(({ id, seen }) => seen === null && facts.has(id)) ? { seats: current.seats.map((seat) => seat.seen === null ? { ...seat, seen: facts.get(seat.id) ?? null } : seat) } : current);
+        set((current) => {
+          const seats = current.seats.map((seat) => { const now = facts.get(seat.id), seen = now ? firstSeen(seat.seen, now) : seat.seen; return seen === seat.seen ? seat : { ...seat, seen }; });
+          return seats.some((seat, at) => seat !== current.seats[at]) ? { seats } : current;
+        });
       })
       .catch(() => { if (!control.signal.aborted) setLoaded({ asked, reply: null }); });
     return () => control.abort();
@@ -67,7 +75,7 @@ export function MySeats() {
 
   const { reply } = loaded;
   const rows = useMemo(() => { const now = new Map((reply?.seats ?? []).map((seat) => [seat.id, seat])); return list.seats.flatMap((kept) => { const seat = now.get(kept.id); return seat ? [{ kept, now: seat }] : []; }).sort(byFiling); }, [list, reply]);
-  const news = rows.flatMap(({ kept, now }) => { const lines = kept.seen ? changes(kept.seen, now, fmtDate) : []; return lines.length > 0 ? [{ now, lines }] : []; });
+  const news = rows.flatMap(({ kept, now }) => { const lines = kept.seen ? changes(kept.seen, now, fmtDate) : [], headlines = kept.seen ? newHeadlines(kept.seen, now) : []; return lines.length + headlines.length > 0 ? [{ now, lines, headlines }] : []; });
   const gone = (reply?.unknown ?? []).filter((id) => list.seats.some((seat) => seat.id === id)), next = rows.find(({ kept, now }) => kept.stage !== "passed" && now.filing !== null && daysLeft(now.filing, today) >= 0);
 
   async function open(file: File | undefined): Promise<void> {
@@ -101,7 +109,7 @@ export function MySeats() {
           <>
             <section className="watch-news" aria-labelledby="watch-news">
               <h2 id="watch-news">{news.length === 0 ? "Nothing has changed since you last looked" : `What changed in ${news.length} ${news.length === 1 ? "seat" : "seats"}`}</h2>
-              {news.length > 0 && <><dl>{news.map(({ now, lines }) => <div key={now.id}><dt><Link prefetch={false} href={`/priorities/${encodeURIComponent(now.id)}`}>{now.label}</Link></dt><dd><ul>{lines.map((line) => <li key={line}>{line}</li>)}</ul></dd></div>)}</dl><button type="button" className="button" onClick={() => { const facts = new Map(rows.map(({ now }) => [now.id, factsOf(now)])); set((current) => ({ seats: current.seats.map((seat) => ({ ...seat, seen: facts.get(seat.id) ?? seat.seen })) })); }}>I have read these</button></>}
+              {news.length > 0 && <><dl>{news.map(({ now, lines, headlines }) => <div key={now.id}><dt><Link prefetch={false} href={`/priorities/${encodeURIComponent(now.id)}`}>{now.label}</Link></dt><dd><ul>{lines.map((line) => <li key={line}>{line}</li>)}<Fresh now={now} headlines={headlines} /></ul></dd></div>)}</dl><button type="button" className="button" onClick={() => { const facts = new Map(rows.map(({ now }) => [now.id, factsOf(now)])); set((current) => ({ seats: current.seats.map((seat) => ({ ...seat, seen: facts.get(seat.id) ?? seat.seen })) })); }}>I have read these</button></>}
               {next && <p>Next to close: <strong>{next.now.label}</strong>, {fmtDate(next.now.filing)} ({days(daysLeft(next.now.filing!, today))}).</p>}
             </section>
             <section aria-labelledby="watch-title">

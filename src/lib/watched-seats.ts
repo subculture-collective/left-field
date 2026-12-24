@@ -1,4 +1,5 @@
 import { filingCalendarFile, filingEntryFor, type FilingEntry } from "./filing-calendar";
+import { NEWS_THROUGH, NEWS_WEEKS, newsForSeat, newsQuerySearch, storiesAbout } from "./member-news";
 import { registeredFor } from "./registered-candidates";
 import { CHAMBER_NAMES, seatFactsFor, type SeatFacts } from "./seat-facts";
 import { generalWords, presidentWords } from "./seat-words";
@@ -14,6 +15,15 @@ function primaryWords({ primary }: SeatFacts): string | null {
   return primary.share === null ? `holder not on the ballot, ${primary.year}` : `${primary.won === false ? "lost with " : ""}${primary.share.toFixed(1)}%, ${primary.year}`;
 }
 
+/** Headlines a seat's row can show: enough to list three new ones and say there are more. */
+const HEADLINES = 4;
+function newsOf(seat: SeatFacts): WatchedSeat["news"] {
+  const followed = newsForSeat(seat), one = followed[followed.length - 1];
+  if (!one) return null;
+  const headlines = storiesAbout(one.key).filter(({ w }) => w.includes(one.key)).slice(0, HEADLINES).map(({ d, t, u, o }) => ({ date: d, title: t, url: u, paper: o }));
+  return { winner: one.elect ? one.name : null, stories: one.recent, weeks: NEWS_WEEKS, headlines, all: `/in-the-news${newsQuerySearch({ name: one.name, state: one.seat.stateCode })}#list` };
+}
+
 export function watchedSeat(seat: SeatFacts, entry: FilingEntry | null = filingEntryFor(seat)): WatchedSeat {
   const registered = registeredFor(seat), unions = unionsFor(seat, 0)?.inside ?? null;
   return {
@@ -22,7 +32,7 @@ export function watchedSeat(seat: SeatFacts, entry: FilingEntry | null = filingE
     filing: entry?.deadline.date ?? null, filingTime: entry?.deadline.time ?? null, filingNote: entry ? NOTES[entry.deadline.basis] : null, primary: entry?.primary.date ?? null,
     lastPrimary: primaryWords(seat), lastGeneral: seat.general ? `${generalWords(seat.general)}, ${seat.general.year}` : null, president: seat.president ? presidentWords(seat.president) : null,
     registered: registered ? registered.candidates.filter(({ standing }) => standing !== "holder").map(({ name, party, active }) => ({ name, party, active })) : null,
-    unionElections: unions?.elections ?? null, unionWins: unions?.won ?? null,
+    unionElections: unions?.elections ?? null, unionWins: unions?.won ?? null, newsThrough: NEWS_THROUGH, news: newsOf(seat),
   };
 }
 

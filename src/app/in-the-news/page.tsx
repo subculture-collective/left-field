@@ -28,7 +28,7 @@ export default async function InTheNews({ searchParams }: { searchParams: Promis
         <header className="tool-hero">
           <p className="eyebrow">PAPERS AND STATIONS · {fmtDay(NEWS_FROM).toUpperCase()} TO {fmtDay(NEWS_THROUGH).toUpperCase()}</p>
           <h1>Democrats in the news</h1>
-          <p className="lede">A program reads the headlines of thousands of papers and stations each week and keeps the ones that name a Democrat who holds a seat on this site, or has just won one. {fmtCount(totals.stories)} stories about {fmtCount(totals.people)} people are on file.</p>
+          <p className="lede">A program reads the headlines of thousands of papers and stations each week and keeps the ones that name a Democrat who holds a seat on this site, or has just won one in Congress or a governorship. {fmtCount(totals.stories)} stories about {fmtCount(totals.people)} people are on file.</p>
         </header>
 
         <section className="record-section" aria-labelledby="spot">

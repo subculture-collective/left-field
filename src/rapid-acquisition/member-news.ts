@@ -72,14 +72,28 @@ export function peopleIn(index: NewsIndex, { title, summary }: Pick<Article, "ti
       }
     }
   });
+  for (const [hit, match] of found) if (!match.inHeadline && shortInHeadline(index, hit, title, summary)) found.set(hit, { ...match, inHeadline: true });
   return [...found.values()];
+}
+/** "AOC", or a family name by itself, in the headline of a story whose summary gives the full name. */
+function shortInHeadline({ people, shared, byFirst }: NewsIndex, person: number, title: string, summary: string): boolean {
+  const { variants, family } = people[person]!, head = words(title), shouting = head.length > 3 && head.every((word) => word === word.toUpperCase());
+  const initials = [...variants].sort((left, right) => right.length - left.length)[0]!.split(" ").map((part) => part[0]!.toUpperCase()).join("");
+  if (initials.length > 2 && !shouting && head.includes(initials)) return true;
+  if (shared.has(person)) return false;
+  const name = family.split(" "), givens = new Set(variants.map((one) => one.split(" ")[0]!));
+  const seen = (list: readonly string[]): readonly number[] => list.flatMap((_, at) => name.every((word, step) => list[at + step]?.toLowerCase() === word && capital(list[at + step]!, false)) ? [at] : []);
+  // "Mike Quill" beside "Rosa Quill" leaves a bare "Quill" open.
+  const other = (list: readonly string[], at: number): boolean => { const before = (list[at - 1] ?? "").toLowerCase(); return byFirst.has(before) && !givens.has(before); };
+  const tail = words(summary), spots = seen(head);
+  return !shouting && spots.length > 0 && !spots.some((at) => other(head, at)) && !seen(tail).some((at) => other(tail, at));
 }
 
 /** A headline without the paper's name at the end. */
 export function bareHeadline(title: string): string {
   let bare = title.replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;|&lsquo;/g, "’").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
   for (let turn = 0; turn < 3; turn += 1) { const next = bare.replace(/\s+[|–—•-]+\s+[^|–—•]{2,45}$/, ""); if (next.length < 25 || next === bare) break; bare = next; }
-  return bare;
+  return bare.replace(/\s+[|–—•-]+$/, "");
 }
 const FILLER = new Set("a an and are as at be been but by for from has have he her his in into is it its new of off on or over says she that the their they this to us was who will with after amid about against rep sen gov state democrat democratic democrats congressman congresswoman representative senator governor".split(" "));
 const headlineWords = (title: string, names: ReadonlySet<string>): ReadonlySet<string> => new Set(normalizeName(title).split(" ").filter((word) => word.length > 1 && !FILLER.has(word) && !names.has(word)).map((word) => word.replace(/(?:ing|ed|es|s)$/, "")));
@@ -97,7 +111,7 @@ export const NEWS_SUBJECTS = {
 export type NewsSubject = keyof typeof NEWS_SUBJECTS;
 const SUBJECT_WORDS: Readonly<Record<Exclude<NewsSubject, "fire">, RegExp>> = {
   race: /\b(?:re-?election|primar(?:y|ies)|challengers?|challeng(?:es|ing) (?:rep|sen|gov|incumbent|democrat|congress)|rematch|midterms?|runoff|swing (?:district|seat)|campaign trail|(?:congressional|senate|house|gubernatorial) (?:race|candidates?|seat|campaign)|endors(?:es|ed|ement|ements|ing)|polls? (?:shows?|finds?)|new poll|debates?|unseat(?:s|ed)?|oust(?:s|ed)?|(?:wins|won|loses|lost) (?:re-?election|race|seat|primary|bid))\b/i,
-  leaving: /\b(?:retir(?:e|es|ing|ement)|(?:not|won.?t) (?:be )?(?:seek(?:ing)?|run(?:ning)?)(?: for)? (?:re-?election|again|another)|step(?:s|ping)? down|resign(?:s|ing|ed|ation)?|final term|farewell|(?:runs?|running|bid|campaign|launch(?:es|ed)?|eyes?|considering|mulls?|weighs?)\b[^.]{0,30}\bfor (?:the )?(?:u\.?s\.? )?(?:senate|governor|mayor|president|congress|attorney general|lieutenant governor|state senate)|(?:senate|gubernatorial|presidential|mayoral) (?:bid|run))\b/i,
+  leaving: /\b(?:retir(?:e|es|ing|ement)|(?:not|won.?t) (?:be )?(?:seek(?:ing)?|run(?:ning)?)(?: for)? (?:re-?election|again|another)|step(?:s|ping)? down|resign(?:s|ing|ed|ation)?|final term|(?:runs?|running|bid|campaign|launch(?:es|ed)?|eyes?|considering|mulls?|weighs?)\b[^.]{0,30}\bfor (?:the )?(?:u\.?s\.? )?(?:senate|governor|mayor|president|congress|attorney general|lieutenant governor|state senate)|(?:senate|gubernatorial|presidential|mayoral) (?:bid|run))\b/i,
   left: /\b(?:democratic socialis(?:t|ts|m)|socialists?|DSA|progressives|working families party|justice democrats|our revolution|sunrise movement|left[- ]wing|leftists?|the squad|mamdani)\b/i,
   israel: /\b(?:israel(?:i|is|’s|'s)?|gaza|palestin(?:e|ian|ians)|netanyahu|aipac|antisemit(?:ic|ism)|anti-semitism|west bank|hamas|zionis(?:t|m))\b/i,
   money: /\b(?:donors?|donations?|donat(?:es|ed)|fund-?rais(?:er|ers|ing|es)|super pacs?|aipac|lobby(?:ist|ists|ing)|campaign (?:cash|finance|funds?|contributions?|donations?)|war chest|dark money|stock trad(?:e|es|ing)|insider trading|crypto|raised \$|raises \$|billionaires?)\b/i,
@@ -114,14 +128,15 @@ const plainText = (text: string): string => text.normalize("NFKD").replace(/[̀-
 const WHO = String.raw`(?:(?:u\.?s\.?|dem|democratic|democrat|state|rep\.?|sen\.?|representative|senator|gov\.?|governor|congressman|congresswoman|then-rep\.?|mayor|incumbent|former|rep\.-elect|sen\.-elect) )*(?:(?!(?:from|by|with|for|after|over|as|to|and|but|while|on|in|how|why|that|since|before|than) )[\w.\-']+ ){0,3}?`;
 const ATTACK = "(?:slams?|criticiz(?:es?|ed|ing)|blasts?|blasted|rips|condemns?|condemned|denounc(?:es?|ed|ing)|confront(?:s|ed|ing)?|heckl(?:es?|ed|ing)|boo(?:s|ed)|censur(?:es?|ed|ing)|sues|sued|accus(?:es|ing)|call(?:s|ed|ing)? out|rebuk(?:es?|ed|ing)|mock(?:s|ed|ing)?|investigat(?:es?|ing)|pressur(?:es?|ed|ing)|scold(?:s|ed)?|roast(?:s|ed)?|torch(?:es|ed)|scorch(?:es|ed)|protest(?:s|ed|ing)?)";
 const TROUBLE = "(?:backlash|criticism|outrage|calls to (?:resign|quit|step|drop|withdraw|apologi[sz]e|explain|return)|questions?|scrutiny|heat|fire|ethics|complaint|lawsuit|charges|allegations?|accusations?|investigation|probe|censure|protests?|pressure|recall|fury|blowback)";
+/** "A group with ties to Brad Lander sparks outrage" is about the group, and "Former aide to Gov. Healey indicted" about the aide. */
+const ITSELF = String.raw`(?<!\b(?:to|of|with|for|by|against|from|over) (?:[\w.]+ ){0,2})\b`;
 /** Whether a headline puts this member on the receiving end: "X slams Rep. Y" counts for Y, not for X. */
 export function underFire(title: string, familyName: string): boolean {
   const name = familyName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "[ -]");
   const rules = [
     new RegExp(String.raw`\b${ATTACK} (?:at |outside )?${WHO}${name}\b(?! (?:probe|investigation|critics|allies))`),
-    // "A group with ties to Brad Lander sparks outrage" is about the group.
-    new RegExp(String.raw`(?<!\b(?:to|of|with|for|by|against|from|over) (?:[\w.]+ ){0,2})\b${name},? (?:is |was |has |gets |now )?(?:fac(?:es|ing|ed)|draws|drew|sparks?|sparked|under) (?:[\w-]+ ){0,3}?${TROUBLE}\b`),
-    new RegExp(String.raw`\b${name},? (?:is |was |has been |gets |got )?(?:under fire|booed|heckled|confronted (?:by|over)|accused of|(?:criticized|slammed|blasted|ripped|mocked|condemned|rebuked|roasted|torched) (?:for|by|over|after)|censured|sued (?:by|over|for)|indicted|charged with|arrested|under investigation|apologi[sz](?:es|ed) (?:for|after|over))`),
+    new RegExp(String.raw`${ITSELF}${name},? (?:is |was |has |gets |now )?(?:fac(?:es|ing|ed)|draws|drew|sparks?|sparked|under) (?:[\w-]+ ){0,3}?${TROUBLE}\b`),
+    new RegExp(String.raw`${ITSELF}${name},? (?:is |was |has been |gets |got )?(?:under fire|booed|heckled|confronted (?:by|over)|accused of|(?:criticized|slammed|blasted|ripped|mocked|condemned|rebuked|roasted|torched) (?:for|by|over|after)|censured|sued (?:by|over|for)|indicted|charged with|arrested|under investigation|apologi[sz](?:es|ed) (?:for|after|over))`),
     new RegExp(String.raw`\b(?:protest(?:s|ers)?|backlash|complaint|lawsuit|allegations?|probe|investigation|petition|criticism|outrage|charges|recall) (?:against|of|into|over|at|outside|involving) ${WHO}${name}\b`),
     new RegExp(String.raw`\b(?:indicted|embattled|scandal-plagued) ${WHO}${name}\b`),
   ];
@@ -152,12 +167,13 @@ export const isCopy = (domain: string): boolean => /\.(?:gov|mil)(?:\.[a-z]{2})?
 /** Stations that share one newsroom's copy count once. */
 export const paperOf = (domain: string): string => { const all = parents(domain); return ["iheart.com", "patch.com", "yahoo.com"].find((one) => all.includes(one)) ?? all[0]!; };
 
-/** One event as papers told it: the first headline that names a member, how many papers ran it, and who is in it. */
+/** One event as papers told it: the headline most papers printed, of those that name a member, how many papers ran it, and who is in it. */
 export interface NewsStory {
   /** First day. */ d: string; /** Headline. */ t: string; /** Link. */ u: string; /** Paper. */ o: string; /** Papers that ran it. */ n: number;
   /** Members named in a headline. */ w: string[]; /** Members named only in a summary. */ m?: string[]; /** Members on the receiving end. */ f?: string[]; s?: NewsSubject[];
 }
-interface Tally { articles: number; readonly papers: Set<string>; readonly subjects: Map<NewsSubject, number>; readonly fire: Map<string, number> }
+interface Printed { count: number; readonly papers: Set<string>; readonly u: string; readonly o: string; named: boolean }
+interface Tally { articles: number; readonly titles: Map<string, Printed>; readonly papers: Set<string>; readonly subjects: Map<NewsSubject, number>; readonly fire: Map<string, number> }
 const EVENT_DAYS = 4, tallies = new WeakMap<NewsStory, Tally>(), familyWords = new Map<string, readonly string[]>();
 /** Stories by headline and by link, for papers that list an old article again weeks later. */
 const printed = new WeakMap<NewsStory[], Map<string, NewsStory>>();
@@ -171,14 +187,16 @@ export function addArticle(stories: NewsStory[], article: Article, who: readonly
   const known = printedIn(stories), again = known.get(article.url) ?? known.get(title); if (again && again.d < floor && everyone(again).some((key) => keys.includes(key))) return [];
   let story: NewsStory | undefined;
   for (let at = stories.length - 1; at >= 0 && stories[at]!.d >= floor; at -= 1) { const one = stories[at]!; if (one.u === article.url || one.t === title || everyone(one).some((key) => keys.includes(key)) && sameEvent(one.t, title, new Set([...names, ...everyone(one).flatMap((key) => familyWords.get(key) ?? key.split("/")[1]!.split("-"))]))) { story = one; break; } }
-  const subjects = subjectsOf(article.title, article.summary);
-  if (!story) { story = { d: article.date, t: title, u: article.url, o: paperOf(article.domain) === "iheart.com" ? "iheart.com" : article.domain.replace(/^www\./, ""), n: 0, w: [] }; stories.push(story); }
+  const subjects = subjectsOf(article.title, article.summary), site = paper === "iheart.com" ? paper : article.domain.replace(/^www\./, "");
+  if (!story) { story = { d: article.date, t: title, u: article.url, o: site, n: 0, w: [] }; stories.push(story); }
   known.set(title, story); known.set(article.url, story);
-  const tally = tallies.get(story) ?? { articles: story.n, papers: new Set<string>(), subjects: new Map((story.s ?? []).map((one) => [one, story.n])), fire: new Map((story.f ?? []).map((one) => [one, story.n])) }; tallies.set(story, tally);
+  const tally: Tally = tallies.get(story) ?? { articles: story.n, titles: new Map(story.n > 0 ? [[story.t, { count: story.n, papers: new Set<string>(), u: story.u, o: story.o, named: story.w.length > 0 }]] : []), papers: new Set<string>(), subjects: new Map((story.s ?? []).map((one) => [one, story.n])), fire: new Map((story.f ?? []).map((one) => [one, story.n])) }; tallies.set(story, tally);
   tally.articles += 1; if (!tally.papers.has(paper)) { tally.papers.add(paper); story.n += 1; }
   const added: string[] = [], headline = new Set(story.w), mention = new Set(story.m ?? []), named = who.some(({ inHeadline }) => inHeadline);
-  // A headline that names somebody beats one that does not.
-  if (named && headline.size === 0 && story.n > 1) { story.t = title; story.u = article.url; story.o = article.domain.replace(/^www\./, ""); }
+  const print = tally.titles.get(title) ?? { count: 0, papers: new Set<string>(), u: article.url, o: site, named: false }; tally.titles.set(title, print);
+  if (!print.papers.has(paper)) { print.papers.add(paper); print.count += 1; } if (named) print.named = true;
+  // A headline that names somebody beats one that does not, and then the one in the most papers wins.
+  const all = [...tally.titles], [best, { u, o }] = all.reduce((left, right) => (Number(right[1].named) - Number(left[1].named) || right[1].count - left[1].count) > 0 ? right : left); Object.assign(story, { t: best, u, o });
   for (const { person: { key }, inHeadline } of who) { if (!headline.has(key) && !mention.has(key)) added.push(key); if (inHeadline) { headline.add(key); mention.delete(key); } else if (!headline.has(key)) mention.add(key); }
   story.w = [...headline]; if (mention.size > 0) story.m = [...mention]; else delete story.m;
   for (const one of subjects) tally.subjects.set(one, (tally.subjects.get(one) ?? 0) + 1);

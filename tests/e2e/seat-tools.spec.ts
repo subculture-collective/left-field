@@ -377,14 +377,15 @@ test("kept seats stay in this browser, take notes, and say what changed", async 
 
   // An older reading of the seat, as a later visit would find it.
   await page.evaluate(() => {
-    const list = JSON.parse(localStorage.getItem("left-field-seats-v1")!) as { seats: { id: string; seen: { holder: string } }[] };
-    for (const seat of list.seats) if (seat.id.includes("_pa_")) seat.seen.holder = "Somebody Else";
+    const list = JSON.parse(localStorage.getItem("left-field-seats-v1")!) as { seats: { id: string; seen: { holder: string; newsThrough: string } }[] };
+    for (const seat of list.seats) if (seat.id.includes("_pa_")) seat.seen.holder = "Somebody Else"; else seat.seen.newsThrough = "2026-01-01";
     localStorage.setItem("left-field-seats-v1", JSON.stringify(list));
   });
   const bodies: string[] = [];
   page.on("request", (request) => { if (request.method() === "POST") bodies.push(request.postData() ?? ""); });
   await page.reload({ waitUntil: "networkidle" });
-  await expect(page.getByRole("heading", { name: "What changed in 1 seat" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What changed in 2 seats" })).toBeVisible();
+  await expect(page.locator(".watch-news li").filter({ hasText: "In the news:" })).toHaveCount(3);
   await expect(page.locator(".watch-news")).toContainText("It was Somebody Else.");
   await expect(pa.getByRole("textbox", { name: "Next step" })).toHaveValue("Call the county chair");
   expect(bodies.join("")).not.toContain("county chair");
