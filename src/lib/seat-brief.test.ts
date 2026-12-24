@@ -48,10 +48,26 @@ describe("Louisiana's October ballot", () => {
     expect(findings).not.toMatch(/2023 primary|2023 general election with/);
   });
   it("is the first of two where nobody had a majority", () => {
-    expect(briefBallots(la("LA House 105")).map(({ title }) => title)).toEqual(["General election, 2023", "All-party primary, 2023"]);
+    expect(briefBallots(la("LA House 105")).map(({ title }) => title)).toEqual(["November runoff, 2023", "October election, 2023"]);
+    expect(briefBallots(la("LA House 105"))[1]!.notes).toContain("Nobody passed half, so the first two met in a November runoff.");
+    const findings = briefFindings(la("LA House 18")).join(" ");
+    expect(findings).toContain("Nobody passed half on the October 2023 ballot. Jeremy LaCombe got 43.1% there and won the November runoff with 55.4%.");
+    expect(findings).not.toMatch(/2023 primary|general election/);
   });
   it("names who ran where the present holder came later", () => {
-    expect(briefFindings(la("LA House 100"))[0]).toBe("Only Jason Hughes ran in the October 2023 election, and Dana Henry was not on that ballot.");
+    expect(briefFindings(la("LA House 100"))).toContain("Only Jason Hughes ran in the October 2023 election, and Dana Henry was not on that ballot.");
+  });
+  it("speaks of Louisiana’s one October ballot, not of a primary", () => {
+    const words = briefFindings(la("LA House 100"))[0];
+    expect(words).toContain("one October ballot");
+    expect(words).not.toMatch(/primary|general election/);
+  });
+  it("needs half of a usual October turnout, not of the presidential one", () => {
+    const [race, ...others] = votesToWin(la("LA House 99"));
+    expect(others).toEqual([]);
+    expect(race!.rows[0]!.evidence.label).toBe("A typical contested October election here");
+    expect(race!.rows[0]!.evidence.value).toBeLessThan(la("LA House 99").president!.harrisVotes! * 0.65);
+    expect(briefFindings(la("LA House 99")).at(-1)).toContain("win the seat in October without a runoff.");
   });
 });
 

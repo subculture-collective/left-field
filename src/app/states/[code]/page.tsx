@@ -201,7 +201,7 @@ export default async function StatePage({ params }: Props) {
           <h2 id="margin-title">How its legislative districts voted for president</h2>
           {state.legislature.placed > 0 ? <>
             <MarginChart data={state.legislature} name={name} />
-            <p className="seat-note">{fmtCount(state.legislature.placed)} legislative seats by who carried the district in 2024{nonpartisan ? "" : " and who holds it now"}{state.legislature.missing > 0 ? `. ${fmtCount(state.legislature.missing)} more have no presidential figure for their district` : ""}.{nonpartisan ? "" : " Toward the right, the Democratic primary usually decides the seat. A seat held against the vote stands on the other party’s side of the middle."}</p>
+            <p className="seat-note">{fmtCount(state.legislature.placed)} legislative seats by who carried the district in 2024{nonpartisan ? "" : " and who holds it now"}{state.legislature.missing > 0 ? `. ${fmtCount(state.legislature.missing)} more have no presidential figure for their district` : ""}.{nonpartisan ? "" : ` Toward the right, ${state.code === "LA" ? "another Democrat is usually the main opponent" : "the Democratic primary usually decides the seat"}. A seat held against the vote stands on the other party’s side of the middle.`}</p>
           </> : <p className="seat-gap">Left Field has no 2024 vote for president by legislative district for {name}.</p>}
         </section>}
 

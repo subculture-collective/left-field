@@ -26,7 +26,7 @@ import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type Se
 import { districtCode } from "@/lib/district-areas";
 import { nearbyIssues } from "@/lib/nearby-issues";
 import { seatQuerySearch } from "@/lib/seat-finder";
-import { generalWords, listed, presidentWords } from "@/lib/seat-words";
+import { estimateWords, generalWords, listed, presidentWords } from "@/lib/seat-words";
 import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
 import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles, type ShareKey } from "@/rapid-acquisition/district-profiles";
@@ -192,7 +192,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
               <>
                 <p className="seat-figure">{presidentWords(president)}</p>
                 {president.harrisVotes !== null && president.trumpVotes !== null && <dl><div><dt>Harris</dt><dd>{fmtCount(president.harrisVotes)}</dd></div><div><dt>Trump</dt><dd>{fmtCount(president.trumpVotes)}</dd></div></dl>}
-                <p className="seat-note">{president.quality === "official" ? "The state’s own count by district." : president.quality === "published" ? (statewide ? "The official statewide count." : "The district’s published total.") : president.quality === "measured" ? "Added up from precinct returns." : "An estimate: many of its precincts are shared with neighboring districts."}</p>
+                <p className="seat-note">{president.quality === "official" ? "The state’s own count by district." : president.quality === "published" ? (statewide ? "The official statewide count." : "The district’s published total.") : president.quality === "measured" ? "Added up from precinct returns." : `An estimate: ${estimateWords(seat)}.`}</p>
               </>
             ) : <p className="seat-gap">{seat.presidentReason}</p>}
           </article>

@@ -93,10 +93,18 @@ describe("state-legislative seat record", () => {
   });
 
   it("says why a seat has no last primary", () => {
-    expect(reasonOf(record("seat_state_va_lower_10_1").lastPrimary)).toBe("The Democratic Party nominated Dan I. Helmer for this seat in 2025 without a state-run primary.");
-    expect(reasonOf(record("seat_state_de_upper_6_1").lastPrimary)).toBe("The Democratic Party nominated Russ Huxtable for this seat in 2024 without a state-run primary.");
+    expect(reasonOf(record("seat_state_ut_upper_10_1").lastPrimary)).toMatch(/^The Democratic Party nominated .+ for this seat in 2024 without a state-run primary\.$/);
     expect(reasonOf(record("seat_state_fl_upper_21_1").lastPrimary)).toContain("The latest one it has is from 2024");
     expect(reasonOf(record("seat_state_nh_upper_5_1").lastPrimary)).toBe("Left Field has no primary for this seat.");
+  });
+
+  it("has a primary nobody ran in for a sole candidate, in the states that then hold none", () => {
+    const primary = valueOf(record("seat_state_va_lower_10_1").lastPrimary);
+    expect(primary).toMatchObject({ electionDate: "2025-06-17", party: "Democratic", contested: false, totalVotes: { value: null } });
+    expect(lineOf(primary)).toMatchObject({ votes: { value: null } });
+    expect(valueOf(record("seat_state_de_upper_6_1").lastPrimary)).toMatchObject({ electionDate: "2024-09-10", contested: false });
+    // Virginia's Republicans chose many of their 2023 nominees at conventions.
+    expect(reasonOf(record("seat_state_va_upper_4_1").lastPrimary)).toContain("without a state-run primary");
   });
 
   it("takes a primary the state's files are out of reach for from a fixed Wikipedia page, and says so", () => {

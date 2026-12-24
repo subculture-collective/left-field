@@ -3,7 +3,7 @@ import { PRIMARY_RUNOFF_THRESHOLDS } from "@/rapid-acquisition/seat-outcome-reso
 import { readStatePrimaryResults2026 } from "@/rapid-acquisition/state-primary-results-2026";
 
 import { type Evidence, type PlanSeat, type Race, type SharedRace, type TargetShare } from "./campaign-math";
-import { CHAMBER_NAMES, federalBallotsFor, seatFacts, type SeatContest, type SeatFacts } from "./seat-facts";
+import { CHAMBER_NAMES, federalBallotsFor, octoberElection, seatFacts, type SeatContest, type SeatFacts } from "./seat-facts";
 
 /** Planning figures measured from the retained results, so the planner starts from evidence and not from a rule of thumb. */
 const at = (sorted: readonly number[], point: number): number => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * point))]!;
@@ -51,6 +51,18 @@ export function primaryTurnoutNorm(seat: SeatFacts): TurnoutNorm | null {
   return { ratio: at(values, 0.5), low: at(values, 0.1), high: at(values, 0.9), contests: values.length, where: local ? `${seat.stateCode} ${CHAMBER_NAMES[seat.chamber]} seats` : `${CHAMBER_NAMES[seat.chamber]} seats nationwide`, base: seat.chamber === "house" ? `the Democratic votes for the seat in ${seat.general!.year}` : "Harris’s votes there in 2024" };
 }
 
+let octobers: readonly number[] | undefined;
+/** Votes in Louisiana's contested October elections as a share of the district's votes for Harris or Trump in 2024. */
+function octoberRatios(): readonly number[] {
+  return (octobers ??= ascending(seatFacts().flatMap((seat) => octoberElection(seat) && seat.chamber !== "governor" && seat.primary?.contested && seat.primary.totalVotes && seat.president?.harrisVotes && seat.president.trumpVotes ? [seat.primary.totalVotes / (seat.president.harrisVotes + seat.president.trumpVotes)] : [])));
+}
+function octoberTurnout({ primary, general, president, chamber }: SeatFacts): Evidence[] {
+  const ballot = primary ?? general, last = ballot?.contested && ballot.totalVotes && ballot.date.slice(5, 7) === "10" ? [{ value: ballot.totalVotes, label: `Last October election, ${ballot.year}`, source: `${whole(ballot.totalVotes)} votes.` }] : [], ratios = octoberRatios();
+  if (chamber === "governor" || !president?.harrisVotes || !president.trumpVotes || ratios.length < 5) return last;
+  const base = president.harrisVotes + president.trumpVotes, middle = at(ratios, 0.5);
+  return [...last, { value: Math.round(base * middle), label: "A typical contested October election here", source: `${whole(base * middle)} votes: ${Math.round(middle * 100)}% of the votes for Harris or Trump there in 2024, the median of ${ratios.length} contested elections for the legislature in 2023. Eight in ten fell between ${whole(base * at(ratios, 0.1))} and ${whole(base * at(ratios, 0.9))}.` }];
+}
+
 /** The races of a district that fills several places together, with the line between winning and missing where the retained count has one. */
 function sharedRaces(seat: SeatFacts): SharedRace[] {
   const { primary, general } = seat, places = Math.max(general?.places ?? 1, primary?.kind === "party_primary" ? primary.places : 1);
@@ -80,9 +92,9 @@ export function planSeat(seat: SeatFacts): PlanSeat {
   const bases: Evidence[] = [];
   if (president) { const share = president.harrisVotes && president.trumpVotes ? (100 * president.harrisVotes) / (president.harrisVotes + president.trumpVotes) : 50 + president.margin / 2; bases.push({ value: round(share), label: "Harris’s share in 2024", source: `Harris took ${round(share)}% of the votes for her or Trump.` }); }
   if (seat.general?.democraticVotes && seat.general.totalVotes && seat.general.democraticMargin !== null && seat.general.places === 1) { const share = (100 * seat.general.democraticVotes) / seat.general.totalVotes; bases.push({ value: round(share), label: `The Democrat’s share in ${seat.general.year}`, source: `The Democrat took ${round(share)}% of the votes for this seat in ${seat.general.year}.` }); }
-  const lowest = bases.sort((left, right) => left.value - right.value)[0] ?? null;
+  const october = octoberElection(seat), lowest = bases.sort((left, right) => left.value - right.value)[0] ?? null;
   return {
-    id: seat.id, label: seat.label, office: CHAMBER_NAMES[seat.chamber], holder: seat.holder, party: seat.party, nextElection: seat.nextElection, race: seat.party === "Republican" ? "general" : "primary",
-    turnout: { primary, general }, generalBase: lowest, runoffShare: runoff === undefined ? null : runoff * 100, advance: allPartyPrimary ? seat.primary!.places : 1, shared: sharedRaces(seat),
+    id: seat.id, label: seat.label, office: CHAMBER_NAMES[seat.chamber], holder: seat.holder, party: seat.party, nextElection: seat.nextElection, race: seat.party === "Republican" && !october ? "general" : "primary",
+    turnout: october ? { primary: octoberTurnout(seat), general: [] } : { primary, general }, generalBase: lowest, runoffShare: october ? 50 : runoff === undefined ? null : runoff * 100, advance: allPartyPrimary && !october ? seat.primary!.places : 1, shared: sharedRaces(seat), ...(october ? { october } : {}),
   };
 }

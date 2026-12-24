@@ -11,6 +11,7 @@ import { DISTRICT_AREAS, readDistrictAreas } from "@/rapid-acquisition/district-
 import { DISTRICT_PROFILES, readDistrictProfiles } from "@/rapid-acquisition/district-profiles";
 import { parseDistrictSheet } from "@/rapid-acquisition/house-district-presidential-2026-lines";
 import { derivedArtifactEntry, findSourceLockEntry, readRetainedSource, readSourceLock, upsertSourceLockEntry, writeSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { districtVotes, LOUISIANA_PRECINCT_VOTES, louisianaPrecinctsText, readLouisianaParishes } from "@/rapid-acquisition/louisiana-early-votes";
 import { parseOfficialDistrictPresidential } from "@/rapid-acquisition/official-district-presidential-2024";
 import { countyLetters, extractRows, PRECINCT_EXTRACTS, readExtract, type PrecinctExtract } from "@/rapid-acquisition/precinct-extracts";
 import { precinctMatcher, unitName } from "@/rapid-acquisition/precinct-matching";
@@ -265,7 +266,24 @@ const otherElection = (extract: PrecinctExtract): OtherElection => {
   };
 };
 
+/** Louisiana's precinct files lack its early votes, so every district is an estimate from voters by precinct. */
+function louisiana(): void {
+  const parishes = readLouisianaParishes(lock, root), found = { lower: districtVotes(parishes, "lower"), upper: districtVotes(parishes, "upper") }, official = clerk.get("LA")!;
+  for (const { stateCode, chamber, districtKey } of districts.values()) {
+    if (stateCode !== "LA") continue;
+    const district = found[officeOf(chamber)].get(districtKey) ?? fail(`LOUISIANA_DISTRICT:${chamber}:${districtKey}`), { votes } = district;
+    rows.push({ stateCode, chamber, districtKey, harrisVotes: Math.round(votes.democratic), trumpVotes: Math.round(votes.republican), otherVotes: Math.round(votes.other), democraticMarginPercentagePoints: round(marginOf(votes), 1), mixedShare: round(district.mixedVotes / sideTotal(votes), 3), unplacedShare: 0, method: "early_votes_spread", quality: "estimate", sourceIds: [LOUISIANA_PRECINCT_VOTES.id] });
+  }
+  for (const chamber of [found.lower, found.upper]) {
+    const sum = (side: keyof SideVotes): number => [...chamber.values()].reduce((total, { votes }) => total + votes[side], 0);
+    if (Math.abs(sum("democratic") - official.democraticVotes) > 5 || Math.abs(sum("republican") - official.republicanVotes) > 5) fail(`LOUISIANA_TOTAL:${sum("democratic")}:${sum("republican")}`);
+  }
+  precinctFiles.set("LA", louisianaPrecinctsText(parishes));
+  console.log(`LA ${rows.filter((row) => row.stateCode === "LA").length} estimated from early votes by parish and voters by precinct`);
+}
+
 async function state(stateCode: string): Promise<void> {
+  if (stateCode === "LA") return louisiana();
   const asked = PRECINCT_FILE_QUESTIONS.filter((question) => question.stateCode === stateCode), asked2022 = asked.some((question) => question.year === 2022);
   const collect = async (id: string, year: 2022 | 2024, collectors: readonly PrecinctCollector[]): Promise<void> => { for await (const row of precinctRows(root, lock, id, stateCode, year)) for (const collector of collectors) collector.add(row); };
   const own2024 = new PrecinctCollector(sameFileUnit), named2024 = new PrecinctCollector(crossYearUnit), own2022 = new PrecinctCollector(sameFileUnit), named2022 = new PrecinctCollector(crossYearUnit);
@@ -464,7 +482,7 @@ async function main(): Promise<void> {
   if (rows.length + withheld.length !== districts.size) fail(`DISTRICTS_UNACCOUNTED:${rows.length + withheld.length}:${districts.size}`);
   if (houseCheck[0]!.districts < 300 || houseCheck[0]!.meanAbsoluteError > 0.2 || earlierDistrictCheck[0]!.meanAbsoluteError > 0.5) fail("HOUSE_CHECK");
   if (officialCheck[0]!.districts < 250 || officialCheck[0]!.meanAbsoluteError > 0.2) fail("OFFICIAL_CHECK");
-  const parentIds = [...new Set([...states.flatMap((code) => [source2024(code), source2022(code)]), ...PRECINCT_EXTRACTS.map((extract) => extract.id), ...officialParents])].concat(DISTRICT_AREAS.partsId, DISTRICT_PROFILES.id, CD_SOURCE, COUNTY_BALLOTS, STATEWIDE_PRESIDENTIAL_2024.id, STATE_LEGISLATIVE_ROSTER.id);
+  const parentIds = [...new Set([...states.flatMap((code) => code === "LA" ? [LOUISIANA_PRECINCT_VOTES.id] : [source2024(code), source2022(code)]), ...PRECINCT_EXTRACTS.map((extract) => extract.id), ...officialParents])].concat(DISTRICT_AREAS.partsId, DISTRICT_PROFILES.id, CD_SOURCE, COUNTY_BALLOTS, STATEWIDE_PRESIDENTIAL_2024.id, STATE_LEGISLATIVE_ROSTER.id);
   for (const id of parentIds) if (!findSourceLockEntry(lock, id)) fail(`PARENT_MISSING:${id}`);
   const unsigned = {
     schema: "state-district-presidential-2024-v1" as const, version: 1 as const, sourceIds: parentIds,
@@ -486,7 +504,7 @@ async function main(): Promise<void> {
   console.log(value.summary, value.packageSha256, questionValue.summary, questionValue.packageSha256);
   const packed = [
     ...([[STATE_DISTRICT_PRESIDENTIAL_2024, value, parentIds], [DISTRICT_QUESTION_VOTES, questionValue, questionParents]] as const).map(([artifact, content, parents]) => ({ artifact, bytes: Buffer.from(`${JSON.stringify(content)}\n`), parents })),
-    ...[...precinctFiles].map(([code, text]) => ({ artifact: { id: DISTRICT_PRECINCTS.id(code), path: DISTRICT_PRECINCTS.path(code), url: `urn:dsa-seats:district-precincts-2024:${code.toLowerCase()}` }, bytes: gzipSync(text, { level: 9 }), parents: [source2024(code), source2022(code), ...PRECINCT_EXTRACTS.filter((extract) => extract.stateCode === code).map((extract) => extract.id), DISTRICT_AREAS.partsId, DISTRICT_PROFILES.id, COUNTY_BALLOTS, STATE_LEGISLATIVE_ROSTER.id] })),
+    ...[...precinctFiles].map(([code, text]) => ({ artifact: { id: DISTRICT_PRECINCTS.id(code), path: DISTRICT_PRECINCTS.path(code), url: `urn:dsa-seats:district-precincts-2024:${code.toLowerCase()}` }, bytes: gzipSync(text, { level: 9 }), parents: code === "LA" ? [LOUISIANA_PRECINCT_VOTES.id, STATE_LEGISLATIVE_ROSTER.id] : [source2024(code), source2022(code), ...PRECINCT_EXTRACTS.filter((extract) => extract.stateCode === code).map((extract) => extract.id), DISTRICT_AREAS.partsId, DISTRICT_PROFILES.id, COUNTY_BALLOTS, STATE_LEGISLATIVE_ROSTER.id] })),
   ];
   mkdirSync(join(root, DISTRICT_PRECINCTS.directory), { recursive: true });
   for (const { artifact, bytes, parents } of packed) {

@@ -303,6 +303,17 @@ const fromCatalog = (contest: CatalogPrimary): Count => ({
   markedWinners: contest.sourceMarkedWinners, uncounted: false, sourceIds: contest.sourceIds,
 });
 
+/** States that hold no primary for a party with one candidate, so a nominee without one there had nobody else file. */
+const NO_PRIMARY_FOR_ONE: ReadonlySet<string> = new Set(["AR", "DE", "FL", "KY", "NV", "SC", "VA"]);
+/** The primary a sole candidate would have been in; null where the party may have chosen another way, as Virginia's Republicans often did before 2024. */
+function fromSoleFiler(row: PartyWithoutPrimary, date: string | undefined): Count | null {
+  if (row.disposition !== "nominated_without_primary" || row.nominees.length !== 1 || date === undefined || !NO_PRIMARY_FOR_ONE.has(row.stateCode) || (row.stateCode === "VA" && row.cycleYear < 2024 && row.party !== "Democratic")) return null;
+  return {
+    contestId: row.generalContestId, kind: "party_primary", ballotParty: row.party, majorParty: row.party === "Democratic" || row.party === "Republican" ? row.party : null, electionDate: date, special: false, position: null, round: "first", places: 1, certified: true,
+    lines: row.nominees.map((name) => ({ name, party: row.party, votes: 0, writeIn: false })), totalVotes: 0, markedWinners: row.nominees, uncounted: true, sourceIds: [row.generalSourceId],
+  };
+}
+
 type ListedPrimary = (typeof listed.primaries)[number];
 /** A primary built by scripts/build-listed-primaries.ts, for a state whose files cannot be fetched. */
 const fromListed = (contest: ListedPrimary): Count => ({
@@ -319,6 +330,8 @@ interface Returns {
   /** Primaries by `statePrimaryKey`, newest layer first: a layer that covers a seat hides the ones after it. */
   readonly primaries: Readonly<{ current: ReadonlyMap<string, readonly StatePrimaryContest[]>; earlier: ReadonlyMap<string, readonly StatePrimaryContest[]>; catalogs: ReadonlyMap<string, readonly CatalogPrimary[]>; listed: ReadonlyMap<string, readonly ListedPrimary[]> }>;
   readonly withoutPrimary: ReadonlyMap<string, PartyWithoutPrimary>;
+  /** The day of each chamber's regular primaries before 2026, by state, office and year. */
+  readonly primaryDays: ReadonlyMap<string, string>;
 }
 
 let returns: Returns | undefined;
@@ -341,6 +354,7 @@ function readReturns(): Returns {
       listed: byKey(listed.primaries, (contest) => `${contest.stateCode}|${contest.office}|${contest.district.toLowerCase()}`),
     },
     withoutPrimary: new Map(earlier.withoutPrimary.map((row) => [`${row.stateCode}|${row.office}|${row.district}|${row.party}`, row])),
+    primaryDays: new Map(earlier.contests.filter((contest) => !contest.special && contest.stage !== "runoff").map((contest) => [`${contest.stateCode}|${contest.office}|${contest.electionDate.slice(0, 4)}`, contest.electionDate])),
   };
   return returns;
 }
@@ -403,7 +417,7 @@ function lastGeneral(contestId: string, holder: HolderName, stateCode: string, o
 }
 
 function lastPrimary(seat: StateLegislativeRosterRow, holder: HolderName, general: SeatElection | null): Fact<SeatElection> {
-  const { primaries, withoutPrimary } = readReturns(), key = statePrimaryKey(seat);
+  const { primaries, withoutPrimary, primaryDays } = readReturns(), key = statePrimaryKey(seat);
   const major = seat.party === "Democratic" || seat.party === "Republican" ? seat.party : null;
   // A holder outside the major parties counts a party's primary only where it names them.
   const own = (count: Count): boolean => count.kind === "all_party_primary" || (major ? count.majorParty === major : uniqueHolderMatch(holder, count.lines) !== null);
@@ -429,6 +443,8 @@ function lastPrimary(seat: StateLegislativeRosterRow, holder: HolderName, genera
   const earlier = latest((primaries.earlier.get(key) ?? []).map(fromPrimary));
   if (earlier) return earlier;
   const none = major ? withoutPrimary.get(`${key}|${major}`) : undefined;
+  const sole = none ? fromSoleFiler(none, primaryDays.get(`${none.stateCode}|${none.office}|${none.cycleYear}`)) : null;
+  if (sole) return latest([sole])!;
   if (none) return missing(none.disposition === "nominated_without_primary" ? `The ${major} Party nominated ${none.nominees.map(ballotName).join(" and ")} for this seat in ${none.cycleYear} without a state-run primary.` : `The ${major} Party ran no candidate for this seat in ${none.cycleYear}, so there was no primary.`);
   return latest((primaries.catalogs.get(key) ?? []).map(fromCatalog)) ?? latest((primaries.listed.get(key) ?? []).map(fromListed)) ?? missing("Left Field has no primary for this seat.");
 }

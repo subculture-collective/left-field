@@ -122,6 +122,8 @@ const NO_GENERAL = "Left Field has no general election result for this seat.";
 const ONE_BALLOT = "Every party shared one ballot in October. A majority on it won the seat, so there was no November runoff.";
 /** Louisiana's October ballot is the primary and, where somebody has a majority, the election too. */
 export const oneBallot = ({ primary, general }: Pick<SeatFacts, "primary" | "general">): boolean => primary?.kind === "all_party_primary" && primary.date === general?.date;
+/** Louisiana elects its legislature and governor on one October ballot for every party. Without a majority, the first two meet in November. */
+export const octoberElection = ({ stateCode, chamber }: Pick<SeatFacts, "stateCode" | "chamber">): boolean => stateCode === "LA" && (chamber === "state_house" || chamber === "state_senate" || chamber === "governor");
 /** States that have drawn new US House districts since the 2024 election. */
 export const HOUSE_LINES_CHANGED: Readonly<Record<string, string>> = { AL: "Alabama", CA: "California", FL: "Florida", LA: "Louisiana", NC: "North Carolina", OH: "Ohio", TN: "Tennessee", TX: "Texas", UT: "Utah" };
 

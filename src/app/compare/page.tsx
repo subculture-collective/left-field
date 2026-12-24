@@ -19,8 +19,9 @@ import { votesForSeat } from "@/lib/key-votes";
 import { moneyForSeat } from "@/lib/member-money";
 import { raceForSeat } from "@/lib/outside-money";
 import { leftVoteFor, leftVoteNote } from "@/lib/primary-precincts";
-import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
+import { answersForSeat, CHAMBER_NAMES, octoberElection, profileForSeat, seatFactsFor, type SeatAnswer } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
+import { electionWords, specialFor } from "@/lib/special-elections";
 import { QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { sharePercent, type DistrictProfile, type ShareKey } from "@/rapid-acquisition/district-profiles";
 
@@ -32,6 +33,7 @@ const PEOPLE: readonly (readonly [label: string, key: ShareKey])[] = [["Rent the
 
 function VotesToWin({ row, race }: { row: ComparedSeat; race: Race }) {
   const votes = row.races.find((entry) => entry.race === race);
+  if (!votes && race === "general" && octoberElection(row.seat)) return <Gap reason="Louisiana elects this office on one October ballot for every party. If nobody passes half, the first two meet in a November runoff.">No separate general election</Gap>;
   if (!votes) return <Gap reason={row.shared ? "The district fills several seats together, so no single number of votes wins one." : "Left Field has no vote count to work from."}>{row.shared ? "Several seats at once" : "—"}</Gap>;
   return <>{votes.rows.slice(0, 2).map(({ evidence, votesToWin }) => <span key={evidence.label} className="compare-pair"><strong>{fmtCount(votesToWin)}</strong><small>{evidence.label}</small></span>)}</>;
 }
@@ -79,8 +81,8 @@ export default async function Compare({ searchParams }: Props) {
               ))}</tr></thead>
               <tbody>
                 {line("Office", ({ seat }) => CHAMBER_NAMES[seat.chamber])}
-                {line("Next election", ({ seat }) => seat.nextElection ?? <Gap reason="The next election is not recorded." />)}
-                {line("Filing closes", ({ seat, filing }) => filing ? fmtDate(filing) : <Gap reason={seat.nextElection === null ? "The next election is not recorded." : `The date for ${seat.nextElection} is not set or not in the calendar yet.`} />)}
+                {line("Next election", ({ seat }) => specialFor(seat.id) ? electionWords(seat) : seat.nextElection ?? <Gap reason="The next election is not recorded." />)}
+                {line("Filing closes", ({ seat, filing, early }) => filing ? <>{fmtDate(filing)}{early && <small>For the special election</small>}</> : <Gap reason={seat.nextElection === null ? "The next election is not recorded." : `The date for ${seat.nextElection} is not set or not in the calendar yet.`} />)}
                 {line("To get on the primary ballot", ({ seat }) => { const rule = ballotRuleFor(seat); return rule ? <>{ballotWords(rule)}<small>From {rule.from}</small></> : <Gap reason="No rule for this office is recorded." />; })}
                 {line("Priority score", ({ seat }) => seat.score === null || seat.rank === null ? <Gap reason={seat.unscoredReason ?? "The seat is not scored."}>Not scored</Gap> : <><strong>{seat.score.toFixed(1)}</strong><small>#{fmtCount(seat.rank)}. A place to look first, not a forecast</small></>)}
               </tbody>
