@@ -30,7 +30,7 @@ jobs:
     environment: production
     # The image upload goes through a Tailscale relay (the production server sits behind a hard
     # NAT) at 0.5 to 1.5 MB/s; it took 31 to 70 minutes on 2026-12-05 and 06.
-    # Then up to 60 minutes more for Gitea's checks (see the deploy step).
+    # Then up to 90 minutes more for Gitea's checks (see the deploy step).
     timeout-minutes: 150
     defaults:
       run:
@@ -180,7 +180,7 @@ jobs:
           # The production server's gate (scripts/predeploy-ci.py) refuses this commit until the
           # latest Gitea static and acceptance statuses for it are success.
           # Acceptance can still be queued or running here (42 minutes under
-          # load on 2026-12-06), so wait for it: up to 60 minutes, reading the
+          # load on 2026-12-06), so wait for it: up to 90 minutes, reading the
           # public commit status the same way the gate does.
           gitea_checks() {
             curl --fail --silent --show-error --max-time 30 -o "$d/gitea-status.json" \
@@ -197,7 +197,7 @@ jobs:
           PYCODE
           }
           unreadable=0
-          for attempt in $(seq 1 120); do
+          for attempt in $(seq 1 180); do
             if superseded; then
               echo "::notice::main has moved past $DEPLOY_REVISION; the newer Deploy run deploys."
               exit 0
@@ -217,11 +217,11 @@ jobs:
                 fi ;;
               *) unreadable=0 ;;
             esac
-            if [ "$attempt" -eq 120 ]; then
-              echo "::error::Gitea static and acceptance did not pass for $DEPLOY_REVISION within 60 minutes ($checks)."
+            if [ "$attempt" -eq 180 ]; then
+              echo "::error::Gitea static and acceptance did not pass for $DEPLOY_REVISION within 90 minutes ($checks)."
               exit 1
             fi
-            echo "Gitea static and acceptance are $checks for $DEPLOY_REVISION; waiting 30 s ($attempt/120)"
+            echo "Gitea static and acceptance are $checks for $DEPLOY_REVISION; waiting 30 s ($attempt/180)"
             sleep 30
           done
           # shellcheck disable=SC2029
