@@ -48,6 +48,7 @@ function Contest({ title, contest, reason, extra }: { title: string; contest: Se
       <h3>{title}</h3>
       <p className="seat-when">{fmtDate(contest.date)}{contest.kind === "all_party_primary" ? ` · all parties on one ballot, ${places} advance` : places > 1 ? ` · ${places} seats filled together` : ""}</p>
       {!contested && <p className="seat-say"><strong>Unopposed.</strong> No more candidates ran than there were places{totalVotes === null ? ", and the state printed no count" : ""}.</p>}
+      {contested && contest.kind === "all_party_primary" && lead === null && holderVotes !== null && <p className="seat-say">No more candidates ran than there were places, so everybody on this ballot went on to the general election.</p>}
       {contest.holderReason && contested && <p className="seat-gap">{contest.holderReason}</p>}
       <dl>
         {totalVotes !== null && <div><dt>Votes cast</dt><dd>{fmtCount(totalVotes)}</dd></div>}

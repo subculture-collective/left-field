@@ -178,6 +178,7 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   }
   if (primary && !(next && (!primary.contested || primary.share === null))) findings.push(!primary.contested ? `Nobody ran against ${seat.holder} in the ${primary.year} primary, so their support inside the party has not been tested since.`
     : primary.share === null ? `The ${primary.year} primary was contested, but ${seat.holder} was not on that ballot.`
+    : primary.kind === "all_party_primary" && primary.lead === null ? `${seat.holder} got ${primary.share.toFixed(1)}% in the ${primary.year} all-party primary, where everybody on the ballot went on to the general election.`
     : primary.won === false ? `${seat.holder} lost the ${primary.year} primary with ${primary.share.toFixed(1)}%.`
     : `${seat.holder} won the ${primary.year} primary with ${primary.share.toFixed(1)}%${primary.lead ? `, ${whole(primary.lead)} votes ahead${primary.places > 1 ? " of the first candidate to miss" : ""}` : ""}.`);
   else if (seat.primaryReason && !next) findings.push("Left Field has no result for the last primary here, so how the holder stands inside the party is unknown.");

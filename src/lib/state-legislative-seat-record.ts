@@ -119,7 +119,7 @@ export interface SeatElection {
   readonly special: boolean;
   /** Candidates who win: the seats, or on an all-party primary ballot the places that go on to the general. */
   readonly places: number;
-  /** More named candidates than places. */
+  /** More named candidates than places. On an all-party primary ballot, more than one name: the holder faced somebody even where everybody went on. */
   readonly contested: boolean;
   readonly certified: boolean;
   /** Write-in lines included. `party` is "Democratic", "Republican", or another party as the source prints it. */
@@ -367,7 +367,7 @@ function electionOf(count: Count, holder: HolderName, stateCode: string, { runof
   const won = count.kind === "general" ? resolveHolderGeneral(evidenceOf(count), holder, stateCode) : resolveHolderPrimary(rounds.map(evidenceOf), holder, stateCode);
   return {
     kind: count.kind, ...(count.ballotParty !== null ? { party: count.ballotParty } : {}), electionDate: count.electionDate, special: count.special, places: count.places,
-    contested: count.lines.filter((line) => !line.writeIn).length > count.places, certified: count.certified,
+    contested: count.lines.filter((line) => !line.writeIn).length > (count.kind === "all_party_primary" ? 1 : count.places), certified: count.certified,
     candidates: count.lines.map((line) => ({
       name: line.name, writeIn: line.writeIn, votes: count.uncounted ? missing(UNCOUNTED) : known(line.votes, count.sourceIds),
       party: line.party !== "" ? known(line.party, count.sourceIds) : missing(count.kind === "all_party_primary" ? "The count of this all-party primary does not carry candidates' parties." : "The returns print no party on this line."),

@@ -9,19 +9,22 @@ import { parseStatePrimaryAdapter, type StatePrimaryAdapter, type StatePrimaryCo
 /**
  * Official primary returns from before 2026, for state-legislative seats that
  * were not on the 2026 ballot: New Jersey's 2023 Senate and 2025 Assembly
- * primaries, and Virginia's 2023 Senate and 2025 House of Delegates primaries.
+ * primaries, Virginia's 2023 Senate and 2025 House of Delegates primaries, and
+ * the 2024 state Senate primaries of states that elect half their senators at
+ * a time. An adapter reads only the chamber whose members still serve that term.
  *
  * They are a package of their own so that they cannot count as a 2026 outcome:
  * the seat outcome ledger and the Democratic filing check read only
  * `state-primary-results-2026-v1`, and each builder refuses the other's
  * cycles. The state-legislative score reads both.
  *
- * Neither state prints a primary nobody ran in. For every district and major
+ * Many states do not print a primary nobody ran in. For every district and major
  * party with no primary contest, `withoutPrimary` says what the certified
  * general election of the same year shows: the party's nominees, chosen
  * without a state-run primary (a sole filer, a convention, a committee or a
  * party-run "firehouse" primary; the returns do not say which), or no
- * candidate. Such a nomination is never recorded as an unopposed primary.
+ * candidate. Such a nomination is never recorded as an unopposed primary. A
+ * primary with every party on one ballot nominates nobody, so it has no such rows.
  */
 export interface PartyWithoutPrimary {
   readonly stateCode: string;
@@ -76,6 +79,7 @@ export function buildEarlierStatePrimaryResults(
       if (office !== "state_lower" && office !== "state_upper") fail(`OFFICE:${adapter.stateCode}:${office}`);
       const generals = general.contests.filter((contest) => contest.stateCode === adapter.stateCode && `state_${contest.chamber}` === office && String(contest.cycleYear) === year && contest.electionKind === "general");
       if (regular.some((contest) => contest.office === office && !generals.some((candidate) => candidate.districtKey === contest.district))) fail(`GENERAL_MISSING:${adapter.stateCode}:${office}:${year}`);
+      if (regular.some((contest) => contest.office === office && contest.system !== "partisan")) continue;
       for (const contest of generals) for (const party of ["Democratic", "Republican"] as const) {
         if (held.has(`${office}|${contest.districtKey}|${party}`)) continue;
         const nominees = contest.candidates.filter((candidate) => candidate.party === party && !candidate.writeIn).map((candidate) => candidate.name);

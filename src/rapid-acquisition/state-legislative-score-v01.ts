@@ -283,7 +283,7 @@ export function holderPrimaryEvidence(seat: StateLegislativeRosterRow, rounds: R
   const current = read((rounds.get(key) ?? []).filter((contest) => contest.stage === "primary"), PRIMARY_CYCLE);
   if (current) return current;
   // A special primary for the rest of a term is the latest one its winner ran in.
-  const latest = earlier.contests.filter((contest) => inSeat(contest) && contest.party === "Democratic").sort((left, right) => byteCompare(right.electionDate, left.electionDate))[0];
+  const latest = earlier.contests.filter((contest) => inSeat(contest) && contest.stage === "primary" && (contest.party === "Democratic" || contest.system !== "partisan")).sort((left, right) => byteCompare(right.electionDate, left.electionDate))[0];
   if (latest) return read([latest], Number(latest.electionDate.slice(0, 4))) ?? catalog;
   const nomination = earlier.withoutPrimary.find((row) => inSeat(row) && row.party === "Democratic" && row.disposition === "nominated_without_primary");
   return nomination ? { status: "nominated_without_primary", contestId: null, cycleYear: nomination.cycleYear, primaryFeasibility: null } : catalog;

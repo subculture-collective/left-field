@@ -32,7 +32,7 @@ export interface SeatContest {
   readonly kind: SeatElection["kind"];
   readonly year: number;
   readonly date: string;
-  /** More candidates than places. */
+  /** More candidates than places, or on an all-party primary ballot more than one. */
   readonly contested: boolean;
   /** The holder's percent of the votes, and their lead in votes over the best losing candidate. */
   readonly share: number | null;
@@ -250,7 +250,7 @@ function build(): SeatFacts[] {
     const lines = contest.candidates.filter((candidate) => !candidate.writeIn).sort((left, right) => right.votes - left.votes), line = uniqueHolderMatch(name, lines);
     if (!line) return { primary: null, primaryReason: "No single candidate in the 2026 primary can be matched to the holder." };
     const total = lines.reduce((sum, candidate) => sum + candidate.votes, 0), rival = lines.indexOf(line) < contest.advance ? lines[contest.advance] : lines[contest.advance - 1];
-    return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > contest.advance, share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
+    return { primary: { kind, year: 2026, date: contest.electionDate, contested: lines.length > (kind === "all_party_primary" ? 1 : contest.advance), share: total > 0 ? round((line.votes / total) * 100) : null, lead: rival ? line.votes - rival.votes : null, holderVotes: line.votes, totalVotes: total, won: row.primary.status === "won" ? true : row.primary.status === "lost" ? false : null, places: contest.advance, holderReason: null }, primaryReason: null };
   };
   const clerk = readCongressGeneral2024(root, lock).filter((contest) => !contest.unexpiredTerm).map((contest): GeneralContest => ({ ...contest, date: CONGRESS_GENERAL_DATE, settledBy: null, page: null }));
   // The newest count comes last and stands. Each senator's seat is told apart by the year it was last filled for.
