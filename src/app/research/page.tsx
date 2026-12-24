@@ -39,6 +39,18 @@ export default function Research() {
           <h1>Work out where to run, and what it takes</h1>
           <p className="lede">Everything on this site is free. If your chapter, union or campaign wants someone to do the digging with you, the people who publish it can be hired.</p>
         </header>
+        <section className="research-example" aria-labelledby="example-title">
+          <div>
+            <h2 id="example-title">Read a finished brief first</h2>
+            <p>One seat in Cambridge, Massachusetts, worked through to an answer: the votes it takes, what voters there want, the member’s record, the money and who would do the work.</p>
+            <Link className="button" href="/research/example">Read the example brief</Link>
+          </div>
+          <blockquote>
+            <p><strong>Should we run here? Yes, if two things are settled by the autumn of 2027. If they are not, no.</strong></p>
+            <p>A challenger has come within 41 votes and then 561. The district agrees with that challenger on the main issue. But when more people voted in 2026, most of the new votes went to the member.</p>
+            <cite>From the brief on the Massachusetts House, 25th Middlesex, December 2026. Nobody asked for it or paid for it.</cite>
+          </blockquote>
+        </section>
         <ol className="tool-steps">
           {JOBS.map((job) => (
             <li key={job.title}>
