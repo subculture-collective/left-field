@@ -9,12 +9,15 @@ import { knownResults } from "@/lib/polling/known-results";
 import { parseDistrictQuery } from "@/lib/polling/targets";
 import { VoterList } from "@/components/voter-list";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
-import { CHAMBER_NAMES } from "@/lib/seat-facts";
+import { CHAMBER_NAMES, type SeatFacts } from "@/lib/seat-facts";
 import { pageMetadata } from "@/lib/seo";
+import { LOWER_NAMES } from "@/lib/special-elections";
 
 /** Other pages are told only the site they were reached from. */
 export const metadata: Metadata = pageMetadata("/tools/polling", "Poll kit", "Plan, write, weight and report a district poll in your browser. Respondent data never leaves your computer.");
 
+/** The office as a question would name it to a voter: "New York Assembly". */
+const officeWords = ({ chamber, stateCode }: SeatFacts): string => chamber === "house" || chamber === "senate" ? CHAMBER_NAMES[chamber] : chamber === "governor" ? "governor" : stateCode === "DC" ? "DC Council" : `${US_STATE_NAMES[stateCode]} ${stateCode === "NE" ? "Legislature" : chamber === "state_senate" ? "Senate" : LOWER_NAMES[stateCode] ?? "House"}`;
 type SearchParams = Record<string, string | string[] | undefined>;
 
 export default async function PollingToolPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -36,7 +39,7 @@ export default async function PollingToolPage({ searchParams }: { searchParams: 
         </div>
         {notice && (id === null || seat) ? <p className="notice" role="status">{notice}</p> : null}
         {targets ? <p className="muted">Targets filled in for {targets.label}, from the Census Bureau.</p> : null}
-        <PollKit key={targets?.key ?? "none"} initial={targets} states={states} />
+        <PollKit key={targets?.key ?? "none"} initial={targets} states={states} office={seat ? officeWords(seat) : undefined} />
         {seat && (
           <section className="poll-known" aria-labelledby="sample-title">
             <h2 id="sample-title">Where a sample comes from</h2>

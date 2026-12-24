@@ -94,6 +94,15 @@ export function LeftFieldMark({ size = 28 }: { size?: number }) {
     </svg>
   );
 }
+/** Every page a reader can open without a seat, in the stages the tools page uses. */
+const FOOTER: readonly (readonly [string, readonly (readonly [string, string])[]])[] = [
+  ["Choose a seat", [["/shortlist", "Area shortlist"], ["/states", "States"], ["/open-seats", "Open seats"], ["/may-open", "Seats that may open"], ["/close-primaries", "Close primaries"], ["/primary-votes", "Primary votes by district"], ["/new-members", "New members"], ["/priorities", "Priority index"]]],
+  ["Who holds it", [["/congress", "Bills signed"], ["/votes", "How they vote"], ["/member-money", "Who pays for Congress"], ["/unions", "Union elections"], ["/outcomes", "2026 outcomes"]]],
+  ["What a win takes", [["/challengers", "Primary challengers"], ["/open-seat-primaries", "Open House primaries"], ["/legislative-costs", "Legislative costs"], ["/outside-money", "Outside money"], ["/endorsements", "Endorsements"]]],
+  ["Dates and rules", [["/calendar", "Filing calendar"], ["/special-elections", "Special elections"], ["/cities", "City elections"], ["/ballot-access", "Getting on the ballot"], ["/registered", "Registered to run"]]],
+  ["This site", [["/new", "What’s new"], ["/methodology", "Method"], ["/sources", "Source ledger"], ["/corrections", "Corrections"], ["/research", "Seat research"], ["/about", "About"]]],
+];
+
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <>
@@ -137,98 +146,15 @@ export function Shell({ children }: { children: ReactNode }) {
           <a href="https://subcult.tv">subcult.tv</a>. Support goes to the studio’s development work, not a campaign, and cannot buy a conclusion or change a score. <a href="https://subcult.tv/support">Support SUBCULT</a>
         </span>
         <nav aria-label="Footer navigation">
-          <Link prefetch={false} href="/new">
-            What’s new
-          </Link>
-          <Link prefetch={false} href="/priorities">
-            Priority index
-          </Link>
-          <Link prefetch={false} href="/states">
-            States
-          </Link>
-          <Link prefetch={false} href="/methodology">
-            Method
-          </Link>
-          <Link prefetch={false} href="/sources">
-            Source ledger
-          </Link>
-          <Link prefetch={false} href="/outcomes">
-            2026 outcomes
-          </Link>
-          <Link prefetch={false} href="/shortlist">
-            Area shortlist
-          </Link>
-          <Link prefetch={false} href="/registered">
-            Registered to run
-          </Link>
-          <Link prefetch={false} href="/open-seats">
-            Open seats
-          </Link>
-          <Link prefetch={false} href="/new-members">
-            New members
-          </Link>
-          <Link prefetch={false} href="/close-primaries">
-            Close primaries
-          </Link>
-          <Link prefetch={false} href="/special-elections">
-            Special elections
-          </Link>
-          <Link prefetch={false} href="/ballot-access">
-            Getting on the ballot
-          </Link>
-          <Link prefetch={false} href="/cities">
-            City elections
-          </Link>
-          <Link prefetch={false} href="/congress">
-            Bills signed
-          </Link>
-          <Link prefetch={false} href="/votes">
-            How they vote
-          </Link>
-          <Link prefetch={false} href="/unions">
-            Union elections
-          </Link>
-          <Link prefetch={false} href="/challengers">
-            Primary challengers
-          </Link>
-          <Link prefetch={false} href="/legislative-costs">
-            Legislative costs
-          </Link>
-          <Link prefetch={false} href="/member-money">
-            Who pays for Congress
-          </Link>
-          <Link prefetch={false} href="/outside-money">
-            Outside money
-          </Link>
-          <Link prefetch={false} href="/endorsements">
-            Endorsements
-          </Link>
-          <Link prefetch={false} href="/corrections">
-            Corrections
-          </Link>
-          <Link prefetch={false} href="/about">
-            About
-          </Link>
-          <Link prefetch={false} href="/research">
-            Seat research
-          </Link>
+          {FOOTER.map(([title, links]) => (
+            <div key={title}>
+              <strong>{title}</strong>
+              <ul>{links.map(([href, name]) => <li key={href}><Link prefetch={false} href={href}>{name}</Link></li>)}</ul>
+            </div>
+          ))}
         </nav>
       </footer>
     </>
-  );
-}
-export function Notice({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <section className="notice" aria-labelledby="notice-title">
-      <h2 id="notice-title">{title}</h2>
-      <div>{children}</div>
-    </section>
   );
 }
 export function RouteState({

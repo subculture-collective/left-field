@@ -20,8 +20,8 @@ test("default lookup is dark, including a canary-equivalent response", async ({ 
   const response = await navigate(page, "/lookup");
 
   expect(await response?.text()).not.toContain("<form");
-  await expect(page.getByRole("heading", { name: "Address lookup is not enabled here" })).toBeVisible();
-  await expect(page.getByText("Address collection is privacy-gated")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Address lookup is off" })).toBeVisible();
+  await expect(page.getByText("Left Field does not ask for your address")).toBeVisible();
   await expect(page.locator("main form, main input, main select, main textarea, main button")).toHaveCount(0);
   expect(traffic.requests).toEqual([]);
   expect(traffic.formChunks).toEqual([]);

@@ -1,6 +1,7 @@
 import file from "@/rapid-acquisition/close-primaries-checked.json";
 import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
 
+import { ballotName } from "./ballot-name";
 import { toCsv } from "./polling/csv";
 import { seatFacts, type SeatFacts } from "./seat-facts";
 import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
@@ -35,11 +36,6 @@ export interface ClosePrimary {
   readonly runoff: Readonly<{ date: string; holder: Runner; next: Runner }> | null;
   readonly checked: Checked | null;
 }
-/** Names on the ballot print in capitals in some states and surname first in others. */
-export const ballotName = (name: string): string => {
-  const turned = /^[^,]+, (?!(?:jr|sr|ii|iii|iv)\b)/i.test(name) ? name.replace(/^([^,]+), (.*)$/, "$2 $1") : name;
-  return (/[a-z]{2}/.test(turned) ? turned : turned.toLowerCase().replace(/(^|[\s\-'’."“(])([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase()).replace(/\bMc([a-z])/g, (_, letter: string) => `Mc${letter.toUpperCase()}`)).replace(/\s+/g, " ").trim();
-};
 const standing = (election: SeatElection): readonly Runner[] => election.candidates.filter(({ writeIn }) => !writeIn).map(({ name, votes }) => ({ name: ballotName(name), votes: votes.value ?? 0 })).sort((left, right) => right.votes - left.votes);
 
 const chosen = (seat: SeatFacts): boolean => (seat.chamber === "state_house" || seat.chamber === "state_senate") && seat.party === "Democratic" && seat.primary?.kind === "party_primary" && seat.primary.year === 2026 && seat.primary.contested && seat.primary.places === 1 && seat.primary.won === true

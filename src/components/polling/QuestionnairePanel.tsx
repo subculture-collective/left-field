@@ -10,7 +10,7 @@ const ROTATIONS: readonly { value: Rotation; label: string }[] = [
   { value: "none", label: "Fixed order" },
   { value: "options", label: "Rotate answer choices" },
   { value: "items", label: "Rotate order of questions in a group" },
-  { value: "split", label: "Split sample" },
+  { value: "split", label: "Show each person only one of the group" },
 ];
 
 function ItemEditor({ draft, onChange, uid, number }: { draft: Draft; onChange: (draft: Draft) => void; uid: string; number: number }) {
@@ -57,7 +57,7 @@ function ItemEditor({ draft, onChange, uid, number }: { draft: Draft; onChange: 
   );
 }
 
-export function QuestionnairePanel({ draft, onChange }: { draft: Draft; onChange: (draft: Draft) => void }) {
+export function QuestionnairePanel({ draft, onChange, office }: { draft: Draft; onChange: (draft: Draft) => void; office?: string }) {
   const warnings = orderWarnings(draft.items);
   const ticked = new Set(draft.items.map((item) => item.bankId));
   const setField = (key: keyof Fields) => (value: string) => onChange({ ...draft, fields: { ...draft.fields, [key]: value } });
@@ -66,10 +66,11 @@ export function QuestionnairePanel({ draft, onChange }: { draft: Draft; onChange
     <div className="poll-panel">
       <section aria-labelledby="poll-q-fields">
         <h2 id="poll-q-fields">Names and office</h2>
-        <p className="muted">These fill the {"{"}placeholders{"}"} in the questions. A name left empty shows as [in brackets] and is flagged so it is not fielded by mistake.</p>
+        <p className="muted">What you type here goes into every question that needs it. Anything left empty shows in the question as [candidate A] or [office], with a warning, so that you do not send it out unfinished.</p>
         <div className="poll-grid">
           {(Object.keys(DEFAULT_FIELDS) as (keyof Fields)[]).map((key) => <Field key={key} label={FIELD_LABELS[key]} value={draft.fields[key]} onChange={setField(key)} inputMode="text" />)}
         </div>
+        {office && draft.fields.office.trim() !== office && <p><button type="button" className="poll-button" onClick={() => setField("office")(office)}>Use “{office}” as the office</button></p>}
       </section>
 
       <section aria-labelledby="poll-q-bank">

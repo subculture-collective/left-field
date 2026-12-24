@@ -28,9 +28,21 @@ function Row({ one }: { one: OpenSeat }) {
   );
 }
 
+/** Why a state has nothing to show, in place of a bare "no match". */
+function NoneHere({ state }: { state: string }) {
+  const name = US_STATE_NAMES[state]!, rule = LIMIT_RULES[state], later = openSeats().filter(({ seat, year }) => seat.stateCode === state && year > 2028), year = Math.min(...later.map((one) => one.year)), first = later.filter((one) => one.year === year).length;
+  return (
+    <>
+      <p>{rule ? <>{name} limits how long its legislators may serve: <a href={rule.url}>{rule.rule}</a>.{rule.note && ` ${rule.note}`}</> : `${name} has no term limit for legislators, so a seat opens there when its holder decides to leave, and most say so in the last year.`}{later.length > 0 && <> <Link prefetch={false} href={`/open-seats${openQuerySearch({ state, party: "all", year: String(year) })}#list`}>{fmtCount(first)} of its seats {first === 1 ? "opens" : "open"} in {year}</Link>.</>}</p>
+      <p><Link href="/may-open">House seats that may open by 2028</Link> lists members of Congress by age and years served.</p>
+    </>
+  );
+}
+
 export default async function OpenSeats({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams, query = parseOpenQuery(params), found = findOpenSeats(query), search = openQuerySearch(query), view = paginate(found, typeof params.page === "string" ? params.page : "");
   const all = openSeats(), soon = all.filter(({ year }) => year <= 2028), democratic = soon.filter(({ seat }) => seat.party === "Democratic"), safe = democratic.filter((one) => lead(one) >= 30).length, flips = soon.filter((one) => one.seat.party === "Republican" && lead(one) > -5).length;
+  const states = openStates(), stateChoices = !query.state || states.some(([code]) => code === query.state) ? states : [...states, [query.state, US_STATE_NAMES[query.state]!] as const].sort((left, right) => left[1].localeCompare(right[1]));
   const years = openYears(), rows = [["Held by a Democrat", (one: OpenSeat) => one.seat.party === "Democratic", { party: "D" }], ["Of those, Harris won by 30 or more", (one: OpenSeat) => one.seat.party === "Democratic" && lead(one) >= 30, { party: "D", lean: "harris30" }], ["Held by a Republican", (one: OpenSeat) => one.seat.party === "Republican", { party: "R" }], ["Of those, Harris won", (one: OpenSeat) => one.seat.party === "Republican" && lead(one) > 0, { party: "R", lean: "harris" }]] as const;
   const limited = Object.entries(LIMIT_RULES).map(([code, rule]) => ({ code, ...rule, soon: soon.filter(({ seat, kind }) => seat.stateCode === code && kind === "limit" && seat.chamber !== "governor").length })).sort((left, right) => US_STATE_NAMES[left.code]!.localeCompare(US_STATE_NAMES[right.code]!));
   return (
@@ -50,7 +62,7 @@ export default async function OpenSeats({ searchParams }: { searchParams: Promis
               <tbody>{rows.map(([label, test, filter]) => <tr key={label}><th scope="row">{label}</th>{years.map((year) => { const count = all.filter((one) => one.year === year && test(one)).length; return <td key={year}>{count === 0 ? "0" : <Link prefetch={false} href={`/open-seats${openQuerySearch({ ...filter, year: String(year) })}#list`}>{fmtCount(count)}<span className="sr-only"> in {year}, {label.toLowerCase()}</span></Link>}</td>; })}</tr>)}</tbody>
             </table>
           </div>
-          <p className="seat-note">Most of these are term limits, which are known years ahead. Retirements are usually announced in the last year, so 2028 will grow. {flips > 0 && `${fmtCount(flips)} Republican seats open by 2028 are in districts Harris won or lost by under 5 points.`}</p>
+          <p className="seat-note">Most of these are term limits, which are known years ahead. Retirements are usually announced in the last year, so 2028 will grow. <Link href="/may-open">Which House seats may be next</Link>, and <Link href="/open-seat-primaries">what it takes to win one</Link>. {flips > 0 && `${fmtCount(flips)} Republican seats open by 2028 are in districts Harris won or lost by under 5 points.`}</p>
         </section>
 
         <section className="record-section" id="list" aria-labelledby="open-list">
@@ -58,7 +70,7 @@ export default async function OpenSeats({ searchParams }: { searchParams: Promis
           <form key={search} className="finder-filters" method="get" action="/open-seats#list">
             <label>Held by<select name="party" defaultValue={query.party}>{options(OPEN_PARTIES)}</select></label>
             <label>Year<select name="year" defaultValue={query.year}><option value="">Through 2028</option>{years.map((year) => <option key={year} value={year}>{year}</option>)}</select></label>
-            <label>State<select name="state" defaultValue={query.state}><option value="">All states</option>{openStates().map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>
+            <label>State<select name="state" defaultValue={query.state}><option value="">All states</option>{stateChoices.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label>
             <label>Office<select name="chamber" defaultValue={query.chamber}><option value="">Any office</option>{options(OPEN_CHAMBERS)}</select></label>
             <label>President, 2024<select name="lean" defaultValue={query.lean}><option value="">Any result</option>{options(OPEN_LEANS)}</select></label>
             <label>Order<select name="sort" defaultValue={query.sort}>{options(OPEN_SORTS)}</select></label>
@@ -80,7 +92,7 @@ export default async function OpenSeats({ searchParams }: { searchParams: Promis
               <p>Seats {fmtCount(view.first)}–{fmtCount(view.last)} of {fmtCount(found.length)}</p>
               {view.page < view.pageCount ? <Link prefetch={false} className="button" href={`/open-seats${openQuerySearch(query, view.page + 1)}#list`} rel="next">Next 50 →</Link> : <span />}
             </nav>}
-          </> : <p className="seat-gap">No seat here matches.{query.party !== "all" && <> <Link prefetch={false} href={`/open-seats${openQuerySearch({ ...query, party: "all" })}#list`}>Include seats held by anyone</Link></>}</p>}
+          </> : <div className="seat-gap"><p>No seat here matches.{query.party !== "all" && <> <Link prefetch={false} href={`/open-seats${openQuerySearch({ ...query, party: "all" })}#list`}>Include seats held by anyone</Link></>}</p>{query.state && <NoneHere state={query.state} />}</div>}
         </section>
 
         <section className="record-section" id="limits" aria-labelledby="limits-title">

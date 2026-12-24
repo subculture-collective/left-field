@@ -97,7 +97,7 @@ const THROUGH = 2028;
 export function parseOpenQuery(params: Params): OpenQuery {
   const one = (key: string): string => typeof params[key] === "string" ? params[key] : "";
   const year = one("year"), state = one("state").toUpperCase(), chamber = one("chamber"), party = one("party"), lean = one("lean"), sort = one("sort");
-  return { year: openYears().includes(Number(year)) ? year : "", state: openStates().some(([code]) => code === state) ? state : "", chamber: has(OPEN_CHAMBERS, chamber) ? chamber : "", party: has(OPEN_PARTIES, party) ? party : "D", lean: has(OPEN_LEANS, lean) ? lean : "", sort: has(OPEN_SORTS, sort) ? sort : "harris" };
+  return { year: openYears().includes(Number(year)) ? year : "", state: Object.keys(US_STATE_NAMES).includes(state) ? state : "", chamber: has(OPEN_CHAMBERS, chamber) ? chamber : "", party: has(OPEN_PARTIES, party) ? party : "D", lean: has(OPEN_LEANS, lean) ? lean : "", sort: has(OPEN_SORTS, sort) ? sort : "harris" };
 }
 export function openQuerySearch(query: Partial<OpenQuery>, page = 1): string {
   const params = new URLSearchParams(Object.entries(query).filter(([key, value]) => value && !(key === "party" && value === "D") && !(key === "sort" && value === "harris")) as [string, string][]);

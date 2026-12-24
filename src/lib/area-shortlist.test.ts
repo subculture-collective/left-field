@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { AHEAD_OF_HARRIS, costFor, filingDays, leanOf, NEW_LEAD, openCities, parseOffice, shortlist, shortlistHref, SHORTLIST_GROUPS, type ShortlistGroup, type ShortlistSeat } from "./area-shortlist";
+import { AHEAD_OF_HARRIS, costFor, filingDays, leanOf, NEW_LEAD, openCities, parseOffice, seatCase, shortlist, shortlistHref, SHORTLIST_GROUPS, verdictOf, type ShortlistGroup, type ShortlistSeat } from "./area-shortlist";
 import { onlyArea, placesOf } from "./district-areas";
 import { dsaFor, dsaLocalsIn, dsaSeats } from "./dsa-officeholders";
 import { nextHolder } from "./next-holder";
@@ -29,7 +29,7 @@ describe("every seat an area votes for, sorted", () => {
   });
   it("never points a group at its own members", () => {
     expect(find(of("Cambridge, MA"), "MA Senate Second Middlesex")).toMatchObject({ group: "defend", next: { name: "Erika Uyterhoeven", isNew: true } });
-    expect(find(of("Cambridge, MA"), "MA-07")).toMatchObject({ group: "leave", why: { text: expect.stringContaining("all 17 votes") } });
+    expect(find(of("Cambridge, MA"), "MA-07")).toMatchObject({ group: "leave", why: { text: expect.stringContaining("one of the seven House members") } });
     for (const { seat } of dsaSeats()) {
       const one = seatFacts().find(({ id }) => id === seat)!, county = placesOf(one)?.counties[0]?.area.code, row = county && shortlist([county], "", NOW).find((found) => found.seat.id === seat);
       // Nobody defends a seat its holder is leaving, whoever they are.
@@ -42,6 +42,13 @@ describe("every seat an area votes for, sorted", () => {
     expect(senate.openings[0]!.text).toContain("Voters fill this seat early, on November 2, 2027. Candidates file by June 1, 2027. Amy Klobuchar is leaving");
     expect(find(of("Nashville-Davidson metropolitan government (balance), TN"), "TN-S1")).toMatchObject({ group: "leave", next: { name: null, party: "Republican", appointed: true } });
     expect(find(of("Overland Park, KS"), "KS Senate 8")).toMatchObject({ group: "look", next: { name: "Valerie Jennings", appointed: true } });
+  });
+  it("says where a safe seat may open, without moving it to another group", () => {
+    const mfume = find(shortlist(["C24510"], "congress", NOW), "MD-07"), kaptur = find(shortlist(["C39095"], "congress", NOW), "OH-09");
+    expect(mfume).toMatchObject({ group: "leave", why: { page: "Past elections" }, mayOpen: { page: "Seats that may open", text: expect.stringMatching(/^Kweisi Mfume will be 80 on Election Day 2028\. /) } });
+    expect(mfume.helps).toContain(mfume.mayOpen);
+    // Trump carried Ohio's 9th, so losing its member would put the seat at risk.
+    expect(kaptur.mayOpen).toBeNull();
   });
   it("gives nobody two seats", () => {
     const held = new Map<string, string[]>(), twice = new Set(["Robert Garcia", "Mike Johnson"]);
@@ -84,6 +91,18 @@ describe("every seat an area votes for, sorted", () => {
     const seat = (label: string) => seatFacts().find((one) => one.label === label)!;
     expect(costFor(seat("MA House 25th Middlesex"), false)!.text).toMatch(/^The middle winner of a contested house primary against a member spent \$\d+,000\.$/);
     expect(costFor(seat("NY House 57"), false)).toBeNull();
+    // Where no reports are kept, the votes to win at the price paid in Massachusetts, and it says so.
+    expect(costFor(seat("PA House 195"), false, 5389)!.text).toMatch(/^5,389 votes would cost \$\d+,000 to \$\d+,000 at the \$\d+ to \$\d+ a vote that the middle half of winners paid in Massachusetts\. No campaign totals for Pennsylvania are kept here\.$/);
+    expect(costFor(seat("MI-07"), false, 100_000)).toBeNull();
+    const open = seatFacts().find((one) => one.id === "seat_house_ny_14_current")!;
+    expect(costFor(open, true)!.text).toMatch(/^The middle winner of an open primary for a safe House seat had paid out \$1,\d\d0,000 by primary day\.$/); expect(costFor(open, false)).toBeNull();
+  });
+  it("gives one seat the same answer without an area", () => {
+    const one = (label: string) => seatCase(seatFacts().find((seat) => seat.label === label)!, NOW);
+    expect(verdictOf(one("MA House 25th Middlesex"))).toBe("Look at this one first"); expect(verdictOf(one("MA-07"))).toBe("Not one to run against"); expect(verdictOf(one("GA-05"))).toBe("Leave it alone for now");
+    // A new member the left backed, in a seat Trump carried by a point, is one to help and not one to pass over.
+    expect(one("MI-07")).toMatchObject({ group: "defend", ally: true, why: { text: expect.stringMatching(/^William Lawrence is new, and Bernie Sanders, the Congressional Progressive Caucus and \d+ other left groups endorsed them\. Trump carried it by 1\.3 points/) } });
+    for (const row of [...of("Cambridge, MA"), ...of("Minneapolis, MN")]) { const alone = seatCase(row.seat, NOW); expect(alone.group, row.seat.label).toBe(row.group); expect(alone.against.map(({ text }) => text).join(" "), row.seat.label).not.toMatch(/your area/); }
   });
   it("keeps its choices in the address", () => {
     expect(shortlistHref([])).toBe("/shortlist"); expect(shortlistHref(["P1714000", "C17031"], "congress")).toBe("/shortlist?area=P1714000,C17031&office=congress");

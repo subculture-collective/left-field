@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { KeepSeat } from "@/components/keep-seat";
 import { PrivateLink } from "@/components/private-page";
 import { ReportByEmail } from "@/components/report-error";
+import { SeatVerdict } from "@/components/seat-case";
 import { SeatIntelligence } from "@/components/seat-intelligence";
 import { SeatSummary } from "@/components/seat-summary";
 import { Shell, fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
@@ -47,6 +48,7 @@ function UnscoredSeat({ seat }: { seat: SeatFacts }) {
           <div className="unscored-why"><strong>Why there is no score</strong><p>{seat.unscoredReason}</p></div>
         </header>
         <SeatStart seat={seat} />
+        <SeatVerdict seat={seat} />
         <SeatSummary seat={seat} />
         <SeatIntelligence seat={seat} />
       </main>
@@ -80,11 +82,12 @@ export default async function PriorityBrief({ params }: Props) {
             <span>Priority score</span>
             <strong>{row.provisionalTargetScore.toFixed(1)}</strong>
             <b>#{fmtCount(standing.rank)} of {fmtCount(briefs.length)}</b>
-            {standing.tiedWith > 1 && <small>Tie of {fmtCount(standing.tiedWith)}</small>}
+            <small>scored seats{standing.tiedWith > 1 && <>, tie of {fmtCount(standing.tiedWith)}</>}</small>
           </div>
         </header>
         {seat && <SeatStart seat={seat} />}
 
+        {seat && <SeatVerdict seat={seat} />}
         {seat && <SeatSummary seat={seat} service={service} />}
 
         {seat && <SeatIntelligence seat={seat} bioguideId={row.chamber === "house" || row.chamber === "senate" ? row.bioguideId : undefined} />}

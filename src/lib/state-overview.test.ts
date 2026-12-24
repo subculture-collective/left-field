@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { nextHolder } from "./next-holder";
 import { seatFacts, type SeatFacts } from "./seat-facts";
 import { marginBands, officesOf, STATE_CODES, stateOverview, summariseOffice } from "./state-overview";
 
@@ -52,7 +53,7 @@ describe("a state's page", () => {
     const { leads } = stateOverview("NY")!, ranked = seatFacts().filter(({ rank }) => rank !== null).length;
     expect(leads).toHaveLength(10);
     expect(leads.map(({ rank }) => rank!)).toEqual(leads.map(({ rank }) => rank!).sort((left, right) => left - right));
-    for (const code of STATE_CODES) for (const { rank } of stateOverview(code)!.leads) expect(rank!).toBeLessThanOrEqual(ranked / 2);
+    for (const code of STATE_CODES) for (const seat of stateOverview(code)!.leads) { expect(seat.rank!).toBeLessThanOrEqual(ranked / 2); expect(nextHolder(seat).isNew, seat.label).toBe(false); }
   });
   it("knows only real states", () => {
     for (const code of ["ZZ", "ny", "", "constructor", "PR"]) expect(stateOverview(code), code).toBeNull();

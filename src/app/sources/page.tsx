@@ -1,5 +1,7 @@
 import { closePrimaries } from "@/lib/close-primaries";
 import { ENDORSED_RACES } from "@/lib/endorsements";
+import { departed, DEPARTURE_YEARS } from "@/lib/house-departures";
+import { openPrimaries } from "@/lib/open-primaries";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -625,6 +627,12 @@ export default async function Sources() {
               use="Which precincts each district’s votes came from, and how its own candidates did there. A district without a list shows the reason."
             />
             <SourceInput
+              title="Democratic primaries by precinct"
+              coverage="6 states, 2 cities"
+              source="The precinct files of the election offices of Massachusetts, Minnesota, North Carolina, Maryland, Rhode Island and Philadelphia, New York City’s cast vote records, and Maine’s counts by town"
+              use="How each district’s Democrats voted in a primary the whole state or city took part in, and precinct by precinct in the seat’s own contested primaries. Each contest was added up and compared with the total the state publishes."
+            />
+            <SourceInput
               title="Ballot questions"
               coverage={`${PRECINCT_FILE_QUESTIONS.length} questions`}
               source="Precinct returns for 2022 and 2024, MIT Election Data and Science Lab, checked against each state's published result"
@@ -671,6 +679,18 @@ export default async function Sources() {
               coverage="2018–2026"
               source="Campaign finance reports, payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
               use="Who ran against each sitting House Democrat, what they had raised before the vote, what kinds of things they paid for and what share they got. Nobody a campaign paid is named."
+            />
+            <SourceInput
+              title="House Democrats who left"
+              coverage={`${fmtCount(departed.length)} members since ${DEPARTURE_YEARS[0]}`}
+              source="Terms and birthdays, congress-legislators, public domain; Wikipedia’s page on each House election, CC BY-SA 4.0"
+              use="How often members of each age and length of service did not run again, and when they said so. It does not feed the score."
+            />
+            <SourceInput
+              title="Open House primaries"
+              coverage={`${fmtCount(openPrimaries().length)} primaries`}
+              source="Payments by campaigns and election results, Federal Election Commission; Wikipedia’s state pages for 2024, CC BY-SA 4.0; state counts for 2026"
+              use="What each campaign had paid out by primary day where no sitting member was running and the winner went to Congress. Only totals are kept, and nobody a campaign paid is named."
             />
             <SourceInput
               title="Close primaries in safe seats"

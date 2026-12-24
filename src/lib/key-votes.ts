@@ -42,6 +42,12 @@ export const membersVotes = (): readonly MemberVotes[] => (all ??= seatFacts().f
 export const votesForSeat = (seat: SeatFacts): MemberVotes | undefined => (bySeat ??= new Map(membersVotes().map((row) => [row.seat.id, row]))).get(seat.id);
 export const castOn = (row: MemberVotes, voteId: string): VoteCast | undefined => row.list.find(({ vote }) => vote.id === voteId);
 
+const first3 = (name: string): string => name.slice(0, 3), last = (name: string): string => name.split(" ").at(-1)!;
+/** One of the few whose votes are what "the left" means here. That they voted with the left is the definition and no finding. */
+export const setsTheLeft = ({ chamber, holder }: SeatFacts): boolean => (chamber === "house" || chamber === "senate") && LEFT_MEMBERS[chamber].some((name) => last(name) === last(holder) && first3(name) === first3(holder));
+const COUNTS = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+export const leftSetters = (seat: SeatFacts): string => seat.chamber === "senate" ? `the ${COUNTS[LEFT_MEMBERS.senate.length] ?? LEFT_MEMBERS.senate.length} senators` : `the ${COUNTS[LEFT_MEMBERS.house.length] ?? LEFT_MEMBERS.house.length} House members`;
+
 /** Enough votes to say something: someone sworn in this fall has too few. */
 export const enoughVotes = (row: MemberVotes): boolean => row.counted >= 5;
 export interface VotePeers { readonly chamber: "house" | "senate"; readonly side: "D" | "R"; readonly name: string; readonly members: number; readonly votes: number; /** The middle member's votes against the left's side. */ readonly against: number; readonly crossedShare: number }
@@ -62,7 +68,8 @@ export function voteFindings(row: MemberVotes | undefined): string[] {
   if (row.side === "R") return row.against === row.counted ? [`${holder} voted the Republican line on all ${row.counted} of the votes on health care, wages, tariffs and Iran that Left Field follows.`] : [];
   const middle = `the middle ${row.seat.chamber === "house" ? "House" : "Senate"} Democrat did on ${peers.against} of ${peers.votes}`;
   return [
-    row.against === 0 ? `${holder} took the left’s side on all ${row.counted} of the votes that split ${peers.name}; ${middle.replace("did on", "went against it on")}.`
+    setsTheLeft(row.seat) ? `${holder} is one of ${leftSetters(row.seat)} whose votes are what Left Field calls the left’s side; ${middle.replace("did on", "went against it on")}.`
+      : row.against === 0 ? `${holder} took the left’s side on all ${row.counted} of the votes that split ${peers.name}; ${middle.replace("did on", "went against it on")}.`
       : `${holder} voted against the left’s side on ${row.against} of ${row.counted} votes that split ${peers.name}; ${middle}.`,
     ...(row.crossedShare !== null && row.crossedShare >= Math.max(2 * peers.crossedShare, 5) ? [`${holder} sided with most Republicans on ${sharePoints(row.crossedShare)} of this Congress’s party-line votes; the middle ${row.seat.chamber === "house" ? "House" : "Senate"} Democrat did on ${sharePoints(peers.crossedShare)}.`] : []),
   ];

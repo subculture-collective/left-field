@@ -24,7 +24,7 @@ export const SECTIONS: readonly Section[] = [
   { id: "open", title: "Open-ended", why: "The open question comes before the closed issue list. Once people have seen a list, their own words follow the list." },
   { id: "priorities", title: "Issue priorities", why: "A closed list comes after the open question for the reason above." },
   { id: "policy", title: "Policy support", why: "Each item gives both sides or asks support or oppose, so the wording does not pick a side." },
-  { id: "message", title: "Message test (split sample)", why: "Messages come last among opinion questions. Each respondent reads one message, chosen at random, so the groups can be compared. The answers are about the message, not about the vote. The vote after a message is labelled as such." },
+  { id: "message", title: "Message test", why: "Messages come last among opinion questions. Each respondent reads one message, chosen at random, so the groups can be compared. The answers are about the message, not about the vote. The vote after a message is labelled as such." },
   { id: "demographics", title: "Demographics", why: "These come last because they are the questions people are most likely to decline. Their answer options match the Census categories used as weighting targets." },
   { id: "custom", title: "Your own questions", why: "Questions you write. Check them with the wording prompts." },
 ];
@@ -243,7 +243,7 @@ export function instructionsFor(item: Pick<DraftItem, "rotation" | "fixedLast" |
   if (item.askIf) out.push(item.askIf);
   if (item.rotation === "options") out.push(item.fixedLast > 0 ? `Randomise the order of the answer choices; keep the last ${item.fixedLast} in place.` : "Randomise the order of the answer choices.");
   if (item.rotation === "items") out.push(`Randomise the order of the questions in the group "${item.group ?? "items"}".`);
-  if (item.rotation === "split") out.push(`Split sample: randomly show only one question of the group "${item.group ?? "split"}" to each respondent.`);
+  if (item.rotation === "split") out.push(`Show each respondent only one question of the group "${item.group ?? "split"}", chosen at random (a split sample).`);
   return out;
 }
 

@@ -9,11 +9,12 @@ import { costOf, roughly } from "./vote-price";
 const find = (test: (seat: ReturnType<typeof seatFacts>[number]) => boolean) => seatFacts().find(test)!;
 
 describe("what a vote has cost", () => {
-  it("gives a range for a House Democrat who is running, and none for an open or Republican seat", () => {
+  it("gives a range for a House seat a Democrat holds, running or leaving, and none for a Republican one", () => {
     const held = votePriceFor(find((seat) => seat.chamber === "house" && memberRuns(seat)))!;
     expect(held.campaigns).toBeGreaterThan(25);
     expect(held.low).toBeGreaterThan(8); expect(held.low).toBeLessThan(held.middle); expect(held.middle).toBeLessThan(held.high); expect(held.high).toBeLessThan(120);
-    expect(votePriceFor(find((seat) => seat.chamber === "house" && seat.party === "Democratic" && Boolean(openSeatFor(seat.id))))).toBeNull();
+    const open = votePriceFor(find((seat) => seat.chamber === "house" && seat.party === "Democratic" && Boolean(openSeatFor(seat.id))))!;
+    expect(open.who).toContain("open House primaries"); expect(open.campaigns).toBeGreaterThan(45); expect(open.low).toBeLessThan(open.middle); expect(open.middle).toBeLessThan(open.high); expect(open.high).toBeLessThan(120);
     expect(votePriceFor(find((seat) => seat.chamber === "house" && seat.party === "Republican"))).toBeNull();
     expect(votePriceFor(find((seat) => seat.chamber === "senate"))).toBeNull();
   });

@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import { Notice, Shell } from "@/components/presentational";
+import { Shell } from "@/components/presentational";
 import { correctionReleaseIdSchema, correctionSeatCycleIdSchema } from "@/domain/corrections";
 import { correctionsOpen } from "@/features/correction-availability";
 import { ReportByEmail } from "@/components/report-error";
@@ -15,12 +15,11 @@ export const metadata: Metadata = pageMetadata("/corrections", "Corrections");
 
 function DisabledCorrections({ seat }: { seat?: string }) {
   return <Shell><main id="content" className="page prose correction-page">
-    <p className="eyebrow">RELEASE CORRECTION / DEPLOYMENT STATUS</p>
-    <h1>Corrections are not enabled here</h1>
-    <Notice title="Private collection is privacy-gated"><p>This shared deployment does not collect correction reports. No report details, source links, or submission controls are available until the approved privacy review enables this feature.</p></Notice>
-    <section className="record-section"><h2>Report an error by email</h2><p>Write to <ReportByEmail seat={seat} />. Name the seat or page, say what is wrong and where you saw the right figure.</p></section>
-    <section className="record-section"><h2>Privacy boundary</h2><p>This status page has no correction form, client-side collection code, or correction-service request. Email goes to the publisher&apos;s mailbox, not into this site.</p></section>
-    <section className="record-section"><h2>Activation status</h2><dl><dt>Collection</dt><dd>Disabled by the checked-in feature gate.</dd><dt>Review</dt><dd>Not available in this shared deployment.</dd></dl></section>
+    <p className="eyebrow">CORRECTIONS</p>
+    <h1>Report an error</h1>
+    <p className="lede">Write to <ReportByEmail seat={seat} />.</p>
+    <p>Name the seat or the page, say what is wrong and, if you can, where you saw the right figure. A link to an official source gets it fixed fastest.</p>
+    <p>There is no form here, and the site keeps nothing you write. Your email goes to the publisher&apos;s mailbox.</p>
   </main></Shell>;
 }
 

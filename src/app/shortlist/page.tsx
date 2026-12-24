@@ -6,17 +6,17 @@ import { Fragment } from "react";
 import { AreaPicker, chosenPlace, placeOf } from "@/components/area-picker";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
-import { WordButton } from "@/components/word-button";
-import { AHEAD_OF_HARRIS, CHALLENGER_FLOOR, CLOSE_GENERAL, costFor, FEW_OF_DISTRICT, filingDays, LAST_YEAR, NEW_LEAD, openCities, parseOffice, shortlist, SHORTLIST_GROUPS, SHORTLIST_OFFICES, shortlistHref, type Reason, type ShortlistGroup, type ShortlistSeat } from "@/lib/area-shortlist";
+import { CaseSides } from "@/components/seat-case";
+import { PrintButton, WordButton } from "@/components/word-button";
+import { AHEAD_OF_HARRIS, CHALLENGER_FLOOR, CLOSE_GENERAL, FEW_OF_DISTRICT, filingDays, LAST_YEAR, NEW_LEAD, openCities, parseOffice, shortlist, SHORTLIST_GROUPS, SHORTLIST_OFFICES, shortlistHref, type ShortlistGroup, type ShortlistSeat } from "@/lib/area-shortlist";
 import { cityHref, deadlineText } from "@/lib/city-elections";
 import { CLOSE_BELOW, SAFE_LEAD } from "@/lib/close-primaries";
 import { COMPARE_LIMIT, compareHref } from "@/lib/compare-seats";
 import { coversState, regionCodes, regionLabel } from "@/lib/district-areas";
 import { DSA_LIST, dsaFor, dsaLocalsIn } from "@/lib/dsa-officeholders";
-import { filingEntryFor } from "@/lib/filing-calendar";
-import { planSeat } from "@/lib/planning-norms";
-import { votesToWin, votesToWinWords } from "@/lib/seat-brief";
-import { CHAMBER_NAMES, type SeatFacts } from "@/lib/seat-facts";
+import { leftVoteNote } from "@/lib/primary-precincts";
+import { votesToWin } from "@/lib/seat-brief";
+import { CHAMBER_NAMES } from "@/lib/seat-facts";
 import { seatQuerySearch } from "@/lib/seat-finder";
 import { listed, presidentWords } from "@/lib/seat-words";
 import { pageMetadata } from "@/lib/seo";
@@ -39,47 +39,38 @@ const INTRO: Readonly<Record<ShortlistGroup, string>> = {
   leave: "Each has one main reason. If you know something the record does not, trust that over this list.",
 };
 
-const Because = ({ reason, strong }: { reason: Reason; strong?: boolean }) => <li>{strong ? <strong>{reason.text}</strong> : reason.text} <Link prefetch={false} className="short-from" href={reason.href}>{reason.page}</Link></li>;
 const SeatName = ({ row: { seat, next } }: { row: ShortlistSeat }) => <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}`}>{seat.label}</Link><small>{next.name ?? "A new member"} <span className={`party-letter holder-${next.party[0]}`}>{next.party === "Other" ? "Ind." : next.party[0]}</span></small></>;
 const inArea = ({ seat, area }: ShortlistSeat): string => coversState(seat) ? "statewide" : area.ofDistrict >= 99.5 ? "all of it in your area" : `${area.ofDistrict < 1 ? "under 1" : Math.round(area.ofDistrict)}% of it in your area`;
 
-function Filing({ seat }: { seat: SeatFacts }) {
-  const entry = specialFor(seat.id) ? null : filingEntryFor(seat);
-  if (!entry) return null;
-  return <li>{entry.deadline.date ? <>Candidates file by {fmtDate(entry.deadline.date)}{entry.primary.date && <> for the {fmtDate(entry.primary.date)} primary</>}.</> : <>The {entry.year} filing day is not set.</>} <Link prefetch={false} className="short-from" href={`/calendar#${entry.id}`}>Filing calendar</Link></li>;
-}
-
 function FullSeat({ row }: { row: ShortlistSeat }) {
-  const { seat, next, openings, helps, against, group } = row, planned = planSeat(seat), votes = votesToWinWords(seat, votesToWin(seat, planned), planned.shared), id = encodeURIComponent(seat.id), open = openings.some(({ page }) => page === "Open seats" || page === "Special elections"), cost = costFor(seat, open), reasons = group === "general" ? [row.why, ...openings] : openings;
+  const { seat, next } = row, id = encodeURIComponent(seat.id);
   return (
     <article className="short-seat" aria-labelledby={`short-${seat.id}`}>
       <header>
         <h3 id={`short-${seat.id}`}><Link prefetch={false} href={`/priorities/${id}`}>{seat.label}</Link></h3>
         <p>{CHAMBER_NAMES[seat.chamber]}, {inArea(row)}. {next.appointed ? <>{seat.holder} is leaving, and {next.name ? <>{next.name} is to serve</> : "somebody not yet named will serve"} until the election.</> : next.isNew ? <>{next.name ?? "A new member"} takes over from {seat.holder} after winning in 2026.</> : <>Held by {seat.holder}.</>}</p>
       </header>
-      <div className="short-sides">
-        <div><h4>For</h4><ul>{reasons.map((reason) => <Because key={reason.text} reason={reason} strong />)}{helps.map((reason) => <Because key={reason.text} reason={reason} />)}</ul></div>
-        <div><h4>Against</h4>{against.length > 0 ? <ul>{against.map((reason) => <Because key={reason.text} reason={reason} />)}</ul> : <p>Nothing in the rules below. {next.isNew ? "Nobody knows yet how" : "The record does not say how"} {next.name ?? "the new member"} votes{next.isNew ? "" : " in the legislature"}, so ask people who follow it.</p>}</div>
-        <div><h4>What it takes</h4><ul>{votes ? <li>{votes} <PrivateLink className="short-from" href={`/tools/campaign-math?seat=${id}`}>Count the votes</PrivateLink></li> : <li>No vote count is kept here to work from.</li>}{cost && <Because reason={cost} />}<Filing seat={seat} /></ul></div>
-      </div>
+      <CaseSides row={row} />
       <p className="screen-links short-next"><PrivateLink href={`/priorities/${id}/brief`}>Write the brief<span className="sr-only"> for {seat.label}</span></PrivateLink></p>
     </article>
   );
 }
 
 function SeatTable({ rows, label, last }: { rows: readonly ShortlistSeat[]; label: string; last: "why" | "votes" }) {
+  const left = last === "votes" && rows.some(({ leftVote }) => leftVote !== null);
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label={label}>
       <table className="browse-table short-table">
-        <thead><tr><th scope="col">Seat</th><th scope="col">In your area</th><th scope="col">President, 2024</th><th scope="col">{last === "why" ? "Reason" : "Votes to win"}</th></tr></thead>
+        <thead><tr><th scope="col">Seat</th><th scope="col">In your area</th><th scope="col">President, 2024</th>{left && <th scope="col">For the candidate Sanders backed</th>}<th scope="col">{last === "why" ? "Reason" : "Votes to win"}</th></tr></thead>
         <tbody>{rows.map((row) => {
-          const { seat, why } = row, race = last === "votes" ? votesToWin(seat)[0] : undefined;
+          const { seat, why, mayOpen, leftVote } = row, race = last === "votes" ? votesToWin(seat)[0] : undefined;
           return (
             <tr key={seat.id} data-statewide={coversState(seat) || undefined}>
               <th scope="row"><SeatName row={row} /></th>
               <td>{coversState(seat) ? "Statewide" : `${row.area.ofDistrict < 1 ? "Under 1" : Math.round(row.area.ofDistrict)}%`}</td>
               <td>{seat.president ? presidentWords(seat.president) : "No figure"}</td>
-              <td className={last === "votes" ? "short-votes" : undefined}>{last === "why" ? <>{why.text} <Link prefetch={false} className="short-from" href={why.href}>{why.page}</Link></> : race?.rows[0] ? <><strong>{fmtCount(race.rows[0].votesToWin)}</strong><small>{race.rows[0].evidence.label}</small></> : "No count to work from"}</td>
+              {left && <td className="short-left">{leftVote ? <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/primary?contest=${leftVote.primary.id}`}>{Math.round(leftVote.here)}%<span className="sr-only"> in {seat.label}</span></Link><small>{leftVoteNote(leftVote)}</small></> : "Not counted here"}</td>}
+              <td className={last === "votes" ? "short-votes" : undefined}>{last === "why" ? <>{why.text} <Link prefetch={false} className="short-from" href={why.href}>{why.page}</Link></> : race?.rows[0] ? <><strong>{fmtCount(race.rows[0].votesToWin)}</strong><small>{race.rows[0].evidence.label}</small></> : "No count to work from"}{mayOpen && <span className="short-may">{mayOpen.text} <Link prefetch={false} className="short-from" href={mayOpen.href}>{mayOpen.page}</Link></span>}</td>
             </tr>
           );
         })}</tbody>
@@ -94,7 +85,7 @@ function Group({ group, rows }: { group: ShortlistGroup; rows: readonly Shortlis
   return (
     <section className="short-group" aria-labelledby={`group-${group}`}>
       <h2 id={`group-${group}`}>{SHORTLIST_GROUPS[group]} <small>{fmtCount(rows.length)} {rows.length === 1 ? "seat" : "seats"}</small></h2>
-      <p className="seat-note">{INTRO[group]}</p>
+      <p className="seat-note">{INTRO[group]}{group === "untested" && rows.some(({ leftVote }) => leftVote !== null) && <> Seats mostly in your area come first, then those that voted most for the candidate Bernie Sanders endorsed in <Link prefetch={false} href="/primary-votes">a primary the whole state or city voted in</Link>.</>}</p>
       {rows.slice(0, full).map((row) => <FullSeat key={row.seat.id} row={row} />)}
       {rest.length > 0 && <>{full > 0 && <h3 className="short-rest">{rest.length === 1 ? "One more" : `${fmtCount(rest.length)} more`}</h3>}<SeatTable rows={rest} label={SHORTLIST_GROUPS[group]} last={group === "untested" ? "votes" : "why"} /></>}
     </section>
@@ -128,7 +119,7 @@ export default async function Shortlist({ searchParams }: Props) {
         {regions.length > 0 && (
           <div className="short-bar screen-links">
             <p>Show: {([["", "Every office"], ...Object.entries(SHORTLIST_OFFICES)] as const).map(([value, label]) => value === office ? <strong key={value} aria-current="true">{label}</strong> : <Link key={value} prefetch={false} href={shortlistHref(regions, parseOffice(value))}>{label}</Link>)}</p>
-            <div>{first.length > 1 && <Link prefetch={false} className="button" href={compareHref(first)}>Compare the first {["two", "three", "four"][first.length - 2]}</Link>}{rows.length > 0 && <WordButton className="button" fileName="seat-shortlist" title={`Where to look first in ${where}`} footer={`Shortlist for ${where}`} />}</div>
+            <div>{first.length > 1 && <Link prefetch={false} className="button" href={compareHref(first)}>Compare the first {["two", "three", "four"][first.length - 2]}</Link>}{rows.length > 0 && <><PrintButton className="button" /><WordButton className="button" fileName="seat-shortlist" title={`Where to look first in ${where}`} footer={`Shortlist for ${where}`} /></>}</div>
           </div>
         )}
         {regions.length > 0 && rows.length === 0 && <section className="empty"><h2>No seats here.</h2><p>Try another place, or <Link prefetch={false} href={`/find${seatQuerySearch({ area: regions.join(",") })}`}>find seats</Link> instead.</p></section>}

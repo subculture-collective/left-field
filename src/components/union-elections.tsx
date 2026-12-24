@@ -31,7 +31,7 @@ export function UnionTable({ rows, label, state = true, seats = false }: { rows:
         <tbody>
           {rows.map((row, index) => (
             <tr key={`${row.caseNumber}-${index}`}>
-              <th scope="row">{row.employer}<small>{seats && row.place ? <Link prefetch={false} href={`/find${seatQuerySearch({ area: row.place.code })}`} aria-label={`Seats that ${row.city}, ${row.stateCode} votes for`}>{cityOf(row)}</Link> : cityOf(row)}{row.kind === "RD" ? " · vote on ending the union" : ""}</small></th>
+              <th scope="row"><a href={`https://www.nlrb.gov/case/${row.caseNumber}`}>{row.employer}</a><small>{seats && row.place ? <Link prefetch={false} href={`/find${seatQuerySearch({ area: row.place.code })}`} aria-label={`Seats that ${row.city}, ${row.stateCode} votes for`}>{cityOf(row)}</Link> : cityOf(row)}{row.kind === "RD" ? " · vote on ending the union" : ""}</small></th>
               <td>{row.union}</td><td>{count(row.votesFor, row.votesFor > row.votesAgainst)}</td><td>{count(row.votesAgainst, row.votesAgainst > row.votesFor)}</td><td>{row.eligible === 0 ? <Gap reason="The report does not say how many could vote." /> : fmtCount(row.eligible)}</td><td>{row.held ? fmtDate(row.held) : `Closed ${fmtDate(row.closed)}`}</td>
             </tr>
           ))}

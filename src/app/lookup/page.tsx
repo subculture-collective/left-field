@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
-import { Notice, Shell } from "@/components/presentational";
+import Link from "next/link";
+import { Shell } from "@/components/presentational";
 import { readFeatureGates } from "@/features/gates";
 import { parseAddressConfig } from "@/address/config";
 import { isolatedDatabaseReady } from "@/features/runtime-readiness";
@@ -11,11 +12,10 @@ export const metadata: Metadata = { ...pageMetadata("/lookup", "Address lookup")
 
 function DisabledLookup() {
   return <Shell><main id="content" className="page prose lookup-page">
-    <p className="eyebrow">ADDRESS LOOKUP / DEPLOYMENT STATUS</p>
-    <h1>Address lookup is not enabled here</h1>
-    <Notice title="Address collection is privacy-gated"><p>This shared deployment does not accept or send addresses. Lookup stays off until the privacy review approves address collection.</p></Notice>
-    <section className="record-section"><h2>Privacy boundary</h2><p>This status page has no address form, client-side address code, analytics, session replay, or address-service request.</p></section>
-    <section className="record-section"><h2>Activation status</h2><dl><dt>Address collection</dt><dd>Disabled by the checked-in feature gate.</dd><dt>Canary</dt><dd>Off. No address form is served.</dd></dl></section>
+    <p className="eyebrow">ADDRESS LOOKUP</p>
+    <h1>Address lookup is off</h1>
+    <p className="lede">Left Field does not ask for your address, because finding its districts would mean sending it to another service.</p>
+    <p>You can find the seats without it: <Link href="/find">search by county, city or town</Link>, or <Link href="/shortlist">sort every seat in your area</Link> by where a primary challenge could matter.</p>
   </main></Shell>;
 }
 

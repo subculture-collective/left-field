@@ -96,6 +96,7 @@ describe("names of places", () => {
     expect(onlyArea("dane county wi")?.code).toBe("C55025");
     expect(searchAreas("brooklyn")[0]).toMatchObject({ code: "C36047" });
     expect(searchAreas("nyc")[0]).toMatchObject({ code: "P3651000" });
+    expect(onlyArea("Philadelphia, PA")?.kind).not.toBe("county"); expect(onlyArea("Philadelphia County, PA")?.kind).toBe("county");
     expect(searchAreas("St. Paul, Minnesota")[0]).toMatchObject({ stateCode: "MN", name: "St. Paul" });
     expect(searchAreas("cañon city")[0]).toMatchObject({ stateCode: "CO" });
   });

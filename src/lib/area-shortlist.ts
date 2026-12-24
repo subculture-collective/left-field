@@ -1,21 +1,29 @@
+import { US_STATE_NAMES } from "@/rapid-acquisition/us-states";
+
+import { ballotName } from "./ballot-name";
 import { cityOfArea, filingClosed } from "./city-elections";
-import { ballotName, CLOSE_BELOW, closePrimaryFor, SAFE_LEAD } from "./close-primaries";
+import { CLOSE_BELOW, closePrimaryFor, SAFE_LEAD } from "./close-primaries";
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { coversState, seatsInRegion, type RegionShare } from "./district-areas";
 import { DSA_LIST, dsaFor, dsaWords } from "./dsa-officeholders";
 import { filingEntryFor, type FilingEntry } from "./filing-calendar";
+import { houseDemocratFor, mayOpenWords } from "./house-departures";
 import { harrisShare } from "./issue-results";
-import { enoughVotes, votesForSeat, votePeersOf } from "./key-votes";
+import { enoughVotes, leftSetters, setsTheLeft, votesForSeat, votePeersOf } from "./key-votes";
 import { costNorms } from "./legislative-costs";
+import { openNorm } from "./open-primaries";
 import { moneyForSeat } from "./member-money";
 import { newMemberFor } from "./new-members";
 import { nextHolder, type Next } from "./next-holder";
 import { primaryChallenges } from "./primary-challenges";
+import { leftVoteFor, leftVoteWords, type LeftVote } from "./primary-precincts";
+import { safeHouseSeat, votePriceFor } from "./race-cost";
 import { answersForSeat, federalBallotsFor, seatFacts, type SeatFacts } from "./seat-facts";
 import { seatAhead } from "./seat-ahead";
 import { listed } from "./seat-words";
 import { filingShut, specialFor } from "./special-elections";
 import { stateLegislativeSeatRecord } from "./state-legislative-seat-record";
+import { costOf } from "./vote-price";
 
 /**
  * Every seat an area votes for, sorted by fixed rules into the ones to look at first and the ones to leave alone.
@@ -51,6 +59,12 @@ export interface ShortlistSeat {
   readonly against: readonly Reason[];
   /** The one line that says why it is in its group. */
   readonly why: Reason;
+  /** Harris carried it and its member is 80 or over, so it may open before 2028. It moves no seat to another group. */
+  readonly mayOpen: Reason | null;
+  /** Where one statewide or citywide primary was counted by district. */
+  readonly leftVote: LeftVote | null;
+  /** The holder is one of the left's own, by the lists and votes these rules read. */
+  readonly ally: boolean;
 }
 
 const number = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
@@ -126,6 +140,13 @@ function issueAhead(seat: SeatFacts): Reason[] {
   return best && best.ahead >= AHEAD_OF_HARRIS ? [{ text: `${percent(best.answer.share)} voted ${best.answer.question.stand} in ${best.answer.question.year}, ${number(best.ahead)} points more than voted for Harris.`, href: seatPage(seat, "#issues-title"), page: "Ballot questions" }] : [];
 }
 
+/** What the seat's Democrats made of the candidate Bernie Sanders endorsed, where they differ from the whole state or city. */
+export const LEFT_VOTE_GAP = 5;
+function leftReason(seat: SeatFacts, vote: LeftVote | null): Readonly<{ gap: number; reason: Reason }> | null {
+  const gap = vote ? vote.here - vote.whole : 0;
+  return vote && Math.abs(gap) >= LEFT_VOTE_GAP ? { gap, reason: { text: leftVoteWords(vote), href: seatPage(seat, `/primary?contest=${vote.primary.id}`), page: "Votes by precinct" } } : null;
+}
+
 function recordAgainstTheLeft(seat: SeatFacts, next: Next): Readonly<{ opening: Reason | null; /** They vote with the left nearly every time. */ ally: Reason | null; helps: readonly Reason[] }> {
   const row = next.isNew ? undefined : votesForSeat(seat), helps: Reason[] = [], peers = next.isNew ? null : standingAmongPeers(seat), money = next.isNew ? undefined : moneyForSeat(seat);
   if (peers && peers.middle - peers.signed >= 3) helps.push({ text: standingWords(peers, seat.holder), href: seatPage(seat, "#record-title"), page: "Bills" });
@@ -134,21 +155,32 @@ function recordAgainstTheLeft(seat: SeatFacts, next: Next): Readonly<{ opening: 
   if (!row || row.side !== "D" || !enoughVotes(row)) return { opening: null, ally: null, helps };
   const middle = votePeersOf(row), words = `${seat.holder} voted against the left on ${row.against} of ${row.counted} votes that split ${middle.name}. The middle one did on ${middle.against} of ${middle.votes}.`, from = { href: seatPage(seat, "#voted-title"), page: "Votes" };
   if (row.against * 3 >= row.counted) return { opening: { text: words, ...from }, ally: null, helps };
-  return { opening: null, ally: row.against * 10 <= row.counted ? { text: row.against === 0 ? `${seat.holder} took the left’s side on all ${row.counted} votes that split ${middle.name}.` : words, ...from } : null, helps };
+  return { opening: null, ally: row.against * 10 <= row.counted ? { text: setsTheLeft(seat) ? `${seat.holder} is one of ${leftSetters(seat)} whose votes are what these rules call the left’s side.` : row.against === 0 ? `${seat.holder} took the left’s side on all ${row.counted} votes that split ${middle.name}.` : words, ...from } : null, helps };
 }
 
 /** Challengers to a sitting House Democrat since 2018 who had raised less than the floor three weeks out. */
 const underFloor = (): Readonly<{ tried: number; won: number }> => { const list = primaryChallenges().filter(({ raised }) => raised !== null && raised.dollars < CHALLENGER_FLOOR); return { tried: list.length, won: list.filter(({ won }) => won).length }; };
 
+const called = (name: string): string => /(?:Caucus|Committee|Movement|Party|Socialists of America)$/.test(name) ? `the ${name}` : name;
+/** All of them where they are few, Bernie Sanders first; else two and a count. */
+function backers(names: readonly string[]): string {
+  const sorted = [...names].sort((one, two) => Number(two === "Bernie Sanders") - Number(one === "Bernie Sanders")).map(called);
+  return sorted.length > 3 ? `${sorted[0]}, ${sorted[1]} and ${sorted.length - 2} other left groups` : listed(sorted);
+}
+
+/** A seat judged on its own, with no area to compare it with. */
+const WHOLE: RegionShare = { people: 0, ofRegion: 0, ofDistrict: 100 };
 function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat {
   const dsa = dsaFor(seat.id), winner = nextHolder(seat), next: Next = winner.name === null && dsa && !dsa.oneOf ? { ...winner, name: dsa.name } : winner, lean = leanOf(seat), name = next.name ?? "the new member", race = specialFor(seat.id, now), shut = race !== null && filingShut(race, now), ahead = seatAhead(seat, now), primary = primaryOf(seat, next), statewide = coversState(seat), openings: Reason[] = [], helps: Reason[] = [], against: Reason[] = [];
   const leanReason: Reason = lean ? { text: `${lean.text}.`, href: seatPage(seat), page: "Seat page" } : { text: seat.presidentReason ?? "How the district votes is not in the record kept here.", href: seatPage(seat), page: "Seat page" };
-  const base = { seat, area, next }, done = (group: ShortlistGroup, why: Reason): ShortlistSeat => ({ ...base, group, openings, helps, against, why });
+  const back = lean && lean.lead > 0 ? houseDemocratFor(seat.id) : undefined, may = back && mayOpenWords(back), mayOpen: Reason | null = may ? { text: may, href: "/may-open", page: "Seats that may open" } : null;
+  let ally: Reason | null = null;
+  const vote = leftVoteFor(seat), base = { seat, area, next, mayOpen, leftVote: vote }, done = (group: ShortlistGroup, why: Reason): ShortlistSeat => ({ ...base, group, openings, helps, against, why, ally: ally !== null });
 
   if (ahead && ahead.kind !== "limit" && !shut) openings.push({ text: ahead.kind === "open" ? `${next.appointed ? `Nobody elected to it defends it in ${seat.nextElection}` : `Nobody defends it in ${seat.nextElection}`}. ${ahead.text}` : ahead.text.replace(/^voters/, "Voters"), href: ahead.page, page: ahead.kind === "open" ? "Open seats" : "Special elections" });
   const empty = openings.length > 0;
 
-  if (statewide) against.push({ text: "The whole state votes for it, not only your area.", href: seatPage(seat), page: "Seat page" });
+  if (area === WHOLE) { /* No area was named. */ } else if (statewide) against.push({ text: "The whole state votes for it, not only your area.", href: seatPage(seat), page: "Seat page" });
   else if (area.ofDistrict < FEW_OF_DISTRICT) against.push({ text: `${area.ofDistrict < 1 ? "Under 1%" : `Only ${number(area.ofDistrict)}%`} of the people it covers live in your area.`, href: seatPage(seat, "#places-title"), page: "Who lives there" });
 
   if (shut) return done("leave", { text: `Filing has closed for the special election that fills it. Look again once somebody has won.`, href: ahead?.page ?? "/special-elections", page: "Special elections" });
@@ -156,12 +188,17 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
 
   if (next.party === "Other") return done("unknown", { text: `${next.name ?? "Its holder"} belongs to neither major party, and these rules cannot say which side that puts them on.`, href: seatPage(seat), page: "Seat page" });
   helps.push(...issueAhead(seat));
+  const asked = leftReason(seat, vote);
+  if (asked && asked.gap > 0) helps.push(asked.reason);
+  if (mayOpen) helps.push(mayOpen);
   const lastClose = seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
-  let ally: Reason | null = !empty && dsa ? { text: dsaWords(dsa, next.isNew), href: DSA_LIST.url, page: "Wikipedia’s list" } : null;
+  // Once the holder is leaving, their record and how safe they were say nothing about the next primary.
+  const left = newMemberFor(seat.id)?.left ?? [], record = empty ? null : recordAgainstTheLeft(seat, next), checked = next.isNew ? null : closePrimaryFor(seat.id)?.checked;
+  ally = empty ? null : dsa ? { text: dsaWords(dsa, next.isNew), href: DSA_LIST.url, page: "Wikipedia’s list" } : left.length > 0 ? { text: `${name} is new, and ${backers(left.map(({ endorser }) => endorser.name))} endorsed them.`, href: "/endorsements", page: "Endorsements" } : record!.ally;
   if (!ally && (next.party !== "Democratic" || (lean !== null && lean.lead < 0))) {
     if (lean === null) return done("unknown", leanReason);
     const party = next.party === "Democratic" ? "A Democrat" : "A Republican";
-    if (next.party === "Democratic" && !empty) return done("leave", { ...leanReason, text: `${leanReason.text} A Democrat holds it, so the general election is the harder one and a primary puts the seat at risk.` });
+    if (next.party === "Democratic" && !empty) return done("leave", { ...leanReason, text: `${leanReason.text} A Democrat ${next.isNew ? "will hold" : "holds"} it, so the general election is the harder one and a primary puts the seat at risk.` });
     if (lean.lead < -CLOSE_GENERAL && !lastClose) return done("leave", leanReason);
     if (lastClose && seat.president) helps.push({ text: `Its ${seat.general!.year} general election was decided by ${Math.abs(seat.general!.democraticMargin!).toFixed(1)} points.`, href: seatPage(seat, "#votes-title"), page: "Past elections" });
     if (seat.general?.democrats === 0) helps.push({ text: `No Democrat ran for it in ${seat.general.year}.`, href: seatPage(seat, "#votes-title"), page: "Past elections" });
@@ -170,17 +207,14 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
     return done("general", { ...leanReason, text: `${party} ${next.isNew ? "will hold" : "holds"} it. ${leanReason.text}` });
   }
 
-  // Once the holder is leaving, their record and how safe they were say nothing about the next primary.
-  const left = newMemberFor(seat.id)?.left ?? [], checked = next.isNew ? null : closePrimaryFor(seat.id)?.checked;
-  if (!empty) {
-    const record = recordAgainstTheLeft(seat, next);
-    ally ??= left.length > 0 ? { text: `${name} is new, and ${listed(left.map(({ endorser }) => endorser.name))} endorsed them.`, href: "/endorsements", page: "Endorsements" } : record.ally;
+  if (record) {
     if (primary.test === "close") openings.push(primary.reason); else if (primary.test !== null) against.push(primary.reason);
     if (record.opening) openings.push(record.opening);
     helps.push(...record.helps);
     if (checked && checked.backers.length > 0) helps.push({ text: `The runner-up was ${checked.backers.some(({ kind }) => kind === "endorsed") ? "endorsed" : "listed"} by ${listed([...new Set(checked.backers.map((one) => one.name))])}.`, href: `/close-primaries?state=${seat.stateCode}`, page: "Close primaries" });
-    if (seat.chamber === "house") { const { tried, won } = underFloor(); against.push({ text: `Of the ${number(tried)} people who ran against a sitting House Democrat since 2018 with under ${dollars(CHALLENGER_FLOOR)} raised three weeks out, ${won === 0 ? "none" : won} won.`, href: "/challengers", page: "Challengers" }); }
+    if (seat.chamber === "house") { const { tried, won } = underFloor(); against.push({ text: `Of the ${number(tried)} primary challenges to a sitting House Democrat since 2018 that had raised under ${dollars(CHALLENGER_FLOOR)} three weeks out, ${won === 0 ? "none" : won} won.`, href: "/challengers", page: "Challengers" }); }
   }
+  if (asked && asked.gap < 0) against.push(asked.reason);
   if (lean && lean.lead < SAFE_LEAD) against.push({ ...leanReason, text: `${lean.text}, so winning the primary leaves a real general election to win.` });
   if (!lean) against.push(leanReason);
 
@@ -194,19 +228,33 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
   return done("leave", primary.reason);
 }
 
+/** How the same rules sort one seat, whoever is asking. */
+export const seatCase = (seat: SeatFacts, now = new Date()): ShortlistSeat => sortSeat(seat, WHOLE, now);
+const VERDICTS: Readonly<Record<ShortlistGroup, string>> = {
+  look: "Look at this one first", general: "Contest it in the general", defend: "Help the holder keep it", untested: "Nobody has tested the holder", unknown: "Too little is known to say", leave: "Leave it alone for now",
+};
+/** One seat's group in a few words. */
+export const verdictOf = ({ group, ally }: Pick<ShortlistSeat, "group" | "ally">): string => group === "leave" && ally ? "Not one to run against" : VERDICTS[group];
+
 const RANK = Object.keys(SHORTLIST_GROUPS) as readonly ShortlistGroup[];
-/** More openings first, then seats with more of their people in the area, then Harris's best districts. */
+const leftGap = ({ leftVote }: ShortlistSeat): number => leftVote ? leftVote.here - leftVote.whole : -100;
+/** More openings first, then seats with more of their people in the area, then Harris's best districts. Where nobody has tested the holder, the vote for the left's candidate comes before Harris's. */
 export function shortlist(regions: readonly string[], office: ShortlistOffice = "", now = new Date()): readonly ShortlistSeat[] {
   const shares = seatsInRegion(regions), names = new Intl.Collator("en-US", { numeric: true });
   return seatFacts().flatMap((seat) => { const area = shares.get(seat.id); return area && (office === "" || isLegislature(seat) === (office === "legislature")) ? [sortSeat(seat, area, now)] : []; })
     .sort((left, right) => RANK.indexOf(left.group) - RANK.indexOf(right.group) || right.openings.length - left.openings.length || Number(coversState(left.seat)) - Number(coversState(right.seat)) || Math.round(right.area.ofDistrict / 10) - Math.round(left.area.ofDistrict / 10)
+      || (left.group === "untested" ? leftGap(right) - leftGap(left) : 0)
       || (left.group === "general" ? Math.abs(left.seat.president?.margin ?? 99) - Math.abs(right.seat.president?.margin ?? 99) : (right.seat.president?.margin ?? -99) - (left.seat.president?.margin ?? -99)) || names.compare(left.seat.label, right.seat.label));
 }
 
-/** What the middle winner spent on a seat like this, where the state's reports have been counted. */
-export function costFor(seat: SeatFacts, open: boolean): Reason | null {
+/** What the middle winner spent on a seat like this, where the state's reports have been counted. Elsewhere, what the votes to win would cost at the price paid in Massachusetts. */
+export function costFor(seat: SeatFacts, open: boolean, votes: number | null = null): Reason | null {
+  const safe = open ? safeHouseSeat(seat) : null;
+  if (safe !== null) return { text: `The middle winner of an open primary for a ${safe ? "safe" : "closer"} House seat had paid out ${dollars(Math.round(openNorm(safe).middle / 10_000) * 10_000)} by primary day.`, href: "/open-seat-primaries", page: "Open House seats" };
   const norm = seat.stateCode === "MA" ? costNorms().find(({ chamber, held }) => chamber === seat.chamber && held === !open) : undefined;
-  return norm ? { text: `The middle winner of a contested ${norm.chamber === "state_house" ? "house" : "senate"} primary ${norm.held ? "against a member" : "with no Democratic member running"} spent ${dollars(Math.round(norm.winner / 1000) * 1000)}.`, href: "/legislative-costs", page: "What primaries cost" } : null;
+  const price = !norm && votes !== null && isLegislature(seat) && seat.party === "Democratic" ? votePriceFor(seat) : null;
+  if (price && votes !== null) { const [low, high] = costOf(votes, price); return { text: `${number(votes)} votes would cost ${dollars(low)} to ${dollars(high)} at the ${dollars(price.low)} to ${dollars(price.high)} a vote that the middle half of winners paid in Massachusetts. No campaign totals for ${US_STATE_NAMES[seat.stateCode]} are kept here.`, href: "/legislative-costs", page: "What primaries cost in Massachusetts" }; }
+  return norm ? { text: `The middle winner of a contested ${norm.chamber === "state_house" ? "house" : "senate"} primary ${norm.held ? "against a member" : "with no Democratic member running"} spent ${dollars(Math.round(norm.winner / 1000) * 1000)}.`, href: "/legislative-costs", page: "What primaries cost in Massachusetts" } : null;
 }
 
 export interface FilingGroup { readonly entry: FilingEntry; readonly seats: readonly SeatFacts[] }

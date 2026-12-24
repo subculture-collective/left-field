@@ -1,4 +1,4 @@
-import { ballotName } from "./close-primaries";
+import { ballotName } from "./ballot-name";
 import { newMemberFor } from "./new-members";
 import { successorFor } from "./open-seats";
 import type { SeatFacts } from "./seat-facts";

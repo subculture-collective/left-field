@@ -88,12 +88,12 @@ export default async function Challengers({ searchParams }: { searchParams: Prom
         <header className="tool-hero">
           <p className="eyebrow">{CHALLENGE_YEARS.at(-1)} TO {CHALLENGE_YEARS[0]} · {fmtCount(contests)} PRIMARIES · FEC REPORTS</p>
           <h1>What it takes to beat a sitting House Democrat</h1>
-          <p className="lede">Since {CHALLENGE_YEARS.at(-1)}, {fmtCount(all.length)} people have run against a sitting House Democrat in a primary, and {won.length} have won. The one who won on the least, {least.challenger} in {least.year}, had raised {fmtDollars(least.raised!.dollars)} by three weeks before the vote.</p>
+          <p className="lede">Since {CHALLENGE_YEARS.at(-1)}, sitting House Democrats have faced {fmtCount(all.length)} primary challenges from {fmtCount(new Set(all.map(({ person }) => person)).size)} people. {won.length} won. The one who won on the least, {least.challenger} in {least.year}, had raised {fmtDollars(least.raised!.dollars)} by three weeks before the vote. If the member is leaving, see <Link href="/open-seat-primaries">what it takes to win an open seat</Link>.</p>
         </header>
 
         <section className="record-section" aria-labelledby="challenge-money">
           <h2 id="challenge-money">Money and votes</h2>
-          <p className="money-say">Of the {fmtCount(poor.length)} who raised under $250,000 or filed no report, <strong>{poorWon === 0 ? "nobody won" : `${poorWon} won`}</strong> and {poorClose} got {CLOSE_SHARE}% of the vote. Of the {rich.challengers} who raised over $1 million, {rich.won} won.</p>
+          <p className="money-say">Of the {fmtCount(poor.length)} challenges that raised under $250,000 or filed no report, <strong>{poorWon === 0 ? "none won" : `${poorWon} won`}</strong> and {poorClose} got {CLOSE_SHARE}% of the vote. Of the {rich.challengers} that raised over $1 million, {rich.won} won.</p>
           <p className="plot-key"><span><i className="won" /> Won</span><span><i /> Lost</span><span>Up: share of the vote. Across: money raised.</span></p>
           <ChallengePlot points={plotPoints(all)} split={SPLIT} up={[0, 20, 40, 60].map((share) => ({ at: (share / TOP) * 100, text: `${share}%` }))} across={[{ at: SPLIT / 2, text: "No report" }, ...([[1_000, "$1,000 or less"], [10_000, "$10,000"], [100_000, "$100,000"], [1_000_000, "$1 million"], [10_000_000, "$10 million"]] as const).map(([dollars, text]) => ({ at: across(dollars), text }))]} summary={`One dot for each of ${all.length} challengers, by money raised and share of the vote. Shares rise with money. All ${won.length} winners raised ${fmtDollars(least.raised!.dollars)} or more. The table below has the figures.`} />
           <div className="table-wrap" tabIndex={0} role="region" aria-label="Challengers by money raised">

@@ -1,4 +1,4 @@
-import { fmtCount, fmtDollars } from "@/components/presentational";
+import { fmtCount, fmtDate, fmtDollars } from "@/components/presentational";
 import { AIPAC_COVERED, PAC_KINDS, peersOf, type MemberMoney, type MoneySource } from "@/lib/member-money";
 
 type Share = Readonly<Record<MoneySource, number>>;
@@ -33,7 +33,7 @@ export function MemberMoneyDetail({ row, most = 7, links = true }: { row: Member
   if (!raised) return <div className="member-money"><p>{seat.holder} did not run for Congress in 2026, so the FEC’s totals for the year leave them out.</p><p>{throughAipac}</p></div>;
   return (
     <div className="member-money">
-      <p>In {span(raised)} {seat.holder} raised {fmtDollars(raised.total)}{row.ranForSenate && !senate ? ", running for the Senate" : ""}. People who gave $200 or less supplied <strong>{percent(raised.share.small)}</strong> of it and PACs <strong>{percent(raised.share.pacs)}</strong>.{peers && ` For the middle ${peers.name.replace(/s$/, "")} it was ${percent(peers.small)} and ${percent(peers.pacs)}.`}</p>
+      <p>In {span(raised)} {seat.holder} raised {fmtDollars(raised.total)}{row.ranForSenate && !senate ? ", running for the Senate" : ""}, by their report through {fmtDate(raised.through)}. People who gave $200 or less supplied <strong>{percent(raised.share.small)}</strong> of it and PACs <strong>{percent(raised.share.pacs)}</strong>.{peers && ` For the middle ${peers.name.replace(/s$/, "")} it was ${percent(peers.small)} and ${percent(peers.pacs)}.`}</p>
       <MixBar share={raised.share} figures={false} /><MixKey />
       {kinds.length > 0 && (
         <div className="table-wrap" tabIndex={0} role="region" aria-label={`PACs that gave to ${seat.holder}`}>

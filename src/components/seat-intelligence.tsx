@@ -10,6 +10,7 @@ import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/compone
 import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
+import { DistrictPrimaries } from "@/components/primary-precincts";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
@@ -18,6 +19,7 @@ import { closePrimaryFor } from "@/lib/close-primaries";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { standingAmongPeers, standingWords } from "@/lib/congress-record";
 import { votesForSeat } from "@/lib/key-votes";
+import { primariesFor } from "@/lib/primary-precincts";
 import { moneyForSeat } from "@/lib/member-money";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { districtCode } from "@/lib/district-areas";
@@ -50,7 +52,7 @@ function Contest({ title, contest, reason, extra }: { title: string; contest: Se
         {totalVotes !== null && <div><dt>Votes cast</dt><dd>{fmtCount(totalVotes)}</dd></div>}
         {contested && holderVotes !== null && <div><dt>For the holder</dt><dd>{fmtCount(holderVotes)}{share !== null ? ` · ${percent(share)}` : ""}</dd></div>}
         {contested && lead !== null && <div><dt>{won === false ? "Short of winning by" : places > 1 ? "Lead over the first to miss" : "Lead over the runner-up"}</dt><dd>{fmtCount(Math.abs(lead))} votes</dd></div>}
-        {contested && lead !== null && lead !== 0 && places === 1 && <div className="seat-key"><dt>Voters who could have changed the result</dt><dd>{fmtCount(votersToSwitch(lead))}</dd></div>}
+        {contested && lead !== null && lead !== 0 && places === 1 && <div className="seat-key"><dt>Switched votes that would change the winner</dt><dd>{fmtCount(votersToSwitch(lead))}</dd></div>}
       </dl>
       {extra}
     </article>
@@ -230,6 +232,8 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">PRECINCTS</p>
           <h2 id="precincts-title">Where to knock first</h2>
           <DistrictPrecincts seat={seat} />
+          {primariesFor(seat).contests && <><h3>Whom its Democrats chose</h3><DistrictPrimaries seat={seat} /></>}
+          <p className="seat-note"><PrivateLink href={`/priorities/${encodeURIComponent(seat.id)}/goals`}>Split a vote goal over its precincts</PrivateLink></p>
         </section>
       )}
 

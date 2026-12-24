@@ -26,7 +26,7 @@ const TABS = [
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
-export function PollKit({ initial, states }: { initial: TargetSet | null; states: readonly TargetSet[] }) {
+export function PollKit({ initial, states, office }: { initial: TargetSet | null; states: readonly TargetSet[]; /** The chosen seat’s office, as a question would name it. */ office?: string }) {
   const [tab, setTab] = useState<TabId>("plan");
   const [settings, setSettings] = useStoredState<Settings>(STORAGE_KEYS.settings, DEFAULT_SETTINGS, sanitiseSettings);
   const [draft, setDraft] = useStoredState<Draft>(STORAGE_KEYS.draft, DEFAULT_DRAFT, sanitiseDraft);
@@ -72,7 +72,7 @@ export function PollKit({ initial, states }: { initial: TargetSet | null; states
         {TABS.map((item) => <button key={item.id} type="button" className="poll-tab" aria-current={tab === item.id ? "step" : undefined} onClick={() => setTab(item.id)}>{item.label}</button>)}
       </nav>
       {tab === "plan" ? <PlannerPanel settings={settings.planner} onChange={patchPlanner} adults={w.targetSet?.adults ?? null} subgroups={subgroups} kish={kish} /> : null}
-      {tab === "questions" ? <QuestionnairePanel draft={draft} onChange={setDraft} /> : null}
+      {tab === "questions" ? <QuestionnairePanel draft={draft} onChange={setDraft} office={office} /> : null}
       {tab === "weight" ? <WeightingPanel w={w} trimOn={settings.trimOn} trimCap={settings.trimCap} onTrim={(patch) => setSettings((current) => ({ ...current, ...patch }))} /> : null}
       {tab === "open" ? <CodingPanel w={w} coding={coding} themes={settings.themes} onThemes={setThemes} toneOn={settings.toneOn} onTone={(on) => setSettings((current) => ({ ...current, toneOn: on }))} /> : null}
       {tab === "methods" ? <MethodsPanel inputs={settings.methods} onChange={patchMethods} facts={facts} /> : null}

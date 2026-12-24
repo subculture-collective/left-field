@@ -5,6 +5,10 @@ import { useState } from "react";
 import { saveFile } from "@/components/polling/download";
 import { readBlocks, withPrintRules } from "@/lib/word-reader";
 
+export function PrintButton({ className, children = "Print or save as PDF" }: { className?: string; children?: string }) {
+  return <button type="button" className={className} onClick={() => window.print()}>{children}</button>;
+}
+
 /** Saves the page as a Word document a client can edit. The file is made in this browser and nothing is sent. */
 export function WordButton({ fileName, title, footer, className }: { fileName: string; title: string; footer: string; className?: string }) {
   const [failed, setFailed] = useState(false);

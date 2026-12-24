@@ -7,7 +7,7 @@ import { strFromU8, unzipSync } from "fflate";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/", "/shortlist", "/shortlist?area=P2511000", "/shortlist?area=P1714000&office=congress", "/new", "/ballot-access", "/ballot-access?office=state_house&route=signatures&sort=signatures", "/new?state=NY&kind=signed", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/legislative-costs", "/legislative-costs?year=2026&chamber=state_house&kind=held", "/close-primaries", "/close-primaries?state=DE&who=member&sort=share", "/priorities/seat_state_ma_lower_25th-middlesex_1", "/new-members", "/new-members?kind=beat&sort=primary", "/endorsements", "/endorsements?by=dsa&kind=against&year=2026", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/votes", "/votes?vote=h-israel-aid&side=against&seats=harris30", "/find?party=S", "/open-seats", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/", "/primary-votes", "/primary-votes?primary=ma-senate-2026&held=unopposed", "/priorities/seat_state_ny_lower_56_1/primary", "/shortlist", "/shortlist?area=P2511000", "/shortlist?area=P1714000&office=congress", "/new", "/ballot-access", "/ballot-access?office=state_house&route=signatures&sort=signatures", "/new?state=NY&kind=signed", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/may-open", "/may-open?group=eighty&lean=harris10", "/open-seat-primaries", "/open-seat-primaries?kind=safe&by=left", "/legislative-costs", "/legislative-costs?year=2026&chamber=state_house&kind=held", "/close-primaries", "/close-primaries?state=DE&who=member&sort=share", "/priorities/seat_state_ma_lower_25th-middlesex_1", "/new-members", "/new-members?kind=beat&sort=primary", "/endorsements", "/endorsements?by=dsa&kind=against&year=2026", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/votes", "/votes?vote=h-israel-aid&side=against&seats=harris30", "/find?party=S", "/open-seats", "/open-seats?state=MA&party=all", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/tools/goals?q=ny14", "/priorities/seat_house_nc_04_current/goals", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1", "/priorities/seat_house_mi_07_current"];
 /** A test has two minutes, so the sweeps go through the pages 15 at a time. */
 const PARTS = Array.from({ length: Math.ceil(PAGES.length / 15) }, (_, part) => PAGES.slice(part * 15, (part + 1) * 15));
 
@@ -175,7 +175,59 @@ test("legislative costs can be cut to a year and compared with a plan", async ({
   const rows = (await readFile(await download.path(), "utf8")).trim().split(/\r?\n/);
   expect(rows.slice(1).every((row) => /^2024,MA,/.test(row))).toBe(true);
   await navigate(page, "/tools/campaign-math?seat=seat_state_ma_lower_25th-middlesex_1");
-  await expect(page.getByRole("link", { name: "What legislative primaries cost" })).toHaveAttribute("href", "/legislative-costs");
+  await expect(page.getByRole("link", { name: "What legislative primaries cost there" })).toHaveAttribute("href", "/legislative-costs");
+});
+
+test("a big primary leads to the districts nobody has tested, and to their precincts", async ({ page }) => {
+  await navigate(page, "/primary-votes");
+  await page.getByRole("link", { name: /U\.S\. Senate, Massachusetts, 2026/ }).click();
+  await expect(page).toHaveURL(/primary=ma-senate-2026/);
+  await page.getByRole("combobox", { name: "Office" }).selectOption("lower");
+  await page.getByRole("combobox", { name: "Held by" }).selectOption("unopposed");
+  await page.getByRole("button", { name: "Show seats" }).click();
+  await expect(page).toHaveURL(/office=lower.*held=unopposed/);
+  const count = Number((await page.locator(".finder-count h3").innerText()).replace(/\D/g, "")), rows = page.locator(".primary-votes-list tbody tr");
+  expect(count).toBeGreaterThan(50);
+  await expect(rows).toHaveCount(50);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/)).toHaveLength(count + 1);
+  await rows.first().getByRole("link", { name: /place by place/ }).click();
+  await expect(page).toHaveURL(/\/primary\?contest=ma-senate-2026$/);
+  const table = page.locator(".primary-table tbody tr"), all = await table.count();
+  expect(all).toBeGreaterThan(3);
+  await page.getByRole("combobox", { name: "Order" }).selectOption({ label: "Highest share for Ed Markey" });
+  await page.getByRole("button", { name: /^Show / }).click();
+  await expect(page).toHaveURL(/sort=share-0/);
+  await expect(table).toHaveCount(all);
+});
+
+test("House seats that may open can be cut to one group, and an older member's seat says so", async ({ page }) => {
+  await navigate(page, "/may-open");
+  await page.getByRole("combobox", { name: "Age and service" }).selectOption("eighty");
+  await page.getByRole("button", { name: "Show seats" }).click();
+  await expect(page).toHaveURL(/group=eighty/);
+  const count = Number((await page.locator(".finder-count h3").innerText()).replace(/\D/g, "")), rows = page.locator(".leave-list tbody tr");
+  expect(count).toBeGreaterThan(0);
+  await expect(rows).toHaveCount(count);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/)).toHaveLength(count + 1);
+  await navigate(page, (await rows.first().getByRole("link").getAttribute("href"))!);
+  await expect(page.getByText(/House Democrats aged 80 or over did not run again \d+ times out of \d+/).first()).toBeVisible();
+});
+
+test("open House primaries can be cut to those the left backed, and price an open seat", async ({ page }) => {
+  await navigate(page, "/open-seat-primaries");
+  await page.getByRole("combobox", { name: "November" }).selectOption("safe");
+  await page.getByRole("combobox", { name: "Candidates" }).selectOption("won");
+  await page.getByRole("button", { name: "Show primaries" }).click();
+  await expect(page).toHaveURL(/kind=safe.*by=won/);
+  const count = Number((await page.locator(".finder-count h3").innerText()).replace(/\D/g, ""));
+  await expect(page.locator(".open-races tbody tr")).toHaveCount(count);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  const rows = (await readFile(await download.path(), "utf8")).trim().split(/\r?\n/).slice(1);
+  expect(rows.filter((row) => /^\d{4},[A-Z]{2},[^,]+,[^,]+,[^,]+,1,/.test(row))).toHaveLength(count);
+  await navigate(page, "/tools/campaign-math?seat=seat_house_ny_14_current");
+  await expect(page.getByRole("link", { name: "What it takes to win an open House seat" })).toHaveAttribute("href", "/open-seat-primaries");
 });
 
 test("a special election leads from its state and its seat to the dates", async ({ page, request }) => {
@@ -251,6 +303,17 @@ test("a district's precincts can be searched, put in another order and downloade
   expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/).length).toBeGreaterThan(count);
 });
 
+test("a seat opens with one answer, and its brief gives both sides of it", async ({ page }) => {
+  await navigate(page, "/priorities/seat_state_ny_lower_53_1");
+  await expect(page.getByRole("heading", { name: "Nobody has tested the holder" })).toBeVisible();
+  await page.getByRole("link", { name: "How the sorting works" }).click();
+  await expect(page).toHaveURL(/\/shortlist#rules$/);
+  await navigate(page, `/priorities/${NY14}/brief`);
+  const answer = page.locator(".brief-case");
+  await expect(answer.getByRole("heading", { name: "What the rules say: look at this one first" })).toBeVisible();
+  for (const side of ["For", "Against"]) await expect(answer.getByRole("heading", { name: side, exact: true })).toBeVisible();
+});
+
 test("ticked seats open side by side, and a search adds another", async ({ page }) => {
   await navigate(page, "/find?q=ny+14");
   await page.getByRole("checkbox", { name: /^Choose NY-14,/ }).check();
@@ -283,11 +346,13 @@ test("a brief keeps what is typed, saves it to a file, makes a Word copy and pri
   const [word] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download for Word" }).click()]);
   expect(word.suggestedFilename()).toMatch(/\.docx$/);
   const text = strFromU8(unzipSync(new Uint8Array(await readFile(await word.path())))["word/document.xml"]);
-  for (const expected of ["NY-14", "Not this time.", "Not researched yet."]) expect(text).toContain(expected);
+  for (const expected of ["NY-14", "Not this time.", "Not researched yet"]) expect(text).toContain(expected);
   expect(text).not.toContain("Save notes to a file");
   await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".brief-case")).toBeVisible();
   await expect(page.getByText("Not this time.", { exact: true }).last()).toBeVisible();
-  await expect(page.getByText("Not researched yet.").first()).toBeVisible();
+  await expect(page.locator(".brief-hours-table")).toContainText("Not researched yet");
+  await expect(page.locator(".brief-note:visible")).toHaveCount(1);
   await expect(page.locator(".brief-bar")).toBeHidden();
   await expect(page.locator(".masthead")).toBeHidden();
   await page.emulateMedia({ media: "screen" });
@@ -339,6 +404,23 @@ test("kept seats stay in this browser, take notes, and say what changed", async 
   expect(results.violations.map(({ id, nodes }) => `${id}: ${nodes.slice(0, 3).map((node) => node.target.join(" ")).join(", ")}`)).toEqual([]);
 });
 
+test("a plan's votes to win can be split over the district's precincts", async ({ page }) => {
+  await navigate(page, "/tools/campaign-math?seat=seat_state_ny_lower_53_1");
+  await page.getByRole("textbox", { name: "Votes expected in this race" }).fill("12000");
+  await expect(page).toHaveURL(/turnout=12000/);
+  await page.getByRole("link", { name: "Split this goal over the district’s precincts" }).click();
+  await expect(page).toHaveURL(/\/goals\?race=primary&turnout=12000/);
+  const goal = Number((await page.getByRole("textbox", { name: "Votes you need" }).inputValue()).replace(/\D/g, ""));
+  expect(goal).toBeGreaterThan(6000);
+  await page.getByRole("textbox", { name: "Votes you need" }).fill("6,500");
+  await page.getByRole("button", { name: "Split the goal" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /Where 6,500 votes could come from/ })).toBeVisible();
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download all as CSV" }).click()]);
+  const [header, ...rows] = (await readFile(await download.path(), "utf8")).trim().split(/\r?\n/), column = header!.split(",").indexOf("goal");
+  expect(column).toBeGreaterThan(0);
+  expect(rows.reduce((sum, row) => sum + Number(row.match(/("[^"]*"|[^,]*)(,|$)/g)![column]!.replace(/\D/g, "")), 0)).toBe(6500);
+});
+
 test("campaign math recalculates, keeps the plan in the address and reopens it", async ({ page }) => {
   await navigate(page, `/tools/campaign-math?seat=${NY14}`);
   const votes = page.locator(".plan-win strong"), before = await votes.innerText();
@@ -364,6 +446,8 @@ test("the poll kit plans, drafts a questionnaire and keeps both in the browser",
   const list = page.getByRole("heading", { name: /^Your questionnaire \(/ });
   await expect(list).toBeVisible();
   const drafted = await list.innerText();
+  await page.getByRole("button", { name: "Use “U.S. House” as the office" }).click();
+  await expect(page.getByRole("textbox", { name: "Office" })).toHaveValue("U.S. House");
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "2. Questionnaire" }).click();
   await expect(list).toHaveText(drafted);
@@ -371,7 +455,7 @@ test("the poll kit plans, drafts a questionnaire and keeps both in the browser",
 });
 
 test("the planning tools tell the visit tracker to stand down", async ({ page }) => {
-  for (const path of [`/tools/campaign-math?seat=${NY14}`, "/tools/my-seats", "/tools/polling"]) {
+  for (const path of [`/tools/campaign-math?seat=${NY14}`, "/tools/my-seats", "/tools/polling", `/priorities/${NY14}/goals`]) {
     await navigate(page, path);
     expect(await page.evaluate(() => (window as unknown as { __subcultRybbit?: boolean }).__subcultRybbit), path).toBe(true);
   }

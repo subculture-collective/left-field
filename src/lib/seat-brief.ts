@@ -6,11 +6,13 @@ import { statePrimaryKey } from "@/rapid-acquisition/state-legislative-score-v01
 import { readEarlierStatePrimaryResults } from "@/rapid-acquisition/state-primary-results-earlier";
 import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
 
+import { ballotName } from "./ballot-name";
 import { candidateCounts, defaultCandidates, defaultsFor, planFor, sharedWords, targetShare, type Evidence, type Plan, type PlanSeat, type PlanValues, type Race, type SharedRace } from "./campaign-math";
 import { standingAmongPeers, standingWords } from "./congress-record";
 import { harrisShare } from "./issue-results";
 import { voteFindings, votesForSeat } from "./key-votes";
 import { planSeat, targetShares } from "./planning-norms";
+import { leftVoteFor, leftVoteWords } from "./primary-precincts";
 import { answersForSeat, federalBallotsFor, type SeatFacts } from "./seat-facts";
 import { electedWords } from "./seat-words";
 import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
@@ -44,13 +46,10 @@ const namedVotes = (candidates: readonly Readonly<{ votes: number | null; writeI
 
 const PARTY_CODES: Readonly<Record<string, string>> = { DEM: "Democratic", REP: "Republican", LIB: "Libertarian", GRE: "Green", GRN: "Green", CON: "Constitution", IND: "Independent", UNA: "Unaffiliated", NON: "Nonpartisan", NPA: "No party" };
 const partyName = (party: string | null): string | null => party === null ? null : PARTY_CODES[party.trim().toUpperCase()] ?? party;
-/** Some states print names in capitals. */
-export const readableName = (name: string): string => /[a-z]/.test(name) ? name : name.toLowerCase().replace(/(^|[\s.\-('"“])([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase()).replace(/\b(Mc|O['’])([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase()).replace(/\b(Ii|Iii|Iv)\b/g, (numeral) => numeral.toUpperCase());
-
 function ballotsOf(id: string, title: string, election: SeatElection): Ballot[] {
   const sources = new Set<string>(), total = election.totalVotes.value, holder = election.holder.value?.ballotName, counted = total === null ? null : election.kind === "general" ? total : namedVotes(election.candidates.map(({ votes, writeIn }) => ({ votes: votes.value, writeIn })));
   for (const fact of [election.totalVotes, election.holder, ...election.candidates.map((candidate) => candidate.votes)]) if (fact.value !== null) for (const source of fact.sourceIds) sources.add(source);
-  const lines = election.candidates.filter((candidate) => !candidate.writeIn).map(({ name, party, votes }): BallotLine => ({ name: readableName(name), party: partyName(party.value), votes: votes.value, share: shareOf(votes.value, counted), holder: holder !== undefined && same(name, holder) })).sort(byVotes);
+  const lines = election.candidates.filter((candidate) => !candidate.writeIn).map(({ name, party, votes }): BallotLine => ({ name: ballotName(name), party: partyName(party.value), votes: votes.value, share: shareOf(votes.value, counted), holder: holder !== undefined && same(name, holder) })).sort(byVotes);
   const notes = [
     ...(election.special ? ["A special election."] : []),
     ...(election.places > 1 ? [election.kind === "all_party_primary" ? `The top ${election.places} go on to the general election.` : `${election.places} seats were filled together, and each voter could choose that many candidates.`] : []),
@@ -66,7 +65,7 @@ function primaryBallot(id: string, title: string, contest: StatePrimaryContest):
   const named = contest.candidates.filter((candidate) => !candidate.writeIn), total = contest.unopposedWithoutCount ? null : contest.totalVotes, counted = namedVotes(named);
   return {
     id, title, date: contest.electionDate, places: contest.advance, totalVotes: total, sourceIds: [contest.sourceId, ...(contest.settledBySourceId ? [contest.settledBySourceId] : [])],
-    lines: named.map((candidate): BallotLine => ({ name: readableName(candidate.name), party: contest.party, votes: total === null ? null : candidate.votes, share: shareOf(total === null ? null : candidate.votes, counted), holder: false })).sort(byVotes),
+    lines: named.map((candidate): BallotLine => ({ name: ballotName(candidate.name), party: contest.party, votes: total === null ? null : candidate.votes, share: shareOf(total === null ? null : candidate.votes, counted), holder: false })).sort(byVotes),
     notes: [
       ...(contest.special ? ["A special election."] : []),
       ...(contest.system !== "partisan" ? [`Every party shared this ballot. The top ${contest.advance} go on to the general election.`] : []),
@@ -173,7 +172,7 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   const next = general?.winner && !general.winner.holds ? general.winner : null, elected = next ? electedWords(seat) : null, party = next && next.party !== "Other" ? next.party : seat.party;
   if (elected) findings.push(elected);
   if (president) {
-    const lead = Math.abs(president.margin), who = president.margin >= 0 ? "Harris" : "Trump", carried = lead === 0 ? `Harris and Trump tied in the ${place} in 2024.` : `${who} carried the ${place} by ${lead.toFixed(1)} points in 2024.`;
+    const lead = Math.abs(president.margin), who = president.margin >= 0 ? "Kamala Harris" : "Donald Trump", carried = lead === 0 ? `Kamala Harris and Donald Trump tied in the ${place} in 2024.` : `${who} carried the ${place} by ${lead.toFixed(1)} points in 2024.`;
     if (party === "Republican") findings.push(`${carried} ${president.margin > 0 ? `A Republican ${next ? "will hold" : "holds"} a seat that voted for Harris.` : lead < 10 ? "A general election here is close enough to contest." : "A Democrat would have to run well ahead of the party to win a general election here."}`);
     else findings.push(`${carried} ${president.margin >= 20 ? "The primary usually decides this seat." : president.margin >= 0 ? "A nominee has to win the primary and then a real general election." : `${next ? `${next.name} will sit` : "The holder sits"} in a seat that voted for Trump, so the general election is the harder one.`}`);
   }
@@ -192,9 +191,11 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   else if (general?.won && general.places === 1 && general.share !== null && (seat.party === "Republican" || Math.abs(general.democraticMargin ?? 100) < 15)) findings.push(`${seat.holder} won the ${general.year} general election with ${general.share.toFixed(1)}%.`);
   const votes = votesToWinWords(seat, races, shared);
   if (votes) findings.push(votes);
+  const left = leftVoteFor(seat);
+  if (left) findings.push(leftVoteWords(left));
   if (president && place === "district") {
     const harris = harrisShare(president), best = [...answersForSeat(seat)].map((answer) => ({ answer, ahead: answer.share - harris })).sort((left, right) => right.ahead - left.ahead)[0];
-    if (best && best.ahead >= 3) findings.push(`${best.answer.share.toFixed(1)}% voted ${best.answer.question.stand}, ${points(best.ahead)} more than voted for Harris.`);
+    if (best && best.ahead >= 3) findings.push(`${best.answer.share.toFixed(1)}% voted ${best.answer.question.stand} in ${best.answer.question.year}, ${points(best.ahead)} more than voted for Harris.`);
   }
   return findings;
 }

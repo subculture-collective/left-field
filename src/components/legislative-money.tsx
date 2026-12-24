@@ -30,5 +30,5 @@ export function LegislativeAccounts({ seat, most = 6 }: { seat: SeatFacts; most?
 /** One sentence on what a primary for this kind of seat has cost where the totals are known. */
 export function LegislativeCostLine({ seat }: { seat: SeatFacts }) {
   const held = memberRuns(seat), norm = costNorms().find((one) => one.chamber === seat.chamber && one.held === held); if (!norm) return null;
-  return <p>In Massachusetts since 2020, the middle winner of a contested primary for a {seat.chamber === "state_house" ? "state house" : "state senate"} seat {held ? "with a member running" : "with no Democratic member running"} spent {fmtDollars(norm.winner)}. Half spent between {fmtDollars(norm.low)} and {fmtDollars(norm.high)}. <Link prefetch={false} href="/legislative-costs">What legislative primaries cost</Link></p>;
+  return <p>In Massachusetts since 2020, the middle winner of a contested primary for a {seat.chamber === "state_house" ? "state house" : "state senate"} seat {held ? "with a member running" : "with no Democratic member running"} spent {fmtDollars(norm.winner)}. Half spent between {fmtDollars(norm.low)} and {fmtDollars(norm.high)}. <Link prefetch={false} href="/legislative-costs">What legislative primaries cost there</Link></p>;
 }

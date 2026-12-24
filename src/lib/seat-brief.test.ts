@@ -1,15 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import { planSeat } from "./planning-norms";
-import { briefBallots, briefFindings, readableName, sourceLink, votesToWin } from "./seat-brief";
+import { briefBallots, briefFindings, sourceLink, votesToWin } from "./seat-brief";
 import { seatFacts, seatFactsFor, type SeatFacts } from "./seat-facts";
 import type { SourceLock } from "@/rapid-acquisition/intake/source-lock";
 
 const seat = (id: string): SeatFacts => seatFactsFor(id)!;
-
-describe("readableName", () => {
-  it.each([["JANE O'NEIL-MCCAY III", "Jane O'Neil-McCay III"], ["R. J. DOE JR.", "R. J. Doe Jr."], ["Phara Souffrant Forrest", "Phara Souffrant Forrest"]])("%s", (printed, readable) => { expect(readableName(printed)).toBe(readable); });
-});
 
 describe("sourceLink", () => {
   const lock = { entries: [
@@ -58,7 +54,7 @@ describe("briefFindings", () => {
   it("states what the retained record says and nothing it does not hold", () => {
     const findings = briefFindings(seat("seat_house_pa_10_current"));
     expect(findings[0]).toMatch(/^Janelle Stelson, a Democrat, won the 2026 general election with 55\.2%.* Scott Perry lost with 44\.8%\.$/);
-    expect(findings[1]).toMatch(/^Trump carried the district by \d+\.\d points in 2024\. Janelle Stelson will sit in a seat that voted for Trump, so the general election is the harder one\.$/);
+    expect(findings[1]).toMatch(/^Donald Trump carried the district by \d+\.\d points in 2024\. Janelle Stelson will sit in a seat that voted for Trump, so the general election is the harder one\.$/);
     expect(briefFindings({ ...seat("seat_house_pa_10_current"), president: null }).join(" ")).not.toContain("carried the district");
   });
   it("leaves out the record of a member who lost, and frames the seat by the party that won it", () => {

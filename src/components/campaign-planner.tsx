@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { WordButton } from "@/components/word-button";
+import { PrintButton, WordButton } from "@/components/word-button";
 import type { PetitionGoal } from "@/lib/ballot-access";
 import { BASE_STEPS, candidateCounts, defaultCandidates, defaultsFor, FIELD_RULES, PLAN_FIELDS, planFor, planGrid, planNumber, planWarnings, sharedWords, targetShare, type Evidence, type PlanField, type PlanOverrides, type PlanSeat, type PlanValues, type Race, type TargetShare } from "@/lib/campaign-math";
 import { costOf, type VotePrice } from "@/lib/vote-price";
@@ -91,6 +91,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
       <section className="plan-result" aria-labelledby="plan-title">
         <h2 id="plan-title">What this {raceName} takes</h2>
         <p className="plan-win" aria-live="polite"><strong>{count(plan.votesToWin)}</strong> {(seat?.advance ?? 1) > 1 && race === "primary" ? "votes to go on to the general election" : "votes to win"}</p>
+        {seat && !statewide && <p className="plan-split"><a href={`/priorities/${encodeURIComponent(seat.id)}/goals?race=${race}&turnout=${Math.round(values.turnout)}&votes=${plan.votesToWin}`}>Split this goal over the district’s precincts</a></p>}
         <div className="plan-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * plan.baseVotes) / plan.votesToWin)}%` }} /></div>
         <dl>
           <div><dt>Votes you start with</dt><dd>{count(plan.baseVotes)}</dd></div>
@@ -127,7 +128,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
         {warnings.map((warning) => <p key={warning} className="plan-warning">{warning}</p>)}
         {shared && <p className="plan-warning">{sharedWords(shared)} Set the share to aim for with that in mind: half of the votes is more than anyone needs.</p>}
         {statewide && <p className="plan-warning">A statewide race is won mostly on air and in the press. Read the field numbers as a check on scale, not as a plan.</p>}
-        <p className="plan-actions"><button type="button" className="button" onClick={() => window.print()}>Print this plan</button> <WordButton className="button" fileName={`campaign-plan${seat ? `-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : ""}`} title={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} footer={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} />{Object.keys(overrides).length > 0 && <button type="button" className="plan-reset" onClick={() => setOverrides({})}>Undo all changes</button>}</p>
+        <p className="plan-actions"><PrintButton className="button">Print this plan</PrintButton> <WordButton className="button" fileName={`campaign-plan${seat ? `-${seat.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : ""}`} title={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} footer={seat ? `Campaign plan: ${seat.label}` : "Campaign plan"} />{Object.keys(overrides).length > 0 && <button type="button" className="plan-reset" onClick={() => setOverrides({})}>Undo all changes</button>}</p>
       </section>
 
       <section className="plan-grid" aria-labelledby="plan-grid-title">

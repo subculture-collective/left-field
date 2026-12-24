@@ -40,7 +40,7 @@ export default async function BriefStart({ searchParams }: Props) {
           <h2 id="brief-reading">Before you share one</h2>
           <ul>
             <li>What you type stays in your browser until you save it to a file or print it. The site’s visit records are off on the brief.</li>
-            <li>A section nobody has researched prints as “Not researched yet”, so a reader can tell it from a section with nothing to report.</li>
+            <li>A section nobody has written is left off the paper. The last page lists it as not researched yet, so a reader can tell it from one with nothing to report.</li>
             <li>A brief describes past results and public records. It does not say who will win.</li>
           </ul>
           <p>Deciding between seats first? <Link prefetch={false} href="/compare">Put up to four side by side</Link>.</p>

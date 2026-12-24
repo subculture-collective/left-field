@@ -2,8 +2,10 @@ import Link from "next/link";
 
 import { listed } from "@/components/registered-line";
 import { fmtCount, fmtDollars } from "@/components/presentational";
+import { leftByMoney, openNorm } from "@/lib/open-primaries";
 import { leanForSeat, outsideQuerySearch, raceForSeat, type OutsideLean, type OutsideRace } from "@/lib/outside-money";
 import { challengesTo, type Challenge } from "@/lib/primary-challenges";
+import { memberRuns, safeHouseSeat } from "@/lib/race-cost";
 import { HOUSE_LINES_CHANGED, type SeatFacts } from "@/lib/seat-facts";
 
 const YEAR = 2026;
@@ -45,7 +47,19 @@ function Challenges({ challenges, holder, most, links }: { challenges: readonly 
           <tbody>{shown.map((one) => <tr key={one.id}><th scope="row">{one.challenger}</th><td>{one.seat}, {one.year}</td><td>{percent(one.share)}</td><td>{one.raised === null ? "No report" : <>{one.raised.dollars > 0 ? fmtDollars(one.raised.dollars) : "Nothing"}{one.raised.through === null && "*"}</>}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="seat-note">{rest > 0 && `The ${fmtCount(shown.length)} who did best of ${fmtCount(challenges.length)}. `}Primaries since 2018. Raised is what the campaign had reported by about 20 days before the vote{whole ? "; an asterisk marks a total for the whole two years" : ""}. “No report” usually means under $5,000.{links && <> <Link prefetch={false} href="/challengers">What it has taken to beat a sitting House Democrat</Link></>}</p>
+      <p className="seat-note">{rest > 0 && `The ${fmtCount(shown.length)} best results of ${fmtCount(challenges.length)}. `}Primaries since 2018. Raised is what the campaign had reported by about 20 days before the vote{whole ? "; an asterisk marks a total for the whole two years" : ""}. “No report” usually means under $5,000.{links && <> <Link prefetch={false} href="/challengers">What it has taken to beat a sitting House Democrat</Link></>}</p>
+    </>
+  );
+}
+
+/** What winners paid out for a seat like this one, where the Democrat holding it is leaving. */
+function OpenCost({ seat, links }: { seat: SeatFacts; links: boolean }) {
+  const safe = memberRuns(seat) ? null : safeHouseSeat(seat); if (safe === null) return null;
+  const norm = openNorm(safe), left = leftByMoney(), enough = [left[0]!.left, left[1]!.left], short = left[2]!.left;
+  return (
+    <>
+      <h3>What winners of open House seats paid out</h3>
+      <p>Since 2018, the middle winner of an open primary for a {safe ? "safe" : "closer"} seat had paid out {fmtDollars(norm.middle)} by primary day. Half of them paid out between {fmtDollars(norm.low)} and {fmtDollars(norm.high)}. Of the candidates the left backed, {enough[0]!.won + enough[1]!.won} of {enough[0]!.candidates + enough[1]!.candidates} won with at least half of what their best-funded rival paid out, and {short.won} of {short.candidates} with less.{links && <> <Link prefetch={false} href="/open-seat-primaries">What it takes to win an open House seat</Link></>}</p>
     </>
   );
 }
@@ -67,6 +81,7 @@ export function PrimaryMoney({ seat, memberId, most = 6, links = true }: { seat:
           <ul>{open && <li>With no sitting Democrat running, {drew(open)}.</li>}{held && <li>With the member running, {drew(held)}.</li>}</ul>
         </>
       )}
+      <OpenCost seat={seat} links={links} />
       {challenges.length > 0 && <Challenges challenges={challenges} holder={seat.holder} most={most} links={links} />}
     </div>
   );
@@ -74,9 +89,9 @@ export function PrimaryMoney({ seat, memberId, most = 6, links = true }: { seat:
 
 /** The two facts above worth leading with. */
 export function moneyFindings(seat: SeatFacts, memberId: string | undefined): string[] {
-  const race = raceForSeat(seat), challenges = memberId && seat.party === "Democratic" ? challengesTo(memberId) : [], best = [...challenges].sort((left, right) => right.share - left.share)[0], years = [...new Set(challenges.map(({ year }) => year))].sort();
+  const race = raceForSeat(seat), challenges = memberId && seat.party === "Democratic" ? challengesTo(memberId) : [], best = [...challenges].sort((left, right) => right.share - left.share)[0], people = new Set(challenges.map(({ person }) => person)).size, years = [...new Set(challenges.map(({ year }) => year))].sort();
   return [
     ...(race && race.total >= 100_000 ? [`Groups outside the campaigns spent ${fmtDollars(race.total)} on the ${race.year} Democratic primary for this seat.`] : []),
-    ...(best && challenges.length > 1 ? [`${fmtCount(challenges.length)} people have run against ${seat.holder} in primaries since 2018, in ${listed(years.map(String))}. ${best.challenger} ${best.won ? "won with" : "did best, with"} ${percent(best.share)} in ${best.year}.`] : []),
+    ...(best && challenges.length > 1 ? [`${people === 1 ? "One person has" : `${fmtCount(people)} people have`} run against ${seat.holder} in primaries since 2018, in ${listed(years.map(String))}. ${best.challenger} ${best.won ? "won with" : "did best, with"} ${percent(best.share)} in ${best.year}.`] : []),
   ];
 }

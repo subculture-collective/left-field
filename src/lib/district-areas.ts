@@ -147,9 +147,12 @@ function rankedAreas(text: string): { area: Area; fit: number }[] {
   words = ALIASES[words] ?? words;
   if (words.length < 2 || (state && !stateCode)) return [];
   index ??= [...model().areas.values()].map((area) => [area, [plain(area.name), plain(area.fullName), plain(area.name.replace(/ (?:County|Parish|Borough|Census Area|Municipality)\b.*$/, "")), plain(/\(([^)]+)\)/.exec(area.name)?.[1] ?? "")].filter(Boolean)] as const);
-  return index.filter(([area]) => !stateCode || area.stateCode === stateCode)
+  const found = index.filter(([area]) => !stateCode || area.stateCode === stateCode)
     .map(([area, names]) => ({ area, fit: names.includes(words) ? EXACT : names.some((name) => name.startsWith(words)) ? 1 : names.some((name) => ` ${name}`.includes(` ${words}`)) ? 2 : NO_FIT }))
     .filter(({ fit }) => fit < NO_FIT).sort((left, right) => left.fit - right.fit || right.area.people - left.area.people);
+  // Philadelphia the city and Philadelphia County are one place. The city's name is the one people use.
+  const same = ({ stateCode: code, people }: Area): string => `${code} ${people}`, cities = new Set(found.flatMap(({ area }) => area.kind === "county" ? [] : [same(area)]));
+  return found.filter(({ area }) => area.kind !== "county" || !cities.has(same(area)));
 }
 /** Counties, cities and towns by name, with or without the state. An exact name comes first, then the most people. */
 export const searchAreas = (text: string, limit = 12): Area[] => rankedAreas(text).slice(0, limit).map(({ area }) => area);

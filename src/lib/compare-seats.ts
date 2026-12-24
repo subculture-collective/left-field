@@ -1,5 +1,6 @@
 import { filingEntryFor } from "./filing-calendar";
 import { planSeat } from "./planning-norms";
+import { leftVoteFor } from "./primary-precincts";
 import { votesToWin, type RaceVotes } from "./seat-brief";
 import { seatFactsFor, type SeatFacts } from "./seat-facts";
 
@@ -40,6 +41,9 @@ export function standouts(seats: readonly ComparedSeat[], day: (date: string) =>
   if (votes) lines.push(`${named(votes.seats)} ${votes.seats.length > 1 ? "take" : "takes"} the fewest votes to win${among(votes.compared)}: ${whole(votes.value)}${votes.seats.length === 1 ? `, in the ${votes.seats[0]!.races[0]!.race === "general" ? "general election" : "primary"}` : ""}.`);
   const share = lowest(seats, ({ seat }) => seat.primary?.contested && seat.primary.kind !== "all_party_primary" && seat.primary.places === 1 ? seat.primary.share : null);
   if (share) lines.push(`${named(share.seats)} ${share.seats.length > 1 ? "have" : "has"} the holder with the weakest contested primary${among(share.compared)}: ${share.value.toFixed(1)}%.`);
+  // Only seats that voted in the same primary can be put side by side.
+  const left = seats.flatMap(({ seat }) => { const vote = leftVoteFor(seat); return vote ? [{ seat, vote }] : []; }), most = left.length > 1 ? Math.max(...left.map(({ vote }) => Math.round(vote.here))) : null, top = left.filter(({ vote }) => Math.round(vote.here) === most);
+  if (top.length === 1 && new Set(left.map(({ vote }) => vote.primary.id)).size === 1) lines.push(`${top[0]!.seat.label} voted most for ${top[0]!.vote.name}, whom Bernie Sanders endorsed, in the ${top[0]!.vote.primary.day.slice(0, 4)} primary${among(left.length)}: ${most}%.`);
   const general = lowest(seats, ({ seat }) => seat.president === null ? null : Math.abs(seat.president.margin));
   if (general && general.value < 10) lines.push(`${named(general.seats)} had the closest vote for president in 2024${among(general.compared)}: ${general.value.toFixed(1)} points.`);
   const filing = lowest(seats, (row) => row.filing === null ? null : Date.parse(row.filing));

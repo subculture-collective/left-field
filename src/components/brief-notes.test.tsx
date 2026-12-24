@@ -20,9 +20,9 @@ const saved = (seat: string) => JSON.stringify({ schema: NOTES_FILE, seat, book:
 describe("a brief's hand-written sections", () => {
   it("say they are empty until someone writes them", () => {
     brief();
-    expect(screen.getAllByText("Not researched yet.")).toHaveLength(BRIEF_NOTE_IDS.length);
+    expect(screen.getAllByText("Not researched yet")).toHaveLength(BRIEF_NOTE_IDS.length);
     fireEvent.change(box("Should we run here?"), { target: { value: "Yes, if the runner-up runs again." } });
-    expect(screen.getAllByText("Not researched yet.")).toHaveLength(BRIEF_NOTE_IDS.length - 1);
+    expect(screen.getAllByText("Not researched yet")).toHaveLength(BRIEF_NOTE_IDS.length - 1);
     expect(document.querySelector(".brief-bar")!.textContent).toContain("1 of 5");
   });
   it("stay in this browser and belong to one seat", () => {
