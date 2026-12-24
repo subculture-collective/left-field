@@ -92,6 +92,75 @@
       }
     },
     {
+      "sourceId": "fl-2024-general-candidate-list-txt",
+      "sourceUrl": "https://dos.elections.myflorida.com/candidates/extractCanList.asp",
+      "sourceKind": "file",
+      "sourceByteSize": 201661,
+      "sourceSha256": "0e13eb88ed1a19b8773a55ca66e726a8c9cff393ae37ae6741b6b689b0e80f34",
+      "copyId": "fl-2024-general-candidate-list-txt-without-addresses",
+      "copyPath": "data/source/rapid/state-general/fl/2024-general-candidate-list-without-addresses.txt",
+      "copyByteSize": 145292,
+      "copySha256": "0daf99a3ad9adcf0324f3c9da35337d872f984e004a1fa1aa8186021a25cbe07",
+      "before": null,
+      "removed": {
+        "records": 0,
+        "values": {}
+      }
+    },
+    {
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "sourceUrl": "https://oklahoma.gov/content/dam/ok/en/elections/candidate-filing-archives/2024-candidate-filing-archives/2024listbook.pdf",
+      "sourceKind": "pdf",
+      "sourceByteSize": 821760,
+      "sourceSha256": "eba491b81467f80f4c435791a493b63556425faafa8e3734d5317aa64a06d3af",
+      "copyId": "ok-2024-candidate-list-book-pdf-pdftotext-layout",
+      "copyPath": "data/source/rapid/state-primary/ok/2024-candidate-list-book-layout.txt",
+      "copyByteSize": 15307,
+      "copySha256": "f38c56d5b6e1607f40bd76b84160e7e98e0983ee7e537b4b1d156c9922b90119",
+      "before": null,
+      "removed": {
+        "records": 0,
+        "values": {}
+      }
+    },
+    {
+      "sourceId": "la-2023-october-candidates-csv",
+      "sourceUrl": "https://voterportal.sos.la.gov/CandidateInquiry/StatewideCandidate/Export",
+      "sourceKind": "file",
+      "sourceByteSize": 66371,
+      "sourceSha256": "981a80d1d2f6ca47b16522e0f500611c535ac9912d7c5347ebc7febbd6ec1bc1",
+      "copyId": "la-2023-october-candidates-csv-without-addresses",
+      "copyPath": "data/source/rapid/state-general/la/2023-october-candidates-without-addresses.csv",
+      "copyByteSize": 43329,
+      "copySha256": "d6b15e39cd4f5cad1e857824a4483fa8d3a63dcef446fa6c504cae1fb4ee469e",
+      "before": null,
+      "removed": {
+        "records": 0,
+        "values": {}
+      }
+    },
+    {
+      "sourceId": "co-2024-primary-biennial-abstract-pdf",
+      "sourceUrl": "https://www.coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf",
+      "sourceKind": "pdf",
+      "sourceByteSize": 3804176,
+      "sourceSha256": "68f9513cced12bf82b651bae9bc641e594ac0b5441670306eb07b9a158ed23f5",
+      "copyId": "co-2024-primary-biennial-abstract-pdf-pdftotext-layout",
+      "copyPath": "data/source/rapid/state-primary/co/2024-biennial-abstract-layout.txt",
+      "copyByteSize": 87411,
+      "copySha256": "a502ea720540cb85c047a181197c06b684a238fe3f049a91b06b0b06abee12c4",
+      "before": {
+        "byteSize": 679508,
+        "sha256": "392b3ef9d7f12abd29128af4f023718943ecf147f5cbc9f4c087d54227aa1300"
+      },
+      "removed": {
+        "records": 147,
+        "values": {
+          "page": 147
+        }
+      }
+    },
+    {
       "sourceId": "de-2026-general-filed-candidates-html",
       "sourceUrl": "https://elections.delaware.gov/candidates/candidatelist/genl_fcddt_2026.html",
       "sourceKind": "file",

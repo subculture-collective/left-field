@@ -24,6 +24,13 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * Democratic or Republican "Active" candidate whose party had no printed
  * primary or runoff in that district was nominated unopposed. The list is
  * served only in answer to a POST of the search form.
+ *
+ * The 2024 State Senate primaries (June 11, 2024, and the June 25 runoffs)
+ * come from the same Clarity site: all 46 seats were on the ballot. Only
+ * State Senate contests are read, from the statewide primary and runoff
+ * summaries; the recount of the District 35 Democratic runoff replaces that
+ * contest in the runoff file. Contests of special elections for unexpired
+ * terms are left out, and so is the 2024 recount of a State House primary.
  */
 const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36";
 const ENR = "https://www.enr-scvotes.org/SC";
@@ -36,6 +43,15 @@ const PRIMARY = "sc-2026-primary-clarity-summary-zip", RECOUNT = "sc-2026-primar
 const SPECIAL_SENATE = "sc-2026-primary-special-us-senate-clarity-summary-zip", SPECIAL_SENATE_RUNOFF = "sc-2026-primary-runoff-special-us-senate-clarity-summary-zip", SPECIAL_SENATE_15 = "sc-2026-primary-special-state-senate-15-clarity-summary-zip";
 const HOUSE_LIST = "sc-2026-primary-us-house-candidate-list-html", STATE_HOUSE_LIST = "sc-2026-primary-state-house-candidate-list-html";
 const CLARITY_IDS = [PRIMARY, RECOUNT, RUNOFF, SPECIAL_SENATE, SPECIAL_SENATE_RUNOFF, SPECIAL_SENATE_15];
+
+const PRIMARY_2024 = "sc-2024-primary-clarity-summary-zip", RUNOFF_2024 = "sc-2024-primary-runoff-clarity-summary-zip", RUNOFF_RECOUNT_2024 = "sc-2024-primary-runoff-recount-clarity-summary-zip";
+const clarity2024 = (id: string, election: string, file: string, electionDate: string, note: string): StateGeneralSource =>
+  ({ ...clarity(id, election, file, electionDate, note), cycleYear: 2024 });
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  clarity2024(PRIMARY_2024, "121614/342762", "2024-primary-clarity-summary.zip", "2024-06-11", "June 11 statewide primaries, contested primaries only."),
+  clarity2024(RUNOFF_2024, "122026/344536", "2024-primary-runoff-clarity-summary.zip", "2024-06-25", "June 25 statewide primary runoffs."),
+  clarity2024(RUNOFF_RECOUNT_2024, "122103/344535", "2024-primary-runoff-recount-clarity-summary.zip", "2024-06-25", "Recount of the June 25 runoffs: State Senate 35, Democratic."),
+];
 
 const SOURCES: readonly StateGeneralSource[] = [
   clarity(PRIMARY, "126294/375593", "2026-primary-clarity-summary.zip", "2026-06-09", "June 9 statewide primaries, contested primaries only."),
@@ -62,16 +78,26 @@ const officeOf = (raw: string): Office | null => {
 };
 const keyOf = (office: Office, party: string): string => `${office.office}|${office.district ?? ""}|${party}`;
 
-function parseClarity(bytes: Buffer, source: StateGeneralSource, readSource: (sourceId: string) => Buffer): RawPrimaryContest[] {
+interface ClarityRules {
+  readonly stage: "primary" | "runoff";
+  readonly special: boolean;
+  /** Recounts whose contests replace the same contests in this file. */
+  readonly recountIds: readonly string[];
+}
+const rulesOf = (id: string): ClarityRules => ({
+  stage: id === RUNOFF || id === SPECIAL_SENATE_RUNOFF ? "runoff" : "primary",
+  special: id === SPECIAL_SENATE || id === SPECIAL_SENATE_RUNOFF || id === SPECIAL_SENATE_15,
+  recountIds: id === PRIMARY ? [RECOUNT] : [],
+});
+
+function parseClarity(bytes: Buffer, source: StateGeneralSource, readSource: (sourceId: string) => Buffer, { stage, special, recountIds }: ClarityRules = rulesOf(source.id)): RawPrimaryContest[] {
   let files: Record<string, Uint8Array>;
   try { files = unzipSync(new Uint8Array(bytes)); } catch { return fail(`ZIP_INVALID:${source.id}`); }
   const table = parseCsv(Buffer.from(files["summary.csv"] ?? fail(`SUMMARY_MISSING:${source.id}`)).toString("latin1"));
   const header = table[0]!.map((cell) => cell.trim().toLowerCase());
   const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
   const contestCol = column("contest name"), nameCol = column("choice name"), votesCol = column("total votes");
-  const recounted = source.id === PRIMARY ? new Set(parseClarity(readSource(RECOUNT), { ...source, id: RECOUNT }, readSource).map((contest) => keyOf(contest, contest.rawParty!))) : new Set<string>();
-  const stage = source.id === RUNOFF || source.id === SPECIAL_SENATE_RUNOFF ? "runoff" as const : "primary" as const;
-  const special = source.id === SPECIAL_SENATE || source.id === SPECIAL_SENATE_RUNOFF || source.id === SPECIAL_SENATE_15;
+  const recounted = new Set(recountIds.flatMap((id) => parseClarity(readSource(id), { ...source, id }, readSource, { stage, special, recountIds: [] }).map((contest) => keyOf(contest, contest.rawParty!))));
   const contests = new Map<string, RawPrimaryContest & { candidates: { name: string; votes: number; writeIn: boolean }[] }>();
   for (const row of table.slice(1)) {
     if (row.length < header.length) continue;
@@ -122,4 +148,17 @@ export const SOUTH_CAROLINA_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { [PRIMARY]: 66, [RECOUNT]: 1, [RUNOFF]: 7, [SPECIAL_SENATE]: 1, [SPECIAL_SENATE_RUNOFF]: 1, [SPECIAL_SENATE_15]: 1, [HOUSE_LIST]: 5, [STATE_HOUSE_LIST]: 174 },
   parse: (bytes, source, readSource) => source.id === HOUSE_LIST || source.id === STATE_HOUSE_LIST ? parseCandidateList(bytes, readSource) : parseClarity(bytes, source, readSource),
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const SOUTH_CAROLINA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "SC",
+  authority: "South Carolina Election Commission, 2024 primary results (Clarity ENR)",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { [PRIMARY_2024]: 23, [RUNOFF_2024]: 7, [RUNOFF_RECOUNT_2024]: 1 },
+  parse: (bytes, source, readSource) => {
+    const rules: ClarityRules = { stage: source.id === PRIMARY_2024 ? "primary" : "runoff", special: false, recountIds: source.id === RUNOFF_2024 ? [RUNOFF_RECOUNT_2024] : [] };
+    return parseClarity(bytes, source, readSource, rules).filter((contest) => contest.office === "state_upper");
+  },
 };

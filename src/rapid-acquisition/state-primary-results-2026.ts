@@ -151,7 +151,7 @@ const normalizedDistrict = (raw: RawPrimaryContest, stateCode: string): string |
   return raw.office === "us_house" ? houseDistrictOf(district) : districtKey(district);
 };
 
-const ballotPartyOf = (printed: string): string => { const party = generalPartyOf(printed); return party === "Other" ? printed.trim() : party; };
+const ballotPartyOf = (printed: string): string => evidencePartyOf(printed) ?? printed.trim();
 
 export function normalizePrimaryContest(raw: RawPrimaryContest, source: StateGeneralSource, adapter: Pick<StatePrimaryAdapter, "stateCode" | "system">): StatePrimaryContest {
   const stateCode = adapter.stateCode, system = raw.system ?? adapter.system;

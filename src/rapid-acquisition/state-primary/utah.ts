@@ -235,3 +235,44 @@ export const UTAH_PRIMARY: StatePrimaryAdapter = {
   expectedContests: { [STATE_CANVASS]: 9, "ut-2026-primary-salt-lake-county-canvass-pdf": 10, "ut-2026-primary-davis-county-canvass-pdf": 4, "ut-2026-primary-utah-county-canvass-pdf": 1, [GENERAL_CERTIFICATION]: 177 },
   parse,
 };
+
+/**
+ * The June 25, 2024 primary from the Lieutenant Governor's results API (electionresults.utah.gov, the Civera
+ * ballot-items document the 2024 general adapter also reads; the election reads isOfficialResults: true), for the
+ * State Senate only: 15 of the 29 districts were on the 2024 ballot, for four-year terms the members still serve.
+ * One ballot item per contest holds the state-wide total per candidate, and every contest the state ran is
+ * listed, single-county ones included. Utah holds a primary only where a candidate gathered signatures or the
+ * convention left two, so only five Republican Senate primaries were held and no Democratic one. Read into
+ * `state-primary-results-2023-2025-v1`, never into the 2026 package.
+ */
+const BALLOT_ITEMS_2024 = "ut-2024-primary-ballot-items-json";
+type Localized = { languageId: string; text: string }[];
+type BallotItem = { name: Localized; voteTotal: number; summaryResults: { ballotOptions: { name: Localized; voteCount: number; isWriteIn: boolean; party: { abbreviation: string | null } | null }[] } };
+
+function parseSenate2024(bytes: Buffer): RawPrimaryContest[] {
+  const document = JSON.parse(bytes.toString("utf8")) as { data: BallotItem[]; totalRecordCount: number };
+  if (!Array.isArray(document.data) || document.data.length !== document.totalRecordCount) fail("PAGINATION_INCOMPLETE");
+  return document.data.flatMap((item): RawPrimaryContest[] => {
+    const title = tidy((item.name.find((name) => name.languageId === "en") ?? item.name[0] ?? fail("NAME_MISSING")).text);
+    const match = title.match(/^(Republican|Democratic) For State Senate (\d+)$/);
+    if (!match) return [];
+    const candidates = item.summaryResults.ballotOptions.map((option) => {
+      if (option.party?.abbreviation !== (match[1] === "Republican" ? "REP" : "DEM")) fail(`OPTION_PARTY:${title}`);
+      return { name: tidy((option.name.find((name) => name.languageId === "en") ?? option.name[0] ?? fail("NAME_MISSING")).text), votes: option.voteCount, ...(option.isWriteIn ? { writeIn: true } : {}) };
+    });
+    if (candidates.reduce((sum, candidate) => sum + candidate.votes, 0) !== item.voteTotal) fail(`TOTAL_MISMATCH:${title}`);
+    return [{ office: "state_upper", district: match[2]!, rawParty: match[1]!, candidates }];
+  });
+}
+
+export const UTAH_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "UT",
+  authority: "Utah Lieutenant Governor's Office, official primary results",
+  system: "partisan",
+  sources: [{
+    id: BALLOT_ITEMS_2024, url: "https://electionresults.utah.gov/results/public/api/elections/utah/primary06252024/ballot-items", path: "data/source/rapid/state-primary/ut/2024-primary-ballot-items.json", cycleYear: 2024, electionDate: "2024-06-25",
+    note: "2024 primary official results (isOfficialResults true, updated February 20, 2025); the five Republican State Senate primaries, among the 34 contests held.",
+  }],
+  expectedContests: { [BALLOT_ITEMS_2024]: 5 },
+  parse: parseSenate2024,
+};

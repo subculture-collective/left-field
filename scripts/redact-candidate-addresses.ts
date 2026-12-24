@@ -8,7 +8,7 @@
  * from the state's public address and checked. `docs/reviews/new-jersey-candidate-address-redaction-v1.json` keeps
  * what each extract was before.
  *
- * The lists in CONTACT_LISTS (North Carolina, South Dakota, Florida, Oklahoma, Delaware, Kentucky, Connecticut) get the
+ * The lists in CONTACT_LISTS (North Carolina, South Dakota, Florida, Oklahoma, Louisiana, Colorado and others) get the
  * same treatment through the filters in `src/rapid-acquisition/candidate-contacts.ts`, each of which keeps the file's own
  * format. A list that is not a PDF is kept only as a filtered copy under the without-addresses id and path
  * (`parsedSourceId`, `parsedSourcePath`); its original becomes a `nonretained` entry and leaves the tree.
@@ -24,11 +24,12 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, emailLeaks, FLORIDA_LIST, KENTUCKY_FILINGS, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, listText, phoneLeaks, SOUTH_DAKOTA_LIST, VIRGINIA_FEDERAL_LIST, type ContactFilter, type ContactLeak } from "@/rapid-acquisition/candidate-contacts";
+import { COLORADO_ABSTRACT, CONNECTICUT_LOOKUP, DELAWARE_CANDIDATES, emailLeaks, FLORIDA_LIST, KENTUCKY_FILINGS, LOUISIANA_CANDIDATES, NORTH_CAROLINA_LISTING, OKLAHOMA_BOOK, listText, phoneLeaks, SOUTH_DAKOTA_LIST, VIRGINIA_FEDERAL_LIST, type ContactFilter, type ContactLeak } from "@/rapid-acquisition/candidate-contacts";
 import { addressLeaks, withoutAddresses } from "@/rapid-acquisition/new-jersey-addresses";
 import { STATE_GENERAL_ADAPTERS } from "@/rapid-acquisition/state-general";
 import { parsedSourceId, parsedSourcePath, type StateGeneralSource } from "@/rapid-acquisition/state-legislative-general-results";
 import { STATE_PRIMARY_ADAPTERS } from "@/rapid-acquisition/state-primary";
+import { EARLIER_STATE_PRIMARY_ADAPTERS } from "@/rapid-acquisition/state-primary-results-earlier";
 import { withoutAddressesUrl } from "./rapid/state-returns";
 import { derivedArtifactEntry, findSourceLockEntry, readSourceLock, upsertSourceLockEntry, writeSourceLock, type SourceLock, type SourceLockEntry } from "@/rapid-acquisition/intake/source-lock";
 
@@ -147,6 +148,10 @@ export const CONTACT_LISTS: readonly { readonly id: string; readonly filter: Con
   { id: "fl-2026-general-candidate-list-txt", filter: FLORIDA_LIST, anywhere: ["email", "phone"] },
   // The book also prints the State Election Board's own address and phone number, which stay.
   { id: "ok-2026-candidate-list-book-pdf", filter: OKLAHOMA_BOOK, anywhere: ["email"] },
+  { id: "fl-2024-general-candidate-list-txt", filter: FLORIDA_LIST, anywhere: ["email", "phone"] },
+  { id: "ok-2024-candidate-list-book-pdf", filter: OKLAHOMA_BOOK, anywhere: ["email"] },
+  { id: "la-2023-october-candidates-csv", filter: LOUISIANA_CANDIDATES, anywhere: ["email", "phone"] },
+  { id: "co-2024-primary-biennial-abstract-pdf", filter: COLORADO_ABSTRACT, anywhere: ["email", "phone"] },
   { id: "de-2026-general-filed-candidates-html", filter: DELAWARE_CANDIDATES, anywhere: ["email", "phone"] },
   { id: "ky-2026-primary-us-house-candidate-filings-html", filter: KENTUCKY_FILINGS, anywhere: ["email", "phone"] },
   { id: "ky-2026-primary-state-senate-candidate-filings-html", filter: KENTUCKY_FILINGS, anywhere: ["email", "phone"] },
@@ -159,7 +164,9 @@ export const CONTACT_LISTS: readonly { readonly id: string; readonly filter: Con
 
 /** Every source an adapter declares with a `withoutAddresses` filter, here or in New Jersey's list. */
 export function filteredSources(): readonly StateGeneralSource[] {
-  return [...STATE_PRIMARY_ADAPTERS, ...STATE_GENERAL_ADAPTERS].flatMap((adapter) => adapter.sources).filter((source) => source.withoutAddresses);
+  const sources = [...STATE_PRIMARY_ADAPTERS, ...EARLIER_STATE_PRIMARY_ADAPTERS, ...STATE_GENERAL_ADAPTERS].flatMap((adapter) => adapter.sources).filter((source) => source.withoutAddresses);
+  // One list can serve a primary and a general.
+  return [...new Map(sources.map((source) => [source.id, source])).values()];
 }
 
 export const CONTACT_RECORD_PATH = "docs/reviews/candidate-contact-redaction-v1.json";

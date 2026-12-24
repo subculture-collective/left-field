@@ -61,7 +61,7 @@ const joinFragments = (words: readonly string[]): string => words.reduce<string[
   return out;
 }, []).join(" ");
 
-function parseCertification(bytes: Buffer): RawPrimaryContest[] {
+function parseCertification(bytes: Buffer, names: Readonly<Record<string, readonly string[]>> = NAMES, only?: RawPrimaryContest["office"]): RawPrimaryContest[] {
   const lines = bytes.toString("utf8").replace(/\f/g, "\n").split(/\r?\n/);
   const contests: RawPrimaryContest[] = [];
   for (let index = 0; index < lines.length; index++) {
@@ -71,6 +71,7 @@ function parseCertification(bytes: Buffer): RawPrimaryContest[] {
     const party = PARTY[lines[index + 1]?.trim() ?? ""];
     if (!party) continue;
     const office: Office = district ? { office: OFFICE_BY_KIND[district[2]!]!, district: district[1]! } : { office: "us_senate", district: null };
+    if (only !== undefined && office.office !== only) continue;
     let cursor = index + 2;
     const nameRows: string[] = [];
     while (cursor < lines.length && !cells(lines[cursor]!).some((cell) => count(cell.text) !== null)) nameRows.push(lines[cursor++]!);
@@ -84,7 +85,7 @@ function parseCertification(bytes: Buffer): RawPrimaryContest[] {
     const anchors = totals.map((cell) => cell.centre);
     const words = anchors.map(() => [] as string[]);
     for (const row of nameRows) assignWords(anchors, row).forEach((text, column) => { if (text !== "") words[column]!.push(...text.split(" ")); });
-    const override = NAMES[keyOf(office, party)];
+    const override = names[keyOf(office, party)];
     if (override && override.length !== votes.length) fail(`NAME_OVERRIDE_COUNT:${keyOf(office, party)}:${votes.length}`);
     const candidates = votes.map((total, column) => {
       const name = override ? override[column]! : joinFragments(words[column]!);
@@ -132,4 +133,26 @@ export const KENTUCKY_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { [CERTIFICATION]: 50, [HOUSE_FILINGS]: 3, [SENATE_FILINGS]: 20, [STATE_HOUSE_FILINGS]: 117 },
   parse: (bytes, source, readSource) => source.id === CERTIFICATION ? parseCertification(bytes) : parseFilings(bytes, source, readSource),
+};
+
+/**
+ * Kentucky's official results of the May 21, 2024 primary, as the State Board
+ * of Elections posts them under 2024 results: the same layout as the 2026
+ * certification above, headed "Michael G. Adams, Secretary of State". Only the
+ * State Senate blocks are read. It prints contested races only, so the other
+ * 12 of the 19 odd-numbered districts on the 2024 ballot have no printed
+ * primary; the package takes their nominees from the November returns.
+ */
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  { id: "ky-2024-primary-results-pdf", url: "https://elect.ky.gov/results/2020-2029/Documents/2024%20Primary%20Results.pdf", path: "data/source/rapid/state-primary/ky/2024-primary-results.pdf", cycleYear: 2024, electionDate: "2024-05-21", note: "Official 2024 primary results, 44 pages: President, Congress, State Senate and State House races that were contested.", userAgent: BROWSER, pdfLayoutExtract: true },
+];
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const KENTUCKY_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "KY",
+  authority: "Kentucky State Board of Elections, official 2024 primary results",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { "ky-2024-primary-results-pdf": 7 },
+  parse: (bytes) => parseCertification(bytes, {}, "state_upper"),
 };

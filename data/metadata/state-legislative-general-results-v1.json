@@ -59,6 +59,14 @@
     "ok-2026-general-state-results-csv",
     "ok-2024-general-state-results-csv",
     "ok-2022-general-state-results-csv",
+    "ok-2026-primary-state-results-csv",
+    "ok-2026-primary-runoff-state-results-csv",
+    "ok-2026-candidate-list-book-pdf",
+    "ok-2026-candidate-withdrawals-html",
+    "ok-2024-primary-state-results-csv",
+    "ok-2024-primary-runoff-state-results-csv",
+    "ok-2024-candidate-list-book-pdf",
+    "ok-2024-candidate-withdrawals-pdf",
     "ms-2023-general-certified-recap-pdf",
     "al-2022-general-certified-canvass-pdf",
     "al-2026-general-certified-canvass-pdf",
@@ -91,11 +99,16 @@
     "florida-general-2026-results-txt",
     "florida-general-2024-results-extract-txt",
     "florida-general-2022-results-extract-txt",
+    "fl-2026-general-candidate-list-txt",
+    "fl-2024-general-candidate-list-txt",
     "ga-2024-general-total-votes-workbook",
     "ga-2026-general-total-votes-workbook",
     "ga-2026-general-runoff-total-votes-workbook",
     "hi-2024-general-summary-txt",
     "hi-2026-general-summary-txt",
+    "hi-2024-primary-summary-txt",
+    "hi-2026-primary-certified-summary-txt",
+    "hi-2026-primary-senate-20-drawing-pdf",
     "id-2024-general-raw-races-workbook",
     "id-2026-general-ballot-items-json",
     "il-2026-general-vote-totals-pdf",
@@ -376,17 +389,19 @@
       "sourceIds": [
         "florida-general-2026-results-txt",
         "florida-general-2024-results-extract-txt",
-        "florida-general-2022-results-extract-txt"
+        "florida-general-2022-results-extract-txt",
+        "fl-2026-general-candidate-list-txt",
+        "fl-2024-general-candidate-list-txt"
       ],
       "cycles": [
         2022,
         2024,
         2026
       ],
-      "contests": 246,
-      "lowerContests": 196,
-      "upperContests": 50,
-      "uncontested": 3,
+      "contests": 279,
+      "lowerContests": 225,
+      "upperContests": 54,
+      "uncontested": 36,
       "candidateVotes": 27004433
     },
     {
@@ -410,16 +425,19 @@
       "stateCode": "HI",
       "sourceIds": [
         "hi-2024-general-summary-txt",
-        "hi-2026-general-summary-txt"
+        "hi-2026-general-summary-txt",
+        "hi-2024-primary-summary-txt",
+        "hi-2026-primary-certified-summary-txt",
+        "hi-2026-primary-senate-20-drawing-pdf"
       ],
       "cycles": [
         2024,
         2026
       ],
-      "contests": 79,
-      "lowerContests": 65,
-      "upperContests": 14,
-      "uncontested": 0,
+      "contests": 113,
+      "lowerContests": 86,
+      "upperContests": 27,
+      "uncontested": 34,
       "candidateVotes": 786645
     },
     {
@@ -894,17 +912,25 @@
       "sourceIds": [
         "ok-2026-general-state-results-csv",
         "ok-2024-general-state-results-csv",
-        "ok-2022-general-state-results-csv"
+        "ok-2022-general-state-results-csv",
+        "ok-2026-primary-state-results-csv",
+        "ok-2026-primary-runoff-state-results-csv",
+        "ok-2026-candidate-list-book-pdf",
+        "ok-2026-candidate-withdrawals-html",
+        "ok-2024-primary-state-results-csv",
+        "ok-2024-primary-runoff-state-results-csv",
+        "ok-2024-candidate-list-book-pdf",
+        "ok-2024-candidate-withdrawals-pdf"
       ],
       "cycles": [
         2022,
         2024,
         2026
       ],
-      "contests": 152,
-      "lowerContests": 118,
-      "upperContests": 34,
-      "uncontested": 0,
+      "contests": 221,
+      "lowerContests": 164,
+      "upperContests": 57,
+      "uncontested": 69,
       "candidateVotes": 2400034
     },
     {
@@ -70553,6 +70579,70 @@
       "contestSha256": "e314799f9b2db096b0e60b8c50daf12f3871f97c49c15de2465be621048b3921"
     },
     {
+      "contestId": "fl:state-leg-general:2024:upper:15",
+      "stateCode": "FL",
+      "chamber": "upper",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Geraldine F. Thompson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2024-general-candidate-list-txt",
+      "winners": [
+        "Geraldine F. Thompson"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f7cd4d9b0bcc992bfe3241c7cf7937c5e53387de8f2bddbbfa3254cfa91cdee0"
+    },
+    {
+      "contestId": "fl:state-leg-general:2024:upper:17",
+      "stateCode": "FL",
+      "chamber": "upper",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Carlos Guillermo Smith",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2024-general-candidate-list-txt",
+      "winners": [
+        "Carlos Guillermo Smith"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "305c740b2e1f20ecaab4d13c93e32cbcac80611a265e82e6bbfaba3309655837"
+    },
+    {
       "contestId": "fl:state-leg-general:2024:upper:19",
       "stateCode": "FL",
       "chamber": "upper",
@@ -71302,6 +71392,70 @@
       "contestSha256": "a210b6e608dd4a574702ce9ae0411ecd3e05b9b82a1b739f4e041cf59d02b2e8"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:104",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "104",
+      "districtKey": "104",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Felicia Simone Robinson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Felicia Simone Robinson"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "547a03bef7aaf02e24562c225358eb11a3b18108a6e2939a4df68a34d9a22159"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:105",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "105",
+      "districtKey": "105",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Marie Woodson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Marie Woodson"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f858b375c1eb0ad82a9813886f61df5544818df2961e90068b52e72e11868b5b"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:lower:106",
       "stateCode": "FL",
       "chamber": "lower",
@@ -71337,6 +71491,38 @@
       "contestSha256": "70a7abafe70c9e062e1bb65daf5b4562f56d2782f864061fe3dfc729dd1401ca"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:107",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "107",
+      "districtKey": "107",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Wallace Aristide",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Wallace Aristide"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "42bcea556b01dc194dc00886dc5241dff37b0a6c4a8541ad57296a02bd1386da"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:lower:108",
       "stateCode": "FL",
       "chamber": "lower",
@@ -71370,6 +71556,166 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "1e7ca79a8183c94d8310c1d301929a7c703e2ed6a123006752c60a05432e4cc3"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:109",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "109",
+      "districtKey": "109",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "James Bush III",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "James Bush III"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2c202997c1851ce2d9a6356bded869f813d1f57e9efe1cc2a336bcbbaff9d33a"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:11",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Sam Garrison",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Sam Garrison"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "aff38ffa5c16af81825cd59bc1faa4e8a3f4a0a0de30d6f2ce5d2841eed7da12"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:110",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "110",
+      "districtKey": "110",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Tom Fabricio",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Tom Fabricio"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9707be907334250ad66b40ed36fe15f3e065b56a5b5996d84bc624405d7b2ee1"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:111",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "111",
+      "districtKey": "111",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "David Borrero",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "David Borrero"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2820d7b248f1acbd81fb6f3d6c626d291b5d752e51527288738a5bddcfc0d603"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:112",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "112",
+      "districtKey": "112",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Alex Rizo",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Alex Rizo"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2e1de1d408a01bb41231daaef607d02a4366f47fdec0f5280f0e8ce16294e777"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:113",
@@ -71412,6 +71758,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "6d4aa62e70540540caa90860c8e0c7c292b2a40b138039cd6f084bc0253a9184"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:114",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "114",
+      "districtKey": "114",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Demi Busatta",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Demi Busatta"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "d9baa3ca2a688adba172e7a512f20e3dd3a27622262390652ca19ddce66ead38"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:115",
@@ -71624,6 +72002,102 @@
       "contestSha256": "f97450c2aae0d6ba611934b5e4224a1a1d881973e8f6594036fb0c8e93b49bad"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:120",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "120",
+      "districtKey": "120",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "James Vernon \"Jim\" Mooney Jr.",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "James Vernon \"Jim\" Mooney Jr."
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "919ec0fe578b5e90246c8254a643d1830b73d78d1687cca5c3ea84ec516dcfd3"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:13",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "13",
+      "districtKey": "13",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Audrey Gibson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Audrey Gibson"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a594ff2b8c7ab9b0c6998cbe0afd94d06c4d4760e6e6c8bdf46acb1a2970fe9a"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:14",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kimberly Daniels",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Kimberly Daniels"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b30c8e3ec1c439acf68f984d17ab618c75efccecb912fbd88649d104d3ec4026"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:lower:15",
       "stateCode": "FL",
       "chamber": "lower",
@@ -71664,6 +72138,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "725ab50160f1f6253f4253197744e0a41f0a8d720f1fea7f749fac653af5fe2a"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:16",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kiyan Helen Michael",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Kiyan Helen Michael"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c7d1604f4d050c89f82e60b0a776016fb72d16f1f4fb43d86c059e8da5d0fda1"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:17",
@@ -71841,6 +72347,38 @@
       "contestSha256": "165bcefd29647b90bebe82ff56b2e4b4d7c9da8fa62343f93ae58626d41c1af2"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:21",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "21",
+      "districtKey": "21",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jacquelyn \"Jackie\" Randall",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Jacquelyn \"Jackie\" Randall"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9014b3ca7e1f4d3060df53ba24cb8bbdea7d07d7d0991783780e7a3a01b4cb04"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:lower:22",
       "stateCode": "FL",
       "chamber": "lower",
@@ -71909,6 +72447,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "aee0332cb05623c0cf665af25290fedec1ac0d3b0ed2f384467a1fb4bdf34df5"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:24",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Ryan Chamberlin",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Ryan Chamberlin"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "5a4347654271373b86183bbcdad5f53c5b026d4294acda9845f1694e74778f12"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:25",
@@ -72548,6 +73118,38 @@
       "contestSha256": "f3f5c4964ee667395bb9911c6198cb5c11d7131cf8f5f3763499138a7f84c09a"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:41",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "41",
+      "districtKey": "41",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Bruce Antone",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Bruce Antone"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "007020130fa14fa041242967184ed1e49362ede4f8d2fb2c9cf258e1aa0a488c"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:lower:42",
       "stateCode": "FL",
       "chamber": "lower",
@@ -72616,6 +73218,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "6d7187b2ffcd7b3b12bd382e659566898b9b0fb6c354d3106da293c12d2721e4"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:44",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "44",
+      "districtKey": "44",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rita Harris",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Rita Harris"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ae398ab1d0f6dad133542c9b6105406c8e7e4cfe838f99e41c04264cae2c27f0"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:45",
@@ -72693,6 +73327,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "c289bc691d95e7e760ce2f5dfa230ac590f04e4d7f8be674d6de2dd9901ce803"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:47",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "47",
+      "districtKey": "47",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Anthony Nieves",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Anthony Nieves"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2cd65d73a3bca41b64ddfe538503b4b42325e8d6a0f7c1bd2cb47a875d96cf9c"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:48",
@@ -72952,6 +73618,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "547c2935d0fdc22af0eedfa9fb826bbe871b2216c988ed240556d8e7cdad5103"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:54",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "54",
+      "districtKey": "54",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Randy Maggard",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Randy Maggard"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2d321250298b8aa32938f849d9919fb389f799ad941cd140cbd73cb6dc8669cc"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:55",
@@ -73234,6 +73932,70 @@
       "contestSha256": "1aff1c582bdd77df128f4617706a313cf3745a0cc544af7662eedbc8682a8cc9"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:62",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "62",
+      "districtKey": "62",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kyandra Darling",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Kyandra Darling"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "864b5e64cac0f232f3f16c8003cf9e73cbe6c9984515d334d35ae618925b61be"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:63",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "63",
+      "districtKey": "63",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jacqueline Coffie-Leeks",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Jacqueline Coffie-Leeks"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "78cff6ee33389796a14e537c3650ff294356a54b9fbd5bd32f8addc5e92d8dd5"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:lower:64",
       "stateCode": "FL",
       "chamber": "lower",
@@ -73442,6 +74204,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "f043e881e3cde30d9b1a8268770df1bda140800c2fa7fdb9927032a06d645d15"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:7",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "7",
+      "districtKey": "7",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jason Shoaf",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Jason Shoaf"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "dcfdec667636785c2430175241e87000e23612be1007ee0f7c41554bc8379020"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:70",
@@ -73764,6 +74558,70 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "66232d0fb7c2fcc72ac9f07614102400eb694a35ee595bc2342bc49a809c160d"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:79",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "79",
+      "districtKey": "79",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mike Giallombardo",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Mike Giallombardo"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9a1225cb56a3cb5a6ff5910aa125bd87c4cfb36e11dfe827fef72be81dd2e8d1"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:8",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Gallop P. Franklin",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Gallop P. Franklin"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b06f616bf3eccc01262a94829e127a4ec9a917ece1461fbf5f91fe1f4fda0fe6"
     },
     {
       "contestId": "fl:state-leg-general:2026:lower:80",
@@ -74347,6 +75205,166 @@
       "contestSha256": "2969cf44a99b14bde61d139285e4448ae2958cb9453e70388076d3ba00eab2d7"
     },
     {
+      "contestId": "fl:state-leg-general:2026:lower:95",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "95",
+      "districtKey": "95",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Christine Hunschofsky",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Christine Hunschofsky"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "657ff1c1334de554330670ac832edbaf61395ba73aba67c7d2cec3770405079f"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:96",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "96",
+      "districtKey": "96",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Dan Daley",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Dan Daley"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9b9af4d8e2215e61e17f2234643cd6e27c6eda647dc5b1137fb18aad83d0048b"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:97",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "97",
+      "districtKey": "97",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lisa Dunkley",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Lisa Dunkley"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "74c6526ae6a5a67a78da3ebe57b29a6b1c684c7f159122c21291790923a90442"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:98",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "98",
+      "districtKey": "98",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mitch Rosenwald",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Mitch Rosenwald"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ea7ab20c1964621bb5f65f331437313e2ef8e3e0998f8fa059914c22a532c490"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:lower:99",
+      "stateCode": "FL",
+      "chamber": "lower",
+      "district": "99",
+      "districtKey": "99",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Daryl Nevroy Campbell",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Daryl Nevroy Campbell"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0f6d3b54fe520f4297c3c77c595dec7762bcb96060c1f60f480428be073f245b"
+    },
+    {
       "contestId": "fl:state-leg-general:2026:upper:10",
       "stateCode": "FL",
       "chamber": "upper",
@@ -74450,6 +75468,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "afec6848842a1f7e5f60dd68470e0b5c7dbca2436e010e6dbd270bf0641d968f"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:upper:16",
+      "stateCode": "FL",
+      "chamber": "upper",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Fentrice Driskell",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Fentrice Driskell"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "742371ca9601ae9cf783ee8d30d56f4e3043ebb9877a26db91efea17dd411dbc"
     },
     {
       "contestId": "fl:state-leg-general:2026:upper:18",
@@ -74919,6 +75969,38 @@
       "contested": true,
       "sourceId": "florida-general-2026-results-txt",
       "contestSha256": "df200555a1a6942761a0c0299fa2fd6126557e4fb5f92cd54d4f12a7aa47f523"
+    },
+    {
+      "contestId": "fl:state-leg-general:2026:upper:4",
+      "stateCode": "FL",
+      "chamber": "upper",
+      "district": "4",
+      "districtKey": "4",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Clay Yarborough",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "fl-2026-general-candidate-list-txt",
+      "winners": [
+        "Clay Yarborough"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c1def5012ede66362709a8c819e5c745a337ba58e31da892b290bda1b240d6bf"
     },
     {
       "contestId": "fl:state-leg-general:2026:upper:40",
@@ -91395,6 +92477,38 @@
       "contestSha256": "f0ca05e4d112fb8c043995329b25ebba66de6852fcafc3420e87583e01007b23"
     },
     {
+      "contestId": "hi:state-leg-general:2024:upper:1",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lorraine Rodero Inouye",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2024-primary-summary-txt",
+      "winners": [
+        "Lorraine Rodero Inouye"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ac5b24c7cde3920fa8b9a944e361787ef66bdb912ce92173a92ab8763c0514d5"
+    },
+    {
       "contestId": "hi:state-leg-general:2024:upper:12",
       "stateCode": "HI",
       "chamber": "upper",
@@ -91500,6 +92614,38 @@
       "contestSha256": "5a5a98ed74036c4b004f13de38caa089dc25e3742a5855943740dff695fbd4f3"
     },
     {
+      "contestId": "hi:state-leg-general:2024:upper:19",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Henry J.C. Aquino",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2024-primary-summary-txt",
+      "winners": [
+        "Henry J.C. Aquino"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "d28464cfbcb620ca1cdcf1b6c9d72975b1688ba27e9bff6555a998a90d9e0f37"
+    },
+    {
       "contestId": "hi:state-leg-general:2024:upper:22",
       "stateCode": "HI",
       "chamber": "upper",
@@ -91570,6 +92716,38 @@
       "contestSha256": "a180d1a22ae8d8a937472255f90a6348443762e0b6d185a42a27a4ca03698046"
     },
     {
+      "contestId": "hi:state-leg-general:2024:upper:24",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jarrett K. Keohokalole",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2024-primary-summary-txt",
+      "winners": [
+        "Jarrett K. Keohokalole"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "7b181ef44d44c7c911b9934b9df591d35fb16b554a44a98892221f4448096771"
+    },
+    {
       "contestId": "hi:state-leg-general:2024:upper:3",
       "stateCode": "HI",
       "chamber": "upper",
@@ -91603,6 +92781,38 @@
       "contested": true,
       "sourceId": "hi-2024-general-summary-txt",
       "contestSha256": "ad06573ad12e2fefd4577fb1fb6796d74854b4102b04d0caa74f6e3a1deac0a5"
+    },
+    {
+      "contestId": "hi:state-leg-general:2024:upper:4",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "4",
+      "districtKey": "4",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Herbert (Tim) Richards",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2024-primary-summary-txt",
+      "winners": [
+        "Herbert (Tim) Richards"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0ed9962c77f6e4d151fd4e0645a82f63212dfe6de83bceca391602282ad78770"
     },
     {
       "contestId": "hi:state-leg-general:2024:upper:6",
@@ -91673,6 +92883,38 @@
       "contested": true,
       "sourceId": "hi-2024-general-summary-txt",
       "contestSha256": "0a1f88303f81cf141f8186cdbf8155ae7dd0316b731f21d7ae5f265c813dde51"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:1",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Matthias Kusch",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Matthias Kusch"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ea62ce57415bdd11dd39957ba3279476ccf3b37b988caf11c45b6189f18f5f12"
     },
     {
       "contestId": "hi:state-leg-general:2026:lower:10",
@@ -91857,6 +93099,38 @@
       "contestSha256": "48b43f6ad367145633912fba3b6d4b01e37bfcde5dedf75a600863cfab5194dc"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:15",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Nadine K. Nakamura",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Nadine K. Nakamura"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a5d168cc6dc8ea711c8fd2f1df6943de9e05235644e7deee22bd5e8bae1db06c"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:16",
       "stateCode": "HI",
       "chamber": "lower",
@@ -91962,6 +93236,38 @@
       "contestSha256": "abbb23cbd149d995881862ab5651dc4ea25d8b6ee3154c37272c713523bb9f0d"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:19",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mark Jun Hashem",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Mark Jun Hashem"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "21c22340a9941c05e58ccc78ad56bccce45e163ceb4a9630869ce12dc49165c1"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:2",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92032,6 +93338,70 @@
       "contestSha256": "d92ab88cd4f69c43ecb6571973f62ec8a87ed09d3759ed85dcaac05ed32c060e"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:21",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "21",
+      "districtKey": "21",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Derek Turbin",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Derek Turbin"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "105286d3bfac722b2e88e89908092f6be87d4b0171d54e0bacd1ac144c5cb48c"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:22",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "22",
+      "districtKey": "22",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Andrew Takuya Garrett",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Andrew Takuya Garrett"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "76fdcda6565b4aa5a12d23f2e27555b8e2175518772b428157f4efd7b14bc260"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:23",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92067,6 +93437,70 @@
       "contestSha256": "07d4dc1aec9a6aa54957d10e798c6e6168f1633750ec3f081f436c96d189bfad"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:24",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Adrian Tam",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Adrian Tam"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a66f08ca85a452524a7f11cb712f656f36bbd18b785cda89e6d5efb80e39d23e"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:25",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "25",
+      "districtKey": "25",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kim Coco Iwamoto",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Kim Coco Iwamoto"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ceb0590cbdd88f870b1931b6040e18ff40ffe80758b85cd43760fae8d36ff76d"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:26",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92100,6 +93534,70 @@
       "contested": true,
       "sourceId": "hi-2026-general-summary-txt",
       "contestSha256": "0b337ca7bad893e73b06d1562e9699053ff1e0f7f3b3e360cb329980a0c7f241"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:27",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "27",
+      "districtKey": "27",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jenna W.Y.C. Takenouchi",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Jenna W.Y.C. Takenouchi"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "234f793306e451262fe28ea8805e5f757cb5a520387a581fd93715defc7375e0"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:28",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "28",
+      "districtKey": "28",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Michael (Cov) Ratcliffe",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Michael (Cov) Ratcliffe"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "7c97a948f06eb0c430c5eea54a051eae90c04e8d51044f9d4c66111fcaff3979"
     },
     {
       "contestId": "hi:state-leg-general:2026:lower:29",
@@ -92277,6 +93775,38 @@
       "contestSha256": "c57a98220417aa7b9131630ba0b703120cbe6542fe4c98b72e035d3694ffe7b3"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:33",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "33",
+      "districtKey": "33",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Sam Satoru Kong",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Sam Satoru Kong"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "68f2f62427fa05a65428c674d7bd3e49781555a140fdec324b2d13ec71d921df"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:34",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92310,6 +93840,134 @@
       "contested": true,
       "sourceId": "hi-2026-general-summary-txt",
       "contestSha256": "7c4dcc587251315c4fdb32a6a800eb855d65762929f201c3fa4fe655b57048a6"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:35",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "35",
+      "districtKey": "35",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Cory M. Chun",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Cory M. Chun"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ad4d418e72b978d212ac26d28ab155fa4e6504ca54cb5a8d8773c97b43835f00"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:36",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "36",
+      "districtKey": "36",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Daisy Balais Hartsfield",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Daisy Balais Hartsfield"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c4a958033dbec0509e06ea795b1810bbcac46df9222aa1998b603085eebafb5b"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:37",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "37",
+      "districtKey": "37",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Trish La Chica",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Trish La Chica"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "99227188d65236c1df639cbda584c3a00530de599b404dde0d74b6ecd399844d"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:38",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "38",
+      "districtKey": "38",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lauren Cheape Matsumoto",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Lauren Cheape Matsumoto"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9c65a218fcc9874d70e3eb05720b75cf80575218e32edb02d5c005f3ff5a79ce"
     },
     {
       "contestId": "hi:state-leg-general:2026:lower:39",
@@ -92417,6 +94075,38 @@
       "contestSha256": "6f4d961a13a827f2433d70d6e64172026de18b0608d6cc2c8e48344d9d50fffb"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:41",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "41",
+      "districtKey": "41",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "David A. Alcos",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "David A. Alcos"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ec9f89508e0e1ce4344690adf8194c0f6eea4e4532a5b88d54b91d52aa12dc4c"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:42",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92450,6 +94140,38 @@
       "contested": true,
       "sourceId": "hi-2026-general-summary-txt",
       "contestSha256": "4e5e516bcc3cb1f745bd6f7082854e9f472ec8f760d79db3699b00268c0172a9"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:43",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "43",
+      "districtKey": "43",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kanani Souza",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "hi-2026-general-summary-txt",
+      "winners": [
+        "Kanani Souza"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "80e255d9ac41b99e67cfc5620165e0a0a42c5186ea778d9b499dd0f949ac8e5b"
     },
     {
       "contestId": "hi:state-leg-general:2026:lower:44",
@@ -92592,6 +94314,38 @@
       "contestSha256": "b1ba77e844138194bc09aa2a1ec5c1385204183075eb440dda09aca1052d1519"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:48",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "48",
+      "districtKey": "48",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lisa C. Kitagawa",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Lisa C. Kitagawa"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "fe972c858771501b9a93c23fe46fbd02f6e9315516fdbdf5356c2e235bae1561"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:49",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92697,6 +94451,102 @@
       "contestSha256": "3e11964feccc315d8ba3a72bbc4843b3e60d481f4a774e76b972b76b25297e41"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:51",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "51",
+      "districtKey": "51",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Lisa Marten",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Lisa Marten"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f1dbef27a995462883844df6ef5e4ef8368017369730ab6bd101ac36f5f5dd08"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:6",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "6",
+      "districtKey": "6",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kirstin Kahaloa",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Kirstin Kahaloa"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0cee9dec0fd052b55ca47a8ed882a744ab7368af85d32107661970dbc50492a9"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:lower:7",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "7",
+      "districtKey": "7",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Nicole Lowen",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Nicole Lowen"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "49379acb50681549f43a435a99e5317d363bd6c59041d207aa754ce238362268"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:lower:8",
       "stateCode": "HI",
       "chamber": "lower",
@@ -92732,6 +94582,102 @@
       "contestSha256": "c6560598ed0165ec885cc981c81e76dc7e196722d5be23740e2f6a2900ad7d6a"
     },
     {
+      "contestId": "hi:state-leg-general:2026:lower:9",
+      "stateCode": "HI",
+      "chamber": "lower",
+      "district": "9",
+      "districtKey": "9",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Justin H. Woodson",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Justin H. Woodson"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f298e28b878ad7de8b588496a33126b7aaee73cdf150f1bc0206755b99d4fa91"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:10",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "10",
+      "districtKey": "10",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jackson D. Sayama",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Jackson D. Sayama"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "570f178737e7e4a544d869fa1867c18f25dca875f8b9f0a84e84dbb4ee8ff166"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:11",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Carol Fukunaga",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Carol Fukunaga"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "118b938e5b043e22d6222367b6b08e4e887ec15d78178dd05c1aed87e71baa06"
+    },
+    {
       "contestId": "hi:state-leg-general:2026:upper:13",
       "stateCode": "HI",
       "chamber": "upper",
@@ -92765,6 +94711,102 @@
       "contested": true,
       "sourceId": "hi-2026-general-summary-txt",
       "contestSha256": "ff67d6c56a17702a509ee4848f5682eaf030baffd211f5532a15ea43f6215dac"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:14",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Donna Mercado Kim",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Donna Mercado Kim"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "05437b80ae9bf7d8e8ad3a8e5abbb65d032e80019574a6ae96fbf603d01e5af6"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:15",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Glenn Wakai",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Glenn Wakai"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "59f6d83504b6e06e8da6b035d4969e77ab729f9132a0713efee6ca2779f31f7e"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:17",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Donovan Dela Cruz",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Donovan Dela Cruz"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1dc4677bac1c72cff3f0c97008897d529fc45f3f675d50cf75c82166f8bd8861"
     },
     {
       "contestId": "hi:state-leg-general:2026:upper:18",
@@ -92912,6 +94954,134 @@
       "contested": true,
       "sourceId": "hi-2026-general-summary-txt",
       "contestSha256": "b21a37cf6e0419a60131d0d657a60ad9b60397992f0e76eb434a996d156588a1"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:21",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "21",
+      "districtKey": "21",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mike Gabbard",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Mike Gabbard"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a7373e1733d80bc22437559066cfd7148f5ad21e99c677ed1c1b11783fd5454a"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:25",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "25",
+      "districtKey": "25",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chris Lee",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Chris Lee"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "bf7fd2f6ad9875e70c1cbe20f0f0cc549ed162dbec7d3096af07570a958a87cd"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:5",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "5",
+      "districtKey": "5",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Troy N. Hashimoto",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Troy N. Hashimoto"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "7686563f16c1d36abcc823fad4dd7ccf99798b740265feaab050fe527a084f72"
+    },
+    {
+      "contestId": "hi:state-leg-general:2026:upper:8",
+      "stateCode": "HI",
+      "chamber": "upper",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Ronald D. Kouchi",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "hi-2026-primary-certified-summary-txt",
+      "winners": [
+        "Ronald D. Kouchi"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "bea51d1d94928cd5c78d38d244ec6f6d7ddbc7a8e66b7332e64d5fd086df70a0"
     },
     {
       "contestId": "hi:state-leg-general:2026:upper:9",
@@ -348439,6 +350609,102 @@
       "contestSha256": "0b3001422c4f3f85f84ec7623a8a17db159ee13df557be433bdbb48e707b2bd3"
     },
     {
+      "contestId": "ok:state-leg-general:2024:upper:1",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MICHEAL BERGSTROM",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "MICHEAL BERGSTROM"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "35885389fbe95abb84eec0ef72c17ca9df8db9b9f32af659ebe7843ef0d0df95"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:11",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "REGINA GOODWIN",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "REGINA GOODWIN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "e40ad68cedd7bf3a5a8f647649722ac9343c1eb1a20034c01e2d43e653d04aaa"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:13",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "13",
+      "districtKey": "13",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JONATHAN WINGARD",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "JONATHAN WINGARD"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1d393208110e09657376210f2f5b982c5379da704f2fe101188bc45f108f635a"
+    },
+    {
       "contestId": "ok:state-leg-general:2024:upper:15",
       "stateCode": "OK",
       "chamber": "upper",
@@ -348472,6 +350738,70 @@
       "contested": true,
       "sourceId": "ok-2024-general-state-results-csv",
       "contestSha256": "945acfd6caf15b594821b4535f8523a96afd9141440fd49c9062b1504984b573"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:17",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "SHANE JETT",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "SHANE JETT"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f8d15678b92bae42fd62532bb8eb5cf1b3a1f03681f5203308f329a6f26f14af"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:19",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ROLAND C PEDERSON",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "winners": [
+        "ROLAND C PEDERSON"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "7aed7d5c0b713df410524a226a1e3367737c4f8fc2a17b7287bb6411c4ab4128"
     },
     {
       "contestId": "ok:state-leg-general:2024:upper:21",
@@ -348509,6 +350839,38 @@
       "contestSha256": "f131e74639db18b0faac0540b2d406d8aaaef52765e0ced859ed22b8665054e2"
     },
     {
+      "contestId": "ok:state-leg-general:2024:upper:23",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "23",
+      "districtKey": "23",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "LONNIE J. PAXTON",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "winners": [
+        "LONNIE J. PAXTON"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9c173a660c91e777158106c77199a232e084685affc488d493dd01088a03f51d"
+    },
+    {
       "contestId": "ok:state-leg-general:2024:upper:25",
       "stateCode": "OK",
       "chamber": "upper",
@@ -348544,6 +350906,70 @@
       "contestSha256": "dcd5f9fe478bb0e042c7521def1d426e29fc590f84ddb590d3cdd672ae798427"
     },
     {
+      "contestId": "ok:state-leg-general:2024:upper:27",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "27",
+      "districtKey": "27",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "CASEY MURDOCK",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "CASEY MURDOCK"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "04e4b80367d69da2a346b8fddcc259d010cc54e4037e47299c2cdf6b9caf0850"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:29",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "29",
+      "districtKey": "29",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JULIE DANIELS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "JULIE DANIELS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "eb39624a3b2739cba61516e9108872c0913b5130f3fcca116c729b6f84210b11"
+    },
+    {
       "contestId": "ok:state-leg-general:2024:upper:3",
       "stateCode": "OK",
       "chamber": "upper",
@@ -348577,6 +351003,38 @@
       "contested": true,
       "sourceId": "ok-2024-general-state-results-csv",
       "contestSha256": "81a7baf0270ebe5707b7aa14cefb931b14c61b5eea3e61f91c8e9b0d822e707f"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:31",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "31",
+      "districtKey": "31",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "SPENCER KERN",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-primary-state-results-csv",
+      "winners": [
+        "SPENCER KERN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "494df7b6793d8e093b720cfb56404021075f188036871a99b6d6183698148069"
     },
     {
       "contestId": "ok:state-leg-general:2024:upper:33",
@@ -348719,6 +351177,38 @@
       "contestSha256": "992139ed23ce8e15344fd30b4b4e0063b1d15618093a2bd7bb991dba5101b1ed"
     },
     {
+      "contestId": "ok:state-leg-general:2024:upper:41",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "41",
+      "districtKey": "41",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ADAM PUGH",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "winners": [
+        "ADAM PUGH"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "162694851e2deed0f648a44307c96bece9bad03107e199dfcc9142d0f7ce92f9"
+    },
+    {
       "contestId": "ok:state-leg-general:2024:upper:43",
       "stateCode": "OK",
       "chamber": "upper",
@@ -348752,6 +351242,38 @@
       "contested": true,
       "sourceId": "ok-2024-general-state-results-csv",
       "contestSha256": "cedffd9850406fb330dbc4153ad5eb32dcfd0139182b07795890270b1bd2b5a2"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:45",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "45",
+      "districtKey": "45",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "PAUL ROSINO",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "winners": [
+        "PAUL ROSINO"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "3dd3714a83a686791d9d1e943b62434c643bd944ad72702bfe4c4bbab47f6193"
     },
     {
       "contestId": "ok:state-leg-general:2024:upper:46",
@@ -348831,6 +351353,38 @@
       "contestSha256": "ed91a35bb1674f876bef98c7483e638c19eb06fe08d2468144211566e61a42e7"
     },
     {
+      "contestId": "ok:state-leg-general:2024:upper:5",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "5",
+      "districtKey": "5",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "GEORGE H. BURNS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "winners": [
+        "GEORGE H. BURNS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "7eacdde8cd7aa5646c280d5e01cef64debba71c8b0b5783b6f27ed4d4fe1b545"
+    },
+    {
       "contestId": "ok:state-leg-general:2024:upper:7",
       "stateCode": "OK",
       "chamber": "upper",
@@ -348864,6 +351418,70 @@
       "contested": true,
       "sourceId": "ok-2024-general-state-results-csv",
       "contestSha256": "6bc6a9be241a1349913fe4ac8e0446cbdd9f291986e0c1d2a70893bf278434de"
+    },
+    {
+      "contestId": "ok:state-leg-general:2024:upper:9",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "9",
+      "districtKey": "9",
+      "position": null,
+      "cycleYear": 2024,
+      "electionDate": "2024-11-05",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "AVERY CARL FRIX",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2024-candidate-list-book-pdf",
+      "winners": [
+        "AVERY CARL FRIX"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "27961e81fa8c15720eb825bdf1b565dbc683cb5f8e99a052911e53f6f087651a"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:1",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "CHRIS WHITE",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-runoff-state-results-csv",
+      "winners": [
+        "CHRIS WHITE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2818610084560f361f1f4212713aa5226473ab0a0fa0259369d73be0b51a945e"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:10",
@@ -348936,6 +351554,70 @@
       "contestSha256": "fc7eec01dfa0bc51dfb3114fb3e12983b4e496af5dd59e90e33b14ea6455f4dd"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:101",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "101",
+      "districtKey": "101",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ROBERT MANGER",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "ROBERT MANGER"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "31e990c4bed36286822cbc00ac6bc94b298ec6e5881303a15083a9e0d2259256"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:11",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JOHN B. KANE",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "JOHN B. KANE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "15bb29e5084d0d86e22bb72f0357f2d80dad7e5f38176ca5a27a22fc7b8d958b"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:12",
       "stateCode": "OK",
       "chamber": "lower",
@@ -348969,6 +351651,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "1eb2f68b90ff172f5e945d6aca7d6ec802a2875aaf4864ad03b1d20e4c3a052b"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:13",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "13",
+      "districtKey": "13",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "NEIL HAYS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "NEIL HAYS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "78415495a6b2f4c7100420dbfc14c6a43a5173914151c67fa44e6782952766f1"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:14",
@@ -349006,6 +351720,38 @@
       "contestSha256": "778aee5b951c50ada4aad22914d35796290322823a45b428e7f8d49719e1a92b"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:15",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "TIM TURNER",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "TIM TURNER"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "6baf4497368daafa2c030a5f888e017449d3c4a497236de8758d3ce74194706c"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:16",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349041,6 +351787,134 @@
       "contestSha256": "9a7ce6a402d786fdcbe0183db4636196c018e6bc57aad6e26141ae8e378e558d"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:17",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JIM GREGO",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JIM GREGO"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1c7892d6515fbaaf7764aa2b4d12531b4f424fb33634cca9ab7ed3be0fb511a5"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:18",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "18",
+      "districtKey": "18",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "DAVID SMITH",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-runoff-state-results-csv",
+      "winners": [
+        "DAVID SMITH"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "e3c94b12bd32427314fdebcccac9b63bf9ee15468deaccfe9151080979bdefb6"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:19",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MICHAEL A. BRITTINGHAM",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-runoff-state-results-csv",
+      "winners": [
+        "MICHAEL A. BRITTINGHAM"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2c026a6a684961ef44041671bb684dcf3c2afeb70f30d56697ab52ccb7dd7625"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:2",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "2",
+      "districtKey": "2",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JIM OLSEN",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JIM OLSEN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "02f27c7fe453ec4b8b76a993f9c97ed424efc9a6a4dc1dab91930330b03cec0d"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:20",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349074,6 +351948,70 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "e3e22999923994e451f4661cc3c573b866f970fcb63ef03ce2331ca003cf9862"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:21",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "21",
+      "districtKey": "21",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "CODY MAYNARD",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "CODY MAYNARD"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "6892813c32c22879a2c4bc5c2510267fd90e56e8da5c732f0820a2d7b436cf80"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:22",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "22",
+      "districtKey": "22",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "RYAN EAVES",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "RYAN EAVES"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "80530487bba57616ca90853d6a82275ccd5c435a16a070f84f6232aec4c7ac40"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:23",
@@ -349144,6 +352082,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "6c390cfafd8719081d35ab7b907be9c7a88e497c86376d784652cda5104090bd"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:25",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "25",
+      "districtKey": "25",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "RONNY JOHNS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "RONNY JOHNS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "22356604863e6cdbe3b854e88d2e5daf21767d894353b34ce1b275b6b2dbecc2"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:26",
@@ -349251,6 +352221,38 @@
       "contestSha256": "3eb5e73e00945f7de11ed0d0f896a1d62a342535bafb8e04ad7b8c12310775d9"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:29",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "29",
+      "districtKey": "29",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "KYLE HILBERT",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "KYLE HILBERT"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "59efcbc1cb1998a63959b34c456a5bc5e0f5152b01065e3e7eac988649377795"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:3",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349319,6 +352321,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "ce60c5dd5328f09e3f92d6b7bfc0a99bdcd0b0ce49d13e203c3f011f1bbfc93a"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:31",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "31",
+      "districtKey": "31",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "COLLIN DUEL",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "COLLIN DUEL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "234b710726da788d422d1ccc9f44dad60952beae364bed85318b75fefa447f9f"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:32",
@@ -349426,6 +352460,38 @@
       "contestSha256": "148e739b3023c24e97df0b656a9e6aa8e62a019e5e7a1a7ac8354497cac78486"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:35",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "35",
+      "districtKey": "35",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "DILLON TRAVIS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "DILLON TRAVIS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "174dd7e93533b684831ab3ed2841e01167eed0e87251d301132336e95c8d8224"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:36",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349459,6 +352525,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "7ff551ad1bef9e9dd5469ab7569bd4615d2865f84f24d98fbb957cd90d729047"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:37",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "37",
+      "districtKey": "37",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "SPENCER GRACE",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "SPENCER GRACE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "26a5e8d95f36754447ffd6e089486ed50f2dda9a6a0ac0fe563a8276241e4c6c"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:38",
@@ -349496,6 +352594,38 @@
       "contestSha256": "897ab6960a3a37cd39c3583f21148a900743916e34995ec0bc7936a551c49837"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:39",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "39",
+      "districtKey": "39",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ERICK HARRIS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "ERICK HARRIS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "dcccfe2eb2f537fe915c23fd6e31399d5ae75fd22aedf819b1127e2653a31c36"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:4",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349529,6 +352659,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "1b989027b8ef66b7ae3842a011a5c1be5a00c594f5145f226634c59cf6e9841a"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:40",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "40",
+      "districtKey": "40",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "KINSLEY JORDAN",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "KINSLEY JORDAN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "d2c9787c888480af5781a9aa0fb9861fff1da5c820780a7fd61c10b33905b586"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:41",
@@ -349566,6 +352728,102 @@
       "contestSha256": "c6d2207fc76d8860c7b03e81f80fbda5bd6a65daaf0ed1906d943ac13957dc1e"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:42",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "42",
+      "districtKey": "42",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "CINDY ROE",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "CINDY ROE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1972c051d9f73160b8706b524a3e290edd397bf40df3d1b9f5b94d0bfa349fd6"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:43",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "43",
+      "districtKey": "43",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JAY STEAGALL",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JAY STEAGALL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9ea9a89b85a1ba7506ac4c4f651ad562a642afe30196a6d132f7a117f0f51953"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:44",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "44",
+      "districtKey": "44",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JARED DECK",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JARED DECK"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "dc8acb473354ad8071b0f3bf4412be755d2dc83e0052927546a399465f90c79e"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:45",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349599,6 +352857,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "52a7817cef7c6c9d0b0359d4271963284f70016f2bbf6f345c823ee7c2f9aba6"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:46",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "46",
+      "districtKey": "46",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JACOB ROSECRANTS",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JACOB ROSECRANTS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "e111c3c92e6cf28ad2a5f5b2cde0e06fd3aa4c3e7140495e79730ea460b5ef49"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:47",
@@ -349636,6 +352926,38 @@
       "contestSha256": "bf950f400c7ca2511c36a3ef3add7af7ebc62633dcfb5d01227e4a5370f3b45a"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:48",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "48",
+      "districtKey": "48",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "TAMMY TOWNLEY",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "TAMMY TOWNLEY"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0f1af66ce3392d15c6a0c7c0cad62805e6a8966adb82babf46860608b8692d65"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:49",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349669,6 +352991,134 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "1e08751bdc24181d654e746894dc8e10c11c6fc8805b2b3d6953e38be6620ed8"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:5",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "5",
+      "districtKey": "5",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JOSH WEST",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JOSH WEST"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c511f45e180c1b41c496e3353178b54637647691910bbd7f2764d71ed2d7806f"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:50",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "50",
+      "districtKey": "50",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "STACY JO ADAMS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "STACY JO ADAMS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f5f988df6a39aa5117b717902bbbdf4ddcebac2e70d779b4780f18cddcb6897e"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:51",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "51",
+      "districtKey": "51",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "COLE STEVENS",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "COLE STEVENS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b3510622e909e7314aff9bf920e6755abf88bf3c57ad95a33995b86c008ceb1d"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:52",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "52",
+      "districtKey": "52",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "GERRID KENDRIX",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "GERRID KENDRIX"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0660b211108de0797c08d36909229787db6cf11b4714e9c13c4a73a710d1062e"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:53",
@@ -349741,6 +353191,38 @@
       "contestSha256": "719b1b40d0bb4dcdb58183be56ec4722dec268a3f9cdff3d622835e8edef4c2b"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:55",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "55",
+      "districtKey": "55",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "NICK ARCHER",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "NICK ARCHER"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1580d2c0e2a02e936d31a21610082fca2d09e2ac8a0fc1aa6067063481af57f7"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:56",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349774,6 +353256,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "a4164db3db5ea6130342c173cb97aa7b5d6e5b6ec6896da652caa01562265d1a"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:57",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "57",
+      "districtKey": "57",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ANTHONY S. MOORE",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "ANTHONY S. MOORE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b10ae1e0ae39d10d06a11057d1f91e534b51a64ef58c64400e2ceecc551ed2fb"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:58",
@@ -349811,6 +353325,70 @@
       "contestSha256": "80c60268cb493137329f5930c95708205114cdf1715c4c9ec923064624a77135"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:59",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "59",
+      "districtKey": "59",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MIKE DOBRINSKI",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "MIKE DOBRINSKI"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0de3c8a45a461af898491321e812deb0887e030978b8fa5307c1d8eb5944766a"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:6",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "6",
+      "districtKey": "6",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "RUSTY CORNWELL",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "RUSTY CORNWELL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "fa572a130af77fbdd2d7367102640a75dcb1ed0ee28622632c2fea663ff4f724"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:60",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349844,6 +353422,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "81884dae7bb728a7da28814205ca858c39af1b78dfeb1d06919f9eee25b1d74f"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:61",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "61",
+      "districtKey": "61",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "KENTON PATZKOWSKY",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "KENTON PATZKOWSKY"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "fbebc9430c5edf1c5bc67628802a4c9f864b14eb9dc565a57430ef5a797cdfaa"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:62",
@@ -349951,6 +353561,38 @@
       "contestSha256": "4ac20f480e506d5fe7a698cafddf43fc1d3b0836f33c360990be271c3a240ca4"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:65",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "65",
+      "districtKey": "65",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "SAM MITCHELL",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "SAM MITCHELL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c01beeb4cc85da1e311b6a0b370e9d85181860ea3510b4355c978d856a2b53d8"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:66",
       "stateCode": "OK",
       "chamber": "lower",
@@ -349984,6 +353626,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "ab62e05130c11ae51eb6d54a2ed12125319da33e5734b823aaa8c7d389d3bbe8"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:67",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "67",
+      "districtKey": "67",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ROB HALL",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "ROB HALL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "5320d9533ec2ff9ca18af54e7d21ac5fac1cec2734827bc1455121056304ba6b"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:68",
@@ -350056,6 +353730,102 @@
       "contestSha256": "8e6ecbaba1c96ecc5242a0402a2e38c43ebb77bb133f251a4a7d64b2df7f5000"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:7",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "7",
+      "districtKey": "7",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "STEVE BASHORE",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "STEVE BASHORE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "717eaaa1a903ab2aa8c26c7a051c8c133bea15657ad1814b28d410160a00fa6f"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:70",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "70",
+      "districtKey": "70",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "SUZANNE E. SCHREIBER",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "SUZANNE E. SCHREIBER"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "4daa03a854af3e6392c71e74cac046a63246a1f034afd070be5546ca8f7ea48a"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:71",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "71",
+      "districtKey": "71",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "AMANDA CLINTON",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "AMANDA CLINTON"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "6e5372da0bb9b9d7d3ee92a770b067f44b012235b4c04e53dde334f491395527"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:72",
       "stateCode": "OK",
       "chamber": "lower",
@@ -350089,6 +353859,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "bfe2d16593ff4898df937317b1c3f0124e475d451ba9a476d17c8503a926df03"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:73",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "73",
+      "districtKey": "73",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "RON STEWART",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "RON STEWART"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "798b6283c672c3f62a8833691dbea7ccbbef07dfc7abc581795ae065d7e5a7a0"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:74",
@@ -350196,6 +353998,38 @@
       "contestSha256": "82d9e8b1955f06382d3dae086cf00fc166f701354f3dbdf851dc11018a80e737"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:77",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "77",
+      "districtKey": "77",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "KRISTINA GABRIEL",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "KRISTINA GABRIEL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ddfe98e151d43130b7d65f58e9f13d8970ba44b3e88a55644db6a820d97de470"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:78",
       "stateCode": "OK",
       "chamber": "lower",
@@ -350264,6 +354098,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "2e722efc557245d2d68dec4d0deca6d174571609f0ec0cb7fbf6cf64ddec9348"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:8",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "TOM GANN",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "TOM GANN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a182f049665be49dad7eb8828c2f61910edefbca9447a62966911df4357b3998"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:80",
@@ -350546,6 +354412,70 @@
       "contestSha256": "a2664d2cb0633a2477a92fe437e292c71a08c92dcb1bae42767ae20c220a5a07"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:88",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "88",
+      "districtKey": "88",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ELLEN POGEMILLER",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "ELLEN POGEMILLER"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f7499120140d3e65d006199bac6cacea619d528d48cfc7f9dadca446862d6ecd"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:89",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "89",
+      "districtKey": "89",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ARTURO ALONSO",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "ARTURO ALONSO"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "dfa1bb4e9b7476ce69ce2ffd89cba9db23d48f48a26550dc3394656b59e4aa52"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:9",
       "stateCode": "OK",
       "chamber": "lower",
@@ -350651,6 +354581,102 @@
       "contestSha256": "b9bcf29204440ee1efca9446e1fbc9195815d692af3dfc9f6648a48a20bdce09"
     },
     {
+      "contestId": "ok:state-leg-general:2026:lower:92",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "92",
+      "districtKey": "92",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "SAM WARGIN GRIMALDO",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "SAM WARGIN GRIMALDO"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "81d79480abacce20f09f11d2e1869a39508d72e440c1fc3673b3e7fbfdac018c"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:93",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "93",
+      "districtKey": "93",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MICKEY DOLLENS",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "MICKEY DOLLENS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "22d1c41f927aab1727d54a56f9369dd9eda1d379ae841527b3d3d3498db93b3d"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:94",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "94",
+      "districtKey": "94",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ANDY FUGATE",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "ANDY FUGATE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "3c3847b0f742289f8a4417cacba73c1c065359023a121221026cd059a89c288a"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:lower:95",
       "stateCode": "OK",
       "chamber": "lower",
@@ -350726,6 +354752,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "377766db9d659be4245f42c1bfd78e840d5eb6c2978a12f58fc446eeed18579b"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:lower:97",
+      "stateCode": "OK",
+      "chamber": "lower",
+      "district": "97",
+      "districtKey": "97",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "ALETIA HAYNES TIMMONS",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "ALETIA HAYNES TIMMONS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "60b519fcfea452c86b293a9117ee13d36fa3881cee05e7a01cb31363686e69e8"
     },
     {
       "contestId": "ok:state-leg-general:2026:lower:98",
@@ -350868,6 +354926,70 @@
       "contestSha256": "fbe2419ad6ca3413bdafc41e6b9d37bdac3686afa997efb485e134864b9a2755"
     },
     {
+      "contestId": "ok:state-leg-general:2026:upper:14",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JERRY ALVORD",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JERRY ALVORD"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "adddf9a340bcfc9b8aa3db8208e02f21a3d0d4b0f1d9be149eb3c8e862a1a015"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:upper:16",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MARY B. BOREN",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "MARY B. BOREN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "8e24d75030c1fe9c6ef04d0a72ecd97c7ece8f86a185c8554358fc6be61dc9e3"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:upper:17",
       "stateCode": "OK",
       "chamber": "upper",
@@ -350973,6 +355095,38 @@
       "contestSha256": "fac785fef4b526d7c59242705309d9f6af5b5b5c0ca7434ad1b344ed1cea2ccd"
     },
     {
+      "contestId": "ok:state-leg-general:2026:upper:20",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "20",
+      "districtKey": "20",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "CHUCK HALL",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "CHUCK HALL"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "12e133bcc165b6e543c1eacedabb1ebfc10cbab5b476bbc662818bf008fc1d96"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:upper:22",
       "stateCode": "OK",
       "chamber": "upper",
@@ -351050,6 +355204,38 @@
       "contestSha256": "049605464e23ef15b81a31fef9037a9f1ca3a32944bac9080bebe61253d11eb0"
     },
     {
+      "contestId": "ok:state-leg-general:2026:upper:26",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "26",
+      "districtKey": "26",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JESSICA WINEGEART",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-runoff-state-results-csv",
+      "winners": [
+        "JESSICA WINEGEART"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "17c5846fd078db8219c8214742982a47d76258f617b9a837600561a1cd63d2c2"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:upper:28",
       "stateCode": "OK",
       "chamber": "upper",
@@ -351083,6 +355269,38 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "9850c60e88458a665d9edc392c3996dd164b91418e60d4a272a628b0d57389ef"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:upper:30",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "30",
+      "districtKey": "30",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "JULIA KIRT",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "JULIA KIRT"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "7c0ac4ea4c87ee30fcbc833d856e917c86f6fc3d61a27e7dd41292bd22be6c54"
     },
     {
       "contestId": "ok:state-leg-general:2026:upper:32",
@@ -351197,6 +355415,38 @@
       "contestSha256": "522ce3274e9959d01d2a40cb97a52762328bb474c970a624d3133c1110f7ae5a"
     },
     {
+      "contestId": "ok:state-leg-general:2026:upper:38",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "38",
+      "districtKey": "38",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "RICK VERNON",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "ok-2026-primary-state-results-csv",
+      "winners": [
+        "RICK VERNON"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "afe8b8fdb9d3159c4172251be7977cb591827f1d4183a9993c2d46e1ad42f3f3"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:upper:4",
       "stateCode": "OK",
       "chamber": "upper",
@@ -351232,6 +355482,38 @@
       "contestSha256": "0d682b833e47f00e4e819c53fd7b8689c124e3d0de29269e739544f9ac0a75f7"
     },
     {
+      "contestId": "ok:state-leg-general:2026:upper:40",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "40",
+      "districtKey": "40",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "CARRI HICKS",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "CARRI HICKS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ad8c66e0622324489e36b1c71bbeee07a24ac0a3d1834107fd44d726d50ac777"
+    },
+    {
       "contestId": "ok:state-leg-general:2026:upper:42",
       "stateCode": "OK",
       "chamber": "upper",
@@ -351265,6 +355547,102 @@
       "contested": true,
       "sourceId": "ok-2026-general-state-results-csv",
       "contestSha256": "cb7870b5501c675fe808769a8e805a41d600f8235cf81add221cc8bf6d439b4d"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:upper:44",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "44",
+      "districtKey": "44",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MICHAEL BROOKS",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "MICHAEL BROOKS"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "bac30bb91de2205c744933dce353bc36ca9d90fd838709ac88a9d059db95eca4"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:upper:46",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "46",
+      "districtKey": "46",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "MARK MANN",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "MARK MANN"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1fda88891cfa69a700d69cea8cf1bcc038321f51767e7841b13c8317d4d1f0b0"
+    },
+    {
+      "contestId": "ok:state-leg-general:2026:upper:48",
+      "stateCode": "OK",
+      "chamber": "upper",
+      "district": "48",
+      "districtKey": "48",
+      "position": null,
+      "cycleYear": 2026,
+      "electionDate": "2026-11-03",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "NIKKI NICE",
+          "rawParty": "Democratic",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "ok-2026-candidate-list-book-pdf",
+      "winners": [
+        "NIKKI NICE"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "63d5c3a4ad90b26fc2969810e1e528e95344e082091df9f598e1694cf7c3ced6"
     },
     {
       "contestId": "ok:state-leg-general:2026:upper:6",
@@ -502532,11 +506910,11 @@
   ],
   "summary": {
     "states": 51,
-    "contests": 13756,
-    "uncontested": 4193,
+    "contests": 13892,
+    "uncontested": 4329,
     "candidateVotes": 481745142,
     "multiMemberContests": 636
   },
-  "rowSetSha256": "69f8efdb2f1d2d4bcb39ac77f77431324ead4fd4aa4f147ed637a8508cea1a77",
-  "packageSha256": "d5087ef2145ba1324f566ee2674c923f10d71c3c7df414b739bbbe1ac046b726"
+  "rowSetSha256": "23f9f71a910f076f276401188f75dc3f92de69c10d0181b4629c348ccb3906e3",
+  "packageSha256": "11613a76d32d1122afe57920347308f0bd4af5f025a34699575a4ca75afbda65"
 }

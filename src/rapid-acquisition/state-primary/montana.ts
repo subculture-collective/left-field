@@ -1,3 +1,4 @@
+import { readWorkbookSheet } from "../intake/workbook";
 import { assign, cells, count } from "../state-general/layout-columns";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
@@ -171,4 +172,48 @@ export const MONTANA_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { [STATE]: 9, [LEGISLATIVE]: 236, [CANDIDATES]: 0 },
   parse,
+};
+
+/**
+ * Montana Secretary of State, the June 4, 2024 primary's precinct-by-precinct workbook (one row per candidate per
+ * precinct, uppercase "Name On Ballot"), read for the State Senate only: 25 seats were on the 2024 ballot, for
+ * four-year terms the members still serve. Votes are summed over precincts. The Secretary of State publishes no 2024
+ * primary canvass, and sosmt.gov refuses this network, so the file is the Internet Archive capture (September 24, 2025)
+ * of the official download. Unopposed candidates are printed; the file marks no nominee and has no write-in lines for
+ * the Senate. Read into `state-primary-results-2023-2025-v1`, never into the 2026 package.
+ */
+const WORKBOOK_2024 = "mt-2024-primary-precinct-by-precinct-workbook";
+const SENATE_PARTIES: Readonly<Record<string, string>> = { DEM: "Democratic", REP: "Republican" };
+
+function parseSenate2024(bytes: Buffer): RawPrimaryContest[] {
+  const sheet = readWorkbookSheet(bytes, "Sheet1");
+  const header = Array.from({ length: sheet.maxColumn }, (_value, index) => sheet.at(index + 1, 1));
+  const find = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index + 1 : fail(`COLUMN_MISSING:${name}`); };
+  const raceColumn = find("Race Name"), partyColumn = find("Party"), votesColumn = find("Votes"), nameColumn = find("Name On Ballot");
+  const contests = new Map<string, { district: string; rawParty: string; votes: Map<string, number> }>();
+  for (let row = 2; row <= sheet.maxRow; row++) {
+    const race = sheet.at(raceColumn, row).replace(/\s+/g, " ").trim();
+    if (!race.startsWith("STATE SENATOR")) continue;
+    const district = race.match(/^STATE SENATOR DISTRICT (\d+)$/)?.[1] ?? fail(`RACE:${race}`);
+    const rawParty = SENATE_PARTIES[sheet.at(partyColumn, row)] ?? fail(`PARTY:${district}:${sheet.at(partyColumn, row)}`);
+    const votes = sheet.at(votesColumn, row);
+    if (!/^\d+$/.test(votes)) fail(`VOTES:${district}:${votes}`);
+    const entry = contests.get(`${district}|${rawParty}`) ?? { district, rawParty, votes: new Map<string, number>() };
+    const name = sheet.at(nameColumn, row).replace(/\s+/g, " ").trim();
+    entry.votes.set(name, (entry.votes.get(name) ?? 0) + Number(votes));
+    contests.set(`${district}|${rawParty}`, entry);
+  }
+  return [...contests.values()].map(({ district, rawParty, votes }) => ({ office: "state_upper", district, rawParty, candidates: [...votes].map(([name, count]) => ({ name, votes: count })) }));
+}
+
+export const MONTANA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "MT",
+  authority: "Montana Secretary of State, primary precinct results",
+  system: "partisan",
+  sources: [{
+    id: WORKBOOK_2024, url: "https://web.archive.org/web/20250924234131id_/https://sosmt.gov/docs/32/results/64925/2024-primary-precinct-by-precinct", path: `${DIR}/2024-primary-precinct-by-precinct.xlsx`, cycleYear: 2024, electionDate: "2024-06-04",
+    note: "2024 primary precinct-by-precinct results, the State Senator races; Internet Archive capture (2025-09-24) of the official download, which sosmt.gov refuses this network.",
+  }],
+  expectedContests: { [WORKBOOK_2024]: 46 },
+  parse: parseSenate2024,
 };

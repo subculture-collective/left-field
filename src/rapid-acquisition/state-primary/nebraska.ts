@@ -23,6 +23,12 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  * District 41 elected the two years left of its term ("Two Year Term"),
  * reported as a special contest. Write-in columns ("(Write-In)", "Write-In
  * Scatterings") are marked as write-ins.
+ *
+ * The May 14, 2024 canvass book (55th edition) prints the Legislature the
+ * other way round: the "Total" row comes first, under the candidate names,
+ * and the county rows follow, which must add up to it. It marks no one with
+ * "✓" and prints no write-in column. Only its 25 odd-numbered districts, the
+ * seats elected that year, are read; the book's other offices are left out.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   { id: "ne-2026-primary-canvass-book-pdf", url: "https://sos.nebraska.gov/sites/default/files/doc/elections/2026/2026_Primary_Canvass_Book.pdf", path: "data/source/rapid/state-primary/ne/2026-primary-canvass-book.pdf", cycleYear: 2026, electionDate: "2026-05-12", note: "Official report of the Board of State Canvassers, certified 2026-06-08: U.S. Senate, U.S. House, governor by party, and the nonpartisan Legislature.", pdfLayoutExtract: true },
@@ -42,7 +48,7 @@ const agrees = (office: Office, label: string | undefined): boolean => label ===
   || (office.office === "us_house" && label === `Congressional District ${office.district}`);
 
 /** One table's candidates from its slice of the layout: names above the "Total" row, counts on it. */
-function readTable(lines: readonly string[], where: string): { name: string; votes: number; winner: boolean; writeIn: boolean }[] {
+function readTable(lines: readonly string[], where: string, totalFirst = false): { name: string; votes: number; winner: boolean; writeIn: boolean }[] {
   const end = lines.findIndex((line) => /^\s*Total\s/.test(line));
   if (end < 0) fail(`TOTAL_MISSING:${where}`);
   const row = cells(lines[end]!);
@@ -50,9 +56,22 @@ function readTable(lines: readonly string[], where: string): { name: string; vot
   const counts: typeof row = [];
   for (const cell of row.slice(1)) { if (count(cell.text) === null) break; counts.push(cell); }
   if (counts.length === 0) fail(`NO_COUNTS:${where}`);
+  if (totalFirst) {
+    const sums = counts.map(() => 0);
+    for (const line of lines.slice(end + 1)) {
+      const county = cells(line), numbers = county.slice(1).filter((cell) => count(cell.text) !== null);
+      if (county.length === 0 || numbers.length === 0) continue;
+      if (numbers.length !== counts.length || county.length !== counts.length + 1) fail(`COUNTY_ROW:${where}:${line.trim()}`);
+      numbers.forEach((cell, column) => { sums[column]! += count(cell.text)!; });
+    }
+    if (sums.some((sum, column) => sum !== count(counts[column]!.text))) fail(`COUNTY_SUM:${where}`);
+  }
   // A second column group starts with a county name on the Total row; header cells there belong to it.
   const boundary = row[counts.length + 1]?.start ?? Infinity;
-  const anchors = counts.map((cell) => cell.centre), names = anchors.map(() => [] as string[]);
+  // The 2024 book centres each name over its column but sets the counts apart from it, so the row above "Total" anchors the columns.
+  const surnames = totalFirst ? cells(lines[end - 1] ?? "").filter((cell) => cell.text !== "County") : counts;
+  if (surnames.length !== counts.length) fail(`SURNAME_ROW:${where}`);
+  const anchors = surnames.map((cell) => cell.centre), names = anchors.map(() => [] as string[]);
   for (const line of lines.slice(0, end)) {
     const header = cells(line).filter((cell) => cell.text !== "County" && cell.centre < boundary);
     assign(anchors, header).forEach((text, column) => { if (text) names[column]!.push(text); });
@@ -65,7 +84,7 @@ function readTable(lines: readonly string[], where: string): { name: string; vot
   });
 }
 
-function parse(bytes: Buffer): RawPrimaryContest[] {
+function parse(bytes: Buffer, totalFirst = false): RawPrimaryContest[] {
   const lines = bytes.toString("utf8").replace(/\f/g, "\n").split(/\r?\n/);
   const contests: RawPrimaryContest[] = [];
   let office: Office | null = null, legislature = false;
@@ -78,6 +97,7 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
     if (/^\s*Governor\s*$/.test(line)) { office = { office: "governor", district: null }; legislature = false; continue; }
     if (/^\s*Member of the Legislature\s*$/.test(line)) { office = null; legislature = true; continue; }
     if (OTHER_OFFICE.test(line)) { office = null; legislature = false; continue; }
+    if (totalFirst && !legislature) continue;
     if (/continued\s*$/.test(line)) continue;
     const headings = legislature ? [...line.matchAll(LEGISLATIVE_HEADING)] : [...line.matchAll(PARTY_HEADING)];
     if (headings.length === 0 || (!legislature && office === null)) continue;
@@ -96,9 +116,9 @@ function parse(bytes: Buffer): RawPrimaryContest[] {
       const slice = block.map((text) => text.slice(splits[side]!, splits[side + 1]! === Infinity ? undefined : splits[side + 1]!));
       if (legislature) {
         const where = `LD${heading[1]}`;
-        const candidates = readTable(slice, where);
+        const candidates = readTable(slice, where, totalFirst);
         const named = candidates.filter((candidate) => !candidate.writeIn).length;
-        if (candidates.filter((candidate) => candidate.winner).length !== Math.min(2, named)) fail(`ADVANCING_MARKS:${where}`);
+        if (!totalFirst && candidates.filter((candidate) => candidate.winner).length !== Math.min(2, named)) fail(`ADVANCING_MARKS:${where}`);
         contests.push({ office: "state_unicameral", district: heading[1]!, rawParty: null, system: "top_two", ...(heading[2] ? { special: true } : {}), candidates: candidates.map(({ name, votes, winner, writeIn }) => ({ name, votes, ...(winner ? { winner } : {}), ...(writeIn ? { writeIn } : {}) })) });
         return;
       }
@@ -120,4 +140,16 @@ export const NEBRASKA_PRIMARY: StatePrimaryAdapter = {
   sources: SOURCES,
   expectedContests: { "ne-2026-primary-canvass-book-pdf": 40 },
   parse: (bytes) => parse(bytes),
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const NEBRASKA_LEGISLATURE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "NE",
+  authority: "Nebraska Board of State Canvassers, official primary canvass book",
+  system: "partisan",
+  sources: [
+    { id: "ne-2024-primary-canvass-book-pdf", url: "https://sos.nebraska.gov/sites/default/files/doc/elections/2024/2024%20Primary%20Canvass%20Book.pdf", path: "data/source/rapid/state-primary/ne/2024-primary-canvass-book.pdf", cycleYear: 2024, electionDate: "2024-05-14", note: "Official report of the Board of State Canvassers, 55th edition: the 25 odd-numbered districts of the nonpartisan Legislature.", pdfLayoutExtract: true },
+  ],
+  expectedContests: { "ne-2024-primary-canvass-book-pdf": 25 },
+  parse: (bytes) => parse(bytes, true),
 };

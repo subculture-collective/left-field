@@ -1,3 +1,4 @@
+import { parseCsv } from "../state-legislative-roster";
 import type { StateGeneralSource } from "../state-legislative-general-results";
 import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-results-2026";
 
@@ -23,6 +24,11 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  *   The certified general file carries that vote as "State Representative,
  *   Dist 43", with two candidates and no party; it is read here as the
  *   primary's second round and skipped by the general adapter.
+ *
+ * The August 10, 2024 primary is read for the 12 Senate seats elected that
+ * year. Its summary is the older format: UTF-16 and comma-separated after a
+ * "Format#1" line, with the same column names. "State Senator, Dist 5 Vacancy"
+ * filled the rest of a term.
  */
 const SUMMARY = "hi-2026-primary-certified-summary-txt", SENATE_20_DRAWING = "hi-2026-primary-senate-20-drawing-pdf", GENERAL_SUMMARY = "hi-2026-general-summary-txt", HOUSE_43 = "\"State Representative, Dist 43\"";
 const SOURCES: readonly StateGeneralSource[] = [
@@ -34,7 +40,7 @@ const SOURCES: readonly StateGeneralSource[] = [
 const fail = (code: string): never => { throw new Error(`HAWAII_PRIMARY_${code}`); };
 const integer = (value: string): number => /^\d+$/.test(value.trim()) ? Number(value.trim()) : fail(`INTEGER_INVALID:${value}`);
 const ROMAN: Readonly<Record<string, string>> = { I: "1", II: "2" };
-const PARTIES: Readonly<Record<string, string>> = { D: "Democratic", R: "Republican", G: "Green", L: "Libertarian", N: "Nonpartisan" };
+const PARTIES: Readonly<Record<string, string>> = { D: "Democratic", R: "Republican", G: "Green", L: "Libertarian", N: "Nonpartisan", W: "We the People" };
 const unquote = (value: string): string => value.trim().replace(/^"(.*)"$/, "$1").replace(/""/g, "\"");
 /** "KANUHA, Dru Mamo" becomes "Dru Mamo Kanuha". */
 function displayName(value: string): string {
@@ -43,12 +49,12 @@ function displayName(value: string): string {
   return first ? `${first} ${title(last!)}` : value.trim();
 }
 
-const officeOf = (title: string): Pick<RawPrimaryContest, "office" | "district"> | null => {
+const officeOf = (title: string): Pick<RawPrimaryContest, "office" | "district" | "special"> | null => {
   if (title === "Governor") return { office: "governor", district: null };
   const house = title.match(/^U\.S\. Representative, Dist ([IV]+)$/);
   if (house) return { office: "us_house", district: ROMAN[house[1]!] ?? fail(`HOUSE_DISTRICT:${title}`) };
-  const match = title.match(/^State (Senator|Representative), Dist (\d+)$/);
-  return match ? { office: match[1] === "Senator" ? "state_upper" : "state_lower", district: match[2]! } : null;
+  const match = title.match(/^State (Senator|Representative), Dist (\d+)( Vacancy)?$/);
+  return match ? { office: match[1] === "Senator" ? "state_upper" : "state_lower", district: match[2]!, ...(match[3] ? { special: true } : {}) } : null;
 };
 
 /** The candidate the drawing of lots chose, as the summary spells the name. */
@@ -58,9 +64,16 @@ function drawnName(drawing: Buffer): string {
   return displayName(text.match(/The result of the drawing is: ([A-Z' -]+, [A-Za-z.]+)/)?.[1] ?? fail("DRAWING_RESULT"));
 }
 
+/** The 2024 summary's lines in the 2026 file's shape: tabs between the cells, and its version line. */
+function tabbed2024(bytes: Buffer): string[] {
+  const [version, ...rows] = bytes.toString("utf16le").slice(1).split(/\r?\n/);
+  if (version !== "Format#1") fail("FORMAT_VERSION");
+  return ["#FormatVersion 1", ...parseCsv(rows.join("\n")).map((row) => row.join("\t"))];
+}
+
 function parse(bytes: Buffer, source: StateGeneralSource, readSource: (sourceId: string) => Buffer): RawPrimaryContest[] {
   if (source.id === SENATE_20_DRAWING) return [];
-  const lines = bytes.toString("utf8").replace(/^﻿/, "").split(/\r?\n/);
+  const lines = bytes[0] === 0xff && bytes[1] === 0xfe ? tabbed2024(bytes) : bytes.toString("utf8").replace(/^﻿/, "").split(/\r?\n/);
   if (!lines[0]!.startsWith("#FormatVersion 1")) fail("FORMAT_VERSION");
   const header = lines[1]!.split("\t").map((cell) => cell.replace(/^#/, "").trim());
   const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
@@ -92,6 +105,17 @@ export const HAWAII_PRIMARY: StatePrimaryAdapter = {
   authority: "Hawaii Office of Elections, certified primary results",
   system: "partisan",
   sources: SOURCES,
-  expectedContests: { [SUMMARY]: 112, [SENATE_20_DRAWING]: 0, [GENERAL_SUMMARY]: 1 },
+  expectedContests: { [SUMMARY]: 114, [SENATE_20_DRAWING]: 0, [GENERAL_SUMMARY]: 1 },
   parse,
+};
+
+const SUMMARY_2024 = "hi-2024-primary-summary-txt";
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const HAWAII_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "HI",
+  authority: "Hawaii Office of Elections, primary results",
+  system: "partisan",
+  sources: [{ id: SUMMARY_2024, url: "https://files.hawaii.gov/elections/files/results/2024/Primary/summary.txt", path: "data/source/rapid/state-primary/hi/2024-primary-summary.txt", cycleYear: 2024, electionDate: "2024-08-10", note: "Statewide summary text file of the August 10, 2024 primary; the State Senate contests per party are read." }],
+  expectedContests: { [SUMMARY_2024]: 21 },
+  parse: (bytes, source, readSource) => parse(bytes, source, readSource).filter((contest) => contest.office === "state_upper"),
 };

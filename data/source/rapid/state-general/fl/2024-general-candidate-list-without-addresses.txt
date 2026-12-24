@@ -1,0 +1,1015 @@
+AcctNum	VoterID	ElectionID	OfficeCode	OfficeDesc	Juris1num	Juris2num	StatusCode	StatusDesc	PartyCode	PartyDesc	NameLast	NameFirst	NameMiddle	SuppressAddress	Addr1	Addr2	City	State	Zip	County	Phone	TrsNameLast	TrsNameFirst	TrsNameMiddle	Email
+85107		20241105-GEN	CTJ	Circuit Judge	010	027	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Abaray	Greg		N						POL		Abaray	Gregory	Paul	
+83544		20241105-GEN	STR	State Representative	005		ELE	Elected	REP	Republican Party of Florida	Abbott	Shane		N						WAL		Fenner	Noreen	A.	
+84342		20241105-GEN	STR	State Representative	098		DEF	Defeated	DEM	Florida Democratic Party	Abel	Keith		N						BRO		Abel	Keith		
+84927		20241105-GEN	USR	United States Representative	012		DEF	Defeated	DEM	Florida Democratic Party	Aboujaoude Jr	Rock		N						ALA					
+84009		20241105-GEN	STR	State Representative	094		DEF	Defeated	REP	Republican Party of Florida	Acosta	Christian	F.	N						MRT		Millner	Michael		
+84535		20241105-GEN	CTJ	Circuit Judge	020	030	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Adams	Elisabeth		N						LEE		Adams	Elisabeth		
+84620		20241105-GEN	USR	United States Representative	007		DEF	Defeated	DEM	Florida Democratic Party	Adams	Jennifer		N						ORA					
+84422		20241105-GEN	USR	United States Representative	022		DEF	Defeated	REP	Republican Party of Florida	Adeimy	Deborah		N						BRO					
+84366		20241105-GEN	CTJ	Circuit Judge	017	036	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Africk-Olefson	Shari	Beth	Y								Laystorm Jr.	C.	William	
+83871		20241105-GEN	STR	State Representative	094		DEF	Defeated	REP	Republican Party of Florida	Aguirre	Anthony		N						PAL		White	Wendy		
+84023		20241105-GEN	STS	State Senator	019		DEF	Defeated	DEM	Florida Democratic Party	Ahrens	Vance		N						BRE		Judeikis	Kristine		
+86597		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Albers	John	P.	N											
+84613		20241105-GEN	STR	State Representative	048		ELE	Elected	REP	Republican Party of Florida	Albert	Jon		N						POL		White	Wendy		
+83625		20241105-GEN	STS	State Senator	027		ELE	Elected	REP	Republican Party of Florida	Albritton	Ben		N						HAR		Fenner	Noreen	A.	
+85833		20241105-GEN	STS	State Senator	029		DEF	Defeated	DEM	Florida Democratic Party	Aldieri	Randy	J.	N						CHA		Aldieri	Randy	James	
+84668		20241105-GEN	STR	State Representative	081		WIT	Withdrew	REP	Republican Party of Florida	Alexander	Brandy		N						CLL		Millner	Debbie		
+79733		20241105-GEN	PUB	Public Defender	010		ELE	Elected	REP	Republican Party of Florida	Allen	Blair		N						LEO		Fenner	Noreen	A.	
+84166		20241105-GEN	CTJ	Circuit Judge	002	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Allman	Francis "Frank"	J.	Y								Heitmeyer	Rich		
+85627		20241105-GEN	STR	State Representative	106		DEF	Defeated	REP	Republican Party of Florida	Almonte	Melinda		N						PIN		Jodoin	Jamie	C.	
+84478		20241105-GEN	CTJ	Circuit Judge	017	039	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Alspector	Susan	Lynn	N						BRO		Burgs	Robert	D.	
+83704		20241105-GEN	STR	State Representative	069		ELE	Elected	REP	Republican Party of Florida	Alvarez	Daniel "Danny"		N						HIL		White	Wendy		
+84221		20241105-GEN	STR	State Representative	046		ELE	Elected	DEM	Florida Democratic Party	Alvarez	Jose		N						OSC		Booth Jr	Carl		
+87587		20241105-GEN	STR	State Representative	046		DEF	Defeated	DEM	Florida Democratic Party	Alvarez	Vanessa		N						OSC		Alvarez	Brunilda	Vanessa	
+83969		20241105-GEN	USR	United States Representative	004		WIT	Withdrew	REP	Republican Party of Florida	Alvero	Robert	Patrick	N						CLA					
+83696		20241105-GEN	STR	State Representative	120		DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Alzerreca Calvo	Irene		N						DAD		Alzerreca Calvo	Irene		
+84268		20241105-GEN	STR	State Representative	062		DEF	Defeated	REP	Republican Party of Florida	Amador	Nelson		N						PIN		Lionheart	Amaro		
+83602		20241105-GEN	USR	United States Representative	015		DNQ	Did Not Qualify	WRI	Write-In	Amburgey	James	Clements	N						HIL					
+83750		20241105-GEN	STR	State Representative	045		DEF	Defeated	REP	Republican Party of Florida	Amesty	Carolina		N						ORA		Doster	Russell		
+83477		20241105-GEN	STR	State Representative	057		ELE	Elected	REP	Republican Party of Florida	Anderson	Adam	C.	N						PIN		Millner	Debbie		
+84658		20241105-GEN	CTJ	Circuit Judge	006	034	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Anderson	Dustin		Y								Anderson	Dustin		
+84088		20241105-GEN	STR	State Representative	033		DEF	Defeated	DEM	Florida Democratic Party	Anderson Jr	Vernon	Mitchell	N						BRE		Anderson	Patrice	Elaine	
+83610		20241105-GEN	USR	United States Representative	002		WIT	Withdrew	REP	Republican Party of Florida	Anderson	Willie	Jefferson	N						LEO					
+83630		20241105-GEN	STR	State Representative	002		ELE	Elected	REP	Republican Party of Florida	Andrade	Alex		N						ESC		Millner	Debbie		
+83838		20241105-GEN	STR	State Representative	041		ELE	Elected	DEM	Florida Democratic Party	Antone	Bruce		N						ORA		Antone	Bruce	H	
+84744		20241105-GEN	CTJ	Circuit Judge	012	004	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Arend	Lon		Y								Arend	Lon		
+85055		20241105-GEN	CTJ	Circuit Judge	017	001	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Arguelles	Christina	Grace	N						ORA		Heitmeyer	Rich		
+84192		20241105-GEN	STS	State Senator	025		DEF	Defeated	REP	Republican Party of Florida	Arguello	Jon	H.	N						OSC		Arguello	Jon		
+84651		20241105-GEN	STR	State Representative	107		ELE	Elected	DEM	Florida Democratic Party	Aristide	Wallace		N						DAD		Johnson	Len		
+85780		20241105-GEN	STR	State Representative	026		DEF	Defeated	DEM	Florida Democratic Party	Arndt	Jackie		N						LAK		Arndt	Jacquelin		
+84284		20241105-GEN	STR	State Representative	022		DEF	Defeated	DEM	Florida Democratic Party	Arreola	David		N						ALA		Arreola	David		
+83772		20241105-GEN	STS	State Senator	025		ELE	Elected	DEM	Florida Democratic Party	Arrington	Kristen		N						OSC		Arrington	Kristen	Aston	
+84757		20241105-GEN	STR	State Representative	107		DEF	Defeated	DEM	Florida Democratic Party	Arscott	Loreal		N						DAD		Trueba	Carlos	M.	
+84083		20241105-GEN	CTJ	Circuit Judge	011	054	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Arzola	Antonio "Tony"		Y								Riesco	Jose	A	
+88554		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Asher	Carol		N						LEO					
+85067		20241105-GEN	CTJ	Circuit Judge	009	015	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Ashton	Jeffrey		Y								Ashton	Jeffrey	L.	
+85348		20241105-GEN	USR	United States Representative	026		DEF	Defeated	DEM	Florida Democratic Party	Atkins	Joey		N						DAD					
+83507		20241105-GEN	STS	State Senator	039		ELE	Elected	REP	Republican Party of Florida	Avila	Bryan		N						DAD		Riesco	Jose	A.	
+84223		20241105-GEN	PRE	President of the United States			DEF	Defeated	WRI	Write-In	Ayyadurai	Shiva		N											
+86693		20241105-GEN	EWC	Englewood Water District		004	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Babington	Tony		N						BAY		Babington	Kristy		
+84341		20241105-GEN	USR	United States Representative	008		DEF	Defeated	REP	Republican Party of Florida	Babits	Joe		N						IND					
+85172		20241105-GEN	USR	United States Representative	027		DEF	Defeated	DEM	Florida Democratic Party	Baez-Geller	Lucia		N						DAD					
+87370		20241105-GEN	STR	State Representative	114		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Bailey	Nathaniel		N						POL		Bailey	Nathaniel		
+84141		20241105-GEN	CTJ	Circuit Judge	017	031	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bailey	Tim		N						BRO		Bailey	Maria		
+88611		20241105-GEN	USR	United States Representative	002		DEF	Defeated	DEM	Florida Democratic Party	Bailey	Yen		N						LEO					
+84874		20241105-GEN	STA	State Attorney	009		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Bain	Andrew		N						ORA		Millner	Debbie		
+83684		20241105-GEN	STR	State Representative	017		ELE	Elected	REP	Republican Party of Florida	Baker	Jessica		Y								Jones	William	S.	
+84482		20241105-GEN	STR	State Representative	089		DEF	Defeated	DEM	Florida Democratic Party	Baker Sutton	Destinie		N						PAL		LeeBove	Kim		
+84296		20241105-GEN	STA	State Attorney	019		ELE	Elected	REP	Republican Party of Florida	Bakkedahl	Tom		Y								Timmann	Carolyn		
+84207		20241105-GEN	CTJ	Circuit Judge	011	061	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bandin	Christine		Y								Riesco	Jose	A	
+83677		20241105-GEN	STR	State Representative	039		ELE	Elected	REP	Republican Party of Florida	Bankson	Doug		N						ORA		Jones	William	S.	
+84968		20241105-GEN	CTJ	Circuit Judge	005	004	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Barbee Jr	Don		N						HER		Barbee Jr	Donald	C.	
+84001		20241105-GEN	STR	State Representative	088		DNQ	Did Not Qualify	REP	Republican Party of Florida	Barber	Ramon	Arte	N						PAL		Price	Christopher		
+85365		20241105-GEN	USR	United States Representative	015		DEF	Defeated	REP	Republican Party of Florida	Barbosa	Jennifer		Y											
+84218		20241105-GEN	STR	State Representative	107		DEF	Defeated	DEM	Florida Democratic Party	Barley-Mayo	Monique		N						DAD		Barley-Mayo	Monique		
+83671		20241105-GEN	STR	State Representative	029		ELE	Elected	REP	Republican Party of Florida	Barnaby	Webster		N						VOL		Jones	William	S.	
+80317		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Barnett	Latoya		N						DAD					
+83680		20241105-GEN	STR	State Representative	103		ELE	Elected	DEM	Florida Democratic Party	Bartleman	Robin		N						BRO		Bartleman	Robin		
+83719		20241105-GEN	STA	State Attorney	006		ELE	Elected	REP	Republican Party of Florida	Bartlett	Bruce		N						PIN		Ross	Adam		
+85210		20241105-GEN	USR	United States Representative	023		DEF	Defeated	REP	Republican Party of Florida	Barve	Gary		N						BRO					
+83612		20241105-GEN	STR	State Representative	106		ELE	Elected	REP	Republican Party of Florida	Basabe	Fabian		N						DAD		Fenner	Noreen	A.	
+84060		20241105-GEN	STA	State Attorney	014		ELE	Elected	REP	Republican Party of Florida	Basford	Larry		N						BAY		Wright	Tina		
+84700		20241105-GEN	CTJ	Circuit Judge	005	016	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bass	Jennifer	Lester	Y								Bass	Jennifer	Lester	
+84694		20241105-GEN	STS	State Senator	031		DNQ	Did Not Qualify	REP	Republican Party of Florida	Bauer	Joseph	Alan	N						MRT		Sysel	Annette		
+85016		20241105-GEN	CTJ	Circuit Judge	019	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bauer Jr	Sherwood "Chip"		Y								Bauer	Kristen	W.	
+83626		20241105-GEN	USR	United States Representative	004		ELE	Elected	REP	Republican Party of Florida	Bean	Aaron		N						NAS					
+85113		20241105-GEN	STR	State Representative	007		DEF	Defeated	DEM	Florida Democratic Party	Beasley	Kenny		N						SUW		Beasley	Kenny		
+85876		20241105-GEN	STR	State Representative	058		DEF	Defeated	DEM	Florida Democratic Party	Beckman	Bryan		N						PIN		Beckman	Bryan		
+83786		20241105-GEN	STR	State Representative	049		XTL	Transferred to Local	REP	Republican Party of Florida	Bell	Melony	M.	N						POL		Boswell	Karen	G.	
+83765		20241105-GEN	STR	State Representative	070		DNQ	Did Not Qualify	REP	Republican Party of Florida	Beltran	Mike		N						ALA		Jones	William	S.	
+83829		20241105-GEN	STR	State Representative	081		ELE	Elected	REP	Republican Party of Florida	Benarroch	Yvette		N						ALA		Jones	William	S.	
+84753		20241105-GEN	STR	State Representative	115		DEF	Defeated	REP	Republican Party of Florida	Benhabib	Moises	I.	N						DAD		Puente	Justin		
+83586		20241105-GEN	STR	State Representative	107		XTL	Transferred to Local	DEM	Florida Democratic Party	Benjamin	Christopher		Y								Havey	Roderick		
+75336		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Bennett	Shantele	Renee	N						MRN					
+83769		20241105-GEN	STR	State Representative	058		ELE	Elected	REP	Republican Party of Florida	Berfield	Kimberly "Kim"		N						PIN		Watkins	Nancy	H.	
+84569		20241105-GEN	CTJ	Circuit Judge	001	023	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bergosh	Gary	L.	N						ESC		Bergosh	Gary	Lee	
+85887		20241105-GEN	STR	State Representative	114		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Best	Stephanie	Elizabeth	N						DAD		Best	Stephanie	Elizabeth	
+84466		20241105-GEN	CTJ	Circuit Judge	004	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Beverly	Thomas	More	Y								Beverly	Thomas	More	
+84319		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	DEM	Florida Democratic Party	Biden Jr	Joseph	R.	N						LEO					
+83657		20241105-GEN	USR	United States Representative	012		ELE	Elected	REP	Republican Party of Florida	Bilirakis	Gus	Michael	N						PIN					
+84323		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	REP	Republican Party of Florida	Binkley	Ryan	L.	N											
+84959		20241105-GEN	DCA	District Court of Appeal	002		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Black	Anthony	K.	N						HIL		Black	Anthony	K.	
+83667		20241105-GEN	STR	State Representative	015		ELE	Elected	REP	Republican Party of Florida	Black	Dean		N						DUV		Jones	William	S.	
+84686		20241105-GEN	CTJ	Circuit Judge	007	021	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Blackburn	Elizabeth	A.	N						VOL		Blackburn	Elizabeth	A.	
+83863		20241105-GEN	STS	State Senator	013		DEF	Defeated	REP	Republican Party of Florida	Blancett	"C J"		N						LAK		Blancett	Cheryl	"CJ"	
+84581		20241105-GEN	STR	State Representative	115		ELE	Elected	REP	Republican Party of Florida	Blanco	Omar		N						DAD		Trueba	Carlos	M.	
+84929		20241105-GEN	CTJ	Circuit Judge	004	019	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Blazs	Kevin		Y								St. Denis	Donald	W.	
+84774		20241105-GEN	CTJ	Circuit Judge	009	020	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Blechman	Mark	Steven	N						ORA		Blechman	Mark	Steven	
+83882		20241105-GEN	CTJ	Circuit Judge	011	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bloch	Jason	Edward	Y								Bloch	Jason	Edward	
+84269		20241105-GEN	STR	State Representative	076		DEF	Defeated	DEM	Florida Democratic Party	Blue	Jim		N						CHA		Blue	Kay	A.	
+85026		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Boatwright	Joe		N						PUT		Williams	T.	Ryan	
+84271		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Boddie-York	President	R19	N											
+86879		20241105-GEN	LOX	Loxahatchee River Environmental Control District		001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Boggie	Gordon	M.	N						PAL		To Be Designated			
+84125		20241105-GEN	STR	State Representative	067		DEF	Defeated	REP	Republican Party of Florida	Bonano	Lisette		N						HIL		Bell	Jennifer		
+84611		20241105-GEN	USS	United States Senator			DEF	Defeated	LPF	Libertarian Party of Florida	Bonoan	Feena		N						LEO					
+84601		20241105-GEN	STR	State Representative	035		ELE	Elected	REP	Republican Party of Florida	Booth	Erika		N						OSC		Millner	Debbie		
+84413		20241105-GEN	CTJ	Circuit Judge	004	029	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Borello	Mark	Jeffrey	Y								Kalb Jr.	Charles	R.	
+88634		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Boring	Paij		N											
+86685		20241105-GEN	STR	State Representative	114		DEF	Defeated	DEM	Florida Democratic Party	Bornstein	Matthew	John	N						DAD		Bornstein	Matthew		
+83547		20241105-GEN	STR	State Representative	111		ELE	Elected	REP	Republican Party of Florida	Borrero	David		N						DAD		Riesco	Jose	A.	
+83450		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	DEM	Florida Democratic Party	Boswell	Matt		N						BRO					
+83675		20241105-GEN	STR	State Representative	080		ELE	Elected	REP	Republican Party of Florida	Botana	Adam		N						LEE		Fenner	Noreen	A.	
+85452		20241105-GEN	USR	United States Representative	013		DEF	Defeated	DEM	Florida Democratic Party	Bousbar	Sabrina		N						PIN					
+83965		20241105-GEN	STR	State Representative	019		DEF	Defeated	REP	Republican Party of Florida	Boyer	Darryl		N						FLA		Jones	William	S.	
+84765		20241105-GEN	CTJ	Circuit Judge	005	020	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Boylston	Ben		N						LAK		Millner	Debbie		
+83754		20241105-GEN	STR	State Representative	034		ELE	Elected	REP	Republican Party of Florida	Brackett	Robert		N						IND		Fenner	Noreen	A.	
+84405		20241105-GEN	STS	State Senator	015		DEF	Defeated	DEM	Florida Democratic Party	Bracy	Randolph		N						ORA		Bracy	Randolph		
+83662		20241105-GEN	STR	State Representative	040		ELE	Elected	DEM	Florida Democratic Party	Bracy Davis	LaVon		N						ORA		Green	Shelby		
+85362		20241105-GEN	USR	United States Representative	014		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Bradley	Christopher		N						HIL					
+85853		20241105-GEN	STR	State Representative	090		DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Bradshaw	Jesse	Arthur David	N						PAL		Bradshaw	Jesse	Arthurdavid	
+85642		20241105-GEN	STR	State Representative	010		DEF	Defeated	DEM	Florida Democratic Party	Brady	Robert  "Bobby"	J.	N						SUW		Brady Jr.	Robert	J. "Bobby"	
+83473		20241105-GEN	PUB	Public Defender	013		DEF	Defeated	DEM	Florida Democratic Party	Brancato	Rocky		N						HIL		Raysin	Daniel	J	
+83563		20241105-GEN	STR	State Representative	010		ELE	Elected	REP	Republican Party of Florida	Brannan	Chuck		Y								Brannan III	Robert	C.  "Chuck"	
+84469		20241105-GEN	STR	State Representative	037		DNQ	Did Not Qualify	REP	Republican Party of Florida	Brantley	Derrick	Allen	N						SEM		Brantley	Derrick		
+87605		20241105-GEN	STR	State Representative	009		DEF	Defeated	REP	Republican Party of Florida	Brass	Spencer		Y								Fenner	Noreen	A.	
+85169		20241105-GEN	USR	United States Representative	018		DEF	Defeated	DEM	Florida Democratic Party	Braunston	Peter	A.	N						POL					
+85672		20241105-GEN	STS	State Senator	023		DEF	Defeated	DEM	Florida Democratic Party	Braver	Ben		N						HIL		Brill	Jonathan		
+87245		20241105-GEN	STR	State Representative	100		DEF	Defeated	DEM	Florida Democratic Party	Brenner	James "Jim"		N						BRO		Beck	Alan		
+84738		20241105-GEN	CTJ	Circuit Judge	012	020	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Brewer	Danielle	Lynn	N						DUV		Brewer	Danielle	L.	
+84552		20241105-GEN	CTJ	Circuit Judge	005	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Brigham	Peter	Matthew	Y								Brigham	Peter	M.	
+84663		20241105-GEN	CTJ	Circuit Judge	001	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Brodersen	Amy	P.	Y								Brodersen	Amy	P.	
+79090		20241105-GEN	STA	State Attorney	012		ELE	Elected	REP	Republican Party of Florida	Brodsky	Ed		Y								Robinson	Eric		
+84198		20241105-GEN	STR	State Representative	099		DEF	Defeated	DEM	Florida Democratic Party	Brown	Joshauwa		N						BRO		Brown	Joshauwa		
+83997		20241105-GEN	CTJ	Circuit Judge	009	043	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Brown	Stephen		Y								Brown	Stephen		
+85721		20241105-GEN	STR	State Representative	011		DEF	Defeated	DEM	Florida Democratic Party	Browne	Charlie		N						CLA		Browne	Vincent		
+85157		20241105-GEN	DCA	District Court of Appeal	006		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Brownlee	Paetra		Y								Brownlee	Michael	M.	
+86817		20241105-GEN	STR	State Representative	061		DEF	Defeated	DEM	Florida Democratic Party	Bruemmer	Nathan		N						PIN		Bruemmer	Nathan		
+85022		20241105-GEN	STR	State Representative	065		DEF	Defeated	DEM	Florida Democratic Party	Brundage	Ashley		N						HIL		Brill	Jonathan		
+83530		20241105-GEN	STR	State Representative	074		ELE	Elected	REP	Republican Party of Florida	Buchanan	James		N						SAR		Robinson	Eric		
+84609		20241105-GEN	USR	United States Representative	016		ELE	Elected	REP	Republican Party of Florida	Buchanan	Vern		N						SAR					
+88560		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Buchser	Susan	Maude	N						LEO					
+84264		20241105-GEN	STR	State Representative	098		XTL	Transferred to Local	DEM	Florida Democratic Party	Budhoo	Fitzgerald		N						BRO		Budhoo	Fitzgerald		
+84696		20241105-GEN	CTJ	Circuit Judge	008	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bullard	Susanne	Wilson	Y								Bullard	Susanne	Wilson	
+84475		20241105-GEN	CTJ	Circuit Judge	006	024	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Bulone	Joseph	A.	N						PIN		Jodoin	Jamie	C.	
+84652		20241105-GEN	USR	United States Representative	021		DNQ	Did Not Qualify	REP	Republican Party of Florida	Buongiorno	Jeff		N						DAD					
+84714		20241105-GEN	CTJ	Circuit Judge	006	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Burgess	Bill		Y								Fenner	Noreen	A.	
+83609		20241105-GEN	STS	State Senator	023		ELE	Elected	REP	Republican Party of Florida	Burgess	Danny		N						PAS		Millner	Michael		
+84369		20241105-GEN	PRE	President of the United States			WIT	Withdrew	REP	Republican Party of Florida	Burgum	Doug		N											
+84648		20241105-GEN	STR	State Representative	117		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Burke	Lester	Wayne	N						DAD		Burke	Lester	W	
+83747		20241105-GEN	STR	State Representative	114		ELE	Elected	REP	Republican Party of Florida	Busatta Cabrera	Demi		Y								Fiore	Anthony		
+84751		20241105-GEN	STR	State Representative	109		DEF	Defeated	DEM	Florida Democratic Party	Bush III	James		N						DAD		Wimberly	LaRhonda		
+83585		20241105-GEN	STR	State Representative	107		WIT	Withdrew	REP	Republican Party of Florida	Byrdsong	DeMarco		N						PAL		Byrdsong	DeMarco		
+83881		20241105-GEN	STR	State Representative	093		WIT	Withdrew	REP	Republican Party of Florida	Cabrera	Brandon	R.	N						PAL		Williams	Sean		
+83930		20241105-GEN	USR	United States Representative	003		ELE	Elected	REP	Republican Party of Florida	Cammack	Kat		N						ALA					
+83726		20241105-GEN	STR	State Representative	099		ELE	Elected	DEM	Florida Democratic Party	Campbell	Daryl	Nevroy	N						BRO		Wimberly	Christina		
+83864		20241105-GEN	STA	State Attorney	002		ELE	Elected	DEM	Florida Democratic Party	Campbell	Jack		Y								Gay	J. Andrew		
+86700		20241105-GEN	SEB	Sebastian Inlet Tax District		002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Campbell	John	Nash	N						IND		To Be Designated			
+84579		20241105-GEN	CTJ	Circuit Judge	006	031	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Campbell	Kimberly "Kim"		N						PIN		Jodoin	Jamie	C.	
+84702		20241105-GEN	USS	United States Senator			DEF	Defeated	DEM	Florida Democratic Party	Campbell	Stanley		N						BRO					
+83519		20241105-GEN	STR	State Representative	050		ELE	Elected	REP	Republican Party of Florida	Canady	Jennifer		N						POL		Fenner	Noreen	A	
+84301		20241105-GEN	CTJ	Circuit Judge	017	050	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Carbuccia	Elaine	Alexandra	Y								Payne	Todd	Stewart	
+85675		20241105-GEN	STR	State Representative	068		DEF	Defeated	DEM	Florida Democratic Party	Carpus	Lisa		N						HIL		Carpus	Lisa		
+84754		20241105-GEN	STS	State Senator	021		DEF	Defeated	DEM	Florida Democratic Party	Carroll	Doris	H.	N						PAS		Carroll	Doris	H.	
+84534		20241105-GEN	CTJ	Circuit Judge	012	009	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Carroll	Hunter	W.	Y								Carroll	Hunter	W.	
+83948		20241105-GEN	STR	State Representative	048		DEF	Defeated	REP	Republican Party of Florida	Carter	Jerry		N						POL		Jones	William	S	
+83841		20241105-GEN	STR	State Representative	094		DNQ	Did Not Qualify	REP	Republican Party of Florida	Carter	Jon		N						PAL					
+84380		20241105-GEN	USR	United States Representative	009		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Carter	Marcus		N						OSC					
+84327		20241105-GEN	STS	State Senator	027		DEF	Defeated	DEM	Florida Democratic Party	Carter	Phillip	R.	N						LEE		Carter	Phillip	Ray	
+83620		20241105-GEN	STR	State Representative	087		ELE	Elected	REP	Republican Party of Florida	Caruso	Mike		N						MRT		Millner	Debbie		
+84675		20241105-GEN	CTJ	Circuit Judge	007	016	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Case	Leah	R.	Y								Case	Leah	R.	
+83781		20241105-GEN	STR	State Representative	090		ELE	Elected	DEM	Florida Democratic Party	Casello	Joe		N						PAL		McMahon	Jonathan		
+84538		20241105-GEN	CTJ	Circuit Judge	017	043	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Casey	Dan		Y								Pena	M.	Cristina	
+83673		20241105-GEN	STR	State Representative	101		ELE	Elected	DEM	Florida Democratic Party	Cassel	Hillary		N						BRO		Cassel	Hillary	Brisson	
+85340		20241105-GEN	USR	United States Representative	009		DEF	Defeated	REP	Republican Party of Florida	Castillo	Jose		N						POL					
+84212		20241105-GEN	USR	United States Representative	014		ELE	Elected	DEM	Florida Democratic Party	Castor	Kathy		Y											
+84900		20241105-GEN	STR	State Representative	014		DEF	Defeated	DEM	Florida Democratic Party	Caulker	Lloyd		N						DUV		Caulker	Lloyd		
+84065		20241105-GEN	STR	State Representative	046		DEF	Defeated	DEM	Florida Democratic Party	Centeno	Jacqueline		N						OSC		Davila Astacio	Jenitza		
+85596		20241105-GEN	STR	State Representative	076		DEF	Defeated	REP	Republican Party of Florida	Ceracche	Steven		N						LEE		Roberts	Anthony		
+84653		20241105-GEN	USR	United States Representative	023		DEF	Defeated	REP	Republican Party of Florida	Cerezo Swaffar	Darlene		N						BRO					
+85241		20241105-GEN	USR	United States Representative	009		DEF	Defeated	REP	Republican Party of Florida	Chalifoux	Thomas		N						ORA					
+83978		20241105-GEN	STR	State Representative	024		ELE	Elected	REP	Republican Party of Florida	Chamberlin	Ryan	D.	N						ESC		Doster	Russell		
+83653		20241105-GEN	STR	State Representative	117		ELE	Elected	DEM	Florida Democratic Party	Chambliss	Kevin		N						DAD		Chambliss	Kevin		
+83629		20241105-GEN	STR	State Representative	061		ELE	Elected	REP	Republican Party of Florida	Chaney	Linda		N						MRT		Millner	Debbie		
+86081		20241105-GEN	STR	State Representative	004		DEF	Defeated	DEM	Florida Democratic Party	Chang	Samuel		N						LEO		Chang	Samuel		
+85388		20241105-GEN	CTJ	Circuit Judge	017	018	DEF	Defeated	WRI	Write-In	Chaves Sanz	Andres		N						DAD		Chaves Sanz	Andrés		
+84036		20241105-GEN	STR	State Representative	118		WIT	Withdrew	REP	Republican Party of Florida	Chavez	Christian		N						DAD		Trueba	Carlos	M.	
+84629		20241105-GEN	CTJ	Circuit Judge	015	018	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Cheesman	Maxine		N						PAL		Cheesman	Joan		
+87271		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Cherf	Chad		N						MRT					
+84533		20241105-GEN	USR	United States Representative	020		ELE	Elected	DEM	Florida Democratic Party	Cherfilus-McCormick	Sheila		N						BRO					
+85447		20241105-GEN	USR	United States Representative	020		DNQ	Did Not Qualify	REP	Republican Party of Florida	Chess	Steve "Doc"		N						BRO					
+84370		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	REP	Republican Party of Florida	Christie	Chris		N											
+85788		20241105-GEN	STR	State Representative	054		DEF	Defeated	DEM	Florida Democratic Party	Cieslak	Karl		N						PIN		Cieslak	Karl		
+84706		20241105-GEN	CTJ	Circuit Judge	001	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Clark	Lacey	Powell	Y								Clark	Lacey	Powell	
+83527		20241105-GEN	PRE	President of the United States			WIT	Withdrew	WRI	Write-In	Clarke	William	C.	N											
+84733		20241105-GEN	CTJ	Circuit Judge	004	034	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Cleaveland	Nancy		N						DUV		Nichols	Eugene		
+86683		20241105-GEN	STR	State Representative	066		DEF	Defeated	DEM	Florida Democratic Party	Clemente	Nick		N						PIN		Brill	Jonathan		
+83755		20241105-GEN	STR	State Representative	023		DNQ	Did Not Qualify	REP	Republican Party of Florida	Cloud	Tod	Gordon	N						CIT		Cloud	Tod	Gordon	
+83855		20241105-GEN	USR	United States Representative	009		WIT	Withdrew	REP	Republican Party of Florida	Coba	Angel	Luis	N						OSC					
+84398		20241105-GEN	STR	State Representative	026		ELE	Elected	REP	Republican Party of Florida	Cobb	Nan		N						LAK		White	Wendy		
+83783		20241105-GEN	PUB	Public Defender	004		ELE	Elected	REP	Republican Party of Florida	Cofer	Charlie		Y								Kelly	Brian	T	
+85668		20241105-GEN	STR	State Representative	092		WIT	Withdrew	REP	Republican Party of Florida	Cohen	David	Julian	N						PAL		Goidel	Spencer		
+84526		20241105-GEN	CTJ	Circuit Judge	017	044	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Coleman	Thomas		N						BRO		Brown	Yolanda		
+84677		20241105-GEN	STR	State Representative	115		DEF	Defeated	REP	Republican Party of Florida	Collazo	Alian	Alejandro	N						DAD		Fiore	Anthony		
+84169		20241105-GEN	CTJ	Circuit Judge	014	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Collier	Devin	D.	Y								Collier	Devin	D.	
+88627		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Collinge	Alan		N											
+84922		20241105-GEN	CTJ	Circuit Judge	020	028	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Colombo	Michael		N						LEO		Fenner	Noreen	A.	
+84962		20241105-GEN	USS	United States Senator			DEF	Defeated	REP	Republican Party of Florida	Columbus	John	S.	N						ORA					
+84555		20241105-GEN	CTJ	Circuit Judge	010	027	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Combee	Catherine	L.	Y								Combee	Ann		
+85023		20241105-GEN	STR	State Representative	072		ELE	Elected	REP	Republican Party of Florida	Conerly	William "Bill"		N						MAN		White	Wendy		
+85156		20241105-GEN	DCA	District Court of Appeal	004		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Conner	Burton	C.	Y								Shilling	Richard	E.	
+85851		20241105-GEN	STR	State Representative	020		DEF	Defeated	DEM	Florida Democratic Party	Connolly	Tony		N						PUT		Connolly	Anthony	B.	
+79913		20241105-GEN	STR	State Representative	070		WIT	Withdrew	REP	Republican Party of Florida	Cooley	Dennis		N						MAN		White	Wendy		
+84631		20241105-GEN	CTJ	Circuit Judge	004	033	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Cooper	W.	Collins	Y								Rust	Adrian		
+84367		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Cornejo	Gabriel	Antonio	N											
+83946		20241105-GEN	CTJ	Circuit Judge	011	029	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Correa	Heloiza		N						DAD		Jones	Karen		
+84037		20241105-GEN	STA	State Attorney	015		ELE	Elected	DEM	Florida Democratic Party	Cox	Alexcia		Y								LeeBove	Kim		
+84734		20241105-GEN	CTJ	Circuit Judge	004	034	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Cox	Ashley	Wells	Y								Galnor	Darcy		
+87396		20241105-GEN	CHI	Chipola River Soil & Water Conservation District		005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Cox	Jimmy		N						CAL		To Be Designated			
+86949		20241105-GEN	EWC	Englewood Water District		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Crampton	Sydney	B.	N						CHA		To Be Designated			
+84619		20241105-GEN	CTJ	Circuit Judge	018	020	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Crawford	Charlie		N						BRE		Crawford	Charles	Grooms	
+83688		20241105-GEN	STR	State Representative	060		ELE	Elected	DEM	Florida Democratic Party	Cross	Lindsay		N						PIN		Kenny	David		
+83993		20241105-GEN	STR	State Representative	046		DEF	Defeated	REP	Republican Party of Florida	Cruz	Michael		N						OSC		Morales	Dayra	M	
+84106		20241105-GEN	STR	State Representative	064		DEF	Defeated	REP	Republican Party of Florida	Cruz Lanz	Maura		N						HIL		Lanz	Maura	Cuz	
+84498		20241105-GEN	CTJ	Circuit Judge	012	021	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Curley	Rochelle	Taylor	Y								Hulsart	Joanne		
+84381		20241105-GEN	STR	State Representative	055		WIT	Withdrew	DEM	Florida Democratic Party	Curry	Gary	C.	N						PAS		Curry	Gary	C	
+84149		20241105-GEN	STA	State Attorney	018		WIT	Withdrew	REP	Republican Party of Florida	Cusmano	Christopher	Jason	N						BRE		Cusmano	Christopher	Jason	
+84468		20241105-GEN	USR	United States Representative	013		DEF	Defeated	WRI	Write-In	D'Arrigo	Tony		N						PIN					
+85061		20241105-GEN	USR	United States Representative	013		DEF	Defeated	DEM	Florida Democratic Party	Dahan	Liz		N						PIN					
+83768		20241105-GEN	STR	State Representative	096		ELE	Elected	DEM	Florida Democratic Party	Daley	Dan		N						BRO		Toothaker	Stephanie		
+85058		20241105-GEN	CTJ	Circuit Judge	005	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Daly	Erin		N						HER		Jodoin	Jamie	C.	
+84175		20241105-GEN	STR	State Representative	014		ELE	Elected	DEM	Florida Democratic Party	Daniels	Kimberly		Y								Haeberle	William	G	
+84540		20241105-GEN	USR	United States Representative	010		DEF	Defeated	DEM	Florida Democratic Party	Darius	Wade		N						ORA					
+85326		20241105-GEN	USR	United States Representative	027		DEF	Defeated	DEM	Florida Democratic Party	Davey	Mike		N						DAD					
+83839		20241105-GEN	STR	State Representative	048		DEF	Defeated	REP	Republican Party of Florida	Davis	Chad		N						POL		McMillan	Matthew		
+84649		20241105-GEN	CTJ	Circuit Judge	005	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Davis	Heidi		N						LAK		Jodoin	Jamie	C.	
+83996		20241105-GEN	STR	State Representative	030		WIT	Withdrew	DEM	Florida Democratic Party	Davis	Justin	Albert	N						BRE		Davis	Justin	Albert	
+83821		20241105-GEN	STS	State Senator	005		ELE	Elected	DEM	Florida Democratic Party	Davis	Tracie		N						DUV		Davis	Tracie		
+88623		20241105-GEN	PRE	President of the United States			DEF	Defeated	PSL	Party for Socialism and Liberation - Florida	De la Cruz	Claudia		N						LEO					
+84185		20241105-GEN	CTJ	Circuit Judge	011	042	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	de la O	Miguel	M.	N						DAD		Marko	David	E.	
+83891		20241105-GEN	STR	State Representative	046		DEF	Defeated	REP	Republican Party of Florida	De La torre	Christian		N						OSC		De La Torre	Christian	R.	
+84634		20241105-GEN	CTJ	Circuit Judge	004	017	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Dearing	Katie	Lee	Y								Costantino	R.	Scott	
+84427		20241105-GEN	CTJ	Circuit Judge	009	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Deen	Michael		Y								Fenner	Noreen	A.	
+84547		20241105-GEN	CTJ	Circuit Judge	004	022	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Dees	Robert	M.	Y								Kelly	Brian	T.	
+84539		20241105-GEN	CTJ	Circuit Judge	012	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Dees	Teresa	Kaklis	N						MAN		Dees	Teresa	Kaklis	
+83870		20241105-GEN	CTJ	Circuit Judge	011	068	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	del Pino	Victoria		Y								Riesco	Jose	A.	
+83848		20241105-GEN	CTJ	Circuit Judge	011	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	del Rio	Vivianne		Y								Suskauer	Michelle		
+85175		20241105-GEN	USR	United States Representative	006		DEF	Defeated	WRI	Write-In	Dembinsky	Richard	Paul	N						VOL					
+84561		20241105-GEN	CTJ	Circuit Judge	006	014	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Demps	Cornelius	Christopher	Y								Brill	Jonathan		
+83490		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Dename Jr.	Michael		N											
+84661		20241105-GEN	CTJ	Circuit Judge	017	049	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	DePrimo	Natasha		N						BRO		DePrimo	Peter		
+84741		20241105-GEN	CTJ	Circuit Judge	009	027	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Derenthal	Holly		Y								Ortiz	Jessica		
+79986		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	REP	Republican Party of Florida	Desai	Milan	G.	N						LEO					
+84371		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	REP	Republican Party of Florida	DeSantis	Ron		N											
+84545		20241105-GEN	PUB	Public Defender	010		DEF	Defeated	REP	Republican Party of Florida	Desrochers	Christopher	A.	N						POL		O'Keefe	Thomas		
+85831		20241105-GEN	STR	State Representative	071		DEF	Defeated	DEM	Florida Democratic Party	DeVilliers	Adriaan	J.	N						MAN		DeVilliers	Adriaan	Jacobus	
+84567		20241105-GEN	USR	United States Representative	026		ELE	Elected	REP	Republican Party of Florida	Diaz-Balart	Mario		N						DAD					
+84238		20241105-GEN	CTJ	Circuit Judge	011	053	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Dimitris	Jason	Emilios	Y								Riesco	Jose	A	
+85451		20241105-GEN	USR	United States Representative	001		DEF	Defeated	REP	Republican Party of Florida	Dimmock	Aaron		N						ESC					
+84338		20241105-GEN	STR	State Representative	020		DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Dodge	Andrew	Edward	N						CLA		Dodge	Mary		
+84134		20241105-GEN	USR	United States Representative	019		ELE	Elected	REP	Republican Party of Florida	Donalds	Byron		N						CLL					
+84573		20241105-GEN	STS	State Senator	009		DEF	Defeated	DEM	Florida Democratic Party	Dore	Sylvain		N						ALA		Nurse	Christopher		
+86258		20241105-GEN	STR	State Representative	059		DEF	Defeated	DEM	Florida Democratic Party	Douglas	Dawn		N						PIN		Douglas	Dawn		
+84126		20241105-GEN	STR	State Representative	037		DEF	Defeated	DEM	Florida Democratic Party	Douglas	Nate		N						SEM		Douglas	Nate		
+84331		20241105-GEN	CTJ	Circuit Judge	003	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Douglas	Wes		Y								Douglas	Wesley	Raymond	
+83649		20241105-GEN	STR	State Representative	067		ELE	Elected	DEM	Florida Democratic Party	Driskell	Fentrice		N						HIL		Brill	Jonathan		
+84038		20241105-GEN	STR	State Representative	063		DEF	Defeated	REP	Republican Party of Florida	Driver	Tim		N						HIL		Driver	Sharmesa		
+84465		20241105-GEN	CTJ	Circuit Judge	006	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Dubbeld	Jenn		Y								Fenner	Noreen	A.	
+83483		20241105-GEN	STR	State Representative	012		ELE	Elected	REP	Republican Party of Florida	Duggan	Wyman		N						DUV		Fenner	Noreen	A	
+83623		20241105-GEN	STS	State Senator	013		DEF	Defeated	DEM	Florida Democratic Party	Dukes	Stephanie	L.	N						LAK		Dukes	Stephanie	L	
+84878		20241105-GEN	STR	State Representative	075		DEF	Defeated	DEM	Florida Democratic Party	Dunbar	Tony		N						SAR		Kluender	Keith		
+83694		20241105-GEN	STR	State Representative	097		ELE	Elected	DEM	Florida Democratic Party	Dunkley	Lisa		N						BRO		Gayle	Barbara		
+85361		20241105-GEN	USR	United States Representative	012		DEF	Defeated	REP	Republican Party of Florida	Dunlap	Hank		N						PAS					
+84048		20241105-GEN	USR	United States Representative	002		ELE	Elected	REP	Republican Party of Florida	Dunn	Neal		N						BAY					
+84897		20241105-GEN	CTJ	Circuit Judge	007	011	REM	Removed	NOP	No Party Affiliation (nonpartisan offices)	DuPont	Scott	C.	Y								Barnett	Lance	Christian	
+84604		20241105-GEN	CTJ	Circuit Judge	010	014	WIT	Withdrew	NOP	No Party Affiliation (nonpartisan offices)	Durden	Wayne	M.	N						POL		Durden	Wayne	M.	
+84155		20241105-GEN	STA	State Attorney	003		ELE	Elected	REP	Republican Party of Florida	Durrett	John	F	N						CLM		Durrett	John	Foster	
+84752		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Dwyer	Angela		N											
+83785		20241105-GEN	STR	State Representative	022		DEF	Defeated	REP	Republican Party of Florida	Eagle-Glenn	Raemi		N						ALA		White	Wendy		
+85054		20241105-GEN	PUB	Public Defender	009		DEF	Defeated	DEM	Florida Democratic Party	Easter	Lenora		N						ORA		Perkins	Keith		
+83865		20241105-GEN	USR	United States Representative	025		DEF	Defeated	REP	Republican Party of Florida	Eddy	Chris		N						BRO					
+83706		20241105-GEN	STR	State Representative	088		ELE	Elected	DEM	Florida Democratic Party	Edmonds	Jervonte	"Tae"	N						PAL		Edmonds	Jervonte	"Tae"	
+83853		20241105-GEN	PUB	Public Defender	012		ELE	Elected	REP	Republican Party of Florida	Eger	Larry		Y								Robinson	Eric		
+84695		20241105-GEN	USR	United States Representative	028		DEF	Defeated	DEM	Florida Democratic Party	Ehr	Phil		N						MON					
+88561		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Eirls	Joseph		N						LEO					
+84231		20241105-GEN	PUB	Public Defender	015		ELE	Elected	DEM	Florida Democratic Party	Eisinger	Daniel		N						PAL		Eisinger	Daniel		
+85159		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Eisnaugle	Eric		Y								Eisnaugle	Eric		
+84743		20241105-GEN	CTJ	Circuit Judge	006	004	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ellis	Dave		Y								Jodoin	Jamie	C.	
+84978		20241105-GEN	DCA	District Court of Appeal	003		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Emas	Kevin	M.	Y								Emas	Kevin	M.	
+83929		20241105-GEN	CTJ	Circuit Judge	011	056	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Enriquez	Javier	A.	Y								Puente	Justin		
+83642		20241105-GEN	STR	State Representative	042		ELE	Elected	DEM	Florida Democratic Party	Eskamani	Anna	V.	N						ORA		Eskamani	Anna	V	
+83644		20241105-GEN	STR	State Representative	077		ELE	Elected	REP	Republican Party of Florida	Esposito	Tiffany		N						LEE		Fenner	Noreen		
+84454		20241105-GEN	CTJ	Circuit Judge	019	003	WIT	Withdrew	NOP	No Party Affiliation (nonpartisan offices)	Etienne Jr	Michael	A.	N						STL		Etienne Jr	Michael	A.	
+87422		20241105-GEN	CHI	Chipola River Soil & Water Conservation District		004	DNQ	Did Not Qualify	NOP	No Party Affiliation (nonpartisan offices)	Eubanks	Johnny	B.	N						LIB		To Be Designated			
+84666		20241105-GEN	USR	United States Representative	026		DEF	Defeated	REP	Republican Party of Florida	Evans	Richard		N						CLL					
+85423		20241105-GEN	USS	United States Senator			DEF	Defeated	NPA	No Party Affiliation (Partisan)	Everidge	Ben		N						ORA					
+83355		20241105-GEN	STR	State Representative	110		ELE	Elected	REP	Republican Party of Florida	Fabricio	Tom		N						DAD		Doster	Russell		
+84642		20241105-GEN	CTJ	Circuit Judge	017	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fahnestock	Fabienne	Elizabeth	Y								Buechel	Tod	L.	
+84230		20241105-GEN	CTJ	Circuit Judge	011	002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fajardo Orshan	Ariana		Y								Riesco	Jose	A.	
+84729		20241105-GEN	CTJ	Circuit Judge	001	004	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fallon Dickey	Darlene		Y								Dickey	Darlene	Fallon	
+84647		20241105-GEN	CTJ	Circuit Judge	018	017	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Fant	Andrea		N						BRE		Savoia	Anthony	Michael	
+84528		20241105-GEN	CTJ	Circuit Judge	013	042	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Farfante	Darren	D.	N						HIL		Farfante	Evelyn	C.	
+84924		20241105-GEN	STA	State Attorney	015		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Farkas	Adam		N						PAL		Olsen	Brendan		
+86569		20241105-GEN	STR	State Representative	026		DEF	Defeated	REP	Republican Party of Florida	Farner	Keith		N						LAK		Farner	Adam		
+84711		20241105-GEN	STR	State Representative	083		WIT	Withdrew	DEM	Florida Democratic Party	Fawley Jr	David	Anthony	N						CLL		Fawley Jr	David	Anthony	
+84582		20241105-GEN	CTJ	Circuit Judge	006	010	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Federico	Philip	J.	N						PIN		Jodoin	Jamie	C.	
+84343		20241105-GEN	CTJ	Circuit Judge	017	034	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fein	Martin	Samuel	Y								Wright	Summer		
+84537		20241105-GEN	STA	State Attorney	009		DEF	Defeated	REP	Republican Party of Florida	Feiter	Thomas		N						ORA		Feiter	Erica		
+85448		20241105-GEN	USR	United States Representative	021		DEF	Defeated	WRI	Write-In	Felton	Elizabeth		N						PAL					
+84931		20241105-GEN	DCA	District Court of Appeal	003		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Fernandez	Ivan	F.	N						DAD		Fernandez	Ivan	F.	
+84253		20241105-GEN	CTJ	Circuit Judge	011	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fernandez	Jose "Joe"		Y								Fernandez	Rosa		
+84397		20241105-GEN	CTJ	Circuit Judge	013	043	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fernandez	Kimberly	Kay	Y								Fernandez	Kimberly	K	
+85102		20241105-GEN	USR	United States Representative	007		DEF	Defeated	DEM	Florida Democratic Party	Fernandez	Tatiana		N						SEM					
+84002		20241105-GEN	STA	State Attorney	011		ELE	Elected	DEM	Florida Democratic Party	Fernandez Rundle	Katherine		Y								Mannelli	Theodore	F.	
+83787		20241105-GEN	STR	State Representative	118		XTL	Transferred to Local	REP	Republican Party of Florida	Fernandez-Barquin	Juan	Alfonso	N						DAD		Puerto	Richard	F.	
+84578		20241105-GEN	STR	State Representative	027		DEF	Defeated	DEM	Florida Democratic Party	Ferrari	Andy		N						VOL		Ferrari	Kellee		
+84157		20241105-GEN	STR	State Representative	102		DNQ	Did Not Qualify	REP	Republican Party of Florida	Ferreira	Steve		N						BRO		Fenner	Noreen	A	
+84739		20241105-GEN	CTJ	Circuit Judge	008	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ferrero	Denise	R.	Y								Ferrero	Denise	Rae	
+83784		20241105-GEN	STR	State Representative	023		WIT	Withdrew	REP	Republican Party of Florida	Fields	Lazaro	Pascual	N						CIT		Fiore	Anthony		
+83749		20241105-GEN	STS	State Senator	019		ELE	Elected	REP	Republican Party of Florida	Fine	Randy		Y								Millner	Debbie		
+84240		20241105-GEN	CTJ	Circuit Judge	006	014	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Fiorentino	Nick		N						PIN		Jodoin	Jamie		
+86149		20241105-GEN	TOL	Tolomato Community Development District		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fitzgerald	William		N						DUV		Fitzgerald	William		
+84340		20241105-GEN	CTJ	Circuit Judge	002	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Flury	Ronald	W.	Y								Heitmeyer	Rich		
+83952		20241105-GEN	STR	State Representative	081		DEF	Defeated	REP	Republican Party of Florida	Folley	Greg		N						CLL		Fenner	Noreen	A	
+83818		20241105-GEN	STR	State Representative	040		DEF	Defeated	REP	Republican Party of Florida	Ford	Belinda		N						ORA		Inmon	Nicole		
+86457		20241105-GEN	STR	State Representative	083		DEF	Defeated	DEM	Florida Democratic Party	Fornear	Danika		N						HEN		Banyai	Cindy		
+84404		20241105-GEN	CTJ	Circuit Judge	020	018	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Foster	Joseph	G.	N						CLL		Foster	Kristi	B.	
+84297		20241105-GEN	STR	State Representative	077		DEF	Defeated	DEM	Florida Democratic Party	Fowler	Cornelius		N						LEE		Fowler	Cornelius		
+88551		20241105-GEN	PRE	President of the United States			DEF	Defeated	WRI	Write-In	Fox	Cherunda		N						LEO					
+83826		20241105-GEN	STR	State Representative	094		DEF	Defeated	REP	Republican Party of Florida	Fox	Gabrielle	M.	N						PAL		Fox	Gabrielle	M.	
+84618		20241105-GEN	USR	United States Representative	013		DEF	Defeated	DEM	Florida Democratic Party	Fox	Whitney		N						PIN					
+84713		20241105-GEN	CTJ	Circuit Judge	007	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	France	Chris		Y								France	Christopher	Anthony	
+85171		20241105-GEN	SCJ	Supreme Court Justice			RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Francis	Renatha		Y								Francis	Renatha		
+84123		20241105-GEN	STR	State Representative	107		DEF	Defeated	DEM	Florida Democratic Party	Francius	Wancito		N						DAD		Michel	Frantz		
+83949		20241105-GEN	CTJ	Circuit Judge	002	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Frank	David		Y								Heitmeyer	Rich		
+84320		20241105-GEN	PUB	Public Defender	015		DEF	Defeated	DEM	Florida Democratic Party	Frankel	Adam		Y								Frankel	Adam		
+83918		20241105-GEN	USR	United States Representative	022		ELE	Elected	DEM	Florida Democratic Party	Frankel	Lois		N						PAL					
+83618		20241105-GEN	STR	State Representative	008		ELE	Elected	DEM	Florida Democratic Party	Franklin	Gallop	P.	N						LEO		Franklin	Margaret		
+84046		20241105-GEN	USR	United States Representative	018		ELE	Elected	REP	Republican Party of Florida	Franklin	Scott		N						POL					
+87625		20241105-GEN	STR	State Representative	078		WIT	Withdrew	REP	Republican Party of Florida	Frantz	Susan	A.	N						LEE		Kato	Natalie		
+84220		20241105-GEN	USR	United States Representative	022		DEF	Defeated	REP	Republican Party of Florida	Franzese	Dan		N						PAL					
+85445		20241105-GEN	USR	United States Representative	026		DEF	Defeated	REP	Republican Party of Florida	Fratto	Johnny		N						CLL					
+84560		20241105-GEN	STA	State Attorney	015		DEF	Defeated	REP	Republican Party of Florida	Freedman	Forrest		N						PAL		Millner	Debbie		
+86014		20241105-GEN	STR	State Representative	055		DEF	Defeated	DEM	Florida Democratic Party	Freiberg	Judy		N						CLL		Freiberg	Judy		
+84615		20241105-GEN	CTJ	Circuit Judge	017	035	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Frink	Keathan	B.	Y								Buechel	Tod		
+83923		20241105-GEN	USR	United States Representative	010		ELE	Elected	DEM	Florida Democratic Party	Frost	Maxwell	Alejandro	N						ORA					
+84958		20241105-GEN	CTJ	Circuit Judge	013	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Fuson	Robin		Y								Fuson	Sally	J.	
+84697		20241105-GEN	CTJ	Circuit Judge	013	045	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gabbard	Jennifer		N						HIL		Gabbard	Jennifer	X.	
+84245		20241105-GEN	STS	State Senator	001		ELE	Elected	REP	Republican Party of Florida	Gaetz	Don		N						OKA		Watkins	Nancy	H.	
+83808		20241105-GEN	USR	United States Representative	001		ELE	Elected	REP	Republican Party of Florida	Gaetz	Matt		N						OKA					
+83908		20241105-GEN	STR	State Representative	050		WIT	Withdrew	DEM	Florida Democratic Party	Gamez	Carlos	David	N						POL		Gamez	Carlos	David	
+84704		20241105-GEN	CTJ	Circuit Judge	017	040	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gamm	Yael "Elle"		Y								Gamm	Paul		
+85167		20241105-GEN	DCA	District Court of Appeal	006		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Gannam	Roger		Y								Gannam	Roger		
+83682		20241105-GEN	STR	State Representative	109		ELE	Elected	DEM	Florida Democratic Party	Gantt	Ashley		Y								Kuhn	Maria		
+83705		20241105-GEN	STR	State Representative	115		XTL	Transferred to Local	REP	Republican Party of Florida	Garcia	Alina		N						DAD		Riesco	Jose	A.	
+84467		20241105-GEN	CTJ	Circuit Judge	014	004	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Garcia	Ana	Maria	Y								Fenner	Noreen	A,	
+84260		20241105-GEN	STA	State Attorney	014		DEF	Defeated	REP	Republican Party of Florida	Garmon	Eric		Y								Payne	Aerial		
+83628		20241105-GEN	STR	State Representative	011		ELE	Elected	REP	Republican Party of Florida	Garrison	Sam		Y								Fenner	Noreen		
+86103		20241105-GEN	MED	Mediterra Community Development District		005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gartland	Victoria	J.	N						LEE		To Be Designated			
+84737		20241105-GEN	CTJ	Circuit Judge	007	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gaustad	Linda	L.	Y								Gaustad	Linda	L.	
+86959		20241105-GEN	EWC	Englewood Water District		001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gaver	Lani		N						CHA		To Be Designated			
+85160		20241105-GEN	STR	State Representative	072		DEF	Defeated	REP	Republican Party of Florida	Gay	Alyssa		N						MAN		Jones	William	S.	
+84562		20241105-GEN	CTJ	Circuit Judge	013	035	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gaylord Moe	Anne-Leigh		Y								Moe	Benjamin		
+84445		20241105-GEN	CTJ	Circuit Judge	020	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gentile	Geoffrey	H.	N						CHA		Gentile	Katherine	M.	
+84437		20241105-GEN	STR	State Representative	027		ELE	Elected	REP	Republican Party of Florida	Gentry	Richard		N						VOL		Fenner	Noreen	A.	
+84018		20241105-GEN	STR	State Representative	093		ELE	Elected	REP	Republican Party of Florida	Gerwig	Anne		N						PAL		Gerwig	Anne	Millington	
+83664		20241105-GEN	STR	State Representative	090		WIT	Withdrew	REP	Republican Party of Florida	Giacalone	Nicolas	Anthony	N						PAL		Giacalone	Cindy		
+83645		20241105-GEN	STR	State Representative	079		ELE	Elected	REP	Republican Party of Florida	Giallombardo	Mike		N						LEE		Fenner	Noreen		
+84184		20241105-GEN	CTJ	Circuit Judge	009	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gibson	Elizabeth		Y								Ortiz	Jessica		
+85989		20241105-GEN	STR	State Representative	112		DEF	Defeated	DEM	Florida Democratic Party	Gil-Abarzua	Jacqueline "Jackie"		N						DAD		Gil-Abarzua	Jacqueline		
+84429		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Gillespie	Neil	J.	N						MRN					
+84280		20241105-GEN	STR	State Representative	079		WIT	Withdrew	LPF	Libertarian Party of Florida	Gillis	Larry		N						LEE		Gillis	Laurence	J.	
+85885		20241105-GEN	STR	State Representative	003		DEF	Defeated	DEM	Florida Democratic Party	Gillum	Keith	Ellis	N						ESC		Gillum	Keith		
+85209		20241105-GEN	USR	United States Representative	028		ELE	Elected	REP	Republican Party of Florida	Gimenez	Carlos	A.	Y											
+84430		20241105-GEN	STS	State Senator	007		WIT	Withdrew	NPA	No Party Affiliation (Partisan)	Gist	Michael	Levone	N						VOL		Gist	Michael		
+83958		20241105-GEN	STA	State Attorney	005		ELE	Elected	REP	Republican Party of Florida	Gladson	William "Bill"	M.	Y								Teitelbaum	Jennifer		
+86186		20241105-GEN	STR	State Representative	008		DEF	Defeated	REP	Republican Party of Florida	Glass	Grace		N						LEO		Glass	Grace	D.	
+84330		20241105-GEN	CTJ	Circuit Judge	011	024	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Glazer	Mindy	S.	Y								Riesco	Jose	A	
+84759		20241105-GEN	CTJ	Circuit Judge	006	041	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gnage	Brian		N						PIN		Jodoin	Jamie	C.	
+85053		20241105-GEN	USR	United States Representative	025		DEF	Defeated	WRI	Write-In	Goldfarb	Eddie		N						BRO					
+87558		20241105-GEN	STR	State Representative	035		DEF	Defeated	REP	Republican Party of Florida	Gomez McAdams	Laura		N						OSC		Moncada	Susan		
+84541		20241105-GEN	CTJ	Circuit Judge	001	001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gontarek	John	Jay	Y								Gontarek	John	Jay	
+84746		20241105-GEN	USR	United States Representative	024		DEF	Defeated	REP	Republican Party of Florida	Gonzalez	Patricia "Patti"		N						DAD					
+83775		20241105-GEN	STR	State Representative	065		ELE	Elected	REP	Republican Party of Florida	Gonzalez Pittman	Karen		Y								Watkins	Nancy	H.	
+84598		20241105-GEN	CTJ	Circuit Judge	009	005	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Goodyear	Joy		N						ORA		Goodyear	Jonathan		
+83795		20241105-GEN	STR	State Representative	091		ELE	Elected	REP	Republican Party of Florida	Gossett-Seidman	Peggy		N						PAL		Millner	Debbie		
+84199		20241105-GEN	STR	State Representative	102		ELE	Elected	DEM	Florida Democratic Party	Gottlieb	Michael		N						BRO		Gilden	Kathryn		
+84321		20241105-GEN	STR	State Representative	016		DEF	Defeated	DEM	Florida Democratic Party	Grage	Rachel		N						DUV		Cardia	Jan		
+83639		20241105-GEN	STS	State Senator	029		ELE	Elected	REP	Republican Party of Florida	Grall	Erin		N						IND		Fenner	Noreen	A.	
+84442		20241105-GEN	PUB	Public Defender	005		ELE	Elected	REP	Republican Party of Florida	Graves	Mike		N						LAK		Spivey	John	N.	
+84730		20241105-GEN	CTJ	Circuit Judge	010	010	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Gravitt	Melissa		Y								Gravitt	Melissa	Ann	
+87157		20241105-GEN	STS	State Senator	025		DEF	Defeated	DEM	Florida Democratic Party	Grayson	Alan		N						ORA		Grayson	Alan		
+85366		20241105-GEN	USS	United States Senator			WIT	Withdrew	DEM	Florida Democratic Party	Grayson	Alan		N						BRE					
+84608		20241105-GEN	STR	State Representative	019		ELE	Elected	REP	Republican Party of Florida	Greco	Sam		N						STJ		Heitmeyer	Rich		
+85823		20241105-GEN	STR	State Representative	072		DEF	Defeated	REP	Republican Party of Florida	Green	Richard	P.	N						MAN		Green	Richard	Paul	
+83764		20241105-GEN	STR	State Representative	072		WIT	Withdrew	REP	Republican Party of Florida	Gregory	Tommy		N						SAR		Robinson	Eric		
+84080		20241105-GEN	STS	State Senator	003		WIT	Withdrew	DEM	Florida Democratic Party	Griffin	Sheria	Monique	N						LEO		Crowley	Will		
+83798		20241105-GEN	STR	State Representative	006		ELE	Elected	REP	Republican Party of Florida	Griffitts	Griff		N						BAY		Doster	Russell		
+83985		20241105-GEN	STR	State Representative	035		WIT	Withdrew	REP	Republican Party of Florida	Grimes	Demetries	Andrew	N						ORA		Grimes	Anthony		
+86329		20241105-GEN	STR	State Representative	061		WIT	Withdrew	DEM	Florida Democratic Party	Grizzle	Lorena		N						PIN		Grizzle	Lorena	J.	
+84563		20241105-GEN	CTJ	Circuit Judge	006	043	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Groger	Gregory	G.	Y								Groger	Gregory	G.	
+83920		20241105-GEN	USS	United States Senator			DEF	Defeated	REP	Republican Party of Florida	Gross	Keith		N						BRE					
+86053		20241105-GEN	STR	State Representative	113		DEF	Defeated	DEM	Florida Democratic Party	Gross-Kellogg	Jacqueline	"Jackie"	N						DAD		Kellogg	Jacqueline	Kena	
+84349		20241105-GEN	USR	United States Representative	011		DNQ	Did Not Qualify	LPF	Libertarian Party of Florida	Groves	Ralph		N						ORA					
+79925		20241105-GEN	STR	State Representative	023		ELE	Elected	REP	Republican Party of Florida	Grow	J.J.		N						CIT		Heitmeyer	Rich		
+85391		20241105-GEN	USR	United States Representative	006		DEF	Defeated	REP	Republican Party of Florida	Grow	John		N						BRE					
+84685		20241105-GEN	USR	United States Representative	022		DEF	Defeated	REP	Republican Party of Florida	Gutmann	Andrew		N						PAL					
+84360		20241105-GEN	CTJ	Circuit Judge	004	032	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Guy	John	I.	Y								Delegal III	Thomas	A.	
+78817		20241105-GEN	STA	State Attorney	010		ELE	Elected	REP	Republican Party of Florida	Haas	Brian		N						POL		Nelson	Chris		
+87630		20241105-GEN	STR	State Representative	055		DEF	Defeated	WRI	Write-In	Hacker	CJ		N						PAS		Hacker Jr.	Charles	John	
+88593		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Hahn	Kristin	Beery	N						LEO					
+84462		20241105-GEN	CTJ	Circuit Judge	017	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Haimes	David	A.	N						BRO		Haimes	David	Alan	
+84372		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	REP	Republican Party of Florida	Haley	Nikki	R.	N											
+84722		20241105-GEN	CTJ	Circuit Judge	012	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hall	Don	T.	N						DES		Hall	Don	Thomas	
+84421		20241105-GEN	USR	United States Representative	022		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Halper	Dean	R	N						PAL					
+84451		20241105-GEN	STR	State Representative	091		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Hamilton	Michaelangelo	Collins	N						PAL		Hamilton	Michaelangelo	Collins	
+84439		20241105-GEN	CTJ	Circuit Judge	006	045	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hamilton	Rebecca		N						PIN		Jodoin	Jamie	C.	
+79948		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	LPF	Libertarian Party of Florida	Handford	Tevin	Alexander	N						LEO					
+85552		20241105-GEN	STR	State Representative	028		DEF	Defeated	LPF	Libertarian Party of Florida	Hannoush	Joseph "Joe"		N						VOL		Hannoush	Joseph		
+84217		20241105-GEN	STR	State Representative	109		DEF	Defeated	DEM	Florida Democratic Party	Hardemon	Roy		N						DAD		Hardemon	Roy		
+84589		20241105-GEN	USR	United States Representative	011		DEF	Defeated	DEM	Florida Democratic Party	Harden Hall	Barbie		N						LAK					
+85450		20241105-GEN	USR	United States Representative	008		ELE	Elected	REP	Republican Party of Florida	Haridopolos	Mike		N						BRE					
+84503		20241105-GEN	CTJ	Circuit Judge	015	010	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Harper	Bradley		Y								LeeBove	Kim		
+83548		20241105-GEN	STS	State Senator	031		ELE	Elected	REP	Republican Party of Florida	Harrell	Gayle		N						MRT		Proctor	Gordon		
+83577		20241105-GEN	STR	State Representative	044		ELE	Elected	DEM	Florida Democratic Party	Harris	Jennifer	"Rita"	N						ORA		Harris	Jennifer	Rita	
+86821		20241105-GEN	STR	State Representative	070		DNQ	Did Not Qualify	REP	Republican Party of Florida	Harris	Jessica		N						ALA		Jones	William	S.	
+88636		20241105-GEN	PRE	President of the United States			DEF	Defeated	DEM	Florida Democratic Party	Harris	Kamala	D.	N						LEO					
+84673		20241105-GEN	CTJ	Circuit Judge	001	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Harris	Randall	Todd	Y								Harris	Randall	Todd	
+83604		20241105-GEN	STR	State Representative	063		ELE	Elected	DEM	Florida Democratic Party	Hart	Dianne	"Ms. Dee"	N						HIL		Virgil	Veda		
+85065		20241105-GEN	USR	United States Representative	017		DEF	Defeated	WRI	Write-In	Hartman	Ralph	E.	N						SAR					
+83805		20241105-GEN	STR	State Representative	048		DNQ	Did Not Qualify	REP	Republican Party of Florida	Hartpence	Kenneth	James	N						POL		Hartpence	Kenneth		
+84747		20241105-GEN	STS	State Senator	031		DEF	Defeated	DEM	Florida Democratic Party	Hawkins	Aaron	J.	N						MRT		Hawkins	Aaron	James	
+83622		20241105-GEN	STR	State Representative	035		WIT	Withdrew	REP	Republican Party of Florida	Hawkins	Fred		N						MRT		Millner	Debbie		
+84514		20241105-GEN	USR	United States Representative	018		DNQ	Did Not Qualify	WRI	Write-In	Hayden Jr.	Keith	R.	N						HIG					
+84293		20241105-GEN	STR	State Representative	021		ELE	Elected	DEM	Florida Democratic Party	Hayes Hinson	Yvonne		N						ALA		Hinson	Yvonne	Hayes	
+84612		20241105-GEN	CTJ	Circuit Judge	005	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Healis	Kristie	M.	Y								Healis	William	W.	
+83968		20241105-GEN	USR	United States Representative	008		DEF	Defeated	REP	Republican Party of Florida	Hearton	John		N						BRE					
+83799		20241105-GEN	STR	State Representative	025		DNQ	Did Not Qualify	IND	Independent Party of Florida	Helfrich	Banks		N						LAK		Watson	Denise		
+84224		20241105-GEN	USR	United States Representative	028		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Henry	James	F.	N						HER					
+86325		20241105-GEN	MED	Mediterra Community Development District		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Henry	John	K.	N						CLL		To Be Designated			
+83893		20241105-GEN	STR	State Representative	038		DEF	Defeated	DEM	Florida Democratic Party	Henry	Sarah		N						SEM		Henry	Sarah		
+86167		20241105-GEN	STR	State Representative	086		DEF	Defeated	DEM	Florida Democratic Party	Hernandez	Alberto		N						MRT		Hernandez	Alberto		
+84089		20241105-GEN	STR	State Representative	051		DEF	Defeated	DEM	Florida Democratic Party	Hernandez	Octavio	E.	N						POL		Kelly Jr	James	F.	
+84957		20241105-GEN	CTJ	Circuit Judge	013	032	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hernandez Brennan	Kim		N						HIL		Brennan	Weldon	Earl	
+86158		20241105-GEN	STR	State Representative	049		DEF	Defeated	DEM	Florida Democratic Party	Herrmann	Ashley	Elizabeth	N						POL		Herrmann	Ashley	E.	
+84283		20241105-GEN	STR	State Representative	068		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Hicks	Tyrell		N						HIL		Hicks	Tyrell		
+83992		20241105-GEN	STS	State Senator	007		DEF	Defeated	DEM	Florida Democratic Party	Hill II	George	Anthony "T"	N						STJ		Green	Shelby		
+85969		20241105-GEN	STR	State Representative	048		DEF	Defeated	DEM	Florida Democratic Party	Hill	John		N						POL		Hill	John		
+84493		20241105-GEN	STR	State Representative	032		DEF	Defeated	DEM	Florida Democratic Party	Hinojosa	Juan		N						BRE		Hinojosa	Juan	Jose	
+84189		20241105-GEN	STR	State Representative	105		DEF	Defeated	LPF	Libertarian Party of Florida	Hlavka	Joshua		N						BRO		Hlavka	Joshua		
+83947		20241105-GEN	CTJ	Circuit Judge	002	002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hobbs	Barbara	K.	N						LEO		Haynes	Chauncy	E	
+88553		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Hoefling	Tom		N						LEO					
+83635		20241105-GEN	STR	State Representative	053		ELE	Elected	REP	Republican Party of Florida	Holcomb	Jeff		N						HER		Jones	William	S	
+84749		20241105-GEN	STS	State Senator	011		DEF	Defeated	DEM	Florida Democratic Party	Holleran	Marilyn		N						PAS		Westerlind	Paul		
+84654		20241105-GEN	ECW	Lehigh Acres Municipal Services Improvement Dist		001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hollingsworth	Julie		N						LEE		To Be Designated			
+85168		20241105-GEN	USR	United States Representative	004		DEF	Defeated	DEM	Florida Democratic Party	Holloway	LaShonda "L.J."		N						DUV		To Be Designated			
+83753		20241105-GEN	STS	State Senator	021		ELE	Elected	REP	Republican Party of Florida	Hooper	Ed		N						SAR		Robinson	Eric		
+85353		20241105-GEN	ECW	Lehigh Acres Municipal Services Improvement Dist		005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hoover	Katy		N						LEE		To Be Designated			
+84593		20241105-GEN	CTJ	Circuit Judge	004	018	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Horkan	Maureen	T.	Y								Reid	Phillipe Mario	R.	
+83903		20241105-GEN	STS	State Senator	023		DEF	Defeated	IND	Independent Party of Florida	Houman	John		N						HIL		Houman	John		
+85461		20241105-GEN	USR	United States Representative	002		WIT	Withdrew	DEM	Florida Democratic Party	Hovey	Meghann		N						LEO					
+86241		20241105-GEN	GBA	Gasparilla Island Bridge Authority		005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hoysradt	Jean		N						LEE		To Be Designated			
+84304		20241105-GEN	CTJ	Circuit Judge	013	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Huey	Paul	L.	N						HIL		Huey	Paul	L.	
+86452		20241105-GEN	BGF	Boca Grande Fire Control District		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Hugger	Richard	P.	N						LEE		To Be Designated			
+86954		20241105-GEN	STR	State Representative	014		DEF	Defeated	WRI	Write-In	Hughes	Briana		N						DUV		Hughes	Briana		
+83417		20241105-GEN	STR	State Representative	095		ELE	Elected	DEM	Florida Democratic Party	Hunschofsky	Christine		N						BRO		Hunschofsky	Christine		
+84373		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	REP	Republican Party of Florida	Hutchinson	Asa		N											
+83767		20241105-GEN	STA	State Attorney	009		WIT	Withdrew	REP	Republican Party of Florida	Hyman	Seth		N						ORA		Hyman	Seth		
+85276		20241105-GEN	PLB	Port LaBelle Community Development District		002	DNQ	Did Not Qualify	NOP	No Party Affiliation (nonpartisan offices)	Imhoff	Nancy	V.	N						HEN		To Be Designated			
+83632		20241105-GEN	STS	State Senator	011		ELE	Elected	REP	Republican Party of Florida	Ingoglia	Blaise		N						HER		McDaniel	Kimberly		
+84458		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Irving	Shondra		N											
+84416		20241105-GEN	CTJ	Circuit Judge	017	028	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Izquierdo	Jose		Y								Keller	D.	David	
+84662		20241105-GEN	CTJ	Circuit Judge	009	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Jackson	LaShawnda	K.	N						ORA		Williams	Heide		
+87561		20241105-GEN	STR	State Representative	028		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Jackson	Sammy	L.	N						OSC		Holder	Ryneisha		
+84181		20241105-GEN	STS	State Senator	035		DEF	Defeated	DEM	Florida Democratic Party	Jacobs	Rodney		N						BRO		Herron	Mark		
+83676		20241105-GEN	STR	State Representative	059		ELE	Elected	REP	Republican Party of Florida	Jacques	Berny		N						PIN		Jones	William	S.	
+83956		20241105-GEN	STS	State Senator	007		DEF	Defeated	REP	Republican Party of Florida	James	Gerry		N						STJ		James	Gerry		
+85218		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Jay	Harvey		Y								Jay	Harvey		
+84227		20241105-GEN	STR	State Representative	110		DEF	Defeated	DEM	Florida Democratic Party	Jean-Poix	Stanley "J.P."		N						DAD		Jean-Poix	Stanley	Yves	
+84556		20241105-GEN	STS	State Senator	005		DEF	Defeated	DEM	Florida Democratic Party	Jeanty	Francky	L.	N						DUV		Jeanty	Francky		
+83936		20241105-GEN	STR	State Representative	047		DEF	Defeated	DEM	Florida Democratic Party	Jeng	Andrew		N						OSC		Jeng	Horng		
+86426		20241105-GEN	STS	State Senator	039		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Jimenez	Adrian	Jesus	N						DAD		Jimenez	Adrian	Jesus	
+84588		20241105-GEN	USR	United States Representative	014		DEF	Defeated	REP	Republican Party of Florida	Joarder	Ehsan		N						PAS					
+84188		20241105-GEN	STR	State Representative	022		ELE	Elected	REP	Republican Party of Florida	Johnson	Chad		N						LEV		Fenner	Noreen	A	
+84021		20241105-GEN	CTJ	Circuit Judge	011	071	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Johnson	Charlie		N						DAD		Quintana	Marlene		
+84346		20241105-GEN	STR	State Representative	041		DEF	Defeated	DEM	Florida Democratic Party	Johnson	Jane't	Buford	N						ORA		Buford-Johnson	Jane't	M.	
+85659		20241105-GEN	STR	State Representative	057		DEF	Defeated	DEM	Florida Democratic Party	Johnson	Kelly		N						PIN		Johnson	Kelly	Lynn	
+85769		20241105-GEN	STR	State Representative	029		DEF	Defeated	LPF	Libertarian Party of Florida	Johnson	Matt		N						VOL		Johnson	Matthew		
+85173		20241105-GEN	USR	United States Representative	007		DEF	Defeated	REP	Republican Party of Florida	Johnson	Mike		N						SEM					
+84211		20241105-GEN	STR	State Representative	046		DEF	Defeated	DEM	Florida Democratic Party	Johnson	Robert	LeWayne	N						OSC		Gomez-Johnson	Gina		
+87410		20241105-GEN	CHI	Chipola River Soil & Water Conservation District		002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Johnson	Steve		N						CAL		To Be Designated			
+84717		20241105-GEN	CTJ	Circuit Judge	007	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Jolley	Mary	G.	Y								Jolley	Mary	G	
+84152		20241105-GEN	USR	United States Representative	008		DNQ	Did Not Qualify	REP	Republican Party of Florida	Jones	Brian		N						BRE					
+84117		20241105-GEN	USR	United States Representative	009		WIT	Withdrew	REP	Republican Party of Florida	Jones	Lateresa	Ann	N						PAL					
+86016		20241105-GEN	STR	State Representative	021		DNQ	Did Not Qualify	REP	Republican Party of Florida	Jones	Lateresa	Ann	N						MRN		Darby	Jessica		
+84443		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Jones	Perry		N											
+84441		20241105-GEN	CTJ	Circuit Judge	011	008	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Jones-Peabody	Bonita		Y								Miranda	Jeannine	R.	
+85064		20241105-GEN	STR	State Representative	049		ELE	Elected	REP	Republican Party of Florida	Jonsson	Jennifer	Kincart	N						POL		White	Wendy		
+86261		20241105-GEN	STR	State Representative	118		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Jordan	Danielle	Nicole	N						DAD		Jordan	Danielle	N.	
+84095		20241105-GEN	STR	State Representative	026		WIT	Withdrew	REP	Republican Party of Florida	Jordan	Mark	V	N						MRT		Millner	Debbie		
+87163		20241105-GEN	STR	State Representative	013		DEF	Defeated	WRI	Write-In	Jordan	Terrance		N						DUV		Jordan	Terrance	Lenard	
+84388		20241105-GEN	STR	State Representative	108		ELE	Elected	DEM	Florida Democratic Party	Joseph	Dotie		N						DAD		Brunson	Anthony		
+83762		20241105-GEN	USS	United States Senator			DEF	Defeated	DEM	Florida Democratic Party	Joseph	Rod		N						SEM					
+84316		20241105-GEN	USR	United States Representative	015		DEF	Defeated	REP	Republican Party of Florida	Judge	James		N						PAS					
+85176		20241105-GEN	STR	State Representative	069		DEF	Defeated	DEM	Florida Democratic Party	Kachelries	Bobby		N						HIL		Kachelries	Robert	Allen	
+84263		20241105-GEN	USR	United States Representative	018		DEF	Defeated	DEM	Florida Democratic Party	Kale	Andrea	Doria	N						SAR					
+83558		20241105-GEN	CTJ	Circuit Judge	004	035	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kallaher	James	E.	Y								Delegal III	Thomas	A.	
+84362		20241105-GEN	CTJ	Circuit Judge	017	033	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kanner	Kristin	R.	N						BRO		Miller	Mark		
+84610		20241105-GEN	USR	United States Representative	023		DEF	Defeated	REP	Republican Party of Florida	Kaufman	Joseph "Joe"		Y											
+84635		20241105-GEN	STR	State Representative	035		DEF	Defeated	DEM	Florida Democratic Party	Keen	Tom		N						ORA		Brill	Jonathan		
+84716		20241105-GEN	STR	State Representative	111		DEF	Defeated	DEM	Florida Democratic Party	Kelley	Laura	F.	N						DAD		Kelley	Laura	Faye	
+84703		20241105-GEN	CTJ	Circuit Judge	007	023	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kelly	Christopher		N						VOL		Scudiero	Mike		
+85386		20241105-GEN	USR	United States Representative	015		DEF	Defeated	DEM	Florida Democratic Party	Kemp	Patricia "Pat"		N						HIL					
+83834		20241105-GEN	STR	State Representative	018		ELE	Elected	REP	Republican Party of Florida	Kendall	Kim		N						STJ		Kendall	Kelly	B	
+88652		20241105-GEN	PRE	President of the United States			WIT	Withdrew	RFM	Reform Party	Kennedy Jr.	Robert	F.	N						LEO					
+84920		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Kennedy Jr	Robert	F.	N											
+85374		20241105-GEN	USR	United States Representative	008		DEF	Defeated	DEM	Florida Democratic Party	Kennedy	Sandy		N						BRE					
+84628		20241105-GEN	CTJ	Circuit Judge	015	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kerner	Scott	Ryan	Y								LeeBove	Kim		
+84735		20241105-GEN	CTJ	Circuit Judge	001	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ketchel	Terry		Y								Ketchel	Terrance	R.	
+83973		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	REP	Republican Party of Florida	Khavari	Farid	A.	N						DAD					
+85318		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Kilbane	Paige		Y								Kilbane	Patrick		
+84607		20241105-GEN	CTJ	Circuit Judge	020	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kirshy	Russell		N						SAR		Robinson	Eric		
+84606		20241105-GEN	CTJ	Circuit Judge	005	020	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kissner Kwatkosky	Barbara		Y								Conn	Stephen		
+84577		20241105-GEN	CTJ	Circuit Judge	004	016	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kite	London	Mahogany	Y								Robbins	Gene	L.	
+84172		20241105-GEN	STR	State Representative	002		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Kline	Kim		N						SAN		MacCann	Sue	Ellen	
+84305		20241105-GEN	STS	State Senator	035		DEF	Defeated	DEM	Florida Democratic Party	Klitzman	Chad		N						BRO		Klitzman	Chad		
+84353		20241105-GEN	USS	United States Senator			DEF	Defeated	WRI	Write-In	Knepper	Howard		N						DAD					
+84171		20241105-GEN	STR	State Representative	107		WIT	Withdrew	DEM	Florida Democratic Party	Knowles	Gordon	Eric	N						DAD		Brunson	Anthony		
+84449		20241105-GEN	CTJ	Circuit Judge	017	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kollra	Ernest	Albert	Y								Donahue	Megan	C.	
+83668		20241105-GEN	USR	United States Representative	005		DEF	Defeated	WRI	Write-In	Koniz	Gary	L.	N						DUV					
+83740		20241105-GEN	STR	State Representative	066		ELE	Elected	REP	Republican Party of Florida	Koster	Traci		N						HIL		Watkins	Nancy	H.	
+83861		20241105-GEN	STS	State Senator	013		DEF	Defeated	REP	Republican Party of Florida	Kou	Bowen		N						ORA		Jodoin	Jamie	C	
+84667		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Kraft	Ry	Olivier Christian	N											
+84168		20241105-GEN	STR	State Representative	077		DEF	Defeated	LPF	Libertarian Party of Florida	Krakow	Joshua		N						LEE		Krakow	Joshua	C.	
+83759		20241105-GEN	STA	State Attorney	008		ELE	Elected	REP	Republican Party of Florida	Kramer	Brian		N						ALA		Shinholser	Rebecca		
+84461		20241105-GEN	CTJ	Circuit Judge	020	028	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Krier	Elizabeth	V.	N						CLL		Jodoin	Jamie	C	
+84599		20241105-GEN	CTJ	Circuit Judge	015	019	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kroll	Kathleen	J.	Y								Low	Jonathan		
+85021		20241105-GEN	CTJ	Circuit Judge	020	027	WIT	Withdrew	NOP	No Party Affiliation (nonpartisan offices)	Kuhl	Ryan		N						SAR		Robinson	Eric		
+84113		20241105-GEN	STR	State Representative	065		DEF	Defeated	DEM	Florida Democratic Party	Kuipers	Nathan	Albert	N						HIL		Kuipers	Nathan	Albert	
+84991		20241105-GEN	DCA	District Court of Appeal	004		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Kuntz	Jeffrey	T.	N						PAL		Kuntz	Kristine		
+84444		20241105-GEN	CTJ	Circuit Judge	020	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kyle	Bruce		N						LEE		Kyle	Bruce		
+84505		20241105-GEN	CTJ	Circuit Judge	020	031	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Kyle	Keith		N						LEE		Kyle	Keith	Robert	
+83847		20241105-GEN	STR	State Representative	100		ELE	Elected	REP	Republican Party of Florida	LaMarca	Chip		N						BRO		Ruderman	Mary	Lou	
+83763		20241105-GEN	CTJ	Circuit Judge	003	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Land	Kathryn	Reid	Y								Land	Kathryn	Reid	
+79417		20241105-GEN	STR	State Representative	033		WIT	Withdrew	REP	Republican Party of Florida	Langevin	Chandler	Austin	N						BRE		Langevin	Chandler	Austin	
+84463		20241105-GEN	USR	United States Representative	027		DEF	Defeated	REP	Republican Party of Florida	Lara	Royland		N						DAD					
+84058		20241105-GEN	STA	State Attorney	007		ELE	Elected	REP	Republican Party of Florida	Larizza	R.J.		Y								Larizza	Helen	Tricia	
+85086		20241105-GEN	DCA	District Court of Appeal	002		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	LaRose	Edward	C.	N						HIL		LaRose	Jane	S.	
+84763		20241105-GEN	STR	State Representative	057		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Larrivee	Robert "Bob"	Arthur	N						PIN		Larrivee	Robert "Bob"		
+84566		20241105-GEN	STR	State Representative	029		DEF	Defeated	DEM	Florida Democratic Party	Latham	Rosemarie		N						VOL		Coen	Jennifer		
+84114		20241105-GEN	STR	State Representative	053		DEF	Defeated	DEM	Florida Democratic Party	Laufenberg	Keith	G.	N						HER		Laufenberg	Andrea	M	
+84450		20241105-GEN	USR	United States Representative	010		DEF	Defeated	REP	Republican Party of Florida	Le	Tuan		N						BRE					
+84047		20241105-GEN	USR	United States Representative	015		ELE	Elected	REP	Republican Party of Florida	Lee	Laurel		N						HIL					
+83721		20241105-GEN	STS	State Senator	007		ELE	Elected	REP	Republican Party of Florida	Leek	Tom		N						VOL		Fenner	Noreen		
+85357		20241105-GEN	USR	United States Representative	025		DEF	Defeated	REP	Republican Party of Florida	Leib	Bryan	E.	N						DAD					
+88559		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Leiphart	Timothy	C.	N						LEO					
+85836		20241105-GEN	STR	State Representative	005		DEF	Defeated	DEM	Florida Democratic Party	Leonard	Stephanie Lyn		N						BAY		Leonard	Stephanie "Lyn"		
+84602		20241105-GEN	CTJ	Circuit Judge	020	006	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Leontiev	Erik		Y								Robinson	Eric		
+83960		20241105-GEN	STA	State Attorney	015		DEF	Defeated	DEM	Florida Democratic Party	Lerman	Gregg	S.	N						PAL		Lerman	Gregg	S.	
+84295		20241105-GEN	USR	United States Representative	019		DEF	Defeated	DEM	Florida Democratic Party	Lerner	Kari	L.	N						LEE					
+84063		20241105-GEN	STR	State Representative	026		DEF	Defeated	REP	Republican Party of Florida	Levine	Mike		N						LAK		Jodoin	Jamie	C.	
+87325		20241105-GEN	STS	State Senator	039		DEF	Defeated	DEM	Florida Democratic Party	Lewis I	Charles	A.	N						LEO		Davis-Taylor	Isolene		
+84745		20241105-GEN	CTJ	Circuit Judge	001	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Lewis	Jeffrey	E.	Y								Lewis	Jeffrey	E.	
+84644		20241105-GEN	CTJ	Circuit Judge	006	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Lewis	Kemba		Y								Risener	Misty		
+84182		20241105-GEN	USR	United States Representative	013		DEF	Defeated	DEM	Florida Democratic Party	Liccione	John	William	N						PIN					
+84518		20241105-GEN	STR	State Representative	035		WIT	Withdrew	REP	Republican Party of Florida	Liebnitzky	Dianna		N						OSC		Liebnitzky	Wayne		
+84894		20241105-GEN	STR	State Representative	033		DEF	Defeated	REP	Republican Party of Florida	Limongello	Mike		N						BRE		Fenner	Noreen	A.	
+84967		20241105-GEN	DCA	District Court of Appeal	003		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Lindsey	Norma	Shepard	Y								Lindsey	Norma	Shepard	
+84116		20241105-GEN	STR	State Representative	094		DEF	Defeated	DEM	Florida Democratic Party	Litt	Rachelle		N						PAL		Litt	Rachelle		
+84310		20241105-GEN	PUB	Public Defender	019		ELE	Elected	REP	Republican Party of Florida	Litty	Diamond	R.	N						STL		Diamond	Litty		
+87601		20241105-GEN	STR	State Representative	084		WIT	Withdrew	REP	Republican Party of Florida	Lloyd	Johnnie	"Buck"	N						HIL		Llyod	Johnnie		
+84502		20241105-GEN	CTJ	Circuit Judge	006	036	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Loar	Doneene	D.	N						PIN		Jodoin	Jamie	C.	
+84267		20241105-GEN	PUB	Public Defender	016		ELE	Elected	REP	Republican Party of Florida	Lockwood	Robert		Y								Lockwood	Robert		
+84710		20241105-GEN	CTJ	Circuit Judge	017	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Lopane	Nicholas "Nick"		Y								Lopane	Nicholas		
+83942		20241105-GEN	CTJ	Circuit Judge	011	031	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Lopez	Carlos		Y								Jones	Karen		
+83683		20241105-GEN	STR	State Representative	043		ELE	Elected	DEM	Florida Democratic Party	Lopez	Johanna		N						ORA		Gamboa	Jose		
+84332		20241105-GEN	USR	United States Representative	017		DEF	Defeated	DEM	Florida Democratic Party	Lopez	Manny		N						SAR					
+84069		20241105-GEN	STA	State Attorney	013		ELE	Elected	REP	Republican Party of Florida	Lopez	Suzy		N						HIL		Watkins	Nancy	H.	
+83651		20241105-GEN	STR	State Representative	113		ELE	Elected	REP	Republican Party of Florida	Lopez	Vicki		N						DAD		Trueba	Carlos	M.	
+87574		20241105-GEN	STR	State Representative	102		DEF	Defeated	REP	Republican Party of Florida	Lopez-Palma	Mery		N						BRO		Millner	Michael		
+84376		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Lozada	Frank	J	N											
+84096		20241105-GEN	USR	United States Representative	013		ELE	Elected	REP	Republican Party of Florida	Luna	Anna	Paulina	N						PIN					
+83963		20241105-GEN	STR	State Representative	069		WIT	Withdrew	DEM	Florida Democratic Party	Lundy	Harrison	Fitzgerald	N						HIL		Smyth	Tsi		
+83833		20241105-GEN	STR	State Representative	033		DEF	Defeated	REP	Republican Party of Florida	Luse	Logan		N						ALA		Jones	William	S.	
+84289		20241105-GEN	USR	United States Representative	005		DEF	Defeated	REP	Republican Party of Florida	Macie	Mara	H.	N						DUV					
+84970		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	MacIver	John		Y								MacIver	John		
+85399		20241105-GEN	CTJ	Circuit Judge	009	015	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Mack	Chris		N						ORA		Mack	John	J.	
+84584		20241105-GEN	USR	United States Representative	028		DNQ	Did Not Qualify	REP	Republican Party of Florida	Macuran	Herrera		N						DAD					
+84483		20241105-GEN	STA	State Attorney	001		ELE	Elected	REP	Republican Party of Florida	Madden	Ginger	Bowden	N						ESC		Cutsigner	Samantha		
+83636		20241105-GEN	STR	State Representative	054		ELE	Elected	REP	Republican Party of Florida	Maggard	Randy		N						PAS		Fenner	Noreen	A.	
+86154		20241105-GEN	EWF	Englewood Area Fire Control District		005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Maley	Patrick	D.	N						CHA		To Be Designated			
+83423		20241105-GEN	STR	State Representative	004		ELE	Elected	REP	Republican Party of Florida	Maney	Patt		N						OKA		Jones	William	S.	
+83858		20241105-GEN	CTJ	Circuit Judge	011	078	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Manno Schurr	Valerie	R.	Y								Jones	Karen		
+84600		20241105-GEN	CTJ	Circuit Judge	013	028	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Marlewski	Christine	A.	N						HIL		Carr	Daniel	T.	
+84641		20241105-GEN	CTJ	Circuit Judge	009	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Marques	Leticia "Letty"		Y								Ginther	Thomas		
+84431		20241105-GEN	CTJ	Circuit Judge	017	018	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Marra	Jessica	Maureen	Y								Valencia	Stewart		
+83934		20241105-GEN	CTJ	Circuit Judge	011	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Marrero	Yery		Y								Sobel	Cynthia	S	
+86972		20241105-GEN	SEB	Sebastian Inlet Tax District		001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Marshall	Theodore		N						BRE		To Be Designated			
+84215		20241105-GEN	USR	United States Representative	012		WIT	Withdrew	REP	Republican Party of Florida	Martin	Jack		N						HER		Kouzes	Celita	Maia	
+83633		20241105-GEN	STS	State Senator	033		ELE	Elected	REP	Republican Party of Florida	Martin	Jonathan		Y								Fenner	Noreen	A.	
+84090		20241105-GEN	PUB	Public Defender	011		ELE	Elected	DEM	Florida Democratic Party	Martinez	Carlos	J.	Y								Tannebaum	Brian	L	
+84195		20241105-GEN	STS	State Senator	025		DEF	Defeated	REP	Republican Party of Florida	Martinez	Jose		N						OSC		Martinez	Jose	Augusto	
+86328		20241105-GEN	STR	State Representative	034		DEF	Defeated	DEM	Florida Democratic Party	Martinez	Joseph	Alejandro	N						IND		Martinez	Joseph	A.	
+84519		20241105-GEN	STA	State Attorney	013		DEF	Defeated	DEM	Florida Democratic Party	Martinez Strauss	Elizabeth		N						HIL		Strauss	Elizabeth	Martinez	
+84659		20241105-GEN	CTJ	Circuit Judge	015	026	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Martz	James	L.	N						PAL		Martz	James	L.	
+84617		20241105-GEN	STR	State Representative	052		DEF	Defeated	DEM	Florida Democratic Party	Marwah	Ash		N						SUM		Kelly	Michael		
+83729		20241105-GEN	USR	United States Representative	021		ELE	Elected	REP	Republican Party of Florida	Mast	Brian		N						MRT					
+84287		20241105-GEN	STR	State Representative	001		DEF	Defeated	DEM	Florida Democratic Party	Mathis	Franscine	C.	N						ESC		Mathis	Cora	L.	
+83907		20241105-GEN	CTJ	Circuit Judge	011	049	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Mato	Marie	Elizabeth	Y								Maggiolo	Gloria		
+85852		20241105-GEN	STR	State Representative	018		DEF	Defeated	DEM	Florida Democratic Party	Matthews	Keith		N						STJ		Graves	Julie		
+85578		20241105-GEN	STR	State Representative	032		ELE	Elected	REP	Republican Party of Florida	Mayfield	Debbie		N						BRE		Fenner	Noreen	A.	
+84115		20241105-GEN	STR	State Representative	049		DEF	Defeated	REP	Republican Party of Florida	McArthur	Heather		Y								Fenner	Noreen	A	
+84228		20241105-GEN	CTJ	Circuit Judge	009	043	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	McCarthy	Craig		Y								McMillan	Matthew		
+83648		20241105-GEN	STS	State Senator	009		ELE	Elected	REP	Republican Party of Florida	McClain	Stan		N						MRN		Doster	Russell	S	
+84333		20241105-GEN	STR	State Representative	079		DEF	Defeated	DEM	Florida Democratic Party	McCleary	Denise		N						LEE		Banyai	Cindy		
+84339		20241105-GEN	USR	United States Representative	011		DEF	Defeated	REP	Republican Party of Florida	McCloy	John		N						LAK					
+83650		20241105-GEN	STR	State Representative	068		ELE	Elected	REP	Republican Party of Florida	McClure	Lawrence		N						HIL		Millner	Debbie		
+85334		20241105-GEN	CTJ	Circuit Judge	005	013	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	McCormick	Zach		Y								McCormick	Zachary	J.	
+84660		20241105-GEN	CTJ	Circuit Judge	010	005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	McDaniel	Michael	P.	Y								McDaniel	Michael	Patrick	
+84191		20241105-GEN	STR	State Representative	049		DEF	Defeated	REP	Republican Party of Florida	McDonough	Shawn	Curtis	N						POL		Shivers	Jeffrey	S	
+84025		20241105-GEN	USR	United States Representative	008		DEF	Defeated	DEM	Florida Democratic Party	McDow	Daniel		N						BRE					
+83679		20241105-GEN	STR	State Representative	073		ELE	Elected	REP	Republican Party of Florida	McFarland	Fiona		N						SAR		Robinson	Eric		
+85436		20241105-GEN	USR	United States Representative	005		DEF	Defeated	DEM	Florida Democratic Party	McGovern	Jay		N						DUV					
+84525		20241105-GEN	CTJ	Circuit Judge	020	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	McGowan	John	Owen	N						CLL		Jodoin	Jamie	C.	
+84574		20241105-GEN	CTJ	Circuit Judge	012	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	McHugh	Andrea		Y								McHugh	Andrea		
+88550		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	McIntyre	Brandon		N						LEO					
+83894		20241105-GEN	PUB	Public Defender	013		ELE	Elected	DEM	Florida Democratic Party	McLean	Lisa		Y								Courtney	Patrick	B.	
+85743		20241105-GEN	STR	State Representative	015		DEF	Defeated	DEM	Florida Democratic Party	McManus	Gary		N						DUV		McManus	Gary		
+84655		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	McNeil	Andre	R.	N											
+84470		20241105-GEN	CTJ	Circuit Judge	019	019	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Meadows	Robert	Bruce	N						IND		Meadows	Virginia	L.	
+87373		20241105-GEN	EWC	Englewood Water District		002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Meals	Taylor		N						SAR		To Be Designated			
+84041		20241105-GEN	STR	State Representative	043		DEF	Defeated	REP	Republican Party of Florida	Melendez	Joseph "Joe"		N						ORA		McMillan	Matthew		
+83476		20241105-GEN	STR	State Representative	082		ELE	Elected	REP	Republican Party of Florida	Melo	Lauren	Uhlich	N						CLL		Fenner	Noreen	A.	
+84549		20241105-GEN	CTJ	Circuit Judge	012	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Mercurio	Frederick	P.	N						MAN		Robinson	Eric		
+84916		20241105-GEN	CTJ	Circuit Judge	005	031	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Merritt Jr	Daniel	B.	Y								Merritt Jr.	Daniel	B.	
+85999		20241105-GEN	STR	State Representative	025		DEF	Defeated	DEM	Florida Democratic Party	Merritt Jr	Fody		N						LAK		Merritt Jr	Fody		
+84153		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Metwally	Amr		N						PAL					
+84233		20241105-GEN	PUB	Public Defender	007		ELE	Elected	REP	Republican Party of Florida	Metz	Matthew		Y								Palacios	Erick	J	
+84187		20241105-GEN	STR	State Representative	098		WIT	Withdrew	DEM	Florida Democratic Party	Meza	Steven		N						BRO		Meza	Steven		
+83757		20241105-GEN	STR	State Representative	016		ELE	Elected	REP	Republican Party of Florida	Michael	Kiyan	Helen	N						DUV		Doster	Russell		
+84140		20241105-GEN	PUB	Public Defender	001		ELE	Elected	REP	Republican Party of Florida	Miller	Bruce	A.	N						ESC		Miller	Bruce	A	
+84921		20241105-GEN	CTJ	Circuit Judge	001	018	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Miller	John	L.	Y								Miller	Johnny	L.	
+84568		20241105-GEN	STR	State Representative	036		DEF	Defeated	DEM	Florida Democratic Party	Miller	Kelley	Diona	N						SEM		Thomas	Tony		
+85671		20241105-GEN	STR	State Representative	072		DEF	Defeated	DEM	Florida Democratic Party	Miller	Lesa		N						MAN		Miller	Lesa		
+83981		20241105-GEN	STR	State Representative	033		ELE	Elected	REP	Republican Party of Florida	Miller	Monique		N						BRE		Millner	Debbie		
+85356		20241105-GEN	USR	United States Representative	016		DEF	Defeated	DEM	Florida Democratic Party	Miller	Trent		N						MAN					
+83899		20241105-GEN	USR	United States Representative	007		ELE	Elected	REP	Republican Party of Florida	Mills	Cory	Lee	N						ORA					
+86239		20241105-GEN	GBA	Gasparilla Island Bridge Authority		001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Milne Jr	George	M.	N						LEE		To Be Designated			
+83873		20241105-GEN	STR	State Representative	093		WIT	Withdrew	REP	Republican Party of Florida	Mitchell	Chris		N						MRT		Millner	Debbie		
+84963		20241105-GEN	DCA	District Court of Appeal	006		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Mize	Joshua		Y								Mize	Joshua	A.	
+84590		20241105-GEN	STS	State Senator	037		DEF	Defeated	REP	Republican Party of Florida	Mohammad	Imtiaz		N						BRO		Mohammad	Imtiaz	Ahmad	
+84345		20241105-GEN	STR	State Representative	078		WIT	Withdrew	REP	Republican Party of Florida	Molandes	Joshua	D	N						SAR		Robinson	Eric		
+85877		20241105-GEN	STR	State Representative	113		WIT	Withdrew	DEM	Florida Democratic Party	Molina	Jennifer "Jenny"	Lee	N						DAD		Molina	Jennifer	Lee	
+84137		20241105-GEN	PUB	Public Defender	006		ELE	Elected	REP	Republican Party of Florida	Mollo	Sara	Beth	Y								Jodoin	Jamie	C	
+83756		20241105-GEN	USR	United States Representative	010		DEF	Defeated	REP	Republican Party of Florida	Montague	Willie	J.	N						ORA					
+84273		20241105-GEN	STR	State Representative	060		DEF	Defeated	REP	Republican Party of Florida	Montanari	Ed		N						PIN		Fenner	Noreen	A.	
+84299		20241105-GEN	USR	United States Representative	017		DEF	Defeated	DEM	Florida Democratic Party	Montavon	Matthew		N						LEE		Montavon	Mary		
+84637		20241105-GEN	CTJ	Circuit Judge	013	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Moody	Jamey		Y								Kilton	Nathan		
+84393		20241105-GEN	CTJ	Circuit Judge	017	038	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Moon	Stefanie	C.	N						BRO		Brunson	Anthony		
+83659		20241105-GEN	STR	State Representative	120		ELE	Elected	REP	Republican Party of Florida	Mooney Jr	James "Jim"	Vernon	N						MON		Fenner	Noreen	A.	
+84877		20241105-GEN	CTJ	Circuit Judge	010	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Moore	Dana	Yvonne	Y								Moore	Terrence	C.	
+84177		20241105-GEN	STR	State Representative	098		WIT	Withdrew	DEM	Florida Democratic Party	Moore Sr	Robert	L	N						BRO		Moore Sr	Robert	L	
+84471		20241105-GEN	STR	State Representative	098		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Moore Sr	Robert	Lee	N						BRO		Moore Sr	Robert	L	
+83525		20241105-GEN	STR	State Representative	044		DEF	Defeated	DEM	Florida Democratic Party	Morales	Daisy		N						ORA		Morales	Daisy		
+85901		20241105-GEN	STR	State Representative	110		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Morales	Kristine		N						DAD		Morales	Kristine		
+85893		20241105-GEN	STR	State Representative	017		DEF	Defeated	DEM	Florida Democratic Party	Morgan	Bryson		N						DUV		Morgan	Bryson		
+83852		20241105-GEN	STR	State Representative	019		DEF	Defeated	DEM	Florida Democratic Party	Morley	Adam		N						STJ		Morley	Thomas	Adam	
+85279		20241105-GEN	STR	State Representative	002		DEF	Defeated	DEM	Florida Democratic Party	Morrissette	Haley	"Hale"	N						ESC		Murphy	Jakima		
+83931		20241105-GEN	USR	United States Representative	023		ELE	Elected	DEM	Florida Democratic Party	Moskowitz	Jared		N						BRO					
+84513		20241105-GEN	CTJ	Circuit Judge	012	006	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Moss	Dana	Marie	N						SAR		Moss	Dana	Marie	
+84762		20241105-GEN	USS	United States Senator			DEF	Defeated	DEM	Florida Democratic Party	Mucarsel-Powell	Debbie		N						DAD					
+84769		20241105-GEN	CTJ	Circuit Judge	009	019	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Murphy	Mike		Y								Murphy	Michael		
+83967		20241105-GEN	STR	State Representative	103		DEF	Defeated	REP	Republican Party of Florida	Navarini	George		N						BRO		Navarini	George		
+84120		20241105-GEN	STR	State Representative	028		DEF	Defeated	DEM	Florida Democratic Party	Navarra	John		N						VOL		Navarra	John	Clifford	
+84368		20241105-GEN	USR	United States Representative	024		DEF	Defeated	REP	Republican Party of Florida	Navarro	Jesus	Gabriel	N						DAD					
+84565		20241105-GEN	STR	State Representative	019		WIT	Withdrew	REP	Republican Party of Florida	Nellans	Matthew	Kent	N						VOL		Nellans	Matthew		
+84905		20241105-GEN	STA	State Attorney	004		ELE	Elected	REP	Republican Party of Florida	Nelson	Melissa		Y								Hudson	Ashton		
+84019		20241105-GEN	STS	State Senator	003		DEF	Defeated	DEM	Florida Democratic Party	NeSmith	Kimblin		N						GAD		Bradwell	Kurk		
+84718		20241105-GEN	CTJ	Circuit Judge	009	046	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Netcher	Eric		Y								McMillan	Matthew		
+85805		20241105-GEN	STS	State Senator	001		DEF	Defeated	DEM	Florida Democratic Party	Newell	Lisa		N						SAN		Newell	Lisa		
+85389		20241105-GEN	USS	United States Senator			DEF	Defeated	NPA	No Party Affiliation (Partisan)	Nguyen	Tuan	TQ	N						BRE					
+83611		20241105-GEN	STR	State Representative	047		DEF	Defeated	DEM	Florida Democratic Party	Nieves	Anthony		N						OSC		Nieves	Anthony		
+84731		20241105-GEN	CTJ	Circuit Judge	005	023	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Nimeth	Jason	J.	Y								Nimeth	Jason	J.	
+83897		20241105-GEN	STR	State Representative	075		ELE	Elected	REP	Republican Party of Florida	Nix	Danny		N						CHA		Robinson	Eric		
+83811		20241105-GEN	STR	State Representative	013		ELE	Elected	DEM	Florida Democratic Party	Nixon	Angie		N						DUV		Nixon	Angie		
+83736		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NLP	No Labels Party of Florida	No Labels Party	(Not Yet Designated)	Nominee for	N						LEO					
+84536		20241105-GEN	CTJ	Circuit Judge	001	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Nobles	Linda	Lee	Y								Nobles	Linda	Lee	
+85066		20241105-GEN	CTJ	Circuit Judge	019	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Norman	Anastasia	M.	N						STL		Prussing Sr	William	T.	
+83788		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	REP	Republican Party of Florida	Norris Sr.	Jim	Alexander	N						LEE					
+83777		20241105-GEN	STR	State Representative	019		WIT	Withdrew	REP	Republican Party of Florida	O'Brien	Donald		N						FLA		Bryant	Russell		
+84285		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	REP	Republican Party of Florida	O'Dell	Shannon		N						HIL					
+84210		20241105-GEN	STR	State Representative	100		WIT	Withdrew	DEM	Florida Democratic Party	Oaksun	James	R.	N						BRO		Oaksun	James	R	
+84394		20241105-GEN	CTJ	Circuit Judge	003	002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Olin	Melissa	Gates	N						CLM		Olin	Melissa	Gates	
+88618		20241105-GEN	PRE	President of the United States			DEF	Defeated	LPF	Libertarian Party of Florida	Oliver	Chase		N											
+85099		20241105-GEN	STR	State Representative	076		ELE	Elected	REP	Republican Party of Florida	Oliver	Vanessa		N						CHA		White	Wendy		
+83926		20241105-GEN	STR	State Representative	033		DEF	Defeated	REP	Republican Party of Florida	Orriss	Erika		N						BRE		Bajgrowicz	Edward	J.	
+84683		20241105-GEN	CTJ	Circuit Judge	018	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Orth	William	S.	Y								Sturgill	Scott		
+84875		20241105-GEN	STR	State Representative	082		DEF	Defeated	DEM	Florida Democratic Party	Oslund	Arthur	D.	N						CLL		Oslund	Arthur		
+85880		20241105-GEN	STR	State Representative	087		DEF	Defeated	DEM	Florida Democratic Party	Osta	Sienna		Y								Osta	Sienna		
+84670		20241105-GEN	CTJ	Circuit Judge	013	036	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Oster	Cynthia	S.	Y								Oster	Michael	I.	
+83782		20241105-GEN	STR	State Representative	085		ELE	Elected	REP	Republican Party of Florida	Overdorf	Toby		N						MRT		Rizzuti	Renee		
+87432		20241105-GEN	STR	State Representative	070		ELE	Elected	REP	Republican Party of Florida	Owen	Michael		N						ALA		Jones	William	S.	
+84004		20241105-GEN	STR	State Representative	026		DEF	Defeated	REP	Republican Party of Florida	Owens	Addie		N						ALA		Jones	William		
+84007		20241105-GEN	STR	State Representative	048		DEF	Defeated	REP	Republican Party of Florida	Owens	Deborah "Debbie"		N						POL		Watkins	Nancy	H.	
+84500		20241105-GEN	CTJ	Circuit Judge	012	016	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Padar	Donna	Marie	N						SAR		Cassidy	John	R.	
+84495		20241105-GEN	CTJ	Circuit Judge	011	029	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Padron	Cristobal	David	N						DAD		Padron	Dazheyra	C	
+86318		20241105-GEN	PLB	Port LaBelle Community Development District		004	ELE	Elected	NPA	No Party Affiliation (Partisan)	Parantha	Sherry		N						HEN		To Be Designated			
+87814		20241105-GEN	STS	State Senator	005		DEF	Defeated	WRI	Write-In	Parker	Vernon	Lee	N						DUV		Parker IV	Vernon	Lee	
+84776		20241105-GEN	STS	State Senator	003		DEF	Defeated	DEM	Florida Democratic Party	Parks	Daryl		N						LEO		Haggard	Michael		
+84229		20241105-GEN	STS	State Senator	035		DEF	Defeated	REP	Republican Party of Florida	Parlatore	Vincent		Y								Parlatore	Vincent		
+84583		20241105-GEN	CTJ	Circuit Judge	015	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Parnofiello	John	J.	Y								Braunstein	Alex		
+83859		20241105-GEN	STR	State Representative	028		ELE	Elected	REP	Republican Party of Florida	Partington	Bill		Y								Scudiero	Mike		
+83797		20241105-GEN	USR	United States Representative	007		DEF	Defeated	DEM	Florida Democratic Party	Pastrana	Allek		N						SEM					
+84684		20241105-GEN	CTJ	Circuit Judge	018	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Patel-Dookhoo	Jigisa		Y								Patel-Dookhoo	Jigisa		
+84039		20241105-GEN	STR	State Representative	050		DEF	Defeated	DEM	Florida Democratic Party	Patterson-James	Bonnie		N						POL		Gay	Andrew		
+84303		20241105-GEN	CTJ	Circuit Judge	013	044	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Peacock	Emily	A.	N						HIL		Peacock	Michael	J.	
+83892		20241105-GEN	CTJ	Circuit Judge	006	009	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Pearlman	Nicole		N						PIN		Jodoin	Jamie	C.	
+87804		20241105-GEN	STR	State Representative	120		DNQ	Did Not Qualify	REP	Republican Party of Florida	Peixoto	Jose		N						MON		Peixoto	Jose	Felix	
+84646		20241105-GEN	USR	United States Representative	025		DEF	Defeated	DEM	Florida Democratic Party	Perelman	Jennifer	"Jen"	N						BRO					
+83543		20241105-GEN	STR	State Representative	116		ELE	Elected	REP	Republican Party of Florida	Perez	Daniel	A.	N						DAD		Fiore	Anthony		
+84265		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Perez-Serrato	Armando		N											
+84242		20241105-GEN	USR	United States Representative	014		DEF	Defeated	REP	Republican Party of Florida	Perry	Neelam	Taneja	N						PIN					
+83744		20241105-GEN	STR	State Representative	078		ELE	Elected	REP	Republican Party of Florida	Persons-Mulicka	Jenna		N						LEE		Fenner	Noreen	A.	
+84219		20241105-GEN	USR	United States Representative	014		DEF	Defeated	REP	Republican Party of Florida	Peters	John		Y											
+84497		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Peterson	Brent	Alan	N											
+85052		20241105-GEN	CTJ	Circuit Judge	009	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Peyton	Alicia	L.	N						ORA		Ortiz	Jessica		
+84971		20241105-GEN	CTJ	Circuit Judge	017	001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Phillips	Carol-Lisa		Y								Payne	Todd	S.	
+84391		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Phillips	Dean		N											
+85875		20241105-GEN	STR	State Representative	056		DEF	Defeated	REP	Republican Party of Florida	Phillips	Kirk		N						PAS		Phillips	Julie		
+84452		20241105-GEN	STR	State Representative	107		DEF	Defeated	DEM	Florida Democratic Party	Pierre	Faudlin		N						BRO		Brown	Yolanda		
+84244		20241105-GEN	STA	State Attorney	008		DEF	Defeated	DEM	Florida Democratic Party	Pierre-Antoine	Yvens		N						ALA		Burnette	Matthew		
+87611		20241105-GEN	EWC	Englewood Water District		004	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Pinkiewicz	Dennis		N						SAR		Pinkiewicz	Margaret		
+83806		20241105-GEN	STS	State Senator	037		ELE	Elected	DEM	Florida Democratic Party	Pizzo	Jason		Y								Pizzo	Jason		
+83647		20241105-GEN	STR	State Representative	036		ELE	Elected	REP	Republican Party of Florida	Plakon	Rachel		N						SEM		McMillan	Matthew		
+83665		20241105-GEN	STR	State Representative	037		ELE	Elected	REP	Republican Party of Florida	Plasencia	Susan		N						ORA		Fenner	Noreen	A.	
+87603		20241105-GEN	STR	State Representative	023		WIT	Withdrew	NPA	No Party Affiliation (Partisan)	Polemeni	Michael	Anthony	N						CIT		Polemeni	Theresa	A.	
+84701		20241105-GEN	STR	State Representative	084		DEF	Defeated	DEM	Florida Democratic Party	Poli	Andi		N						STL		Kirchner	Josephine		
+84551		20241105-GEN	USR	United States Representative	027		DNQ	Did Not Qualify	REP	Republican Party of Florida	Polo	Frank		N						DAD					
+84252		20241105-GEN	STR	State Representative	098		DEF	Defeated	DEM	Florida Democratic Party	Pooler	Shelton	A.	N						BRO		Pooler	Shelton	Aundrea	
+83689		20241105-GEN	STR	State Representative	119		ELE	Elected	REP	Republican Party of Florida	Porras	Juan	Carlos	N						DAD		Quintana	Brian	A.	
+84512		20241105-GEN	CTJ	Circuit Judge	020	002	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Porter	J.	Frank	N						LEE		Porter	J.	Frank	
+84485		20241105-GEN	CTJ	Circuit Judge	017	010	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Porth	Ari	Abraham	Y								Zimmerer	Charles		
+83728		20241105-GEN	USR	United States Representative	008		WIT	Withdrew	REP	Republican Party of Florida	Posey	Bill		N						BRE					
+85869		20241105-GEN	STR	State Representative	080		DEF	Defeated	WRI	Write-In	Post	Patrick		N						CLL		Post	Patrick		
+83932		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Powell	Sykema		N						HIL					
+88556		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Powers	Christin	Noel	N						LEO					
+83902		20241105-GEN	STR	State Representative	074		DEF	Defeated	REP	Republican Party of Florida	Pozzie	Michelle		N						SAR		Jodoin	Jamie	C	
+84378		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Prascak	Mark	Richard	N											
+84965		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Pratt	Jordan		N						DUV		Pratt	Christine	K.	
+84013		20241105-GEN	CTJ	Circuit Judge	007	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Preddy	Rose Marie		Y								Perry	Robert		
+84364		20241105-GEN	STR	State Representative	013		DEF	Defeated	DEM	Florida Democratic Party	Priestly Jackson	Brenda	A.	N						DUV		Jackson	DeAndre'	L	
+84160		20241105-GEN	STR	State Representative	107		WIT	Withdrew	DEM	Florida Democratic Party	Prime	Pierre		N						DAD		Prime	Pierre		
+83832		20241105-GEN	STR	State Representative	018		DEF	Defeated	REP	Republican Party of Florida	Primrose	Nick		N						STJ		Heitmeyer	Rich		
+83971		20241105-GEN	STS	State Senator	033		DEF	Defeated	DEM	Florida Democratic Party	Proia	Christopher		N						LEE		Proia	Christopher	Joseph	
+83953		20241105-GEN	STA	State Attorney	017		ELE	Elected	DEM	Florida Democratic Party	Pryor	Harold	Fernandez	N						BRO		Brown	Yolanda		
+87565		20241105-GEN	STR	State Representative	042		DEF	Defeated	REP	Republican Party of Florida	Pull	Gregory		N						ORA		Fenner	Noreen	A.	
+88580		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Pullings	Richard	Wesley	N						TAY					
+85866		20241105-GEN	STR	State Representative	056		DEF	Defeated	DEM	Florida Democratic Party	Pura	William	"Willie"	N						PAS		Pura	William	V.	
+83975		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Quigley	Robert	Allen	N											
+85401		20241105-GEN	USR	United States Representative	009		DEF	Defeated	REP	Republican Party of Florida	Quinones	John "Q"		N						OSC					
+84760		20241105-GEN	CTJ	Circuit Judge	010	016	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Rafool	Brandon	Jon	Y								Rafool	Brandon	Jon	
+84374		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	REP	Republican Party of Florida	Ramaswamy	Vivek		N											
+86021		20241105-GEN	STR	State Representative	116		DEF	Defeated	DEM	Florida Democratic Party	Ramos	Nicolas		N						DAD		Ramos	Nicolas	A.	
+84923		20241105-GEN	CTJ	Circuit Judge	006	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ramsberger	Thomas		N						PIN		Ramsberger	Thomas	Mark	
+87827		20241105-GEN	STR	State Representative	047		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Rangel	Ricardo		N						OSC		Rangel	Ricardo		
+86161		20241105-GEN	TOL	Tolomato Community Development District		001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ray	David		N						STJ		Ray	David		
+85027		20241105-GEN	DCA	District Court of Appeal	001		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Ray	Stephanie		Y								Ray	Stephanie	W.	
+83631		20241105-GEN	STR	State Representative	062		ELE	Elected	DEM	Florida Democratic Party	Rayner	Michele	K.	N						PIN		Brill	Jonathan		
+84559		20241105-GEN	CTJ	Circuit Judge	020	006	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Redd	Tracey	L.	Y								Fenner	Noreen	A.	
+84627		20241105-GEN	STR	State Representative	118		ELE	Elected	REP	Republican Party of Florida	Redondo	Mike		N						DAD		Fiore	Anthony		
+84130		20241105-GEN	STR	State Representative	073		DEF	Defeated	DEM	Florida Democratic Party	Reich	Derek		N						SAR		Reich	Derek		
+83964		20241105-GEN	STR	State Representative	090		DEF	Defeated	REP	Republican Party of Florida	Reicherter	Bill		N						PAL		Williams	Sean		
+84176		20241105-GEN	USR	United States Representative	009		DNQ	Did Not Qualify	REP	Republican Party of Florida	Rentas	Wanda		N						OSC					
+85674		20241105-GEN	STR	State Representative	047		DEF	Defeated	DEM	Florida Democratic Party	Revelles	Maria		N						OSC		Revelles	Maria	R.	
+84440		20241105-GEN	STR	State Representative	119		DEF	Defeated	DEM	Florida Democratic Party	Reyes	Marcos		N						DAD		Reyes	Marcos		
+84952		20241105-GEN	CTJ	Circuit Judge	017	045	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ribas Jr	Alberto		N						BRO		Marks	Alan		
+84241		20241105-GEN	STR	State Representative	093		DNQ	Did Not Qualify	REP	Republican Party of Florida	Rios	Christian		Y								Rios	Lela		
+85422		20241105-GEN	USR	United States Representative	020		DNQ	Did Not Qualify	REP	Republican Party of Florida	Rivera	Hector		N						DAD					
+86746		20241105-GEN	STR	State Representative	046		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Rivera	Ivan	A.	N						OSC		Rivera	Ivan	A.	
+83552		20241105-GEN	STR	State Representative	112		ELE	Elected	REP	Republican Party of Florida	Rizo	Alex		N						DAD		Riesco	Jose	A.	
+83652		20241105-GEN	STR	State Representative	076		DNQ	Did Not Qualify	REP	Republican Party of Florida	Roach	Spencer		N						LEE		Fenner	Noreen		
+84515		20241105-GEN	CTJ	Circuit Judge	004	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Roberson	Eric		N						DUV		Jones	William	S.	
+84473		20241105-GEN	CTJ	Circuit Judge	014	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Roberts	Russell	S.	N						LEO		Fenner	Noreen	A.	
+83466		20241105-GEN	STR	State Representative	104		ELE	Elected	DEM	Florida Democratic Party	Robinson	Felicia	Simone	N						DAD		Bowles	Donna		
+84282		20241105-GEN	CTJ	Circuit Judge	017	032	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Robinson	Michael	A.	Y								Brunson	Anthony		
+83451		20241105-GEN	STR	State Representative	071		ELE	Elected	REP	Republican Party of Florida	Robinson	Will		N						MAN		Robinson	Eric		
+83940		20241105-GEN	STR	State Representative	014		WIT	Withdrew	LPF	Libertarian Party of Florida	Robison	Ronald	Tracy	N						DUV		Sohol	Joseph		
+84165		20241105-GEN	USR	United States Representative	014		DEF	Defeated	REP	Republican Party of Florida	Rochford	Robert	"Rocky"	N						HIL					
+87578		20241105-GEN	LOX	Loxahatchee River Environmental Control District		005	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Rockoff	Stephen	B.	N						PAL		To Be Designated			
+84436		20241105-GEN	STR	State Representative	098		DEF	Defeated	DEM	Florida Democratic Party	Rodrigues	Emily		N						BRO		Rodrigues	Emily		
+84594		20241105-GEN	CTJ	Circuit Judge	005	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Rogers	Steven	G.	Y								Rogers	Steven	Glen	
+88572		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Rojas	Iris	Margarita	N						HIL					
+83828		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Romagnano	Chase	Anderson	N						ESC					
+84435		20241105-GEN	STR	State Representative	098		ELE	Elected	DEM	Florida Democratic Party	Rosenwald	Mitch		N						BRO		Bennett	Greg		
+87621		20241105-GEN	LOX	Loxahatchee River Environmental Control District		002	DNQ	Did Not Qualify	NOP	No Party Affiliation (nonpartisan offices)	Rostock	Tyler		N						PAL		To Be Designated			
+83746		20241105-GEN	STR	State Representative	094		WIT	Withdrew	REP	Republican Party of Florida	Roth	Rick		N						PAL		Mixon	Candie	Vitani	
+84681		20241105-GEN	CTJ	Circuit Judge	017	019	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Rothschild	Michael	Ian	Y								Leader	Michael	D.	
+85059		20241105-GEN	DCA	District Court of Appeal	002		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Rothstein-Youakim	Susan	H.	N						HIL		Youakim	Samir	Maurice	
+84624		20241105-GEN	CTJ	Circuit Judge	015	024	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Rowe	Cymonie	S.	Y								Rowe	Cymonie	S.	
+86535		20241105-GEN	SEB	Sebastian Inlet Tax District		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Rowland	Michael	J.	Y								To Be Designated			
+83670		20241105-GEN	STR	State Representative	003		ELE	Elected	REP	Republican Party of Florida	Rudman	Joel		N						SAN		Fenner	Noreen	A.	
+84626		20241105-GEN	CTJ	Circuit Judge	012	012	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ruhl	Maria		N						SAR		Robinson	Eric		
+85162		20241105-GEN	USS	United States Senator			DEF	Defeated	DEM	Florida Democratic Party	Rush	Brian		N						HIL					
+84426		20241105-GEN	USR	United States Representative	005		ELE	Elected	REP	Republican Party of Florida	Rutherford	John	H.	Y											
+83906		20241105-GEN	USR	United States Representative	011		WIT	Withdrew	REP	Republican Party of Florida	Sabatini	Anthony		N						LAK					
+84324		20241105-GEN	CTJ	Circuit Judge	004	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Sacks	Jonathan		N						DUV		Morcom	Nicholas	W	
+84758		20241105-GEN	USR	United States Representative	027		ELE	Elected	REP	Republican Party of Florida	Salazar	Maria	Elvira	N						DAD					
+84761		20241105-GEN	CTJ	Circuit Judge	005	007	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Saltsman	Derek		N						SUM		Saltsman	Harlan	Derek	
+83792		20241105-GEN	STR	State Representative	001		ELE	Elected	REP	Republican Party of Florida	Salzman	Michelle		Y								Fenner	Noreen	A	
+84622		20241105-GEN	STR	State Representative	012		DEF	Defeated	DEM	Florida Democratic Party	Sandlin	Benjamin	Frierson	N						DUV		Sandlin	Julia		
+84107		20241105-GEN	STR	State Representative	107		DEF	Defeated	DEM	Florida Democratic Party	Sanon-Jules Olivo	Christine		N						DAD		Stewart	Suika	K	
+84087		20241105-GEN	CTJ	Circuit Judge	011	047	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Santovenia	Maria	de Jesús	Y								Maggiolo	Gloria		
+83912		20241105-GEN	STR	State Representative	078		DEF	Defeated	DEM	Florida Democratic Party	Sapp	Howard		N						LEE		Sapp	Howard		
+83716		20241105-GEN	STR	State Representative	020		ELE	Elected	REP	Republican Party of Florida	Sapp	Judson		N						CLA		Watkins	Nancy	H	
+85108		20241105-GEN	SCJ	Supreme Court Justice			RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Sasso	Meredith		Y								Sasso	Meredith		
+83935		20241105-GEN	STR	State Representative	064		DNQ	Did Not Qualify	REP	Republican Party of Florida	Saul	Michael	William	N						HIL		Zmistowski	Michael		
+83943		20241105-GEN	STR	State Representative	106		DEF	Defeated	DEM	Florida Democratic Party	Saunders	Joe		N						DAD		Kuhn	Maria		
+86858		20241105-GEN	STR	State Representative	106		DEF	Defeated	NPA	No Party Affiliation (Partisan)	Saunders Scott	Mo		N						DAD		Saunders Scott	Maureen		
+85198		20241105-GEN	USR	United States Representative	004		DEF	Defeated	WRI	Write-In	Schaefer	Todd		N						NAS					
+83987		20241105-GEN	STA	State Attorney	018		ELE	Elected	REP	Republican Party of Florida	Scheiner	William		Y								Scheiner	William		
+84486		20241105-GEN	STR	State Representative	080		DEF	Defeated	DEM	Florida Democratic Party	Schlayer	Mitchel		N						LEE		Brown	Rachel	D	
+84056		20241105-GEN	USR	United States Representative	016		DEF	Defeated	DEM	Florida Democratic Party	Schneider	Jan		N						SAR					
+83889		20241105-GEN	USR	United States Representative	008		DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Schuman	Henry	R.	N						BRE					
+85060		20241105-GEN	STR	State Representative	115		DEF	Defeated	DEM	Florida Democratic Party	Schwartz	Norma	Perez	N						DAD		Sergio	Alfonsina		
+84459		20241105-GEN	USR	United States Representative	023		DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Scott	Christine		N						BRO					
+84564		20241105-GEN	CTJ	Circuit Judge	015	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Scott	Reid	Parker	Y								Romano	John		
+84508		20241105-GEN	USS	United States Senator			ELE	Elected	REP	Republican Party of Florida	Scott	Rick		N						LEO					
+83779		20241105-GEN	PUB	Public Defender	008		ELE	Elected	DEM	Florida Democratic Party	Scott	Stacy	Ann	Y								Scott	Stacy	Ann	
+84764		20241105-GEN	CTJ	Circuit Judge	009	041	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Shaffer	Laura		N						ORA		Shaffer	Laura		
+83532		20241105-GEN	STS	State Senator	035		ELE	Elected	DEM	Florida Democratic Party	Sharief	Barbara		N						BRO		Jonnet	Denise		
+85428		20241105-GEN	STR	State Representative	024		DEF	Defeated	DEM	Florida Democratic Party	Shaw	Robert	L.	N						MRN		Brown	Otis	L.	
+84517		20241105-GEN	STS	State Senator	019		DEF	Defeated	REP	Republican Party of Florida	Sheridan	Charles "Chuck"		N						BRE		McArdle	Suzanne		
+83496		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Sherman	Jasmine		N											
+83994		20241105-GEN	STR	State Representative	027		DEF	Defeated	REP	Republican Party of Florida	Shives	Steve		N						MRT		Shives	Justin		
+83445		20241105-GEN	STR	State Representative	007		ELE	Elected	REP	Republican Party of Florida	Shoaf	Jason		N						GUL		Fiore	Anthony		
+86906		20241105-GEN	STS	State Senator	007		DEF	Defeated	REP	Republican Party of Florida	Shoar	David		N						SAR		Robinson	Eric		
+84017		20241105-GEN	STR	State Representative	091		DEF	Defeated	DEM	Florida Democratic Party	Shooster	Jay		N						PAL		Kato	Natalie		
+84682		20241105-GEN	CTJ	Circuit Judge	015	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Shull	Darren		Y								LeeBove	Kim		
+84544		20241105-GEN	STS	State Senator	021		DEF	Defeated	REP	Republican Party of Florida	Siamas	John		N						PIN		Siamas	John		
+84186		20241105-GEN	STA	State Attorney	015		WIT	Withdrew	DEM	Florida Democratic Party	Silva	Rolando		N						PAL		Silva	Lisa		
+83666		20241105-GEN	STS	State Senator	003		ELE	Elected	REP	Republican Party of Florida	Simon	Corey		N						LEO		Dupree	Abby		
+83909		20241105-GEN	CTJ	Circuit Judge	011	066	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Simon	Lourdes		Y								Jones	Karen		
+87819		20241105-GEN	STR	State Representative	027		DEF	Defeated	LPF	Libertarian Party of Florida	Simpson Jr	Dennis	M.	N						LAK		Simpson	Dennis	M	
+84014		20241105-GEN	STR	State Representative	074		DEF	Defeated	DEM	Florida Democratic Party	Simpson	Nancy	M. H.	N						SAR		Simpson	Tyler		
+84487		20241105-GEN	PUB	Public Defender	014		ELE	Elected	REP	Republican Party of Florida	Sims	Henry	Mark	N						JAC		Garcia	June		
+84724		20241105-GEN	CTJ	Circuit Judge	006	032	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Siracusa	Pat		N						PIN					
+83482		20241105-GEN	STR	State Representative	031		ELE	Elected	REP	Republican Party of Florida	Sirois	Tyler		N						BRE		Watkins	Nancy	H.	
+84103		20241105-GEN	STR	State Representative	027		DEF	Defeated	REP	Republican Party of Florida	Sirolli	Beckie		N						MRN		White	Wendy		
+84699		20241105-GEN	CTJ	Circuit Judge	010	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Sites	William "Bill"		N						POL		Sites	William		
+83643		20241105-GEN	STR	State Representative	092		ELE	Elected	DEM	Florida Democratic Party	Skidmore	Kelly		N						PAL		Skidmore	Kelly		
+84917		20241105-GEN	USR	United States Representative	021		DNQ	Did Not Qualify	REP	Republican Party of Florida	Skrbic	Ljubo		N						PAL					
+84553		20241105-GEN	STR	State Representative	117		DEF	Defeated	REP	Republican Party of Florida	Slawson	Beatrice		N						DAD		Slawson	Beatrice		
+84066		20241105-GEN	CTJ	Circuit Judge	014	011	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Smiley	Elijah		Y								Smiley	Kathy		
+83901		20241105-GEN	STS	State Senator	017		ELE	Elected	DEM	Florida Democratic Party	Smith	Carlos	Guillermo	N						ORA		Brown	Yolanda		
+83637		20241105-GEN	STR	State Representative	038		ELE	Elected	REP	Republican Party of Florida	Smith	David		N						SEM		Fenner	Noreen	A	
+84154		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	REP	Republican Party of Florida	Smith	Dr. Joe		N						PAL					
+85056		20241105-GEN	DCA	District Court of Appeal	006		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Smith	Jared		N						POL		Smith	Jared	Edward	
+84259		20241105-GEN	STR	State Representative	030		DEF	Defeated	DEM	Florida Democratic Party	Smith	Kelly		N						VOL		Anderson	Wendy		
+84742		20241105-GEN	CTJ	Circuit Judge	007	001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Smith	R.	Lee	Y								Miller	Joseph	C.	
+84481		20241105-GEN	STR	State Representative	067		DEF	Defeated	REP	Republican Party of Florida	Smith	Ronrico	"Rico"	N						HIL		Watkins	Nancy	H.	
+83809		20241105-GEN	CTJ	Circuit Judge	018	017	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Smith-Rodriguez	Kristen		N						BRE		Smith-Rodriguez	Kristen		
+84969		20241105-GEN	CTJ	Circuit Judge	009	045	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Snure	Michael	James	Y								Snure	Judy	U.	
+83660		20241105-GEN	STR	State Representative	086		ELE	Elected	REP	Republican Party of Florida	Snyder	John		N						LEO		Fenner	Noreen		
+84523		20241105-GEN	USR	United States Representative	014		DEF	Defeated	LPF	Libertarian Party of Florida	Snyder	Nathaniel	T.	N						HIL					
+88642		20241105-GEN	PRE	President of the United States			DEF	Defeated	ASP	American Solidarity Party of Florida	Sonski	Peter		N						LEO					
+83905		20241105-GEN	USR	United States Representative	009		ELE	Elected	DEM	Florida Democratic Party	Soto	Darren		N						OSC					
+85233		20241105-GEN	DCA	District Court of Appeal	005		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Soud	Adrian	G.	Y								Soud	Adrian	G.	
+84524		20241105-GEN	CTJ	Circuit Judge	018	024	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Souto	Melissa	Dyan	N						SEM		Colley	Amy		
+84636		20241105-GEN	CTJ	Circuit Judge	020	026	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Spader Porter	Lisa		Y								Porter	Lisa	S.	
+84428		20241105-GEN	USR	United States Representative	023		DEF	Defeated	REP	Republican Party of Florida	Spalding	Carla		N						BRO					
+83887		20241105-GEN	USR	United States Representative	025		WIT	Withdrew	REP	Republican Party of Florida	Spalding	Carla	A	N						BRO					
+84676		20241105-GEN	CTJ	Circuit Judge	018	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Speicher	Kathryn		N						BRE		Speicher	Kathryn	Michele	
+84200		20241105-GEN	USR	United States Representative	016		DEF	Defeated	REP	Republican Party of Florida	Speir	Eddie		N						MAN					
+85931		20241105-GEN	STR	State Representative	045		ELE	Elected	DEM	Florida Democratic Party	Spencer	Leonard		N						ORA		Brill	Jonathan		
+85019		20241105-GEN	USR	United States Representative	024		DEF	Defeated	WRI	Write-In	Spicer	Lavern		N						DAD					
+83895		20241105-GEN	CTJ	Circuit Judge	006	009	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Spurlock	Kate		Y								Fenner	Noreen	A.	
+83957		20241105-GEN	STR	State Representative	019		DNQ	Did Not Qualify	REP	Republican Party of Florida	St. George	James		N						LEO		Fenner	Noreen	A	
+79039		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Stagg	Silvia		N						DAD					
+84022		20241105-GEN	STR	State Representative	047		ELE	Elected	REP	Republican Party of Florida	Stark	Paula	A.	N						OSC		Davis	Joel	C.	
+83807		20241105-GEN	STR	State Representative	055		ELE	Elected	REP	Republican Party of Florida	Steele	Kevin	M.	N						PAS		White	Wendy		
+88647		20241105-GEN	PRE	President of the United States			DEF	Defeated	GRE	Green Party of Florida, Inc.	Stein	Jill		N						LEO					
+55049		20241105-GEN	STR	State Representative	113		WIT	Withdrew	DEM	Florida Democratic Party	Steinberg	Richard	L.	N						DAD		Steinberg	Richard	L.	
+84527		20241105-GEN	STA	State Attorney	015		DEF	Defeated	REP	Republican Party of Florida	Stern	Sam		Y								White	Wendy		
+83831		20241105-GEN	USR	United States Representative	017		ELE	Elected	REP	Republican Party of Florida	Steube	Greg		N						SAR					
+84633		20241105-GEN	USR	United States Representative	003		DEF	Defeated	REP	Republican Party of Florida	Stevens	Alec		N						MRN					
+83709		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Stewart	Benjamin		N											
+85402		20241105-GEN	USR	United States Representative	006		DEF	Defeated	DEM	Florida Democratic Party	Stockton III	James	David	N						MRN					
+84163		20241105-GEN	STR	State Representative	104		WIT	Withdrew	DEM	Florida Democratic Party	Stone	Gillean		N						DAD		Stone	Gillean		
+85636		20241105-GEN	STR	State Representative	085		DEF	Defeated	DEM	Florida Democratic Party	Stortstrom	Lisa	Marie	N						SAR		Stortstrom	Lisa	Marie	
+87360		20241105-GEN	STR	State Representative	076		DNQ	Did Not Qualify	REP	Republican Party of Florida	Strand	John		N						CLL		Brewer	James	Troy	
+84550		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Stried	Christopher		N						CLL					
+84306		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	REP	Republican Party of Florida	Stuckenberg	David	James	N						HIL					
+83950		20241105-GEN	STR	State Representative	048		DEF	Defeated	REP	Republican Party of Florida	Stuckey	Amilee	Marie	N						POL		Caraway	Sarah		
+84575		20241105-GEN	STR	State Representative	039		DEF	Defeated	DEM	Florida Democratic Party	Summersill	Marsha		N						ORA		Brill	Jonathan		
+84501		20241105-GEN	CTJ	Circuit Judge	015	006	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Surber	Melanie		Y								LeeBove	Kim		
+84477		20241105-GEN	CTJ	Circuit Judge	020	001	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Swift	Carolyn		N						LEE		Swift Jr	Richard	J.	
+84379		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	REP	Republican Party of Florida	Swift	Rachel	Hannah "MoHawk''	N											
+79949		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Swing	Michael	D.	N						LEO					
+84712		20241105-GEN	CTJ	Circuit Judge	005	030	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Takac	Michael		N						LAK		Takac	Michael		
+83499		20241105-GEN	STR	State Representative	009		ELE	Elected	DEM	Florida Democratic Party	Tant	Allison		N						LEO		Green	Shelby		
+84973		20241105-GEN	STR	State Representative	072		DEF	Defeated	REP	Republican Party of Florida	Tatem	Rich		N						MAN		Fenner	Noreen		
+83686		20241105-GEN	STR	State Representative	052		ELE	Elected	REP	Republican Party of Florida	Temple	John		N						ALA		Jones	William	S.	
+84068		20241105-GEN	STR	State Representative	089		ELE	Elected	DEM	Florida Democratic Party	Tendrich	Debra		N						PAL		Stern	Karen		
+86315		20241105-GEN	STR	State Representative	031		DEF	Defeated	DEM	Florida Democratic Party	Terry	Joanne	R.	N						BRE		Terry	Joanne	R.	
+88632		20241105-GEN	PRE	President of the United States			DEF	Defeated	CPF	Constitution Party of Florida	Terry	Randall		N											
+84727		20241105-GEN	USR	United States Representative	023		DEF	Defeated	REP	Republican Party of Florida	Thelusca	Joe		N						PAL					
+84928		20241105-GEN	DCA	District Court of Appeal	001		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Thomas	Bradford	L.	N						LEO		Thomas	Bradford	L.	
+84671		20241105-GEN	CTJ	Circuit Judge	013	016	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Thomas	Cheryl	K.	Y								Thomas	Fredrick	T.	
+84053		20241105-GEN	STR	State Representative	118		WIT	Withdrew	REP	Republican Party of Florida	Thomas	Ernest	"Ernie"	N						DAD		Thomas	Ernest	"Ernie"	
+85025		20241105-GEN	DCA	District Court of Appeal	001		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	Thomas	M.	Kemmerly	Y								Thomas	Mary	Kemmerly	
+87635		20241105-GEN	STS	State Senator	019		DNQ	Did Not Qualify	REP	Republican Party of Florida	Thomas	Timothy	Ray	N						BRE		Jodoin	Jamie	C.	
+84079		20241105-GEN	STR	State Representative	024		DNQ	Did Not Qualify	REP	Republican Party of Florida	Thomas-Lang	Nadege		N						MRN		Thomas-Lang	Nadege		
+83724		20241105-GEN	STS	State Senator	015		ELE	Elected	DEM	Florida Democratic Party	Thompson	Geraldine	F.	N						ORA		Thompson III	Emerson	R.	
+86714		20241105-GEN	ECW	Lehigh Acres Municipal Services Improvement Dist		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Thompson	Rebecca		N						LEE		Thompson	Rebecca		
+84111		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NPA	No Party Affiliation (Partisan)	Thompson	Sylvania		N						VOL					
+84093		20241105-GEN	CTJ	Circuit Judge	011	080	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Tinkler Mendez	Marisa		N						DAD		Gamba	Tomas		
+83553		20241105-GEN	STR	State Representative	051		ELE	Elected	REP	Republican Party of Florida	Tomkow	Josie		N						POL		Fenner	Noreen	A	
+85101		20241105-GEN	CTJ	Circuit Judge	005	019	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Toner Jr	Stephen	E.	Y								Toner	Scott	Robert	
+83723		20241105-GEN	STS	State Senator	025		DEF	Defeated	DEM	Florida Democratic Party	Torres	Carmen		Y								Booth Jr	Carl		
+84930		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	REP	Republican Party of Florida	Toulme Jr	Alix	Christopher	N						PAS					
+83916		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	WRI	Write-In	Toulme Jr	Alix	Christopher	N						HIL					
+84491		20241105-GEN	CTJ	Circuit Judge	017	057	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Towbin Singer	Michele		Y								Singer	Scott		
+83674		20241105-GEN	STR	State Representative	084		ELE	Elected	REP	Republican Party of Florida	Trabulsy	Dana		N						STL		Fenner	Noreen	A.	
+83654		20241105-GEN	STR	State Representative	030		ELE	Elected	REP	Republican Party of Florida	Tramont	Chase		N						VOL		Fenner	Noreen	A.	
+84239		20241105-GEN	STR	State Representative	022		DEF	Defeated	DEM	Florida Democratic Party	Trask	Amy		N						ALA		Trask	Amy	Jane	
+84102		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	IND	Independent Party of Florida	Travis	Brian	M.	N											
+84073		20241105-GEN	STR	State Representative	120		DEF	Defeated	DEM	Florida Democratic Party	Travis	Michael		N						MON		Travis	Michael		
+83922		20241105-GEN	PUB	Public Defender	018		ELE	Elected	REP	Republican Party of Florida	Trettis	Blaise		Y								Trettis	Robert	Blaise	
+83638		20241105-GEN	STS	State Senator	013		ELE	Elected	REP	Republican Party of Florida	Truenow	Keith		N						LAK		Millner	Debbie		
+84375		20241105-GEN	PRE	President of the United States			ELE	Elected	REP	Republican Party of Florida	Trump	Donald	J.	N											
+83836		20241105-GEN	STR	State Representative	083		ELE	Elected	REP	Republican Party of Florida	Tuck	Kaylee		N						HIG		Jodoin	Jamie	C.	
+86248		20241105-GEN	GBA	Gasparilla Island Bridge Authority		003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Tucker	Drew		N						LEE		To Be Designated			
+84520		20241105-GEN	CTJ	Circuit Judge	017	042	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Usan	Michael	A.	N						BRO		Usan	Jacob		
+84358		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	DEM	Florida Democratic Party	Uygur	Cenk		N											
+83634		20241105-GEN	STR	State Representative	064		ELE	Elected	DEM	Florida Democratic Party	Valdes	Susan	L.	N						HIL		Brill	Jonathan		
+84003		20241105-GEN	STR	State Representative	048		DEF	Defeated	REP	Republican Party of Florida	Valentin	Benny		N						POL		Cruz	Enny	R	
+84344		20241105-GEN	USR	United States Representative	001		DEF	Defeated	DEM	Florida Democratic Party	Valimont	Gay		N						SAN					
+84542		20241105-GEN	STR	State Representative	029		WIT	Withdrew	REP	Republican Party of Florida	Vazquez	Adam		N						VOL		Vazquez	Adam		
+83771		20241105-GEN	CTJ	Circuit Judge	011	043	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Venzer	Ellen	Sue	Y								Jones	Karen		
+83976		20241105-GEN	CTJ	Circuit Judge	011	015	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Verde-Yanez	Maria	Elena	N						DAD		Riesco	Jose	A.	
+86366		20241105-GEN	TOL	Tolomato Community Development District		003	WIT	Withdrew	NOP	No Party Affiliation (nonpartisan offices)	Vetter	Anthony		N						STJ		Vetter	Anthony		
+84251		20241105-GEN	CTJ	Circuit Judge	017	056	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Viamontes	Francis	I.	Y								Troche	Dorka		
+84000		20241105-GEN	PUB	Public Defender	009		ELE	Elected	DEM	Florida Democratic Party	Vickers	Melissa		N						ORA		Ortiz	Jessica		
+84164		20241105-GEN	STR	State Representative	031		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Vitale	Marina	Ann	N						BRE		Vitale	Marina	Ann	
+83655		20241105-GEN	STS	State Senator	025		WIT	Withdrew	REP	Republican Party of Florida	Vivaldi Jr.	Peter	A.	N						ORA		Vivaldi Jr.	Peter	A.	
+83925		20241105-GEN	CTJ	Circuit Judge	011	058	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Vizcaino	Diana		Y								Riesco	Jose	A.	
+87164		20241105-GEN	STR	State Representative	118		DEF	Defeated	DEM	Florida Democratic Party	Vodola	Joel		N						ORA		Vodola	Joel		
+84592		20241105-GEN	STR	State Representative	023		DEF	Defeated	DEM	Florida Democratic Party	Vowels	Judith		N						CIT		Vowels	Judith		
+86567		20241105-GEN	STR	State Representative	014		DEF	Defeated	DEM	Florida Democratic Party	Wakefield-Gamble	Therese	V.	N						DUV		Wakefield-Gamble	Therese	V.	
+83640		20241105-GEN	STR	State Representative	093		DEF	Defeated	DEM	Florida Democratic Party	Waldron	Katherine		N						PAL		Gibbs	Leslie	James	
+83904		20241105-GEN	CTJ	Circuit Judge	008	008	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Walker	Gloria	R.	N						ALA		Walker	Gloria	R	
+85512		20241105-GEN	STS	State Senator	015		WIT	Withdrew	DEM	Florida Democratic Party	Walker	Walter	James	N						ORA		Walker	Walter	James	
+84639		20241105-GEN	STR	State Representative	066		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Wallace	Breianna	Faye	N						HIL		Brill	Jonathan		
+83938		20241105-GEN	CTJ	Circuit Judge	011	036	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Walsh	Lisa	Sharon	Y								Piedra	Jorge		
+84291		20241105-GEN	USR	United States Representative	006		ELE	Elected	REP	Republican Party of Florida	Waltz	Michael		N						VOL					
+84926		20241105-GEN	CTJ	Circuit Judge	010	006	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Ward	David	V.	Y								Ward	David	V.	
+84494		20241105-GEN	STA	State Attorney	016		ELE	Elected	REP	Republican Party of Florida	Ward	Dennis	W.	Y								Hormechea	Mirna		
+83878		20241105-GEN	STR	State Representative	061		DNQ	Did Not Qualify	DEM	Florida Democratic Party	Warner	Michael	James	N						PIN		Warner	Michael	James	
+84246		20241105-GEN	STA	State Attorney	013		DEF	Defeated	DEM	Florida Democratic Party	Warren	Andrew	H.	Y								Brill	Jonathan		
+84904		20241105-GEN	CTJ	Circuit Judge	001	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Warrick	Steven	C.	Y								Warrick	Steven	C.	
+85151		20241105-GEN	USR	United States Representative	025		ELE	Elected	DEM	Florida Democratic Party	Wasserman Schultz	Debbie		N						BRO					
+85329		20241105-GEN	CTJ	Circuit Judge	010	014	WIT	Withdrew	NOP	No Party Affiliation (nonpartisan offices)	Waters	John	C.	Y								Waters	John	C.	
+84112		20241105-GEN	STR	State Representative	020		DEF	Defeated	REP	Republican Party of Florida	Watts	Jamie		N						PUT		Soncrant	Lawrence	Wayne	
+83731		20241105-GEN	USR	United States Representative	011		ELE	Elected	REP	Republican Party of Florida	Webster	Daniel		N						SUM					
+84203		20241105-GEN	PUB	Public Defender	017		ELE	Elected	DEM	Florida Democratic Party	Weekes	Gordon		Y								Michaelson	Steven		
+84363		20241105-GEN	CTJ	Circuit Judge	017	038	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Weekes	John "Johnny"		N						BRO		Weekes	John		
+83951		20241105-GEN	STR	State Representative	094		ELE	Elected	REP	Republican Party of Florida	Weinberger	Meg		N						ALA		Jones	William	S	
+84279		20241105-GEN	USR	United States Representative	013		DEF	Defeated	DEM	Florida Democratic Party	Weinkrantz	Mark		N						PIN					
+84484		20241105-GEN	USR	United States Representative	023		DEF	Defeated	REP	Republican Party of Florida	Weinroth	Robert	S.	N						PAL					
+84623		20241105-GEN	CTJ	Circuit Judge	015	029	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Weiss	Daliah	H.	N						PAL		Weiss	Jason		
+83816		20241105-GEN	STR	State Representative	032		DEF	Defeated	REP	Republican Party of Florida	Weldon	Dave		Y								Jones	William	S	
+84396		20241105-GEN	USR	United States Representative	009		DNQ	Did Not Qualify	REP	Republican Party of Florida	Wells	Jordan		N						DUV					
+84214		20241105-GEN	USR	United States Representative	003		DEF	Defeated	DEM	Florida Democratic Party	Wells	Tom		N						ALA					
+88630		20241105-GEN	PRE	President of the United States			DNQ	Did Not Qualify	NAT	Florida Natural Law Party	West	Cornel		N											
+84656		20241105-GEN	CTJ	Circuit Judge	006	035	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Westine	Lauralee	Ganson	Y								Westine	Lauralee	Ganson	
+84100		20241105-GEN	CTJ	Circuit Judge	002	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Wheeler	Robert	R.	N						LEO		Heitmeyer	Rich		
+83735		20241105-GEN	PRE	President of the United States			NQP	Did Not Qualify for PPP	REP	Republican Party of Florida	Whigham	Nikki		N						POL					
+83773		20241105-GEN	STS	State Senator	001		WIT	Withdrew	REP	Republican Party of Florida	White	Frank		N						ALA		Jones	William	S.	
+84964		20241105-GEN	DCA	District Court of Appeal	006		RET	Retained	NOP	No Party Affiliation (nonpartisan offices)	White	Keith		Y								White	Keith	F.	
+84110		20241105-GEN	USR	United States Representative	010		DEF	Defeated	DEM	Florida Democratic Party	White	V. "Issa"		N						ORA					
+84456		20241105-GEN	CTJ	Circuit Judge	004	007	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Whittington	Steven	B.	Y								Poindexter	James	C.	
+87361		20241105-GEN	GBA	Gasparilla Island Bridge Authority		005	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Wickwire	Emerson	M.	N						LEE		To Be Designated			
+84236		20241105-GEN	USR	United States Representative	014		DNQ	Did Not Qualify	NLP	No Labels Party of Florida	Wiggins	Lloyd	A.	N						HIL					
+85327		20241105-GEN	USR	United States Representative	021		DEF	Defeated	REP	Republican Party of Florida	Wiles	Rick		N						STL					
+85625		20241105-GEN	STR	State Representative	070		DEF	Defeated	DEM	Florida Democratic Party	Wilkins	Luther	Keith	N						MAN		Cooper	Randal	R.	
+84460		20241105-GEN	CTJ	Circuit Judge	004	024	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Wilkinson	Gary	L.	Y								Scott	William	J.	
+84691		20241105-GEN	STR	State Representative	049		DEF	Defeated	REP	Republican Party of Florida	Wilkinson	Randy		N						POL		Wilkinson	Randy		
+84725		20241105-GEN	CTJ	Circuit Judge	006	023	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Williams	Amy	Martha	N						PIN		Jodoin	Jamie	C.	
+84506		20241105-GEN	CTJ	Circuit Judge	012	003	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Williams	Charles	E.	Y								Fudge-Schustik	Lisa		
+84129		20241105-GEN	STA	State Attorney	015		DEF	Defeated	DEM	Florida Democratic Party	Williams	Craig		N						PAL		Williams	Craig	A	
+84082		20241105-GEN	USS	United States Senator			DNQ	Did Not Qualify	DEM	Florida Democratic Party	Williams	Jason		N						IND					
+84657		20241105-GEN	CTJ	Circuit Judge	001	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Williams	Thomas		Y								Williams	Thomas	Hood	
+85446		20241105-GEN	CTJ	Circuit Judge	009	037	DEF	Defeated	NOP	No Party Affiliation (nonpartisan offices)	Willis	Jason		N						OSC		Willis	Christine		
+84516		20241105-GEN	CTJ	Circuit Judge	015	025	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Willis	Sarah		Y								Willis	Sarah		
+84158		20241105-GEN	PUB	Public Defender	003		ELE	Elected	REP	Republican Party of Florida	Wilson Jr	Cliff		N						CLM		Willson Jr.	Clifton "Cliff"	William	
+83995		20241105-GEN	USR	United States Representative	024		ELE	Elected	DEM	Florida Democratic Party	Wilson	Frederica		N						DAD					
+83860		20241105-GEN	STR	State Representative	048		WIT	Withdrew	REP	Republican Party of Florida	Wilson	Lynn		N						SAR		Robinson	Eric		
+84664		20241105-GEN	CTJ	Circuit Judge	009	037	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Wilson	Tanya	Davis	N						ORA		Wilson	Tanya	Davis	
+84693		20241105-GEN	USR	United States Representative	021		DEF	Defeated	DEM	Florida Democratic Party	Witkop	Thomas		N						PAL					
+84258		20241105-GEN	CTJ	Circuit Judge	013	014	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Wolfe	Mark		Y								Seward	John	D	
+84298		20241105-GEN	CTJ	Circuit Judge	017	058	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Wood	Marina	Garcia	Y								Payne	Todd	Stewart	
+83812		20241105-GEN	STR	State Representative	105		ELE	Elected	DEM	Florida Democratic Party	Woodson	Marie		N						BRO		Woodson	Marie	P.	
+85213		20241105-GEN	USR	United States Representative	002		DEF	Defeated	REP	Republican Party of Florida	Woodward	Rhonda		N						BAY					
+83793		20241105-GEN	STR	State Representative	022		XTL	Transferred to Local	REP	Republican Party of Florida	Woody	Robert		N						ALA		Jones	William	S.	
+84806		20241105-GEN	STR	State Representative	081		DEF	Defeated	DEM	Florida Democratic Party	Work	Charles	Robert "Chuck"	N						CLL		Work	Charles	R.	
+83830		20241105-GEN	STA	State Attorney	009		ELE	Elected	DEM	Florida Democratic Party	Worrell	Monique		N						ORA		Brill	Jonathan		
+84390		20241105-GEN	STR	State Representative	006		DEF	Defeated	DEM	Florida Democratic Party	Wyche	Jerry		N						BAY		Zaiger	Christopher	Scott	
+83850		20241105-GEN	STR	State Representative	033		DEF	Defeated	DEM	Florida Democratic Party	Yantz	Anthony		N						BRE		Yantz	Amber		
+83663		20241105-GEN	STR	State Representative	025		ELE	Elected	REP	Republican Party of Florida	Yarkosky	Taylor		N						LAK		Heitmeyer	Rich		
+83550		20241105-GEN	STR	State Representative	056		ELE	Elected	REP	Republican Party of Florida	Yeager	Brad		N						PAS		White	Wendy		
+84109		20241105-GEN	PUB	Public Defender	002		ELE	Elected	DEM	Florida Democratic Party	Yeary	Jessica	Joan	N						LEO		Heitmeyer	Rich		
+84504		20241105-GEN	CTJ	Circuit Judge	014	013	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Young	Brandon	J.	N						HOL		Young	Brandon	J	
+84665		20241105-GEN	USR	United States Representative	025		WIT	Withdrew	WRI	Write-In	Young	Rubin		N						DAD					
+84925		20241105-GEN	CTJ	Circuit Judge	009	026	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Young	Tom		N						ORA		Jaeger	Thomas	J.	
+84464		20241105-GEN	CTJ	Circuit Judge	014	006	ELE	Elected	NOP	No Party Affiliation (nonpartisan offices)	Young Gay	Shonna		Y								Fenner	Noreen	A.	
+83884		20241105-GEN	STR	State Representative	089		DEF	Defeated	REP	Republican Party of Florida	Zapata	Daniel		N						PAL		Vincent	Ethan		

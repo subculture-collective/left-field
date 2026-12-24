@@ -35,6 +35,16 @@ import type { RawPrimaryContest, StatePrimaryAdapter } from "../state-primary-re
  *   District 4. Every congressional district reaches into Clark County.
  *
  * Minor-party and nonpartisan candidates appear on the general ballot only.
+ *
+ * The June 11, 2024 primary is read from the same page of that year
+ * ("2024 Official Statewide Primary Election Results"), from the Internet
+ * Archive's capture of March 14, 2025, the earliest that holds the results (the
+ * captures of 2024 are the Incapsula stub). Only its State Senate contests
+ * are read: the 10 seats elected that year, two of them with a primary in
+ * only one party. Unopposed nominees are not read from the candidate lists;
+ * state-primary-results-earlier.ts records them as made without a primary.
+ * Each candidate's county columns must add up to the total printed beside
+ * it.
  */
 const SOURCES: readonly StateGeneralSource[] = [
   {
@@ -82,14 +92,18 @@ const officeOf = (title: string): Office | null => {
 };
 const keyOf = (office: Office, party: string): string => `${office.office}|${office.district ?? ""}|${party}`;
 
-function parseResults(html: string): Map<string, RawPrimaryContest> {
+function parseResults(html: string, only?: Office["office"]): Map<string, RawPrimaryContest> {
   const contests = new Map<string, RawPrimaryContest>();
   for (const block of html.matchAll(/<strong>([^<]+) \(([A-Za-z ]+)\)<\/strong>([\s\S]*?)<\/table>/g)) {
     const office = officeOf(decode(block[1]!));
-    if (!office) continue;
+    if (!office || (only && office.office !== only)) continue;
     const party = PARTIES[block[2]!] ?? fail(`PARTY:${block[1]}:${block[2]}`);
-    const candidates = [...block[3]!.matchAll(/<tr>\s*<td>([^<]+)<\/td>\s*<td>[^<]*<\/td>\s*<td>([\d,]+)<\/td>/g)]
-      .map((row) => ({ name: decode(row[1]!), votes: Number(row[2]!.replace(/,/g, "")) }))
+    const candidates = [...block[3]!.matchAll(/<tr>\s*<td>([^<]+)<\/td>\s*<td>[^<]*<\/td>\s*<td>([\d,]+)<\/td>((?:\s*<td>[^<]*<\/td>)*)/g)]
+      .map((row) => {
+        const votes = Number(row[2]!.replace(/,/g, "")), counties = [...row[3]!.matchAll(/<td>([\d,]+)<\/td>/g)].map((cell) => Number(cell[1]!.replace(/,/g, "")));
+        if (counties.reduce((sum, value) => sum + value, 0) !== votes) fail(`COUNTY_SUM:${block[1]}:${party}:${decode(row[1]!)}`);
+        return { name: decode(row[1]!), votes };
+      })
       .filter((candidate) => candidate.name !== "NONE OF THESE CANDIDATES");
     if (candidates.length === 0) fail(`NO_CANDIDATES:${block[1]}:${party}`);
     const key = keyOf(office, party);
@@ -188,4 +202,16 @@ export const NEVADA_PRIMARY: StatePrimaryAdapter = {
     "nv-2026-primary-clark-contests-candidates-pdf": 1,
   },
   parse,
+};
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const NEVADA_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "NV",
+  authority: "Nevada Secretary of State, official primary results",
+  system: "partisan",
+  sources: [
+    { id: "nv-2024-primary-election-summary-html", url: "https://web.archive.org/web/20250314144736id_/https://www.nvsos.gov/SOSelectionPages/results/2024StatewidePrimary/ElectionSummary.aspx", path: "data/source/rapid/state-primary/nv/2024-primary-election-summary.html", cycleYear: 2024, electionDate: "2024-06-11", note: "Official statewide primary results page, from the Internet Archive's capture of the official URL (the host refuses this network); the State Senate contests are read." },
+  ],
+  expectedContests: { "nv-2024-primary-election-summary-html": 12 },
+  parse: (bytes) => [...parseResults(bytes.toString("utf8"), "state_upper").values()],
 };

@@ -211,6 +211,25 @@ export const OKLAHOMA_BOOK: ContactFilter = {
   leaks: (text) => text.split("\n").flatMap((line, index) => OKLAHOMA_FILER.test(line) ? [{ line: index + 1, rule: "city" }] : []),
 };
 
+// --- Colorado: biennial abstract ------------------------------------------------------------------------------------
+
+/** The heading of the abstract's primary result pages. Every other page is left out, the directory of officials with their addresses and phones among them. */
+export const COLORADO_PRIMARY_PAGE = "Primary Election Results - June 25, 2024";
+const primaryPage = (page: string): boolean => page.split("\n").some((line) => line.trim() === COLORADO_PRIMARY_PAGE);
+
+/** The abstract runs to 182 pages. The text keeps the primary's result pages; the others stay as empty pages, so page numbers hold. */
+export const COLORADO_ABSTRACT: ContactFilter = {
+  blank: (text) => text.split("\f").map((page) => primaryPage(page) ? page : "").join("\f"),
+  leaks: (text) => {
+    let line = 1;
+    return text.split("\f").flatMap((page) => {
+      const at = line;
+      line += page.split("\n").length - 1;
+      return page.trim() === "" || primaryPage(page) ? [] : [{ line: at, rule: "page" }];
+    });
+  },
+};
+
 // --- Connecticut: ballot lookup data -------------------------------------------------------------------------------
 
 /** The part of the text that is the `candidateIds` object, found by brace matching so that no other key is touched. */

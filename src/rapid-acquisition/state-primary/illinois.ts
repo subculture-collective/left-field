@@ -101,3 +101,53 @@ export const ILLINOIS_PRIMARY: StatePrimaryAdapter = {
   expectedContests: { "il-2026-primary-official-canvass-pdf": 272 },
   parse: (bytes) => parse(bytes),
 };
+
+/**
+ * Illinois State Board of Elections, official vote totals of the March 19, 2024
+ * general primary (GP2024Tot.txt, Downloadable Vote Totals): a tab-delimited
+ * Latin-1 file with one row per candidate statewide, every office and party.
+ * Only the State Senate rows ("22ND SENATE") are read; the 2024 ballot held 24
+ * of the 59 districts. The board prints unopposed candidates and marks no
+ * nominee, so no winner is recorded. The file has no write-in rows.
+ */
+const SOURCES_2024: readonly StateGeneralSource[] = [
+  {
+    id: "il-2024-primary-vote-totals-txt",
+    url: "https://elections.il.gov/NewDocDisplay.aspx?khDtbt6dhc8zLboSZnz8zqVh5SQVox7uAOAe2nieWDAlNyd4%2btjArHsz9xVXIJ4p6Y57u3FvWw0%2bgnNWdT3uKyV44EJPSNKJqSNPoTMrt%2fmA2Vga9kq1Ze1iXEwZay4hPK3eAEa%2f2we615l6oeLwg6WnqfsqBpfS0q%2bmbe1kY9qqK4nL4jdXPvz3PxN7kL%2fldHLhodL0QRQ%3d",
+    path: "data/source/rapid/state-primary/il/2024-primary-totals.txt",
+    cycleYear: 2024,
+    electionDate: "2024-03-19",
+    note: "Official vote totals file, GP2024Tot.txt: State Senate contests of both parties, unopposed candidates included.",
+  },
+];
+
+const unquote = (value: string): string => value.replace(/^"(.*)"$/, "$1").replace(/""/g, '"').trim();
+
+function parse2024(bytes: Buffer): RawPrimaryContest[] {
+  const lines = bytes.toString("latin1").split(/\r?\n/).filter((line) => line.trim() !== "");
+  const header = lines[0]!.split("\t").map(unquote);
+  const column = (name: string): number => { const index = header.indexOf(name); return index >= 0 ? index : fail(`COLUMN_MISSING:${name}`); };
+  const officeCol = column("OfficeName"), firstCol = column("CanFirstName"), lastCol = column("CanLastName"), votesCol = column("Votes"), partyCol = column("PartyAbbrev"), seatsCol = column("VoteFor");
+  const contests = new Map<string, { district: string; party: string; candidates: { name: string; votes: number }[] }>();
+  for (const line of lines.slice(1)) {
+    const cells = line.split("\t").map(unquote);
+    const match = cells[officeCol]!.match(/^(\d+)(?:ST|ND|RD|TH) SENATE$/);
+    if (!match) continue;
+    if (cells[seatsCol] !== "1" || !/^\d+$/.test(cells[votesCol]!) || cells[partyCol] === "") fail(`ROW:${line}`);
+    const district = match[1]!, party = cells[partyCol]!, key = `${district}|${party}`;
+    const entry = contests.get(key) ?? { district, party, candidates: [] };
+    entry.candidates.push({ name: `${cells[firstCol]} ${cells[lastCol]}`.replace(/\s+/g, " ").trim(), votes: Number(cells[votesCol]) });
+    contests.set(key, entry);
+  }
+  return [...contests.values()].map(({ district, party, candidates }) => ({ office: "state_upper", district, rawParty: party, candidates }));
+}
+
+/** Read into `state-primary-results-2023-2025-v1`, never into the 2026 package. */
+export const ILLINOIS_SENATE_2024_PRIMARY: StatePrimaryAdapter = {
+  stateCode: "IL",
+  authority: "Illinois State Board of Elections, official vote totals",
+  system: "partisan",
+  sources: SOURCES_2024,
+  expectedContests: { "il-2024-primary-vote-totals-txt": 34 },
+  parse: (bytes) => parse2024(bytes),
+};
