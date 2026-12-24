@@ -34,11 +34,11 @@ describe("rapid primary projection v18", () => {
       sourceAbsentDistrictCount: 0,
       status: "parsed",
     });
-  }, 30_000);
+  });
 
   it("rejects score escalation", () => {
     const value = structuredClone(buildHousePrimaryProjectionV18()) as unknown as Record<string, unknown>;
     (value.observations as Record<string, unknown>[]).find((row) => row.observationId === "ms:primary:2026:02")!.scoreEligible = true;
     expect(() => validateHousePrimaryProjectionV18(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V18_INVALID");
-  }, 30_000);
+  });
 });

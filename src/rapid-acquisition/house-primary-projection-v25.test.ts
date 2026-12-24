@@ -11,7 +11,7 @@ describe("rapid House-primary projection v25", () => {
       [2024, "NV-01", "source_absent", null], [2024, "NV-03", "parsed", 36_937], [2024, "NV-04", "parsed", 38_945],
       [2026, "NV-01", "source_blocked", null], [2026, "NV-03", "source_blocked", null], [2026, "NV-04", "source_blocked", null],
     ]);
-  }, 30_000);
+  });
 
   it("rejects a coherent absent-result and 2026-result fabrication", () => {
     const baseline = buildHousePrimaryProjectionV25();
@@ -20,5 +20,5 @@ describe("rapid House-primary projection v25", () => {
       Object.assign(row, { parseStatus: "parsed", missingReason: null, sourceLockIds: ["fabricated"], sourceContestId: "fabricated", candidateCount: 1, votes: 1, sourceWinnerStatus: "not_marked_by_source", resultAuthorityStatus: "archived_official_statewide_primary_results_page" });
       expect(() => validateHousePrimaryProjectionV25(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V25_INVALID");
     }
-  }, 45_000);
+  });
 });

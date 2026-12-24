@@ -38,7 +38,7 @@ describe("rapid primary projection v19", () => {
       status: "source_absent",
       missingByReason: [{ reason: "source_absent_no_disposition_inference", count: 1 }],
     });
-  }, 30_000);
+  });
 
   it("rejects a fabricated contest or score", () => {
     const value = structuredClone(buildHousePrimaryProjectionV19()) as unknown as Record<string, unknown>;
@@ -48,5 +48,5 @@ describe("rapid primary projection v19", () => {
     row.votes = 0;
     row.scoreEligible = true;
     expect(() => validateHousePrimaryProjectionV19(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V19_INVALID");
-  }, 30_000);
+  });
 });

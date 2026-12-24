@@ -21,7 +21,7 @@ describe("Tennessee state-legislative primary results", () => {
     const changed = structuredClone(value) as unknown as { contests: { formulaEligible: boolean }[] };
     changed.contests[0].formulaEligible = true;
     expect(() => validateTennesseeStateLegislativeResults(changed)).toThrow("TENNESSEE_STATE_LEGISLATIVE_RESULTS_INVALID");
-  }, 30_000);
+  });
 
   it("is source-bound to the retained official workbooks", () => {
     const lock = JSON.parse(readFileSync("data/source-lock.json", "utf8")) as { entries: readonly { id: string }[] };

@@ -39,11 +39,11 @@ describe("rapid South Carolina House-primary results v2", () => {
       ["6904", "Republican", "04"], ["6905", "Republican", "06"],
       ["6906", "Democratic", "07"],
     ]);
-  }, 30_000);
+  });
 
   it("rejects lifecycle escalation", () => {
     const value = structuredClone(buildSouthCarolinaPrimaryResultsV2()) as unknown as Record<string, unknown>;
     (value.sourceAbsences as Record<string, unknown>[])[0]!.scoreEligible = true;
     expect(() => validateSouthCarolinaPrimaryResultsV2(value)).toThrow("SOUTH_CAROLINA_RESULTS_V2_INVALID");
-  }, 30_000);
+  });
 });

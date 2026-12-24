@@ -8,11 +8,11 @@ describe("rapid House-primary projection v10", () => {
     expect(value.observations.filter((row) => row.stateCode === "TN").map((row) => [row.cycleYear,row.parseStatus,row.votes,row.candidateCount,row.sourceWinnerStatus])).toEqual([[2022,"parsed",70506,3,"not_marked_by_source"],[2024,"parsed",40759,4,"not_marked_by_source"],[2026,"source_blocked",null,null,null]]);
     expect(value.observations.every((row) => !row.scoreEligible && row.winner === null && row.identity === null)).toBe(true);
     expect(buildHousePrimaryCoverageLedgerV10(value).rows.filter((row) => row.stateCode === "TN").map((row) => [row.cycleYear,row.status,row.parsedDistrictCount])).toEqual([[2022,"parsed",1],[2024,"parsed",1],[2026,"source_blocked",0]]);
-  }, 30000);
+  });
 
   it("rejects lifecycle escalation", () => {
     const value = structuredClone(buildHousePrimaryProjectionV10()) as unknown as Record<string, unknown>;
     (value.observations as Record<string, unknown>[])[0]!.scoreEligible = true;
     expect(() => validateHousePrimaryProjectionV10(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V10_INVALID");
-  }, 30000);
+  });
 });

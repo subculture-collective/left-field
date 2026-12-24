@@ -29,12 +29,12 @@ describe("rapid House-primary projection v12", () => {
       [2022,"parsed",1,0], [2024,"source_absent",0,1], [2026,"source_blocked",0,0],
     ]);
     expect(value.observations.every((row) => !row.scoreEligible && row.winner === null && row.identity === null)).toBe(true);
-  }, 30_000);
+  });
 
   it("rejects a fabricated contest for the source-absent row", () => {
     const value = structuredClone(buildHousePrimaryProjectionV12()) as unknown as Record<string, unknown>;
     const row = (value.observations as Record<string, unknown>[]).find((item) => item.observationId === "sc:primary:2024:06")!;
     row.parseStatus = "parsed"; row.sourceContestId = "fabricated"; row.votes = 0;
     expect(() => validateHousePrimaryProjectionV12(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V12_INVALID");
-  }, 30_000);
+  });
 });

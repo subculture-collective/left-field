@@ -10,6 +10,6 @@ describe("Alabama rapid House-primary results", () => {
     expect(value.runoffEvidence.totalVotes).toBe(35968);
     expect(value.results.every((row) => row.sourceWinnerStatus === "not_marked_by_source" && row.winnerIdentity === null && !row.scoreEligible)).toBe(true);
     expect(validateAlabamaPrimaryResults(value)).toEqual(value);
-  }, 30000);
+  });
   it("rejects lifecycle escalation", () => { const value = structuredClone(buildAlabamaPrimaryResults()) as unknown as Record<string, unknown>; (value.results as Record<string, unknown>[])[0]!.scoreEligible = true; expect(() => validateAlabamaPrimaryResults(value)).toThrow("ALABAMA_RESULTS_INVALID"); }, 30000);
 });

@@ -9,6 +9,6 @@ describe("rapid House-primary projection v16", () => {
       expect.objectContaining({ observationId: "mo:primary:2022:01", parseStatus: "parsed", candidateCount: 5, votes: 94_018, sourceWinnerStatus: "not_marked_by_source", winner: null, identity: null, scoreEligible: false }),
       expect.objectContaining({ observationId: "mo:primary:2022:05", parseStatus: "parsed", candidateCount: 2, votes: 70_546, sourceWinnerStatus: "not_marked_by_source", winner: null, identity: null, scoreEligible: false }),
     ]);
-  }, 30_000);
+  });
   it("rejects lifecycle escalation", () => { const value = structuredClone(buildHousePrimaryProjectionV16()) as unknown as Record<string, unknown>; (value.observations as Record<string, unknown>[]).find((row) => row.observationId === "mo:primary:2022:01")!.scoreEligible = true; expect(() => validateHousePrimaryProjectionV16(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V16_INVALID"); }, 30_000);
 });

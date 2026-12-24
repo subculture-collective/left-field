@@ -11,12 +11,12 @@ describe("rapid House-primary projection v24", () => {
       [2024, "WI-02", "parsed", 149_897], [2024, "WI-04", "parsed", 85_428],
       [2026, "WI-02", "future_event", null], [2026, "WI-04", "future_event", null],
     ]);
-  }, 30_000);
+  });
 
   it("rejects a coherent 2026 result fabrication", () => {
     const value = structuredClone(buildHousePrimaryProjectionV24()) as unknown as Record<string, unknown>;
     const row = (value.observations as Record<string, unknown>[]).find((item) => item.stateCode === "WI" && item.cycleYear === 2026)!;
     Object.assign(row, { parseStatus: "parsed", missingReason: null, sourceLockIds: ["wi-2024-primary-us-house-canvass"], sourceContestId: "fabricated", candidateCount: 1, votes: 1 });
     expect(() => validateHousePrimaryProjectionV24(value)).toThrow("HOUSE_PRIMARY_PROJECTION_V24_INVALID");
-  }, 30_000);
+  });
 });
