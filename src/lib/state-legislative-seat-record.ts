@@ -275,16 +275,16 @@ interface Count {
 const fromGeneral = (contest: StateGeneralContest): Count => ({
   contestId: contest.contestId, kind: "general", ballotParty: null, majorParty: null, electionDate: contest.electionDate, special: contest.electionKind === "special_general", position: contest.position, round: "first",
   places: contest.seats, certified: contest.resultStatus !== "unofficial", lines: contest.candidates.map(({ name, party, rawParty, votes, writeIn }) => ({ name, party: party === "Democratic" || party === "Republican" ? party : rawParty.trim(), votes, writeIn })), totalVotes: contest.totalVotes,
-  markedWinners: contest.winners ?? null, uncounted: false,
+  markedWinners: contest.winners ?? null, uncounted: contest.unopposedWithoutCount === true,
   // The contest cites its first count only; the package holds the later count's winners.
-  ...(contest.winners ? { settledBy: { value: "A later official count, a ranked-choice final round or a runoff, named the winner. The votes here are the first count.", sourceIds: [STATE_LEGISLATIVE_GENERAL_RESULTS.id] } } : {}),
+  ...(contest.winners && !contest.unopposedWithoutCount ? { settledBy: { value: "A later official count, a ranked-choice final round or a runoff, named the winner. The votes here are the first count.", sourceIds: [STATE_LEGISLATIVE_GENERAL_RESULTS.id] } } : {}),
   sourceIds: [contest.sourceId],
 });
 
 const fromPrimary = (contest: StatePrimaryContest): Count => ({
   contestId: contest.contestId, kind: contest.system === "partisan" ? "party_primary" : "all_party_primary", ballotParty: contest.system === "partisan" ? contest.party ?? contest.rawParty : null, majorParty: contest.party,
   electionDate: contest.electionDate, special: contest.special, position: contest.position, round: contest.stage === "runoff" ? "runoff" : "first",
-  places: contest.advance, certified: contest.countStatus === "certified", lines: contest.candidates.map((candidate) => ({ ...candidate, party: contest.system === "partisan" ? contest.party ?? contest.rawParty ?? "" : "" })), totalVotes: contest.totalVotes,
+  places: contest.advance, certified: contest.countStatus === "certified", lines: contest.candidates.map((candidate) => ({ ...candidate, party: contest.system === "partisan" ? contest.party ?? contest.rawParty ?? "" : candidate.party ?? "" })), totalVotes: contest.totalVotes,
   markedWinners: contest.sourceMarkedWinners, uncounted: contest.unopposedWithoutCount,
   ...(contest.settledBySourceId ? { settledBy: { value: "The count did not decide the nominee. A separate official record did.", sourceIds: [contest.settledBySourceId] } } : {}),
   sourceIds: [contest.sourceId],

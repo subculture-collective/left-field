@@ -1,7 +1,9 @@
 import { readPinnedPackage, readRetainedSource, readSourceLock, type SourceLock } from "./intake/source-lock";
 import type { EvidenceParty } from "./evidence-party";
 import { byteCompare, hash } from "./shared";
-import { parsedSourceId, pdfLayoutExtractId, readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
+import { parsedParentIds, parsedSourceId, readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
+import { LOUISIANA_LEGISLATIVE_PRIMARY } from "./state-primary/louisiana";
+import { MISSISSIPPI_LEGISLATIVE_PRIMARY } from "./state-primary/mississippi";
 import { NEW_JERSEY_LEGISLATIVE_PRIMARY } from "./state-primary/new-jersey";
 import { VIRGINIA_LEGISLATIVE_PRIMARY } from "./state-primary/virginia";
 import { parseStatePrimaryAdapter, type StatePrimaryAdapter, type StatePrimaryContest } from "./state-primary-results-2026";
@@ -51,13 +53,13 @@ export interface EarlierStatePrimaryResults {
   readonly packageSha256: string;
 }
 
-export const EARLIER_STATE_PRIMARY_ADAPTERS: readonly StatePrimaryAdapter[] = [NEW_JERSEY_LEGISLATIVE_PRIMARY, VIRGINIA_LEGISLATIVE_PRIMARY];
+export const EARLIER_STATE_PRIMARY_ADAPTERS: readonly StatePrimaryAdapter[] = [LOUISIANA_LEGISLATIVE_PRIMARY, MISSISSIPPI_LEGISLATIVE_PRIMARY, NEW_JERSEY_LEGISLATIVE_PRIMARY, VIRGINIA_LEGISLATIVE_PRIMARY];
 
 export const EARLIER_STATE_PRIMARY_RESULTS = {
   id: "state-primary-results-2023-2025-v1",
   path: "data/metadata/state-primary-results-2023-2025-v1.json",
   url: "urn:dsa-seats:state-primary-results-2023-2025:v1",
-  parentIds: (): string[] => [...EARLIER_STATE_PRIMARY_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap((source) => source.pdfLayoutExtract ? [source.id, pdfLayoutExtractId(source.id)] : [source.id])), STATE_LEGISLATIVE_GENERAL_RESULTS.id],
+  parentIds: (): string[] => [...EARLIER_STATE_PRIMARY_ADAPTERS.flatMap((adapter) => adapter.sources.flatMap(parsedParentIds)), STATE_LEGISLATIVE_GENERAL_RESULTS.id],
 } as const;
 
 const PACKAGE_DOMAIN = "dsa-seats:state-primary-results-2023-2025-package:v1";

@@ -4,7 +4,7 @@ import { evidencePartyOf, type CountStatus, type EvidenceParty } from "./evidenc
 import { STATE_PRIMARY_ADAPTERS } from "./state-primary";
 import type { ContestEvidence } from "./seat-outcome-evidence";
 import { districtKey } from "./state-legislative-roster";
-import { parsedParentIds, parsedSourceId, type StateGeneralSource } from "./state-legislative-general-results";
+import { generalPartyOf, parsedParentIds, parsedSourceId, type StateGeneralSource } from "./state-legislative-general-results";
 
 /**
  * Official 2026 primary returns, one state at a time, for every office the
@@ -48,12 +48,15 @@ export interface RawPrimaryContest {
   readonly settledBySourceId?: string;
   /** Overrides the adapter's system for this contest, e.g. Nebraska's nonpartisan legislature in a partisan state. */
   readonly system?: PrimarySystem;
+  /** An all-party ballot that filled the seat itself, so that nobody went on to a general election: Louisiana's October election, where a majority wins. */
+  readonly decidedHere?: boolean;
   /**
    * `votes` is null only for nominees named by a candidate list without a count (an unopposed primary not
    * printed); then every line is such a nominee, marked `winner`, no more than `seats`. `writeIn` marks an
-   * unnamed write-in or "all others" line; a candidate written in by name is an ordinary line.
+   * unnamed write-in or "all others" line; a candidate written in by name is an ordinary line. `party` is the party
+   * printed beside a name on a ballot every party shares; a party's own primary has it in `rawParty`.
    */
-  readonly candidates: readonly Readonly<{ name: string; votes: number | null; winner?: boolean; writeIn?: boolean }>[];
+  readonly candidates: readonly Readonly<{ name: string; votes: number | null; winner?: boolean; writeIn?: boolean; party?: string }>[];
 }
 
 export interface StatePrimaryAdapter {
@@ -70,6 +73,8 @@ export interface StatePrimaryCandidate {
   readonly name: string;
   readonly votes: number;
   readonly writeIn: boolean;
+  /** On a ballot every party shares, where the count prints it: "Democratic", "Republican", "Independent", or another party as printed. */
+  readonly party?: string;
 }
 
 export interface StatePrimaryContest {
@@ -146,6 +151,8 @@ const normalizedDistrict = (raw: RawPrimaryContest, stateCode: string): string |
   return raw.office === "us_house" ? houseDistrictOf(district) : districtKey(district);
 };
 
+const ballotPartyOf = (printed: string): string => { const party = generalPartyOf(printed); return party === "Other" ? printed.trim() : party; };
+
 export function normalizePrimaryContest(raw: RawPrimaryContest, source: StateGeneralSource, adapter: Pick<StatePrimaryAdapter, "stateCode" | "system">): StatePrimaryContest {
   const stateCode = adapter.stateCode, system = raw.system ?? adapter.system;
   const district = normalizedDistrict(raw, stateCode);
@@ -158,7 +165,7 @@ export function normalizePrimaryContest(raw: RawPrimaryContest, source: StateGen
   const candidates = raw.candidates.map((candidate) => {
     const votes = candidate.votes ?? 0;
     if (!Number.isSafeInteger(votes) || votes < 0) fail(`VOTES_INVALID:${where}:${candidate.name}`);
-    return { name: candidate.name.replace(/\s+/g, " ").trim(), votes, writeIn: candidate.writeIn ?? false };
+    return { name: candidate.name.replace(/\s+/g, " ").trim(), votes, writeIn: candidate.writeIn ?? false, ...(candidate.party === undefined ? {} : { party: system === "partisan" ? fail(`PARTY_IN_PARTY_PRIMARY:${where}:${candidate.name}`) : ballotPartyOf(candidate.party) }) };
   }).sort((left, right) => right.votes - left.votes || byteCompare(left.name, right.name));
   // A primary with only an unnamed write-in line is kept: it shows the party fielded no filed candidate.
   if (candidates.length === 0) fail(`NO_CANDIDATE_LINE:${where}`);
@@ -168,7 +175,7 @@ export function normalizePrimaryContest(raw: RawPrimaryContest, source: StateGen
   const unsigned = {
     contestId: `${stateCode.toLowerCase()}:primary:${source.cycleYear}:${raw.office}:${district === null ? "statewide" : district.replace(/ /g, "-")}${raw.position ? `:pos-${raw.position}` : ""}:${partySlug}:${stage}${special ? ":special" : ""}`,
     stateCode, office: raw.office, district, position: raw.position ?? null, system, rawParty: raw.rawParty, party: raw.rawParty === null ? null : evidencePartyOf(raw.rawParty),
-    stage, special, electionDate: raw.electionDate ?? source.electionDate, seats, advance: system === "partisan" ? seats : ADVANCING[system],
+    stage, special, electionDate: raw.electionDate ?? source.electionDate, seats, advance: system === "partisan" || raw.decidedHere ? seats : ADVANCING[system],
     candidates, totalVotes: candidates.reduce((sum, candidate) => sum + candidate.votes, 0), sourceMarkedWinners: marked.length > 0 ? marked : null,
     unopposedWithoutCount: uncounted.length > 0, countStatus: source.resultStatus === "unofficial" ? "unofficial" as const : "certified" as const, sourceId: source.id,
     ...(raw.settledBySourceId ? { settledBySourceId: raw.settledBySourceId } : {}),

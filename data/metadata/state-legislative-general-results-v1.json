@@ -14,6 +14,8 @@
     "dc-2022-general-certified-results-csv",
     "la-2023-general-runoff-workbook",
     "la-2023-general-runoff-all-sheets-csv-zip",
+    "la-2023-october-results-workbook",
+    "la-2023-october-candidates-csv",
     "nh-2026-house-belknap-workbook",
     "nh-2026-house-carroll-workbook",
     "nh-2026-house-cheshire-workbook",
@@ -527,16 +529,18 @@
       "stateCode": "LA",
       "sourceIds": [
         "la-2023-general-runoff-workbook",
-        "la-2023-general-runoff-all-sheets-csv-zip"
+        "la-2023-general-runoff-all-sheets-csv-zip",
+        "la-2023-october-results-workbook",
+        "la-2023-october-candidates-csv"
       ],
       "cycles": [
         2023
       ],
-      "contests": 20,
-      "lowerContests": 18,
-      "upperContests": 2,
-      "uncontested": 0,
-      "candidateVotes": 175389
+      "contests": 144,
+      "lowerContests": 105,
+      "upperContests": 39,
+      "uncontested": 68,
+      "candidateVotes": 1009653
     },
     {
       "stateCode": "MA",
@@ -160311,6 +160315,169 @@
       "contestSha256": "ca6f1f4f50cf9c0c29d7f174bdc5b30f5c50fe54778272d925b310a615657b24"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:1",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Danny McCormick",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6184,
+          "writeIn": false
+        },
+        {
+          "name": "Randall Liles",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 3134,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9318,
+      "democraticVotes": 0,
+      "republicanVotes": 9318,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "f0834ffa1114d95e70e9fe0cc01d6fe2abb9eb1ff02281c08180480d187f7b99"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:10",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "10",
+      "districtKey": "10",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Wayne McMahen",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Wayne McMahen"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "53436a62f72b26044978e16e2aaa91b5e162b030467a52a0bca3abe3d113d9e9"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:100",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "100",
+      "districtKey": "100",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jason Hughes",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Jason Hughes"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "9eea22844f07ab7574f79fce94e6a2f65db4bde43937c028de2e49bda8bf7392"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:101",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "101",
+      "districtKey": "101",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Vanessa Caston LaFleur",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Vanessa Caston LaFleur"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "1c99c660acd4ff2c6fa9a4b4412b72999e0d18e302ea41634dc3a6c2b73ac4f5"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:102",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "102",
+      "districtKey": "102",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Delisha Boyd",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Delisha Boyd"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "8952220fadcafb01c1fe5d9639bb804e98540d9e247f1b5141d1b0e9a5ff84a1"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:103",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160344,6 +160511,41 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "b2306c552319c5cd9bdf788d640ee95a90502d15e7fef85a4ff7b7864f83e536"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:104",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "104",
+      "districtKey": "104",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Jay\" Gallé",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6260,
+          "writeIn": false
+        },
+        {
+          "name": "John Raymond",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 3468,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9728,
+      "democraticVotes": 0,
+      "republicanVotes": 9728,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "b38a90a41320a79200d7f1cebe1458dd18b35b2322c942eb0e6c8bc021a71cd0"
     },
     {
       "contestId": "la:state-leg-general:2023:lower:105",
@@ -160381,6 +160583,233 @@
       "contestSha256": "164d3896f1205cefb611d091a80d7bf9a2a4d20fcdb58049d37a091cd913727d"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:11",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rashid \"Mon\" Young",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Rashid \"Mon\" Young"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "48a113d0c952ab19a583a6f468e4e3aaf1dc0d22381e3009a22556923abc489e"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:12",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "12",
+      "districtKey": "12",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Christopher \"Chris\" Turner",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Christopher \"Chris\" Turner"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f59538a6ea649a445170f08d052d535a90c6ac2114c19e6f8771ee75de4f0d2f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:13",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "13",
+      "districtKey": "13",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jack G. McFarland",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Jack G. McFarland"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "f7b63d49255e86d2b05bbe8228d2e8ac398ca5eb4ef5717703559ca5a2b9aaa2"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:14",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Michael Echols",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Michael Echols"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "74776bcf1ca444900347c727853b200117928d5d1de2db338aaeba262cdcfd37"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:15",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Foy Gadberry",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5340,
+          "writeIn": false
+        },
+        {
+          "name": "Randall \"Scotty\" Robinson",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4457,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9797,
+      "democraticVotes": 0,
+      "republicanVotes": 9797,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "c81b02032660635c03657a87f4f8c0f588f224042d095acbfaf433797b1a5345"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:16",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Adrian Fisher",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Adrian Fisher"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0d354a0cf38607c51f045523a8b462ca05db4cc9c7fd0e6016e24b31d79bb9bb"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:17",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Patricia \"Pat\" Moore",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Patricia \"Pat\" Moore"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b0f8139f58ca532b8d97bf8d27f06482acdc3e827f0f49170b31050863bc36aa"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:18",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160414,6 +160843,111 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "4093d6a7f9a74f3f596c98dda567fbae9009f3ffd21750945a9bd302695557e1"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:19",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Francis Thompson",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 8622,
+          "writeIn": false
+        },
+        {
+          "name": "\"Norm\" Davis",
+          "rawParty": "IND",
+          "party": "Independent",
+          "votes": 2442,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 11064,
+      "democraticVotes": 0,
+      "republicanVotes": 8622,
+      "democraticMarginPercentagePoints": -77.9,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "327ee459827fce012cf5bcacf831206548ec48dcbe5e06fa55959a9599d440eb"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:2",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "2",
+      "districtKey": "2",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Steven Jackson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2666,
+          "writeIn": false
+        },
+        {
+          "name": "Terence Vinson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2506,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 5172,
+      "democraticVotes": 5172,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "109bcf931e2c2000de32d5e6fdc826504106fd89b3613c77059bc251f97aad22"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:20",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "20",
+      "districtKey": "20",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Neil Riser",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7732,
+          "writeIn": false
+        },
+        {
+          "name": "Kevin Bates",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5788,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 13520,
+      "democraticVotes": 0,
+      "republicanVotes": 13520,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "e74fe412a475eacb8a1c3cf10ba9b8d6e73dd9d617e40170d606a45e7d83da5a"
     },
     {
       "contestId": "la:state-leg-general:2023:lower:21",
@@ -160451,6 +160985,38 @@
       "contestSha256": "9459188e43bd7ee95ec442ed1700eadd65316fb95428c61f2133de343e691a50"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:22",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "22",
+      "districtKey": "22",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Gabe\" Firment",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Gabe\" Firment"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "956dacc73a54e783c2c103a8b10629974148b3b2447c30927cfcd3817eea85a0"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:23",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160484,6 +161050,588 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "7d3cad3417c7bd249e44d552f9eca91def215520d8dfec032d85522f91641024"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:24",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rodney Schamerhorn",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5678,
+          "writeIn": false
+        },
+        {
+          "name": "Clarence Beebe",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 3747,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9425,
+      "democraticVotes": 0,
+      "republicanVotes": 9425,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "8320b47452908f07256489135904a912579719020aa419057e0180c43a6dfdd9"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:25",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "25",
+      "districtKey": "25",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jason Dewitt",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7130,
+          "writeIn": false
+        },
+        {
+          "name": "Patricia \"Trish\" Leleux",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4948,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 12078,
+      "democraticVotes": 0,
+      "republicanVotes": 12078,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "2a619330d2edfc369a7d3460cf77aa2f7705890c63228247a0bbcd76af3b1b10"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:26",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "26",
+      "districtKey": "26",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Ed\" Larvadain III",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 4224,
+          "writeIn": false
+        },
+        {
+          "name": "Sandra Franklin",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1388,
+          "writeIn": false
+        },
+        {
+          "name": "Reddex Washington",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1256,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 6868,
+      "democraticVotes": 6868,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "c2ffa247bb1fb5c9d39ce7b8d198c0cbd50c1c99ed1ee8df8281a759b9fe1199"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:27",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "27",
+      "districtKey": "27",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Mike\" Johnson",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Mike\" Johnson"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "355b73f97070ac0657c423654d4b027e74303d633ffddee044cb2b6ca2038861"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:28",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "28",
+      "districtKey": "28",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Daryl Deshotel",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 8480,
+          "writeIn": false
+        },
+        {
+          "name": "Ramondo \"Ramram\" Ramos",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1929,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10409,
+      "democraticVotes": 1929,
+      "republicanVotes": 8480,
+      "democraticMarginPercentagePoints": -62.9,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "f058581e6659718b0040d6d7d8c69812686e0e0ac8be66b3d3b8849636df3b3c"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:29",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "29",
+      "districtKey": "29",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Edmond Jordan",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Edmond Jordan"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0f28de4d4358bbfb51100276751e350848f7273b2afe0b17333c6db1bd8e30bd"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:3",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "3",
+      "districtKey": "3",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Tammy Phelps",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Tammy Phelps"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2b5abfe7ff5bfbe8d10c8ea17621d30d3b842fc30aeff8eededcc5c8aa53ade6"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:30",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "30",
+      "districtKey": "30",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Charles A. Owen",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5545,
+          "writeIn": false
+        },
+        {
+          "name": "William \"BJ\" Jones",
+          "rawParty": "IND",
+          "party": "Independent",
+          "votes": 967,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 6512,
+      "democraticVotes": 0,
+      "republicanVotes": 5545,
+      "democraticMarginPercentagePoints": -85.2,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "f2e4cce8552c8ea39a8266916795c2a1f8cb42a487d9d13d07992ba0ffdcbaf9"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:31",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "31",
+      "districtKey": "31",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Troy Hebert",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6389,
+          "writeIn": false
+        },
+        {
+          "name": "Jonathan Goudeau I",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4128,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10517,
+      "democraticVotes": 0,
+      "republicanVotes": 10517,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "1dcd13ee18499cf432475958da55048313020e37bbe9d7b49d4054c9a8353844"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:32",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "32",
+      "districtKey": "32",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Dewith Carrier",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Dewith Carrier"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "72cdfce30afde26560359d650b01cda2a6c8e39cfd77f44daf2a9797ee1b3d61"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:33",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "33",
+      "districtKey": "33",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Les\" Farnum",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Les\" Farnum"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b44248590a1a71a3caa3c802be472fb18d77e96b41396aef4c6a7bf7f8e114cb"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:34",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "34",
+      "districtKey": "34",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Wilford Carter, Sr.",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 4599,
+          "writeIn": false
+        },
+        {
+          "name": "Kevin D. Guidry",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2211,
+          "writeIn": false
+        },
+        {
+          "name": "Franklin D. Lewis, Sr.",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 581,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 7391,
+      "democraticVotes": 7391,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "2f375344b95b9b809959f81c54a87b56e78b9211b1744b0925a3f72f15e3f748"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:35",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "35",
+      "districtKey": "35",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Brett Geymann",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Brett Geymann"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "cef5966f159443bd72d78822b3885d3afb73cd0ae3209ab867eef1cbc5c421b4"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:36",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "36",
+      "districtKey": "36",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Phillip E. Tarver",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Phillip E. Tarver"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "812bff607a7ddceb07cf823ddc96fd13f86d4a1ba430658e3db36365dec67450"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:37",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "37",
+      "districtKey": "37",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Troy D. Romero",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Troy D. Romero"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b23dbce105347110245dce581483879ce2de6e40485c1adf541b2921c976ae09"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:38",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "38",
+      "districtKey": "38",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rhonda Leger Butler",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Rhonda Leger Butler"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "07b3caf55bd57ef59e37fd0c6a12894fa5dc8af5e11bb60b823f8567425a6b2f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:39",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "39",
+      "districtKey": "39",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Julie Emerson",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6441,
+          "writeIn": false
+        },
+        {
+          "name": "Mckinley James, Jr.",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2543,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 8984,
+      "democraticVotes": 2543,
+      "republicanVotes": 6441,
+      "democraticMarginPercentagePoints": -43.4,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "2df028fe7cefce4f5e5e4ddd448395115f0b58c8f321daea1bad586dc37e500b"
     },
     {
       "contestId": "la:state-leg-general:2023:lower:4",
@@ -160521,6 +161669,499 @@
       "contestSha256": "f6093f46433d13986e1025c0ebf7a45d2ccac675b13c385a718b3735ab0b61ab"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:40",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "40",
+      "districtKey": "40",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Dustin Miller",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 8853,
+          "writeIn": false
+        },
+        {
+          "name": "Allen Guillory",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2034,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10887,
+      "democraticVotes": 10887,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "573412368e3cf23278ba995b5a037efba8b2228b12afd9c8719430d25d34221d"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:41",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "41",
+      "districtKey": "41",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Phillip R. DeVillier",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Phillip R. DeVillier"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ee68cd3adf03f37846d20f97851652ff533738d3b543d4ea59775268ff49a7cb"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:42",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "42",
+      "districtKey": "42",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chance Henry",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6601,
+          "writeIn": false
+        },
+        {
+          "name": "Douglas J. \"Doug\" LaCombe",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4071,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10672,
+      "democraticVotes": 0,
+      "republicanVotes": 10672,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "6d5eb43e03019d917b52aedfa7a996673c92b1c043d62502a09bf0e0e698a535"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:43",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "43",
+      "districtKey": "43",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Josh\" Carlson",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 9342,
+          "writeIn": false
+        },
+        {
+          "name": "Ludwig Gelobter",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1770,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 11112,
+      "democraticVotes": 1770,
+      "republicanVotes": 9342,
+      "democraticMarginPercentagePoints": -68.1,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "3b2fe60dd3920c080aafbe249d12f5ffed5f9eb122b380fec5b60eba5a17ae4f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:44",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "44",
+      "districtKey": "44",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Tehmi Chassion",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 4098,
+          "writeIn": false
+        },
+        {
+          "name": "Patrick \"Pat\" Lewis",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 3104,
+          "writeIn": false
+        },
+        {
+          "name": "Ravis K. Martinez",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 737,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 7939,
+      "democraticVotes": 7939,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "92bacfee7dccb118c5ffa4ff845881bb4e6f12413bda7f1ff22f5c09387d1a4e"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:45",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "45",
+      "districtKey": "45",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Brach Myers",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7856,
+          "writeIn": false
+        },
+        {
+          "name": "Paul \"Scott\" LeBleu",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2859,
+          "writeIn": false
+        },
+        {
+          "name": "Jupiter Leblanc",
+          "rawParty": "NOPTY",
+          "party": "Other",
+          "votes": 497,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 11212,
+      "democraticVotes": 2859,
+      "republicanVotes": 7856,
+      "democraticMarginPercentagePoints": -44.6,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "2e11ca9df3e32f58519cbcf4eef412363739af48738f879abe4fa1921c9cb87f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:46",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "46",
+      "districtKey": "46",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chad M. Boyer",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Chad M. Boyer"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0d01071b86efef3038aec960e7696b147e78142525e29f9db262e32718c0b611"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:47",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "47",
+      "districtKey": "47",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Ryan Bourriaque",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Ryan Bourriaque"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "da32828e5f97691c8369594869ddd40ee32eb486cae120738d4ed4cbb4cf30d4"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:48",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "48",
+      "districtKey": "48",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Beau\" Beaullieu",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 10681,
+          "writeIn": false
+        },
+        {
+          "name": "David Levy",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1877,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 12558,
+      "democraticVotes": 1877,
+      "republicanVotes": 10681,
+      "democraticMarginPercentagePoints": -70.1,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "9275e9897aa2f1d9902dd8207bf914b757a375ad81220f3b6fe064d55645be46"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:49",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "49",
+      "districtKey": "49",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jacob Landry",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7433,
+          "writeIn": false
+        },
+        {
+          "name": "Sanders \"Sandy\" Derise",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 2331,
+          "writeIn": false
+        },
+        {
+          "name": "David Eaton",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1857,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 11621,
+      "democraticVotes": 0,
+      "republicanVotes": 11621,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "fef275811d6f5437ea43246d554dc0f050c2ecc765d50be8b144d05ab5cb6716"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:5",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "5",
+      "districtKey": "5",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Dennis Bamburg Jr.",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Dennis Bamburg Jr."
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a3eaa11591b54de0a91b645ece2a658a4b371b3f0a8e123eb0ed0d2b145c3295"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:50",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "50",
+      "districtKey": "50",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Vincent St. Blanc III",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7206,
+          "writeIn": false
+        },
+        {
+          "name": "Gloria R. Robertson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2808,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10014,
+      "democraticVotes": 2808,
+      "republicanVotes": 7206,
+      "democraticMarginPercentagePoints": -43.9,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "040f25e0f38fe943d0cb9b5083c7280598f9fe1b613c4f93c70cf6201f6e40b7"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:51",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "51",
+      "districtKey": "51",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Beryl Amedee",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Beryl Amedee"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2eea0c2b7cf5a56e572b0d2735c8e5998be733dfd1a86c1eed7c79bf1e926f32"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:52",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "52",
+      "districtKey": "52",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jerome \"Zee\" Zeringue",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Jerome \"Zee\" Zeringue"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "016e27d02cd08a345f704113ac420cc71e9f625eef0a5560553c045a1bbd5ba0"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:53",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160556,6 +162197,102 @@
       "contestSha256": "5fa3605e04e5613e6e21fb583776aeb8582f36ccd8e2f76fd3b9ff94ccf04346"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:54",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "54",
+      "districtKey": "54",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Joseph Orgeron",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Joseph Orgeron"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "800623c76a81a7170994e70c1e58ebe21407fcabb12a6aebdbcb2df7621b3a41"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:55",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "55",
+      "districtKey": "55",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Bryan Fontenot",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Bryan Fontenot"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "58b9c852f73c67bd842f6013b6d8e14ac741983cf7e3251e53cdbde509ffa66e"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:56",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "56",
+      "districtKey": "56",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Beth Billings",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Beth Billings"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "37db3ec022a6f991f0ee1e564b1e34a9129a68b9ba7f55f0683f5336b1dd9f27"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:57",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160589,6 +162326,218 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "df409428a57b1aff21f272e2a27514a001bfd497fcc769c94c9ab8a68c44c719"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:58",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "58",
+      "districtKey": "58",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kendricks \"Ken\" Brass",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Kendricks \"Ken\" Brass"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "5aa2a07d65b09d6f32088893b5d5ae9aa2fd0a102809ee829aaf061cc9f32990"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:59",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "59",
+      "districtKey": "59",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Tony\" Bacala",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Tony\" Bacala"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "48fed42cae3fd3b160a44112b4d76233f19189c89a15bb6f9e34120b2007fac3"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:6",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "6",
+      "districtKey": "6",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Michael Melerine",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7174,
+          "writeIn": false
+        },
+        {
+          "name": "Robert \"Bobby\" Darrow",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2968,
+          "writeIn": false
+        },
+        {
+          "name": "Evan McMichael",
+          "rawParty": "NOPTY",
+          "party": "Other",
+          "votes": 395,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10537,
+      "democraticVotes": 2968,
+      "republicanVotes": 7174,
+      "democraticMarginPercentagePoints": -39.9,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "56129c37a6a973db5ed3fad7827ffbe088e102784abfc73486bc42f234b81d1d"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:60",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "60",
+      "districtKey": "60",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Chad Brown",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Chad Brown"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "d77dbf497b8bb44196deab57a20a30c8b0040c1e3c7021acdc70e4122f7a0f1e"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:61",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "61",
+      "districtKey": "61",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "C. Denise Marcelle",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "C. Denise Marcelle"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "fe2fc477caff699c8b3a702d3524c4808c7e2e2f04022082b3a97b334d432a8f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:62",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "62",
+      "districtKey": "62",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Roy Daryl Adams",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 5522,
+          "writeIn": false
+        },
+        {
+          "name": "Dadrius Lanus",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 3106,
+          "writeIn": false
+        },
+        {
+          "name": "Daniel Banguel",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2209,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10837,
+      "democraticVotes": 10837,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "f1e78425df33c8226e16152acffa79859ffcd12f8f4d9c204d2f88ed12549676"
     },
     {
       "contestId": "la:state-leg-general:2023:lower:63",
@@ -160731,6 +162680,38 @@
       "contestSha256": "60572cbba128c7eadc281a92994979e3ad142e78ba6c14e070df7c055f50803d"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:67",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "67",
+      "districtKey": "67",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Larry Selders",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Larry Selders"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b6fa446250011688a8976929dd68eae34852c3fe03a61b55d23e7554f03cb94b"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:68",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160766,6 +162747,73 @@
       "contestSha256": "82e1557b3a1699bf426a9737ca7885e178605923003a3ce3dfede0bfc7798d7f"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:69",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "69",
+      "districtKey": "69",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Paula Davis",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Paula Davis"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ac1cc4c4e79ec20ea3c18ff6c08e2169c7680232c0661ede4915d368283574c1"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:7",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "7",
+      "districtKey": "7",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Larry\" Bagley",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 7524,
+          "writeIn": false
+        },
+        {
+          "name": "\"Tim\" Pruitt",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4761,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 12285,
+      "democraticVotes": 0,
+      "republicanVotes": 12285,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "93f5287298576d1dfb44644ab0a082e885c28980a189d75e92683fc3d7bd9b59"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:70",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160799,6 +162847,125 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "9beceaeb21c214d6ba80989d052f0e0ec127e1558ac3e70a9a3c2144f0e40f11"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:71",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "71",
+      "districtKey": "71",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Roger Wilder III",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5252,
+          "writeIn": false
+        },
+        {
+          "name": "\"Jim\" Norred",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 2929,
+          "writeIn": false
+        },
+        {
+          "name": "Walley Avara",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1043,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9224,
+      "democraticVotes": 0,
+      "republicanVotes": 9224,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "913db451d4e5154ceaee017284f8988b529e52d122ae406d00f38d4744c6ca29"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:72",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "72",
+      "districtKey": "72",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Robby\" Carter",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 6788,
+          "writeIn": false
+        },
+        {
+          "name": "Roderick \"Devon\" Matthews",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 3261,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10049,
+      "democraticVotes": 10049,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "75c98329072f4ea6e976c690890c6a267f13dbe6648d420a7d0fca7848ccc61f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:73",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "73",
+      "districtKey": "73",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kimberly Landry Coates",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6244,
+          "writeIn": false
+        },
+        {
+          "name": "Braville J. LeBlanc",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4247,
+          "writeIn": false
+        },
+        {
+          "name": "Michael Chatellier",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1101,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 11592,
+      "democraticVotes": 0,
+      "republicanVotes": 11592,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "8928be57429fceded12b4b7c8a7d0c8105ecefbdf7e2cb346b2dc15f8360cc30"
     },
     {
       "contestId": "la:state-leg-general:2023:lower:74",
@@ -160871,6 +163038,486 @@
       "contestSha256": "2f6d5af7bda5db98c29cd5f6c1a94f89abc6d52379ea96ad190ede267f36ef40"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:76",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "76",
+      "districtKey": "76",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Stephanie Hunter Berault",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6674,
+          "writeIn": false
+        },
+        {
+          "name": "Shawn Jones",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1731,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 8405,
+      "democraticVotes": 0,
+      "republicanVotes": 8405,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "3b0f8288113f9115921af70ec93b7a4319ab2d143eb31e5ba3e5b4886fd29d2b"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:77",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "77",
+      "districtKey": "77",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mark Wright",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Mark Wright"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a137acf11a1b2260c2463a6ba3b79b66760dac583cd42f46686c30243adf7132"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:78",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "78",
+      "districtKey": "78",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "John \"Big John\" Illg Jr.",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "John \"Big John\" Illg Jr."
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "8583287a5748a5738b560fc84ee59df5688f3d55ed8b1f4795fafc123132b65b"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:79",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "79",
+      "districtKey": "79",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Debbie\" Villio",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Debbie\" Villio"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "cf4be68070cb2edf2442c9698becd4d7daaebdcc216f6ea5389d02f49b20fb0c"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:8",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Raymond J. Crews",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Raymond J. Crews"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "387ae216f72da48b0aca206910df711fa0a549e00cbff9ebcfea536ca31345b1"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:80",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "80",
+      "districtKey": "80",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Polly\" Thomas",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Polly\" Thomas"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "efaff8f152b62177044ac1995fb5b1b604ab02f46e664af3fd35b3edd77b21c0"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:81",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "81",
+      "districtKey": "81",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jeffrey F. \"Jeff\" Wiley",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6569,
+          "writeIn": false
+        },
+        {
+          "name": "Jason Amato",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5276,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 11845,
+      "democraticVotes": 0,
+      "republicanVotes": 11845,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "c46aed8a49114c4db35215c2daee2bab09a88934a01668196e4343f31283f110"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:82",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "82",
+      "districtKey": "82",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Laurie Schlegel",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Laurie Schlegel"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a85a1308aaa381a164b7e8e63f977e71b55d998c04d4bcbbdc2cc90232497be8"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:83",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "83",
+      "districtKey": "83",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kyle M. Green, Jr.",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 4959,
+          "writeIn": false
+        },
+        {
+          "name": "Reginald Jasmin",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 2064,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 7023,
+      "democraticVotes": 4959,
+      "republicanVotes": 2064,
+      "democraticMarginPercentagePoints": 41.2,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "c3c2e9c5f29a80dc0adb93c751c34f9288951767236b9600e098254d076de9bd"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:84",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "84",
+      "districtKey": "84",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Timothy Kerner",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Timothy Kerner"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "a48c4fb8989c1cb4b60f9aef4ca8842d3cdb9729c39c430f4d58d8b6c2cccb7a"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:85",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "85",
+      "districtKey": "85",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Vincent E. Cox III",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4061,
+          "writeIn": false
+        },
+        {
+          "name": "Andrea Manuel",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2080,
+          "writeIn": false
+        },
+        {
+          "name": "Andrew Bennett",
+          "rawParty": "NOPTY",
+          "party": "Other",
+          "votes": 409,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 6550,
+      "democraticVotes": 2080,
+      "republicanVotes": 4061,
+      "democraticMarginPercentagePoints": -30.2,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "370af7bec3217aa6d25cb1c50aaef402de800653b5aa6e78825f03c322d17763"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:86",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "86",
+      "districtKey": "86",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Nicholas \"Nicky\" Muscarello Jr.",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Nicholas \"Nicky\" Muscarello Jr."
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "de9e0dbf49ec7914f3cef11959876a320daabc6f2b2922ad5be9356d9fb1502d"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:87",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "87",
+      "districtKey": "87",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Rodney Lyons, Sr.",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 4317,
+          "writeIn": false
+        },
+        {
+          "name": "Trent Mackey, Jr.",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1824,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 6141,
+      "democraticVotes": 6141,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "7912b548827ba4ee32f306edf76ec21a29cdd947d4ada7ebd5121d92b4c52ab0"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:88",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "88",
+      "districtKey": "88",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kathy Edmonston",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5933,
+          "writeIn": false
+        },
+        {
+          "name": "Donald \"Don\" Schexnaydre",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 2269,
+          "writeIn": false
+        },
+        {
+          "name": "Willie Robinson",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1098,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9300,
+      "democraticVotes": 0,
+      "republicanVotes": 9300,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "d71da3bd2c5fa7b66830b74cc743ddca98134b38bc6d9b6783e9f383ef8f87eb"
+    },
+    {
       "contestId": "la:state-leg-general:2023:lower:89",
       "stateCode": "LA",
       "chamber": "lower",
@@ -160904,6 +163551,41 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "95935b46dd48d2c44e3d210fc10490055f3b0c8ea5e7cc80ae88647688348935"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:9",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "9",
+      "districtKey": "9",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Dodie\" Horton",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4392,
+          "writeIn": false
+        },
+        {
+          "name": "\"Chris\" Turner",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 2919,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 7311,
+      "democraticVotes": 0,
+      "republicanVotes": 7311,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "299f2276b8176897b15c8c3ec9eaafe4a31711d1f5736e9f1bb7b7d4dd179f64"
     },
     {
       "contestId": "la:state-leg-general:2023:lower:90",
@@ -160941,6 +163623,754 @@
       "contestSha256": "b58269a7514d752a458cc7bf123623de85ddcdc200492ebfa2ce344f48a583b1"
     },
     {
+      "contestId": "la:state-leg-general:2023:lower:91",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "91",
+      "districtKey": "91",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mandie Landry",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 5342,
+          "writeIn": false
+        },
+        {
+          "name": "Madison O'Malley",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2100,
+          "writeIn": false
+        },
+        {
+          "name": "Edward \"Ed\" Carlson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 710,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 8152,
+      "democraticVotes": 8152,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "7bda132412259b003c2b9ac64af991be168e5af0daf9aa3078a27b3b325d3bcc"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:92",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "92",
+      "districtKey": "92",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Joe\" Stagni",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4486,
+          "writeIn": false
+        },
+        {
+          "name": "Michael \"Mike\" Sigur",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1949,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 6435,
+      "democraticVotes": 0,
+      "republicanVotes": 6435,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "030bc443fbe769f9b105e26db9ed148a9dc7f9d7ef272570db389a9aee15515d"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:93",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "93",
+      "districtKey": "93",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Alonzo Knox",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Alonzo Knox"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "d6eb1dea1e0b9d5ccb7ff066f1b94c4471666bf618341678711d4201e35ed2dd"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:94",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "94",
+      "districtKey": "94",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Stephanie Hilferty",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 9157,
+          "writeIn": false
+        },
+        {
+          "name": "Charles E. Marsala",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 1308,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 10465,
+      "democraticVotes": 0,
+      "republicanVotes": 10465,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "2cf3889d2601341d16bd317c5cbb84d824a747987433c4beb6a5858fc396122b"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:95",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "95",
+      "districtKey": "95",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Shane Mack",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 5798,
+          "writeIn": false
+        },
+        {
+          "name": "Aaron Ellis",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 3946,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 9744,
+      "democraticVotes": 0,
+      "republicanVotes": 9744,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "83be2ed41749056c5b4615599c3ece7548a7c40af51f8cc884c79120e23caf25"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:96",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "96",
+      "districtKey": "96",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Marcus Bryant",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Marcus Bryant"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c5346bd12daa46c8074df3ca81a29a78dc31803bfe5163518d58355ff4c8f7a8"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:97",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "97",
+      "districtKey": "97",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Matthew Willard",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Matthew Willard"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c03bb1735c3b27b97549d090e7a177fed37992c01235a80799d7f67a49221fac"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:98",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "98",
+      "districtKey": "98",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Aimee Adatto Freeman",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Aimee Adatto Freeman"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "ff6bec51882336325d4b65065c561f209e87339a021a4d1f5b4dfd6787c60617"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:lower:99",
+      "stateCode": "LA",
+      "chamber": "lower",
+      "district": "99",
+      "districtKey": "99",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Candace Newell",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Candace Newell"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "165dc1324247c0c2fdc1c5bc99d066d5388a58845f44d2a03fb4943856a3e645"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:1",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "1",
+      "districtKey": "1",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Robert \"Bob\" Owen",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 14614,
+          "writeIn": false
+        },
+        {
+          "name": "\"Ray\" Garofalo",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 9508,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 24122,
+      "democraticVotes": 0,
+      "republicanVotes": 24122,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "5f086d0acbd990d6354450493b97ca5628d79f115762d666afc1ef4ac1570269"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:10",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "10",
+      "districtKey": "10",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Kirk Talbot",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Kirk Talbot"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2d1767520037b7f2006b9a49cc52718d18065b4b8cd49cb8819b0926f889793e"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:11",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "11",
+      "districtKey": "11",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Patrick McMath",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Patrick McMath"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "873b360b97bf1c379e82841c1d818ab0f65253433c83e6d5b4a27e9f81d06e20"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:12",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "12",
+      "districtKey": "12",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Beth\" Mizell",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 24003,
+          "writeIn": false
+        },
+        {
+          "name": "Brittany \"Britt\" Gondolfi",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 3842,
+          "writeIn": false
+        },
+        {
+          "name": "Gloria W. Kates",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 2838,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 30683,
+      "democraticVotes": 6680,
+      "republicanVotes": 24003,
+      "democraticMarginPercentagePoints": -56.5,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "924c478c4cb99838e7fcdd76abb3a39fc7d872b65951aa73d48046ace7189101"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:13",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "13",
+      "districtKey": "13",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Valarie Hodges",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 17920,
+          "writeIn": false
+        },
+        {
+          "name": "\"Buddy\" Mincey, Jr.",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 9699,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 27619,
+      "democraticVotes": 0,
+      "republicanVotes": 27619,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "61e3da4c21c5c00b43a63ef6c5d9f38698910d02eb47f13c5733d7a96bd2bc32"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:14",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "14",
+      "districtKey": "14",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Cleo Fields",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Cleo Fields"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "cada2673bfb69c95a3ddfa36788c28ef3d40df39aba1288317d4605cf99ed708"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:15",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "15",
+      "districtKey": "15",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Regina Barrow",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Regina Barrow"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "94f7143d8a7af40d4e6bce72853b2c0cde0a24a28abd703e19bac8fac54e123f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:16",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "16",
+      "districtKey": "16",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Franklin Foil",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Franklin Foil"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "dd967405e5f931df88c8fc61146692c91a7915932673ad98c0b184bfa569d427"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:17",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "17",
+      "districtKey": "17",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Caleb Seth Kleinpeter",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Caleb Seth Kleinpeter"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "047fa60b4caa55e296f790c60ce381797d1521f98b23ab6d493c8b01c8a6deb0"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:18",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "18",
+      "districtKey": "18",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Eddie J. Lambert",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Eddie J. Lambert"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "34de3cc2cf17c1298c5fa865bda28cb22b0a0d786eb4c5db14678f6648d3ceec"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:19",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "19",
+      "districtKey": "19",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Gregory A. Miller",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 19416,
+          "writeIn": false
+        },
+        {
+          "name": "Marilyn Bellock",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 8791,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 28207,
+      "democraticVotes": 8791,
+      "republicanVotes": 19416,
+      "democraticMarginPercentagePoints": -37.7,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "84129fb785aa4f7fde0e6e0c8597e087bd50128aabf2c91fc19f1102554e29ea"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:2",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "2",
+      "districtKey": "2",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Edward \"Ed\" Price",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 21018,
+          "writeIn": false
+        },
+        {
+          "name": "\"Chris\" Delpit",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 9865,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 30883,
+      "democraticVotes": 21018,
+      "republicanVotes": 9865,
+      "democraticMarginPercentagePoints": 36.1,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "33c8c8f5a8ae29edde35cd87d10e1055e465298cd1c8d4339c5b4bdce75ee68f"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:20",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "20",
+      "districtKey": "20",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Michael \"Big Mike\" Fesi",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 21361,
+          "writeIn": false
+        },
+        {
+          "name": "\"Dave\" Carskadon",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 3017,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 24378,
+      "democraticVotes": 0,
+      "republicanVotes": 24378,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "70a9f34dcaa8f0297ee24c123520a79b4740df990f7c9f057a74f447f7cb5904"
+    },
+    {
       "contestId": "la:state-leg-general:2023:upper:21",
       "stateCode": "LA",
       "chamber": "upper",
@@ -160976,6 +164406,641 @@
       "contestSha256": "4fb8f89fcde592439ae57c69d34949158c783f143e997c44a6b35a6089912dcb"
     },
     {
+      "contestId": "la:state-leg-general:2023:upper:22",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "22",
+      "districtKey": "22",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Blake Miguez",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 19559,
+          "writeIn": false
+        },
+        {
+          "name": "Hugh Andre",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6608,
+          "writeIn": false
+        },
+        {
+          "name": "Melinda Narcisse \"Mel\" Mitchell",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 3701,
+          "writeIn": false
+        },
+        {
+          "name": "Phanat \"PX\" Xanamane",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 1794,
+          "writeIn": false
+        },
+        {
+          "name": "Dexter T. Lathan",
+          "rawParty": "IND",
+          "party": "Independent",
+          "votes": 299,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 31961,
+      "democraticVotes": 5495,
+      "republicanVotes": 26167,
+      "democraticMarginPercentagePoints": -64.7,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "7fb130ec0db8b1ce5465c13756f6e260d4aaa9cecdc8c71549368f4c5cf54396"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:23",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "23",
+      "districtKey": "23",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jean-Paul Coussan",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Jean-Paul Coussan"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "c82fccca043a06ca086c84ea58413c478160888830f22a87ae0896abd1f55660"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:24",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "24",
+      "districtKey": "24",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Gerald Boudreaux",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Gerald Boudreaux"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "b9e725c0e93909b38f4f3e811c7bfa41bc5f1150b22f4fa5e5ad6349335ee392"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:25",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "25",
+      "districtKey": "25",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Mark Abraham",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 21937,
+          "writeIn": false
+        },
+        {
+          "name": "Joshua \"Josh\" Lewis",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 5250,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 27187,
+      "democraticVotes": 5250,
+      "republicanVotes": 21937,
+      "democraticMarginPercentagePoints": -61.4,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "310a53bf2b11205baced00db0a382b04e085dfd4a405ee75edd0d6955fe65b13"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:26",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "26",
+      "districtKey": "26",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Bob\" Hensgens",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Bob\" Hensgens"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "441eaf7c78d19b7635d5146e8b023596cbe1b3f260a7575adf2e99d245b0b6ae"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:27",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "27",
+      "districtKey": "27",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Jeremy Stine",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Jeremy Stine"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "96c6037b1f13c9fe233c80b3d21bf60711612b3609bbc7a2d299918bff58f44b"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:28",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "28",
+      "districtKey": "28",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Heather Cloud",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Heather Cloud"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "0a5b40dd1f2722b25c2d547fa18fe55ae3cb3b7e87f882857d2fab7a881bf095"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:29",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "29",
+      "districtKey": "29",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Wendell Jay Luneau",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Wendell Jay Luneau"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "68b11a4ed154c13b71c5fcec4d29f9d3ff316ae5e06ee9fab6834042042c107e"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:3",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "3",
+      "districtKey": "3",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Joseph \"Joe\" Bouie",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Joseph \"Joe\" Bouie"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "fda80a9555d0bb9448a3b7728b5085095c1168fb310a60bfcd2f38d0cba3d488"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:30",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "30",
+      "districtKey": "30",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Mike\" Reese",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Mike\" Reese"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "70f01a49af001511b7cecf7d12c66a55eb4da3f3cad91a5de13cbcd48f98a608"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:31",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "31",
+      "districtKey": "31",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Alan Seabaugh",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 16982,
+          "writeIn": false
+        },
+        {
+          "name": "\"Mike\" McConathy",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 14355,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 31337,
+      "democraticVotes": 0,
+      "republicanVotes": 31337,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "7807e2d22883521ebf541c0d6d6531306698faed9eba15a57dddb0ad38086305"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:32",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "32",
+      "districtKey": "32",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Glen D. Womack",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Glen D. Womack"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "e5765f0dc19d06739a62716555d53be9a035f206630a8f807bd3fd3e1b1ea67a"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:33",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "33",
+      "districtKey": "33",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Stewart Cathey, Jr.",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 15397,
+          "writeIn": false
+        },
+        {
+          "name": "Harvey \"Ned\" White",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 13711,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 29108,
+      "democraticVotes": 0,
+      "republicanVotes": 29108,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "3b2ee2b2876124d0bbe3d2e7ef99aca30f97e113b6a676fa218dbce0af61be60"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:34",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "34",
+      "districtKey": "34",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Katrina Jackson",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 15872,
+          "writeIn": false
+        },
+        {
+          "name": "James \"Joeboy\" Smith",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6451,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 22323,
+      "democraticVotes": 15872,
+      "republicanVotes": 6451,
+      "democraticMarginPercentagePoints": 42.2,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "e1f4353835bf4996547f71a79580fae139243ce8d7074a025160154ccd68f5b9"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:35",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "35",
+      "districtKey": "35",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Jay\" Morris",
+          "rawParty": "Republican",
+          "party": "Republican",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": -100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Jay\" Morris"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "4607f44a2cfd47920f0cb542661b1b4d1b21e93ff200d8f16bbfe6b84a2c4bfe"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:36",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "36",
+      "districtKey": "36",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Adam\" Bass",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 14097,
+          "writeIn": false
+        },
+        {
+          "name": "Robert Mills",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 8624,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 22721,
+      "democraticVotes": 0,
+      "republicanVotes": 22721,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "fe6dccfc14376b3dc1da04feb54e464f9c09e10fa23e013542387d9dd4dd4760"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:37",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "37",
+      "districtKey": "37",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Bill\" Wheat",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 14516,
+          "writeIn": false
+        },
+        {
+          "name": "Randy Bush",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6112,
+          "writeIn": false
+        },
+        {
+          "name": "Ivan M. Scioneaux, Jr.",
+          "rawParty": "IND",
+          "party": "Independent",
+          "votes": 3197,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 23825,
+      "democraticVotes": 0,
+      "republicanVotes": 20628,
+      "democraticMarginPercentagePoints": -86.6,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "3cb935bf590b12915c2932295fac5b94b8bab4f59cc293df9ac3cc7ed2da2df7"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:38",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "38",
+      "districtKey": "38",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Thomas A. Pressly",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 15101,
+          "writeIn": false
+        },
+        {
+          "name": "John Milkovich",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 6934,
+          "writeIn": false
+        },
+        {
+          "name": "Chase Jennings",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 4857,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 26892,
+      "democraticVotes": 0,
+      "republicanVotes": 26892,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "506e4f8f6561a1019e0c1f44f15c1b1d1ac9471d58d95f1c81a4a95b4790a80e"
+    },
+    {
       "contestId": "la:state-leg-general:2023:upper:39",
       "stateCode": "LA",
       "chamber": "upper",
@@ -161009,6 +165074,207 @@
       "contested": true,
       "sourceId": "la-2023-general-runoff-all-sheets-csv-zip",
       "contestSha256": "43853a8f024b639eef288d28a6617828453e57ef4be8d6d85cbf01ab5fbbd4cb"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:4",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "4",
+      "districtKey": "4",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Jimmy\" Harris",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "\"Jimmy\" Harris"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "bf92eae3b786d6b92bd445e0b1acda3639af4d8011e1231d2d3cc94a4dced375"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:5",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "5",
+      "districtKey": "5",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Royce Duplessis",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Royce Duplessis"
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "2b948eec0d79642260af4c992e4934653a89c9d3949370e2f80dd94ce2475ee6"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:6",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "6",
+      "districtKey": "6",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "\"Rick\" Edmonds",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 18247,
+          "writeIn": false
+        },
+        {
+          "name": "Barry Ivey",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 11407,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 29654,
+      "democraticVotes": 0,
+      "republicanVotes": 29654,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "cded22e923b54259827576a44f25a31cb3d950440a1f8c36b91ac5623170badd"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:7",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "7",
+      "districtKey": "7",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Gary Carter Jr.",
+          "rawParty": "Democrat",
+          "party": "Democratic",
+          "votes": 0,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 0,
+      "democraticVotes": 0,
+      "republicanVotes": 0,
+      "democraticMarginPercentagePoints": 100,
+      "contested": false,
+      "sourceId": "la-2023-october-candidates-csv",
+      "winners": [
+        "Gary Carter Jr."
+      ],
+      "unopposedWithoutCount": true,
+      "contestSha256": "fbec653defcdd9da3fb93fb5d61d1406b5f2af72d94e73eb007a2547a94b40c9"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:8",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "8",
+      "districtKey": "8",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "Patrick Connick",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 12263,
+          "writeIn": false
+        },
+        {
+          "name": "Timothy Kerner, Jr.",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 11161,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 23424,
+      "democraticVotes": 0,
+      "republicanVotes": 23424,
+      "democraticMarginPercentagePoints": -100,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "7b58d85688220cc7304be3c2467ff561a884da731bfc28b8c52d97c9ee7e0d2c"
+    },
+    {
+      "contestId": "la:state-leg-general:2023:upper:9",
+      "stateCode": "LA",
+      "chamber": "upper",
+      "district": "9",
+      "districtKey": "9",
+      "position": null,
+      "cycleYear": 2023,
+      "electionDate": "2023-10-14",
+      "electionKind": "general",
+      "seats": 1,
+      "candidates": [
+        {
+          "name": "J. Cameron Henry, Jr.",
+          "rawParty": "REP",
+          "party": "Republican",
+          "votes": 19046,
+          "writeIn": false
+        },
+        {
+          "name": "Mary Anne Mushatt",
+          "rawParty": "DEM",
+          "party": "Democratic",
+          "votes": 8201,
+          "writeIn": false
+        }
+      ],
+      "totalVotes": 27247,
+      "democraticVotes": 8201,
+      "republicanVotes": 19046,
+      "democraticMarginPercentagePoints": -39.8,
+      "contested": true,
+      "sourceId": "la-2023-october-results-workbook",
+      "contestSha256": "d1beb78e8c2ed783a6a189ca4508dc8319a71379c806350a2e25cbb469dc5796"
     },
     {
       "contestId": "ma:state-leg-general:2024:lower:10th-bristol",
@@ -498266,11 +502532,11 @@
   ],
   "summary": {
     "states": 51,
-    "contests": 13632,
-    "uncontested": 4125,
-    "candidateVotes": 480910878,
+    "contests": 13756,
+    "uncontested": 4193,
+    "candidateVotes": 481745142,
     "multiMemberContests": 636
   },
-  "rowSetSha256": "3fb25fe7656267100bccd5405b72dc4bd9006db45923eec8c6dae94a1e32d137",
-  "packageSha256": "5713c1b382dda33cc1050c5fdefbd12e8f4a200e966cfeb30271aa2271c5d04e"
+  "rowSetSha256": "69f8efdb2f1d2d4bcb39ac77f77431324ead4fd4aa4f147ed637a8508cea1a77",
+  "packageSha256": "d5087ef2145ba1324f566ee2674c923f10d71c3c7df414b739bbbe1ac046b726"
 }

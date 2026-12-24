@@ -257,6 +257,12 @@ export const NORTH_CAROLINA_LISTING = blankedColumns({
 /** South Dakota's candidate list: the candidate's mailing address in the last column. */
 export const SOUTH_DAKOTA_LIST = blankedColumns({ delimiter: ",", quotes: true, columns: { "Mailing Address": "address" } });
 
+/** Louisiana's candidate list: the candidate's address, phone and email. Race and gender are taken off too; nothing reads them. */
+export const LOUISIANA_CANDIDATES = blankedColumns({
+  delimiter: ",", quotes: true,
+  columns: { Address: "address", City: "address", State: "address", Zip: "address", "Address Mismatch": "address", Phone: "phone", "Email Address": "email", Race: "race", Gender: "gender" },
+});
+
 /** Florida's candidate list: tab separated, with the candidate's address, county phone and email. A name may hold literal quote marks. */
 export const FLORIDA_LIST = blankedColumns({
   delimiter: "\t", quotes: false,

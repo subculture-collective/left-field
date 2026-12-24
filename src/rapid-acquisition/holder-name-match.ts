@@ -46,7 +46,7 @@ export const normalizeName = (value: string): string => value.toLowerCase().norm
  */
 const NICKNAMES: readonly (readonly string[])[] = [
   ["william", "bill", "billy", "will", "willie"], ["robert", "bob", "bobby", "rob", "robb", "robbie", "bert"], ["richard", "dick", "rick", "ricky", "rich", "richie"],
-  ["michael", "mike", "mickey"], ["thomas", "tom", "tommy"], ["ernest", "ernie"], ["bernard", "bernie"], ["vincent", "vinnie", "vince"], ["gregory", "greg", "gregg"], ["jeffrey", "jeffery", "jeff"], ["james", "jim", "jimmy", "jamie"], ["joseph", "joe", "joey"], ["john", "jack", "johnny"],
+  ["michael", "mike", "mickey"], ["thomas", "tom", "tommy"], ["ernest", "ernie"], ["bernard", "bernie"], ["vincent", "vinnie", "vinney", "vince"], ["gregory", "greg", "gregg"], ["jeffrey", "jeffery", "jeff"], ["james", "jim", "jimmy", "jamie"], ["joseph", "joe", "joey"], ["john", "jack", "johnny"],
   ["charles", "chuck", "charlie", "chip"], ["david", "dave", "davey"], ["daniel", "danny"], ["edward", "ed", "eddie", "ted", "teddy", "ned"], ["edwin", "ed", "eddie"], ["theodore", "ted", "teddy"],
   ["anthony", "tony"], ["antonio", "tony"], ["andrew", "andy", "drew", "dru"], ["andres", "andy"], ["arnold", "arnie"], ["arthur", "art", "artie"], ["gerard", "gerry"], ["stephen", "stephan", "steve", "stevie"], ["steven", "steve", "stevie"], ["lawrence", "larry"], ["laurence", "larry"], ["gerald", "jerry", "gerry"],
   ["terrence", "terry"], ["terence", "terry"], ["ronald", "ronnie"], ["donald", "donnie"], ["nicholas", "nicolas", "nick", "nicky"], ["patrick", "pat"], ["peter", "pete"],
