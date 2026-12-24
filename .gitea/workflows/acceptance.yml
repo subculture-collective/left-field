@@ -73,7 +73,16 @@ jobs:
           apt-get update
           apt-get install --yes --no-install-recommends poppler-utils
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium
+        # The browser download has timed out on this runner and failed a deploy.
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "120000"
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            sleep $((attempt * 20))
+          done
+          exit 1
       - name: Configure isolated Compose namespace
         run: |
           : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY must be set}"

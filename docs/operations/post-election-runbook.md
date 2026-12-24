@@ -8,7 +8,7 @@ Data the pages show but the score does not use is listed in [hand-run data](hand
 
 ## What updates on its own
 
-The weekly GitHub Actions workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) retains the FEC candidate summary and master, the Congress roster (`legislators-current.json`), Open States legislator CSVs and executive files. It re-derives the derived artifacts, bumps the release and opens a draft pull request. Review the generated note under `docs/reviews/`, then mark the pull request ready; it merges once Mirror CI passes.
+The weekly GitHub Actions workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) retains the FEC candidate summary and master, the Congress roster (`legislators-current.json`), Open States legislator CSVs and executive files. It also rereads union elections and the list of special elections, and adds a week of [news about members](../data/member-news.md). It re-derives the derived artifacts, bumps the release and opens a draft pull request. Review the generated note under `docs/reviews/` and the news list in the pull request, then mark the pull request ready; it merges once Mirror CI passes.
 
 The draft opens before the tests run, so a refresh that breaks a test still shows its diff. Opening it closes any older open `refresh/*` pull request with a link to the new one. The workflow then waits for Mirror CI. If any step fails, one message on the ntfy topic `homelab` names it and links to the run. The message uses the repository secret `NTFY_TOKEN`, a token that can only write to that topic. npm packages run only in the first job, whose token cannot push.
 

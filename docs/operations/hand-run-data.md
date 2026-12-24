@@ -1,6 +1,6 @@
 # Data that somebody has to refresh by hand
 
-The weekly workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) rereads the FEC candidate files, the rosters, union elections and the list of special elections. Everything in the table below stays as it was until somebody runs its script or edits its file. None of it feeds the score, so a refresh needs no new model version and no review note. Each page prints the date its data was read.
+The weekly workflow (`.github/workflows/refresh.yml`, Mondays 09:17 UTC) rereads the FEC candidate files, the rosters, union elections, the list of special elections and the news about members. Everything in the table below stays as it was until somebody runs its script or edits its file. None of it feeds the score, so a refresh needs no new model version and no review note. Each page prints the date its data was read.
 
 Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. `DIR` is any folder outside the repository; delete it to read the sources afresh. The FEC's files hold home addresses, so never copy anything from `DIR` into the repository.
 
@@ -13,6 +13,7 @@ Written 2026-12-23. Run the scripts with `python3 -I` from the repository root. 
 | `/open-seats` | `open-seats.json` | The three commands at the top of `scripts/build-open-seats.py` | After the January rosters are in, and after each November |
 | `/open-seats` | `announced-departures.json` | Edit by hand; every row links what it rests on | When a member says they are leaving |
 | `/special-elections` | `special-elections-checked.json` | Edit by hand: the day to file, the primary, the state's own page, and who serves until the election (`successor`). The workflow keeps the list itself, except for the U.S. Senate, which is entered here (`listed`) | When the weekly pull request shows a new race |
+| `/in-the-news`, seat pages and briefs | `member-news.json` | The weekly workflow adds each week. By hand: `npx tsx scripts/build-member-news.ts`. See [how it works](../data/member-news.md) | When the workflow has missed more than two weeks, or a reader reports a story about the wrong person: delete its line |
 | `/challengers`, `/outside-money` | `house-primary-money.json`, `house-primary-outside.json`, `house-primary-donors.json` | The commands at the top of `scripts/build-house-primary-money.py` | After the 2028 primaries. Add 2028 to `YEARS` first |
 | `/challengers` | `challenger-spending.json` | `scripts/build-challenger-spending.py fetch DIR`, then `build DIR` and `words DIR`. Read the list `words` prints, and the names `build` could not date. Its files name everyone a campaign paid, so keep DIR out of the repository | After every run of `build-house-primary-money.py`, which it reads |
 | `/open-seat-primaries`, open House seat pages and briefs | `house-open-primaries.json` | `python3 -I scripts/build-open-primaries.py build PRIMARIES PAYMENTS`, with the folders the two rows above and `build-endorsements.py` fill. It prints candidates with votes and no payments; tie those by hand in `OTHER_COMMITTEES` | After the 2028 general election, once it is known who won in November |

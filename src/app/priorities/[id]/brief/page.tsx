@@ -10,6 +10,7 @@ import { SeatFilingLine } from "@/components/filing-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
+import { hasNews, SeatHeadlines } from "@/components/headlines";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail, memberMoneyFindings } from "@/components/money-mix";
 import { cameIn, RaceNotes } from "@/components/close-primary";
@@ -161,6 +162,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <LeftCongress seat={seat} />
             {record && <><h3>Bills</h3><MemberRecord record={record} /></>}
             {voted && <><h3>Votes</h3><MemberVotesDetail row={voted} links={false} /></>}
+            {hasNews(seat) && <><h3>In the news</h3><SeatHeadlines seat={seat} most={4} links={false} /></>}
             {!federal && <p className="seat-gap">Left Field follows votes and bills only in Congress, so a record in {seat.chamber === "governor" ? "the governor’s office" : "the legislature"} has to be looked up.</p>}
             {note("holder", <Look links={records.holder} />)}
           </section>

@@ -37,7 +37,7 @@ jobs:
     name: Retain and publish
     if: github.repository == 'subculture-collective/left-field'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     outputs:
       changed: ${{ steps.patch.outputs.changed }}
     steps:
@@ -70,6 +70,11 @@ jobs:
         # file that this never writes. A week it cannot be read keeps the last list.
         continue-on-error: true
         run: python3 -I scripts/build-special-elections.py
+      - name: Read last week's news about members
+        # A week of GDELT's article list, about 1 GB. It adds the weeks that
+        # ended since the last run, so a week that fails is caught up by the next.
+        continue-on-error: true
+        run: npx tsx scripts/build-member-news.ts --report "$RUNNER_TEMP/news-to-read.md"
       - name: Probe state returns against their pins
         # Re-fetches every declared state-returns URL and reports which files the
         # publisher has changed since they were pinned (a re-issued canvass, a
@@ -92,7 +97,7 @@ jobs:
         id: patch
         run: |
           set -euo pipefail
-          git add data docs/reviews src/rapid-acquisition/special-elections.json
+          git add data docs/reviews src/rapid-acquisition/special-elections.json src/rapid-acquisition/member-news.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No source changed, so there is nothing to propose." >> "$GITHUB_STEP_SUMMARY"
@@ -101,6 +106,7 @@ jobs:
           mkdir "$RUNNER_TEMP/proposal"
           git diff --cached --binary > "$RUNNER_TEMP/proposal/refresh.patch"
           mv "$RUNNER_TEMP/state-returns-probe.md" "$RUNNER_TEMP/proposal/"
+          [ ! -f "$RUNNER_TEMP/news-to-read.md" ] || mv "$RUNNER_TEMP/news-to-read.md" "$RUNNER_TEMP/proposal/"
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.patch.outputs.changed == 'true'
@@ -144,9 +150,9 @@ jobs:
           git config user.email "noreply@subcult.tv"
           git checkout -b "$branch"
           git apply --index --binary "$RUNNER_TEMP/proposal/refresh.patch"
-          outside="$(git diff --cached --name-only --no-renames | grep -Ev '^((data|docs/reviews)/|src/rapid-acquisition/special-elections\.json$)' || true)"
+          outside="$(git diff --cached --name-only --no-renames | grep -Ev '^((data|docs/reviews)/|src/rapid-acquisition/(special-elections|member-news)\.json$)' || true)"
           if [ -n "$outside" ]; then
-            echo "::error::The refresh changed files outside data/, docs/reviews/ and the special elections list: ${outside//$'\n'/, }"
+            echo "::error::The refresh changed files outside data/, docs/reviews/, the special elections list and the news file: ${outside//$'\n'/, }"
             exit 1
           fi
           # A path alone would let through a symlink, a submodule or a .gitattributes file.
@@ -168,7 +174,7 @@ jobs:
         run: |
           set -euo pipefail
           pr_body="$RUNNER_TEMP/pr-body.md"
-          { echo "Automated refresh. Mirror CI is running on it; if a check fails, one ntfy message names the step. Review the generated note under docs/reviews/ and the artifact diffs, then mark this pull request ready; it merges once Mirror CI passes. A changed state-returns file below means the publisher re-issued it since it was pinned: retain it under a new source id with \`supersedes\` (see docs/operations/post-election-runbook.md)."; echo; echo "House and Senate cash stay on the last FEC snapshot before the 2026 general (\`FEDERAL_CASH_HOLD\` in src/rapid-acquisition/refresh-inputs.ts) until the 120th Congress is scored (#48). This refresh retains the new FEC snapshot but does not apply it to House or Senate cash."; echo; cat "$RUNNER_TEMP/proposal/state-returns-probe.md"; } > "$pr_body"
+          { echo "Automated refresh. Mirror CI is running on it; if a check fails, one ntfy message names the step. Review the generated note under docs/reviews/ and the artifact diffs, check the news list below (docs/data/member-news.md), then mark this pull request ready; it merges once Mirror CI passes. A changed state-returns file below means the publisher re-issued it since it was pinned: retain it under a new source id with \`supersedes\` (see docs/operations/post-election-runbook.md)."; echo; echo "House and Senate cash stay on the last FEC snapshot before the 2026 general (\`FEDERAL_CASH_HOLD\` in src/rapid-acquisition/refresh-inputs.ts) until the 120th Congress is scored (#48). This refresh retains the new FEC snapshot but does not apply it to House or Senate cash."; echo; cat "$RUNNER_TEMP/proposal/state-returns-probe.md"; if [ -f "$RUNNER_TEMP/proposal/news-to-read.md" ]; then echo; cat "$RUNNER_TEMP/proposal/news-to-read.md"; else echo; echo "The news about members could not be read this week. The next run catches up."; fi; } > "$pr_body"
           url="$(gh pr create --draft --title "Refresh priority index inputs ${DATE}" --body-file "$pr_body" --base main --head "$BRANCH")"
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
