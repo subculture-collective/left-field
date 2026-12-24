@@ -13,6 +13,7 @@ import { moneyForSeat } from "./member-money";
 import { newMemberFor } from "./new-members";
 import { nextHolder, type Next } from "./next-holder";
 import { primaryChallenges } from "./primary-challenges";
+import { leftVoteFor, leftVoteWords, type LeftVote } from "./primary-precincts";
 import { safeHouseSeat } from "./race-cost";
 import { answersForSeat, federalBallotsFor, seatFacts, type SeatFacts } from "./seat-facts";
 import { seatAhead } from "./seat-ahead";
@@ -56,6 +57,8 @@ export interface ShortlistSeat {
   readonly why: Reason;
   /** Harris carried it and its member is 80 or over, so it may open before 2028. It moves no seat to another group. */
   readonly mayOpen: Reason | null;
+  /** Where one statewide or citywide primary was counted by district. */
+  readonly leftVote: LeftVote | null;
 }
 
 const number = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
@@ -131,6 +134,13 @@ function issueAhead(seat: SeatFacts): Reason[] {
   return best && best.ahead >= AHEAD_OF_HARRIS ? [{ text: `${percent(best.answer.share)} voted ${best.answer.question.stand} in ${best.answer.question.year}, ${number(best.ahead)} points more than voted for Harris.`, href: seatPage(seat, "#issues-title"), page: "Ballot questions" }] : [];
 }
 
+/** What the seat's Democrats made of the candidate Bernie Sanders endorsed, where they differ from the whole state or city. */
+export const LEFT_VOTE_GAP = 5;
+function leftReason(seat: SeatFacts, vote: LeftVote | null): Readonly<{ gap: number; reason: Reason }> | null {
+  const gap = vote ? vote.here - vote.whole : 0;
+  return vote && Math.abs(gap) >= LEFT_VOTE_GAP ? { gap, reason: { text: leftVoteWords(vote), href: seatPage(seat, `/primary?contest=${vote.primary.id}`), page: "Votes by precinct" } } : null;
+}
+
 function recordAgainstTheLeft(seat: SeatFacts, next: Next): Readonly<{ opening: Reason | null; /** They vote with the left nearly every time. */ ally: Reason | null; helps: readonly Reason[] }> {
   const row = next.isNew ? undefined : votesForSeat(seat), helps: Reason[] = [], peers = next.isNew ? null : standingAmongPeers(seat), money = next.isNew ? undefined : moneyForSeat(seat);
   if (peers && peers.middle - peers.signed >= 3) helps.push({ text: standingWords(peers, seat.holder), href: seatPage(seat, "#record-title"), page: "Bills" });
@@ -149,7 +159,7 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
   const dsa = dsaFor(seat.id), winner = nextHolder(seat), next: Next = winner.name === null && dsa && !dsa.oneOf ? { ...winner, name: dsa.name } : winner, lean = leanOf(seat), name = next.name ?? "the new member", race = specialFor(seat.id, now), shut = race !== null && filingShut(race, now), ahead = seatAhead(seat, now), primary = primaryOf(seat, next), statewide = coversState(seat), openings: Reason[] = [], helps: Reason[] = [], against: Reason[] = [];
   const leanReason: Reason = lean ? { text: `${lean.text}.`, href: seatPage(seat), page: "Seat page" } : { text: seat.presidentReason ?? "How the district votes is not in the record kept here.", href: seatPage(seat), page: "Seat page" };
   const back = lean && lean.lead > 0 ? houseDemocratFor(seat.id) : undefined, may = back && mayOpenWords(back), mayOpen: Reason | null = may ? { text: may, href: "/may-open", page: "Seats that may open" } : null;
-  const base = { seat, area, next, mayOpen }, done = (group: ShortlistGroup, why: Reason): ShortlistSeat => ({ ...base, group, openings, helps, against, why });
+  const vote = leftVoteFor(seat), base = { seat, area, next, mayOpen, leftVote: vote }, done = (group: ShortlistGroup, why: Reason): ShortlistSeat => ({ ...base, group, openings, helps, against, why });
 
   if (ahead && ahead.kind !== "limit" && !shut) openings.push({ text: ahead.kind === "open" ? `${next.appointed ? `Nobody elected to it defends it in ${seat.nextElection}` : `Nobody defends it in ${seat.nextElection}`}. ${ahead.text}` : ahead.text.replace(/^voters/, "Voters"), href: ahead.page, page: ahead.kind === "open" ? "Open seats" : "Special elections" });
   const empty = openings.length > 0;
@@ -162,6 +172,8 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
 
   if (next.party === "Other") return done("unknown", { text: `${next.name ?? "Its holder"} belongs to neither major party, and these rules cannot say which side that puts them on.`, href: seatPage(seat), page: "Seat page" });
   helps.push(...issueAhead(seat));
+  const asked = leftReason(seat, vote);
+  if (asked && asked.gap > 0) helps.push(asked.reason);
   if (mayOpen) helps.push(mayOpen);
   const lastClose = seat.general?.democraticMargin != null && Math.abs(seat.general.democraticMargin) <= CLOSE_GENERAL;
   let ally: Reason | null = !empty && dsa ? { text: dsaWords(dsa, next.isNew), href: DSA_LIST.url, page: "Wikipedia’s list" } : null;
@@ -188,6 +200,7 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
     if (checked && checked.backers.length > 0) helps.push({ text: `The runner-up was ${checked.backers.some(({ kind }) => kind === "endorsed") ? "endorsed" : "listed"} by ${listed([...new Set(checked.backers.map((one) => one.name))])}.`, href: `/close-primaries?state=${seat.stateCode}`, page: "Close primaries" });
     if (seat.chamber === "house") { const { tried, won } = underFloor(); against.push({ text: `Of the ${number(tried)} people who ran against a sitting House Democrat since 2018 with under ${dollars(CHALLENGER_FLOOR)} raised three weeks out, ${won === 0 ? "none" : won} won.`, href: "/challengers", page: "Challengers" }); }
   }
+  if (asked && asked.gap < 0) against.push(asked.reason);
   if (lean && lean.lead < SAFE_LEAD) against.push({ ...leanReason, text: `${lean.text}, so winning the primary leaves a real general election to win.` });
   if (!lean) against.push(leanReason);
 
@@ -202,11 +215,13 @@ function sortSeat(seat: SeatFacts, area: RegionShare, now: Date): ShortlistSeat 
 }
 
 const RANK = Object.keys(SHORTLIST_GROUPS) as readonly ShortlistGroup[];
-/** More openings first, then seats with more of their people in the area, then Harris's best districts. */
+const leftGap = ({ leftVote }: ShortlistSeat): number => leftVote ? leftVote.here - leftVote.whole : -100;
+/** More openings first, then seats with more of their people in the area, then Harris's best districts. Where nobody has tested the holder, the vote for the left's candidate comes before Harris's. */
 export function shortlist(regions: readonly string[], office: ShortlistOffice = "", now = new Date()): readonly ShortlistSeat[] {
   const shares = seatsInRegion(regions), names = new Intl.Collator("en-US", { numeric: true });
   return seatFacts().flatMap((seat) => { const area = shares.get(seat.id); return area && (office === "" || isLegislature(seat) === (office === "legislature")) ? [sortSeat(seat, area, now)] : []; })
     .sort((left, right) => RANK.indexOf(left.group) - RANK.indexOf(right.group) || right.openings.length - left.openings.length || Number(coversState(left.seat)) - Number(coversState(right.seat)) || Math.round(right.area.ofDistrict / 10) - Math.round(left.area.ofDistrict / 10)
+      || (left.group === "untested" ? leftGap(right) - leftGap(left) : 0)
       || (left.group === "general" ? Math.abs(left.seat.president?.margin ?? 99) - Math.abs(right.seat.president?.margin ?? 99) : (right.seat.president?.margin ?? -99) - (left.seat.president?.margin ?? -99)) || names.compare(left.seat.label, right.seat.label));
 }
 

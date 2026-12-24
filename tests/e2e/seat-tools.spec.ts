@@ -7,7 +7,7 @@ import { strFromU8, unzipSync } from "fflate";
 import { assertBrowserGuards, installBrowserGuards, navigate } from "./browser-guards";
 
 const NY14 = "seat_house_ny_14_current";
-const PAGES = ["/", "/shortlist", "/shortlist?area=P2511000", "/shortlist?area=P1714000&office=congress", "/new", "/ballot-access", "/ballot-access?office=state_house&route=signatures&sort=signatures", "/new?state=NY&kind=signed", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/may-open", "/may-open?group=eighty&lean=harris10", "/open-seat-primaries", "/open-seat-primaries?kind=safe&by=left", "/legislative-costs", "/legislative-costs?year=2026&chamber=state_house&kind=held", "/close-primaries", "/close-primaries?state=DE&who=member&sort=share", "/priorities/seat_state_ma_lower_25th-middlesex_1", "/new-members", "/new-members?kind=beat&sort=primary", "/endorsements", "/endorsements?by=dsa&kind=against&year=2026", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/votes", "/votes?vote=h-israel-aid&side=against&seats=harris30", "/find?party=S", "/open-seats", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
+const PAGES = ["/", "/primary-votes", "/primary-votes?primary=ma-senate-2026&held=unopposed", "/priorities/seat_state_ny_lower_56_1/primary", "/shortlist", "/shortlist?area=P2511000", "/shortlist?area=P1714000&office=congress", "/new", "/ballot-access", "/ballot-access?office=state_house&route=signatures&sort=signatures", "/new?state=NY&kind=signed", "/priorities?state=NY", "/find?party=D&primary=under60&president=harris30&sort=primary_share", "/find?issue=wages&support=55&people=renters&share=30", "/find?area=C36047,C36081&party=D", "/research", "/congress", "/challengers", "/challengers?state=NY&sort=raised", "/outside-money", "/outside-money?year=2026&state=MI", "/may-open", "/may-open?group=eighty&lean=harris10", "/open-seat-primaries", "/open-seat-primaries?kind=safe&by=left", "/legislative-costs", "/legislative-costs?year=2026&chamber=state_house&kind=held", "/close-primaries", "/close-primaries?state=DE&who=member&sort=share", "/priorities/seat_state_ma_lower_25th-middlesex_1", "/new-members", "/new-members?kind=beat&sort=primary", "/endorsements", "/endorsements?by=dsa&kind=against&year=2026", "/member-money", "/member-money?party=all&from=energy&committee=HSIF", "/votes", "/votes?vote=h-israel-aid&side=against&seats=harris30", "/find?party=S", "/open-seats", "/special-elections", "/find?ballot=open&party=D&president=harris10&sort=harris", "/states/LA", "/priorities/seat_state_ms_upper_33_1/brief", "/priorities/seat_house_co_01_current", "/cities", "/find?area=P4260000", "/find?bill=medicare-for-all&signed=no&party=D&sort=signed", "/unions?state=PA&outcome=won", "/states", "/states/NY", "/states/NE", "/states/DC", "/find?place=springfield", "/issues", "/calendar", "/registered", "/tools", `/tools/campaign-math?seat=${NY14}`, `/tools/polling?seat=${NY14}`, "/tools/brief?q=ny14", "/tools/my-seats?q=ny14", "/tools/precincts?q=pa-10", "/priorities/seat_house_pa_10_current/precincts?sort=behind", "/priorities/seat_house_la_02_current/precincts", `/compare?seats=${NY14}&seats=seat_house_pa_10_current&seats=seat_state_mo_lower_102_1`, `/priorities/${NY14}/brief`, "/priorities/seat_state_md_lower_26_1/brief", `/priorities/${NY14}`, "/priorities/seat_house_ca_12_current", "/priorities/seat_senate_md_1_current", "/priorities/seat_governor_md_current", "/priorities/seat_state_mo_lower_102_1", "/priorities/seat_state_ak_lower_10_1"];
 /** A test has two minutes, so the sweeps go through the pages 15 at a time. */
 const PARTS = Array.from({ length: Math.ceil(PAGES.length / 15) }, (_, part) => PAGES.slice(part * 15, (part + 1) * 15));
 
@@ -176,6 +176,29 @@ test("legislative costs can be cut to a year and compared with a plan", async ({
   expect(rows.slice(1).every((row) => /^2024,MA,/.test(row))).toBe(true);
   await navigate(page, "/tools/campaign-math?seat=seat_state_ma_lower_25th-middlesex_1");
   await expect(page.getByRole("link", { name: "What legislative primaries cost" })).toHaveAttribute("href", "/legislative-costs");
+});
+
+test("a big primary leads to the districts nobody has tested, and to their precincts", async ({ page }) => {
+  await navigate(page, "/primary-votes");
+  await page.getByRole("link", { name: /U\.S\. Senate, Massachusetts, 2026/ }).click();
+  await expect(page).toHaveURL(/primary=ma-senate-2026/);
+  await page.getByRole("combobox", { name: "Office" }).selectOption("lower");
+  await page.getByRole("combobox", { name: "Held by" }).selectOption("unopposed");
+  await page.getByRole("button", { name: "Show seats" }).click();
+  await expect(page).toHaveURL(/office=lower.*held=unopposed/);
+  const count = Number((await page.locator(".finder-count h3").innerText()).replace(/\D/g, "")), rows = page.locator(".primary-votes-list tbody tr");
+  expect(count).toBeGreaterThan(50);
+  await expect(rows).toHaveCount(50);
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Download as CSV" }).click()]);
+  expect((await readFile(await download.path(), "utf8")).trim().split(/\r?\n/)).toHaveLength(count + 1);
+  await rows.first().getByRole("link", { name: /place by place/ }).click();
+  await expect(page).toHaveURL(/\/primary\?contest=ma-senate-2026$/);
+  const table = page.locator(".primary-table tbody tr"), all = await table.count();
+  expect(all).toBeGreaterThan(3);
+  await page.getByRole("combobox", { name: "Order" }).selectOption({ label: "Highest share for Ed Markey" });
+  await page.getByRole("button", { name: /^Show / }).click();
+  await expect(page).toHaveURL(/sort=share-0/);
+  await expect(table).toHaveCount(all);
 });
 
 test("House seats that may open can be cut to one group, and an older member's seat says so", async ({ page }) => {

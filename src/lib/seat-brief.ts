@@ -11,6 +11,7 @@ import { standingAmongPeers, standingWords } from "./congress-record";
 import { harrisShare } from "./issue-results";
 import { voteFindings, votesForSeat } from "./key-votes";
 import { planSeat, targetShares } from "./planning-norms";
+import { leftVoteFor, leftVoteWords } from "./primary-precincts";
 import { answersForSeat, federalBallotsFor, type SeatFacts } from "./seat-facts";
 import { electedWords } from "./seat-words";
 import { stateLegislativeSeatRecord, type SeatElection } from "./state-legislative-seat-record";
@@ -192,6 +193,8 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   else if (general?.won && general.places === 1 && general.share !== null && (seat.party === "Republican" || Math.abs(general.democraticMargin ?? 100) < 15)) findings.push(`${seat.holder} won the ${general.year} general election with ${general.share.toFixed(1)}%.`);
   const votes = votesToWinWords(seat, races, shared);
   if (votes) findings.push(votes);
+  const left = leftVoteFor(seat);
+  if (left) findings.push(leftVoteWords(left));
   if (president && place === "district") {
     const harris = harrisShare(president), best = [...answersForSeat(seat)].map((answer) => ({ answer, ahead: answer.share - harris })).sort((left, right) => right.ahead - left.ahead)[0];
     if (best && best.ahead >= 3) findings.push(`${best.answer.share.toFixed(1)}% voted ${best.answer.question.stand}, ${points(best.ahead)} more than voted for Harris.`);

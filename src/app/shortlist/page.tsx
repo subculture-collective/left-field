@@ -15,6 +15,7 @@ import { coversState, regionCodes, regionLabel } from "@/lib/district-areas";
 import { DSA_LIST, dsaFor, dsaLocalsIn } from "@/lib/dsa-officeholders";
 import { filingEntryFor } from "@/lib/filing-calendar";
 import { planSeat } from "@/lib/planning-norms";
+import { leftVoteNote } from "@/lib/primary-precincts";
 import { votesToWin, votesToWinWords } from "@/lib/seat-brief";
 import { CHAMBER_NAMES, type SeatFacts } from "@/lib/seat-facts";
 import { seatQuerySearch } from "@/lib/seat-finder";
@@ -68,17 +69,19 @@ function FullSeat({ row }: { row: ShortlistSeat }) {
 }
 
 function SeatTable({ rows, label, last }: { rows: readonly ShortlistSeat[]; label: string; last: "why" | "votes" }) {
+  const left = last === "votes" && rows.some(({ leftVote }) => leftVote !== null);
   return (
     <div className="table-wrap" tabIndex={0} role="region" aria-label={label}>
       <table className="browse-table short-table">
-        <thead><tr><th scope="col">Seat</th><th scope="col">In your area</th><th scope="col">President, 2024</th><th scope="col">{last === "why" ? "Reason" : "Votes to win"}</th></tr></thead>
+        <thead><tr><th scope="col">Seat</th><th scope="col">In your area</th><th scope="col">President, 2024</th>{left && <th scope="col">For Sanders’s candidate</th>}<th scope="col">{last === "why" ? "Reason" : "Votes to win"}</th></tr></thead>
         <tbody>{rows.map((row) => {
-          const { seat, why, mayOpen } = row, race = last === "votes" ? votesToWin(seat)[0] : undefined;
+          const { seat, why, mayOpen, leftVote } = row, race = last === "votes" ? votesToWin(seat)[0] : undefined;
           return (
             <tr key={seat.id} data-statewide={coversState(seat) || undefined}>
               <th scope="row"><SeatName row={row} /></th>
               <td>{coversState(seat) ? "Statewide" : `${row.area.ofDistrict < 1 ? "Under 1" : Math.round(row.area.ofDistrict)}%`}</td>
               <td>{seat.president ? presidentWords(seat.president) : "No figure"}</td>
+              {left && <td className="short-left">{leftVote ? <><Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/primary?contest=${leftVote.primary.id}`}>{Math.round(leftVote.here)}%<span className="sr-only"> in {seat.label}</span></Link><small>{leftVoteNote(leftVote)}</small></> : "Not counted here"}</td>}
               <td className={last === "votes" ? "short-votes" : undefined}>{last === "why" ? <>{why.text} <Link prefetch={false} className="short-from" href={why.href}>{why.page}</Link></> : race?.rows[0] ? <><strong>{fmtCount(race.rows[0].votesToWin)}</strong><small>{race.rows[0].evidence.label}</small></> : "No count to work from"}{mayOpen && <span className="short-may">{mayOpen.text} <Link prefetch={false} className="short-from" href={mayOpen.href}>{mayOpen.page}</Link></span>}</td>
             </tr>
           );
@@ -94,7 +97,7 @@ function Group({ group, rows }: { group: ShortlistGroup; rows: readonly Shortlis
   return (
     <section className="short-group" aria-labelledby={`group-${group}`}>
       <h2 id={`group-${group}`}>{SHORTLIST_GROUPS[group]} <small>{fmtCount(rows.length)} {rows.length === 1 ? "seat" : "seats"}</small></h2>
-      <p className="seat-note">{INTRO[group]}</p>
+      <p className="seat-note">{INTRO[group]}{group === "untested" && rows.some(({ leftVote }) => leftVote !== null) && <> Seats mostly in your area come first, then those that voted most for the candidate Bernie Sanders endorsed in <Link prefetch={false} href="/primary-votes">a primary the whole state or city voted in</Link>.</>}</p>
       {rows.slice(0, full).map((row) => <FullSeat key={row.seat.id} row={row} />)}
       {rest.length > 0 && <>{full > 0 && <h3 className="short-rest">{rest.length === 1 ? "One more" : `${fmtCount(rest.length)} more`}</h3>}<SeatTable rows={rest} label={SHORTLIST_GROUPS[group]} last={group === "untested" ? "votes" : "why"} /></>}
     </section>

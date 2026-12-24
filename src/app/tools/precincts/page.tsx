@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Shell } from "@/components/presentational";
 import { PrivateLink } from "@/components/private-page";
 import { SeatSearch } from "@/components/seat-search";
+import { PLACES } from "@/lib/primary-precincts";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,8 @@ export default async function PrecinctStart({ searchParams }: Props) {
             <li>Keep the voters in your precincts who vote in the election you are running in. For a primary, that is people who voted in the last two.</li>
             <li>Ask the county for its current precinct map, because lines move between elections.</li>
           </ol>
+          <h2>Votes in Democratic primaries</h2>
+          <p>The list above is a general election. For {PLACES}, a seat also has its votes in recent Democratic primaries: its own, and one the whole state or city voted in. <Link href="/primary-votes">Compare districts by them</Link>.</p>
           <h2>What is missing</h2>
           <p>Some districts have no list: Louisiana’s returns leave out early votes, nine states have redrawn their U.S. House districts since 2024, and a few states’ returns do not name every legislative district. The seat’s page says which of these applies.</p>
         </section>

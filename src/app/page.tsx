@@ -35,6 +35,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
     { href: "/member-money", name: "Who pays them", what: "Small donors, industries and AIPAC" },
     { href: "/outside-money", name: "Who else will spend", what: "Outside groups and the people behind them" },
     { href: "/issues", name: "What voters decided", what: "Ballot questions counted by district" },
+    { href: "/primary-votes", name: "Whom its Democrats chose", what: "Mamdani, Markey, Flanagan and Platner, by district" },
     { href: "/unions", name: "Who organizes there", what: "Union elections by district" },
   ] },
   { title: "Plan the run", tools: [

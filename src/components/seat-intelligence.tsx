@@ -10,6 +10,7 @@ import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/compone
 import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endorsements";
 import { PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink } from "@/components/private-page";
+import { DistrictPrimaries } from "@/components/primary-precincts";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Gap, GeneralCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
@@ -18,6 +19,7 @@ import { closePrimaryFor } from "@/lib/close-primaries";
 import { compareHref, COMPARE_LIMIT } from "@/lib/compare-seats";
 import { standingAmongPeers, standingWords } from "@/lib/congress-record";
 import { votesForSeat } from "@/lib/key-votes";
+import { primariesFor } from "@/lib/primary-precincts";
 import { moneyForSeat } from "@/lib/member-money";
 import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type SeatAnswer, type SeatContest, type SeatFacts } from "@/lib/seat-facts";
 import { districtCode } from "@/lib/district-areas";
@@ -230,6 +232,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <p className="eyebrow">PRECINCTS</p>
           <h2 id="precincts-title">Where to knock first</h2>
           <DistrictPrecincts seat={seat} />
+          {primariesFor(seat).contests && <><h3>Whom its Democrats chose</h3><DistrictPrimaries seat={seat} /></>}
         </section>
       )}
 

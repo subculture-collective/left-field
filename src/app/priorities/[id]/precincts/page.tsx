@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { PrecinctSummary, PrecinctTable } from "@/components/seat-precincts";
 import { fmtCount, Shell } from "@/components/presentational";
+import { primariesFor } from "@/lib/primary-precincts";
 import { paginate } from "@/lib/priority-index-view";
 import { pageMetadata } from "@/lib/seo";
 import { CHAMBER_NAMES, seatFactsFor } from "@/lib/seat-facts";
@@ -58,6 +59,7 @@ export default async function PrecinctsPage({ params, searchParams }: Props) {
                 </nav>
               </>
             ) : <section className="empty"><h2>No precinct matches “{q}”.</h2><p>Names are as the county wrote them, and many are only numbers. <Link prefetch={false} href={`${home}/precincts`}>Show them all</Link>.</p></section>}
+            {primariesFor(seat).contests && <p className="finder-note">These are votes in a general election. <Link prefetch={false} href={`${home}/primary`}>See how the same places voted in Democratic primaries</Link>.</p>}
             {list.central.length > 0 && <section className="record-section" aria-labelledby="central-title"><h2 id="central-title">Votes counted centrally</h2><p>These are the district’s too, but the file gives no neighborhood for them.</p><PrecinctTable rows={list.central.slice(0, 50)} label="Votes counted centrally" race={race} />{list.central.length > 50 && <p className="seat-note">The largest 50 of {fmtCount(list.central.length)}. The download has the rest.</p>}</section>}
           </>
         )}

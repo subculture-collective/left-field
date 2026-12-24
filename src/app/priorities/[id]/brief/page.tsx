@@ -18,6 +18,7 @@ import { endorsedRaceFor, PrimaryEndorsements } from "@/components/primary-endor
 import { moneyFindings, PrimaryMoney } from "@/components/primary-money";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { Gap } from "@/components/seat-cells";
+import { DistrictPrimaries } from "@/components/primary-precincts";
 import { DistrictPrecincts } from "@/components/seat-precincts";
 import { DistrictUnions } from "@/components/union-elections";
 import { Instructions, Issues, MemberRecord, NearbyIssues, People } from "@/components/seat-intelligence";
@@ -25,6 +26,7 @@ import { sharedWords } from "@/lib/campaign-math";
 import { districtCode } from "@/lib/district-areas";
 import { houseDemocratFor, mayOpenWords } from "@/lib/house-departures";
 import { votesForSeat } from "@/lib/key-votes";
+import { primariesFor, primarySources } from "@/lib/primary-precincts";
 import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
@@ -87,7 +89,7 @@ export default async function SeatBriefPage({ params }: Props) {
   if (!seat) notFound();
   const repo = getDefaultPriorityRepository(), row = repo.getBrief(id), planned = planSeat(seat), races = votesToWin(seat, planned), ballots = briefBallots(seat), ahead = seatAhead(seat), back = houseDemocratFor(seat.id), may = back && mayOpenWords(back), dsa = dsaFor(seat.id), findings = briefFindings(seat, races, ballots, planned.shared), endorsed = endorsedRaceFor(seat), close = closePrimaryFor(seat.id), paid = moneyForSeat(seat), voted = votesForSeat(seat), price = votePriceFor(seat), first = races[0]?.race === "primary" ? races[0].rows[0] : undefined;
   const federal = seat.chamber === "house" || seat.chamber === "senate", record = federal && row ? memberRecordFor(row.bioguideId) : undefined, answers = answersForSeat(seat), records = recordsFor(seat, row?.bioguideId ?? null), place = federal && seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
-  const lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...(ballot.page ? [{ url: ballot.page, host: "Wikipedia" }] : []), ...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
+  const inPrimaries = primariesFor(seat).contests !== null, lock = readSourceLock(), counted = ballots.map((ballot) => ({ ballot, links: [...(ballot.page ? [{ url: ballot.page, host: "Wikipedia" }] : []), ...new Map(ballot.sourceIds.flatMap((source) => { const link = sourceLink(source, lock); return link ? [[link.host, link] as const] : []; })).values()] }));
   const leaves = takesOffice(seat), ballot = ballotRuleFor(seat), filed = filingEntryFor(seat) !== null || (seat.nextElection !== null && filingFor(seat.stateCode, seat.chamber, seat.nextElection) !== null);
   const printed = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "America/New_York" }).format(new Date()), scored = seatFacts().filter((other) => other.rank !== null).length;
   return (
@@ -186,7 +188,7 @@ export default async function SeatBriefPage({ params }: Props) {
             <People seat={seat} profile={profileForSeat(seat)} />
             <h3>Where they live</h3>
             <DistrictPlaces seat={seat} limit={5} links={false} />
-            {place === "district" && <><h3>Where to knock first</h3><DistrictPrecincts seat={seat} most={10} links={false} /></>}
+            {place === "district" && <><h3>Where to knock first</h3><DistrictPrecincts seat={seat} most={10} links={false} />{inPrimaries && <><h3>Whom its Democrats chose</h3><DistrictPrimaries seat={seat} links={false} /></>}</>}
             {districtCode(seat) && <><h3>Other seats these voters choose</h3><SharedSeats seat={seat} limit={5} links={false} /></>}
           </section>
 
@@ -204,6 +206,7 @@ export default async function SeatBriefPage({ params }: Props) {
               {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s copy of the returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
               <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : "an estimate from precinct returns" : "none for this seat"}.</li>
               {place === "district" && <li>Votes by precinct: 2024 precinct returns collected by the MIT Election Data and Science Lab.</li>}
+              {place === "district" && inPrimaries && <li>Votes in Democratic primaries: {primarySources(seat.stateCode).map(({ label }) => label).join("; ")}.</li>}
               <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>
               <li>Counties, cities and shared voters: Census Bureau, 2020 census blocks and its block lists for the 2026 district lines.</li>
               {answers.length > 0 && <li>Ballot questions: the precincts’ own counts.</li>}
