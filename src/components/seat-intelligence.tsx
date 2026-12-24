@@ -233,6 +233,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
           <h2 id="precincts-title">Where to knock first</h2>
           <DistrictPrecincts seat={seat} />
           {primariesFor(seat).contests && <><h3>Whom its Democrats chose</h3><DistrictPrimaries seat={seat} /></>}
+          <p className="seat-note"><PrivateLink href={`/priorities/${encodeURIComponent(seat.id)}/goals`}>Split a vote goal over its precincts</PrivateLink></p>
         </section>
       )}
 

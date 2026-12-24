@@ -41,6 +41,7 @@ const WORK: readonly Readonly<{ title: string; tools: readonly Tool[] }>[] = [
   { title: "Plan the run", tools: [
     { href: "/tools/campaign-math", name: "Votes to win", what: "Conversations, volunteers and money", isPrivate: true },
     { href: "/tools/precincts", name: "Where to knock", what: "A district’s precincts in order" },
+    { href: "/tools/goals", name: "Vote goals", what: "Your votes to win, precinct by precinct" },
     { href: "/tools/polling", name: "Poll the district", what: "Sample, questions, weights and methods", isPrivate: true },
     { href: "/open-seat-primaries", name: "Win an open House seat", what: "What winners paid, and when the left’s won" },
     { href: "/legislative-costs", name: "Set a budget", what: "What legislative primaries cost" },

@@ -26,7 +26,7 @@ export default async function PrecinctStart({ searchParams }: Props) {
         <section className="finder-reading" aria-labelledby="precincts-using">
           <h2 id="precincts-using">From this list to a walk list</h2>
           <ol>
-            <li>Take precincts from the top until the running total covers the votes you need. <PrivateLink href="/tools/campaign-math">Campaign math</PrivateLink> gives that number.</li>
+            <li>Take precincts from the top until the running total covers the votes you need. <PrivateLink href="/tools/campaign-math">Campaign math</PrivateLink> gives that number, and <Link prefetch={false} href="/tools/goals">vote goals</Link> splits it over the precincts.</li>
             <li>Get the state’s voter list, which has the names and addresses. <Link prefetch={false} href="/states">Each state’s page</Link> says who may have it.</li>
             <li>Keep the voters in your precincts who vote in the election you are running in. For a primary, that is people who voted in the last two.</li>
             <li>Ask the county for its current precinct map, because lines move between elections.</li>

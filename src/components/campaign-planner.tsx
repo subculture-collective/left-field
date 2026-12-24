@@ -91,6 +91,7 @@ export function CampaignPlanner({ seat, ballot, costs, targets, initial }: Props
       <section className="plan-result" aria-labelledby="plan-title">
         <h2 id="plan-title">What this {raceName} takes</h2>
         <p className="plan-win" aria-live="polite"><strong>{count(plan.votesToWin)}</strong> {(seat?.advance ?? 1) > 1 && race === "primary" ? "votes to go on to the general election" : "votes to win"}</p>
+        {seat && !statewide && <p className="plan-split"><a href={`/priorities/${encodeURIComponent(seat.id)}/goals?race=${race}&turnout=${Math.round(values.turnout)}&votes=${plan.votesToWin}`}>Split this goal over the district’s precincts</a></p>}
         <div className="plan-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * plan.baseVotes) / plan.votesToWin)}%` }} /></div>
         <dl>
           <div><dt>Votes you start with</dt><dd>{count(plan.baseVotes)}</dd></div>

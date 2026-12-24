@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { PrimarySummary, PrimaryTable } from "@/components/primary-precincts";
 import { fmtCount, Shell } from "@/components/presentational";
+import { PrivateLink } from "@/components/private-page";
 import { fmtDay } from "@/lib/dates";
 import { contestTitle, FEW_VOTES, orderPrimaryPrecincts, primariesFor, primaryOrders, primarySources, sharesInWords, unitsOf } from "@/lib/primary-precincts";
 import { paginate } from "@/lib/priority-index-view";
@@ -73,7 +74,7 @@ export default async function PrimaryPrecinctsPage({ params, searchParams }: Pro
           <h2 id="primary-reading">How to use this</h2>
           <ul>
             <li>Start where the votes are. {a} {unit} that casts many votes in a primary will most likely do so again, and people who vote in primaries are the ones who decide yours.</li>
-            <li>{a} {unit} that favored somebody like your candidate is a base to turn out. One that cast many votes and split them evenly is where to persuade.</li>
+            <li>{a} {unit} that favored somebody like your candidate is a base to turn out. One that cast many votes and split them evenly is where to persuade. <PrivateLink href={`${home}/goals${contest ? `?race=primary&from=${contest.id}~0` : ""}`}>Split a vote goal by these votes</PrivateLink>.</li>
             <li>A primary for another office shows taste, not loyalty. People vote for a name they know, and an incumbent’s own neighborhood often stays with them.</li>
             <li>Lines move. Ask the elections office for its current map before printing walk lists.</li>
           </ul>
