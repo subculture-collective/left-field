@@ -4,7 +4,7 @@ import { fmtCount } from "@/components/presentational";
 import { Gap } from "@/components/seat-cells";
 import type { SeatFacts } from "@/lib/seat-facts";
 import { primariesFor } from "@/lib/primary-precincts";
-import { precinctsFor, type PrecinctList, type SeatPrecinct } from "@/lib/seat-precincts";
+import { precinctsFor, precinctSource, type PrecinctList, type SeatPrecinct } from "@/lib/seat-precincts";
 
 const precincts = (count: number): string => `${fmtCount(count)} ${count === 1 ? "precinct" : "precincts"}`;
 const share = (value: number): string => `${value.toFixed(value >= 99.95 || value === 0 ? 0 : 1)}%`;
@@ -17,6 +17,7 @@ export function PrecinctSummary({ list }: { list: PrecinctList }) {
       <p className="seat-say">{count === 1 ? <>The district is one precinct, with <strong>{fmtCount(harris)}</strong> votes for Harris.</> : <><strong>{fmtCount(harris)}</strong> people here voted for Harris in 2024. {centralShare >= 1 ? "Of the votes counted by precinct, half" : "Half"} came from <strong>{fmtCount(half)}</strong> of the district’s {precincts(count)}.</>}</p>
       {race && percent >= 0.5 && <p>{race.all ? "Democrats running for this seat" : "In the precincts with a count for this seat, its Democrats"} got <strong>{fmtCount(Math.abs(behind))}</strong> {behind > 0 ? "fewer" : "more"} votes than Harris, {percent.toFixed(percent < 10 ? 1 : 0)}% {behind > 0 ? "fewer. Those people left this line blank or chose someone else." : "more."}{behind < 0 && !race.opposed ? " No Republican was on the ballot, so some of them came from Trump voters." : ""}</p>}
       {list.stateCount !== null && <p className="seat-gap">The state’s own count gives Harris {fmtCount(list.stateCount)} votes in this district. The precinct returns add up to {fmtCount(harris)}, because they leave out some mail votes or do not say on which side of the line they fall. Use the order of the precincts more than the numbers.</p>}
+      {list.earlyEstimated && <p className="seat-gap">Louisiana counts early votes, about half of all, for each parish and not for each precinct. The early votes in these figures are an estimate from how many people of each precinct voted. Use the order of the precincts more than the numbers.</p>}
       {centralShare >= 1 && <p className="seat-gap">{centralShare.toFixed(0)}% of the district’s votes, mostly early and mail ballots, were counted centrally and reported under one heading. They cannot be placed in a neighborhood, so the figures by precinct are lower than the number of people who live and vote there.</p>}
     </>
   );
@@ -51,8 +52,8 @@ export function DistrictPrecincts({ seat, most = 5, links = true }: { seat: Seat
     <div className="district-precincts">
       <PrecinctSummary list={list} />
       {shown.length > 1 && <><h4>The {shown.length} with the most Harris votes</h4><PrecinctTable rows={shown} label="Precincts with the most Harris votes" race={false} running /></>}
-      {shown.length > 1 && <p>{primariesFor(seat).contests ? "This order suits a general election. For a primary, go by the votes in Democratic primaries below: many people who voted for Harris do not vote in one." : "This order suits a general election. Many people who voted for Harris do not vote in a Democratic primary, and Left Field has no primary votes by precinct here, so for a primary check the order against a voter list."}</p>}
-      <p className="seat-note">2024 precinct returns collected by the MIT Election Data and Science Lab. Running total is the percent of the district’s Harris votes in that precinct and the ones above it.{links && <> <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/precincts`}>{list.precincts.length > shown.length ? `All ${precincts(list.precincts.length)}, with a download` : "The full table, with a download"}</Link></>}</p>
+      {shown.length > 1 && <p>{seat.stateCode === "LA" ? "A contested October election for the legislature in 2023 drew about half as many votes as the presidential election in the same district in 2024. Check the order against a voter list." : primariesFor(seat).contests ? "This order suits a general election. For a primary, go by the votes in Democratic primaries below: many people who voted for Harris do not vote in one." : "This order suits a general election. Many people who voted for Harris do not vote in a Democratic primary, and Left Field has no primary votes by precinct here, so for a primary check the order against a voter list."}</p>}
+      <p className="seat-note">{precinctSource(seat.stateCode)} Running total is the percent of the district’s Harris votes in that precinct and the ones above it.{links && <> <Link prefetch={false} href={`/priorities/${encodeURIComponent(seat.id)}/precincts`}>{list.precincts.length > shown.length ? `All ${precincts(list.precincts.length)}, with a download` : "The full table, with a download"}</Link></>}</p>
     </div>
   );
 }

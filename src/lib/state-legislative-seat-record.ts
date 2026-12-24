@@ -1,11 +1,12 @@
 import { uniqueHolderMatch, type HolderName } from "@/rapid-acquisition/holder-name-match";
 import listed from "@/rapid-acquisition/listed-primaries.json";
 import { readSourceLock } from "@/rapid-acquisition/intake/source-lock";
+import { newLinesFor } from "@/rapid-acquisition/mississippi-2027-districts";
 import { readRefreshInputs } from "@/rapid-acquisition/refresh-inputs";
 import { countStatusOf, type ContestEvidence } from "@/rapid-acquisition/seat-outcome-evidence";
 import { resolveHolderGeneral, resolveHolderPrimary, type ContestResolution } from "@/rapid-acquisition/seat-outcome-resolver";
 import { readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, type StateGeneralContest } from "@/rapid-acquisition/state-legislative-general-results";
-import { readCatalogPrimaries, readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type CatalogPrimary, type StateChamber, type StateLegislativeRosterRow } from "@/rapid-acquisition/state-legislative-roster";
+import { districtKey, readCatalogPrimaries, readStateLegislativeRoster, STATE_LEGISLATIVE_ROSTER, type CatalogPrimary, type StateChamber, type StateLegislativeRosterRow } from "@/rapid-acquisition/state-legislative-roster";
 import { holderNameOf, readStateLegislativeScoreV01Projection, statePrimaryKey, STATE_LEGISLATIVE_SCORE_V01, type StateLegislativeScoreV01Row } from "@/rapid-acquisition/state-legislative-score-v01";
 import { readEarlierStatePrimaryResults, type PartyWithoutPrimary } from "@/rapid-acquisition/state-primary-results-earlier";
 import { readStatePrimaryResults2026, type StatePrimaryContest } from "@/rapid-acquisition/state-primary-results-2026";
@@ -73,9 +74,11 @@ export interface GeneralMargin {
 export interface SeatScoreReasons {
   readonly score: number;
   readonly route: "democratic_incumbent_primary" | "republican_fringe_general";
-  /** The Democratic margin the score starts from: `generalMargin`, or the 2024 presidential vote where a major party sat that race out. */
+  /** The Democratic margin the score starts from: `generalMargin`, moved with the district's lines where they were drawn again, or the 2024 presidential vote where a major party sat that race out. */
   readonly margin: number;
   readonly marginSource: "own_race" | "presidential_2024";
+  /** The race's margin has been moved to the district's new lines. */
+  readonly marginMoved?: true;
   /** That margin and where it comes from, in words. */
   readonly marginStatement: string;
   /** The route's main component, before the missing ones lower the score. */
@@ -195,11 +198,17 @@ function marginStatement(row: StateLegislativeScoreV01Row, democraticMargin: num
 
 const PRESIDENTIAL_QUALITY = { official: "by the state's own count", measured: "worked out from precinct returns", estimate: "an estimate from precinct returns" } as const;
 
+/** The seat's next election is on other lines than its last. */
+const linesMoved = (row: Pick<StateLegislativeScoreV01Row, "stateCode" | "chamber" | "district">): boolean => newLinesFor(row.stateCode, row.chamber, districtKey(row.district))?.changed ?? false;
+
 /** Where the scored margin comes from: the seat's own race, or the presidential vote and why it was needed. */
 function baselineStatement(row: StateLegislativeScoreV01Row, ownRace: string): string {
-  if (row.baselineMarginSource !== "presidential_2024") return ownRace;
+  if (row.baselineMarginSource !== "presidential_2024") {
+    const shift = row.baselineLinesShift ?? 0;
+    return shift === 0 ? ownRace : `${ownRace} The district's lines have moved since then. That made it ${Math.abs(shift).toFixed(1)} points more ${shift > 0 ? "Democratic" : "Republican"} by the 2024 presidential vote, so the score starts from ${formatPartisanMargin(row.baselineMargin!)}.`;
+  }
   const absent = row.ownRaceDemocraticMargin! > 0 ? "Republican" : "Democrat";
-  return `No ${absent} ran in the ${row.baselineCycleYear} general election for this seat, so the score starts from the 2024 presidential vote in the district: ${formatPartisanMargin(row.baselineMargin!)}, ${PRESIDENTIAL_QUALITY[row.baselinePresidentialQuality!]}.`;
+  return `No ${absent} ran in the ${row.baselineCycleYear} general election for this seat, so the score starts from the 2024 presidential vote in the ${linesMoved(row) ? "new " : ""}district: ${formatPartisanMargin(row.baselineMargin!)}, ${PRESIDENTIAL_QUALITY[row.baselinePresidentialQuality!]}.`;
 }
 
 function components(row: StateLegislativeScoreV01Row, baseline: string): SeatScoreComponent[] {
@@ -239,7 +248,7 @@ export function seatSummaryOf(row: StateLegislativeScoreV01Row, rosterId: string
     generalMargin: statement === null
       ? missing(row.baselineContestId === null ? noGeneralReason(row) : "No Democrat or Republican ran in the seat's last general election.")
       : known({ democraticMargin: row.ownRaceDemocraticMargin!, electionDate: row.baselineElectionDate!, year: row.baselineCycleYear!, contested: row.baselineContested!, unofficial: row.baselineResultStatus === "unofficial", statement }, SCORE_SOURCE),
-    score: row.status !== "scored" ? missing(UNSCORED[row.status]) : known({ score: row.score!, route: row.route as SeatScoreReasons["route"], margin: row.baselineMargin!, marginSource: row.baselineMarginSource!, marginStatement: baselineStatement(row, statement!), baseline: (row.structuralBaseline ?? row.competitiveness)!, availableWeight: row.availableWeight!, formula: row.formula!, components: components(row, baselineStatement(row, statement!)) }, SCORE_SOURCE),
+    score: row.status !== "scored" ? missing(UNSCORED[row.status]) : known({ score: row.score!, route: row.route as SeatScoreReasons["route"], margin: row.baselineMargin!, marginSource: row.baselineMarginSource!, ...(row.baselineLinesShift ? { marginMoved: true as const } : {}), marginStatement: baselineStatement(row, statement!), baseline: (row.structuralBaseline ?? row.competitiveness)!, availableWeight: row.availableWeight!, formula: row.formula!, components: components(row, baselineStatement(row, statement!)) }, SCORE_SOURCE),
   };
 }
 
@@ -303,6 +312,17 @@ const fromCatalog = (contest: CatalogPrimary): Count => ({
   markedWinners: contest.sourceMarkedWinners, uncounted: false, sourceIds: contest.sourceIds,
 });
 
+/** States that hold no primary for a party with one candidate, so a nominee without one there had nobody else file. */
+const NO_PRIMARY_FOR_ONE: ReadonlySet<string> = new Set(["AR", "DE", "FL", "KY", "NV", "SC", "VA"]);
+/** The primary a sole candidate would have been in; null where the party may have chosen another way, as Virginia's Republicans often did before 2024. */
+function fromSoleFiler(row: PartyWithoutPrimary, date: string | undefined): Count | null {
+  if (row.disposition !== "nominated_without_primary" || row.nominees.length !== 1 || date === undefined || !NO_PRIMARY_FOR_ONE.has(row.stateCode) || (row.stateCode === "VA" && row.cycleYear < 2024 && row.party !== "Democratic")) return null;
+  return {
+    contestId: row.generalContestId, kind: "party_primary", ballotParty: row.party, majorParty: row.party === "Democratic" || row.party === "Republican" ? row.party : null, electionDate: date, special: false, position: null, round: "first", places: 1, certified: true,
+    lines: row.nominees.map((name) => ({ name, party: row.party, votes: 0, writeIn: false })), totalVotes: 0, markedWinners: row.nominees, uncounted: true, sourceIds: [row.generalSourceId],
+  };
+}
+
 type ListedPrimary = (typeof listed.primaries)[number];
 /** A primary built by scripts/build-listed-primaries.ts, for a state whose files cannot be fetched. */
 const fromListed = (contest: ListedPrimary): Count => ({
@@ -319,6 +339,8 @@ interface Returns {
   /** Primaries by `statePrimaryKey`, newest layer first: a layer that covers a seat hides the ones after it. */
   readonly primaries: Readonly<{ current: ReadonlyMap<string, readonly StatePrimaryContest[]>; earlier: ReadonlyMap<string, readonly StatePrimaryContest[]>; catalogs: ReadonlyMap<string, readonly CatalogPrimary[]>; listed: ReadonlyMap<string, readonly ListedPrimary[]> }>;
   readonly withoutPrimary: ReadonlyMap<string, PartyWithoutPrimary>;
+  /** The day of each chamber's regular primaries before 2026, by state, office and year. */
+  readonly primaryDays: ReadonlyMap<string, string>;
 }
 
 let returns: Returns | undefined;
@@ -341,6 +363,7 @@ function readReturns(): Returns {
       listed: byKey(listed.primaries, (contest) => `${contest.stateCode}|${contest.office}|${contest.district.toLowerCase()}`),
     },
     withoutPrimary: new Map(earlier.withoutPrimary.map((row) => [`${row.stateCode}|${row.office}|${row.district}|${row.party}`, row])),
+    primaryDays: new Map(earlier.contests.filter((contest) => !contest.special && contest.stage !== "runoff").map((contest) => [`${contest.stateCode}|${contest.office}|${contest.electionDate.slice(0, 4)}`, contest.electionDate])),
   };
   return returns;
 }
@@ -403,7 +426,7 @@ function lastGeneral(contestId: string, holder: HolderName, stateCode: string, o
 }
 
 function lastPrimary(seat: StateLegislativeRosterRow, holder: HolderName, general: SeatElection | null): Fact<SeatElection> {
-  const { primaries, withoutPrimary } = readReturns(), key = statePrimaryKey(seat);
+  const { primaries, withoutPrimary, primaryDays } = readReturns(), key = statePrimaryKey(seat);
   const major = seat.party === "Democratic" || seat.party === "Republican" ? seat.party : null;
   // A holder outside the major parties counts a party's primary only where it names them.
   const own = (count: Count): boolean => count.kind === "all_party_primary" || (major ? count.majorParty === major : uniqueHolderMatch(holder, count.lines) !== null);
@@ -429,6 +452,8 @@ function lastPrimary(seat: StateLegislativeRosterRow, holder: HolderName, genera
   const earlier = latest((primaries.earlier.get(key) ?? []).map(fromPrimary));
   if (earlier) return earlier;
   const none = major ? withoutPrimary.get(`${key}|${major}`) : undefined;
+  const sole = none ? fromSoleFiler(none, primaryDays.get(`${none.stateCode}|${none.office}|${none.cycleYear}`)) : null;
+  if (sole) return latest([sole])!;
   if (none) return missing(none.disposition === "nominated_without_primary" ? `The ${major} Party nominated ${none.nominees.map(ballotName).join(" and ")} for this seat in ${none.cycleYear} without a state-run primary.` : `The ${major} Party ran no candidate for this seat in ${none.cycleYear}, so there was no primary.`);
   return latest((primaries.catalogs.get(key) ?? []).map(fromCatalog)) ?? latest((primaries.listed.get(key) ?? []).map(fromListed)) ?? missing("Left Field has no primary for this seat.");
 }

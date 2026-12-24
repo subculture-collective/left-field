@@ -10,7 +10,8 @@ import { readRetainedSource, readSourceLock, type SourceLock } from "./intake/so
  * the Census Bureau's block files say which congressional and legislative
  * district it is in on the lines used in November 2026. Adding up the blocks
  * that share all of those gives one row per combination, so any two of them
- * can be compared without a map.
+ * can be compared without a map. Mississippi drew new legislative districts in
+ * December 2026; its rows are for those (`mississippi-2027-districts.ts`).
  *
  * A block's community is the incorporated place it is in. Outside one it is
  * the town or township, in the twelve states where those are governments in
@@ -21,6 +22,8 @@ export const DISTRICT_AREAS = {
   manifestId: "census-district-areas-2026-upstream-manifest",
   namesId: "census-district-areas-2026-names",
   partsId: "census-district-areas-2026-parts",
+  /** Mississippi's rows on the lines of 2027. */
+  newPartsId: "ms-2027-district-areas-parts",
   directory: "data/source/district-areas-2026",
 } as const;
 export const NAMES_HEADER = "CODE|STATE|NAME|FULL_NAME|PEOPLE";
@@ -56,7 +59,12 @@ export function parseDistrictAreas(names: string, parts: string): DistrictAreas 
   return { areas, parts: read };
 }
 
+const namesText = (areas: readonly Area[]): string => `${[NAMES_HEADER, ...areas.map((area) => [area.code, area.stateCode, area.name, area.fullName, area.people].join("|"))].join("\n")}\n`;
+
 export function readDistrictAreas(root = process.cwd(), lock: SourceLock = readSourceLock(root)): DistrictAreas {
   const text = (id: string): string => gunzipSync(readRetainedSource(lock, id, root).bytes).toString("utf8");
-  return parseDistrictAreas(text(DISTRICT_AREAS.namesId), text(DISTRICT_AREAS.partsId));
+  const { areas, parts } = parseDistrictAreas(text(DISTRICT_AREAS.namesId), text(DISTRICT_AREAS.partsId)), before = parts.filter(({ stateCode }) => stateCode === "MS"), names = [...areas.values()].filter(({ stateCode }) => stateCode === "MS");
+  // Parsing them with the state's names checks that every county and city has the same people as before.
+  const now = parseDistrictAreas(namesText(names), text(DISTRICT_AREAS.newPartsId)).parts;
+  return { areas, parts: parts.flatMap((part) => part === before[0] ? now : part.stateCode === "MS" ? [] : [part]) };
 }

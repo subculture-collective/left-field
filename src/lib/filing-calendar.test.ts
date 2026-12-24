@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { daysUntil, filingCalendar, filingCalendarFile, filingEntryFor, FILING_CALENDAR_CHECKED_ON, foldLine, type FilingDay, type FilingEntry } from "./filing-calendar";
+import { daysUntil, filingCalendar, filingCalendarFile, filingClosedFor, filingEntryFor, FILING_CALENDAR_CHECKED_ON, foldLine, type FilingDay, type FilingEntry } from "./filing-calendar";
 
 const octets = (text: string): number => new TextEncoder().encode(text).length;
 const unfold = (text: string): string => text.replace(/\r\n /g, "");
@@ -42,6 +42,12 @@ describe("filingCalendar", () => {
 });
 
 describe("filingEntryFor", () => {
+  it("counts filing as closed from the day after the last day", () => {
+    const seat = { stateCode: "MS", chamber: "state_house", nextElection: 2027 } as const;
+    expect(filingClosedFor(seat, new Date("2027-02-01T20:00:00Z"))).toBe(false);
+    expect(filingClosedFor(seat, new Date("2027-02-02T20:00:00Z"))).toBe(true);
+    expect(filingClosedFor({ ...seat, nextElection: null }, new Date("2030-01-01T20:00:00Z"))).toBe(false);
+  });
   it("finds the entry for a House seat's next election", () => {
     expect(filingEntryFor({ stateCode: "NY", chamber: "house", nextElection: 2028 })?.id).toBe("ny-2028-congress");
     expect(filingEntryFor({ stateCode: "NJ", chamber: "house", nextElection: 2028 })?.id).toBe("nj-2028-congress");

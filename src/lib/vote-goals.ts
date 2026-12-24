@@ -4,7 +4,7 @@ import { toCsv } from "./polling/csv";
 import { contestTitle, electorateFor, percent, primariesFor, type PrimaryContest } from "./primary-precincts";
 import { votesToWin } from "./seat-brief";
 import { precinctsFor, type SeatPrecinct } from "./seat-precincts";
-import type { SeatFacts } from "./seat-facts";
+import { octoberElection, type SeatFacts } from "./seat-facts";
 
 /**
  * One vote goal split over a district's precincts, by how each voted before. The precincts keep their order of strength: the
@@ -81,7 +81,7 @@ export function voteGoals(places: readonly GoalPlace[], turnout: number, needed:
 const MOST_VOTES = 5_000_000;
 export interface GoalAsk { readonly race: Race; readonly from: string; readonly turnout: number | null; readonly needed: number | null }
 const count = (value: string | string[] | undefined): number | null => { const text = typeof value === "string" ? value.replace(/[,\s]/g, "") : ""; return /^\d{1,7}$/.test(text) && Number(text) > 0 && Number(text) <= MOST_VOTES ? Number(text) : null; };
-export const readGoalAsk = (params: Readonly<Record<string, string | string[] | undefined>>, seat: SeatFacts): GoalAsk => ({ race: params.race === "general" || params.race === "primary" ? params.race : planSeat(seat).race, from: typeof params.from === "string" ? params.from : "", turnout: count(params.turnout), needed: count(params.votes) });
+export const readGoalAsk = (params: Readonly<Record<string, string | string[] | undefined>>, seat: SeatFacts): GoalAsk => ({ race: (params.race === "general" || params.race === "primary") && !octoberElection(seat) ? params.race : planSeat(seat).race, from: typeof params.from === "string" ? params.from : "", turnout: count(params.turnout), needed: count(params.votes) });
 
 export interface GoalPage extends GoalAsk {
   readonly bases: readonly GoalBase[]; readonly reason: string | null; readonly base: GoalBase | null;

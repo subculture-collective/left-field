@@ -45,6 +45,7 @@ export function stateLegislativePriorityBrief(seat: StateLegislativeSeatSummary)
     scoreDrivers: scored.components.map(({ key, label, value, explanation }) => ({ key, label, score: value.value, coverage: value.value === null ? 0 : 1, inferred: false, explanation })),
     presidentialDemocraticMargin2024: scored.margin,
     ...(ownRace ? { marginSource: "own_race" as const } : {}),
+    ...(scored.marginMoved ? { marginMoved: true as const } : {}),
     incumbentCashOnHand: null,
     incumbentReceipts: null,
     incumbentDisbursements: null,

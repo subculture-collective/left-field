@@ -49,6 +49,8 @@ export type PublicPriorityBrief = Readonly<{
   presidentialDemocraticMargin2024: number;
   /** "own_race" on a state-legislative seat scored on its last general election; absent where the margin is the 2024 presidential vote. */
   marginSource?: "own_race";
+  /** That election was held on other district lines, and its margin has been moved to the new ones. */
+  marginMoved?: true;
   incumbentCashOnHand: number | null;
   incumbentReceipts: number | null;
   incumbentDisbursements: number | null;

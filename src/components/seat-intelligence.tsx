@@ -2,9 +2,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
+import { EntryLine } from "@/components/entry-line";
 import { fmtCount, fmtDate, fmtMoney } from "@/components/presentational";
 import { MemberVotesDetail } from "@/components/key-votes";
 import { MemberMoneyDetail } from "@/components/money-mix";
+import { NewLines } from "@/components/new-lines";
 import { cameIn, RaceNotes, votesApart } from "@/components/close-primary";
 import { hasNews, SeatHeadlines } from "@/components/headlines";
 import { hasAccounts, LegislativeAccounts, LegislativeCostLine } from "@/components/legislative-money";
@@ -26,7 +28,7 @@ import { answersForSeat, HOUSE_LINES_CHANGED, profileForSeat, seatFacts, type Se
 import { districtCode } from "@/lib/district-areas";
 import { nearbyIssues } from "@/lib/nearby-issues";
 import { seatQuerySearch } from "@/lib/seat-finder";
-import { generalWords, listed, presidentWords } from "@/lib/seat-words";
+import { estimateWords, generalWords, listed, presidentWords } from "@/lib/seat-words";
 import { SIMILARITY_TRAITS, similarSeats } from "@/lib/similar-seats";
 import { BALLOT_QUESTIONS, QUESTION_TOPICS } from "@/rapid-acquisition/ballot-questions";
 import { readDistrictProfiles, sharePercent, stateProfileFor, type DistrictProfile, type DistrictProfiles, type ShareKey } from "@/rapid-acquisition/district-profiles";
@@ -180,9 +182,12 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
   const statewide = seat.chamber === "senate" || seat.chamber === "governor", place = statewide ? "state" : "district", president = seat.president, seatQuery = `seat=${encodeURIComponent(seat.id)}`;
   return (
     <>
+      <NewLines seat={seat} />
+
       <section className="record-section seat-votes" aria-labelledby="votes-title">
         <p className="eyebrow">VOTES</p>
         <h2 id="votes-title">What it took to win</h2>
+        <EntryLine seat={seat} />
         <div className="seat-contests">
           <Contest title="Last primary" contest={seat.primary} reason={seat.primaryReason} extra={seat.primary?.page && <p className="seat-note">Count from <a href={seat.primary.page}>Wikipedia’s page on the election</a>, because Left Field could not get the state’s file. The state’s own list of winners agrees with it.</p>} />
           <Contest title="Last general election" contest={seat.general} reason={seat.generalReason} extra={seat.general ? <>{seat.general.contested && <p className="seat-say">Between the parties: {generalWords(seat.general)}.</p>}{seat.general.winner && !seat.general.winner.holds && <p className="seat-say">Won by {seat.general.winner.name}{seat.general.winner.party === "Other" ? "" : `, ${seat.general.winner.party}`}{seat.general.winner.share === null ? "" : `, with ${percent(seat.general.winner.share)}`}.</p>}{seat.general.note && <p className="seat-gap">{seat.general.note}</p>}{seat.general.page && <p className="seat-note">Count from <a href={seat.general.page}>Wikipedia’s state page</a>, until the House Clerk or the state publishes its own.</p>}</> : undefined} />
@@ -192,7 +197,7 @@ export function SeatIntelligence({ seat, bioguideId }: { seat: SeatFacts; biogui
               <>
                 <p className="seat-figure">{presidentWords(president)}</p>
                 {president.harrisVotes !== null && president.trumpVotes !== null && <dl><div><dt>Harris</dt><dd>{fmtCount(president.harrisVotes)}</dd></div><div><dt>Trump</dt><dd>{fmtCount(president.trumpVotes)}</dd></div></dl>}
-                <p className="seat-note">{president.quality === "official" ? "The state’s own count by district." : president.quality === "published" ? (statewide ? "The official statewide count." : "The district’s published total.") : president.quality === "measured" ? "Added up from precinct returns." : "An estimate: many of its precincts are shared with neighboring districts."}</p>
+                <p className="seat-note">{president.quality === "official" ? "The state’s own count by district." : president.quality === "published" ? (statewide ? "The official statewide count." : "The district’s published total.") : president.quality === "measured" ? "Added up from precinct returns." : `An estimate: ${estimateWords(seat)}.`}</p>
               </>
             ) : <p className="seat-gap">{seat.presidentReason}</p>}
           </article>

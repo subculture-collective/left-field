@@ -34,7 +34,7 @@ const INTRO: Readonly<Record<ShortlistGroup, string>> = {
   look: `Harris carried these, or a Democrat won them last, and something is open: nobody defends the seat, the holder had under ${CLOSE_BELOW}% in the last primary or, if new, won it by less than ${NEW_LEAD} points, or a member of Congress votes against the left more than most.`,
   general: `Republicans hold these, or a Democrat is leaving one that Trump carried. Either the vote for president or the last general election was within ${CLOSE_GENERAL} points, or Harris carried the district.`,
   defend: "These are members or endorsees of the Democratic Socialists of America (DSA), or members of Congress whom other left groups endorsed or who vote with the left nearly every time. Their own last primary was close, or the general election could be.",
-  untested: "Safe or leaning Democratic, and no other Democrat ran last time. That says nothing about how the holder would do against one. These take the most asking around.",
+  untested: "Safe or leaning Democratic, and the holder faced no other Democrat on a regular ballot last time: nobody else ran, or the party chose the holder itself between elections. That says nothing about how they would do against one. These take the most asking around.",
   unknown: "A fact the sorting needs is missing, so these are set apart and not judged. The reason beside each says what to find out.",
   leave: "Each has one main reason. If you know something the record does not, trust that over this list.",
 };
@@ -158,7 +158,7 @@ export default async function Shortlist({ searchParams }: Props) {
             <li>A member or endorsee of DSA is not one to run against. Neither is a member of Congress whom another left group endorsed, or who voted against the left on a tenth or less of the votes that split Democrats. If their last primary was close, as the fourth rule counts it, or the district is within {CLOSE_GENERAL} points, they may need help.</li>
             <li>A seat Republicans hold is one to contest if Harris carried it, or if the vote for president or its last general election was within {CLOSE_GENERAL} points. Otherwise it is left alone. Any other Democrat’s seat that Trump carried is left alone unless the Democrat is leaving.</li>
             <li>A Democrat’s seat is one to look at first if nobody defends it next time, if the holder won their last primary with under {CLOSE_BELOW}%, if a new member won theirs by less than {NEW_LEAD} points, or if they vote against the left in Congress a third of the time or more. More of these reasons put it higher, then more of its people in your area.</li>
-            <li>What is left is untested if no other Democrat ran last time, and left alone if one did and lost clearly.</li>
+            <li>What is left is untested if no other Democrat ran last time or the party chose the holder itself between elections, and left alone if another Democrat ran and lost clearly. Arkansas, Delaware, Florida, Kentucky, Nevada, South Carolina and Virginia hold no primary for a party with one candidate, so a nominee without one there counts as untested too.</li>
           </ol>
           <h2>What it cannot tell you</h2>
           <ul>

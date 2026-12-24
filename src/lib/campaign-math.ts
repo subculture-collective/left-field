@@ -130,6 +130,8 @@ export interface PlanSeat {
   readonly advance: number;
   /** Races where the district fills several places together and each voter can choose that many candidates. */
   readonly shared: readonly SharedRace[];
+  /** One October ballot for every party decides, so there is no primary and no general election. */
+  readonly october?: boolean;
 }
 /** The line between winning and missing in the last race that filled several places. `year` is null where no such count is retained; the votes are null where nobody missed. */
 export interface SharedRace { readonly race: Race; readonly places: number; readonly year: number | null; readonly lastIn: number | null; readonly firstOut: number | null }

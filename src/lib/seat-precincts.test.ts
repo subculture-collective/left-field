@@ -63,11 +63,10 @@ describe("a district's list", () => {
 
 describe("a seat's precincts", () => {
   it("add up to the vote for president on its page", () => {
-    for (const label of ["NY House 57", "MN House 60A", "WI Senate 3"]) { const { list } = precinctsFor(seat(label)); expect(Math.abs(list!.harris - seat(label).president!.harrisVotes!)).toBeLessThan(5); }
+    for (const label of ["NY House 57", "MN House 60A", "WI Senate 3", "LA House 99", "LA Senate 5"]) { const { list } = precinctsFor(seat(label)); expect(Math.abs(list!.harris - seat(label).president!.harrisVotes!)).toBeLessThan(5); }
   });
   it("are missing for a reason", () => {
     expect(precinctsFor(seat("TX-07")).reason).toMatch(/new U\.S\. House districts/);
-    expect(precinctsFor(seatFacts().find(({ stateCode, chamber }) => stateCode === "LA" && chamber === "state_house")!).reason).toMatch(/early votes/);
     expect(precinctsFor(seatFacts().find(({ chamber }) => chamber === "governor")!).reason).toMatch(/votes for this office/);
     for (const row of seatFacts().filter((_, index) => index % 97 === 0)) { const { list, reason } = precinctsFor(row); expect(list === null).toBe(reason !== null); }
   });

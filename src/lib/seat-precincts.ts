@@ -47,6 +47,8 @@ export interface PrecinctList {
   readonly race: Readonly<{ democratic: number; harris: number; /** Every precinct has a count for the seat. */ all: boolean; /** A Republican ran too. */ opposed: boolean }> | null;
   /** The state's own total for Harris, where these precincts add up to something noticeably different. */
   readonly stateCount: number | null;
+  /** The state counts early votes for whole parishes, so each precinct's are worked out. */
+  readonly earlyEstimated: boolean;
 }
 /** A Democrat with less than this percent of the seat's vote was a write-in or a name on someone else's ballot line. */
 const A_REAL_DEMOCRAT = 10;
@@ -85,6 +87,8 @@ export function precinctLabel({ county, place, precinct }: Pick<DistrictPrecinct
   // Michigan: "ANN ARBOR CITY 1 Ward 5" is precinct 1 of ward 5.
   const michigan = text.match(/^(.*?) (\d+\w*) Ward (\d+)$/);
   if (michigan) return `${readable(michigan[1]!)}${michigan[3] === "0" ? "" : `, ward ${michigan[3]}`}, precinct ${michigan[2]}`;
+  // Louisiana: "2-7A" is precinct 7A of ward 2, and is written that way there.
+  if (county.startsWith("22")) return `Precinct ${text}`;
   // New York City: "069/52" is election district 69 of Assembly District 52.
   const city = NYC.has(county) ? text.match(/^0*(\d+)\/0*(\d+)$/) : null;
   if (city) return `AD ${city[2]}, ED ${city[1]}`;
@@ -126,18 +130,20 @@ export function buildPrecinctList(rows: readonly DistrictPrecinct[], published: 
   let sum = 0, half = 0;
   const precincts = placed.map((row, index): SeatPrecinct => { sum += row.harris; if (half === 0 && sum * 2 >= placedHarris) half = index + 1; return { ...row, runningTotal: harris > 0 ? (sum / harris) * 100 : 0 }; });
   const both = rows.filter(({ race }) => race !== null), raced = democrats ? { democratic: both.reduce((total, { race }) => total + race!.democratic, 0), harris: both.reduce((total, { president }) => total + president.democratic, 0), all: both.length === rows.length, opposed: cast.republican * 100 >= cast.all } : null;
-  return { precincts, central: central.map((row) => ({ ...row, runningTotal: 0 })), harris, votes, centralShare: votes > 0 ? (central.reduce((total, row) => total + row.votes, 0) / votes) * 100 : 0, half, race: raced, stateCount: published !== null && Math.abs(harris / published - 1) * 100 > NOTICEABLE ? published : null };
+  return { precincts, central: central.map((row) => ({ ...row, runningTotal: 0 })), harris, votes, centralShare: votes > 0 ? (central.reduce((total, row) => total + row.votes, 0) / votes) * 100 : 0, half, race: raced, stateCount: published !== null && Math.abs(harris / published - 1) * 100 > NOTICEABLE ? published : null, earlyEstimated: rows.some(({ county }) => county.startsWith("22")) };
 }
 
 export function precinctsFor(seat: SeatFacts): PrecinctAnswer {
   const none = (reason: string): PrecinctAnswer => ({ list: null, reason }), state = US_STATE_NAMES[seat.stateCode] ?? seat.stateCode, own = districtOf(seat);
   if (seat.chamber === "senate" || seat.chamber === "governor") return none(`Everyone in ${state} votes for this office, so there is no district to list. Open one of the state’s U.S. House or legislative seats for its precincts.`);
   if (seat.stateCode === "DC") return none("Left Field has no precinct list for the District of Columbia.");
-  if (seat.stateCode === "LA") return none("Louisiana’s 2024 precinct returns leave out early votes, about half of all votes cast, so a list made from them would point to the wrong places.");
   if (seat.chamber === "house" && HOUSE_LINES_CHANGED[seat.stateCode]) return none(`${state} has drawn new U.S. House districts since 2024, and the 2024 precincts are listed by the old ones.`);
   const rows = own && stateLists(seat.stateCode).get(`${own.chamber === "lower" || own.chamber === "house" ? own.chamber : "upper"}|${own.district}`);
   return rows && rows.length > 0 ? { list: buildPrecinctList(rows, seat.president?.harrisVotes ?? null), reason: null } : none(seat.presidentReason ?? "The state’s 2024 precinct returns do not say well enough which precincts vote in this district.");
 }
+
+/** Who published the counts behind a state's list. */
+export const precinctSource = (stateCode: string): string => stateCode === "LA" ? "Election-day votes and voters by precinct from Louisiana’s Secretary of State. Left Field worked out the early votes." : stateCode === "MS" ? "2024 precinct returns collected by the MIT Election Data and Science Lab. Left Field placed them in the districts the Legislature drew in December 2026." : "2024 precinct returns collected by the MIT Election Data and Science Lab.";
 
 export const PRECINCT_ORDERS = { harris: "Most Harris votes", behind: "Furthest behind Harris", share: "Highest share for Harris", close: "Closest result", name: "County and name" } as const;
 export type PrecinctOrder = keyof typeof PRECINCT_ORDERS;
@@ -157,6 +163,6 @@ export function orderPrecincts(rows: readonly SeatPrecinct[], order: PrecinctOrd
 
 const cell = (value: string | number): string => { const text = String(value), safe = /^[=+\-@\t\r]/.test(text) && typeof value === "string" ? `'${text}` : text; return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe; };
 export const precinctsCsv = (list: PrecinctList): string => [
-  ["precinct", "area", "county", "precinct_in_file", "shared_with_another_district", "counted_centrally", "harris", "trump", "other_president", "harris_share", "seat_democrats", "seat_republicans", "seat_others", "harris_minus_seat_democrats"],
-  ...[...list.precincts, ...list.central].map((row) => [row.name, row.area, row.county, row.published, row.split ? "yes" : "no", row.central ? "yes" : "no", row.harris, row.trump, row.other, row.share.toFixed(1), row.race?.democratic ?? "", row.race?.republican ?? "", row.race?.other ?? "", row.behind ?? ""]),
+  ["precinct", "area", "county", "precinct_in_file", "shared_with_another_district", "counted_centrally", "harris", "trump", "other_president", "harris_share", "seat_democrats", "seat_republicans", "seat_others", "harris_minus_seat_democrats", ...(list.earlyEstimated ? ["early_votes"] : [])],
+  ...[...list.precincts, ...list.central].map((row) => [row.name, row.area, row.county, row.published, row.split ? "yes" : "no", row.central ? "yes" : "no", row.harris, row.trump, row.other, row.share.toFixed(1), row.race?.democratic ?? "", row.race?.republican ?? "", row.race?.other ?? "", row.behind ?? "", ...(list.earlyEstimated ? ["estimated"] : [])]),
 ].map((line) => line.map(cell).join(",")).join("\r\n") + "\r\n";

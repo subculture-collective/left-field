@@ -11,6 +11,7 @@ import { KEY_VOTES } from "@/lib/key-votes";
 import { MASSACHUSETTS_READ_ON } from "@/lib/massachusetts-questions";
 import { membersMoney } from "@/lib/member-money";
 import { dsaSeats } from "@/lib/dsa-officeholders";
+import { MID_TERM_ENTRIES } from "@/lib/mid-term-entries";
 import { openSeats } from "@/lib/open-seats";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import { loadSourceFiles } from "@/lib/source-files";
@@ -621,7 +622,7 @@ export default async function Sources() {
             <SourceInput
               title="President by legislative district"
               coverage={`${(districtVotes.districts - districtVotes.withheld).toLocaleString("en-US")} / ${districtVotes.districts.toLocaleString("en-US")}`}
-              source="Official district counts from ten states and the District of Columbia; elsewhere precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections"
+              source="Official district counts from ten states and the District of Columbia; elsewhere precinct returns from the MIT Election Data and Science Lab, with gaps filled from OpenElections and the North Carolina State Board of Elections; for Louisiana, votes and voters by precinct from its Secretary of State and Legislature; for Mississippi, the resolutions and maps of the districts drawn in December 2026"
               use="The 2024 vote for president in each state-legislative district. A district without a figure shows the reason."
             />
             <SourceInput
@@ -749,6 +750,18 @@ export default async function Sources() {
               coverage={`${fmtCount(openSeats().length)} seats`}
               source="State term-limit lists and laws, news reports, and Wikipedia’s member tables, CC BY-SA 4.0"
               use="Whose term limit runs out before the seat’s next election, and who has said they are leaving. Each row links what it rests on."
+            />
+            <SourceInput
+              title="Members who won a seat mid-term"
+              coverage={`${fmtCount(MID_TERM_ENTRIES.length)} seats`}
+              source="Virginia, Louisiana and Mississippi election offices; Ballotpedia; local newspapers for the parties’ own firehouse primaries"
+              use="How somebody who was not on the last regular ballot got the seat, and how close it was. Each count links its source."
+            />
+            <SourceInput
+              title="Who is running in 2027"
+              coverage="5 states"
+              source="Wikipedia’s pages on the 2027 state elections, CC BY-SA 4.0; news reports; New Jersey Election Law Enforcement Commission, committee filings"
+              use="People who have said they are running, registered a committee, or said they are thinking about it, before the state prints its list: Kentucky, Louisiana, Mississippi, New Jersey and Virginia. Each name links the report."
             />
             <SourceInput
               title="Special elections"

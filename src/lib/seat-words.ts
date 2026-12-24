@@ -9,7 +9,10 @@ export function generalWords(general: SeatGeneral): string {
   if (general.republicans === 0) return "No Republican ran";
   return general.democraticMargin === null ? "No party margin" : formatPartisanMargin(general.democraticMargin);
 }
-export const presidentWords = (president: SeatPresident): string => president.margin === 0 ? "Tied" : `${president.margin > 0 ? "Harris" : "Trump"} +${Math.abs(president.margin).toFixed(1)}`;
+export const presidentWords = (president: Pick<SeatPresident, "margin">): string => president.margin === 0 ? "Tied" : `${president.margin > 0 ? "Harris" : "Trump"} +${Math.abs(president.margin).toFixed(1)}`;
+
+/** Why a presidential figure is an estimate, to follow "An estimate". */
+export const estimateWords = (seat: Pick<SeatFacts, "stateCode">): string => seat.stateCode === "LA" ? "Louisiana counts early votes by parish, not by precinct" : seat.stateCode === "MS" ? "Mississippi drew its districts again in December 2026, and a precinct that two of them share is divided by where its adults live" : "many of its precincts are shared with neighboring districts";
 
 /** The word for one person: "a Democrat", "a Republican". */
 export const partyNoun = (party: SeatFacts["party"]): string => party === "Democratic" ? "Democrat" : party;

@@ -5,7 +5,7 @@ import { watchedSeat, watchReply } from "./watched-seats";
 import { seatFactsFor } from "./seat-facts";
 
 const day = (date: string): string => date;
-const facts: WatchedFacts = { holder: "Ann Lee", party: "Republican", nextElection: 2028, score: 40, filing: null, primary: "2028-05-16", lastPrimary: "unopposed, 2026", lastGeneral: "R+4.0, 2026", registered: [{ name: "Ann Lee Jr", party: "Democratic", active: false }], unionElections: 4, unionWins: 2, newsThrough: "2026-12-20" };
+const facts: WatchedFacts = { holder: "Ann Lee", party: "Republican", nextElection: 2028, score: 40, filing: null, primary: "2028-05-16", lastPrimary: "unopposed, 2026", lastGeneral: "R+4.0, 2026", registered: [{ name: "Ann Lee Jr", party: "Democratic", active: false }], running: null, unionElections: 4, unionWins: 2, newsThrough: "2026-12-20" };
 
 describe("a list of kept seats", () => {
   it("keeps each seat once, in the order they were added, up to the limit", () => {
@@ -67,6 +67,14 @@ describe("today's facts for kept seats", () => {
     expect(reply.unknown).toEqual(["seat_gone"]);
     expect(reply.calendar).toContain("BEGIN:VEVENT");
     expect(new Set(reply.calendar.match(/UID:.*/g))).toHaveProperty("size", reply.calendar.match(/UID:.*/g)!.length);
+  });
+  it("names who has joined a state race, moved on in it, or dropped off the list", () => {
+    const before: WatchedFacts = { ...facts, nextElection: 2027, registered: null, running: [{ name: "Ann Lee", said: "Democratic, considering it" }, { name: "Cy Roe", said: "Republican, running" }] };
+    expect(changes(before, { ...before, running: [{ name: "Ann Lee", said: "Democratic, running" }, { name: "Di Moss", said: "Democratic, registered a committee" }] }, day)).toEqual([
+      "Ann Lee is now listed as: Democratic, running. It was: Democratic, considering it.", "New in the race: Di Moss (Democratic, registered a committee).", "Cy Roe (Republican, running) is no longer listed.",
+    ]);
+    expect(changes({ ...before, running: null }, before, day)).toEqual([]);
+    expect(watchedSeat(seatFactsFor("seat_state_nj_upper_23_1")!).running!.length).toBeGreaterThan(0);
   });
   it("leaves the holder out of the people registered against them, and tracks no one for a state office", () => {
     const house = watchedSeat(seatFactsFor("seat_house_ny_16_current")!), state = watchedSeat(seatFactsFor("seat_state_ny_lower_57_1")!);

@@ -1,13 +1,14 @@
-import { filingEntryFor } from "./filing-calendar";
+import { daysUntil, filingEntryFor } from "./filing-calendar";
 import { planSeat } from "./planning-norms";
 import { leftVoteFor } from "./primary-precincts";
 import { votesToWin, type RaceVotes } from "./seat-brief";
-import { seatFactsFor, type SeatFacts } from "./seat-facts";
+import { octoberElection, seatFactsFor, type SeatFacts } from "./seat-facts";
+import { specialFor } from "./special-elections";
 
 /** Up to four seats side by side: more do not fit on a page or in a head. */
 export const COMPARE_LIMIT = 4;
 
-export interface ComparedSeat { readonly seat: SeatFacts; readonly races: readonly RaceVotes[]; readonly shared: boolean; readonly filing: string | null }
+export interface ComparedSeat { readonly seat: SeatFacts; readonly races: readonly RaceVotes[]; readonly shared: boolean; readonly filing: string | null; /** The filing day above is for an early election to fill the seat. */ readonly early: boolean }
 export interface SeatChoice { readonly ids: readonly string[]; readonly dropped: number; readonly unknown: number }
 
 /** Reads `?seats=a&seats=b` or `?seats=a,b`. Repeats are merged; what does not fit or does not exist is counted so the page can say so. */
@@ -18,9 +19,9 @@ export function parseSeatChoice(value: string | readonly string[] | undefined, k
 
 export const compareHref = (ids: readonly string[]): string => ids.length === 0 ? "/compare" : `/compare?${ids.map((id) => `seats=${encodeURIComponent(id)}`).join("&")}`;
 
-export function comparedSeat(seat: SeatFacts): ComparedSeat {
-  const planned = planSeat(seat);
-  return { seat, races: votesToWin(seat, planned), shared: planned.shared.length > 0, filing: filingEntryFor(seat)?.deadline.date ?? null };
+export function comparedSeat(seat: SeatFacts, now = new Date()): ComparedSeat {
+  const planned = planSeat(seat), special = specialFor(seat.id, now)?.filingDeadline ?? null, early = special !== null && daysUntil(special, now) >= 0;
+  return { seat, races: votesToWin(seat, planned), shared: planned.shared.length > 0, filing: early ? special : filingEntryFor(seat)?.deadline.date ?? null, early };
 }
 
 const whole = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
@@ -38,7 +39,7 @@ function lowest(seats: readonly ComparedSeat[], value: (row: ComparedSeat) => nu
 export function standouts(seats: readonly ComparedSeat[], day: (date: string) => string): string[] {
   const lines: string[] = [], among = (compared: number): string => compared === seats.length ? "" : ` of the ${compared} with a figure`;
   const votes = lowest(seats, (row) => row.races[0]?.rows[0]?.votesToWin ?? null);
-  if (votes) lines.push(`${named(votes.seats)} ${votes.seats.length > 1 ? "take" : "takes"} the fewest votes to win${among(votes.compared)}: ${whole(votes.value)}${votes.seats.length === 1 ? `, in the ${votes.seats[0]!.races[0]!.race === "general" ? "general election" : "primary"}` : ""}.`);
+  if (votes) lines.push(`${named(votes.seats)} ${votes.seats.length > 1 ? "take" : "takes"} the fewest votes to win${among(votes.compared)}: ${whole(votes.value)}${votes.seats.length === 1 ? `, in the ${octoberElection(votes.seats[0]!.seat) ? "October election" : votes.seats[0]!.races[0]!.race === "general" ? "general election" : "primary"}` : ""}.`);
   const share = lowest(seats, ({ seat }) => seat.primary?.contested && seat.primary.kind !== "all_party_primary" && seat.primary.places === 1 ? seat.primary.share : null);
   if (share) lines.push(`${named(share.seats)} ${share.seats.length > 1 ? "have" : "has"} the holder with the weakest contested primary${among(share.compared)}: ${share.value.toFixed(1)}%.`);
   // Only seats that voted in the same primary can be put side by side.

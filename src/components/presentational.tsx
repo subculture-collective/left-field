@@ -99,7 +99,7 @@ const FOOTER: readonly (readonly [string, readonly (readonly [string, string])[]
   ["Choose a seat", [["/shortlist", "Area shortlist"], ["/states", "States"], ["/open-seats", "Open seats"], ["/may-open", "Seats that may open"], ["/close-primaries", "Close primaries"], ["/primary-votes", "Primary votes by district"], ["/new-members", "New members"], ["/priorities", "Priority index"]]],
   ["Who holds it", [["/congress", "Bills signed"], ["/votes", "How they vote"], ["/member-money", "Who pays for Congress"], ["/in-the-news", "Democrats in the news"], ["/unions", "Union elections"], ["/outcomes", "2026 outcomes"]]],
   ["What a win takes", [["/challengers", "Primary challengers"], ["/open-seat-primaries", "Open House primaries"], ["/legislative-costs", "Legislative costs"], ["/outside-money", "Outside money"], ["/endorsements", "Endorsements"]]],
-  ["Dates and rules", [["/calendar", "Filing calendar"], ["/special-elections", "Special elections"], ["/cities", "City elections"], ["/ballot-access", "Getting on the ballot"], ["/registered", "Registered to run"]]],
+  ["Dates and rules", [["/2027", "Running in 2027"], ["/calendar", "Filing calendar"], ["/special-elections", "Special elections"], ["/cities", "City elections"], ["/ballot-access", "Getting on the ballot"], ["/registered", "Registered to run"], ["/mississippi-districts", "Mississippi’s new districts"]]],
   ["This site", [["/new", "What’s new"], ["/methodology", "Method"], ["/sources", "Source ledger"], ["/corrections", "Corrections"], ["/research", "Seat research"], ["/about", "About"]]],
 ];
 

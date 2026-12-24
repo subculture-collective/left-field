@@ -34,7 +34,7 @@ export default async function PrecinctStart({ searchParams }: Props) {
           <h2>Votes in Democratic primaries</h2>
           <p>The list above is a general election. For {PLACES}, a seat also has its votes in recent Democratic primaries: its own, and one the whole state or city voted in. <Link href="/primary-votes">Compare districts by them</Link>.</p>
           <h2>What is missing</h2>
-          <p>Some districts have no list: Louisiana’s returns leave out early votes, nine states have redrawn their U.S. House districts since 2024, and a few states’ returns do not name every legislative district. The seat’s page says which of these applies.</p>
+          <p>Some districts have no list: nine states have redrawn their U.S. House districts since 2024, and a few states’ returns do not name every legislative district. The seat’s page says which of these applies.</p>
         </section>
       </main>
     </Shell>

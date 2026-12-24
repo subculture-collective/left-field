@@ -4,6 +4,7 @@ import { democraticFiling, democraticFilingIndex } from "./democratic-filing";
 import { holderMatches, knownNamesOf, uniqueHolderMatch, type HolderName } from "./holder-name-match";
 import { resolveHolderPrimary } from "./seat-outcome-resolver";
 import { readPinnedPackage, readSourceLock, type SourceLock } from "./intake/source-lock";
+import { newLinesFor } from "./mississippi-2027-districts";
 import { REFRESH_INPUTS } from "./refresh-inputs";
 import { byteCompare, hash } from "./shared";
 import { readStateLegislativeGeneralResults, STATE_LEGISLATIVE_GENERAL_RESULTS, type StateGeneralContest, type StateLegislativeGeneralResults } from "./state-legislative-general-results";
@@ -43,6 +44,10 @@ import { primaryContestEvidence, readStatePrimaryResults2026, STATE_PRIMARY_RESU
  * neither a two-party race nor a presidential figure is carried as
  * `no_democrat_in_baseline` or `no_republican_in_baseline`, never scored.
  * See docs/reviews/priority-index-release-v1.32-2026-12-23.md.
+ *
+ * A race both parties ran in a district whose lines have moved since is moved
+ * with them: its margin changes by as much as the district's 2024 presidential
+ * margin did (Mississippi, whose 2027 districts were drawn in December 2026).
  *
  * A single-seat race the other major party won, and the holder did not, is not
  * this holder's race: they reached the seat since, by a special election, an
@@ -133,6 +138,8 @@ export interface StateLegislativeScoreV01Row {
   readonly baselineMargin: number | null;
   /** Where `baselineMargin` comes from: the baseline contest, or the 2024 presidential vote where a major party sat that contest out. */
   readonly baselineMarginSource: "own_race" | "presidential_2024" | null;
+  /** Points added to the race's own margin because the district's lines have moved since; present only where they did. */
+  readonly baselineLinesShift?: number;
   /** How the presidential figure was reached; present only with that source. */
   readonly baselinePresidentialQuality?: DistrictPresidentialQuality;
   /** Party the holder ran under in the baseline contest, when the holder is named in it; null otherwise. */
@@ -418,9 +425,10 @@ export function buildStateLegislativeScoreV01Projection(
     if (otherPartyWon(contest, caucus)) return unscored("other_party_won_baseline", contest, caucus);
     if (caucus === "Democratic" && lostPrimary(seat)) return unscored("holder_lost_primary", contest, caucus);
     const onBallot = (party: "Democratic" | "Republican"): boolean => contest.candidates.some((candidate) => candidate.party === party && !candidate.writeIn);
-    const vote = onBallot("Democratic") && onBallot("Republican") ? null : presidentialVote.get(districtKeyOf(seat));
+    const placed = presidentialVote.get(districtKeyOf(seat)), vote = onBallot("Democratic") && onBallot("Republican") ? null : placed;
     if (vote === undefined) return unscored(onBallot("Democratic") ? "no_republican_in_baseline" : "no_democrat_in_baseline", contest, caucus);
-    const baselineMargin = vote === null ? contest.democraticMarginPercentagePoints : vote.democraticMarginPercentagePoints;
+    const lines = vote === null && placed ? newLinesFor(seat.stateCode, seat.chamber, seat.districtKey) : null, linesShift = lines?.changed ? one(placed!.democraticMarginPercentagePoints - lines.formerMargin) : 0;
+    const baselineMargin = vote === null ? one(contest.democraticMarginPercentagePoints + linesShift) : vote.democraticMarginPercentagePoints;
     const nextElectionYear = termEnd(contest);
     const noDemocratFiled = caucus === "Republican" && nextElectionYear === PRIMARY_CYCLE
       && democraticFiling(filings, { stateCode: seat.stateCode, office: seat.chamber === "lower" ? "state_lower" : seat.chamber === "upper" ? "state_upper" : "state_unicameral", district: seat.districtKey }) === "no_democrat_filed";
@@ -431,7 +439,7 @@ export function buildStateLegislativeScoreV01Projection(
       baselineContestId: contest.contestId, baselineCycleYear: contest.cycleYear, baselineElectionDate: contest.electionDate, baselineContested: contest.contested, baselineSeats: contest.seats,
       ...(contest.resultStatus ? { baselineResultStatus: contest.resultStatus } : {}),
       ...(noDemocratFiled ? { noDemocratFiled: true as const } : {}),
-      ownRaceDemocraticMargin: contest.democraticMarginPercentagePoints, baselineMargin, baselineMarginSource: vote === null ? "own_race" as const : "presidential_2024" as const, ...(vote === null ? {} : { baselinePresidentialQuality: vote.quality }), stateContestation, nextElectionYear,
+      ownRaceDemocraticMargin: contest.democraticMarginPercentagePoints, baselineMargin, baselineMarginSource: vote === null ? "own_race" as const : "presidential_2024" as const, ...(linesShift === 0 ? {} : { baselineLinesShift: linesShift }), ...(vote === null ? {} : { baselinePresidentialQuality: vote.quality }), stateContestation, nextElectionYear,
       route: scored.route, score: scored.score, blueBaseline: scored.blueBaseline, competitiveness: scored.competitiveness, structuralBaseline: scored.structuralBaseline,
       availableWeight: scored.availableWeight, coverageMultiplier: scored.coverageMultiplier, drivers: scored.drivers, formula: scored.formula,
     };

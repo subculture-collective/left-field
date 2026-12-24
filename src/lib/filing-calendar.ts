@@ -85,6 +85,12 @@ const easternDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_Yor
 /** Whole days left, counted by the date in New York, so a US evening does not already read as the next day. */
 export const daysUntil = (date: string, now: Date): number => Math.round((Date.parse(date) - Date.parse(easternDay.format(now))) / 86_400_000);
 
+/** Whether the last day to file for a seat's next election has passed. False where no day is known. */
+export function filingClosedFor(seat: Parameters<typeof filingEntryFor>[0], now = new Date()): boolean {
+  const date = filingEntryFor(seat)?.deadline.date;
+  return date != null && daysUntil(date, now) < 0;
+}
+
 /* ---------- calendar file ---------- */
 const escape = (text: string): string => text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 /** Lines are at most 75 bytes; the rest continues after a space (RFC 5545, 3.1). */

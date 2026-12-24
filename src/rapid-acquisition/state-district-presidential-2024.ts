@@ -10,13 +10,16 @@ import type { StateChamber } from "./state-legislative-roster";
  * No open nationwide file of this exists. Each precinct's presidential vote is
  * placed in the district its voters chose a legislator in, on the same 2024
  * ballots or, for seats not on the 2024 ballot, on the 2022 ones. Every
- * district in the roster gets a figure or a reason it has none.
+ * district in the roster gets a figure or a reason it has none. Two states'
+ * figures are estimates of another kind: Louisiana counts early votes by
+ * parish (`louisiana-early-votes.ts`), and Mississippi's are for the districts
+ * it drew in December 2026 (`mississippi-2027-districts.ts`).
  *
  * The method is checked against a known answer on every build: applied to US
  * House districts, it must reproduce The Downballot's published totals, and in
  * the ten states it must reproduce the official counts.
  */
-export type DistrictPresidentialMethod = "precincts_2024" | "precincts_2022_districts" | "precincts_2023_districts" | "precincts_2026_districts" | "whole_house_districts" | "same_lines_other_chamber" | "official_count";
+export type DistrictPresidentialMethod = "precincts_2024" | "precincts_2022_districts" | "precincts_2023_districts" | "precincts_2026_districts" | "whole_house_districts" | "same_lines_other_chamber" | "early_votes_spread" | "census_blocks_2027_districts" | "official_count";
 /** "official" is a state's own count by district; the other two are placed from precincts, with less or more of the vote shared between districts. */
 export type DistrictPresidentialQuality = "official" | "measured" | "estimate";
 export type WithheldReason = "no_district_in_precinct_files" | "county_file_unreliable" | "votes_missing_from_precinct_files" | "too_many_split_precincts" | "too_many_unplaced_precincts" | "lines_changed_after_2024";

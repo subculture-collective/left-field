@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { fmtCount, Shell } from "@/components/presentational";
 import { PrivateLink, PrivatePage } from "@/components/private-page";
 import { paginate } from "@/lib/priority-index-view";
-import { CHAMBER_NAMES, seatFactsFor } from "@/lib/seat-facts";
+import { CHAMBER_NAMES, octoberElection, seatFactsFor } from "@/lib/seat-facts";
 import { goalPage } from "@/lib/vote-goals";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +23,7 @@ const points = (value: number): string => { const whole = Math.round(value); ret
 export default async function GoalsPage({ params, searchParams }: Props) {
   const seat = seatFactsFor((await params).id);
   if (!seat) notFound();
-  const given = await searchParams, page = goalPage(seat, given), { race, base, bases, goals, turnout, needed, problem } = page, home = `/priorities/${encodeURIComponent(seat.id)}`, name = seat.label.replace(/-/g, "\u2011"), election = race === "general" ? "general election" : "primary";
+  const given = await searchParams, page = goalPage(seat, given), { race, base, bases, goals, turnout, needed, problem } = page, home = `/priorities/${encodeURIComponent(seat.id)}`, name = seat.label.replace(/-/g, "\u2011"), october = octoberElection(seat), election = october ? "October election" : race === "general" ? "general election" : "primary";
   const [unit, units] = base?.units ?? ["precinct", "precincts"], view = paginate(goals?.rows ?? [], typeof given.page === "string" ? given.page : "");
   const search = (changes: Readonly<{ page?: number; race?: string }> = {}): string => {
     const out = new URLSearchParams(), other = changes.race !== undefined;
@@ -93,7 +93,7 @@ export default async function GoalsPage({ params, searchParams }: Props) {
             <li>The {units} keep their order: where that candidate was strong the share needed is higher, and where they were weak it is lower. Your own neighborhood and your own base will bend this, so correct it by hand in the download.</li>
             <li>Votes expected are spread as they were in that election. Lines move and new buildings fill up, so check the largest goals against the state’s voter list.</li>
           </ul>
-          <p>{race === "primary" ? <PrivateLink href={`${home}/goals${search({ race: "general" })}`}>Split a goal for the general election instead</PrivateLink> : <PrivateLink href={`${home}/goals${search({ race: "primary" })}`}>Split a goal for the primary instead</PrivateLink>} · <Link prefetch={false} href={`${home}/precincts`}>This district’s precincts by the 2024 general election</Link></p>
+          <p>{!october && <>{race === "primary" ? <PrivateLink href={`${home}/goals${search({ race: "general" })}`}>Split a goal for the general election instead</PrivateLink> : <PrivateLink href={`${home}/goals${search({ race: "primary" })}`}>Split a goal for the primary instead</PrivateLink>} · </>}<Link prefetch={false} href={`${home}/precincts`}>This district’s precincts by the 2024 general election</Link></p>
           <p className="seat-note">Your numbers are in this page’s address, so whoever you send it to sees them too. The visit tracker is off here.</p>
         </section>}
       </main>

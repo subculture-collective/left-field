@@ -7,6 +7,8 @@ import { BriefHours, BriefNames, BriefNote, BriefWorkbook } from "@/components/b
 import { DistrictPlaces, SharedSeats } from "@/components/district-places";
 import { BallotDetail } from "@/components/ballot-access";
 import { SeatFilingLine } from "@/components/filing-line";
+import { DeclaredLine } from "@/components/declared-line";
+import { EntryLine } from "@/components/entry-line";
 import { RegisteredLine } from "@/components/registered-line";
 import { LeftCongress, OutcomeLine } from "@/components/outcome-line";
 import { fmtCount, fmtDate, fmtDollars, fmtMoney, Shell } from "@/components/presentational";
@@ -32,6 +34,7 @@ import { primariesFor, primarySources } from "@/lib/primary-precincts";
 import { moneyForSeat } from "@/lib/member-money";
 import { outcomeFor } from "@/lib/outcome-ledger-view";
 import { planSeat } from "@/lib/planning-norms";
+import { precinctSource } from "@/lib/seat-precincts";
 import { votePriceFor } from "@/lib/race-cost";
 import { ballotRuleFor, ballotWords } from "@/lib/ballot-access";
 import { filingEntryFor } from "@/lib/filing-calendar";
@@ -41,7 +44,7 @@ import { dsaFor, dsaWords } from "@/lib/dsa-officeholders";
 import { nextHolder } from "@/lib/next-holder";
 import { seatAhead } from "@/lib/seat-ahead";
 import { closePrimaryFor } from "@/lib/close-primaries";
-import { takesOffice } from "@/lib/seat-words";
+import { estimateWords, takesOffice } from "@/lib/seat-words";
 import { BRIEF_NOTE_IDS, BRIEF_NOTES, briefBallots, briefFindings, sourceLink, votesToWin, type Ballot, type BriefNoteId } from "@/lib/seat-brief";
 import { seatCase } from "@/lib/area-shortlist";
 import { answersForSeat, CHAMBER_NAMES, profileForSeat, seatFacts, seatFactsFor } from "@/lib/seat-facts";
@@ -133,7 +136,7 @@ export default async function SeatBriefPage({ params }: Props) {
                 <thead><tr><th scope="col">If this many people vote</th><th scope="col">Votes cast</th><th scope="col">Votes to win</th></tr></thead>
                 {races.map((race) => (
                   <tbody key={race.race}>
-                    <tr><th scope="rowgroup" colSpan={3}>{race.race === "general" ? "General election" : planned.advance > 1 ? "All-party primary" : "Democratic primary"}<small> {race.aim.value === 50 ? "against one opponent" : race.aim.source}</small></th></tr>
+                    <tr><th scope="rowgroup" colSpan={3}>{planned.october ? "October election" : race.race === "general" ? "General election" : planned.advance > 1 ? "All-party primary" : "Democratic primary"}<small> {planned.october ? "to win without a November runoff" : race.aim.value === 50 ? "against one opponent" : race.aim.source}</small></th></tr>
                     {race.rows.map(({ evidence, votesToWin: needed }) => <tr key={evidence.label}><th scope="row">{evidence.label}{evidence.source !== `${fmtCount(evidence.value)} votes.` && <small>{evidence.source}</small>}</th><td>{fmtCount(evidence.value)}</td><td><strong>{fmtCount(needed)}</strong></td></tr>)}
                   </tbody>
                 ))}
@@ -149,10 +152,12 @@ export default async function SeatBriefPage({ params }: Props) {
             <h2 id="b-ran"><span>3</span> Who has run here</h2>
             {ballots.length > 0 ? <div className="brief-ballots">{ballots.map((ballot) => <BallotTable key={ballot.id} ballot={ballot} />)}</div> : <p className="seat-gap">Left Field has no earlier contest for this seat.</p>}
             {close?.checked && <div className="close-notes"><p><b>{seat.holder}.</b> {cameIn(close.checked)}</p><RaceNotes one={close} /></div>}
+            <EntryLine seat={seat} />
             {!seat.primary && seat.primaryReason && <p className="seat-gap">Primary: {seat.primaryReason}</p>}
             {!seat.general && seat.generalReason && <p className="seat-gap">General election: {seat.generalReason}</p>}
             {row && <OutcomeLine row={outcomeFor(seat.id)} currentHolderId={row.bioguideId} seat={seat} />}
             <RegisteredLine seat={seat} />
+            <DeclaredLine seat={seat} />
             {note("candidates")}
           </section>
 
@@ -212,8 +217,8 @@ export default async function SeatBriefPage({ params }: Props) {
             <h3>From Left Field’s records</h3>
             <ul className="brief-sources">
               {counted.map(({ ballot, links }) => <li key={ballot.id}>{ballot.title}: {links.length === 0 ? "Left Field’s copy of the returns" : links.map((link, index) => <span key={link.url}>{index > 0 ? ", " : ""}<a href={link.url}>{link.host}</a></span>)}.</li>)}
-              <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : "an estimate from precinct returns" : "none for this seat"}.</li>
-              {place === "district" && <li>Votes by precinct: 2024 precinct returns collected by the MIT Election Data and Science Lab.</li>}
+              <li>2024 presidential vote: {seat.president ? seat.president.quality === "official" ? "the state’s own count by district" : seat.president.quality === "published" ? "the published total" : seat.president.quality === "measured" ? "added up from precinct returns" : `an estimate from precinct returns, because ${estimateWords(seat)}` : "none for this seat"}.</li>
+              {place === "district" && <li>Votes by precinct: {precinctSource(seat.stateCode).replace(/^E/, "e")}</li>}
               {place === "district" && inPrimaries && <li>Votes in Democratic primaries: {primarySources(seat.stateCode).map(({ label }) => label).join("; ")}.</li>}
               <li>People: Census Bureau, American Community Survey, 2020 to 2024.</li>
               <li>Counties, cities and shared voters: Census Bureau, 2020 census blocks and its block lists for the 2026 district lines.</li>

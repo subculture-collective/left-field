@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { MarginChart } from "@/components/margin-chart";
 import { NewsList } from "@/components/news-list";
 import { fmtCount, fmtDate, Shell } from "@/components/presentational";
+import { DeclaredList } from "@/components/declared-line";
 import { listed } from "@/components/registered-line";
 import { Gap, GeneralCell, NextCell, PresidentCell, PrimaryCell } from "@/components/seat-cells";
 import { People } from "@/components/seat-intelligence";
@@ -13,9 +14,11 @@ import { UnionTable, UnionWinners, unionSpanWords } from "@/components/union-ele
 import { VoterList } from "@/components/voter-list";
 import { ballotHref, ballotRule, ballotWords } from "@/lib/ballot-access";
 import { citiesInState, cityHref, deadlineTime, seatsUp } from "@/lib/city-elections";
+import { DECLARED_YEAR, declaredSeats } from "@/lib/declared-candidates";
 import { areaName, coversState, type LargestPlace } from "@/lib/district-areas";
 import { daysUntil, type FilingEntry } from "@/lib/filing-calendar";
 import { profileForSeat } from "@/lib/seat-facts";
+import { linesUsed, NEW_LINES_PAGE } from "@/lib/new-lines";
 import { fateWords, findNewMembers, newQuerySearch } from "@/lib/new-members";
 import { openQuerySearch, openSeats } from "@/lib/open-seats";
 import { seatQuerySearch, type SeatQuery } from "@/lib/seat-finder";
@@ -175,6 +178,7 @@ export default async function StatePage({ params }: Props) {
 
         <section className="record-section" aria-labelledby="offices-title">
           <h2 id="offices-title">Office by office</h2>
+          {state.code === "MS" && <p>The Legislature drew its own districts again in December 2026, for the elections of 2027. <Link prefetch={false} href={NEW_LINES_PAGE}>How the new districts voted</Link>.</p>}
           <Offices code={state.code} offices={offices} />
           <p className="seat-note">Each count opens the seats behind it. Primaries are the last one on record for each current holder. A typical primary is the middle one of those a Democratic holder had to contest, and the figure is one vote more than half of it.</p>
         </section>
@@ -201,7 +205,7 @@ export default async function StatePage({ params }: Props) {
           <h2 id="margin-title">How its legislative districts voted for president</h2>
           {state.legislature.placed > 0 ? <>
             <MarginChart data={state.legislature} name={name} />
-            <p className="seat-note">{fmtCount(state.legislature.placed)} legislative seats by who carried the district in 2024{nonpartisan ? "" : " and who holds it now"}{state.legislature.missing > 0 ? `. ${fmtCount(state.legislature.missing)} more have no presidential figure for their district` : ""}.{nonpartisan ? "" : " Toward the right, the Democratic primary usually decides the seat. A seat held against the vote stands on the other party’s side of the middle."}</p>
+            <p className="seat-note">{fmtCount(state.legislature.placed)} legislative seats by who carried the district in 2024{nonpartisan ? "" : " and who holds it now"}{state.legislature.missing > 0 ? `. ${fmtCount(state.legislature.missing)} more have no presidential figure for their district` : ""}.{nonpartisan ? "" : ` Toward the right, ${state.code === "LA" ? "another Democrat is usually the main opponent" : "the Democratic primary usually decides the seat"}. A seat held against the vote stands on the other party’s side of the middle.`}</p>
           </> : <p className="seat-gap">Left Field has no 2024 vote for president by legislative district for {name}.</p>}
         </section>}
 
@@ -237,10 +241,16 @@ export default async function StatePage({ params }: Props) {
           {state.registered.length > 0 && <p className="seat-note">{active.length === 0 ? "None of them has passed $5,000 yet, the mark at which the law counts a candidate. " : ""}Anyone can register. <Link href="/registered">How to read this</Link>.</p>}
         </section>}
 
+        {declaredSeats(seats).length > 0 && <section className="record-section" aria-labelledby="declared-title">
+          <h2 id="declared-title">Who says they are running in {DECLARED_YEAR}</h2>
+          <DeclaredList seats={seats} />
+          <p className="seat-note"><Link href={`/2027#${state.filings.find(({ year }) => year === DECLARED_YEAR)?.id ?? ""}`}>Every seat on the {DECLARED_YEAR} ballot in {name}</Link></p>
+        </section>}
+
         <section className="record-section" aria-labelledby="state-places-title">
           <h2 id="state-places-title">Its largest places</h2>
           <div className="area-tables"><Places title={state.code === "LA" ? "Parish" : state.code === "AK" ? "Borough or census area" : "County"} places={state.counties} /><Places title="City or town" places={state.communities} /></div>
-          <p className="seat-note">Each name opens every seat its residents vote for. Seats counts House and legislative seats and leaves out the statewide ones. Residents of all ages in the 2020 census, on the district lines used in November 2026.</p>
+          <p className="seat-note">Each name opens every seat its residents vote for. Seats counts House and legislative seats and leaves out the statewide ones. Residents of all ages in the 2020 census, on {linesUsed(state.code)}.</p>
         </section>
 
         {whole && <section className="record-section" aria-labelledby="state-people-title"><h2 id="state-people-title">Who lives here</h2><People seat={whole} profile={profileForSeat(whole)} /></section>}

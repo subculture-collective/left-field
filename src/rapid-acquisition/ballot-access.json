@@ -2451,8 +2451,8 @@
       "who": "registered voters who can vote for the office, of any party"
      },
      "fee": {
-      "dollars": 300,
-      "rule": "Plus a $25 sign recycling fee. The party may add up to half of the base fee. A petition replaces all of these."
+      "dollars": 325,
+      "rule": "That is $300 and a $25 sign recycling fee. The state and parish party committees add $300 in all for a Democrat or a Republican. A petition replaces all of these."
      },
      "note": "There is no Democratic primary for this office. All candidates of all parties run on one open primary ballot, and any registered voter for the office may sign. A petition must reach the parish registrars at least 30 days before qualifying ends.",
      "from": "state law, read in December 2026",
@@ -2468,8 +2468,8 @@
       "who": "registered voters who can vote for the office, of any party"
      },
      "fee": {
-      "dollars": 225,
-      "rule": "Plus a $25 sign recycling fee. The party may add up to half of the base fee. A petition replaces all of these."
+      "dollars": 250,
+      "rule": "That is $225 and a $25 sign recycling fee. The state and parish party committees add $225 in all for a Democrat or a Republican. A petition replaces all of these."
      },
      "note": "There is no Democratic primary for this office. All candidates of all parties run on one open primary ballot, and any registered voter for the office may sign. A petition must reach the parish registrars at least 30 days before qualifying ends.",
      "from": "state law, read in December 2026",
@@ -2506,7 +2506,7 @@
     }
    },
    "gaps": [
-    "The Secretary of State’s pages did not load, so everything here comes from the statutes. Any extra fee the state Democratic committee has set was not checked."
+    "The amounts for the legislature are also in the Secretary of State’s table, party fees included. For Congress and governor everything here comes from the statutes, and what the party adds was not checked."
    ],
    "pages": [
     {

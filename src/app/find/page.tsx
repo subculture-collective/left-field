@@ -194,7 +194,7 @@ export default async function FindSeat({ searchParams }: Props) {
           <ul>
             <li>The holder is whoever holds the seat now. Winners of the 2026 elections take office in January 2027, so a holder who lost is still listed until then.</li>
             <li>“Won with under 60%” counts only primaries of one party for one nominee with more than one candidate. A share in a top-two or multi-member race means something else.</li>
-            <li>“Voters in the area” compares where people lived in the 2020 census with the district lines used in November 2026. Districts that hold under 1% of the area, and have under 1% of their own people in it, are left out.</li>
+            <li>“Voters in the area” compares where people lived in the 2020 census with the district lines used in November 2026, and for Mississippi’s legislature with those of 2027. Districts that hold under 1% of the area, and have under 1% of their own people in it, are left out.</li>
             <li>A low primary share is a reason to look closer, not a forecast. Most holders who win with under 60% keep their seat, and most are not close to losing the next time.</li>
             <li>The 2024 presidential vote in state-legislative districts is placed from precinct returns. “Estimate” marks districts where shared precincts make it less certain. <Link prefetch={false} href="/methodology#district-votes">How that works</Link></li>
           </ul>
