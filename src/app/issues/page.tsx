@@ -75,7 +75,7 @@ export default function Issues() {
         })}
         <section className="issue-topic" id="instructions" aria-labelledby="instructions-title">
           <h2 id="instructions-title">What districts told their own representative</h2>
-          <p className="issue-intro">In Massachusetts, 200 voters of a house district can put a question on its ballot that tells their representative how to vote, and 1,200 can do it in a senate district. The answer does not bind the member, but it counts what their own voters want. For November 2028 the signatures are due by {fmtDate("2028-08-02")}. <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVIII/Chapter53/Section19">The law</a></p>
+          <p className="issue-intro">In Massachusetts, 200 voters of a house district can ask for a question on its ballot that tells their representative how to vote, and 1,200 can do it in a senate district. The attorney general must agree that it is a question of public policy. The answer does not bind the member, but it counts what their own voters want. For November 2028 the signatures are due by {fmtDate("2028-08-02")}. <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVIII/Chapter53/Section19">The law</a></p>
           <ul>
             {demands.map((demand) => (
               <li key={demand.stand}>

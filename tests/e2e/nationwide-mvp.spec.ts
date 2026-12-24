@@ -43,6 +43,11 @@ test("the footer leads to the research on offer and who can pay for it", async (
   await navigate(page, "/methodology");
   await page.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Seat research" }).click();
   await expect(page).toHaveURL(/\/research$/);
+  await page.getByRole("link", { name: "Read the example brief" }).click();
+  await expect(page).toHaveURL(/\/research\/example$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Massachusetts House, 25th Middlesex" })).toBeVisible();
+  await page.getByRole("link", { name: "Seat research", exact: false }).first().click();
+  await expect(page).toHaveURL(/\/research$/);
   await page.getByRole("link", { name: "The full rules" }).click();
   await expect(page).toHaveURL(/\/about#paid-research$/);
   await expect(page.getByRole("heading", { name: "Who can pay for research" })).toBeInViewport();

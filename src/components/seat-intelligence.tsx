@@ -103,7 +103,7 @@ export function Instructions({ seat }: { seat: SeatFacts }) {
           </li>
         ))}
       </ul>}
-      <p className="seat-note">{votes.length > 0 ? "These answers do not bind the representative. " : ""}{fmtCount(INSTRUCTION_RULE.signatures[seat.chamber])} voters of the district can put a question on its ballot that tells the {member} how to vote. For November 2028 the signatures are due by {fmtDate(INSTRUCTION_RULE.due)}, and a question much like one asked in the last three years is not allowed. The answer is a count of the district’s own voters, and collecting the signatures is a first round of doors. <a href={INSTRUCTION_RULE.page}>The law</a></p>
+      <p className="seat-note">{votes.length > 0 ? "These answers do not bind the representative. " : ""}{fmtCount(INSTRUCTION_RULE.signatures[seat.chamber])} voters of the district can ask for a question on its ballot that tells the {member} how to vote. The attorney general must agree that it is a question of public policy, and only the first three filed go on. For November 2028 the signatures are due by {fmtDate(INSTRUCTION_RULE.due)}. A question that was voted down, or one much like it, has to wait three years. The answer is a count of the district’s own voters, and collecting the signatures is a first round of doors. <a href={INSTRUCTION_RULE.page}>The law</a></p>
     </div>
   );
 }
