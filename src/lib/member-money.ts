@@ -1,6 +1,7 @@
 import file from "@/rapid-acquisition/member-money.json";
 
 import { holderId } from "./congress-record";
+import { fecCandidatePage } from "./fec-pages";
 import { seatFacts, type SeatFacts } from "./seat-facts";
 
 /** Who pays for each member of Congress: people, PACs by industry, and the money AIPAC's PAC passes on. From reports to the FEC. */
@@ -15,7 +16,7 @@ export const COMPANY_KINDS: readonly PacKind[] = ["finance", "real_estate", "hea
 export const MONEY_SOURCES = { small: "People who gave $200 or less", large: "People who gave more", pacs: "PACs", transfers: "Joint fundraising and their other campaigns", own: "Their own money", party: "Party committees", other: "Refunds, interest and other" } as const;
 export type MoneySource = keyof typeof MONEY_SOURCES;
 
-type FileMoney = Readonly<Record<MoneySource | "raised" | "cash", number>> & Readonly<{ years: readonly [number, number]; through: string }>;
+type FileMoney = Readonly<Record<MoneySource | "raised" | "cash", number>> & Readonly<{ years: readonly [number, number]; through: string; campaign?: string }>;
 type FileMember = Readonly<{ committees: readonly (readonly [string, string])[]; aipac?: readonly [number, number]; jstreet?: readonly [number, number]; ranFor?: "senate"; money?: FileMoney; corporate?: readonly [dollars: number, pacs: number]; from?: Readonly<Partial<Record<PacKind, readonly [dollars: number, pacs: number, names: readonly number[]]>>> }>;
 const MEMBERS = file.members as unknown as Readonly<Record<string, FileMember>>;
 
@@ -31,7 +32,7 @@ export interface MemberMoney {
   readonly id: string; readonly seat: SeatFacts; readonly committees: readonly CommitteePost[];
   /** A House member whose money here was raised for the Senate. */ readonly ranForSenate: boolean;
   /** Null when the FEC's yearly file has no campaign for them, as for members who did not run again. */
-  readonly raised: Readonly<{ total: number; cash: number; from: number; to: number; through: string; dollars: Readonly<Record<MoneySource, number>>; share: Readonly<Record<MoneySource, number>> }> | null;
+  readonly raised: Readonly<{ total: number; cash: number; from: number; to: number; through: string; /** The campaign's page at the FEC, unless the total adds up two campaigns. */ page: string | null; dollars: Readonly<Record<MoneySource, number>>; share: Readonly<Record<MoneySource, number>> }> | null;
   readonly pacs: readonly PacGroup[];
   /** Dollars from company, trade and professional PACs. */ readonly companies: number;
   /** From PACs the FEC lists as a corporation's own, a part of `companies` plus smaller ones not sorted by industry. */ readonly corporate: Readonly<{ dollars: number; pacs: number }>;
@@ -53,7 +54,7 @@ function read(id: string, seat: SeatFacts): MemberMoney | null {
   return {
     id, seat, ranForSenate: row.ranFor === "senate", pacs, aipac: passed(row.aipac), jstreet: passed(row.jstreet),
     committees: row.committees.map(([committee, title]) => ({ id: committee, name: COMMITTEES.get(committee)!.name, title })),
-    raised: money && base > 0 ? { total: money.raised, cash: money.cash, from: money.years[0], to: money.years[1], through: money.through, dollars: each((key) => money[key]), share: each((key) => (100 * Math.max(money[key], 0)) / base) } : null,
+    raised: money && base > 0 ? { total: money.raised, cash: money.cash, from: money.years[0], to: money.years[1], through: money.through, page: money.campaign ? fecCandidatePage(money.campaign, money.years[1]) : null, dollars: each((key) => money[key]), share: each((key) => (100 * Math.max(money[key], 0)) / base) } : null,
     corporate: { dollars: row.corporate?.[0] ?? 0, pacs: row.corporate?.[1] ?? 0 },
     companies: pacs.filter(({ kind }) => COMPANY_KINDS.includes(kind)).reduce((sum, { dollars }) => sum + dollars, 0),
   };

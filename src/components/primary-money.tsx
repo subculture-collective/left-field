@@ -1,7 +1,9 @@
 import Link from "next/link";
 
+import { FecFigure } from "@/components/fec-figure";
 import { listed } from "@/components/registered-line";
 import { fmtCount, fmtDollars } from "@/components/presentational";
+import { fecCandidatePage } from "@/lib/fec-pages";
 import { leftByMoney, openNorm } from "@/lib/open-primaries";
 import { leanForSeat, outsideQuerySearch, raceForSeat, type OutsideLean, type OutsideRace } from "@/lib/outside-money";
 import { challengesTo, type Challenge } from "@/lib/primary-challenges";
@@ -44,10 +46,10 @@ function Challenges({ challenges, holder, most, links }: { challenges: readonly 
       <div className="table-wrap" tabIndex={0} role="region" aria-label={`Primary challengers to ${holder}`}>
         <table className="area-table primary-money">
           <thead><tr><th scope="col">Challenger</th><th scope="col">Primary</th><th scope="col">Share</th><th scope="col">Raised</th></tr></thead>
-          <tbody>{shown.map((one) => <tr key={one.id}><th scope="row">{one.challenger}</th><td>{one.seat}, {one.year}</td><td>{percent(one.share)}</td><td>{one.raised === null ? "No report" : <>{one.raised.dollars > 0 ? fmtDollars(one.raised.dollars) : "Nothing"}{one.raised.through === null && "*"}</>}</td></tr>)}</tbody>
+          <tbody>{shown.map((one) => <tr key={one.id}><th scope="row">{one.challenger}</th><td>{one.seat}, {one.year}</td><td>{percent(one.share)}</td><td>{one.raised === null ? "No report" : <><FecFigure page={links ? fecCandidatePage(one.person, one.year) : null}>{one.raised.dollars > 0 ? fmtDollars(one.raised.dollars) : "Nothing"}</FecFigure>{one.raised.through === null && "*"}</>}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="seat-note">{rest > 0 && `The ${fmtCount(shown.length)} best results of ${fmtCount(challenges.length)}. `}Primaries since 2018. Raised is what the campaign had reported by about 20 days before the vote{whole ? "; an asterisk marks a total for the whole two years" : ""}. “No report” usually means under $5,000.{links && <> <Link prefetch={false} href="/challengers">What it has taken to beat a sitting House Democrat</Link></>}</p>
+      <p className="seat-note">{rest > 0 && `The ${fmtCount(shown.length)} best results of ${fmtCount(challenges.length)}. `}Primaries since 2018. Raised is what the campaign had reported by about 20 days before the vote{whole ? "; an asterisk marks a total for the whole two years" : ""}. “No report” usually means under $5,000.{links && <> A figure opens the campaign’s page at the FEC, which shows the whole two years. <Link prefetch={false} href="/challengers">What it has taken to beat a sitting House Democrat</Link></>}</p>
     </>
   );
 }
