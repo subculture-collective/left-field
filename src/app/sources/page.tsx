@@ -6,6 +6,7 @@ import Link from "next/link";
 import { KEY_VOTES } from "@/lib/key-votes";
 import { MASSACHUSETTS_READ_ON } from "@/lib/massachusetts-questions";
 import { membersMoney } from "@/lib/member-money";
+import { dsaSeats } from "@/lib/dsa-officeholders";
 import { openSeats } from "@/lib/open-seats";
 import { ledgerSources, loadOutcomeLedger } from "@/lib/outcome-ledger-view";
 import { loadSourceFiles } from "@/lib/source-files";
@@ -688,6 +689,12 @@ export default async function Sources() {
               coverage={`${fmtCount(ENDORSED_RACES.length)} primaries`}
               source="Wikipedia’s state and district election pages, CC BY-SA 4.0"
               use="Who endorsed whom in Democratic primaries for the US House since 2018. We keep only the endorsers we follow and link the report each entry rests on. Results are the same as for outside money."
+            />
+            <SourceInput
+              title="DSA members and endorsees in office"
+              coverage={`${fmtCount(dsaSeats().length)} seats`}
+              source="Wikipedia’s list of DSA public officeholders, CC BY-SA 4.0"
+              use="Who in Congress, legislatures, city councils and mayors’ offices is a member of the Democratic Socialists of America or was endorsed by it. We match each legislator to a seat by district and name, and leave out anyone the match does not settle."
             />
             <SourceInput
               title="Who pays for Congress"

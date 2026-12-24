@@ -155,6 +155,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link prefetch={false} href="/outcomes">
             2026 outcomes
           </Link>
+          <Link prefetch={false} href="/shortlist">
+            Area shortlist
+          </Link>
           <Link prefetch={false} href="/registered">
             Registered to run
           </Link>

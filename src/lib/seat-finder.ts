@@ -5,6 +5,7 @@ import { stateNameStartsWith } from "@/rapid-acquisition/us-states";
 
 import { recordForSeat, signedOn, signedShare, signedSince, type Signed } from "./congress-record";
 import { regionCodes, seatsInRegion, type RegionShare } from "./district-areas";
+import { dsaFor } from "./dsa-officeholders";
 import { electionHeld } from "./election-years";
 import type { PriorityChamber } from "./house-priority-index";
 import { enoughVotes, votesForSeat, type MemberVotes } from "./key-votes";
@@ -37,6 +38,7 @@ export const PARTY_CHOICES: Readonly<Record<string, Choice>> = {
   D: { label: "Democratic", test: (seat) => seat.party === "Democratic" },
   R: { label: "Republican", test: (seat) => seat.party === "Republican" },
   O: { label: "Neither", test: (seat) => seat.party === "Other" },
+  S: { label: "DSA members and endorsees, from January 2027", test: (seat) => dsaFor(seat.id) !== undefined },
 };
 export const PRIMARY_CHOICES: Readonly<Record<string, Choice>> = {
   under50: { label: "Holder won with under 50%", test: wonUnder(50) },
@@ -243,6 +245,7 @@ export const SEAT_PRESETS: readonly SeatPreset[] = [
   { title: "Democrats who have not signed Medicare for All", why: "Members of Congress in seats Harris carried by 30 or more.", query: { party: "D", bill: "medicare-for-all", signed: "no", president: "harris30", sort: "signed" } },
   { title: "Safe Democrats with the least from small donors", why: "Under 5% of their money came from people who gave $200 or less, in seats Harris carried by 30 or more.", query: { party: "D", money: "small5", president: "harris30", sort: "small_donors" } },
   { title: "Safe Democrats who vote against the left", why: "They were against it on a third or more of the votes that split the party, in seats Harris carried by 30 or more.", query: { party: "D", votes: "third", president: "harris30", sort: "against_left" } },
+  { title: "DSA members and endorsees", why: "Seats in Congress and legislatures they hold or have just won, the closest primaries first.", query: { party: "S", sort: "primary_share" } },
   { title: "New since November 2026", why: "Seats in Congress and governorships that somebody other than the holder won in November 2026.", query: { general: "new" } },
   { title: "Primaries won by under 500 votes", why: "Democratic holders in districts Harris carried by 10 or more, smallest lead first.", query: { party: "D", primary: "by500", president: "harris10", sort: "primary_lead" } },
   { title: "Republican seats that backed abortion rights", why: "The district voted over 55% for abortion rights and sent a Republican.", query: { party: "R", issue: "abortion", support: 55, sort: "issue" } },
@@ -267,6 +270,7 @@ const CSV_COLUMNS: readonly Column[] = [
   ["bills_signed", ({ seat }) => recordForSeat(seat)?.signed ?? null], ["bills_open_to_member", ({ seat }) => recordForSeat(seat)?.open ?? null], ["chosen_bill_signed", ({ bill }) => bill?.signed ?? null], ["chosen_bill_signed_on", ({ bill }) => bill?.since ?? null],
   ["raised_dollars", ({ seat }) => moneyForSeat(seat)?.raised?.total ?? null], ["small_donor_percent", ({ seat }) => tenth(moneyForSeat(seat)?.raised?.share.small)], ["pac_percent", ({ seat }) => tenth(moneyForSeat(seat)?.raised?.share.pacs)], ["corporation_pac_dollars", ({ seat }) => { const row = moneyForSeat(seat); return row?.raised ? row.corporate.dollars : null; }], ["aipac_pac_dollars_since_2021", ({ seat }) => moneyForSeat(seat)?.aipac.since ?? null],
   ["votes_against_the_left", ({ seat }) => { const row = votesForSeat(seat); return row && row.side === "D" ? row.against : null; }], ["votes_that_split_democrats", ({ seat }) => { const row = votesForSeat(seat); return row && row.side === "D" ? row.counted : null; }], ["party_votes_with_the_other_party_percent", ({ seat }) => tenth(votesForSeat(seat)?.crossedShare ?? undefined)],
+  ["dsa_member_or_endorsee_from_january_2027", ({ seat }) => dsaFor(seat.id)?.name ?? null],
   ["people_missing_because", ({ seat }) => seat.peopleReason],
   ["issue_question", ({ answer }) => answer ? `${answer.question.name} (${answer.question.year})` : null], ["issue_stand", ({ answer }) => answer?.question.stand ?? null], ["issue_share", ({ answer }) => answer?.share ?? null], ["issue_statewide_share", ({ answer }) => answer?.statewideShare ?? null],
 ];

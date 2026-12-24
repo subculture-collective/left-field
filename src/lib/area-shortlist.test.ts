@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+
+import { AHEAD_OF_HARRIS, costFor, filingDays, leanOf, openCities, parseOffice, shortlist, shortlistHref, SHORTLIST_GROUPS, type ShortlistGroup, type ShortlistSeat } from "./area-shortlist";
+import { onlyArea, placesOf } from "./district-areas";
+import { dsaFor, dsaLocalsIn, dsaSeats } from "./dsa-officeholders";
+import { nextHolder } from "./next-holder";
+import { seatFacts } from "./seat-facts";
+import { specialFor } from "./special-elections";
+
+/** Before any of the 2027 filing days, so the special elections below are still open. */
+const NOW = new Date("2026-12-23T18:00:00Z"), of = (place: string, office: "" | "legislature" | "congress" = ""): readonly ShortlistSeat[] => shortlist([onlyArea(place)!.code], office, NOW);
+const labels = (rows: readonly ShortlistSeat[], group: ShortlistGroup): string[] => rows.filter((row) => row.group === group).map(({ seat }) => seat.label);
+const find = (rows: readonly ShortlistSeat[], label: string): ShortlistSeat => rows.find(({ seat }) => seat.label === label)!;
+
+describe("every seat an area votes for, sorted", () => {
+  it("puts close primaries first and says who nearly won", () => {
+    const rows = of("Cambridge, MA"), decker = find(rows, "MA House 25th Middlesex");
+    expect(labels(rows, "look")).toEqual(["MA House 25th Middlesex", "MA Senate Suffolk and Middlesex"]);
+    expect(decker.openings[0]!.text).toBe("Marjorie Decker won the 2026 primary with 53.5%, 561 votes ahead of Evan MacKay.");
+    expect(decker.helps.map(({ text }) => text)).toContain("The runner-up was endorsed by Democratic Socialists of America.");
+    expect(find(rows, "MA Senate Suffolk and Middlesex").against.map(({ text }) => text)).toContain("Only 8% of the people it covers live in your area.");
+  });
+  it("never points a group at its own members", () => {
+    expect(find(of("Cambridge, MA"), "MA Senate Second Middlesex")).toMatchObject({ group: "defend", next: { name: "Erika Uyterhoeven", isNew: true } });
+    expect(find(of("Cambridge, MA"), "MA-07")).toMatchObject({ group: "leave", why: { text: expect.stringContaining("all 17 votes") } });
+    for (const { seat } of dsaSeats()) {
+      const one = seatFacts().find(({ id }) => id === seat)!, county = placesOf(one)?.counties[0]?.area.code, row = county && shortlist([county], "", NOW).find((found) => found.seat.id === seat);
+      // Nobody defends a seat its holder is leaving, whoever they are.
+      if (row && row.openings.every(({ page }) => page !== "Open seats")) expect(["defend", "leave"], one.label).toContain(row.group);
+    }
+  }, 120_000);
+  it("names who serves until the election where a senator or a member leaves for another office", () => {
+    const rows = of("Minneapolis, MN"), senate = find(rows, "MN-S1");
+    expect(senate).toMatchObject({ group: "look", next: { name: "Kelly Morrison", party: "Democratic", appointed: true } });
+    expect(senate.openings[0]!.text).toContain("Voters fill this seat early, on November 2, 2027. Candidates file by June 1, 2027. Amy Klobuchar is leaving");
+    expect(find(of("Nashville-Davidson metropolitan government (balance), TN"), "TN-S1")).toMatchObject({ group: "leave", next: { name: null, party: "Republican", appointed: true } });
+    expect(find(of("Overland Park, KS"), "KS Senate 8")).toMatchObject({ group: "look", next: { name: "Valerie Jennings", appointed: true } });
+  });
+  it("gives nobody two seats", () => {
+    const held = new Map<string, string[]>(), twice = new Set(["Robert Garcia", "Mike Johnson"]);
+    // A legislator elected to Congress stays on the record of the old seat until its special election, and two pairs of members share a name.
+    for (const seat of seatFacts()) { const next = nextHolder(seat); if (next.name && !twice.has(next.name) && !specialFor(seat.id, NOW)) held.set(`${next.name} ${seat.stateCode}`, [...(held.get(`${next.name} ${seat.stateCode}`) ?? []), seat.label]); }
+    expect([...held].filter(([, labels]) => labels.length > 1)).toEqual([]);
+  });
+  it("sets apart what it does not know, and gives every seat a reason", () => {
+    for (const code of ["C17031", "C36061", "C06037", "C48201", "C50007", "C31055", "C55025", "C22071", "P1150000", "C02020", "C33011"]) {
+      const rows = shortlist([code], "", NOW);
+      expect(rows.length, code).toBeGreaterThan(0);
+      for (const { seat, why, openings, helps, against, group } of rows) {
+        for (const { text, href, page } of [why, ...openings, ...helps, ...against]) {
+          expect(text, seat.label).toMatch(/^[\d“"A-Z].*\.$/); expect(text, seat.label).not.toMatch(/undefined|null|NaN|\b0 (?:people|votes ahead)/);
+          expect(href, seat.label).toMatch(/^(?:\/|https:\/\/en\.wikipedia\.org\/)/); expect(page).not.toBe("");
+        }
+        expect(group in SHORTLIST_GROUPS).toBe(true);
+        if (group === "look") expect(openings.length, seat.label).toBeGreaterThan(0);
+        if (group === "general") expect(leanOf(seat), seat.label).not.toBeNull();
+      }
+    }
+  });
+  it("keeps the groups in order and filters by office", () => {
+    const rows = of("Chicago, IL"), order = Object.keys(SHORTLIST_GROUPS), congress = of("Chicago, IL", "congress"), legislature = of("Chicago, IL", "legislature");
+    expect(rows.map(({ group }) => order.indexOf(group))).toEqual(rows.map(({ group }) => order.indexOf(group)).sort((left, right) => left - right));
+    expect(congress.length + legislature.length).toBe(rows.length);
+    expect(congress.every(({ seat }) => !seat.chamber.startsWith("state"))).toBe(true);
+    expect(find(rows, "IL-09").group).toBe("defend");
+  });
+  it("mentions a ballot question only where it ran well ahead of Harris", () => {
+    for (const { helps } of of("Los Angeles County, CA")) for (const { text } of helps.filter(({ page }) => page === "Ballot questions")) expect(Number(/, (\d+) points more/.exec(text)![1])).toBeGreaterThanOrEqual(AHEAD_OF_HARRIS);
+  });
+  it("lists filing days once each, soonest first, for the seats still in play", () => {
+    const rows = [...of("Cambridge, MA"), ...of("Chicago, IL")], days = filingDays(rows, NOW), dates = days.map(({ entry }) => entry.deadline.date ?? `${entry.year + 1}`);
+    expect(dates).toEqual([...dates].sort()); expect(new Set(days.map(({ entry }) => entry.id)).size).toBe(days.length);
+    expect(days.flatMap(({ seats }) => seats).map(({ label }) => label)).not.toContain("MA-07");
+    expect(openCities(["P2511000"], NOW).map(({ city }) => city)).toEqual(["Cambridge"]);
+  });
+  it("quotes a cost only where reports have been counted", () => {
+    const seat = (label: string) => seatFacts().find((one) => one.label === label)!;
+    expect(costFor(seat("MA House 25th Middlesex"), false)!.text).toMatch(/^The middle winner of a contested house primary against a member spent \$\d+,000\.$/);
+    expect(costFor(seat("NY House 57"), false)).toBeNull();
+  });
+  it("keeps its choices in the address", () => {
+    expect(shortlistHref([])).toBe("/shortlist"); expect(shortlistHref(["P1714000", "C17031"], "congress")).toBe("/shortlist?area=P1714000,C17031&office=congress");
+    expect(parseOffice("congress")).toBe("congress"); expect(parseOffice("mayor")).toBe(""); expect(parseOffice(["congress"])).toBe("");
+  });
+});
+
+describe("DSA's members and endorsees", () => {
+  it("are matched to seats the record gives them", () => {
+    expect(dsaSeats().length).toBeGreaterThan(80); expect(new Set(dsaSeats().map(({ seat }) => seat)).size).toBe(dsaSeats().length);
+    const seats = new Map(seatFacts().map((seat) => [seat.id, seat])), last = (name: string): string => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ (?:Jr|Sr)\.?$/, "").split(" ").pop()!.toLowerCase();
+    for (const { seat, name } of dsaSeats()) { const one = seats.get(seat); expect(one, seat).toBeDefined(); const next = nextHolder(one!).name; if (next) expect(next.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), one!.label).toContain(last(name)); }
+  });
+  it("leave out the seats people gave up in 2026", () => {
+    expect(dsaFor("seat_state_ma_lower_27th-middlesex_1")).toBeUndefined();
+    expect(dsaFor("seat_house_mi_13_current")).toMatchObject({ name: "Donavan McKinney", member: true, endorsed: true });
+  });
+  it("are found by city and by the county around it", () => {
+    expect(dsaLocalsIn(["P2511000"]).map(({ name }) => name)).toEqual(["Ayah Al-Zubi", "Jivan Sobrinho-Wheeler"]);
+    expect(dsaLocalsIn(["C25017"]).map(({ name }) => name)).toContain("Zac Bears");
+    expect(dsaLocalsIn(["C56021"])).toEqual([]);
+  });
+});

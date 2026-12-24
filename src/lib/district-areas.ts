@@ -118,6 +118,13 @@ function countRegion(wanted: readonly string[]): ReadonlyMap<string, RegionShare
   return out;
 }
 
+/** Every county, city and town with people in the region, whole or in part. */
+export function placesInRegion(wanted: readonly string[]): ReadonlySet<string> {
+  const codesWanted = new Set(wanted), found = new Set<string>();
+  for (const part of model().parts) if ([part.county, part.community, part.house, part.senate, part.lowerHouse].some((code) => codesWanted.has(code))) { found.add(part.county); if (part.community) found.add(part.community); }
+  return found;
+}
+
 export interface SharedSeats { readonly seats: readonly SeatFacts[]; readonly share: RegionShare }
 /** Districts for other offices whose people overlap this seat's, largest overlap first. Members of one district are grouped. */
 export function seatsSharingVoters(seat: SeatFacts): SharedSeats[] {

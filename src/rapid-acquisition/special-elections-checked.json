@@ -563,5 +563,79 @@
     "party": "Democratic"
    }
   ]
+ },
+ "mn-senate-1": {
+  "on": "2026-12-23",
+  "confidence": "official",
+  "date": "2027-11-02",
+  "primary": "2027-08-10",
+  "filingDeadline": "2027-06-01",
+  "filingNote": "Worked out from the law: filing opens May 18 and closes ten weeks before the primary. The Secretary of State’s notice will confirm it.",
+  "official": "https://www.revisor.mn.gov/statutes/cite/204D.28",
+  "sources": [
+   "https://www.revisor.mn.gov/statutes/cite/204D.28",
+   "https://kstp.com/kstp-news/top-news/governor-elect-klobuchar-appoints-rep-morrison-to-replace-her-in-us-senate/",
+   "https://kstp.com/kstp-news/top-news/2027-will-be-a-rare-minnesota-election-year-for-u-s-senate-congressional-seat/"
+  ],
+  "successor": {
+   "name": "Kelly Morrison",
+   "party": "Democratic"
+  },
+  "listed": {
+   "state": "MN",
+   "chamber": "senate",
+   "district": "1",
+   "holder": "Amy Klobuchar",
+   "party": "Democratic",
+   "date": null,
+   "why": "Leaving by January 4, 2027, to become governor. She will appoint Rep. Kelly Morrison until the election, and Morrison plans to run in it.",
+   "source": {
+    "publisher": "KSTP",
+    "title": "Governor-elect Klobuchar appoints Rep. Morrison to replace her in US Senate",
+    "date": "2026-12-21",
+    "url": "https://kstp.com/kstp-news/top-news/governor-elect-klobuchar-appoints-rep-morrison-to-replace-her-in-us-senate/"
+   },
+   "candidates": [
+    {
+     "name": "Kelly Morrison",
+     "party": "Democratic"
+    }
+   ]
+  }
+ },
+ "tn-senate-1": {
+  "on": "2026-12-23",
+  "confidence": "news",
+  "date": "2028-11-07",
+  "dateNote": "Held with the regular election, after an August primary.",
+  "sources": [
+   "https://tennesseelookout.com/2026/11/04/blackburn-wont-address-u-s-senate-appointment/",
+   "https://en.wikipedia.org/wiki/2028_United_States_Senate_special_election_in_Tennessee"
+  ],
+  "successor": {
+   "name": null,
+   "party": "Republican"
+  },
+  "listed": {
+   "state": "TN",
+   "chamber": "senate",
+   "district": "1",
+   "holder": "Marsha Blackburn",
+   "party": "Republican",
+   "date": null,
+   "why": "Leaving in January 2027 to become governor. Nobody has been named to hold the seat until the election.",
+   "source": {
+    "publisher": "Tennessee Lookout",
+    "title": "Blackburn won’t address U.S. Senate appointment",
+    "date": "2026-11-04",
+    "url": "https://tennesseelookout.com/2026/11/04/blackburn-wont-address-u-s-senate-appointment/"
+   },
+   "candidates": [
+    {
+     "name": "Tim Burchett",
+     "party": "Republican"
+    }
+   ]
+  }
  }
 }

@@ -6,7 +6,7 @@ import { outcomeFor } from "./outcome-ledger-view";
 import { seatAt, type RacePlace } from "./race-seats";
 import { toCsv } from "./polling/csv";
 import { holderPersonId, seatFacts, type SeatFacts } from "./seat-facts";
-import { specialElections } from "./special-elections";
+import { specialElections, type Successor } from "./special-elections";
 
 /**
  * Seats whose next regular election will have no incumbent, because the
@@ -57,10 +57,12 @@ export const limitSource = (seat: SeatFacts, basis: Basis): Readonly<{ label: st
 const COMBINED = new Set(["AR", "CA", "OK"]);
 const limitWords = (seat: SeatFacts, { since, barredFrom }: TermLimit): string => since === null ? "Term limit." : `Term limit. ${COMBINED.has(seat.stateCode) && barredFrom - since < 12 ? `In this chamber since ${since}, and years in the other one count too.` : `In this chamber since ${since}.`}`;
 
-type Departure = RacePlace & Readonly<{ why: string; limit?: boolean; source: Readonly<{ publisher: string; title: string; date: string; url: string }> }>;
+type Departure = RacePlace & Readonly<{ why: string; limit?: boolean; /** Already chosen to serve the rest of the term. */ successor?: Successor; source: Readonly<{ publisher: string; title: string; date: string; url: string }> }>;
+let saying: ReadonlyMap<string, Departure> | undefined;
 function announced(): ReadonlyMap<string, Departure> {
-  return new Map((departures.departures as readonly Departure[]).flatMap((one) => { const seat = seatAt(one); return seat ? [[seat.id, one] as const] : []; }));
+  return (saying ??= new Map((departures.departures as readonly Departure[]).flatMap((one) => { const seat = seatAt(one); return seat ? [[seat.id, one] as const] : []; })));
 }
+export const successorFor = (seatId: string): Successor | null => announced().get(seatId)?.successor ?? null;
 
 let all: readonly OpenSeat[] | undefined;
 /** Every seat with no incumbent next time. A seat that a special election fills first is left out: whoever wins it can run again. */

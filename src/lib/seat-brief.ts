@@ -159,6 +159,13 @@ export function votesToWin(seat: SeatFacts, planned: PlanSeat = planSeat(seat)):
 const whole = (value: number): string => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
 const points = (value: number): string => { const rounded = Math.round(value); return `${rounded} ${rounded === 1 ? "point" : "points"}`; };
 
+/** How many votes the seat's deciding election takes, at the first turnout the record gives. */
+export function votesToWinWords(seat: SeatFacts, races: readonly RaceVotes[] = votesToWin(seat), shared: readonly SharedRace[] = planSeat(seat).shared): string | null {
+  const first = races[0], row = first?.rows[0], main = shared.find((one) => one.race === (seat.party === "Republican" ? "general" : "primary"));
+  if (main) return sharedWords(main);
+  return first && row ? `At the turnout of ${row.evidence.label.startsWith("A ") ? "a" : "the"} ${row.evidence.label.replace(/^A /, "").replace(/^./, (letter) => letter.toLowerCase())} (${whole(row.evidence.value)} votes), ${whole(row.votesToWin)} votes win ${first.race === "general" ? "a two-way general election" : first.aim.value < 50 ? "a place in the general election" : "a two-way primary"}.` : null;
+}
+
 /** What the record says about the seat, in sentences. None of them is a recommendation. */
 export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = votesToWin(seat), ballots: readonly Ballot[] = briefBallots(seat), shared: readonly SharedRace[] = planSeat(seat).shared): string[] {
   const { president, primary, general } = seat, findings: string[] = [], place = seat.chamber === "senate" || seat.chamber === "governor" ? "state" : "district";
@@ -183,9 +190,8 @@ export function briefFindings(seat: SeatFacts, races: readonly RaceVotes[] = vot
   if (general && !general.contested) findings.push(`The ${general.year} general election was uncontested.`);
   else if (general?.holderReason && general.places === 1 && winner && !general.winner) findings.push(`${winner.name} won the ${general.year} general election. ${seat.holder} was not on that ballot.`);
   else if (general?.won && general.places === 1 && general.share !== null && (seat.party === "Republican" || Math.abs(general.democraticMargin ?? 100) < 15)) findings.push(`${seat.holder} won the ${general.year} general election with ${general.share.toFixed(1)}%.`);
-  const first = races[0], main = shared.find((row) => row.race === (seat.party === "Republican" ? "general" : "primary"));
-  if (main) findings.push(sharedWords(main));
-  else if (first?.rows[0]) findings.push(`At the turnout of ${first.rows[0].evidence.label.startsWith("A ") ? "a" : "the"} ${first.rows[0].evidence.label.replace(/^A /, "").replace(/^./, (letter) => letter.toLowerCase())} (${whole(first.rows[0].evidence.value)} votes), ${whole(first.rows[0].votesToWin)} votes win ${first.race === "general" ? "a two-way general election" : first.aim.value < 50 ? "a place in the general election" : "a two-way primary"}.`);
+  const votes = votesToWinWords(seat, races, shared);
+  if (votes) findings.push(votes);
   if (president && place === "district") {
     const harris = harrisShare(president), best = [...answersForSeat(seat)].map((answer) => ({ answer, ahead: answer.share - harris })).sort((left, right) => right.ahead - left.ahead)[0];
     if (best && best.ahead >= 3) findings.push(`${best.answer.share.toFixed(1)}% voted ${best.answer.question.stand}, ${points(best.ahead)} more than voted for Harris.`);
