@@ -1,23 +1,23 @@
 {
- "read": "2026-12-23",
+ "read": "2026-12-28",
  "pages": [
   {
    "title": "2027 United States House of Representatives elections",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1392999800"
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393346105"
   },
   {
    "title": "2027 United States state legislative elections",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1392958505"
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1393651953"
   }
  ],
  "races": [
   {
    "state": "TX",
    "chamber": "lower",
-   "district": "93",
-   "holder": "Ericka Lomick",
-   "party": "Democratic",
-   "why": "Representative-elect declared ineligible to serve due to a prior felony conviction.",
+   "district": "rowspan=\"2\" | 93",
+   "holder": "Nate Schatzline",
+   "party": "Republican",
+   "why": "rowspan=\"2\" |Representative-elect declared ineligible to serve due to a prior felony conviction.",
    "source": {
     "title": "Democrat who won North Texas House seat declared ineligible by secretary of state",
     "publisher": "The Texas Tribune",
@@ -75,6 +75,31 @@
     "url": "https://www.wdsu.com/article/mike-bayham-gravely-ill-louisiana-representative/74401311"
    },
    "date": "2027-03-13",
+   "candidates": [
+    {
+     "name": "Mike Fernandez",
+     "party": "Republican"
+    },
+    {
+     "name": "Chad Lauga",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
+   "district": "22",
+   "holder": "Gabe Firment",
+   "party": "Republican",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
+    "publisher": "Associated Press",
+    "date": "2026-12-12",
+    "url": "https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830"
+   },
+   "date": "2027-03-13",
    "candidates": []
   },
   {
@@ -107,6 +132,51 @@
   {
    "state": "LA",
    "chamber": "lower",
+   "district": "94",
+   "holder": "Stephanie Hilferty",
+   "party": "Republican",
+   "why": "Incumbent resigning January 1, 2027, after being elected to the Public Service Commission.",
+   "source": {
+    "title": "Louisiana PSC election results: Hilferty wins District 1 seat; Atkins wins in District 5",
+    "publisher": "WWNO",
+    "date": "2026-11-03",
+    "url": "https://www.wwno.org/politics/2026-11-03/louisiana-psc-election-results-hilferty-wins-district-1-seat-atkins-wins-in-district-5"
+   },
+   "date": "2027-03-13",
+   "candidates": [
+    {
+     "name": "Paul Bauer",
+     "party": "Republican"
+    },
+    {
+     "name": "Katie Cusimano Blanchard",
+     "party": "Republican"
+    },
+    {
+     "name": "Gavin Gillen",
+     "party": "Republican"
+    },
+    {
+     "name": "John LaBruzzo",
+     "party": "Republican"
+    },
+    {
+     "name": "Patrick Sens",
+     "party": "Republican"
+    },
+    {
+     "name": "Colby Wenck",
+     "party": "Republican"
+    },
+    {
+     "name": "Martin Landrieu",
+     "party": "Democratic"
+    }
+   ]
+  },
+  {
+   "state": "LA",
+   "chamber": "lower",
    "district": "99",
    "holder": "Candace Newell",
    "party": "Democratic",
@@ -119,6 +189,27 @@
    },
    "date": "2027-03-13",
    "candidates": []
+  },
+  {
+   "state": "LA",
+   "chamber": "upper",
+   "district": "22",
+   "holder": "Blake Miguez",
+   "party": "Republican",
+   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "source": {
+    "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
+    "publisher": "Associated Press",
+    "date": "2026-12-12",
+    "url": "https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830"
+   },
+   "date": "2027-03-13",
+   "candidates": [
+    {
+     "name": "Beau Beaullieu",
+     "party": "Republican"
+    }
+   ]
   },
   {
    "state": "DC",
@@ -527,35 +618,12 @@
    "candidates": []
   },
   {
-   "state": "GA",
-   "chamber": "lower",
-   "district": "161",
-   "holder": "David Dillie",
-   "party": "Democratic",
-   "why": "Representative-elect declared ineligible to serve due to residency requirements.",
-   "source": {
-    "title": "Judge's ruling flips Georgia midterm House election to Republican incumbent, narrows Democratic majority",
-    "publisher": "CBS News",
-    "date": "2026-12-22",
-    "url": "https://www.cbsnews.com/atlanta/news/judges-ruling-flips-georgia-midterm-house-election-to-republican-incumbent-narrows-democratic-majority/"
-   },
-   "date": null,
-   "settled": true,
-   "note": "Under Georgia state law, the special election will be held with only the qualified candidates from the previous election. As Hitchens was the only candidate to qualify, he was declared the winner by default.",
-   "candidates": [
-    {
-     "name": "Bill Hitchens",
-     "party": "Republican"
-    }
-   ]
-  },
-  {
    "state": "IA",
    "chamber": "lower",
-   "district": "20",
-   "holder": "Eric Armstrong",
+   "district": "rowspan=\"2\" |20",
+   "holder": "Josh Turek",
    "party": "Democratic",
-   "why": "Representative-elect resigning January 11, 2027, due to health concerns.",
+   "why": "rowspan=\"2\" |Representative-elect resigning January 11, 2027, due to health concerns.",
    "source": {
     "title": "Iowa Democrat who won race despite suspending campaign announces resignation",
     "publisher": "KCCI",
@@ -604,54 +672,6 @@
    ]
   },
   {
-   "state": "LA",
-   "chamber": "lower",
-   "district": "22",
-   "holder": "Gabe Firment",
-   "party": "Republican",
-   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
-   "source": {
-    "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
-    "publisher": "Associated Press",
-    "date": "2026-12-12",
-    "url": "https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830"
-   },
-   "date": null,
-   "candidates": []
-  },
-  {
-   "state": "LA",
-   "chamber": "lower",
-   "district": "94",
-   "holder": "Stephanie Hilferty",
-   "party": "Republican",
-   "why": "Incumbent resigning January 1, 2027, after being elected to the Public Service Commission.",
-   "source": {
-    "title": "Louisiana PSC election results: Hilferty wins District 1 seat; Atkins wins in District 5",
-    "publisher": "WWNO",
-    "date": "2026-11-03",
-    "url": "https://www.wwno.org/politics/2026-11-03/louisiana-psc-election-results-hilferty-wins-district-1-seat-atkins-wins-in-district-5"
-   },
-   "date": null,
-   "candidates": []
-  },
-  {
-   "state": "LA",
-   "chamber": "upper",
-   "district": "22",
-   "holder": "Blake Miguez",
-   "party": "Republican",
-   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
-   "source": {
-    "title": "Republicans win 2 Louisiana runoffs, the last US House contests of the midterms",
-    "publisher": "Associated Press",
-    "date": "2026-12-12",
-    "url": "https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830"
-   },
-   "date": null,
-   "candidates": []
-  },
-  {
    "state": "MN",
    "chamber": "congress",
    "district": "3",
@@ -694,7 +714,7 @@
    "district": "51A",
    "holder": "Michael Howard",
    "party": "Democratic",
-   "why": "Incumbent resigning January 3, 2026 to become director of the Minnesota Housing Finance Agency.",
+   "why": "Incumbent resigning January 3, 2027 to become director of the Minnesota Housing Finance Agency.",
    "source": {
     "title": "Klobuchar names 5 more Minnesota commissioners, triggering special election for House seat",
     "publisher": "Bring Me The News",
@@ -747,7 +767,7 @@
    "district": "31",
    "holder": "Brent Taylor",
    "party": "Republican",
-   "why": "Incumbent resigning January 3, 2027, to become a U.S. representative.",
+   "why": "Incumbent resigning January 2, 2027, to become a U.S. representative.",
    "source": {
     "title": "Brent Taylor won two races. Here’s what may happen now",
     "publisher": "WREG-TV",
